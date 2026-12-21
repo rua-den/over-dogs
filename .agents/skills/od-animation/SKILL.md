@@ -24,3 +24,6 @@ Dùng cùng nguồn để thử đứng và bước đi bốn hướng. Ghi số
 ## Bàn giao
 
 Bảng khung, tọa độ, pivot, thời lượng, sự kiện, lớp và quy tắc lặp. Không cài đặt logic chiến đấu. Gắn ID và phiên bản nếu có mẫu. Nêu phần đã quan sát, phần chưa kiểm chứng và quyết định còn mở.
+
+### Chân trụ và điểm tiếp xúc
+Pivot chung chỉ giữ vị trí ô, không chứng minh chân không trượt. Khi động tác có ghì chân, dồn trọng lượng, cắn hoặc nhấc chân sau, chỉ rõ **cùng bàn chân giải phẫu** ở pose chuẩn bị, tiếp xúc/giữ và hồi. Theo dõi tâm bàn chân trong hệ tọa độ ô ở nguồn, rồi so ở cỡ sân và cỡ ô. Ghi delta từng chân và hướng; bỏ chân đã chủ ý nhấc khỏi phép đo, không tính như chân trụ. Với cắn, đo mõm tiến ra so với chân giữ nguyên trên đất. Nếu có trượt, sửa từ neo/layer và kiểm tra lại; thiếu góc nhìn rõ thì ghi Chưa kiểm.

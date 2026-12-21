@@ -12,6 +12,8 @@ Mỗi phiên bản một dòng. Dùng ID ổn định dạng `od-<nhóm>-<tên>`
 | od-yard-clean | v001 | P0A.5-02 | Nháp | ImageGen | yard.png, nền dọc không HUD | od-concept-yard v002 | Thử nghiệm | Chờ kiểm tra trên máy |
 | od-dog-run | v001 | P0A.5-02 | Nháp | ImageGen | pack.png, 1024×1536, 6 giống × 4 tư thế, lật ngang | Bảng chín giống | Thử nghiệm | 24 khung, chưa kiểm chứng bốn hướng |
 
+| od-dog-milo | v002 | P0A.5/P0-F11 | Chờ duyệt mỹ thuật | 5 tấm ImageGen, ảnh tham chiếu riêng không đăng | [5 atlas, 72 khung và 5 nguồn OpenRaster](qa/milo-v002/README.md) | Milo P0A.5-03, không phải Na | Chưa duyệt sản xuất | Tái xuất, alpha, đăng ký chân và Chromium PASS; máy thật chưa kiểm |
+
 ## Hồ sơ chi tiết khi cần
 
 - Mục đích, nơi hiển thị, mốc và biến thể. Nếu là chó, ghi giống, tuổi, dáng, hướng và biểu cảm.

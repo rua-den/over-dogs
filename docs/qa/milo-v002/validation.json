@@ -1,0 +1,51 @@
+{
+  "frames_checked": 72,
+  "all_rgba_unique_within_actions": true,
+  "all_native_extents_pass": true,
+  "transparent_binary_edges": true,
+  "reopen_5_openraster_and_export_again": true,
+  "pixel_and_byte_identical_regeneration": true,
+  "runtime_aliases_identical": true,
+  "actions": {
+    "idle": {
+      "frame_count": 8,
+      "all_unique_rgba": true,
+      "bottom_contact_y": 238,
+      "bounds_left_min": 4,
+      "bounds_right_max_exclusive": 252,
+      "atlas_sha256": "3cde1b5cee9eacb7e53a74ae522d117c52a6f1777fd43e4c23d478d69106934d"
+    },
+    "walk": {
+      "frame_count": 16,
+      "all_unique_rgba": true,
+      "bottom_contact_y": 238,
+      "bounds_left_min": 18,
+      "bounds_right_max_exclusive": 239,
+      "atlas_sha256": "f070cf16ff74fed73a9be36f3d35662c8c0a888eaf51baa5a27b9d4045d43430"
+    },
+    "run": {
+      "frame_count": 16,
+      "all_unique_rgba": true,
+      "bottom_contact_y": 238,
+      "bounds_left_min": 12,
+      "bounds_right_max_exclusive": 244,
+      "atlas_sha256": "22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d"
+    },
+    "bite": {
+      "frame_count": 16,
+      "all_unique_rgba": true,
+      "bottom_contact_y": 238,
+      "bounds_left_min": 4,
+      "bounds_right_max_exclusive": 252,
+      "atlas_sha256": "4a6e50d39388825350293b0fd48b0bad172057b5d42e45df7fc46f0a9226dc88"
+    },
+    "mark": {
+      "frame_count": 16,
+      "all_unique_rgba": true,
+      "bottom_contact_y": 238,
+      "bounds_left_min": 18,
+      "bounds_right_max_exclusive": 239,
+      "atlas_sha256": "a459e77ffae93ab87745944bbffe13051a417722084d2f6e2b1c80e08e5aabc0"
+    }
+  }
+}
