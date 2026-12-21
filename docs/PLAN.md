@@ -1,4 +1,4 @@
-# OVERDOGS • Kế hoạch thiết kế v0.2
+# OVERDOGS • Kế hoạch thiết kế v0.3
 
 21/12/2026 · Bản rà soát dựa trên 48/48 câu trả lời · Chờ duyệt các giả thuyết chơi thử
 
@@ -28,6 +28,20 @@ Bốn điều người chơi muốn giữ gồm gắn bó, sưu tập, xây đ�
 
 Các kích thước, số lượng, tên và luật thử dưới đây là đề xuất. Duyệt bố cục, khả năng đọc và thao tác trước khi chốt thông số.
 
+### Bắt đầu tại P0-F01 • Sân phơi
+
+**Đầu ra đầu tiên** — Ba ảnh tĩnh dọc 9:16 để xem riêng trên điện thoại và một bảng đặt cạnh nhau. Dùng chung cảnh sân phơi có hàng rào tre, sân gạch và cây chuối. Giữ nguyên vị trí 5 chó mỗi phe, ba cọc đánh dấu, một chó đang được chọn, một chó ít máu và hàng năm chân dung. Dùng cùng trạng thái trận và cùng cỡ chữ. Chưa cần code hay vẽ đủ bộ sprite.
+
+| Bản thử | Chỉ thay cách thể hiện hình ảnh |
+|---|---|
+| A · Sân quê | Màu đất ấm, nét mềm, ít chi tiết nền |
+| B · Hài hước | Biểu cảm phóng đại, mảng màu tươi, dáng chó dễ phân biệt |
+| C · Chiến thuật | Nền giảm tương phản, viền phe rõ, trạng thái và cọc nổi bật |
+
+Tạm dùng lưới 6×7 nhìn thẳng từ trên xuống và vẽ chó nghiêng 3/4 cho cả ba ảnh để dễ so sánh phong cách. Sau khi chọn phong cách, thử hai dáng chó tương phản ở kích thước ô thật, mỗi dáng có bản nhìn thẳng từ trên và bản nghiêng 3/4. Chỉ đổi phép chiếu cả bàn sang isometric nếu quyết định thử riêng bố cục đó. Kích thước bàn cờ chỉ được chọn sau P0-F03.
+
+**Cách duyệt** — Xem từng ảnh ở kích thước điện thoại, không phóng to. Chỉ ra chó đang chọn, đồng đội ít máu và cọc đối thủ đang giữ. Ghi lại chỗ nhầm trước khi chọn phong cách. Có thể chọn chó ở bản này và HUD ở bản khác. Nếu cả ba đều khó đọc, sửa độ tương phản và mật độ chi tiết rồi thử lại.
+
 ### Sáu màn hình cần duyệt
 
 | Màn hình | Hình ảnh cần thấy | Việc người thử phải làm được |
@@ -43,12 +57,17 @@ Logo và menu chính có thể dùng bản đơn giản. Ưu tiên duyệt HUD c
 
 ### Câu hỏi phải kiểm chứng bằng hình
 
-- Thử khung 360 × 640 đơn vị UI, thêm 320 × 568 và điện thoại dài. Chừa vùng an toàn ở hai đầu. Cho bàn cờ 6 cột × 7 hàng cạnh tranh với 5 × 6. Với lề 12 mỗi bên ở chiều rộng 360, một ô rộng lần lượt 56 và 67,2 đơn vị. Ưu tiên chọn dễ khi 10 chó áp sát. Đây là kích thước bố cục, không phải kích thước sprite.
+- Tính kích thước trên vùng còn lại sau khi trừ phần khuyết màn hình và thanh hệ thống. Với lề ngang 12 mỗi bên, cạnh ô vuông bằng `floor(min((rộng − 24) / số cột, cao × 0.60 / số hàng))`. Đo trong vùng bàn cờ thực tế nếu có thêm khung hoặc khe. Không kéo giãn ô.
+- Ví dụ với vùng dùng được 360 × 640, bàn cờ cao tối đa 384. Lưới 6×7 dùng ô 54, lưới 5×6 dùng ô 64. Với 320 × 568, hai giá trị là 48 và 56. Căn giữa phần còn dư. Đây là đơn vị UI, kích thước sprite được thử riêng.
 - Thử vùng thông tin trên cùng 8%, bàn cờ 60%, điều khiển dưới 32%. Năm chân dung luôn giữ vị trí. Lệnh cần dùng thường xuyên nằm dưới ngón cái. Khi mục tiêu ở hàng xa, thử lệnh nhanh “Giữ cờ” hoặc “Tập trung” không cần với lên đỉnh màn hình.
 - Kiểm tra 5 đấu 5 với máu thấp, hồi chiêu, mục tiêu bị che, hiệu ứng mưa và chó đứng cạnh nhau. Dùng cả viền, hình và màu để phân biệt phe. Giảm số sát thương đồng thời nếu che ô.
 - Vẽ năm dáng thử, chẳng hạn chó cỏ, Corgi, Phú Quốc, Husky và Chihuahua. Thử con non và trưởng thành. Làm kỹ hai dáng trái ngược với mũ, vòng cổ và bộ giáp đầy đủ. Nhìn từ trên vẫn phải đọc được tai, mõm, lưng và đuôi. Thử hướng quay, chạy, cắn và đánh dấu trước khi nhân số lượng.
 - Giữ nguyên vị trí và nghĩa của nút khi đổi giao diện gỗ sang hologram. Dùng chữ tiếng Việt đủ dấu. Máy tính giữ khung dọc ở giữa, không ép kéo ngang. Không phụ thuộc rê chuột.
 - Mời người thử chưa đọc tài liệu chọn đội, chiếm một điểm, thu thưởng và cho ăn mà không cần hướng dẫn miệng. Ghi lại chỗ bấm nhầm, bỏ sót và thao tác phải đổi tay. Chỉ chốt bộ asset sau lượt thử này.
+
+### Thử thao tác từ P0-F03 và P0-F04
+
+Làm một trang HTML dùng dữ liệu giả cho hai kích thước lưới. Giữ nguyên đội hình tương đương và nhiệm vụ. Thử chọn chân dung, ra lệnh cho chó tới hàng xa, hủy lệnh, nhận ra AI đã tiếp quản. Lặp lại với lệnh nhanh ở dưới màn hình. Người thử dùng một tay trên điện thoại thật. Ghi kích thước màn, số lần chọn nhầm ô, số lần đổi tay và bước bị kẹt. Nếu cả hai lưới đều buộc phải đổi tay, sửa lệnh nhanh trước khi chốt HUD. P0-F12 kiểm tra lại toàn bộ sáu màn hình.
 
 ### Thứ tự duyệt P0
 
@@ -56,8 +75,8 @@ Logo và menu chính có thể dùng bản đơn giản. Ưu tiên duyệt HUD c
 |---|---|
 | P0-F01 | Ba phong cách pixel trên cùng một cảnh dọc 9:16 |
 | P0-F02 | Năm giống chó ở hai độ tuổi |
-| P0-F03 | So sánh bàn cờ 5×6 và 6×7 |
-| P0-F04 | HUD chiến đấu 5v5, gồm trạng thái đông nhất |
+| P0-F03 | So sánh bàn cờ 5×6 và 6×7 bằng bản bấm thử |
+| P0-F04 | HUD 5v5 đông nhất, thử lệnh hàng xa và hủy lệnh |
 | P0-F05 | Sân nhà Việt Nam |
 | P0-F06 | Hồ sơ, chăm sóc và trang bị |
 | P0-F07 | Bản đồ lãnh thổ |
@@ -71,6 +90,8 @@ Logo và menu chính có thể dùng bản đơn giản. Ưu tiên duyệt HUD c
 
 **Mục tiêu thử** — Giữ hai trong ba điểm mùi hương đủ 20 giây cộng dồn trong trận 90 giây. Cho phép thắng dù đối phương còn đủ quân. Đây là một stage giữa bản demo, không phải trận đầu tiên của chó con.
 
+**Luật tạm để kiểm thử ở P2** — Mỗi phe có đồng hồ riêng. Cọc đang tranh chấp không tính cho bên nào. Đồng hồ chỉ chạy khi phe đó giữ ít nhất hai cọc, dừng mà không mất số giây đã tích lũy khi mất ưu thế. Đạt 20 giây thì thắng ngay. Khi hết 90 giây, xét mốc 20 giây trước, sau đó so thời gian tích lũy. Nếu bằng nhau thì hòa, cho thử lại miễn phí. Hiển thị cả hai đồng hồ và trạng thái cọc.
+
 1. Trước trận, người chơi thấy phần thưởng là nguồn cơm và cơ hội rớt vòng cổ. Đặt chó cỏ ở trung tâm, một con chạy nhanh ở cánh, một con giữ điểm. Hai vị trí còn lại tùy người chơi.
 2. Chó đánh dấu bằng cách đái lên cọc. Đối thủ có thể đái đè. Biểu tượng trên cọc thể hiện chủ sở hữu và thời gian đang chiếm. Thử cho phép gián đoạn bằng sủa hoặc đẩy.
 3. Đội mạnh dồn vào giữa có thể để hở hai cánh. Thử lại cùng đối thủ và cùng điều kiện, chỉ đổi vị trí hoặc lệnh. Nếu chỉ tăng sức mạnh mới thắng, cần sửa luật và AI.
@@ -78,7 +99,7 @@ Logo và menu chính có thể dùng bản đơn giản. Ưu tiên duyệt HUD c
 
 **Ba mức điều khiển trong cùng một trận** — Tự động hoàn toàn, tự di chuyển nhưng người chơi bấm kỹ năng, hoặc chủ động ra lệnh tới ô và tập trung mục tiêu. Đề xuất lệnh tay có ưu tiên đến khi hoàn thành, bị hủy hoặc mục tiêu mất hiệu lực rồi trả về AI. Hiển thị đích đến và lý do lệnh thất bại. Tính cách chi phối lựa chọn tự động. Tránh để tính cách âm thầm hủy lệnh tay. Thử giảm tốc khi chọn ô trong PvE nếu thao tác quá gấp.
 
-**Độ sâu về sau** — Thêm hạ địch, phá căn cứ, sống sót, hộ tống và bảo vệ. Thêm địa hình, ngày đêm và thời tiết từng bước. Khi đưa một tập tính thật vào thiết kế, lưu nguồn tham khảo riêng và đánh dấu phần nào được phóng đại vì hài hước. Giống tạo thiên hướng, cá thể cùng giống vẫn có tính cách và chỉ số riêng.
+**Độ sâu về sau** — Sau hai mục tiêu hạ địch và giữ điểm, thêm phá căn cứ, sống sót, hộ tống và bảo vệ. Thêm địa hình, ngày đêm và thời tiết từng bước. Khi đưa một tập tính thật vào thiết kế, lưu nguồn tham khảo riêng và đánh dấu phần nào được phóng đại vì hài hước. Giống tạo thiên hướng, cá thể cùng giống vẫn có tính cách và chỉ số riêng.
 
 ## 5. Nuôi đàn, tài nguyên và thời gian vắng mặt
 
@@ -107,6 +128,8 @@ Logo và menu chính có thể dùng bản đơn giản. Ưu tiên duyệt HUD c
 | P10 • Vũ trụ | Chiến dịch bảo vệ Trái Đất | Chó cỏ được nuôi tốt vẫn có vai trò cuối game |
 | P11 • Vô tận | Thử thách sau chiến dịch | Tiếp tục sử dụng đàn chó cũ sau khi xem kết |
 
+**Đo thời lượng trước khi mở rộng nội dung** — Đo riêng thời gian giao chiến từ lúc bắt đầu đến kết quả, thời gian xếp đội, chăm sóc và thời gian ở các màn khác. Tính cả trận tái đấu thực tế, tách hướng dẫn, tải, tạm dừng và treo máy. Báo tỷ trọng giao chiến trên tổng thời gian hoạt động sau hướng dẫn và báo riêng thời lượng toàn phiên. Nếu 15–25 phút đều là thời gian hoạt động, 70% tương ứng 10,5–17,5 phút giao chiến. Năm trận 90 giây chỉ đạt tối đa 7,5 phút nếu mỗi trận chơi một lần. Mốc 90 giây chỉ áp dụng cho trận mẫu. Đo một vòng rồi điều chỉnh mục tiêu thời lượng hoặc số trận, tránh ép người chơi thua hoặc lặp màn để đạt tỷ lệ.
+
 Các con số MVP là ngân sách nội dung thử nghiệm, chưa phải cam kết phát hành. Có thể dùng năm giống và sáu cá thể để thử ngay hai con cùng giống khác tính cách. Chưa đưa PvP thật, quảng cáo, lai giống, hàng trăm giống hay chiến dịch vũ trụ vào MVP. Nếu PvP là lý do chính để người chơi quay lại, đưa thử nghiệm đội phòng thủ giả lập lên P4.
 
 ## 7. Công nghệ đề xuất
@@ -127,7 +150,11 @@ Các lựa chọn dưới đây chưa được duyệt. Mã câu nối tiếp b�
 | 50 | Chó nghỉ trong kho có tiêu thụ thức ăn không? | Chỉ đội hoạt động và chó canh ăn |
 | 51 | Bị đánh khi vắng mặt sẽ mất đất, sản lượng hay tài nguyên? | Tạm khóa sản lượng đến khi phản công |
 | 52 | Bên tấn công PvP có được ra lệnh không? | Cả hai bên tự động |
-| 53 | Góc nhìn thẳng đứng, nghiêng 3/4 hay isometric? | Thử góc nghiêng 3/4 để nhìn rõ mặt và thân |
+| 53 | Giữ lưới nhìn từ trên với sprite thẳng hoặc nghiêng 3/4, hay thử cả bàn isometric? | Thử góc nghiêng 3/4 để nhìn rõ mặt và thân |
 | 54 | Vào game sẽ thấy sân nhà, menu, bản đồ hay đội hình? | Mở thẳng sân nhà có HUD |
 
-Phạm vi PvP ở MVP vẫn cần xác nhận. Đề xuất dùng đội mẫu trước khi tích hợp dịch vụ online.
+### Khi nào cần quyết định?
+
+- **P0-F01 → F02** — Duyệt phong cách và góc nhìn (53) trước khi nhân rộng các dáng chó.
+- **P0-F04 và F12** — Thử nhịp ra lệnh (49) và điểm vào game (54) bằng luồng bấm giả lập. Kiểm tra lại nhịp bằng trận thật ở P2.
+- **P3, P5, P6** — Lần lượt chốt khẩu phần (50), hậu quả khi mất đất (51) và quyền điều khiển PvP (52). Nếu đưa đối thủ mô phỏng vào P4, xác định trước cách điều khiển của bản thử. PvP thật vẫn nằm ngoài MVP.
