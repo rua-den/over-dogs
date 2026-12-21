@@ -86,7 +86,7 @@
     node.append(...children);return node;
   }
   const button=(text,action,click,klass='')=>el('button',{type:'button',class:'od-b-btn '+klass,text,action,click});
-  const image=(u)=>el('img',{class:'od-b-dog',alt:'',draggable:'false',src:assetBase+'dog-'+u.art+'.png'});
+  const image=(u)=>el('img',{class:'od-b-dog',alt:'',draggable:'false',src:globalThis.OverDogsArtSet?.battlePortrait?.(u.art) || assetBase+'dog-'+u.art+'.png'});
   function meter(kind,fill){
     const i=el('i');i.style.width=Math.min(100,Math.max(0,fill))+'%';
     return el('span',{class:'od-b-meter '+kind},[i]);
