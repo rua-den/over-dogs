@@ -1,10 +1,10 @@
 # OverDogs • Art Bible
 
-**P0A.5 · Bản khung 0.2** · Chưa có hình chuẩn được duyệt. [Kế hoạch v0.6](PLAN.md) · [Quy trình](ASSET_PIPELINE.md) · [Sổ asset](ASSET_CATALOG.md)
+**P0A.5 · Bản 0.3** · Goal v1 đã chọn cho sân nhà. [Kế hoạch v0.6](PLAN.md) · [Quy trình](ASSET_PIPELINE.md) · [Sổ asset](ASSET_CATALOG.md)
 
 ## Định hướng
 
-**ATB · Full Auto mặc định** — Chọn vị trí, bấm Bắt đầu rồi xem trận tự chạy ở ×1, ×2 hoặc ×4. từ khảo sát
+**ATB · Full Auto mặc định** — Chọn vị trí, bấm Bắt đầu rồi xem trận tự chạy ở ×1, ×2 hoặc ×4.
 
 - Pixel art 2D hoạt hình, độ chi tiết vừa phải. Nhận ra giống chó qua dáng, tai, mõm, đuôi và lông ngay khi không có tên. Nhân vật chính là đàn chó. Chủ không hiện trên sân.
 - Sân nhà và chiến trường đều nhìn từ trên xuống. Khung dọc 9:16, thao tác một tay. Năm đồng đội phải đọc được giữa trận 5v5.
@@ -12,7 +12,13 @@
 - UI tươi, gọn, nút lớn. Từ tre gỗ tới công nghệ vũ trụ, duy trì vị trí, hình hiệu và ý nghĩa của lệnh.
 - Trang bị tiến từ đồ đời thường tới giáp toàn thân. Kiểm tra nhận diện chó ở cả hai trạng thái.
 
-## Tham chiếu sân nhà và giới hạn
+## Sân nhà • Goal v1
+
+Mốc hình ảnh là sân sáu cún có Na, góc rộng, sân gạch dưới nắng, mái ngói và cây chuối ở rìa trên, chỉ giữ hai dải HUD nhỏ. Thu nhỏ chiều dài và chiều cao của từng cún còn 85% tỷ lệ tham chiếu. Giữ vùng chạm dễ chọn. Chỉ hiện thông tin nhanh khi chọn cún.
+
+Bản P0A.5-02 thử 5–10 cún tự chơi, 6 cún mặc định. Chuồng có 5 cột × 20 hàng cuộn dọc. Chạm icon để xem thông tin và đổi cún ra vào sân. 100 ô là bố cục thử nghiệm, không giới hạn tổng số chó sở hữu. Đội hình ATB độc lập với danh sách ngoài sân.
+
+## Tham chiếu cũ và giới hạn
 
 Hướng hình 2 được phản hồi tích cực về tổng thể. Giữ màu nắng ấm, sân gạch Việt Nam, bảng xanh đậm và nút vàng làm điểm xuất phát. Không khóa tỷ lệ chó, phối cảnh, mật độ pixel hay chi tiết nền theo ảnh một cún. Giữ vùng chơi thoáng và kiểm tra nhiều cún theo [P0A.5](PLAYER_JOURNEY.md).
 
@@ -42,7 +48,8 @@ Mọi giá trị trong bảng là phương án. Khi chốt, ghi ID mẫu, phiên
 
 ## Nhật ký quyết định
 
-Chưa có quyết định duyệt mẫu. Dùng một dòng cho mỗi phiên bản đã được xem. Ghi lại cả các điểm bị loại để tránh lặp lại. Tham chiếu bằng ID trong sổ asset.
+Dùng một dòng cho mỗi phiên bản đã được xem. Ghi lại cả các điểm bị loại để tránh lặp lại. Tham chiếu bằng ID trong sổ asset.
 
 | Ngày | Mốc | Mẫu và phiên bản | Quyết định của chủ dự án | Phạm vi | Cần thử lại |
 |---|---|---|---|---|---|
+| 21/12/2026 | P0A.5-02 | od-concept-yard v002 | Chọn Goal v1, giảm cỡ cún 15% | Bố cục sân và HUD | Độ rõ, chuyển động, vùng chạm khi có 10 cún trên máy thật |
