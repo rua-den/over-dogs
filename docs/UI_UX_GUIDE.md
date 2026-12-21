@@ -1,6 +1,6 @@
 # OverDogs • UI/UX và UI Gallery
 
-**P0A · Đặc tả** · Chưa có màn hình dựng sẵn. Xem [kế hoạch](PLAN.md) và [Art Bible](ART_BIBLE.md).
+**P0A.5 · Đặc tả** · Đã có concept tĩnh. Bắt đầu từ [luồng người chơi và sân nhiều cún](PLAYER_JOURNEY.md). Chưa có bản bấm thử. Xem [kế hoạch](PLAN.md) và [Art Bible](ART_BIBLE.md).
 
 ## Bố cục và tương tác
 
@@ -28,7 +28,7 @@ Mỗi hàng trưng bày một component ở kích thước thật trên nền s�
 
 ## Bản đồ màn hình
 
-Sáu cụm cần duyệt trước gồm M03 sân nhà, M05 hồ sơ, M09 bản đồ, M08 đội hình, M11 chiến đấu và M12–13 kết quả thắng hoặc thua. M16 là trạng thái trở lại sân sau khi vắng mặt. Dùng dữ liệu giả ở P0.
+Sáu cụm cần duyệt trước gồm M03 sân nhà, M05 hồ sơ, M09 bản đồ, M08 đội hình, M11 chiến đấu và M12–13 kết quả thắng hoặc thua. M04 cũng là lối chọn chó khi sân đông trong bản thử P0A.5. M16 là trạng thái trở lại sân sau khi vắng mặt. Dùng dữ liệu giả ở P0.
 
 Các màn mở rộng gồm M01 mở đầu, M02 menu chính, M04 bộ sưu tập, M06 mặc đồ, M07 túi, M10 chọn stage, M14 cửa hàng, M15 huấn luyện và M17 cài đặt. Có thể thử dạng bảng con trước. Điểm vào game còn mở ở câu 54.
 

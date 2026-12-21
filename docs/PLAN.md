@@ -1,4 +1,4 @@
-# OVERDOGS • Kế hoạch thiết kế v0.4
+# OVERDOGS • Kế hoạch thiết kế v0.5
 
 21/12/2026 · Bản rà soát dựa trên 48/48 câu trả lời · Chờ duyệt các giả thuyết chơi thử
 
@@ -28,13 +28,14 @@ Bốn điều người chơi muốn giữ gồm gắn bó, sưu tập, xây đ�
 
 Các kích thước, số lượng, tên và luật thử dưới đây là đề xuất. Duyệt bố cục, khả năng đọc và thao tác trước khi chốt thông số.
 
-### Trình tự thực hiện v0.4
+### Trình tự thực hiện v0.5
 
 P0A–P0G là thứ tự công việc. Các mã P0-Fxx cũ vẫn dùng để tra cứu sản phẩm cần duyệt. P0-F01 tách thành A, B và C. Các mốc sau P0A là kế hoạch.
 
 | Mốc | Phạm vi | Bằng chứng để chuyển bước |
 |---|---|---|
 | P0A • Chuẩn bị | [Art Bible](ART_BIBLE.md), [9 skill và quy trình](ASSET_PIPELINE.md), [hướng dẫn UI](UI_UX_GUIDE.md), [sổ asset](ASSET_CATALOG.md) | Khung tài liệu liên kết được, từng skill có đầu vào, quy trình và cách kiểm tra. Chưa sản xuất hình |
+| P0A.5 • Trải nghiệm người chơi | [Luồng mở game, sân nhiều cún và thử sản xuất](PLAYER_JOURNEY.md) | Bản bấm thử đầu tiên và một sprite mẫu có nguồn, kiểm tra ở sân 1/5/10 cún. Nếu chưa đạt thì sửa trước khi nhân rộng |
 | P0B • Khám phá | F01A–C, thử lưới và HUD F03–04 | Có các phương án so sánh ở cỡ thật, phản hồi chọn hướng và ghi nhận thử thao tác một tay |
 | P0C • Chốt phong cách | F02, mẫu đeo đồ và thử chuyển động sớm của F11 | Ghi quyết định của chủ dự án, hình mẫu và ngoại lệ vào Art Bible. Cập nhật skill theo mẫu đã duyệt |
 | P0D • Bộ UI | F10, nút menu, icon và trạng thái trong UI Gallery | Đọc được ở cỡ nhỏ, nhận biết được trạng thái và dùng chung được trên nhiều màn |
@@ -42,7 +43,9 @@ P0A–P0G là thứ tự công việc. Các mã P0-Fxx cũ vẫn dùng để tra
 | P0F • Prototype | F12, HTML dùng dữ liệu giả | Người thử tự đi hết luồng thắng, thua và trở lại sau khi vắng mặt trên điện thoại |
 | P0G • Kiểm chứng sản xuất | F11, thử xuất và kiểm tra một bộ mẫu nhỏ | Tái tạo được từ nguồn, ghép đồ và chuyển động đúng, có kết quả QA. Quyết định phạm vi sản xuất riêng trước khi nhân rộng |
 
-### P0B • So sánh chó trước khi ghép màn hình
+### P0B • So sánh phong cách trong bố cục đã thử ở P0A.5
+
+Dùng lại nền, luồng thao tác và kích thước đã thử. Nếu một phương án thay đổi dáng, góc hoặc số lớp, thử lại trên mẫu nhỏ trước khi triển khai F02.
 
 1. **F01A** — Cùng một chó cỏ vàng, tai dựng, đuôi cong, vòng cổ đỏ. So sánh retro, dễ thương, chi tiết và hoạt hình giàu biểu cảm. Giữ tư thế, góc và kích thước hiển thị giống nhau.
 2. **F01B** — Trên hướng được chọn, thử mật độ pixel, tỷ lệ, góc vẽ và kích thước riêng từng biến. Xem cả bản phóng và bản trong ô thật. Chưa cần vẽ mọi tư thế cho cả bốn hướng.
@@ -66,14 +69,14 @@ Tạm dùng lưới 6×7 nhìn thẳng từ trên xuống và vẽ chó nghiêng
 
 | Màn hình | Hình ảnh cần thấy | Việc người thử phải làm được |
 |---|---|---|
-| Sân nhà | Sân gạch, mái tôn, cây chuối, bát cơm, chó cỏ. Hai trạng thái một và năm chó | Nhận ra ai đói, cho ăn cả đàn và vào bản đồ |
+| Sân nhà | Sân gạch, mái tôn, cây chuối, bát cơm, chó cỏ. Một, năm và thử tải mười chó, thêm tình huống kho lớn | Nhận ra ai đói, cho ăn cả đàn và vào bản đồ |
 | Hồ sơ chó | Tên riêng, giống, tính cách, con non và trưởng thành, kỹ năng bẩm sinh và học được | Giải thích vì sao mang con này vào trận, xem đồ đang mặc |
 | Bản đồ xóm | Đất nhà, đất tranh chấp, sản lượng, vật phẩm có thể rớt, chó canh | Chọn mục tiêu vì phần thưởng, nhận ra nguy cơ khi rời game |
 | Xếp đội | Kho có bộ lọc, năm vị trí, ô triển khai, thưởng theo giống, kích thước và vai trò | Thay một chó và thấy ngay hiệu ứng được hoặc mất |
 | Trận đấu | Bàn cờ phía trên, năm chân dung và lệnh phía dưới, mục tiêu và tiến độ luôn nhìn thấy | Chọn chó, ra lệnh, hủy lệnh và xem AI tiếp quản |
 | Kết quả và trở về | Thắng, thua, thiếu thức ăn, thu nhập đất, đồ vừa nhận | Biết vì sao thắng thua, xem thay đổi tài nguyên, thử lại hoặc về sân |
 
-Logo và menu chính có thể dùng bản đơn giản. Ưu tiên duyệt HUD chiến đấu đông nhất và sân nhà trước. Prototype HTML dùng dữ liệu giả, gồm đường thắng, đường thua và quay lại sau khi vắng mặt.
+Logo và menu chính có thể dùng bản đơn giản. Bắt đầu từ luồng mở game của P0A.5. Sau đó kiểm tra lại sân nhà và HUD chiến đấu đông nhất. Prototype HTML dùng dữ liệu giả, gồm đường thắng, đường thua và quay lại sau khi vắng mặt.
 
 ### Câu hỏi phải kiểm chứng bằng hình
 
@@ -176,5 +179,5 @@ Các lựa chọn dưới đây chưa được duyệt. Mã câu nối tiếp b�
 ### Khi nào cần quyết định?
 
 - **P0-F01 → F02** — Duyệt phong cách và góc nhìn (53) trước khi nhân rộng các dáng chó.
-- **P0-F04 và F12** — Thử nhịp ra lệnh (49) và điểm vào game (54) bằng luồng bấm giả lập. Kiểm tra lại nhịp bằng trận thật ở P2.
+- **P0A.5, P0-F04 và F12** — Thử điểm vào game (54) ngay ở P0A.5, thử nhịp ra lệnh (49) ở F04 rồi kiểm tra lại cả hai ở F12. Kiểm tra lại nhịp bằng trận thật ở P2.
 - **P3, P5, P6** — Lần lượt chốt khẩu phần (50), hậu quả khi mất đất (51) và quyền điều khiển PvP (52). Nếu đưa đối thủ mô phỏng vào P4, xác định trước cách điều khiển của bản thử. PvP thật vẫn nằm ngoài MVP.

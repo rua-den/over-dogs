@@ -1,6 +1,6 @@
 # OverDogs • Art Bible
 
-**P0A · Bản khung 0.1** · Chưa có hình chuẩn được duyệt. [Kế hoạch v0.4](PLAN.md) · [Quy trình](ASSET_PIPELINE.md) · [Sổ asset](ASSET_CATALOG.md)
+**P0A.5 · Bản khung 0.2** · Chưa có hình chuẩn được duyệt. [Kế hoạch v0.5](PLAN.md) · [Quy trình](ASSET_PIPELINE.md) · [Sổ asset](ASSET_CATALOG.md)
 
 ## Định hướng từ khảo sát
 
@@ -9,6 +9,12 @@
 - Mở đầu ở nông thôn Việt Nam. Giữ nét hài và tình cảm trong hành động. Thể hiện áp lực sinh tồn bằng môi trường và tài nguyên. Thương tích nhẹ, choáng và bỏ chạy.
 - UI tươi, gọn, nút lớn. Từ tre gỗ tới công nghệ vũ trụ, duy trì vị trí, hình hiệu và ý nghĩa của lệnh.
 - Trang bị tiến từ đồ đời thường tới giáp toàn thân. Kiểm tra nhận diện chó ở cả hai trạng thái.
+
+## Tham chiếu sân nhà và giới hạn
+
+Hướng hình 2 được phản hồi tích cực về tổng thể. Giữ màu nắng ấm, sân gạch Việt Nam, bảng xanh đậm và nút vàng làm điểm xuất phát. Không khóa tỷ lệ chó, phối cảnh, mật độ pixel hay chi tiết nền theo ảnh một cún. Giữ vùng chơi thoáng và kiểm tra nhiều cún theo [P0A.5](PLAYER_JOURNEY.md).
+
+Ảnh toàn cảnh do ImageGen tạo từ mô tả. Ảnh sân nhà dùng ảnh toàn cảnh làm tham chiếu cho màn thứ ba. Không có bộ sprite, tileset, atlas hay nguồn phân lớp làm đầu vào. Đây là ảnh phẳng, không dùng trực tiếp như tệp nguồn. Cảnh minh họa có thể chi tiết hơn sprite trong sân và trận đấu.
 
 ## Bảng thử P0B
 

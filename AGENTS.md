@@ -1,6 +1,6 @@
 # OverDogs • Hướng dẫn làm việc
 
-Đọc [kế hoạch](docs/PLAN.md) và xác định mốc đang làm. P0A xây khung tài liệu và skill. P0B là bước khám phá kế tiếp. Không tự chuyển sang sản xuất hàng loạt hoặc lập trình gameplay khi nhiệm vụ chỉ yêu cầu chuẩn bị hình ảnh.
+Đọc [kế hoạch](docs/PLAN.md) và xác định mốc đang làm. P0A xây khung tài liệu và skill. Bắt đầu từ [P0A.5](docs/PLAYER_JOURNEY.md) trước P0B. Dùng dữ liệu giả cho luồng bấm. Không xem ảnh concept tĩnh là bằng chứng có thể xuất sprite hoặc chạy ổn với nhiều chó. Không tự chuyển sang sản xuất hàng loạt hoặc lập trình gameplay khi nhiệm vụ chỉ yêu cầu chuẩn bị hình ảnh.
 
 ## Công việc hình ảnh
 

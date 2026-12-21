@@ -17,6 +17,10 @@ ID và phiên bản, nguồn, tiêu chí của skill tạo mẫu, Art Bible, mô
 2. Quan sát ở cỡ thật và phóng lớn, thử tình huống xấu nhất. Với mẫu sản xuất, xuất lại từ nguồn và so với bản giao.
 3. Đạt khi đủ bằng chứng cho phạm vi. Dùng Chưa kiểm nếu thiếu tệp hoặc thiết bị, Cần sửa nếu thấy lỗi. Không tự duyệt thay chủ dự án.
 
+## Khi thử [P0A.5](../../../docs/PLAYER_JOURNEY.md)
+
+Ghi riêng bằng chứng về luồng bấm, vòng lặp chuyển động, nguồn xuất lại và thử tải sân. Không suy diễn hiệu năng từ mockup.
+
 ## Bàn giao
 
 Biên bản từng tiêu chí gồm kết quả, minh chứng, cách tái hiện, lỗi và đề xuất sửa. Ghi riêng duyệt mỹ thuật. Gắn ID và phiên bản nếu có mẫu. Nêu phần đã quan sát, phần chưa kiểm chứng và quyết định còn mở.

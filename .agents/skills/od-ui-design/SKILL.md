@@ -17,6 +17,10 @@ Màn hình, nhiệm vụ, dữ liệu mẫu, kích thước khả dụng và tr�
 2. Thử màn nhỏ, chữ tiếng Việt dài, không dùng hover. F03–04 thử chọn chó, lệnh xa, hủy và AI tiếp quản. F12 kiểm tra đường về sân.
 3. Nút khóa giải thích lý do, thao tác ngược được, không cắt dấu và không che mục tiêu. Ghi rõ phần chưa thử trên máy thật.
 
+## Khi thử [P0A.5](../../../docs/PLAYER_JOURNEY.md)
+
+Đi từ lần mở đầu và lượt trở lại. Thử chọn chó bị che qua danh sách, tách số hiện trong sân khỏi tổng sở hữu và đội hình.
+
 ## Bàn giao
 
 Bảng trạng thái, bố cục và kịch bản bấm. Chỉ dựng prototype dữ liệu giả khi đến phạm vi tương ứng. Gắn ID và phiên bản nếu có mẫu. Nêu phần đã quan sát, phần chưa kiểm chứng và quyết định còn mở.

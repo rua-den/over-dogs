@@ -17,6 +17,10 @@ Sprite gốc, hướng, hành động, thời lượng, neo chân và lớp mặ
 2. Thử đứng, chạy, cắn và đánh dấu theo phạm vi. So chuyển động có và không đeo đồ, kiểm tra từng khung tại chân và cổ.
 3. Không giật ở điểm nối, trượt chân hoặc đảo dấu lông khi lật. Chỉ ghi đã chạy thử nếu thực sự xem chuyển động.
 
+## Khi thử [P0A.5](../../../docs/PLAYER_JOURNEY.md)
+
+Dùng cùng nguồn để thử đứng và bước đi bốn hướng. Ghi số khung sửa tay, thứ tự lớp và kết quả xuất lại.
+
 ## Bàn giao
 
 Bảng khung, tọa độ, pivot, thời lượng, sự kiện, lớp và quy tắc lặp. Không cài đặt logic chiến đấu. Gắn ID và phiên bản nếu có mẫu. Nêu phần đã quan sát, phần chưa kiểm chứng và quyết định còn mở.

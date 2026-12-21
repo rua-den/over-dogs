@@ -2,6 +2,10 @@
 
 **P0A** chuẩn bị khung làm việc. Tất cả skill dưới đây nằm trong repo. Có thể mở trực tiếp từng tệp. Các bước yêu cầu hình, chuyển động hoặc thiết bị chỉ thực hiện khi mốc tương ứng được triển khai.
 
+## Thử sớm tại P0A.5
+
+Dùng [quy trình thử một mẫu](PLAYER_JOURNEY.md) trước khi nhân rộng. Tách hai việc kiểm tra luồng người chơi bằng dữ liệu giả và kiểm tra có thể tạo lại sprite từ nguồn. Ảnh minh họa đẹp không thay thế bằng chứng chuyển động. Ghi đầu vào trực tiếp, nguồn tham chiếu, lớp phải vẽ lại, số giờ chỉnh tay và giới hạn kiểm thử. Giữ tệp cá nhân ngoài repo công khai khi chưa được phép đăng.
+
 ## Chọn skill
 
 | Skill | Khi cần | Đầu ra |

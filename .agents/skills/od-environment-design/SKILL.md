@@ -17,6 +17,10 @@ Khu vực, lưới, góc nhìn, đường đi, vùng HUD và điểm tương tá
 2. Canh đường nối tile, neo chân vật thể và bóng. Thử chó ở sát vật cản, cọc và rìa trên cùng.
 3. Phân biệt cọc với trang trí. Không để lá, mái hoặc bóng che bàn chân, thanh máu và mục tiêu.
 
+## Khi thử [P0A.5](../../../docs/PLAYER_JOURNEY.md)
+
+Dựng nền sạch, tách vật tương tác và lớp che. Thử sân 1, 5 và 10 chó, kiểm tra điểm đứng và lối chạm.
+
 ## Bàn giao
 
 Sơ đồ lớp, danh sách tile và vùng đi được, che khuất hoặc tương tác. Gắn ID và phiên bản nếu có mẫu. Nêu phần đã quan sát, phần chưa kiểm chứng và quyết định còn mở.

@@ -4,7 +4,7 @@
 
 Nuôi một chú chó cỏ ở vùng quê Việt Nam, tập hợp đội hình năm con và chiến đấu trên bàn cờ để giành lãnh thổ. Hành trình kết thúc bằng trận chiến bảo vệ Trái Đất và mở ra chế độ vô tận.
 
-**[Kế hoạch thiết kế v0.4 và roadmap P0–P11](docs/PLAN.md)**
+**[Kế hoạch thiết kế v0.5 và roadmap P0–P11](docs/PLAN.md)**
 
 ## Định hướng
 
@@ -14,7 +14,7 @@ Nuôi một chú chó cỏ ở vùng quê Việt Nam, tập hợp đội hình n
 
 ## Phase 0 • Hình ảnh và trải nghiệm
 
-**P0A đã có khung tài liệu và 9 skill trong repo.** Chưa có phong cách hay asset được duyệt. Mốc kế tiếp là P0B, so sánh chó cỏ và kiểm tra cách phối chó, trang bị, môi trường và HUD trên màn hình dọc.
+**P0A đã có khung tài liệu và 9 skill trong repo.** Mốc tiếp theo là [P0A.5 • Trải nghiệm từ lúc mở game và thử sprite](docs/PLAYER_JOURNEY.md). Xem luồng lần đầu, lần trở lại và sân nhiều cún trước khi chốt mẫu chó. Concept sân nhà thứ hai là tham chiếu về cảm giác và bố cục. Khả năng sản xuất sprite chưa được kiểm chứng.
 
 - [Art Bible](docs/ART_BIBLE.md) phân biệt định hướng đã chọn với các thông số cần thử.
 - [Quy trình và danh mục 9 skill](docs/ASSET_PIPELINE.md) hướng dẫn thực hiện từng loại công việc.
