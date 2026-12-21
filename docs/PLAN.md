@@ -1,4 +1,4 @@
-# OVERDOGS • Kế hoạch thiết kế v0.3
+# OVERDOGS • Kế hoạch thiết kế v0.4
 
 21/12/2026 · Bản rà soát dựa trên 48/48 câu trả lời · Chờ duyệt các giả thuyết chơi thử
 
@@ -28,9 +28,29 @@ Bốn điều người chơi muốn giữ gồm gắn bó, sưu tập, xây đ�
 
 Các kích thước, số lượng, tên và luật thử dưới đây là đề xuất. Duyệt bố cục, khả năng đọc và thao tác trước khi chốt thông số.
 
-### Bắt đầu tại P0-F01 • Sân phơi
+### Trình tự thực hiện v0.4
 
-**Đầu ra đầu tiên** — Ba ảnh tĩnh dọc 9:16 để xem riêng trên điện thoại và một bảng đặt cạnh nhau. Dùng chung cảnh sân phơi có hàng rào tre, sân gạch và cây chuối. Giữ nguyên vị trí 5 chó mỗi phe, ba cọc đánh dấu, một chó đang được chọn, một chó ít máu và hàng năm chân dung. Dùng cùng trạng thái trận và cùng cỡ chữ. Chưa cần code hay vẽ đủ bộ sprite.
+P0A–P0G là thứ tự công việc. Các mã P0-Fxx cũ vẫn dùng để tra cứu sản phẩm cần duyệt. P0-F01 tách thành A, B và C. Các mốc sau P0A là kế hoạch.
+
+| Mốc | Phạm vi | Bằng chứng để chuyển bước |
+|---|---|---|
+| P0A • Chuẩn bị | [Art Bible](ART_BIBLE.md), [9 skill và quy trình](ASSET_PIPELINE.md), [hướng dẫn UI](UI_UX_GUIDE.md), [sổ asset](ASSET_CATALOG.md) | Khung tài liệu liên kết được, từng skill có đầu vào, quy trình và cách kiểm tra. Chưa sản xuất hình |
+| P0B • Khám phá | F01A–C, thử lưới và HUD F03–04 | Có các phương án so sánh ở cỡ thật, phản hồi chọn hướng và ghi nhận thử thao tác một tay |
+| P0C • Chốt phong cách | F02, mẫu đeo đồ và thử chuyển động sớm của F11 | Ghi quyết định của chủ dự án, hình mẫu và ngoại lệ vào Art Bible. Cập nhật skill theo mẫu đã duyệt |
+| P0D • Bộ UI | F10, nút menu, icon và trạng thái trong UI Gallery | Đọc được ở cỡ nhỏ, nhận biết được trạng thái và dùng chung được trên nhiều màn |
+| P0E • Mockup | Hoàn thiện F04–09 bằng bộ UI | Sáu màn cốt lõi nhất quán, có cả trạng thái thiếu tài nguyên và thua |
+| P0F • Prototype | F12, HTML dùng dữ liệu giả | Người thử tự đi hết luồng thắng, thua và trở lại sau khi vắng mặt trên điện thoại |
+| P0G • Kiểm chứng sản xuất | F11, thử xuất và kiểm tra một bộ mẫu nhỏ | Tái tạo được từ nguồn, ghép đồ và chuyển động đúng, có kết quả QA. Quyết định phạm vi sản xuất riêng trước khi nhân rộng |
+
+### P0B • So sánh chó trước khi ghép màn hình
+
+1. **F01A** — Cùng một chó cỏ vàng, tai dựng, đuôi cong, vòng cổ đỏ. So sánh retro, dễ thương, chi tiết và hoạt hình giàu biểu cảm. Giữ tư thế, góc và kích thước hiển thị giống nhau.
+2. **F01B** — Trên hướng được chọn, thử mật độ pixel, tỷ lệ, góc vẽ và kích thước riêng từng biến. Xem cả bản phóng và bản trong ô thật. Chưa cần vẽ mọi tư thế cho cả bốn hướng.
+3. **F01C** — Ghép ba bảng phong cách theo [Art Bible](ART_BIBLE.md) và ba ảnh sân phơi tương ứng. Dùng lại cùng mẫu chó cỏ để kiểm tra khả năng phối với UI và môi trường.
+
+### P0-F01C • Sân phơi
+
+**Đầu ra màn hình** — Ba ảnh tĩnh dọc 9:16 để xem riêng trên điện thoại và một bảng đặt cạnh nhau. Dùng chung cảnh sân phơi có hàng rào tre, sân gạch và cây chuối. Giữ nguyên vị trí 5 chó mỗi phe, ba cọc đánh dấu, một chó đang được chọn, một chó ít máu và hàng năm chân dung. Dùng cùng trạng thái trận và cùng cỡ chữ. Chưa cần code hay vẽ đủ bộ sprite.
 
 | Bản thử | Chỉ thay cách thể hiện hình ảnh |
 |---|---|
@@ -69,11 +89,11 @@ Logo và menu chính có thể dùng bản đơn giản. Ưu tiên duyệt HUD c
 
 Làm một trang HTML dùng dữ liệu giả cho hai kích thước lưới. Giữ nguyên đội hình tương đương và nhiệm vụ. Thử chọn chân dung, ra lệnh cho chó tới hàng xa, hủy lệnh, nhận ra AI đã tiếp quản. Lặp lại với lệnh nhanh ở dưới màn hình. Người thử dùng một tay trên điện thoại thật. Ghi kích thước màn, số lần chọn nhầm ô, số lần đổi tay và bước bị kẹt. Nếu cả hai lưới đều buộc phải đổi tay, sửa lệnh nhanh trước khi chốt HUD. P0-F12 kiểm tra lại toàn bộ sáu màn hình.
 
-### Thứ tự duyệt P0
+### Danh mục sản phẩm P0 theo mã
 
 | Mã | Sản phẩm cần duyệt |
 |---|---|
-| P0-F01 | Ba phong cách pixel trên cùng một cảnh dọc 9:16 |
+| P0-F01 | A · chó cỏ, B · tỷ lệ và góc vẽ, C · bảng phong cách và cảnh 9:16 |
 | P0-F02 | Năm giống chó ở hai độ tuổi |
 | P0-F03 | So sánh bàn cờ 5×6 và 6×7 bằng bản bấm thử |
 | P0-F04 | HUD 5v5 đông nhất, thử lệnh hàng xa và hủy lệnh |
@@ -115,7 +135,7 @@ Làm một trang HTML dùng dữ liệu giả cho hai kích thước lưới. Gi
 
 | Phase | Phạm vi đề xuất | Kết quả cần thấy |
 |---|---|---|
-| P0 • Hình ảnh và UX | Sáu màn hình, bộ nút, thử hai bàn cờ, asset mẫu, HTML bấm được | Duyệt hình ảnh và thao tác một tay trên điện thoại thật |
+| P0 • Hình ảnh và UX | P0A–G, từ khung hình ảnh đến bộ mẫu kiểm chứng và prototype sáu màn | Duyệt hình ảnh, thao tác một tay trên điện thoại thật và khả năng làm lại bộ mẫu |
 | P1 • Khung Godot | Dựng UI đã duyệt với dữ liệu giả, chuột và cảm ứng | Windows/Linux chạy được, thử web và điện thoại sớm, kiểm tra chữ và vùng chạm |
 | P2 • Chiến đấu | Năm chó mẫu, AI, ba mức can thiệp, hạ địch và giữ điểm | Cùng sức mạnh có thể đổi kết quả nhờ xếp đội. Đọc được trận đông và lý do thua |
 | P3 • Nuôi và mở đội | Bắt đầu một chó, cho ăn, huấn luyện, tính cách, tuyển thêm, lưu và tải | Đi từ một tới năm chó. Chó đầu tiên tiếp tục hữu dụng. Tự cho ăn khi vắng hoạt động đúng |
