@@ -17,7 +17,7 @@
   const src = id => id ? new URL(id+".webp",base).href : null;
   window.OverDogsArtSet=Object.freeze({
     miloIdle:null,
-    yardPortrait:(type,slot) => src(type==="milo"?"milo-v2":type==="pack"?pack[slot]:null),
+    yardPortrait:(type,slot) => src(type==="milo"?"milo-v2":type==="pack"?pack[slot]:type==="dachshund"?"dachshund-v2":type==="pug"?"pug-v2":null),
     battlePortrait:id => src(Object.hasOwn(battle,id)?battle[id]:null)
   });
 })();
