@@ -1,0 +1,90 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://overdogs_dogs/border-collie/od-dog-border-collie_v002_adult_idle.png" id="1_hdcsl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58gh0"]
+atlas = ExtResource("1_hdcsl")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_un6tu"]
+atlas = ExtResource("1_hdcsl")
+region = Rect2(256, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqs5a"]
+atlas = ExtResource("1_hdcsl")
+region = Rect2(0, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8nw1"]
+atlas = ExtResource("1_hdcsl")
+region = Rect2(256, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ve4h"]
+atlas = ExtResource("1_hdcsl")
+region = Rect2(0, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cu4a"]
+atlas = ExtResource("1_hdcsl")
+region = Rect2(256, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25nqc"]
+atlas = ExtResource("1_hdcsl")
+region = Rect2(0, 768, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a371x"]
+atlas = ExtResource("1_hdcsl")
+region = Rect2(256, 768, 256, 256)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.38,
+"texture": SubResource("AtlasTexture_58gh0")
+}, {
+"duration": 0.12,
+"texture": SubResource("AtlasTexture_un6tu")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.38,
+"texture": SubResource("AtlasTexture_hqs5a")
+}, {
+"duration": 0.12,
+"texture": SubResource("AtlasTexture_g8nw1")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.38,
+"texture": SubResource("AtlasTexture_2ve4h")
+}, {
+"duration": 0.12,
+"texture": SubResource("AtlasTexture_3cu4a")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.38,
+"texture": SubResource("AtlasTexture_25nqc")
+}, {
+"duration": 0.12,
+"texture": SubResource("AtlasTexture_a371x")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 1.0
+}]

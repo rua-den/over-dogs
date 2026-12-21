@@ -1,0 +1,58 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://overdogs_dogs/beagle/od-dog-beagle_v002_stand.png" id="1_yjq44"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdsdq"]
+atlas = ExtResource("1_yjq44")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkkga"]
+atlas = ExtResource("1_yjq44")
+region = Rect2(0, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7tbos"]
+atlas = ExtResource("1_yjq44")
+region = Rect2(0, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4rle"]
+atlas = ExtResource("1_yjq44")
+region = Rect2(0, 768, 256, 256)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdsdq")
+}],
+"loop": 0,
+"name": &"stand_down",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkkga")
+}],
+"loop": 0,
+"name": &"stand_left",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7tbos")
+}],
+"loop": 0,
+"name": &"stand_right",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4rle")
+}],
+"loop": 0,
+"name": &"stand_up",
+"speed": 1.0
+}]

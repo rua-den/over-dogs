@@ -1,0 +1,186 @@
+{
+  "id": "od-dog-beagle",
+  "version": "v002",
+  "species": "Beagle",
+  "age": "adult; stylized",
+  "role": "yard / grid standing, neutral",
+  "canon_status": "prototype named breed",
+  "source": "source/od-dog-beagle_v002_stand.ora",
+  "master": "raw/beagle.png",
+  "master_sha256": "a53cbec09eac1541e233e63d96a228821bcf4bdec0e7440ef9fad1e07f71a2cb",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "atlas": "od-dog-beagle_v002_stand.png",
+  "cell_px": [
+    256,
+    256
+  ],
+  "sheet_px": [
+    256,
+    1024
+  ],
+  "frame_count": 4,
+  "frames_per_direction": 1,
+  "loop": false,
+  "timing_ms": null,
+  "draw_order": [
+    "contact shadow (external; not in these PNGs)",
+    "body",
+    "optional equipment (not supplied)"
+  ],
+  "pivot_note": "Shared Godot world-space ground axis. Move Sprite2D origin/offset; no collision data.",
+  "neck_hint_note": "Artist estimate for future fittings, not equipment-tested.",
+  "frames": [
+    {
+      "direction": "down",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "estimated_support_center": [
+        128,
+        238
+      ],
+      "ink_rect": [
+        74,
+        51,
+        105,
+        187
+      ],
+      "source_crop_xyxy": [
+        201,
+        80,
+        464,
+        546
+      ],
+      "scale_nearest": 0.40083507306889354,
+      "neck_hint": [
+        126,
+        174
+      ],
+      "event": null,
+      "ms": null
+    },
+    {
+      "direction": "left",
+      "index": 0,
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "estimated_support_center": [
+        128,
+        238
+      ],
+      "ink_rect": [
+        30,
+        85,
+        182,
+        154
+      ],
+      "source_crop_xyxy": [
+        668,
+        150,
+        1123,
+        534
+      ],
+      "scale_nearest": 0.40083507306889354,
+      "neck_hint": [
+        88,
+        170
+      ],
+      "event": null,
+      "ms": null
+    },
+    {
+      "direction": "right",
+      "index": 0,
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "estimated_support_center": [
+        128,
+        238
+      ],
+      "ink_rect": [
+        43,
+        86,
+        180,
+        153
+      ],
+      "source_crop_xyxy": [
+        122,
+        750,
+        572,
+        1132
+      ],
+      "scale_nearest": 0.40083507306889354,
+      "neck_hint": [
+        165,
+        170
+      ],
+      "event": null,
+      "ms": null
+    },
+    {
+      "direction": "up",
+      "index": 0,
+      "rect": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "estimated_support_center": [
+        128,
+        238
+      ],
+      "ink_rect": [
+        80,
+        45,
+        95,
+        193
+      ],
+      "source_crop_xyxy": [
+        799,
+        680,
+        1035,
+        1161
+      ],
+      "scale_nearest": 0.40083507306889354,
+      "neck_hint": [
+        128,
+        114
+      ],
+      "event": null,
+      "ms": null
+    }
+  ],
+  "public_status": "art candidate, not owner approved"
+}

@@ -1,0 +1,374 @@
+{
+  "id": "od-dog-border-collie",
+  "version": "v002",
+  "asset_scope": "rounder-body visual lock candidate, adult standing idle only",
+  "species": "Border Collie",
+  "stage": "adult",
+  "identity_observed": "Tipped ears, narrow blaze, rough white bib, working-dog silhouette with slightly filled-out midriff and low white-tipped tail.",
+  "breed_reference": "https://www.akc.org/dog-breeds/border-collie/",
+  "repo_basis": "prototypes/p0a5-03/index.html at 3f3cee99e46f96305309af70afe5198fdc504ee0",
+  "runtime_cell_px": 256,
+  "render_order": [
+    "scene/contact shadow (separate; not baked or provided)",
+    "body",
+    "optional equipment overlay (not provided)"
+  ],
+  "clips": [
+    {
+      "action": "idle",
+      "atlas": "od-dog-border-collie_v002_adult_idle.png",
+      "source": "source/od-dog-border-collie_v002_adult_idle.ora",
+      "columns": 2,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "pivot_semantics": "Ground plane, cell-local continuous pixels: centered on the extreme lower contact clusters; lowest occupied pixel row 237. In Godot with centered AnimatedSprite2D and node origin at feet use offset=(0,-110).",
+      "neck_hint_semantics": "per-facing estimated design socket only; not an anatomical rig or tested equipment fit",
+      "loop": true,
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            150,
+            112,
+            143,
+            302
+          ],
+          "ink_rect": [
+            86,
+            63,
+            83,
+            175
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            138
+          ],
+          "support_extreme_x_px": [
+            114,
+            142
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "49afe5194f074a61a8908ac0df05c17f66230bafd9464afc2fdcd6fcf4c30faf",
+          "png": "frames/od-dog-border-collie_v002_adult_idle_down_0.png"
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            594,
+            112,
+            143,
+            302
+          ],
+          "ink_rect": [
+            87,
+            63,
+            83,
+            175
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            129,
+            138
+          ],
+          "support_extreme_x_px": [
+            114,
+            142
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "9d4bf4659f4a0270b681fcf329f784403c67bbb8c4d370cdd0e3a922dcf1f486",
+          "png": "frames/od-dog-border-collie_v002_adult_idle_down_1.png"
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            26,
+            556,
+            371,
+            299
+          ],
+          "ink_rect": [
+            15,
+            65,
+            215,
+            173
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            84,
+            138
+          ],
+          "support_extreme_x_px": [
+            77,
+            180
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "0e9f7df109ff62fd7ecdfea04a7150bf0b68e8f84c94ad5465125048b66b1be6",
+          "png": "frames/od-dog-border-collie_v002_adult_idle_left_0.png"
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            470,
+            556,
+            371,
+            299
+          ],
+          "ink_rect": [
+            15,
+            65,
+            215,
+            173
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            84,
+            138
+          ],
+          "support_extreme_x_px": [
+            77,
+            180
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "22ceae69dc918c81df5b930a0c85e3626bbb60ec88498e09e5921480ed0d7407",
+          "png": "frames/od-dog-border-collie_v002_adult_idle_left_1.png"
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            48,
+            1000,
+            370,
+            300
+          ],
+          "ink_rect": [
+            28,
+            64,
+            214,
+            174
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            174,
+            137
+          ],
+          "support_extreme_x_px": [
+            77,
+            179
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "98927a9c21187bd4ca9bca836ef9760c67793be4bb512e9cc4a968c02340658b",
+          "png": "frames/od-dog-border-collie_v002_adult_idle_right_0.png"
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            491,
+            1000,
+            371,
+            300
+          ],
+          "ink_rect": [
+            27,
+            64,
+            215,
+            174
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            173,
+            137
+          ],
+          "support_extreme_x_px": [
+            77,
+            178
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "d112e81ac4111489f184b62cb1ff51c3a5175e2ab17ffa4de9fdcccca4a3d7f8",
+          "png": "frames/od-dog-border-collie_v002_adult_idle_right_1.png"
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            153,
+            1418,
+            138,
+            325
+          ],
+          "ink_rect": [
+            88,
+            50,
+            80,
+            188
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            121
+          ],
+          "support_extreme_x_px": [
+            107,
+            148
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "43724390d9194dbebf3adaaf2e90432ddc9ec43368025809f6e1af912ad96385",
+          "png": "frames/od-dog-border-collie_v002_adult_idle_up_0.png"
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            598,
+            1424,
+            138,
+            319
+          ],
+          "ink_rect": [
+            90,
+            53,
+            80,
+            185
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            130,
+            123
+          ],
+          "support_extreme_x_px": [
+            109,
+            148
+          ],
+          "pose": "ear_or_tail_settle",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "4df39171c4e468ebaf8879179fa908fdf9acea29623da283068ae2a801713d8e",
+          "png": "frames/od-dog-border-collie_v002_adult_idle_up_1.png"
+        }
+      ]
+    }
+  ],
+  "spriteframes": "od-dog-border-collie_v002_adult_idle.tres",
+  "scene_texture_filter": "NEAREST",
+  "equipment": "Separate equipment not provided. Village dog collar is baked; NOT a removable fit demo.",
+  "not_in_scope": [
+    "walk",
+    "run",
+    "bite",
+    "mark",
+    "puppy",
+    "equipped",
+    "physical mobile performance"
+  ],
+  "art_owner_review": "pending",
+  "provenance": {
+    "tool": "OpenAI built-in ImageGen edit of the matching owned v001 runtime atlas; body fullness only; no whole-frame stretching, copied directions or recoloring.",
+    "generation_prompt": "source/prompt.txt",
+    "master": "source/imagegen-master.png",
+    "master_sha256": "3667fdeb278cf758c1511ba63d1a82283239aed411ea28e679ecf8dfcb6b9016",
+    "reference_version": "v001",
+    "reference_asset": "od-dog-border-collie_v001_adult_idle.png",
+    "reference_sha256": "f08f10e5ae6cdd6206ede76fa5cd8dc437f879ff9853bde99718c0b3fa82f8dd",
+    "source_layers": "one editable body layer per pose, no anatomical rig; original hi-res master preserved",
+    "manual_paint_frames": 0,
+    "export": "alpha>=128 largest 8 components; nearest RGBA, shared scale, center on supporting paw span",
+    "atlas_sha256": "398a08583f18d559d253c5cf8f1e1cd7f6e35bc7133dd16cb45bfc6cb44e99d2"
+  }
+}
