@@ -1,6 +1,6 @@
 # P0A.5 • Từ lúc mở game đến khi trở về sân
 
-**Trạng thái — Đã đặc tả, chưa chạy thử.** [Kế hoạch v0.5](PLAN.md) · [Art Bible](ART_BIBLE.md) · [UI/UX](UI_UX_GUIDE.md) · [Quy trình asset](ASSET_PIPELINE.md)
+**Trạng thái — Đã đặc tả, chưa chạy thử.** [Kế hoạch v0.6](PLAN.md) · [Art Bible](ART_BIBLE.md) · [UI/UX](UI_UX_GUIDE.md) · [Quy trình asset](ASSET_PIPELINE.md)
 
 Mở đầu bằng một bản bấm thử dọc trên điện thoại. Dùng cùng sân nhà cho cả lần đầu, lần trở lại và lúc đàn lớn. Dùng dữ liệu giả, các trạng thái trận và phần thưởng được dựng sẵn. Để người thử chuyển giữa các kịch bản và đặt lại dữ liệu. F12 sau này kiểm tra đủ sáu cụm màn hình với UI đã duyệt.
 
@@ -12,7 +12,8 @@ Mở đầu bằng một bản bấm thử dọc trên điện thoại. Dùng c�
 | Gặp Vàng | Chó con trước cổng, tên gợi ý và nút Đón về | Giữ hoặc sửa tên. Sau khi xác nhận, lần mở kế tiếp không nhận trùng |
 | Vào sân | Một bát trống, Vàng, một phần cơm ban đầu, gợi ý Cho ăn | Cho ăn trừ một phần, tăng độ no và mở gợi ý đi Bản đồ |
 | Bản đồ xóm | Sân phơi, mục tiêu giữ cờ, phần thưởng dự kiến | Xem thưởng rồi Xuất phát. Có thể quay về sân |
-| Trận hướng dẫn | Thử 1v1 với một cọc. Một chân dung hoạt động, bốn vị trí chưa mở | Chọn Vàng, bấm Giữ cờ. Mô phỏng thắng hoặc thua. Bài này tách khỏi trận 5v5 ba cọc ở P2 |
+| Xếp đội | Vàng cùng bốn cún mượn đối đầu năm đối thủ | Chọn chó, chạm ô trống để chuyển hoặc đồng đội để đổi chỗ. Lưu đội hình rồi bấm Bắt đầu |
+| Trận hướng dẫn | ATB 5v5, HP, nhật ký, Full Auto | Không cần bấm. Tùy chọn ×1, ×2, ×4 hoặc tạm dừng. Phe còn chó trên sân thắng |
 | Kết quả | Thắng nhận ba phần cơm. Thua có gợi ý và nút Thử lại hoặc Về sân | Chỉ cộng khi nhận. Với kho 0, chạm Nhận một lần lên 3, chạm lại vẫn là 3. Thua bài hướng dẫn không làm kẹt người chơi ở kho rỗng |
 | Về nhà | Sân giữ nguyên tên chó và số cơm. Chỉ dẫn tiếp theo là chăm chó hoặc đi bản đồ | Chọn chó để mở hồ sơ, mở túi, nhiệm vụ hay quay lại bản đồ |
 

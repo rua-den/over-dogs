@@ -14,7 +14,7 @@ Màn hình, nhiệm vụ, dữ liệu mẫu, kích thước khả dụng và tr�
 ## Thực hiện
 
 1. Chọn component dùng chung. Tách nền nút, biểu tượng, chữ và vùng chạm. Ghi sự kiện nhấn, hủy, khóa và phản hồi.
-2. Thử màn nhỏ, chữ tiếng Việt dài, không dùng hover. F03–04 thử chọn chó, lệnh xa, hủy và AI tiếp quản. F12 kiểm tra đường về sân.
+2. Thử màn nhỏ, chữ tiếng Việt dài, không dùng hover. F03–04 thử xếp đội, bấm Bắt đầu, Full Auto theo ATB, ×1/×2/×4 và tạm dừng. F12 kiểm tra đường về sân.
 3. Nút khóa giải thích lý do, thao tác ngược được, không cắt dấu và không che mục tiêu. Ghi rõ phần chưa thử trên máy thật.
 
 ## Khi thử [P0A.5](../../../docs/PLAYER_JOURNEY.md)

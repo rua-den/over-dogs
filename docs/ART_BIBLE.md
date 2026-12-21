@@ -1,8 +1,10 @@
 # OverDogs • Art Bible
 
-**P0A.5 · Bản khung 0.2** · Chưa có hình chuẩn được duyệt. [Kế hoạch v0.5](PLAN.md) · [Quy trình](ASSET_PIPELINE.md) · [Sổ asset](ASSET_CATALOG.md)
+**P0A.5 · Bản khung 0.2** · Chưa có hình chuẩn được duyệt. [Kế hoạch v0.6](PLAN.md) · [Quy trình](ASSET_PIPELINE.md) · [Sổ asset](ASSET_CATALOG.md)
 
-## Định hướng từ khảo sát
+## Định hướng
+
+**ATB · Full Auto mặc định** — Chọn vị trí, bấm Bắt đầu rồi xem trận tự chạy ở ×1, ×2 hoặc ×4. từ khảo sát
 
 - Pixel art 2D hoạt hình, độ chi tiết vừa phải. Nhận ra giống chó qua dáng, tai, mõm, đuôi và lông ngay khi không có tên. Nhân vật chính là đàn chó. Chủ không hiện trên sân.
 - Sân nhà và chiến trường đều nhìn từ trên xuống. Khung dọc 9:16, thao tác một tay. Năm đồng đội phải đọc được giữa trận 5v5.

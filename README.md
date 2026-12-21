@@ -4,9 +4,11 @@
 
 Nuôi một chú chó cỏ ở vùng quê Việt Nam, tập hợp đội hình năm con và chiến đấu trên bàn cờ để giành lãnh thổ. Hành trình kết thúc bằng trận chiến bảo vệ Trái Đất và mở ra chế độ vô tận.
 
-**[Kế hoạch thiết kế v0.5 và roadmap P0–P11](docs/PLAN.md)**
+**[Kế hoạch thiết kế v0.6 và roadmap P0–P11](docs/PLAN.md)**
 
 ## Định hướng
+
+**ATB · Full Auto mặc định** — Chọn vị trí, bấm Bắt đầu rồi xem trận tự chạy ở ×1, ×2 hoặc ×4.
 
 - Pixel art 2D, góc nhìn từ trên xuống, màn hình dọc 9:16.
 - Ưu tiên chơi một tay trên điện thoại. Thử nghiệm trên Windows, Linux và web.

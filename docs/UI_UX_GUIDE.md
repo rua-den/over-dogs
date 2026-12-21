@@ -6,7 +6,7 @@
 
 - Bắt đầu với 360×640, kiểm tra 320×568 và màn hình dài. Trừ vùng an toàn trước. Trên máy tính căn giữa khung dọc và hỗ trợ chuột, không phụ thuộc rê chuột.
 - Thử 8% thông tin, 60% sân, 32% điều khiển theo công thức trong kế hoạch. Kiểm tra cả lưới 5×6 và 6×7. Tách vùng chạm khỏi kích thước hình.
-- Năm chân dung giữ vị trí. Chạm chân dung để chọn, thấy viền và đích lệnh, hủy để trả AI. Thử lệnh nhanh ở đáy cho mục tiêu hàng xa. Chạm ngoài vùng hợp lệ không được tiêu hao kỹ năng.
+- Trước trận, chọn chó và ô đích. Trong trận, hiển thị HP và ATB riêng, đánh dấu lượt hiện tại. Full Auto mặc định, tốc độ ×1, ×2, ×4 và tạm dừng. Không yêu cầu chọn mục tiêu.
 - Kiểm tra chuỗi “Đánh dấu lãnh thổ”, “Không đủ thức ăn”, “Đã nhận thưởng”. Tránh nhãn nằm chết trong ảnh nút. Thử chữ dài và số 0, 999, 10.000.
 
 ## UI Gallery dự kiến ở P0D
@@ -34,4 +34,4 @@ Các màn mở rộng gồm M01 mở đầu, M02 menu chính, M04 bộ sưu tậ
 
 ## Biên bản thử
 
-Ghi thiết bị, kích thước vùng dùng được, tay thuận, lưới, nhiệm vụ, lần chạm nhầm, lần đổi tay, điểm bị kẹt và ảnh minh chứng. F03–04 thử lệnh xa và hủy. F12 nối sáu cụm, bao gồm thắng, thua, cạn kho và quay lại. Ghi rõ thử bằng chuột hay cảm ứng thật.
+Ghi thiết bị, kích thước vùng dùng được, tay thuận, lưới, nhiệm vụ, lần chạm nhầm, lần đổi tay, điểm bị kẹt và ảnh minh chứng. F03–04 thử xếp đội và đổi tốc độ. F12 nối sáu cụm, bao gồm thắng, thua, cạn kho và quay lại. Ghi rõ thử bằng chuột hay cảm ứng thật.
