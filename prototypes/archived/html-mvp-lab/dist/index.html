@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#183e34">
+ <meta name="description" content="Sân nhà Xóm nhỏ của OverDogs. Sáu cún, một khoảng sân để chạy chơi và ngủ trưa.">
+ <title>OverDogs · Sân nhà</title>
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="skin-generated.css">
+ <link rel="stylesheet" href="yard.css">
+ <script defer src="yard-motion.js"></script>
+</head>
+<body>
+ <main id="app" data-back="yard" data-scene="showcase" aria-label="OverDogs · Sân nhà">
+  <div class="shell yard-shell">
+   <header class="top">
+    <div class="brand">
+     <img src="assets/ui/od-icon-paw_v001.png" class="yard-paw" alt="" width="28" height="28">
+     <div class="name"><b>OverDogs</b><small>FROM STRAYS TO STARS</small></div>
+    </div>
+    <button id="yard-pause" class="pill yard-pause" type="button" aria-pressed="false" hidden>Tạm dừng</button>
+   </header>
+   <section class="view yard-view" aria-label="Sân của sáu cún">
+    <h1 class="label"><span aria-hidden="true">☀</span> Xóm nhỏ · <span id="yard-count">6</span> cún ngoài sân</h1>
+    <div id="yard-floor" class="yard-floor"></div>
+    <noscript><p class="yard-noscript">Bật JavaScript để xem cún chạy chơi ngoài sân.</p></noscript>
+   </section>
+   <section class="slab yard-slab" aria-labelledby="yard-welcome">
+    <span class="eyebrow">Xóm nhỏ · Sân nhà</span>
+    <h2 id="yard-welcome">Một chiều ngoài sân</h2>
+    <p id="yard-cue" aria-live="polite">Chạm một cún để xem tên và gọi cún bật nhảy.</p>
+    <a class="action yard-link" href="campaign.html" id="yard-campaign">Chơi từ đầu</a>
+    <p class="yard-small">Sân xem thử riêng, không đổi đàn hay bản lưu trong chiến dịch.</p>
+   </section>
+  </div>
+ </main>
+</body>
+</html>

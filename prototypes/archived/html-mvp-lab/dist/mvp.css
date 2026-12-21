@@ -1,0 +1,33 @@
+.mvp-book .scroll{overscroll-behavior:contain;padding:1px 1px 7px;min-height:0}
+.mvp-book .bookhead h1{font-size:clamp(20px,6.8cqw,31px)}
+.mvp-dog,.mvp-stage,.mvp-item,.mvp-card{padding:8px;border:1px solid #aeb58c;border-radius:10px;background:#fff8db;min-width:0}
+.mvp-dog{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:6px}
+.mvp-dog h2,.mvp-card h2,.mvp-region h2{margin:0 0 2px;font-size:clamp(15px,5cqw,20px)}
+.mvp-dog p,.mvp-stage p,.mvp-card p{font-size:clamp(12px,3.8cqw,15px);overflow-wrap:anywhere}
+.mvp-dog small{display:block;color:#506346;font-size:11px;line-height:1.25;margin-top:2px}
+.mvp-dog button,.mvp-stage button{max-width:100px;padding:6px 8px;font-size:12px}
+.mvp-icon,.mvp-gear-icon{display:grid;place-items:center;width:48px;height:48px;background:#e5e4ba;border-radius:7px}
+.mvp-icon .pup{width:48px}
+.mvp-card{display:grid;gap:6px}
+.mvp-region{display:grid;gap:5px}
+.mvp-region>h2{padding:4px 7px;background:#254a3d;color:#fff3c5;border-radius:8px;margin:0}
+.mvp-stage{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+.mvp-portrait{display:grid;place-items:center;background:#e5e4ba;border:1px solid #bdbe91;border-radius:9px}
+.mvp-portrait .pup{width:90px}
+.mvp-book .actionrow{flex-wrap:wrap}
+.mvp-book .actionrow>*{flex:1 1 95px}
+/* Quiet opening and recruitment reuse the original scene art and dock-free book layout. */
+#app:is([data-flow="opening"],[data-flow="gather"]) .shell{grid-template-rows:auto minmax(0,1fr) auto}
+#app:is([data-flow="opening"],[data-flow="gather"]) .shell>div:last-child:empty{display:none}
+#app[data-scene="settings"] .shell>div:empty{display:none}
+#app[data-flow="opening"] .readonly-rice,#app[data-flow="gather"] .readonly-rice{opacity:.94;min-height:42px;cursor:default}
+#app[data-scene="home"] .slab>button.action{width:100%}
+#app[data-scene="recruit"][data-flow="gather"] .slab p{max-width:38ch}
+#app[data-back="map"] .mapPoint{z-index:1;max-width:85%;text-align:center}
+#app :is(.slab,.bookhead) :is(h1,h2):focus{outline:none}
+@media(max-height:540px){
+ #app[data-flow="opening"] .view .coverHero{top:69%}
+ #app[data-flow="opening"] .resultSpace .medallion{width:clamp(68px,24cqw,110px)}
+}
+.yard-exit{text-decoration:none;min-height:44px}
+.yard-exit:focus-visible{outline:3px solid #277759;outline-offset:-2px}

@@ -1,0 +1,32 @@
+body{background:#142e2a}
+#app .yard-shell{grid-template-rows:auto minmax(170px,1fr) auto;gap:6px}
+.yard-shell>.top{z-index:2}
+.yard-paw{height:28px;width:28px;object-fit:contain}
+.yard-pause{background:#194237ee;color:#fff1c3;border:1px solid #c19459;gap:4px;font-weight:750;padding:0 10px;font-size:12px}
+.yard-pause[hidden]{display:none}
+.yard-view .label{margin:0;font-weight:725;line-height:1.2;z-index:2}
+.yard-view .label>span:first-child{font-size:14px;color:#f8d382}
+.yard-floor{position:absolute;inset:0;overflow:hidden;isolation:isolate;contain:layout paint}
+.yard-dog{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;margin:0;color:#20362a;isolation:isolate;touch-action:manipulation;--size:clamp(51px,18.2cqw,88px);--px:50%;--py:82%;--shadow-scale:1;--shadow-alpha:.34;width:var(--size);height:var(--size);min-width:44px;min-height:44px;transform:translate(-50%,-80%);pointer-events:auto}
+.yard-dog:active{transform:translate(-50%,-80%)}
+.yard-shadow{position:absolute;left:50%;top:80%;transform:translate(-50%,-50%) scale(var(--shadow-scale));background:#492a11;opacity:var(--shadow-alpha);border-radius:50%;width:63%;height:13%;pointer-events:none;z-index:0;filter:blur(.8px)}
+.yard-dog:is(:focus-visible,[aria-pressed=true]) .yard-shadow{width:74%;height:22%;border:2px dashed #fff0a6;opacity:.75}
+.yard-sprite{position:absolute;width:100%;height:100%;left:50%;top:80%;transform:translate(calc(-1 * var(--px)),calc(-1 * var(--py) - var(--lift, 0px)));background-image:var(--art);background-repeat:no-repeat;background-size:var(--sheet,100% 100%);background-position:var(--frame,center);pointer-events:none;z-index:1}
+.yard-dog:nth-child(2) .yard-sprite{width:104%;height:104%}
+.yard-dog:nth-child(3) .yard-sprite{width:113%;height:113%}
+.yard-dog:nth-child(5) .yard-sprite{width:92%;height:92%}
+.yard-dog:nth-child(6) .yard-sprite{width:89%;height:89%}
+.yard-tag{position:absolute;top:90%;left:50%;transform:translateX(-50%);border:1px solid #6f8255;border-radius:7px;padding:1px 5px;background:#fcf1cb;font-size:clamp(9px,3cqw,12px);font-weight:780;white-space:nowrap;line-height:1.2;visibility:hidden;z-index:2;pointer-events:none}
+.yard-dog:is(:focus-visible,[aria-pressed=true]) .yard-tag{visibility:visible}
+.yard-slab{padding:clamp(10px,3.1cqw,16px);gap:6px;border-radius:13px}
+.yard-slab .eyebrow{line-height:1.2}
+.yard-link{text-decoration:none;width:100%;min-height:44px;margin-top:1px}
+.yard-link:focus-visible{outline:3px solid #fff49c;outline-offset:2px}
+.yard-slab .yard-small{font-size:11px;line-height:1.25;color:#dedec5}
+.yard-noscript{color:#fff1c3;background:#204437;padding:8px;position:absolute;top:25%;left:0}
+@media(max-height:620px){
+ .yard-shell .yard-slab h2{font-size:clamp(17px,5.5cqw,24px)}
+ .yard-shell .yard-slab p{font-size:12px;line-height:1.26}
+ .yard-shell .yard-slab .yard-small{font-size:10px}
+ .yard-dog{--size:clamp(48px,17.8cqw,67px)}
+}

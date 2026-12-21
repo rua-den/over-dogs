@@ -1,0 +1,772 @@
+{
+  "id": "co-vang",
+  "variant": "v2",
+  "visualLock": "owner roster v003; exact matching runtime Idle source supplied as ImageGen reference",
+  "motionStatus": "review candidate; not production signoff",
+  "clips": {
+    "run": {
+      "file": "run.webp",
+      "cell": [
+        128,
+        128
+      ],
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "durationsMs": [
+        84,
+        77,
+        84,
+        77
+      ],
+      "pivot": [
+        64,
+        114
+      ],
+      "loop": true,
+      "order": "row-major, direction row, phase column, zero-based",
+      "ground": "local (64,114) in cell-edge pixels; contact poses end at alpha row 113; lift frames preserve empty space below paws; no baked floor or shadow",
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "row": 0,
+          "column": 0,
+          "ms": 84,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "down",
+          "projection": "front face visible, reaches toward viewer",
+          "phase": "extended_air",
+          "contact": "none; lift is intentional",
+          "liftPx": 6,
+          "inkRect": [
+            34,
+            27,
+            93,
+            108
+          ],
+          "sourceBox": [
+            106,
+            50,
+            259,
+            259
+          ],
+          "sourceComponentPixels": 16622,
+          "lowerBandContactClusters": [],
+          "pixelsSha256": "326013f23f4905e655a4febbe9b18e2908a4360c6c2fd4b62e6c96fb268b16ea"
+        },
+        {
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "row": 0,
+          "column": 1,
+          "ms": 77,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "down",
+          "projection": "front face visible, reaches toward viewer",
+          "phase": "fore_contact",
+          "contact": "fore support",
+          "liftPx": 0,
+          "inkRect": [
+            44,
+            21,
+            84,
+            114
+          ],
+          "sourceBox": [
+            426,
+            50,
+            530,
+            290
+          ],
+          "sourceComponentPixels": 16805,
+          "lowerBandContactClusters": [
+            {
+              "x": 56.2,
+              "lowestY": 113,
+              "widthPx": 11
+            }
+          ],
+          "pixelsSha256": "357893eee184307313a371918001f14828e4c22f489aeed267ede3e455fa2c9d"
+        },
+        {
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ],
+          "row": 0,
+          "column": 2,
+          "ms": 84,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "down",
+          "projection": "front face visible, reaches toward viewer",
+          "phase": "gathered_air",
+          "contact": "none; lift is intentional",
+          "liftPx": 4,
+          "inkRect": [
+            44,
+            32,
+            84,
+            110
+          ],
+          "sourceBox": [
+            725,
+            52,
+            829,
+            252
+          ],
+          "sourceComponentPixels": 14448,
+          "lowerBandContactClusters": [],
+          "pixelsSha256": "9ccc15227e0a30fe4b2af6191afe4d8ea99a007cf5e0c3767c55e0e8cc22b98e"
+        },
+        {
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ],
+          "row": 0,
+          "column": 3,
+          "ms": 77,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "down",
+          "projection": "front face visible, reaches toward viewer",
+          "phase": "rear_push",
+          "contact": "hind push",
+          "liftPx": 0,
+          "inkRect": [
+            44,
+            22,
+            85,
+            114
+          ],
+          "sourceBox": [
+            1021,
+            52,
+            1126,
+            290
+          ],
+          "sourceComponentPixels": 16523,
+          "lowerBandContactClusters": [
+            {
+              "x": 69.5,
+              "lowestY": 113,
+              "widthPx": 12
+            }
+          ],
+          "pixelsSha256": "03ab8cb25a21bcbd84160832ce98865488d4adb29d9e367a3a20bf0bad681d94"
+        },
+        {
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "row": 1,
+          "column": 0,
+          "ms": 84,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "left",
+          "projection": "full left profile, muzzle aims left",
+          "phase": "extended_air",
+          "contact": "none; lift is intentional",
+          "liftPx": 6,
+          "inkRect": [
+            8,
+            35,
+            119,
+            108
+          ],
+          "sourceBox": [
+            33,
+            364,
+            318,
+            551
+          ],
+          "sourceComponentPixels": 23121,
+          "lowerBandContactClusters": [],
+          "pixelsSha256": "8819fa5aa758e6d19ba2c884bfef1d85b7bb4bda2980a8b4893157c579e40e41"
+        },
+        {
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "row": 1,
+          "column": 1,
+          "ms": 77,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "left",
+          "projection": "full left profile, muzzle aims left",
+          "phase": "fore_contact",
+          "contact": "fore support",
+          "liftPx": 0,
+          "inkRect": [
+            20,
+            34,
+            108,
+            114
+          ],
+          "sourceBox": [
+            343,
+            367,
+            571,
+            572
+          ],
+          "sourceComponentPixels": 22633,
+          "lowerBandContactClusters": [
+            {
+              "x": 43.3,
+              "lowestY": 113,
+              "widthPx": 12
+            }
+          ],
+          "pixelsSha256": "81824830559692a07b0a03f90dde840d12e8ae45dd3ab1d66b1af419e2eb1136"
+        },
+        {
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ],
+          "row": 1,
+          "column": 2,
+          "ms": 84,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "left",
+          "projection": "full left profile, muzzle aims left",
+          "phase": "gathered_air",
+          "contact": "none; lift is intentional",
+          "liftPx": 4,
+          "inkRect": [
+            20,
+            44,
+            107,
+            110
+          ],
+          "sourceBox": [
+            653,
+            367,
+            877,
+            537
+          ],
+          "sourceComponentPixels": 19405,
+          "lowerBandContactClusters": [],
+          "pixelsSha256": "549a76d79472936ded1d945b366c543c2f92a3a84d43b0c5c595278edb9de821"
+        },
+        {
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ],
+          "row": 1,
+          "column": 3,
+          "ms": 77,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "left",
+          "projection": "full left profile, muzzle aims left",
+          "phase": "rear_push",
+          "contact": "hind push",
+          "liftPx": 0,
+          "inkRect": [
+            12,
+            36,
+            117,
+            114
+          ],
+          "sourceBox": [
+            959,
+            367,
+            1229,
+            567
+          ],
+          "sourceComponentPixels": 24880,
+          "lowerBandContactClusters": [
+            {
+              "x": 30.9,
+              "lowestY": 113,
+              "widthPx": 14
+            },
+            {
+              "x": 90.8,
+              "lowestY": 112,
+              "widthPx": 11
+            },
+            {
+              "x": 111.8,
+              "lowestY": 113,
+              "widthPx": 9
+            }
+          ],
+          "pixelsSha256": "f3d9bbb3b827b5f75ac7820e795f4b928a941284f18a713c723a51ed14852b44"
+        },
+        {
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "row": 2,
+          "column": 0,
+          "ms": 84,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "right",
+          "projection": "full right profile, muzzle aims right",
+          "phase": "extended_air",
+          "contact": "none; lift is intentional",
+          "liftPx": 6,
+          "inkRect": [
+            8,
+            40,
+            119,
+            108
+          ],
+          "sourceBox": [
+            20,
+            652,
+            306,
+            828
+          ],
+          "sourceComponentPixels": 22387,
+          "lowerBandContactClusters": [],
+          "pixelsSha256": "3f793bad2cc2d6ffec5b0adb0220d701c71abbcd360e4d7989e12719447ec978"
+        },
+        {
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ],
+          "row": 2,
+          "column": 1,
+          "ms": 77,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "right",
+          "projection": "full right profile, muzzle aims right",
+          "phase": "fore_contact",
+          "contact": "fore support",
+          "liftPx": 0,
+          "inkRect": [
+            20,
+            36,
+            107,
+            114
+          ],
+          "sourceBox": [
+            382,
+            653,
+            606,
+            855
+          ],
+          "sourceComponentPixels": 21168,
+          "lowerBandContactClusters": [
+            {
+              "x": 35.0,
+              "lowestY": 108,
+              "widthPx": 5
+            },
+            {
+              "x": 65.4,
+              "lowestY": 113,
+              "widthPx": 13
+            }
+          ],
+          "pixelsSha256": "683518a5e72867d7ae9ccb08f1f991ec3216e0926b2dd5ccc0b1b57381feb88c"
+        },
+        {
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ],
+          "row": 2,
+          "column": 2,
+          "ms": 84,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "right",
+          "projection": "full right profile, muzzle aims right",
+          "phase": "gathered_air",
+          "contact": "none; lift is intentional",
+          "liftPx": 4,
+          "inkRect": [
+            20,
+            46,
+            107,
+            110
+          ],
+          "sourceBox": [
+            682,
+            649,
+            907,
+            815
+          ],
+          "sourceComponentPixels": 18605,
+          "lowerBandContactClusters": [],
+          "pixelsSha256": "72481215f1494deca854e22ff0e8d2d80c01b0148087cc81c3b4f88a8680ed24"
+        },
+        {
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ],
+          "row": 2,
+          "column": 3,
+          "ms": 77,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "right",
+          "projection": "full right profile, muzzle aims right",
+          "phase": "rear_push",
+          "contact": "hind push",
+          "liftPx": 0,
+          "inkRect": [
+            12,
+            34,
+            116,
+            114
+          ],
+          "sourceBox": [
+            956,
+            649,
+            1223,
+            855
+          ],
+          "sourceComponentPixels": 22723,
+          "lowerBandContactClusters": [
+            {
+              "x": 29.8,
+              "lowestY": 113,
+              "widthPx": 12
+            }
+          ],
+          "pixelsSha256": "5fc36cf54d4e6160e24c7d46b27ed01b902a15ed71062e5a8b775ecbfe8d5859"
+        },
+        {
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "row": 3,
+          "column": 0,
+          "ms": 84,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "up",
+          "projection": "rear-view hocks and ear backs, no eyes or muzzle",
+          "phase": "extended_air",
+          "contact": "none; lift is intentional",
+          "liftPx": 6,
+          "inkRect": [
+            36,
+            21,
+            92,
+            108
+          ],
+          "sourceBox": [
+            106,
+            942,
+            250,
+            1167
+          ],
+          "sourceComponentPixels": 15794,
+          "lowerBandContactClusters": [],
+          "pixelsSha256": "5cdd26eaa9f728a6b7946c60f8d31cb110617cfe5041d9cfc69c689dc62493e9"
+        },
+        {
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ],
+          "row": 3,
+          "column": 1,
+          "ms": 77,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "up",
+          "projection": "rear-view hocks and ear backs, no eyes or muzzle",
+          "phase": "fore_contact",
+          "contact": "fore support",
+          "liftPx": 0,
+          "inkRect": [
+            45,
+            19,
+            83,
+            114
+          ],
+          "sourceBox": [
+            430,
+            942,
+            527,
+            1188
+          ],
+          "sourceComponentPixels": 15528,
+          "lowerBandContactClusters": [
+            {
+              "x": 54.0,
+              "lowestY": 113,
+              "widthPx": 11
+            }
+          ],
+          "pixelsSha256": "0ace449c4fa39b5e24a9cb6ab99cc925d4690c3f799e35129d966d8779834aaa"
+        },
+        {
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ],
+          "row": 3,
+          "column": 2,
+          "ms": 84,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "up",
+          "projection": "rear-view hocks and ear backs, no eyes or muzzle",
+          "phase": "gathered_air",
+          "contact": "none; lift is intentional",
+          "liftPx": 4,
+          "inkRect": [
+            44,
+            34,
+            83,
+            110
+          ],
+          "sourceBox": [
+            728,
+            947,
+            829,
+            1143
+          ],
+          "sourceComponentPixels": 13935,
+          "lowerBandContactClusters": [],
+          "pixelsSha256": "f4f8963a473cb6787d83077503b26682ea9e66859987360334d38444f8e350eb"
+        },
+        {
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ],
+          "row": 3,
+          "column": 3,
+          "ms": 77,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "up",
+          "projection": "rear-view hocks and ear backs, no eyes or muzzle",
+          "phase": "rear_push",
+          "contact": "hind push",
+          "liftPx": 0,
+          "inkRect": [
+            46,
+            21,
+            83,
+            114
+          ],
+          "sourceBox": [
+            1029,
+            949,
+            1124,
+            1188
+          ],
+          "sourceComponentPixels": 15612,
+          "lowerBandContactClusters": [
+            {
+              "x": 58.5,
+              "lowestY": 113,
+              "widthPx": 10
+            }
+          ],
+          "pixelsSha256": "a90612361bd1070aaa46072455bfecad9c70b5e08e431e8193fa6971ea5a4e78"
+        }
+      ],
+      "sha256": "07e628cdc7950192ddeac1691fba39250c702e7c0e94969b36e06f902ad9b8d2"
+    },
+    "sleep": {
+      "file": "sleep.webp",
+      "cell": [
+        128,
+        128
+      ],
+      "columns": 2,
+      "rows": 1,
+      "directions": [
+        "right"
+      ],
+      "durationsMs": [
+        960,
+        960
+      ],
+      "pivot": [
+        64,
+        114
+      ],
+      "loop": true,
+      "order": "row-major, direction row, phase column, zero-based",
+      "ground": "local (64,114) in cell-edge pixels; contact poses end at alpha row 113; lift frames preserve empty space below paws; no baked floor or shadow",
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "row": 0,
+          "column": 0,
+          "ms": 960,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "right",
+          "projection": "right-facing curled rest",
+          "phase": "rest_exhale",
+          "contact": "curl base; paws and chin at rest",
+          "liftPx": 0,
+          "inkRect": [
+            26,
+            74,
+            101,
+            114
+          ],
+          "sourceBox": [
+            134,
+            332,
+            714,
+            643
+          ],
+          "sourceComponentPixels": 136613,
+          "lowerBandContactClusters": [
+            {
+              "x": 58.3,
+              "lowestY": 113,
+              "widthPx": 70
+            }
+          ],
+          "pixelsSha256": "2ce0a813f04823a3fc012ce714bf049709af1576b218957c62fea2db26a844c8"
+        },
+        {
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "row": 0,
+          "column": 1,
+          "ms": 960,
+          "pivot": [
+            64,
+            114
+          ],
+          "direction": "right",
+          "projection": "right-facing curled rest",
+          "phase": "rest_inhale",
+          "contact": "curl base; paws and chin at rest",
+          "liftPx": 0,
+          "inkRect": [
+            26,
+            74,
+            101,
+            114
+          ],
+          "sourceBox": [
+            1021,
+            332,
+            1601,
+            643
+          ],
+          "sourceComponentPixels": 141519,
+          "lowerBandContactClusters": [
+            {
+              "x": 58.3,
+              "lowestY": 113,
+              "widthPx": 70
+            }
+          ],
+          "pixelsSha256": "3bf60163901346a6f38062916f42f1e71ba7d59e570d623bee00d486d1d8682c"
+        }
+      ],
+      "sha256": "788121c2de571c2cc35095c439cab502ebcd84bc20aa7b82a504e25a3f1aa065"
+    }
+  },
+  "referenceIdleAtlasSha256": "c3dafea30a5ad6b46136a1ba983240c6fa3bc321319893baf9381e133e741ebb",
+  "referenceOwnerApprovedPoseSha256": "de430b43fbd3f142b82dbc1815f791584788ed2d302b7fb350762b00a54dff9f"
+}

@@ -1,0 +1,16 @@
+/* Companion stylesheet: load after the existing battle/battle.css and the base playtest skin. */
+.od-mvp-battle .od-b-title{min-width:0}
+.od-mvp-battle .od-b-title h1{font-size:clamp(14px,4.65vw,22px);white-space:normal;line-height:1.07}
+.od-mvp-battle .od-b-title small{color:#f4d08a}
+.od-mvp-battle .od-b-scene{width:100%;min-height:0}
+.od-mvp-battle[data-stage=ngo-tre] .od-b-scene{background-image:linear-gradient(#694f1a10,#4b290632),url(battle/assets/od-san-phoi_v001-play.webp)}
+.od-mvp-battle[data-stage=bo-muong] .od-b-scene,.od-mvp-battle[data-stage=ben-nuoc] .od-b-scene{background-image:linear-gradient(#12353255,#1f4f3b55),url(battle/assets/od-san-phoi_v001-play.webp)}
+.od-mvp-battle[data-stage=dau-lang] .od-b-scene{background-image:linear-gradient(#41273355,#87214545),url(battle/assets/od-san-phoi_v001-play.webp)}
+.od-mvp-stake{position:absolute;z-index:1;pointer-events:none;inset:3px auto auto 3px;display:grid;place-items:center;width:18px;height:18px;font:800 13px/1 system-ui;border-radius:5px;border:1px solid #ffe7af;background:#3e3a28;color:#fff2c0}
+.od-mvp-stake[data-owner=ally]{color:#dcffba;background:#214d38}.od-mvp-stake[data-owner=foe]{color:#ffe4ba;background:#723524}.od-mvp-stake[data-owner=contested]{color:#fff2c5;background:#513f58}
+.od-mvp-battle .od-b-token,.od-mvp-battle .od-b-token .od-b-dog{transform:none}
+.od-mvp-battle .od-b-token.windup:before{border:3px solid #ffeb8a;background:#ca5c30c2;box-shadow:0 0 0 2px #591c0c}
+.od-mvp-hold{margin:0;padding:2px 4px;text-align:center;color:#fff0be;font:700 12px/1.2 system-ui}
+.od-mvp-battle .od-b-instruction{font-size:12px}
+.od-mvp-battle .od-b-confirm h2{margin-bottom:6px}
+.od-mvp-battle .od-b-confirm p{margin:0 0 8px}

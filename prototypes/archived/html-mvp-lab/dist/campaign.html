@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#153a34">
+  <meta name="description" content="Bản chơi thử OverDogs. Đón một chú cún, chăm sóc và cùng đàn giành sân phơi ở một xóm nhỏ Việt Nam.">
+  <link rel="icon" href="assets/ui/od-icon-paw_v001.png" type="image/png">
+  <title>OverDogs · Xóm nhỏ MVP</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="battle/battle.css">
+  <link rel="stylesheet" href="skin-generated.css">
+  <link rel="stylesheet" href="playtest.css">
+  <link rel="stylesheet" href="mvp-battle.css">
+  <link rel="stylesheet" href="mvp.css">
+</head>
+<body>
+  <main id="app" aria-label="OverDogs" data-back="gate" data-scene="loading" inert></main>
+  <section id="boot" class="boot" aria-labelledby="boot-title">
+    <div class="boot-backdrop" aria-hidden="true"></div>
+    <div class="boot-copy">
+      <img class="boot-paw" src="assets/ui/od-icon-paw_v001.png" width="38" height="38" alt="">
+      <p class="boot-eyebrow">Xóm nhỏ · Bản MVP</p>
+      <p class="od-mode-label">Bản chơi thử riêng · Dữ liệu lưu trên máy</p>
+      <h1 id="boot-title">OverDogs</h1>
+      <p class="boot-tag">Chuyện bắt đầu với một chú cún.</p>
+      <div class="boot-progress">
+        <progress id="boot-progress" max="10" value="0" aria-label="Tải tài nguyên"></progress>
+        <p id="boot-note" role="status">Đang mở cổng tre…</p>
+        <button type="button" id="boot-retry" class="action" hidden>Thử tải lại</button>
+        <noscript><style>#boot-progress,#boot-note{display:none}</style><p>Bật JavaScript trong trình duyệt để chơi.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <aside id="live" role="status" aria-live="polite"></aside>
+  <script defer src="mvp-lane.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="art/asset-set.js"></script>
+  <script defer src="battle/battle.js"></script>
+  <script defer src="boot.js"></script>
+  <script defer src="economy.js"></script>
+  <script defer src="mvp-battle.js"></script>
+  <script defer src="app.js" onerror="document.querySelector('#boot-note').textContent='Chưa tải được trò chơi. Thử mở lại.';document.querySelector('#boot-retry').hidden=false;document.querySelector('#boot-retry').onclick=()=>location.reload()"></script>
+</body>
+</html>

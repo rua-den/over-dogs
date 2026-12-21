@@ -1,0 +1,720 @@
+{
+  "id": "pug",
+  "variant": "v2",
+  "motionRevision": "yard-motion-v001-candidate",
+  "approval": "V2 stance selected by owner; generated animation is a new prototype candidate, not production-approved.",
+  "lockedReference": "pug-v2.webp",
+  "lockedSHA256": "c16a914b8049c37ee87cbdbffc8ee09f041014144bbe8d03e7e9b1839570deb0",
+  "identity": "Fawn, compact approved V2; black short mask and spiral fawn tail.",
+  "artRepoSHA": "3f3cee99e46f96305309af70afe5198fdc504ee0",
+  "clips": {
+    "sleep": {
+      "file": "sleep.webp",
+      "cell": [
+        128,
+        128
+      ],
+      "columns": 2,
+      "rows": 1,
+      "directions": [
+        "right"
+      ],
+      "durationsMs": [
+        640,
+        700
+      ],
+      "pivot": [
+        64,
+        112
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pose": "rest/exhale",
+          "durationMs": 640,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            22,
+            63,
+            107,
+            113
+          ],
+          "sourceCrop": [
+            134,
+            283,
+            746,
+            646
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pose": "subtle inhale",
+          "durationMs": 700,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            22,
+            63,
+            107,
+            113
+          ],
+          "sourceCrop": [
+            1022,
+            283,
+            1633,
+            646
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        }
+      ],
+      "frameUniqueCount": 2,
+      "source": "source/sleep-imagegen.png",
+      "sourceSHA256": "1d76b1ac4381ef3558bd46680f718ef4f62614d2172e8ff1502d176e9c4edb61",
+      "sha256": "c567ef21314989f0aba8857d60d31bde0ec86c3ab0f1fcce093c540f35a0db02",
+      "sourceUniformScale": 0.1388888888888889,
+      "drawOrder": [
+        "external contact shadow if used",
+        "body"
+      ],
+      "reviewNote": "Registration and crop checked numerically; inspect pose shape and foot placement separately."
+    },
+    "run": {
+      "file": "run.webp",
+      "cell": [
+        128,
+        128
+      ],
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "durationsMs": [
+        95,
+        95,
+        105,
+        105
+      ],
+      "pivot": [
+        64,
+        112
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pose": "reach",
+          "durationMs": 95,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            38,
+            34,
+            89,
+            113
+          ],
+          "sourceCrop": [
+            79,
+            38,
+            239,
+            288
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pose": "gather",
+          "durationMs": 95,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            38,
+            38,
+            89,
+            113
+          ],
+          "sourceCrop": [
+            392,
+            40,
+            552,
+            278
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ],
+          "pose": "push",
+          "durationMs": 105,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            38,
+            37,
+            89,
+            113
+          ],
+          "sourceCrop": [
+            705,
+            36,
+            865,
+            278
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ],
+          "pose": "float",
+          "durationMs": 105,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            39,
+            40,
+            89,
+            108
+          ],
+          "sourceCrop": [
+            1018,
+            33,
+            1177,
+            247
+          ],
+          "event": null,
+          "support": {
+            "center": null,
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "pose": "reach",
+          "durationMs": 95,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            26,
+            52,
+            102,
+            113
+          ],
+          "sourceCrop": [
+            40,
+            372,
+            282,
+            565
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "pose": "gather",
+          "durationMs": 95,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            29,
+            54,
+            99,
+            113
+          ],
+          "sourceCrop": [
+            353,
+            371,
+            575,
+            558
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ],
+          "pose": "push",
+          "durationMs": 105,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            28,
+            53,
+            99,
+            113
+          ],
+          "sourceCrop": [
+            666,
+            370,
+            891,
+            560
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ],
+          "pose": "float",
+          "durationMs": 105,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            27,
+            56,
+            101,
+            108
+          ],
+          "sourceCrop": [
+            980,
+            368,
+            1215,
+            531
+          ],
+          "event": null,
+          "support": {
+            "center": null,
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "pose": "reach",
+          "durationMs": 95,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            25,
+            54,
+            103,
+            113
+          ],
+          "sourceCrop": [
+            33,
+            685,
+            280,
+            873
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ],
+          "pose": "gather",
+          "durationMs": 95,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            29,
+            53,
+            99,
+            113
+          ],
+          "sourceCrop": [
+            372,
+            680,
+            593,
+            870
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ],
+          "pose": "push",
+          "durationMs": 105,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            29,
+            54,
+            99,
+            113
+          ],
+          "sourceCrop": [
+            685,
+            678,
+            908,
+            866
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ],
+          "pose": "float",
+          "durationMs": 105,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            26,
+            57,
+            102,
+            108
+          ],
+          "sourceCrop": [
+            983,
+            675,
+            1222,
+            836
+          ],
+          "event": null,
+          "support": {
+            "center": null,
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "pose": "reach",
+          "durationMs": 95,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            40,
+            37,
+            88,
+            113
+          ],
+          "sourceCrop": [
+            80,
+            972,
+            233,
+            1213
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ],
+          "pose": "gather",
+          "durationMs": 95,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            40,
+            43,
+            88,
+            113
+          ],
+          "sourceCrop": [
+            395,
+            972,
+            546,
+            1195
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ],
+          "pose": "push",
+          "durationMs": 105,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            40,
+            42,
+            88,
+            113
+          ],
+          "sourceCrop": [
+            708,
+            972,
+            860,
+            1198
+          ],
+          "event": null,
+          "support": {
+            "center": [
+              64,
+              112
+            ],
+            "anatomical_paw": "not tracked"
+          }
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ],
+          "pose": "float",
+          "durationMs": 105,
+          "pivot": [
+            64,
+            112
+          ],
+          "inkBounds": [
+            40,
+            50,
+            87,
+            108
+          ],
+          "sourceCrop": [
+            1023,
+            972,
+            1173,
+            1156
+          ],
+          "event": null,
+          "support": {
+            "center": null,
+            "anatomical_paw": "not tracked"
+          }
+        }
+      ],
+      "frameUniqueCount": 16,
+      "source": "source/run-imagegen.png",
+      "sourceSHA256": "60e99003c47eebbf468b9ddc9cbb23d5492c7dfe9ea74f24443714b41ef05c3f",
+      "sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+      "sourceUniformScale": 0.316,
+      "drawOrder": [
+        "external contact shadow if used",
+        "body"
+      ],
+      "reviewNote": "Registration and crop checked numerically; inspect pose shape and foot placement separately."
+    }
+  },
+  "note": "No mirror, synthetic motion or sprite tinting; alpha selection, uniform per-clip nearest resampling, registration and packaging only. Cannot certify fixed anatomical paw without matching occlusion/layers."
+}

@@ -1,0 +1,102 @@
+{
+  "speedProof": [
+    {
+      "stage": "ngo-tre",
+      "outcome": "won",
+      "seconds": 25.8,
+      "turns": 59
+    },
+    {
+      "stage": "san-phoi-giu-co",
+      "outcome": "won",
+      "seconds": 53.4,
+      "turns": 108
+    },
+    {
+      "stage": "bo-muong",
+      "outcome": "lost",
+      "seconds": 31.5,
+      "turns": 67
+    },
+    {
+      "stage": "ben-nuoc",
+      "outcome": "lost",
+      "seconds": 34.8,
+      "turns": 69
+    },
+    {
+      "stage": "dau-lang",
+      "outcome": "lost",
+      "seconds": 36,
+      "turns": 71
+    }
+  ],
+  "fullPath": [
+    {
+      "id": "ngo-tre",
+      "seconds": 25.8,
+      "food": 6,
+      "coins": 12
+    },
+    {
+      "id": "san-phoi-giu-co",
+      "seconds": 53.4,
+      "food": 10,
+      "coins": 20
+    },
+    {
+      "id": "bo-muong",
+      "seconds": 33.3,
+      "food": 14,
+      "coins": 34
+    },
+    {
+      "id": "ben-nuoc",
+      "seconds": 28.8,
+      "food": 19,
+      "coins": 54
+    },
+    {
+      "id": "dau-lang",
+      "seconds": 26.4,
+      "food": 23,
+      "coins": 99
+    }
+  ],
+  "holdWinBeforeElimination": {
+    "seconds": 37.5,
+    "enemySurvivors": 1
+  },
+  "holdDraw90": {
+    "seconds": 90,
+    "stakeStates": [
+      {
+        "cell": 10,
+        "owner": null,
+        "contested": true
+      },
+      {
+        "cell": 12,
+        "owner": null,
+        "contested": true
+      },
+      {
+        "cell": 14,
+        "owner": null,
+        "contested": true
+      }
+    ]
+  },
+  "bossTypes": [
+    "hit",
+    "windup",
+    "move",
+    "splash",
+    "windup",
+    "splash",
+    "hit",
+    "windup",
+    "splash"
+  ],
+  "checks": "3 regions, all 5 stages and 3 RAF speeds exact against pure sim; hold with enemy alive, formation loss, hold-timeout tie, boss telegraph and real splash; paid/denied start, retreat/stay/back, inventory+team+loot and duplicate claim/replay checks"
+}

@@ -1,0 +1,600 @@
+{
+  "id": "milo",
+  "variant": "v2",
+  "version": "yard-motion-v001",
+  "rosterRevision": "dog-roster-v003",
+  "skillRevision": "3f3cee99e46f96305309af70afe5198fdc504ee0",
+  "skills": [
+    "od-dog-design",
+    "od-animation",
+    "od-asset-qa"
+  ],
+  "source": "New ImageGen raster art conditioned directly on private-lock approved v2 sprite; original owner portrait not embedded or used for these outputs.",
+  "layerOrder": [
+    "yard contact shadow (renderer)",
+    "dog"
+  ],
+  "qa": {
+    "exactDecodedPixels": true,
+    "physicalAndroid": "NOT RUN",
+    "productionGodot": "NOT RUN",
+    "biomechanicalGroundContactInWorld": "NOT RUN"
+  },
+  "clips": {
+    "run": {
+      "file": "run.webp",
+      "cell": [
+        128,
+        128
+      ],
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "durationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "pivot": [
+        64,
+        115
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "phase": "extended_a",
+          "ms": 100,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            36,
+            13,
+            92,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            86,
+            25,
+            232,
+            292
+          ]
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "phase": "gather_a",
+          "ms": 100,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            37,
+            14,
+            91,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            403,
+            27,
+            545,
+            292
+          ]
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "phase": "extended_b",
+          "ms": 100,
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            37,
+            12,
+            91,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            716,
+            28,
+            858,
+            297
+          ]
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "phase": "gather_b",
+          "ms": 100,
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            37,
+            14,
+            91,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            1032,
+            18,
+            1172,
+            282
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "phase": "extended_a",
+          "ms": 100,
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            10,
+            37,
+            118,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            16,
+            364,
+            297,
+            569
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "phase": "gather_a",
+          "ms": 100,
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            11,
+            37,
+            117,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            331,
+            364,
+            607,
+            567
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "phase": "extended_b",
+          "ms": 100,
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            10,
+            38,
+            118,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            642,
+            367,
+            925,
+            567
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "phase": "gather_b",
+          "ms": 100,
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            10,
+            37,
+            118,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            957,
+            361,
+            1238,
+            565
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "phase": "extended_a",
+          "ms": 100,
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            10,
+            41,
+            118,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            18,
+            664,
+            301,
+            857
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "phase": "gather_a",
+          "ms": 100,
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            11,
+            38,
+            117,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            334,
+            663,
+            612,
+            865
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "phase": "extended_b",
+          "ms": 100,
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            11,
+            41,
+            117,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            647,
+            663,
+            925,
+            857
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "phase": "gather_b",
+          "ms": 100,
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            11,
+            40,
+            117,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            960,
+            660,
+            1238,
+            857
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "phase": "extended_a",
+          "ms": 100,
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            37,
+            17,
+            90,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            92,
+            968,
+            230,
+            1224
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "phase": "gather_a",
+          "ms": 100,
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            38,
+            19,
+            90,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            403,
+            968,
+            540,
+            1218
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "phase": "extended_b",
+          "ms": 100,
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            37,
+            16,
+            90,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            713,
+            966,
+            851,
+            1224
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "phase": "gather_b",
+          "ms": 100,
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            37,
+            30,
+            91,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            1029,
+            963,
+            1170,
+            1185
+          ]
+        }
+      ],
+      "sha256": "d253835f92f2e8b47040e2251820d9c219cd79e2a3cbe9ca0c5c57a68882cf37"
+    },
+    "sleep": {
+      "file": "sleep.webp",
+      "cell": [
+        128,
+        128
+      ],
+      "columns": 2,
+      "rows": 1,
+      "directions": [
+        "right"
+      ],
+      "durationsMs": [
+        620,
+        780
+      ],
+      "pivot": [
+        64,
+        115
+      ],
+      "loop": true,
+      "frames": [
+        {
+          "direction": "right",
+          "index": 0,
+          "phase": "exhale",
+          "ms": 620,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            21,
+            64,
+            106,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            102,
+            248,
+            571,
+            528
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "phase": "inhale",
+          "ms": 780,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            115
+          ],
+          "ink": [
+            21,
+            64,
+            107,
+            115
+          ],
+          "event": null,
+          "sourceBounds": [
+            692,
+            245,
+            1165,
+            527
+          ]
+        }
+      ],
+      "sha256": "a9e2223dfdb5f63ce619c200ba329ca2d2d4087c00bf4b3138b176487ef95168"
+    }
+  }
+}
