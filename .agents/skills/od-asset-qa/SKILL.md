@@ -24,3 +24,6 @@ Ghi riêng bằng chứng về luồng bấm, vòng lặp chuyển động, ngu�
 ## Bàn giao
 
 Biên bản từng tiêu chí gồm kết quả, minh chứng, cách tái hiện, lỗi và đề xuất sửa. Ghi riêng duyệt mỹ thuật. Gắn ID và phiên bản nếu có mẫu. Nêu phần đã quan sát, phần chưa kiểm chứng và quyết định còn mở.
+
+### Bước từng khung trong gallery
+Tách phép thử **chỉ số pose** khỏi phép thử **thời gian và sự kiện**. Khi dừng, mỗi lần bấm bước đơn phải chuyển từ index i sang đúng (i + 1) modulo số khung ở từng clip, kể cả khi mỗi clip có số khung hoặc thời lượng khác nhau. Kiểm tra đủ mỗi index đúng một lần trước khi về index đầu theo cả bốn hướng; tuyệt đối không coi việc cộng một số mili giây cố định là đã bước đúng một khung. Sau đó chạy theo thời lượng thật, kiểm tra pose nào phát sự kiện, đồng thời đối chiếu chân trụ ở pose chuẩn bị/giữ/hồi theo skill od-animation. Ghi riêng bằng chứng cho hai phép thử này.
