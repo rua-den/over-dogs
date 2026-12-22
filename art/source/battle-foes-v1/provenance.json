@@ -1,0 +1,32 @@
+{
+  "rat": {
+    "sourceSha256": "0a0f85a5f25264c9a0fe4f82ac38b3511d3f2989a526e716c31ab433be04e534",
+    "master": "rat.webp",
+    "masterSha256": "3822593250849680f0623109009a4c2f570cfc6407b679f54bd07168a7dbca89"
+  },
+  "beetle": {
+    "sourceSha256": "5cdb866e1f0e0429440461505e6eca72fde6fd70ce9bb56dbe19cc6e32a08208",
+    "master": "beetle.webp",
+    "masterSha256": "4953a937664cc48d2ae82979e287f975c7fa33f880c5ea8d216554c6f63da495"
+  },
+  "crow": {
+    "sourceSha256": "b0b2bc938caf2e8cddef3a5883f10871937747846738e520d110a92dd0043dde",
+    "master": "crow.webp",
+    "masterSha256": "477deb7cc8c80a5e315f620614d041201ef25a696f0edfaffc74591f08ad67f3"
+  },
+  "wisp": {
+    "sourceSha256": "a897f77dd3c9c30936c6394a37237aff7410142ab93a6ca498bfeac61c63a2c5",
+    "master": "wisp.webp",
+    "masterSha256": "34a543175e9c165dca7d118d4f8319763eef84a203d37bdf0cee8a8b679187ee"
+  },
+  "bog-toad": {
+    "sourceSha256": "7d0d6125a5be986251485fa26a4c5f46153f0eae547de9e6bbb034c00b54c1a3",
+    "master": "bog-toad.webp",
+    "masterSha256": "3e9a5cfa88473e20100c1e0cef363d18d9e3575f3f255c0d776ab8dae06b624f"
+  },
+  "root-guardian": {
+    "sourceSha256": "9b861e012a2642689f14517f36dcc0ed5e6e8ce884964fc478798a5ff65e9b87",
+    "master": "root-guardian.webp",
+    "masterSha256": "7a871bea3b681e8697910e1d648f4a3041567f8911fc04fe2a8319a21c7aea5f"
+  }
+}

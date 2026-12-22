@@ -1,0 +1,762 @@
+{
+  "version": 1,
+  "referenceCommit": "7c5224f5e38b68718973f3d2de20f9e6dea75289",
+  "sourceTree": "1e612bcd3de3975cf87b631373799c5100d86a13",
+  "tools": [
+    "ChatGPT ImageGen built-in (transparent-alpha, reference-guided)",
+    "source raster registration, indexed-color packing; no procedural pose generation"
+  ],
+  "runtimeAtlas": "<id>.png",
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    119
+  ],
+  "rows": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "poseDurationMs": [
+    1180,
+    150
+  ],
+  "rearOnlyRecommendedMs": [
+    640,
+    420
+  ],
+  "layer": "isolated full-color dog body; no gear overlays; Vàng's canonical collar/tag included",
+  "eventTrack": [],
+  "assets": {
+    "vang-battle": {
+      "reference": "prototypes/p0a5-04/art/generated-dogs/portraits/vang.webp",
+      "sourceReferenceNote": "Derived from first cell in prototypes/p0a5-03/dogs.png. Juvenile only.",
+      "prompt": "Game sprite animation asset, actual production RGBA transparent SPRITE SHEET. Style and identity strictly match given reference: a juvenile Vietnamese village puppy named Vàng, cute compact golden yellow body, slightly oversized puppy head, upright pointed ears, tiny short legs, curved fluffy pale-tipped tail, red collar and small gold tag. Remove the decorative punctuation rays above the head. No marks or effects. Render ONE single image in an exact 2-column by 4-row regular grid, eight distinct hand-authored full-body hand-pixeled dog sprites professionally made for a cozy Vietnamese handheld game, near-orthographic stable in-place idle. Row 1 faces directly FORWARD toward viewer, row 2 exact LEFT profile, row 3 exact RIGHT profile, row 4 directly BACK away from viewer. Maintain same proportions, scale, same pose and paw ground line in every cell. Each ROW contains two consecutive idle poses: left column relaxed inhale with mouth gently open or alert, right column breathing out, distinct small eye blink, slight ear swivel and visible subtle tail wag/lower. Feet stay planted at precisely same position. For back view show the actual tail's small side movement with body unchanged. Strong silhouettes and sparse pixel clusters, clear hint of face at 48px; balanced light from upper left, no ground shadow. Keep each full dog entirely INSIDE its own cell with generous blank padding, even column/row spacing. Make the canvas portrait 1:2 so each cell is square. No collage, text, lettering, numbers, outlines of cells, background, symbols, duplicate limbs, frame decorations or accessories absent from reference. No noise in transparent space. Consistent calm natural movement ONLY.",
+      "additionalPrompt": null,
+      "generationRegistration": [
+        {
+          "r": 0,
+          "c": 0,
+          "sourceBounds": [
+            141,
+            97,
+            315,
+            396
+          ],
+          "sourcePawBandCentroidX": 227.09269112293475,
+          "scale": 0.29333333333333333,
+          "origin": 64.38615596150068,
+          "ground": 119
+        },
+        {
+          "r": 0,
+          "c": 1,
+          "sourceBounds": [
+            572,
+            112,
+            757,
+            396
+          ],
+          "sourcePawBandCentroidX": 665.8164407778432,
+          "scale": 0.29333333333333333,
+          "origin": 64.38615596150068,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 0,
+          "sourceBounds": [
+            77,
+            524,
+            376,
+            821
+          ],
+          "sourcePawBandCentroidX": 231.4474302113227,
+          "scale": 0.29333333333333333,
+          "origin": 65.45124619532133,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "sourceBounds": [
+            508,
+            524,
+            803,
+            821
+          ],
+          "sourcePawBandCentroidX": 661.074170801776,
+          "scale": 0.29333333333333333,
+          "origin": 65.45124619532133,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 0,
+          "sourceBounds": [
+            81,
+            958,
+            375,
+            1250
+          ],
+          "sourcePawBandCentroidX": 214.48236808236808,
+          "scale": 0.2983050847457627,
+          "origin": 60.78072070706478,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 1,
+          "sourceBounds": [
+            521,
+            965,
+            816,
+            1250
+          ],
+          "sourcePawBandCentroidX": 659.9338275672708,
+          "scale": 0.2983050847457627,
+          "origin": 60.78072070706478,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 0,
+          "sourceBounds": [
+            138,
+            1398,
+            309,
+            1707
+          ],
+          "sourcePawBandCentroidX": 222.83970123527723,
+          "scale": 0.2838709677419355,
+          "origin": 64.0872072072072,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 1,
+          "sourceBounds": [
+            569,
+            1413,
+            753,
+            1707
+          ],
+          "sourcePawBandCentroidX": 661.3072072072072,
+          "scale": 0.2838709677419355,
+          "origin": 64.0872072072072,
+          "ground": 119
+        }
+      ],
+      "notes": null
+    },
+    "beagle": {
+      "reference": "prototypes/p0a5-04/art/roster-v003/atlas/lab/beagle.png",
+      "sourceReferenceNote": null,
+      "prompt": "Game sprite animation asset, actual production RGBA transparent SPRITE SHEET. Style and identity strictly match given reference: an adult Beagle with its reference tricolor black saddle, tawny floppy ears, white muzzle blaze, white-tipped upright tail and white legs; exactly this dog. Render ONE single image in an exact 2-column by 4-row regular grid, eight distinct hand-authored full-body hand-pixeled dog sprites professionally made for a cozy Vietnamese handheld game, near-orthographic stable in-place idle. Row 1 faces directly FORWARD toward viewer, row 2 exact LEFT profile, row 3 exact RIGHT profile, row 4 directly BACK away from viewer. Maintain same proportions, scale, same pose and paw ground line in every cell. Each ROW contains two consecutive idle poses: left column relaxed inhale with mouth gently open or alert, right column breathing out, distinct small eye blink, slight ear swivel and visible subtle tail wag/lower. Feet stay planted at precisely same position. For back view show the actual tail's small side movement with body unchanged. Strong silhouettes and sparse pixel clusters, clear hint of face at 48px; balanced light from upper left, no ground shadow. Keep each full dog entirely INSIDE its own cell with generous blank padding, even column/row spacing. Make the canvas portrait 1:2 so each cell is square. No collage, text, lettering, numbers, outlines of cells, background, symbols, duplicate limbs, frame decorations or accessories absent from reference. No noise in transparent space. Consistent calm natural movement ONLY.",
+      "additionalPrompt": null,
+      "generationRegistration": [
+        {
+          "r": 0,
+          "c": 0,
+          "sourceBounds": [
+            141,
+            85,
+            306,
+            399
+          ],
+          "sourcePawBandCentroidX": 224.14824016563148,
+          "scale": 0.3333333333333333,
+          "origin": 64.2160800552105,
+          "ground": 119
+        },
+        {
+          "r": 0,
+          "c": 1,
+          "sourceBounds": [
+            586,
+            110,
+            749,
+            398
+          ],
+          "sourcePawBandCentroidX": 667.8466898954704,
+          "scale": 0.3333333333333333,
+          "origin": 64.2160800552105,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 0,
+          "sourceBounds": [
+            63,
+            537,
+            360,
+            806
+          ],
+          "sourcePawBandCentroidX": 226.10528596187174,
+          "scale": 0.3523489932885906,
+          "origin": 68.99194951387504,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "sourceBounds": [
+            506,
+            563,
+            803,
+            806
+          ],
+          "sourcePawBandCentroidX": 668.2299703264094,
+          "scale": 0.3523489932885906,
+          "origin": 68.99194951387504,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 0,
+          "sourceBounds": [
+            80,
+            978,
+            378,
+            1247
+          ],
+          "sourcePawBandCentroidX": 210.98866974402014,
+          "scale": 0.3511705685618729,
+          "origin": 57.67495091345189,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 1,
+          "sourceBounds": [
+            529,
+            1005,
+            822,
+            1247
+          ],
+          "sourcePawBandCentroidX": 655.4966346153847,
+          "scale": 0.3511705685618729,
+          "origin": 57.67495091345189,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 0,
+          "sourceBounds": [
+            144,
+            1407,
+            301,
+            1726
+          ],
+          "sourcePawBandCentroidX": 222.85502727981293,
+          "scale": 0.328125,
+          "origin": 64.50173204615882,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 1,
+          "sourceBounds": [
+            585,
+            1412,
+            744,
+            1726
+          ],
+          "sourcePawBandCentroidX": 666.2031490015361,
+          "scale": 0.328125,
+          "origin": 64.50173204615882,
+          "ground": 119
+        }
+      ],
+      "notes": null
+    },
+    "cardigan": {
+      "reference": "prototypes/p0a5-04/art/roster-v003/atlas/lab/cardigan.png",
+      "sourceReferenceNote": null,
+      "prompt": "Game sprite animation asset, actual production RGBA transparent SPRITE SHEET. Style and identity strictly match given reference: a BLUE MERLE adult Cardigan Corgi, charcoal and cool blue-gray marbling, giant upright ears, white blaze and chest, long bushy white-tipped tail on short-legged long body, not a brindle Milo. Render ONE single image in an exact 2-column by 4-row regular grid, eight distinct hand-authored full-body hand-pixeled dog sprites professionally made for a cozy Vietnamese handheld game, near-orthographic stable in-place idle. Row 1 faces directly FORWARD toward viewer, row 2 exact LEFT profile, row 3 exact RIGHT profile, row 4 directly BACK away from viewer. Maintain same proportions, scale, same pose and paw ground line in every cell. Each ROW contains two consecutive idle poses: left column relaxed inhale with mouth gently open or alert, right column breathing out, distinct small eye blink, slight ear swivel and visible subtle tail wag/lower. Feet stay planted at precisely same position. For back view show the actual tail's small side movement with body unchanged. Strong silhouettes and sparse pixel clusters, clear hint of face at 48px; balanced light from upper left, no ground shadow. Keep each full dog entirely INSIDE its own cell with generous blank padding, even column/row spacing. Make the canvas portrait 1:2 so each cell is square. No collage, text, lettering, numbers, outlines of cells, background, symbols, duplicate limbs, frame decorations or accessories absent from reference. No noise in transparent space. Consistent calm natural movement ONLY.",
+      "additionalPrompt": null,
+      "generationRegistration": [
+        {
+          "r": 0,
+          "c": 0,
+          "sourceBounds": [
+            131,
+            111,
+            340,
+            379
+          ],
+          "sourcePawBandCentroidX": 221.79178338001867,
+          "scale": 0.3940520446096654,
+          "origin": 62.187966941919264,
+          "ground": 119
+        },
+        {
+          "r": 0,
+          "c": 1,
+          "sourceBounds": [
+            560,
+            131,
+            767,
+            379
+          ],
+          "sourcePawBandCentroidX": 669.011294117647,
+          "scale": 0.3940520446096654,
+          "origin": 62.187966941919264,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 0,
+          "sourceBounds": [
+            71,
+            526,
+            400,
+            781
+          ],
+          "sourcePawBandCentroidX": 245.29151426481346,
+          "scale": 0.3212121212121212,
+          "origin": 71.21199733555105,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "sourceBounds": [
+            501,
+            530,
+            827,
+            779
+          ],
+          "sourcePawBandCentroidX": 700.6133748055987,
+          "scale": 0.3212121212121212,
+          "origin": 71.21199733555105,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 0,
+          "sourceBounds": [
+            60,
+            943,
+            384,
+            1205
+          ],
+          "sourcePawBandCentroidX": 197.1265229615745,
+          "scale": 0.3261538461538461,
+          "origin": 54.56672173799457,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 1,
+          "sourceBounds": [
+            497,
+            951,
+            819,
+            1204
+          ],
+          "sourcePawBandCentroidX": 624.027902790279,
+          "scale": 0.3261538461538461,
+          "origin": 54.56672173799457,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 0,
+          "sourceBounds": [
+            145,
+            1378,
+            307,
+            1684
+          ],
+          "sourcePawBandCentroidX": 221.19120553359684,
+          "scale": 0.34527687296416937,
+          "origin": 62.65367117551356,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 1,
+          "sourceBounds": [
+            565,
+            1387,
+            749,
+            1688
+          ],
+          "sourcePawBandCentroidX": 653.1007268951195,
+          "scale": 0.34527687296416937,
+          "origin": 62.65367117551356,
+          "ground": 119
+        }
+      ],
+      "notes": "Blue merle generic Cardigan (NOT Milo). Additional stance registration excludes the moving low tail."
+    },
+    "chihuahua": {
+      "reference": "prototypes/p0a5-04/art/roster-v003/atlas/lab/chihuahua.png",
+      "sourceReferenceNote": null,
+      "prompt": "Game sprite animation asset, actual production RGBA transparent SPRITE SHEET. Style and identity strictly match given reference: a tiny fine-boned chocolate-brown Chihuahua with tan points and pink upright ears. Render ONE single image in an exact 2-column by 4-row regular grid, eight distinct hand-authored full-body hand-pixeled dog sprites professionally made for a cozy Vietnamese handheld game, near-orthographic stable in-place idle. Row 1 faces directly FORWARD toward viewer, row 2 exact LEFT profile, row 3 exact RIGHT profile, row 4 directly BACK away from viewer. Maintain same proportions, scale, same pose and paw ground line in every cell. Each ROW contains two consecutive idle poses: left column relaxed inhale with mouth gently open or alert, right column breathing out, distinct small eye blink, slight ear swivel and visible subtle tail wag/lower. Feet stay planted at precisely same position. For back view show the actual tail's small side movement with body unchanged. Strong silhouettes and sparse pixel clusters, clear hint of face at 48px; balanced light from upper left, no ground shadow. Keep each full dog entirely INSIDE its own cell with generous blank padding, even column/row spacing. Make the canvas portrait 1:2 so each cell is square. No collage, text, lettering, numbers, outlines of cells, background, symbols, duplicate limbs, frame decorations or accessories absent from reference. No noise in transparent space. Consistent calm natural movement ONLY.",
+      "additionalPrompt": null,
+      "generationRegistration": [
+        {
+          "r": 0,
+          "c": 0,
+          "sourceBounds": [
+            131,
+            87,
+            311,
+            385
+          ],
+          "sourcePawBandCentroidX": 231.09631985461155,
+          "scale": 0.2909698996655518,
+          "origin": 66.89080038484444,
+          "ground": 119
+        },
+        {
+          "r": 0,
+          "c": 1,
+          "sourceBounds": [
+            573,
+            100,
+            756,
+            385
+          ],
+          "sourcePawBandCentroidX": 674.4350495984884,
+          "scale": 0.2909698996655518,
+          "origin": 66.89080038484444,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 0,
+          "sourceBounds": [
+            70,
+            511,
+            332,
+            804
+          ],
+          "sourcePawBandCentroidX": 229.17292069632495,
+          "scale": 0.29591836734693877,
+          "origin": 72.9291799089977,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "sourceBounds": [
+            507,
+            522,
+            771,
+            804
+          ],
+          "sourcePawBandCentroidX": 670.1760193782802,
+          "scale": 0.29591836734693877,
+          "origin": 72.9291799089977,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 0,
+          "sourceBounds": [
+            109,
+            956,
+            369,
+            1248
+          ],
+          "sourcePawBandCentroidX": 205.1480910142692,
+          "scale": 0.29692832764505117,
+          "origin": 54.442483262334214,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 1,
+          "sourceBounds": [
+            552,
+            966,
+            814,
+            1249
+          ],
+          "sourcePawBandCentroidX": 651.4759916492693,
+          "scale": 0.29692832764505117,
+          "origin": 54.442483262334214,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 0,
+          "sourceBounds": [
+            135,
+            1409,
+            305,
+            1699
+          ],
+          "sourcePawBandCentroidX": 220.3017718715393,
+          "scale": 0.29896907216494845,
+          "origin": 64.23815150989344,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 1,
+          "sourceBounds": [
+            576,
+            1419,
+            751,
+            1700
+          ],
+          "sourcePawBandCentroidX": 664.2965757399884,
+          "scale": 0.29896907216494845,
+          "origin": 64.23815150989344,
+          "ground": 119
+        }
+      ],
+      "notes": null
+    },
+    "dalmatian": {
+      "reference": "prototypes/p0a5-04/art/roster-v003/dalmatian-v2.webp",
+      "sourceReferenceNote": null,
+      "prompt": "Game sprite animation asset, actual production RGBA transparent SPRITE SHEET. Style and identity strictly match given reference: a sleek black-spotted ivory Dalmatian with long tail and correct spot pattern, dark floppy ears. Render ONE single image in an exact 2-column by 4-row regular grid, eight distinct hand-authored full-body hand-pixeled dog sprites professionally made for a cozy Vietnamese handheld game, near-orthographic stable in-place idle. Row 1 faces directly FORWARD toward viewer, row 2 exact LEFT profile, row 3 exact RIGHT profile, row 4 directly BACK away from viewer. Maintain same proportions, scale, same pose and paw ground line in every cell. Each ROW contains two consecutive idle poses: left column relaxed inhale with mouth gently open or alert, right column breathing out, distinct small eye blink, slight ear swivel and visible subtle tail wag/lower. Feet stay planted at precisely same position. For back view show the actual tail's small side movement with body unchanged. Strong silhouettes and sparse pixel clusters, clear hint of face at 48px; balanced light from upper left, no ground shadow. Keep each full dog entirely INSIDE its own cell with generous blank padding, even column/row spacing. Make the canvas portrait 1:2 so each cell is square. No collage, text, lettering, numbers, outlines of cells, background, symbols, duplicate limbs, frame decorations or accessories absent from reference. No noise in transparent space. Consistent calm natural movement ONLY.",
+      "additionalPrompt": null,
+      "generationRegistration": [
+        {
+          "r": 0,
+          "c": 0,
+          "sourceBounds": [
+            110,
+            83,
+            298,
+            390
+          ],
+          "sourcePawBandCentroidX": 226.2050993625797,
+          "scale": 0.36363636363636365,
+          "origin": 72.2457736438319,
+          "ground": 119
+        },
+        {
+          "r": 0,
+          "c": 1,
+          "sourceBounds": [
+            551,
+            84,
+            744,
+            390
+          ],
+          "sourcePawBandCentroidX": 670.1758775205377,
+          "scale": 0.36363636363636365,
+          "origin": 72.2457736438319,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 0,
+          "sourceBounds": [
+            51,
+            523,
+            397,
+            818
+          ],
+          "sourcePawBandCentroidX": 216.3232502965599,
+          "scale": 0.3227665706051873,
+          "origin": 61.559203790590175,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "sourceBounds": [
+            494,
+            526,
+            838,
+            818
+          ],
+          "sourcePawBandCentroidX": 659.5525303344185,
+          "scale": 0.3227665706051873,
+          "origin": 61.559203790590175,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 0,
+          "sourceBounds": [
+            47,
+            964,
+            397,
+            1259
+          ],
+          "sourcePawBandCentroidX": 226.27785381877908,
+          "scale": 0.3190883190883191,
+          "origin": 65.31185572599419,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 1,
+          "sourceBounds": [
+            494,
+            968,
+            840,
+            1259
+          ],
+          "sourcePawBandCentroidX": 668.9446704637917,
+          "scale": 0.3190883190883191,
+          "origin": 65.31185572599419,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 0,
+          "sourceBounds": [
+            112,
+            1407,
+            294,
+            1717
+          ],
+          "sourcePawBandCentroidX": 225.2673076923077,
+          "scale": 0.36012861736334406,
+          "origin": 71.98302157281857,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 1,
+          "sourceBounds": [
+            577,
+            1407,
+            738,
+            1717
+          ],
+          "sourcePawBandCentroidX": 669.0669728281669,
+          "scale": 0.36012861736334406,
+          "origin": 71.98302157281857,
+          "ground": 119
+        }
+      ],
+      "notes": null
+    },
+    "samoyed": {
+      "reference": "prototypes/p0a5-04/art/roster-v003/samoyed-v2.webp",
+      "sourceReferenceNote": null,
+      "prompt": "Game sprite animation asset, actual production RGBA transparent SPRITE SHEET. Style and identity strictly match given reference: a thick white cream Samoyed with dark eyes and smiling face, fluffy curled tail and shaded white ruff. Render ONE single image in an exact 2-column by 4-row regular grid, eight distinct hand-authored full-body hand-pixeled dog sprites professionally made for a cozy Vietnamese handheld game, near-orthographic stable in-place idle. Row 1 faces directly FORWARD toward viewer, row 2 exact LEFT profile, row 3 exact RIGHT profile, row 4 directly BACK away from viewer. Maintain same proportions, scale, same pose and paw ground line in every cell. Each ROW contains two consecutive idle poses: left column relaxed inhale with mouth gently open or alert, right column breathing out, distinct small eye blink, slight ear swivel and visible subtle tail wag/lower. Feet stay planted at precisely same position. For back view show the actual tail's small side movement with body unchanged. Strong silhouettes and sparse pixel clusters, clear hint of face at 48px; balanced light from upper left, no ground shadow. Keep each full dog entirely INSIDE its own cell with generous blank padding, even column/row spacing. Make the canvas portrait 1:2 so each cell is square. No collage, text, lettering, numbers, outlines of cells, background, symbols, duplicate limbs, frame decorations or accessories absent from reference. No noise in transparent space. Consistent calm natural movement ONLY.",
+      "additionalPrompt": "Study attached approved Samoyed dog. Draw a TRANSPARENT game idle animation sprite sheet with ONLY TWO expressions of the same LEFT-FACING side profile. VERY IMPORTANT: both dogs point their dark noses toward the LEFT BORDER of the canvas and the fluffy curled tail sits on the RIGHT side of each dog's body. We need a true hand-drawn left-side view, unlike this reference of the opposite side; design the unseen near cheek and fur in the same style. Wide horizontal image, two equal square cells side by side. First dog: eyes open, ears alert, neutral friendly smile and small fluffy spitz tail up. Second dog: eyes blink closed, ears swivel very slightly, tail relaxed a hair, subtly breathed out. Identical calm planted supporting feet and consistent scale, clean silhouette, cozy warm pixel clusters, white cream thick fur, no new accessories. Each dog entirely in its cell, ample padding, both face LEFT. Nothing but exactly TWO full body dogs on transparent background, no shadow, no labels.",
+      "generationRegistration": [
+        {
+          "r": 0,
+          "c": 0,
+          "sourceBounds": [
+            126,
+            71,
+            324,
+            407
+          ],
+          "sourcePawBandCentroidX": 226.84801762114537,
+          "scale": 0.3264094955489614,
+          "origin": 64.47175827892389,
+          "ground": 119
+        },
+        {
+          "r": 0,
+          "c": 1,
+          "sourceBounds": [
+            561,
+            76,
+            755,
+            407
+          ],
+          "sourcePawBandCentroidX": 657.0425740151701,
+          "scale": 0.3264094955489614,
+          "origin": 64.47175827892389,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 0,
+          "sourceBounds": [
+            93,
+            74,
+            812,
+            775
+          ],
+          "sourcePawBandCentroidX": 466.3941436606415,
+          "scale": 0.1527777777777778,
+          "origin": 66.43930792700814,
+          "ground": 119
+        },
+        {
+          "r": 1,
+          "c": 1,
+          "sourceBounds": [
+            973,
+            94,
+            1700,
+            775
+          ],
+          "sourcePawBandCentroidX": 1352.4663791585988,
+          "scale": 0.1527777777777778,
+          "origin": 66.43930792700814,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 0,
+          "sourceBounds": [
+            489,
+            953,
+            826,
+            1273
+          ],
+          "sourcePawBandCentroidX": 634.1264546159814,
+          "scale": 0.3254437869822485,
+          "origin": 56.66857844284881,
+          "ground": 119
+        },
+        {
+          "r": 2,
+          "c": 1,
+          "sourceBounds": [
+            52,
+            956,
+            388,
+            1272
+          ],
+          "sourcePawBandCentroidX": 198.8186274509804,
+          "scale": 0.3254437869822485,
+          "origin": 56.66857844284881,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 0,
+          "sourceBounds": [
+            134,
+            1385,
+            317,
+            1728
+          ],
+          "sourcePawBandCentroidX": 223.5428981348637,
+          "scale": 0.31976744186046513,
+          "origin": 62.99606442477727,
+          "ground": 119
+        },
+        {
+          "r": 3,
+          "c": 1,
+          "sourceBounds": [
+            570,
+            1389,
+            755,
+            1729
+          ],
+          "sourcePawBandCentroidX": 659.1779411764705,
+          "scale": 0.31976744186046513,
+          "origin": 62.99606442477727,
+          "ground": 119
+        }
+      ],
+      "notes": "Generated extra true left-facing view; open/closed sequence restored within the original right-facing row."
+    }
+  }
+}

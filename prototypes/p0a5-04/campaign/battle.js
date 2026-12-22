@@ -14,16 +14,16 @@
   const scriptURL=typeof document!=='undefined'&&document.currentScript?.src||null;
   const src=(name,breed,art,health,power,speed,range,pos,pattern='near')=>({name,breed,art,health,power,speed,range,pos,pattern});
   const stages=[
-   {id:'ngo-tre',name:'Ngõ tre',region:'Xóm nhỏ',regionId:'xom-nho',goal:'eliminate',description:'Hạ năm cún giữ ngõ. Hai cún cánh nhanh sẽ tìm mục tiêu ở xa đội hình.',winFood:4,winCoins:12,gearId:'red-collar',costFood:1,foes:[
-     src('Bụi','Chó cỏ','co-vang',100,16,88,1,1),src('Rơm','Chó cỏ','co-vang',112,17,86,1,3),src('Mầm','Beagle','beagle',92,17,116,1,10,'weak'),src('Khoai','Pembroke','pembroke-corgi',85,14,92,2,2),src('Mía','Beagle','beagle',88,17,117,1,14,'weak')]},
-   {id:'san-phoi-giu-co',name:'Giữ sân phơi',region:'Xóm nhỏ',regionId:'xom-nho',goal:'hold',description:'Giữ ≥2/3 cọc trong 20 giây cộng dồn. Trận tối đa 90 giây; hai phe có đồng hồ riêng.',winFood:5,winCoins:18,gearId:'cloth-band',costFood:1,foes:[
-     src('Chum','Beagle','beagle',119,17,102,1,5),src('Lũy','Chó cỏ','co-vang',135,19,83,1,7),src('Măng','Pembroke','pembroke-corgi',96,16,111,2,9),src('Nắng','Golden','golden-retriever',102,15,97,2,2),src('Sương','Chó cỏ','co-vang',125,18,94,1,3)]},
-   {id:'bo-muong',name:'Bờ mương',region:'Bờ mương',regionId:'bo-muong',goal:'eliminate',description:'Hai cún tầm xa núp sau hàng chắn, ưu tiên mục tiêu đang yếu. Dàn hàng thay vì dồn một góc.',winFood:5,winCoins:24,gearId:'soft-paws',costFood:1,foes:[
-     src('Đước','Phú Quốc','phu-quoc',165,23,86,1,6),src('Rái','Husky','siberian-husky',158,22,92,1,8),src('Lục bình','Golden','golden-retriever',115,24,96,3,0,'weak'),src('Sậy','Golden','golden-retriever',116,23,103,3,4,'weak'),src('Mép','Beagle','beagle',111,26,109,1,12,'weak')]},
-   {id:'ben-nuoc',name:'Bến nước',region:'Bờ mương',regionId:'bo-muong',goal:'eliminate',description:'Đội cánh tăng tốc đánh mục tiêu yếu, hàng chắn dày ở giữa. Đổi vị trí và chỉnh trang bị khi thử lại.',winFood:6,winCoins:30,gearId:'guard-band',costFood:1,foes:[
-     src('Rong','Husky','siberian-husky',175,26,96,1,7),src('Cáo','Phú Quốc','phu-quoc',135,28,128,1,10,'weak'),src('Sóc','Border Collie','border-collie',138,27,120,1,14,'weak'),src('Cối','Cardigan','cardigan',160,25,91,2,2),src('Mây mù','Golden','golden-retriever',122,25,104,3,3,'weak')]},
-   {id:'dau-lang',name:'Thủ lĩnh đầu làng',region:'Đầu làng',regionId:'dau-lang',goal:'eliminate',description:'Thủ lĩnh báo hiệu ở lượt hai, rồi cắn lan ở lượt ba. Tách hàng đầu để tránh nhiều cún trúng cùng một đòn.',winFood:10,winCoins:55,gearId:'field-vest',costFood:1,boss:true,foes:[
-     src('Thủ lĩnh','Phú Quốc','phu-quoc',325,38,103,2,7,'boss'),src('Chắc','Husky','siberian-husky',145,26,84,1,11),src('Bền','Chó cỏ','co-vang',145,26,86,1,13),src('Ớt','Border Collie','border-collie',129,23,110,1,1,'weak'),src('Tiêu','Golden','golden-retriever',115,24,100,3,3,'weak')]}
+   {id:'ngo-tre',name:'Ngõ tre',region:'Xóm nhỏ',regionId:'xom-nho',goal:'eliminate',description:'Đẩy lùi lũ chuột, bọ và quạ đang phá ngõ. Hai con chuột đánh cánh nhắm vào cún yếu.',winFood:4,winCoins:12,gearId:'red-collar',costFood:1,foes:[
+     src('Chuột kho','Chuột đồng','rat',100,16,88,1,1),src('Bọ sừng','Bọ cánh cứng','beetle',112,17,86,1,3),src('Chuột rơm','Chuột đồng','rat',92,17,116,1,10,'weak'),src('Quạ xám','Quạ đồng','crow',85,14,92,2,2),src('Chuột nhắt','Chuột đồng','rat',88,17,117,1,14,'weak')]},
+   {id:'san-phoi-giu-co',name:'Giữ sân phơi',region:'Xóm nhỏ',regionId:'xom-nho',goal:'hold',description:'Đừng để bọ và chuột chiếm sân. Giữ ít nhất 2 trong 3 cọc đủ 20 giây cộng dồn; trận tối đa 90 giây.',winFood:5,winCoins:18,gearId:'cloth-band',costFood:1,foes:[
+     src('Bọ vỏ đất','Bọ cánh cứng','beetle',119,17,102,1,5),src('Bọ sừng','Bọ cánh cứng','beetle',135,19,83,1,7),src('Chuột rơm','Chuột đồng','rat',96,16,111,2,9),src('Quạ đen','Quạ đồng','crow',102,15,97,2,2),src('Chuột kho','Chuột đồng','rat',125,18,94,1,3)]},
+   {id:'bo-muong',name:'Bờ mương',region:'Bờ mương',regionId:'bo-muong',goal:'eliminate',description:'Hai con quạ núp sau đám cóc, chực mổ cún yếu. Trải đội hình dọc bờ mương.',winFood:5,winCoins:24,gearId:'soft-paws',costFood:1,foes:[
+     src('Cóc bùn','Cóc đầm','bog-toad',165,23,86,1,6),src('Bọ bờ mương','Bọ cánh cứng','beetle',158,22,92,1,8),src('Quạ nước','Quạ đồng','crow',115,24,96,3,0,'weak'),src('Quạ sậy','Quạ đồng','crow',116,23,103,3,4,'weak'),src('Cóc rêu','Cóc đầm','bog-toad',111,26,109,1,12,'weak')]},
+   {id:'ben-nuoc',name:'Bến nước',region:'Bờ mương',regionId:'bo-muong',goal:'eliminate',description:'Đốm lửa ma lập lòe sau tuyến cóc đầm. Dàn cún bảo vệ hai cánh để che cho bạn yếu.',winFood:6,winCoins:30,gearId:'guard-band',costFood:1,foes:[
+     src('Cóc đá','Cóc đầm','bog-toad',175,26,96,1,7),src('Cóc lau','Cóc đầm','bog-toad',135,28,128,1,10,'weak'),src('Lửa sương','Đốm lửa ma','wisp',138,27,120,1,14,'weak'),src('Bọ bèo','Bọ cánh cứng','beetle',160,25,91,2,2),src('Lửa bến','Đốm lửa ma','wisp',122,25,104,3,3,'weak')]},
+   {id:'dau-lang',name:'Thủ lĩnh đầu làng',region:'Đầu làng',regionId:'dau-lang',goal:'eliminate',description:'Hộ Vệ Đa Cổ nhấc rễ ở lượt hai, quét ngang ở lượt ba. Tách đàn để tránh đòn lan.',winFood:10,winCoins:55,gearId:'field-vest',costFood:1,boss:true,foes:[
+     src('Hộ Vệ Đa Cổ','Mộc linh','root-guardian',325,38,103,2,7,'boss'),src('Cóc rễ','Cóc đầm','bog-toad',145,26,84,1,11),src('Bọ vỏ cây','Bọ cánh cứng','beetle',145,26,86,1,13),src('Lửa lá','Đốm lửa ma','wisp',129,23,110,1,1,'weak'),src('Lửa rêu','Đốm lửa ma','wisp',115,24,100,3,3,'weak')]}
   ];
   const deepFreeze=x=>{for(const v of Object.values(x))if(v&&typeof v==='object')deepFreeze(v);return Object.freeze(x);};deepFreeze(stages);
   const byId=new Map(stages.map(s=>[s.id,s]));
@@ -76,17 +76,17 @@
     if(u.pattern==='weak')reachable.sort((a,b)=>a.hp-b.hp||distance(u.pos,a.pos)-distance(u.pos,b.pos)||a.id-b.id);
     const t=reachable[0]||enemies[0];
     const event=(type,text,target=t?.id??null,damage=0,splash=[])=>({actor:u.id,target,damage,splash,type,text:u.name+' '+text,tick:m.tick});
-    if(u.pattern==='boss'&&reachable.length&&u.acts%3===2){u.windup=true;return event('windup','lấy đà cắn lan!');}
+    if(u.pattern==='boss'&&reachable.length&&u.acts%3===2){u.windup=true;return event('windup','nhấc rễ, sắp quét ngang!');}
     if(reachable.length){
       setDirection(u,t.pos);
       if(u.windup&&u.pattern==='boss'){
         u.windup=false;
         const damage=unitDamage(u.pow,t);
         const splash=enemies.filter(v=>v.id!==t.id&&distance(t.pos,v.pos)===1).map(v=>[v.id,unitDamage(Math.max(1,Math.floor(u.pow*.55)),v)]);
-        return event('splash','cắn lan '+t.name+' −'+damage+(splash.length?' · '+splash.length+' cún lân cận':''),t.id,damage,splash);
+        return event('splash','quét rễ trúng '+t.name+' −'+damage+(splash.length?' · '+splash.length+' cún lân cận':''),t.id,damage,splash);
       }
       const special=u.acts%3===0, damage=unitDamage(u.pow+(special?Math.floor(u.pow*.30):0),t);
-      return event('hit',(special?'tung chiêu':u.range>=2?'sủa':'cắn')+' '+t.name+' −'+damage,t.id,damage);
+      return event('hit',(special?'tung chiêu':u.foe?({rat:'vồ',beetle:'húc',crow:'mổ','bog-toad':'phóng lưỡi trúng',wisp:'phóng lửa về phía','root-guardian':'quật rễ trúng'}[u.art]||'đánh'):u.range>=2?'sủa':'cắn')+' '+t.name+' −'+damage,t.id,damage);
     }
     if(u.stake!==null){
       const stake=m.stakes.find(s=>s.cell===u.stake);
@@ -152,7 +152,7 @@
   const button=(text,action,click,klass='')=>el('button',{type:'button',class:'od-b-btn '+klass,text,action,click});
   // One approved portrait per adult; derive only a horizontal facing transform, never substitute a breed.
   const locks={'co-vang':'co-vang-v2','border-collie':'border-collie-v2','golden-retriever':'golden-retriever-v1','siberian-husky':'siberian-husky-v2','pembroke-corgi':'pembroke-corgi-v1','beagle':'beagle-v2','cardigan':'cardigan-v2','phu-quoc':'phu-quoc-v3','milo':'milo-v2','dachshund':'dachshund-v2','pug':'pug-v2'};
-  const dogSrc=(u,face,base)=>u.art==='vang-battle'?new URL('../battle/assets/dog-vang.png',scriptURL).href:new URL('../art/roster-v003/'+locks[u.art]+'.webp',scriptURL).href;
+  const dogSrc=(u,face,base)=>u.foe?new URL('../battle/assets/unknown-foe.svg',scriptURL).href:u.art==='vang-battle'?new URL('../battle/assets/dog-vang.png',scriptURL).href:new URL('../art/roster-v003/'+locks[u.art]+'.webp',scriptURL).href;
   const image=(u,face='down',base)=>el('img',{class:'od-b-dog',alt:'',draggable:'false',src:dogSrc(u,face,base)});
   function meter(kind,fill){
     const i=el('i');i.style.width=Math.min(100,Math.max(0,fill))+'%';
@@ -181,7 +181,8 @@
     let tokenRefs=new Map(), panel=null, score=null, log=null, eventText=null, currentClock=null, controls=null;
     const wrap=el('section',{class:'od-b-wrap od-mvp-battle','aria-label':stage.name,'data-stage':stage.id});
     host.replaceChildren(wrap);
-    const destroy=()=>{destroyed=true;cancelAnimationFrame(id);if(wrap.parentNode===host)wrap.remove();};
+    const idle=globalThis.ODBattleIdle?.create();
+    const destroy=()=>{destroyed=true;cancelAnimationFrame(id);idle?.destroy();if(wrap.parentNode===host)wrap.remove();};
     const back=(retreated=false)=>{destroy();if(retreated)options.onRetreat?.({stageId:stage.id,rounds:match.tick,formation:[...form]});options.onBack?.({stageId:stage.id,started,retreated});};
     const changed=()=>options.onFormationChange?.([...form]);
     function choice(cell){
@@ -197,7 +198,7 @@
     }
     function board(m,setupMode){
       const mat=el('div',{class:'od-b-board','aria-label':'Bàn 5 cột × 6 hàng'});
-      tokenRefs=new Map();stakeRefs=[];
+      tokenRefs=new Map();stakeRefs=[];idle?.clear();
       for(let cell=0;cell<COLS*ROWS;cell++){
         const n=cell>=15?' home':' away';
         const unit=m.units.find(u=>u.pos===cell);
@@ -218,7 +219,7 @@
         if(u.hp<=0) continue;
         const token=renderToken(u,setupMode,m.logs.at(-1),selected,imageBase);
         token.style.gridArea=(PY(u.pos)+1)+' / '+(PX(u.pos)+1);
-        tokenRefs.set(u.id,token);mat.append(token);
+        tokenRefs.set(u.id,token);mat.append(token);idle?.add(token,u);
       }
       return el('div',{class:'od-b-scene'},[mat]);
     }
@@ -227,7 +228,7 @@
         el('h1',{text:stage.name}),el('small',{text:setupMode?stage.region:'ATB · TỰ ĐỘNG'})
       ]);
       const go=button(setupMode?'Bản đồ':'Rút lui',setupMode?'back':'retreat',setupMode?()=>back():retreat,'od-b-back');
-      score=el('strong',{class:'od-b-score',text:'5 : 5','aria-label':'Số cún còn lại'});
+      score=el('strong',{class:'od-b-score',text:'5 : 5','aria-label':'Cún và quái còn trên sân'});
       const tools=el('div',{class:'od-b-headtools'},[score]);
       if(audio){const volume=el('button',{class:'od-sound',type:'button','data-od-sound':'','aria-label':'Âm thanh'});tools.prepend(volume);}
       return el('header',{class:'od-b-top'},[go,title,tools]);
@@ -253,8 +254,8 @@
       const selectedDog=selected===null?null:m.units[selected];
       const text=selectedDog
         ? selectedDog.name+' · '+selectedDog.breed+' · '+(selectedDog.range===1?'Cận chiến':'Tầm xa')+'. Chạm ô trống hoặc đồng đội.'
-        :stage.goal==='hold'?'Chọn cún, đổi ô. Tách hai cánh để giữ 2/3 cọc.':'Chọn cún rồi chạm ô để đổi chỗ. Hạ hết đội kia.';
-      wrap.dataset.mode='setup';
+        :stage.goal==='hold'?'Chọn cún, đổi ô. Tách hai cánh để giữ 2/3 cọc.':'Chọn cún rồi chạm ô để đổi chỗ. Đẩy lùi hết quái trên sân.';
+      wrap.dataset.mode='setup';idle?.pause(false);
       wrap.replaceChildren(head(true),board(m,true),el('section',{class:'od-b-dock'},[
         portraits(m,true),el('p',{class:'od-b-instruction',text}),
         el('div',{class:'od-b-actions'},[
@@ -267,7 +268,7 @@
     }
     function retreat(){
       if(!match||match.outcome) return;
-      const before=pause;pause=true;
+      const before=pause;pause=true;idle?.pause(true);
       const box=el('div',{class:'od-b-confirm',role:'dialog','aria-modal':'true','aria-label':'Rời trận?'},[
         el('h2',{text:'Rời trận?'}),el('p',{text:options.retreatMessage||'Giữ đội hình. Phần cơm dùng để xuất phát không hoàn lại.'}),
         button('Ở lại','stay',()=>{box.remove();pause=before;updateControls('retreat');}),
@@ -276,6 +277,7 @@
       wrap.append(box);box.querySelector('button').focus();
     }
     function updateControls(focusAction){
+      idle?.pause(pause);
       const rateButtons=[1,2,4].map(n=>{
         const b=button('×'+n,'speed'+n,()=>{speed=n;updateControls('speed'+n);},speed===n?'current':'');
         b.setAttribute('aria-pressed',String(speed===n));return b;
@@ -298,7 +300,9 @@
       audio?.paint();audio?.cue('start');lastSoundTick=-1;
       updateControls();id=requestAnimationFrame(frame);
     }
-    function refresh(){
+    function refresh(beforeTick){
+      const acting=new Map();
+      for(let i=match.logs.length-1;i>=0 && match.logs[i].tick>beforeTick;i--){const event=match.logs[i];if(!acting.has(event.actor))acting.set(event.actor,event.target);}
       const lastEvent=match.logs.at(-1);
       score.textContent=match.units.filter(u=>!u.foe&&u.hp>0).length+' : '+match.units.filter(u=>u.foe&&u.hp>0).length;
       for(const u of match.units){
@@ -311,6 +315,7 @@
         const bars=token.querySelector('.od-b-bars');
         bars.replaceChildren(meter(u.hp/u.max<=.3?'hp low':'hp',u.hp/u.max*100),meter('atb',u.atb/10));
       }
+      idle?.sync(match.units,acting);
       panel.firstChild.replaceWith(portraits(match,false));
       const sec=ms=>(ms/1000).toFixed(1).replace('.',',');
       currentClock.textContent=sec(match.tick*TICK_MS)+(holdStatus?' / 90s':' giây');
@@ -332,11 +337,11 @@
         fraction+=delta*speed;
         let before=match.tick;
         while(fraction>=TICK_MS&&!match.outcome){step(match);fraction-=TICK_MS;}
-        if(before!==match.tick)refresh();
+        if(before!==match.tick)refresh(before);
         if(match.outcome){
           endDelay+=delta;
           if(endDelay>=450){
-            didEnd=true;
+            didEnd=true;idle?.pause(true);
             const data=resultData(match,form);
             if(options.onResult)options.onResult(data);
             else {

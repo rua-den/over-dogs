@@ -24,6 +24,15 @@ function open(query=''){
 }
 function has(page,text){A.ok(page.html().includes(text),text)}
 let p=open();has(p,'Một người bạn nhỏ');A.equal(m.size,0);p.click('adopt');p.click('feed:0');p.click('map');p.click('stage');p.click('battle');
+const baseForm=[22,16,18,25,29],changedForm=[15,16,18,25,29],campaignForm=[20,16,18,25,29];
+A.equal(p.classic().formation,null);
+p.classic().onFormationChange(changedForm);
+A.equal(p.key().rice,0);A.equal(p.key().campaign.activeRun,null);
+p=open();p.click('map');has(p,'đẩy lùi 5 quái phá sân');p.click('stage');p.click('battle');
+A.deepEqual([...p.classic().formation],changedForm);
+const validLayout=m.get(K);const broken=JSON.parse(validLayout);broken.deployments.tutorial.cells=[-1,15,15,200,null];m.set(K,JSON.stringify(broken));
+p=open();p.click('map');p.click('stage');p.click('battle');A.equal(p.classic().formation,null);
+m.set(K,validLayout);p=open();p.click('map');p.click('stage');p.click('battle');
 p.classic().onResult({outcome:'won',formation:[22,16,18,25,29]});
 now+=90*60000;p.click('claim');A.equal(p.key().campaign.away.spent,0);
 A.equal(p.key().campaign.away.unpaid,3);A.equal(p.key().rice,3);has(p,'Sổ khi vắng');p.click('claim');
@@ -32,7 +41,9 @@ m.set('overdogs.mvp.lab.economy.v001','do-not-read-or-touch');let acts=k=>p.clic
 acts('team');for(const id of ['collie','milo','golden','dachshund'])acts('recruit-'+id);
 A.equal(p.key().owned.length,5);A.equal(p.key().campaign.team.length,5);let pathResults=[];
 for(let i=0;i<5;i++){
-  acts('trail');acts('stage-'+i);acts('fight');const b=p.battle();A.equal(b.stageId,p.core.stages[i].id);
+  acts('trail');acts('stage-'+i);acts('fight');let b=p.battle();A.equal(b.stageId,p.core.stages[i].id);
+  if(i===0){A.equal(b.formation,null);b.onFormationChange(campaignForm);p=open();acts('trail');acts('stage-0');acts('fight');b=p.battle();A.deepEqual([...b.formation],campaignForm)}
+  else A.deepEqual([...b.formation],campaignForm);
   const r=p.core.simulate(b.stageId,b.squad);A.equal(r.outcome,'won',b.stageId);A.ok(b.onStart());b.onResult(r);
   const pending=p.key().campaign.pendingStage;A.equal(pending.id,b.stageId);
   p=open();acts('reward');has(p,'Thưởng chưa cộng vào túi');acts('claim');const post=p.key();
@@ -44,7 +55,7 @@ for(let i=0;i<5;i++){
   if(i>0&&i<4)for(const id of p.key().campaign.team){acts('care-'+id);if(i===3)acts('meal');acts('train')}
 }
 acts('team');acts('toggle-dachshund');acts('toggle-pug');A.equal(p.key().campaign.team.length,5);A.ok(p.key().campaign.team.includes('pug'));
-const before=p.key().rice;acts('trail');acts('stage-0');acts('fight');A.ok(p.battle().onStart());p=open();A.equal(p.key().campaign.activeRun,null);A.equal(p.key().rice,before-1);A.equal(p.key().campaign.pendingStage,null);
+const before=p.key().rice;acts('trail');acts('stage-0');acts('fight');A.equal(p.battle().formation,null);A.ok(p.battle().onStart());p=open();A.equal(p.key().campaign.activeRun,null);A.equal(p.key().rice,before-1);A.equal(p.key().campaign.pendingStage,null);
 A.ok(p.key().campaign.land);A.deepEqual([...new Set(history)],[K]);A.equal(m.get('overdogs.mvp.lab.economy.v001'),'do-not-read-or-touch');
 const ready=m.get(K);const unknown=JSON.parse(ready);unknown.campaign={future:true};m.set(K,JSON.stringify(unknown));p=open();p.click('map');has(p,'Chưa đọc được chương');A.equal(m.get(K),JSON.stringify(unknown));
 m.set(K,ready);const fixture=open('?scene=home');A.deepEqual(JSON.parse(m.get(K+'.sandbox.home')).yard,[8,2,10,5,13,14]);A.equal(m.get(K),ready);

@@ -1,0 +1,66 @@
+@import url("type.css");
+
+/* One type scale, with vertical room for stacked Vietnamese tone marks.
+   Only UI uses these rules: sprite pixels, animation and game timings are unchanged. */
+html,body,.od-b-wrap,.od-b-btn,.od-mvp-hold,.od-mvp-stake,.od-lookbook,
+.slab :is(h1,h2),.book :is(h1,h2),.yard-row-name strong,.name b,.od-b-title h1 {
+  font-family:var(--od-ui-font);
+}
+#app{font-size:14px;line-height:1.4}
+.slab h1,.book h1{font-size:clamp(19px,5.3cqw,24px);line-height:1.3;letter-spacing:-.025em}
+.slab h2,.book h2,.compact .slab h2{font-size:clamp(16px,4.6cqw,20px);line-height:1.32;letter-spacing:-.015em}
+.slab p,.book p{font-size:clamp(12px,3.4cqw,14px);line-height:1.48}
+.eyebrow,.over,.introline{font-size:10px;line-height:1.45;letter-spacing:.055em}
+.caption,.book p.caption,.yard-row-name small{font-size:12px;line-height:1.4}
+.slab,.book{padding:clamp(10px,2.9cqw,14px);gap:6px;border-radius:13px}
+.slab{border:1px solid #b6a673;background:#19413bfa;box-shadow:0 2px 5px #14291e5c}
+.book .stamptxt,.slab .stamptxt,.bookhead>div{min-width:0}
+.slab .medallion{width:32px;height:32px}
+.slab :is(.action,.sub),.book :is(.action,.sub,.choice),.roster-link{
+  font-family:var(--od-ui-font);font-size:clamp(12px,3.3cqw,14px);font-weight:700;
+  min-height:44px;line-height:1.32;padding:5px 10px
+}
+.book .ticket,.book .quest,.book .statrow{padding:7px 8px;border-radius:9px}
+.od-c-row .stamptxt b,.yard-row-name strong{font-size:15px;line-height:1.35}
+.book .od-c-ops .sub{font-size:12px}
+.slab input,.controls input,.controls select{font-family:var(--od-ui-font);font-size:16px;line-height:1.35}
+.slab input{height:44px;padding:6px 10px}
+.top .brand{font-size:15px;min-height:40px}
+.od-hud,.od-dock{border:1px solid #b5a476;box-shadow:0 2px 5px #16332c66;border-radius:11px;background:#103d38f7;padding:0 3px}
+.od-hud button,.od-dock button{font-size:clamp(12px,3.1cqw,14px);line-height:1.35;font-weight:700;
+  min-height:44px;text-shadow:none;gap:4px}
+.od-hud .yardIcon,.od-dock .yardIcon{width:clamp(17px,4.7cqw,21px)}
+.od-hud .wallet{gap:8px;font-variant-numeric:tabular-nums}
+.od-hud .wallet :is(.stock,.cash){display:inline-flex;align-items:center;gap:3px;min-width:0}
+.od-hud button+button,.od-dock button+button{border-left-color:#9cb48d44}
+.od-dock button[aria-current=page]{background:#ebd392;box-shadow:none;color:#243e30;border-radius:7px}
+.yard-tools .yard-list-open,.yard-tools .motions,.yardBack,.yardTip{font:700 12px/1.32 var(--od-ui-font);border-radius:9px;gap:4px}
+.yard-tools .yard-list-open .glyph{width:15px;height:15px}
+.pet .tag{font:700 11px/1.35 var(--od-ui-font);padding:1px 5px}
+.od-b-title h1,.od-mvp-battle .od-b-title h1{font-size:clamp(15px,4.1cqw,19px);line-height:1.28}
+.od-b-btn{font-size:12px;line-height:1.32}
+.od-b-title small,.od-b-portrait b{line-height:1.3}
+.od-b-score{font-size:15px;letter-spacing:0}
+.od-b-confirm h2{font-size:18px;line-height:1.35}
+.od-b-confirm p{font-size:13px}
+.od-lookbook{line-height:1.35}
+.ballBtn{border-width:1px;box-shadow:0 2px 5px #13352a66;width:44px;height:44px;min-height:44px;padding:0}
+.ballBtn i{width:21px;height:21px}
+
+/* The painted face is shorter than the 44px actual button. The whole target,
+   including clear space top/bottom, remains keyboard and touch interactive. */
+.slab :is(.action,.sub),.book :is(.sub,.action,.choice),.yard-tools :is(.yard-list-open,.motions),.yardBack {
+  --surface:#e7e9ce;--edge:#b9bc96;--label:#24463c;
+  position:relative;isolation:isolate;background:transparent;border:0;box-shadow:none;color:var(--label);
+}
+.yardBack{position:absolute}
+.slab .action,.book .action{--surface:#f3c76c;--edge:#dba84d;--label:#273d2d}
+.book .sub,.yard-tools :is(.yard-list-open,.motions),.yardBack{--surface:#174c42;--edge:#acaa7b;--label:#fff1cb}
+.config .choice[aria-pressed=true]{--surface:#295b4e;--edge:#285346;--label:#fff3cd;background:none;color:var(--label)}
+.slab :is(.action,.sub)::before,.book :is(.sub,.action,.choice)::before,.yard-tools :is(.yard-list-open,.motions)::before,.yardBack::before{
+  content:"";position:absolute;z-index:-1;inset:4px 0;pointer-events:none;
+  background:var(--surface);border:1px solid var(--edge);border-radius:8px;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-offset:-2px}
+@media(max-width:359px){.od-dock button{gap:2px;font-size:12px}.book .od-c-row{gap:5px}}
+@media(forced-colors:active){.slab :is(.action,.sub)::before,.book :is(.sub,.action,.choice)::before,.yard-tools button::before,.yardBack::before{border:1px solid ButtonText}}

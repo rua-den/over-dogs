@@ -6,13 +6,13 @@
   const LOSS = Object.freeze([27,26,28,16,18]);
   const RIVALS = [6,8,2,0,4];
   // Original P0A.5 combat attributes preserved (Max HP, Speed, ATK, Range).
-  // Art IDs are shared with yard breeds rather than filters on one generic icon.
+  // First five are the player's dogs; last five are non-canine pests raiding the courtyard.
   const profile = [
     ['Vàng','Chó cỏ','vang',155,109,28,1],['Mực','Border Collie','collie',190,81,25,1],
     ['Mây','Husky','husky',170,91,24,1],['Bắp','Golden','golden',93,139,19,3],
-    ['Bơ','Pembroke Corgi','pembroke',105,116,23,3],['Tro','Beagle','beagle',145,93,24,1],
-    ['Mun','Cardigan Corgi','cardigan',152,87,26,1],['Sấm','Border Collie','collie',110,128,20,1],
-    ['Đốm','Husky','husky',90,105,20,3],['Mít','Golden','golden',95,113,21,3]
+    ['Bơ','Pembroke Corgi','pembroke',105,116,23,3],['Chuột kho','Chuột đồng','rat',145,93,24,1],
+    ['Bọ sừng','Bọ cánh cứng','beetle',152,87,26,1],['Chuột nhắt','Chuột đồng','rat',110,128,20,1],
+    ['Quạ đen','Quạ đồng','crow',90,105,20,3],['Quạ xám','Quạ đồng','crow',95,113,21,3]
   ];
   const PX = p => p % COLS;
   const PY = p => Math.floor(p / COLS);
@@ -43,7 +43,7 @@
         if(PX(t.pos)!==PX(u.pos)) u.dir=PX(t.pos)>PX(u.pos)?1:-1;
         const special=u.acts%3===0;
         damage=Math.min(t.hp,u.pow+(special?12:0)); t.hp-=damage;
-        action=(special?'tung chiêu':u.range===3?'sủa':'cắn')+' '+t.name+' −'+damage;
+        action=(special?'tung chiêu':u.foe?(u.art==='crow'?'mổ':u.art==='beetle'?'húc':'vồ'):u.range===3?'sủa':'cắn')+' '+t.name+' −'+damage;
       } else {
         const seen=new Set(active.filter(a=>a.hp>0).map(a=>a.pos));
         const todo=[[u.pos,null]]; let moved=false;
@@ -86,7 +86,7 @@
     node.append(...children);return node;
   }
   const button=(text,action,click,klass='')=>el('button',{type:'button',class:'od-b-btn '+klass,text,action,click});
-  const image=(u)=>el('img',{class:'od-b-dog',alt:'',draggable:'false',src:globalThis.OverDogsArtSet?.battlePortrait?.(u.art) || assetBase+'dog-'+u.art+'.png'});
+  const image=(u)=>el('img',{class:'od-b-dog',alt:'',draggable:'false',src:u.foe?assetBase+'unknown-foe.svg':(globalThis.OverDogsArtSet?.battlePortrait?.(u.art) || assetBase+'dog-'+u.art+'.png')});
   function meter(kind,fill){
     const i=el('i');i.style.width=Math.min(100,Math.max(0,fill))+'%';
     return el('span',{class:'od-b-meter '+kind},[i]);
@@ -109,7 +109,8 @@
     let tokenRefs=new Map(), panel=null, score=null, log=null, eventText=null, currentClock=null, controls=null;
     const wrap=el('section',{class:'od-b-wrap','aria-label':'Sân phơi'});
     host.replaceChildren(wrap);
-    const destroy=()=>{destroyed=true;cancelAnimationFrame(id);if(wrap.parentNode===host)wrap.remove();};
+    const idle=globalThis.ODBattleIdle?.create();
+    const destroy=()=>{destroyed=true;cancelAnimationFrame(id);idle?.destroy();if(wrap.parentNode===host)wrap.remove();};
     const back=()=>{destroy();options.onBack?.();};
     const changed=()=>options.onFormationChange?.([...form]);
     function choice(cell){
@@ -125,7 +126,7 @@
     }
     function board(m,setupMode){
       const mat=el('div',{class:'od-b-board','aria-label':'Bàn 5 cột × 6 hàng'});
-      tokenRefs=new Map();
+      tokenRefs=new Map();idle?.clear();
       for(let cell=0;cell<COLS*ROWS;cell++){
         const n=cell>=15?' home':' away';
         const unit=m.units.find(u=>u.pos===cell);
@@ -142,7 +143,7 @@
         if(u.hp<=0) continue;
         const token=renderToken(u,setupMode,m.logs.at(-1),selected);
         token.style.gridArea=(PY(u.pos)+1)+' / '+(PX(u.pos)+1);
-        tokenRefs.set(u.id,token);mat.append(token);
+        tokenRefs.set(u.id,token);mat.append(token);idle?.add(token,u);
       }
       return el('div',{class:'od-b-scene'},[mat]);
     }
@@ -151,7 +152,7 @@
         el('h1',{text:'Sân phơi'}),el('small',{text:setupMode?'BÀI ĐẤU HƯỚNG DẪN':'ATB • FULL AUTO'})
       ]);
       const go=button(setupMode?'‹ Bản đồ':'Rút lui',setupMode?'back':'retreat',setupMode?back:retreat,'od-b-back');
-      score=el('strong',{class:'od-b-score',text:'5 : 5','aria-label':'Số cún còn lại'});
+      score=el('strong',{class:'od-b-score',text:'5 : 5','aria-label':'Cún và quái còn trên sân'});
       return el('header',{class:'od-b-top'},[go,title,score]);
     }
     function portraits(m,setupMode){
@@ -175,8 +176,8 @@
       const selectedDog=selected===null?null:m.units[selected];
       const text=selectedDog
         ? selectedDog.name+' · '+selectedDog.breed+' · '+(selectedDog.range===1?'Cận chiến':'Tầm xa')+'. Chạm ô trống hoặc đồng đội.'
-        :'Chọn cún rồi chạm ô để đổi chỗ. Thắng khi đội kia hết cún.';
-      wrap.dataset.mode='setup';
+        :'Chọn cún rồi chạm ô để đổi chỗ. Đẩy lùi cả 5 quái phá sân để thắng.';
+      wrap.dataset.mode='setup';idle?.pause(false);
       wrap.replaceChildren(head(true),board(m,true),el('section',{class:'od-b-dock'},[
         portraits(m,true),el('p',{class:'od-b-instruction',text}),
         el('div',{class:'od-b-actions'},[
@@ -188,7 +189,7 @@
     }
     function retreat(){
       if(!match||match.outcome) return;
-      const before=pause;pause=true;
+      const before=pause;pause=true;idle?.pause(true);
       const box=el('div',{class:'od-b-confirm',role:'dialog','aria-modal':'true','aria-label':'Rời sân phơi?'},[
         el('h2',{text:'Rời sân phơi?'}),el('p',{text:'Giữ đội hình, không mất thức ăn.'}),
         button('Ở lại','stay',()=>{box.remove();pause=before;updateControls('retreat');}),
@@ -197,6 +198,7 @@
       wrap.append(box);box.querySelector('button').focus();
     }
     function updateControls(focusAction){
+      idle?.pause(pause);
       const rateButtons=[1,2,4].map(n=>{
         const b=button('×'+n,'speed'+n,()=>{speed=n;updateControls('speed'+n);},speed===n?'current':'');
         b.setAttribute('aria-pressed',String(speed===n));return b;
@@ -216,7 +218,9 @@
       wrap.replaceChildren(head(false),board(match,false),panel);
       updateControls();id=requestAnimationFrame(frame);
     }
-    function refresh(){
+    function refresh(beforeTick){
+      const acting=new Map();
+      for(let i=match.logs.length-1;i>=0 && match.logs[i].tick>beforeTick;i--){const event=match.logs[i];if(!acting.has(event.actor))acting.set(event.actor,event.target);}
       const lastEvent=match.logs.at(-1);
       score.textContent=match.units.filter(u=>!u.foe&&u.hp>0).length+' : '+match.units.filter(u=>u.foe&&u.hp>0).length;
       for(const u of match.units){
@@ -228,6 +232,7 @@
         const bars=token.querySelector('.od-b-bars');
         bars.replaceChildren(meter(u.hp/u.max<=.3?'hp low':'hp',u.hp/u.max*100),meter('atb',u.atb/10));
       }
+      idle?.sync(match.units,acting);
       panel.firstChild.replaceWith(portraits(match,false));
       currentClock.textContent=(match.tick*TICK_MS/1000).toFixed(1).replace('.',',')+' giây';
       if(lastEvent)eventText.textContent=lastEvent.text;
@@ -239,11 +244,11 @@
         fraction+=delta*speed;
         let before=match.tick;
         while(fraction>=TICK_MS&&!match.outcome){step(match);fraction-=TICK_MS;}
-        if(before!==match.tick)refresh();
+        if(before!==match.tick)refresh(before);
         if(match.outcome){
           endDelay+=delta;
           if(endDelay>=450){
-            didEnd=true;
+            didEnd=true;idle?.pause(true);
             const data=resultData(match,form,options.battleKey);
             if(options.onResult)options.onResult(data);
             else {
