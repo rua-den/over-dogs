@@ -13,7 +13,15 @@
 .od-mvp-stake{position:absolute;z-index:1;pointer-events:none;inset:3px auto auto 3px;display:grid;place-items:center;width:18px;height:18px;font:800 13px/1 system-ui;border-radius:5px;border:1px solid #ffe7af;background:#3e3a28;color:#fff2c0}
 .od-mvp-stake[data-owner=ally]{color:#dcffba;background:#214d38}.od-mvp-stake[data-owner=foe]{color:#ffe4ba;background:#723524}.od-mvp-stake[data-owner=contested]{color:#fff2c5;background:#513f58}
 .od-mvp-battle .od-b-token{transform:none}.od-mvp-battle .od-b-token .od-b-dog{transform:scaleX(var(--direction,1))}
-.od-mvp-battle .od-b-token.windup:before{border:3px solid #ffeb8a;background:#ca5c30c2;box-shadow:0 0 0 2px #591c0c}
+/* Explicit root-sweep warning above the actor: no terrain tint or cadence animation. */
+.od-mvp-battle .od-b-token.windup::after{
+  content:"!";position:absolute;inset:2px 2px auto auto;display:grid;place-items:center;z-index:2;
+  width:13px;height:13px;border:1px solid #54220e;border-radius:3px;background:#ffdc75;color:#451b0d;
+  font:900 11px/1 system-ui;box-shadow:0 0 0 1px #ffeba2;pointer-events:none;
+}
+.od-mvp-battle .od-b-token.windup :is(.od-b-dog,.od-idle-frame){
+  filter:drop-shadow(0 1px 1px #42241f) drop-shadow(0 0 1.35px #ffae56);
+}
 .od-mvp-hold{margin:0;padding:2px 4px;text-align:center;color:#fff0be;font:700 12px/1.2 system-ui}
 .od-mvp-battle .od-b-instruction{font-size:12px}
 .od-mvp-battle .od-b-confirm h2{margin-bottom:6px}

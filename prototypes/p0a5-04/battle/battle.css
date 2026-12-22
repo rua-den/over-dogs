@@ -20,10 +20,8 @@
 .od-b-tile.home{background:#1b563518}
 .od-b-tile.home.available{box-shadow:inset 0 0 0 1px #ffd77e58}
 .od-b-tile.home.chosen{background:#ffdd6536;box-shadow:inset 0 0 0 2px #ffe8a2}
+.od-b-tile:focus-visible{outline:2px solid #fff5ab;outline-offset:-3px}
 .od-b-token{pointer-events:none;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;position:relative;z-index:1;width:100%;height:100%;min-width:0;min-height:0}
-.od-b-token:before{content:"";position:absolute;left:11%;right:11%;height:22%;bottom:16%;border-radius:50%;background:#21120f95;z-index:-1;border:1px solid #97e9b2}
-.od-b-token.foe:before{border:1px dashed #ffc190;background:#3d191c9c}
-.od-b-token.acting:before,.od-b-token.picked:before{border:2px solid #ffe091;box-shadow:0 0 5px #ffe0a7}
 .od-b-token .od-b-dog{display:block;width:90%;height:100%;max-height:calc(var(--od-cell) * .83);object-fit:contain;object-position:50% 86%;transform:scaleX(var(--direction,1));image-rendering:pixelated;filter:drop-shadow(0 1px 1px #42241f)}
 .od-b-sign{position:absolute;top:4px;left:4px;width:7px;height:7px;z-index:1;background:#b6ed93;filter:drop-shadow(0 1px .5px #0e2312)}
 .od-b-sign.diamond{transform:rotate(45deg) scale(.75)}
@@ -59,3 +57,9 @@ button.od-b-portrait{touch-action:manipulation;cursor:pointer}
 
 /* Fixed square/paw registration shared by tutorial + campaign; no mirroring of asymmetric marks. */
 .od-b-token .od-idle-frame{display:block;grid-area:1/1;align-self:end;justify-self:center;width:min(92%,calc(var(--od-cell) * .84));max-height:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 1px #42241f);transform:scale(var(--idle-facing-scale,1));pointer-events:none}
+
+/* The actors stand directly on terrain. Read side from their existing shape,
+   deployment from the tile/portrait, and acting/selection from the sprite edge. */
+.od-b-token:is(.acting,.picked) :is(.od-b-dog,.od-idle-frame){
+  filter:drop-shadow(0 1px 1px #42241f) drop-shadow(0 0 1px #ffe08f);
+}
