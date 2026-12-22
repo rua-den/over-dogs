@@ -3,7 +3,7 @@
 Entry: serve the repository root, then open `prototypes/p0a5-04/index.html`.
 No launch page or ballot. The original gate, naming, feeding, yard, kennel, tutorial map, lineup, ATB and three-rice reward remain. Campaign unlocks only after claiming that reward. The original save namespace is unchanged. Campaign state is written as an extension in the same record, in the same transaction. Never imports the archived MVP save. Corrupt campaign extension is not reset. This is a local, one-tab prototype, not concurrent/multi-device persistence.
 
-**Yard.** Bounded, independent targets, pauses, separation and travel, not just sprite bobbing. Up to six earned residents visible (the isolated Settings → Sân 10 cún crowd test shows ten); no animation frame loop on other views, when hidden or when reduced motion is requested. The mature example under Settings → Sân 6 cún has Mận (adult chó cỏ), Milo, Bắp (Golden), Mực (Border Collie), Lạp Xưởng and Bánh Bao (Pug). Six run sheets are the existing approved-variant-compatible motion candidates, not newly approved production art. On a real fresh save Vàng is still a puppy, not the adult chó cỏ or Na. Vàng's original standing frame translates with a stride and horizontal facing; the UI icon atlas is not a directional puppy run sheet.
+**Yard.** Bounded, independent targets, pauses, separation and travel, not just sprite bobbing. Up to six earned residents visible (the isolated Settings → Sân 10 cún crowd test shows ten); no animation frame loop on other views, when hidden or when reduced motion is requested. The mature example under Settings → Sân 6 cún has Mận (adult chó cỏ), Milo, Bắp (Golden), Mực (Border Collie), Lạp Xưởng and Bánh Bao (Pug). Six run sheets are the existing approved-variant-compatible motion candidates, not newly approved production art. On an earned fresh save Vàng stays a puppy: four-way juvenile Idle before the first meal and when no ball is in play. After the first bowl Vàng can join the nearest-three runners, using the four authored juvenile Run poses per facing only while chasing. It stops by the ball, then holds Idle at its new yard location until the next toss. Reduced motion or an undecodable Run sheet leaves juvenile Idle, never the adult chó cỏ, Na or a translated portrait.
 
 **Player loop.** One owned puppy → four tutorial guests → claim 3 rice → recruit four friends individually, bring five to Ngõ tre → clear, claim first land / coins / collar → recruit the sixth and choose five. Five stages in three regions include timed 3-stake control and a telegraphed boss; retry and retreats, training, four equipment slots/ten items, and an offline territory ledger with capped time and single claims. Free recovery at zero rice. The fixture roster is deliberately different from an earned starting household. No ads, PvP or backend; clothing art overlays and final game balance aren't signed off.
 
@@ -40,3 +40,14 @@ Từ gốc repo, đóng gói rồi test chính các tệp tĩnh, không đưa as
     CHROME_BIN=/path/to/chromium python3 -B prototypes/p0a5-04/qa/smoke-xom-nho.py ../xom-nho-evidence --repo ../xom-nho-public --candidate-art --density
 
 Script mở link gốc, kiểm luồng thật từ nhận Vàng tới đủ năm chặng bằng nút cảm ứng, nhận từng thưởng rồi tải lại, chọn cún, trang bị và trở về sân. Trận thua/Thử lại, lượt vắng mặt và sân 1/5/10 chạy trong lượt mẫu riêng. Kết quả JSON/ảnh được lưu ở thư mục bằng chứng do người chạy chọn. Dùng test sân riêng để kiểm cún bị che ở nhiều độ rộng. Đây không phải chơi thử trên thiết bị thật.
+
+### Vàng con · Chạy theo bóng
+
+`python3 tools/export-vang-run-catalog.py --check` checks that the one allowed web Run sheet and timing bundle match the Godot-source JSON exactly. The public bundle includes only `art/run-v2/vang-battle.png` and its generated JS, not the Godot metadata, review-only atlases, raster boards or tests.
+
+Run the actual touch checks against the repository or a served package:
+
+    CHROME_BIN=/path/to/chromium python3 -B prototypes/p0a5-04/qa/vang-yard-run.py --base http://127.0.0.1:8080 --width 320 --height 568 --output ../vang-320
+    CHROME_BIN=/path/to/chromium python3 -B prototypes/p0a5-04/qa/vang-yard-run.py --base http://127.0.0.1:8080 --width 390 --height 844 --output ../vang-390
+
+The browser test uses the real gate, adoption, first feeding and tap target. It samples world position, source canvas crop, return to Idle, reduced motion, a wrong-grid negative, and unchanged earned save after the actual ball loop. An interaction with a toy does not create an item, consume a meal or grant a reward. Four-direction showcase and Milo remain unchanged.

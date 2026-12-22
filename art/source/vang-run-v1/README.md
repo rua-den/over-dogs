@@ -1,0 +1,18 @@
+# Vàng con • Run v1
+
+Prototype P0A.5 vertical slice. This is a new authored **juvenile Vàng** run, not adult Chó cỏ, Na, an Idle alias, mirroring, or a CSS move. Idle and the old adult arts are unmodified. The task is to prove a real four-facing run with transferable resources, not approve production motion, balance movement or claim speed matching in the yard.
+
+## Design and source
+
+The exact starting commit is `96e602712fa921050628a1995422856ca11f1c15`. Reference artwork: shipped `prototypes/p0a5-04/art/battle-idle-v1/vang-battle.png` and the juvenile starter cutout `prototypes/p0a5-04/battle/assets/dog-vang.png`; both checksums are in the provenance file. No owner photo, other dog's run, unreleased external image or fallback drawing entered the source. Warm orange gold, cream feet/muzzle and curled tail end, red collar with little gold tag on the front/side, baby-large eyes, rounded short muzzle and short legs remain intentional.
+
+One built-in ImageGen request per independently drawn direction, plus a targeted replacement rear board. The first rear board kept both eyes hidden but leaned roughly 20°; it is not part of the exported cardinals. Shared prompt: exact reference puppy in four separate transparent full-body frames (2×2), crisp pixel RPG contour, same cardinal facing and left-up light, no lettering, effects, shadows or ground. Slot order: full extension → front feet catch → tuck in air → rear feet push. Back view must show no eye or muzzle. `*.webp` are lossless retained raster working masters downsampled from the generator PNGs; their raw/retained hashes are recorded in `provenance.json`. Editing source is possible at the raster-pose level; no Aseprite/PSD/rig/layer source is claimed.
+
+## Rebuild and QA
+
+Run `python art/source/vang-run-v1/export.py --preview /path/to/contact.png` from repo root with Pillow, NumPy and SciPy. A fresh generation may be ingested with `--raw-dir`, only when the four independently drawn source boards are supplied. Manual pose registration is separate in `pose-order.json`. The exporter extracts each physical source pose, removes near-transparent halo and isolated spill, uses one spatial size conversion per direction (no temporal interpolation), anchors under the puppy and leaves transparent margins. There is no mirroring, runtime stretch/shrink or synthesized frame.
+
+- Runtime 512×512 RGBA PNG; 128px cells; `down,left,right,up`; [64,119] ground pivot; four poses each; 360 ms loop. The engine should render at nearest filter, non-centered and offset by the pivot when placing the sprite on its ground point. The content painted within every frame is smaller than the rect, so don't rescale/crop by alpha bounds at runtime.
+- Fore-contact and rear-push phases touch the same floor baseline. Extension and tuck have respectively 5 and 8 source px of clearance below the entire silhouette. `metrics.json` includes the per-direction bounding boxes, stable asset hash and cycle difference counters at 128 and 48 px. This is a gallop with large deliberate paw replacement between contact beats, not a two-frame held position; foot-centre/actual floor match should still be checked at the runtime walk speed before declaring no world-space sliding.
+- Intended visual checks: each row's phase order, distinct near-front and near-hind outline, full forward/back profiles including no eyes in rear, orange puppy coat/red collar, legibility at 48px, and no gutter cuts. Distinguishable adjacent/loop-wrap pixels are measured, not interpreted as biomechanical perfection.
+- Godot can consume the AtlasTexture frames without Web UI timing code. Browser/physical mobile test and owner art review are separate from the art export.
