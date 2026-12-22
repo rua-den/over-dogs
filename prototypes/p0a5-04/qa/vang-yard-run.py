@@ -24,7 +24,8 @@ SAMPLE=r"""async () => {
   const p=document.querySelector('.pet[data-kind=vang]');
   const canvas=p.querySelector('.od-vang-run'), idle=p.querySelector('.od-live-idle');
   const hashes=new Map(),rows=[];
-  const end=performance.now()+2100;
+  const deadline=performance.now()+4200;
+  let rollStarted=null;
   do {
     await new Promise(resolve=>requestAnimationFrame(resolve));
     const face=canvas.dataset.facing, frame=Number(canvas.dataset.frame);
@@ -43,11 +44,12 @@ SAMPLE=r"""async () => {
       exact=hashes.get(key);
     }
     const ball=document.querySelector('.od-ball');
+    if(ball&&!rollStarted)rollStarted=performance.now();
     rows.push({t:performance.now(),face,frame,active,exact,idle:!idle.hidden,
       x:parseFloat(p.style.left),y:parseFloat(p.style.top),ball:ball?.dataset.motion,
       bx:parseFloat(ball?.style.left),by:parseFloat(ball?.style.top),
       fallback:getComputedStyle(p.querySelector('.pup')).backgroundImage});
-  } while(performance.now()<end);
+  } while(performance.now()<Math.min(deadline,(rollStarted??deadline)+2450));
   return rows;
 }"""
 TARGET="""(e,goal)=>{
@@ -115,10 +117,12 @@ def run(base,out,w,h):
             and not puppy.locator('.od-vang-run:visible').count() and snapshot(p)==fed)
         p.screenshot(path=out/'fed-idle.png')
         for i,goal in enumerate(([19,61],[76,64],[53,34],[45,80])):
+            # Arm before touch and screenshot so no first-stride frames are missed.
+            p.evaluate('()=>{window.vangChord=('+SAMPLE+')()}')
             point(p,goal)
             puppy.locator('.od-vang-run:visible').wait_for()
             if i in (0,2):p.screenshot(path=out/f'active-{i}.png')
-            rows=p.evaluate(SAMPLE)
+            rows=p.evaluate('()=>window.vangChord')
             traces.append(rows)
             active=[r for r in rows if r['active']]
             check('Throw '+str(i+1)+': distinct world motion and true visible Run frames',
