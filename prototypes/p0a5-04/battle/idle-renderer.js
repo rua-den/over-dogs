@@ -54,7 +54,7 @@
       advance();
       let due=Infinity;
       for(const v of entries.values()){
-        if(!v.image||v.token.hidden) continue;
+        if(!v.image||v.token.hidden||(v.live&&!v.showIdle))continue;
         const row=catalog.directions.indexOf(v.facing);
         let frame=0;
         if(reduced.matches || v.windup || v.actionUntil>clock) {
@@ -77,26 +77,42 @@
     const vis=()=>{last=performance.now(); update();};
     window.addEventListener('blur',blur);window.addEventListener('focus',focus);
     document.addEventListener('visibilitychange',vis);reduced.addEventListener('change',vis);
-    function add(token,u){
+    function add(token,u,live=false){
       // Never resolve an opposing unit from the canine namespace.
       const group=u.foe?catalog.foes:catalog.clips;
       const identity=u.foe?u.art:(aliases[u.art]||u.art);
       if(!Object.hasOwn(group,identity))return;
       const clip=group[identity];
       const canvas=document.createElement('canvas');canvas.width=canvas.height=clip.cell;
-      canvas.className='od-idle-frame';canvas.setAttribute('aria-hidden','true');canvas.hidden=true;
+      canvas.className=live?'od-live-idle':'od-idle-frame';canvas.setAttribute('aria-hidden','true');canvas.hidden=true;
       const ctx=canvas.getContext('2d');if(!ctx)return;
       const totals=catalog.directions.map(facing=>(clip.facingMs?.[facing]||clip.ms).reduce((a,b)=>a+b,0));
       // Different individual animals breathe/blink at different times.
-      const v={clip,ctx,canvas,totals,token,pos:u.pos,facing:u.dir<0?'left':'right',frame:-1,row:-1,image:null,actionUntil:0,windup:false,offset:u.id*193};
+      const v={clip,ctx,canvas,totals,token,live,showIdle:true,pos:u.pos,facing:u.dir<0?'left':'right',frame:-1,row:-1,image:null,actionUntil:0,windup:false,offset:u.id*193};
       const fallback=token.querySelector('.od-b-dog');
       ctx.imageSmoothingEnabled=false;canvas.dataset.identity=identity;canvas.dataset.faction=u.foe?'foe':'ally';
       canvas.style.transformOrigin=clip.pivot.map(x=>(x*100/clip.cell)+'%').join(' ');
       entries.set(u.id,v);token.append(canvas);
       sheet(clip).then(img=>{
         if(ended || entries.get(u.id)!==v)return;
-        v.image=img;update();canvas.hidden=false;if(fallback)fallback.hidden=true;
+        v.image=img;update();canvas.hidden=live&&!v.showIdle;
+        if(live){token.toggleAttribute('data-live-pose',v.showIdle);}else if(fallback)fallback.hidden=true;
       }).catch(()=>{canvas.remove();if(entries.get(u.id)===v)entries.delete(u.id);});
+    }
+    // Independent of battle units: live scene actors keep their own geometry, hit
+    // target, and source artwork fallback. Walking shows their real Run instead.
+    function actor(host,id,identity,facing='down'){
+      add(host,{id,art:identity,foe:false,dir:1},true);
+      const v=entries.get(id);if(!v)return null;
+      v.facing=facing;host.dataset.actorIdentity=identity;
+      return (dir,showIdle)=>{
+        if(!catalog.directions.includes(dir)||(v.facing===dir&&v.showIdle===showIdle))return;
+        v.facing=dir;v.showIdle=showIdle;
+        if(v.image){
+          // Paint in the new direction before removing the run art.
+          update();v.canvas.hidden=!showIdle;host.toggleAttribute('data-live-pose',showIdle);
+        }
+      };
     }
     function clear(){entries.clear();clearTimeout(timeout);timeout=0;clock=0;last=performance.now();}
     function direction(a,b){
@@ -117,7 +133,7 @@
       }
       update();
     }
-    return {add,clear,sync,pause(value){advance();paused=Boolean(value);update();},destroy(){
+    return {add,actor,clear,sync,pause(value){advance();paused=Boolean(value);update();},destroy(){
       if(ended)return;ended=true;clear();
       window.removeEventListener('blur',blur);window.removeEventListener('focus',focus);
       document.removeEventListener('visibilitychange',vis);reduced.removeEventListener('change',vis);

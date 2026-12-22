@@ -70,3 +70,14 @@ body{background:radial-gradient(ellipse at center,#225457,#071f23)}
 
 /* Milo's native front run reads oversized; scale only the art about its foot pivot. */
 .zone .pet[data-atlas="milo"][data-dir="0"]>.pup{transform:scale(.82);transform-origin:50% 92.96875%}
+/* In-world actors keep the existing touch target and scene layout. Only sampled
+   pixels change: no translated portrait or pretend walk. Fallback stays until
+   the size-checked sheet has decoded successfully. Menu portraits are untouched. */
+.coverHero>.pup,.zone .pet>.pup{position:relative}
+.pup[data-actor-identity]{animation:none!important}
+.pup[data-live-pose]{background-image:none!important}
+.od-live-idle{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;
+  transform:translateY(var(--od-live-ground,0%)) scale(calc(var(--idle-facing-scale,1)*var(--od-live-fit,1)))}
+.od-live-idle[hidden]{display:none!important}
+.pup[data-actor-identity="vang-battle"]{--od-live-fit:1.25;--od-live-ground:3.5%}
+.zone .pet[data-atlas="milo"][data-dir="0"]>.pup[data-live-pose]{transform:none}
