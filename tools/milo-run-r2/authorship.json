@@ -1,0 +1,834 @@
+{
+  "base": "96e602712fa921050628a1995422856ca11f1c15",
+  "styleRef": "prototypes/p0a5-04/art/roster-v003/atlas/milo/run.png",
+  "portraitRef": "prototypes/p0a5-04/art/roster-v003/milo-v2.webp",
+  "generator": "ChatGPT ImageGen built-in in four separate source sheet calls, reference-guided; no photographs/private data",
+  "each": [
+    {
+      "id": "run-down",
+      "anchors": [
+        [
+          286,
+          404
+        ],
+        [
+          758,
+          432
+        ],
+        [
+          1241,
+          429
+        ],
+        [
+          284,
+          901
+        ],
+        [
+          764,
+          906
+        ],
+        [
+          1243,
+          909
+        ]
+      ],
+      "y": [
+        -3,
+        0,
+        0,
+        -5,
+        0,
+        -2
+      ],
+      "target": 106,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bb": [
+        [
+          173,
+          52,
+          448,
+          404
+        ],
+        [
+          644,
+          75,
+          934,
+          432
+        ],
+        [
+          1124,
+          94,
+          1419,
+          429
+        ],
+        [
+          169,
+          565,
+          460,
+          901
+        ],
+        [
+          650,
+          550,
+          938,
+          906
+        ],
+        [
+          1130,
+          537,
+          1412,
+          909
+        ]
+      ],
+      "prompt": "Create a professional 6 frame 2D run cycle SPRITE SHEET for an existing EXACT specific brindle Cardigan Welsh Corgi Milo for a cozy handheld dog game. This sheet is for direction down ONLY: head-on facing directly toward camera, symmetrical ears unless reference suggests subtle real difference, near paws alternating viewer-left and viewer-right; eyes visible, should NOT rotate torso into profile. The attached older 4x4 run atlas is the locked character artwork and cadence baseline. The attached portrait locks his exact individual face and colors. EXAKT IDENTITY: warm dark brindle smoky chocolate and rich burnt golden tiger stripes (NEVER blue merle), narrow thin vertical white facial blaze extending from between his eyes to broad white cheek muzzle, large upright rounded pink inner ears, rich brown eyes, fluffy white chevron breast/bib, four little white socks, low-slung fitted long body on SHORT Corgi legs, long low bushy swiftly wagging curved tail with only cream-white tip. Keep the exact dark outlines, warm highlights, style/soft clusters, snout, plush proportions and head-to-body ratio of the locked existing run atlas (do not add/change collar). Need six distinct clean hand-drawn, anatomically grounded gait phases in a single image, exact 3-column by 2-row grid, NO lettering or borders or shadows. Top row left to right: (1) extended airborne, lead foreleg reaches, (2) lead forepaw touches and body lowers naturally, (3) front weight absorption, hind legs gather under belly. Bottom row left to right: (4) fully tucked passing suspension, (5) hind paw contacts under hips and propels, lead limbs curl, (6) hind toe-off, shift back to extension ready to resume frame 1 smoothly. All six full body drawings must fit in separated equal square cells with sufficient gaps and generous transparent padding. No repeated duplicates, hold poses, font, guide lines, shadows, stickers, dust, words or multiple characters. Consistent size, unchanged pixels where anatomy stable, modest head bob and ear swing only, purposeful natural staggered paws, centered placement in each cell; do not translate dog to simulate running. True transparency background, clean alpha; crisp pixel style close to attached atlas, gorgeous friendly natural galloping Corgi. Horizontal canvas 3:2, with more than 40 px gap between silhouettes. This is dog game bitmap art, not a drawing tutorial.",
+      "normalizedRowPath": "frame-row-0.png"
+    },
+    {
+      "id": "run-left",
+      "anchors": [
+        [
+          254,
+          386
+        ],
+        [
+          760,
+          406
+        ],
+        [
+          1272,
+          413
+        ],
+        [
+          252,
+          896
+        ],
+        [
+          758,
+          897
+        ],
+        [
+          1270,
+          890
+        ]
+      ],
+      "y": [
+        -4,
+        0,
+        0,
+        -4,
+        0,
+        -2
+      ],
+      "target": 112,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bb": [
+        [
+          52,
+          110,
+          459,
+          386
+        ],
+        [
+          557,
+          115,
+          971,
+          406
+        ],
+        [
+          1069,
+          127,
+          1484,
+          413
+        ],
+        [
+          57,
+          621,
+          452,
+          896
+        ],
+        [
+          557,
+          618,
+          963,
+          897
+        ],
+        [
+          1058,
+          616,
+          1478,
+          890
+        ]
+      ],
+      "prompt": "Create a professional 6 frame 2D run cycle SPRITE SHEET for an existing EXACT specific brindle Cardigan Welsh Corgi Milo for a cozy handheld dog game. This sheet is for direction left ONLY: strict orthographic dog running nose to the LEFT BORDER, tail to the right. Use exact source row 2 coat arrangement; no mirrored drawing from row 3; offset the far-side paws so silhouette reads. The attached older 4x4 run atlas is the locked character artwork and cadence baseline. The attached portrait locks his exact individual face and colors. EXAKT IDENTITY: warm dark brindle smoky chocolate and rich burnt golden tiger stripes (NEVER blue merle), narrow thin vertical white facial blaze extending from between his eyes to broad white cheek muzzle, large upright rounded pink inner ears, rich brown eyes, fluffy white chevron breast/bib, four little white socks, low-slung fitted long body on SHORT Corgi legs, long low bushy swiftly wagging curved tail with only cream-white tip. Keep the exact dark outlines, warm highlights, style/soft clusters, snout, plush proportions and head-to-body ratio of the locked existing run atlas (do not add/change collar). Need six distinct clean hand-drawn, anatomically grounded gait phases in a single image, exact 3-column by 2-row grid, NO lettering or borders or shadows. Top row left to right: (1) extended airborne, lead foreleg reaches, (2) lead forepaw touches and body lowers naturally, (3) front weight absorption, hind legs gather under belly. Bottom row left to right: (4) fully tucked passing suspension, (5) hind paw contacts under hips and propels, lead limbs curl, (6) hind toe-off, shift back to extension ready to resume frame 1 smoothly. All six full body drawings must fit in separated equal square cells with sufficient gaps and generous transparent padding. No repeated duplicates, hold poses, font, guide lines, shadows, stickers, dust, words or multiple characters. Consistent size, unchanged pixels where anatomy stable, modest head bob and ear swing only, purposeful natural staggered paws, centered placement in each cell; do not translate dog to simulate running. True transparency background, clean alpha; crisp pixel style close to attached atlas, gorgeous friendly natural galloping Corgi. Horizontal canvas 3:2, with more than 40 px gap between silhouettes. This is dog game bitmap art, not a drawing tutorial.",
+      "normalizedRowPath": "frame-row-1.png"
+    },
+    {
+      "id": "run-right",
+      "anchors": [
+        [
+          256,
+          375
+        ],
+        [
+          764,
+          402
+        ],
+        [
+          1272,
+          405
+        ],
+        [
+          255,
+          898
+        ],
+        [
+          762,
+          901
+        ],
+        [
+          1274,
+          896
+        ]
+      ],
+      "y": [
+        -4,
+        0,
+        0,
+        -4,
+        0,
+        -2
+      ],
+      "target": 112,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bb": [
+        [
+          71,
+          115,
+          449,
+          375
+        ],
+        [
+          571,
+          115,
+          960,
+          402
+        ],
+        [
+          1078,
+          126,
+          1467,
+          405
+        ],
+        [
+          56,
+          626,
+          448,
+          898
+        ],
+        [
+          566,
+          620,
+          959,
+          901
+        ],
+        [
+          1085,
+          617,
+          1477,
+          896
+        ]
+      ],
+      "prompt": "Create a professional 6 frame 2D run cycle SPRITE SHEET for an existing EXACT specific brindle Cardigan Welsh Corgi Milo for a cozy handheld dog game. This sheet is for direction right ONLY: strict orthographic dog running nose to the RIGHT BORDER, tail to the left. Use exactly row 3 coat arrangement; no mirrored drawing from row 2; offset the far-side paws. The attached older 4x4 run atlas is the locked character artwork and cadence baseline. The attached portrait locks his exact individual face and colors. EXAKT IDENTITY: warm dark brindle smoky chocolate and rich burnt golden tiger stripes (NEVER blue merle), narrow thin vertical white facial blaze extending from between his eyes to broad white cheek muzzle, large upright rounded pink inner ears, rich brown eyes, fluffy white chevron breast/bib, four little white socks, low-slung fitted long body on SHORT Corgi legs, long low bushy swiftly wagging curved tail with only cream-white tip. Keep the exact dark outlines, warm highlights, style/soft clusters, snout, plush proportions and head-to-body ratio of the locked existing run atlas (do not add/change collar). Need six distinct clean hand-drawn, anatomically grounded gait phases in a single image, exact 3-column by 2-row grid, NO lettering or borders or shadows. Top row left to right: (1) extended airborne, lead foreleg reaches, (2) lead forepaw touches and body lowers naturally, (3) front weight absorption, hind legs gather under belly. Bottom row left to right: (4) fully tucked passing suspension, (5) hind paw contacts under hips and propels, lead limbs curl, (6) hind toe-off, shift back to extension ready to resume frame 1 smoothly. All six full body drawings must fit in separated equal square cells with sufficient gaps and generous transparent padding. No repeated duplicates, hold poses, font, guide lines, shadows, stickers, dust, words or multiple characters. Consistent size, unchanged pixels where anatomy stable, modest head bob and ear swing only, purposeful natural staggered paws, centered placement in each cell; do not translate dog to simulate running. True transparency background, clean alpha; crisp pixel style close to attached atlas, gorgeous friendly natural galloping Corgi. Horizontal canvas 3:2, with more than 40 px gap between silhouettes. This is dog game bitmap art, not a drawing tutorial.",
+      "normalizedRowPath": "frame-row-2.png"
+    },
+    {
+      "id": "run-up",
+      "anchors": [
+        [
+          292,
+          421
+        ],
+        [
+          770,
+          429
+        ],
+        [
+          1250,
+          429
+        ],
+        [
+          287,
+          890
+        ],
+        [
+          765,
+          923
+        ],
+        [
+          1255,
+          914
+        ]
+      ],
+      "y": [
+        -3,
+        0,
+        0,
+        -4,
+        0,
+        -2
+      ],
+      "target": 105,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "bb": [
+        [
+          180,
+          68,
+          387,
+          421
+        ],
+        [
+          663,
+          72,
+          870,
+          429
+        ],
+        [
+          1155,
+          84,
+          1351,
+          429
+        ],
+        [
+          194,
+          576,
+          384,
+          890
+        ],
+        [
+          672,
+          559,
+          875,
+          923
+        ],
+        [
+          1158,
+          548,
+          1355,
+          914
+        ]
+      ],
+      "prompt": "Create a professional 6 frame 2D run cycle SPRITE SHEET for an existing EXACT specific brindle Cardigan Welsh Corgi Milo for a cozy handheld dog game. This sheet is for direction up ONLY: straight back view going AWAY, nose/mouth/eyes not visible at all. Alternate hind paws, keep head behind ears and white tail tip/dorsal stripe center silhouette. The attached older 4x4 run atlas is the locked character artwork and cadence baseline. The attached portrait locks his exact individual face and colors. EXAKT IDENTITY: warm dark brindle smoky chocolate and rich burnt golden tiger stripes (NEVER blue merle), narrow thin vertical white facial blaze extending from between his eyes to broad white cheek muzzle, large upright rounded pink inner ears, rich brown eyes, fluffy white chevron breast/bib, four little white socks, low-slung fitted long body on SHORT Corgi legs, long low bushy swiftly wagging curved tail with only cream-white tip. Keep the exact dark outlines, warm highlights, style/soft clusters, snout, plush proportions and head-to-body ratio of the locked existing run atlas (do not add/change collar). Need six distinct clean hand-drawn, anatomically grounded gait phases in a single image, exact 3-column by 2-row grid, NO lettering or borders or shadows. Top row left to right: (1) extended airborne, lead foreleg reaches, (2) lead forepaw touches and body lowers naturally, (3) front weight absorption, hind legs gather under belly. Bottom row left to right: (4) fully tucked passing suspension, (5) hind paw contacts under hips and propels, lead limbs curl, (6) hind toe-off, shift back to extension ready to resume frame 1 smoothly. All six full body drawings must fit in separated equal square cells with sufficient gaps and generous transparent padding. No repeated duplicates, hold poses, font, guide lines, shadows, stickers, dust, words or multiple characters. Consistent size, unchanged pixels where anatomy stable, modest head bob and ear swing only, purposeful natural staggered paws, centered placement in each cell; do not translate dog to simulate running. True transparency background, clean alpha; crisp pixel style close to attached atlas, gorgeous friendly natural galloping Corgi. Horizontal canvas 3:2, with more than 40 px gap between silhouettes. This is dog game bitmap art, not a drawing tutorial.",
+      "normalizedRowPath": "frame-row-3.png"
+    }
+  ],
+  "frames": [
+    {
+      "direction": "down",
+      "index": 0,
+      "sourceIndex": 0,
+      "sourceRegion": [
+        173,
+        52,
+        448,
+        404
+      ],
+      "sourceSupport": [
+        286,
+        404
+      ],
+      "scale": 0.28418230563002683,
+      "normalizedSupport": [
+        64,
+        116
+      ]
+    },
+    {
+      "direction": "down",
+      "index": 1,
+      "sourceIndex": 1,
+      "sourceRegion": [
+        644,
+        75,
+        934,
+        432
+      ],
+      "sourceSupport": [
+        758,
+        432
+      ],
+      "scale": 0.28418230563002683,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "down",
+      "index": 2,
+      "sourceIndex": 2,
+      "sourceRegion": [
+        1124,
+        94,
+        1419,
+        429
+      ],
+      "sourceSupport": [
+        1241,
+        429
+      ],
+      "scale": 0.28418230563002683,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "down",
+      "index": 3,
+      "sourceIndex": 3,
+      "sourceRegion": [
+        169,
+        565,
+        460,
+        901
+      ],
+      "sourceSupport": [
+        284,
+        901
+      ],
+      "scale": 0.28418230563002683,
+      "normalizedSupport": [
+        64,
+        114
+      ]
+    },
+    {
+      "direction": "down",
+      "index": 4,
+      "sourceIndex": 4,
+      "sourceRegion": [
+        650,
+        550,
+        938,
+        906
+      ],
+      "sourceSupport": [
+        764,
+        906
+      ],
+      "scale": 0.28418230563002683,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "down",
+      "index": 5,
+      "sourceIndex": 5,
+      "sourceRegion": [
+        1130,
+        537,
+        1412,
+        909
+      ],
+      "sourceSupport": [
+        1243,
+        909
+      ],
+      "scale": 0.28418230563002683,
+      "normalizedSupport": [
+        64,
+        117
+      ]
+    },
+    {
+      "direction": "left",
+      "index": 0,
+      "sourceIndex": 0,
+      "sourceRegion": [
+        52,
+        110,
+        459,
+        386
+      ],
+      "sourceSupport": [
+        254,
+        386
+      ],
+      "scale": 0.2660332541567696,
+      "normalizedSupport": [
+        64,
+        115
+      ]
+    },
+    {
+      "direction": "left",
+      "index": 1,
+      "sourceIndex": 1,
+      "sourceRegion": [
+        557,
+        115,
+        971,
+        406
+      ],
+      "sourceSupport": [
+        760,
+        406
+      ],
+      "scale": 0.2660332541567696,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "left",
+      "index": 2,
+      "sourceIndex": 2,
+      "sourceRegion": [
+        1069,
+        127,
+        1484,
+        413
+      ],
+      "sourceSupport": [
+        1272,
+        413
+      ],
+      "scale": 0.2660332541567696,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "left",
+      "index": 3,
+      "sourceIndex": 3,
+      "sourceRegion": [
+        57,
+        621,
+        452,
+        896
+      ],
+      "sourceSupport": [
+        252,
+        896
+      ],
+      "scale": 0.2660332541567696,
+      "normalizedSupport": [
+        64,
+        115
+      ]
+    },
+    {
+      "direction": "left",
+      "index": 4,
+      "sourceIndex": 4,
+      "sourceRegion": [
+        557,
+        618,
+        963,
+        897
+      ],
+      "sourceSupport": [
+        758,
+        897
+      ],
+      "scale": 0.2660332541567696,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "left",
+      "index": 5,
+      "sourceIndex": 5,
+      "sourceRegion": [
+        1058,
+        616,
+        1478,
+        890
+      ],
+      "sourceSupport": [
+        1270,
+        890
+      ],
+      "scale": 0.2660332541567696,
+      "normalizedSupport": [
+        64,
+        117
+      ]
+    },
+    {
+      "direction": "right",
+      "index": 0,
+      "sourceIndex": 0,
+      "sourceRegion": [
+        71,
+        115,
+        449,
+        375
+      ],
+      "sourceSupport": [
+        256,
+        375
+      ],
+      "scale": 0.28426395939086296,
+      "normalizedSupport": [
+        64,
+        115
+      ]
+    },
+    {
+      "direction": "right",
+      "index": 1,
+      "sourceIndex": 1,
+      "sourceRegion": [
+        571,
+        115,
+        960,
+        402
+      ],
+      "sourceSupport": [
+        764,
+        402
+      ],
+      "scale": 0.28426395939086296,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "right",
+      "index": 2,
+      "sourceIndex": 2,
+      "sourceRegion": [
+        1078,
+        126,
+        1467,
+        405
+      ],
+      "sourceSupport": [
+        1272,
+        405
+      ],
+      "scale": 0.28426395939086296,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "right",
+      "index": 3,
+      "sourceIndex": 3,
+      "sourceRegion": [
+        56,
+        626,
+        448,
+        898
+      ],
+      "sourceSupport": [
+        255,
+        898
+      ],
+      "scale": 0.28426395939086296,
+      "normalizedSupport": [
+        64,
+        115
+      ]
+    },
+    {
+      "direction": "right",
+      "index": 4,
+      "sourceIndex": 4,
+      "sourceRegion": [
+        566,
+        620,
+        959,
+        901
+      ],
+      "sourceSupport": [
+        762,
+        901
+      ],
+      "scale": 0.28426395939086296,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "right",
+      "index": 5,
+      "sourceIndex": 5,
+      "sourceRegion": [
+        1085,
+        617,
+        1477,
+        896
+      ],
+      "sourceSupport": [
+        1274,
+        896
+      ],
+      "scale": 0.28426395939086296,
+      "normalizedSupport": [
+        64,
+        117
+      ]
+    },
+    {
+      "direction": "up",
+      "index": 0,
+      "sourceIndex": 0,
+      "sourceRegion": [
+        180,
+        68,
+        387,
+        421
+      ],
+      "sourceSupport": [
+        292,
+        421
+      ],
+      "scale": 0.28610354223433243,
+      "normalizedSupport": [
+        64,
+        116
+      ]
+    },
+    {
+      "direction": "up",
+      "index": 1,
+      "sourceIndex": 1,
+      "sourceRegion": [
+        663,
+        72,
+        870,
+        429
+      ],
+      "sourceSupport": [
+        770,
+        429
+      ],
+      "scale": 0.28610354223433243,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "up",
+      "index": 2,
+      "sourceIndex": 2,
+      "sourceRegion": [
+        1155,
+        84,
+        1351,
+        429
+      ],
+      "sourceSupport": [
+        1250,
+        429
+      ],
+      "scale": 0.28610354223433243,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "up",
+      "index": 3,
+      "sourceIndex": 3,
+      "sourceRegion": [
+        194,
+        576,
+        384,
+        890
+      ],
+      "sourceSupport": [
+        287,
+        890
+      ],
+      "scale": 0.28610354223433243,
+      "normalizedSupport": [
+        64,
+        115
+      ]
+    },
+    {
+      "direction": "up",
+      "index": 4,
+      "sourceIndex": 4,
+      "sourceRegion": [
+        672,
+        559,
+        875,
+        923
+      ],
+      "sourceSupport": [
+        765,
+        923
+      ],
+      "scale": 0.28610354223433243,
+      "normalizedSupport": [
+        64,
+        119
+      ]
+    },
+    {
+      "direction": "up",
+      "index": 5,
+      "sourceIndex": 5,
+      "sourceRegion": [
+        1158,
+        548,
+        1355,
+        914
+      ],
+      "sourceSupport": [
+        1255,
+        914
+      ],
+      "scale": 0.28610354223433243,
+      "normalizedSupport": [
+        64,
+        117
+      ]
+    }
+  ]
+}

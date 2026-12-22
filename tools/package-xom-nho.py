@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import re
+import runpy
 import shutil
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
@@ -20,6 +21,11 @@ files += [legacy/f'{name}.png' for name in ('yard','scenes','dogs','pack','milo2
 files += [play/'ui'/name for name in ('dog-detail.css','dog-detail.js','polish.css','map.css','type.css','fonts/regular.woff','fonts/bold.woff','fonts/OFL.txt')]
 files += [play/name for name in ('index.html','style.css','app.js','yard-roam.js','motion-preview.js','art/asset-set.js','art/rice-bowl-v001.svg','art/veranda-planter-v001.svg','battle/battle.js','battle/battle.css','campaign/battle.js','campaign/battle.css','campaign/panels.js','campaign/panels.css','campaign/economy.js','battle/assets/od-san-phoi_v001-play.webp')]
 files += [play/'battle'/name for name in ('idle-catalog.js','idle-catalog.json','idle-renderer.js')]
+# Vàng's one handoff-reviewed Run: intentionally do not glob the review atlas folder.
+vang=runpy.run_path(str(root/'tools/export-vang-run-catalog.py'))
+if (root/vang['BROWSER']).read_text()!=vang['build_vang_catalog'](root):
+    raise SystemExit('Regenerate stale Vàng Run browser metadata.')
+files += [vang['SHEET'],vang['BROWSER']]
 files += [play/'compare'/name for name in ('index.html','compare.css','compare.js')]
 # Export only handoff-approved public battle sheets named in the shared Godot/browser catalog.
 battle_catalog=json.loads((root/play/'battle/idle-catalog.json').read_text())

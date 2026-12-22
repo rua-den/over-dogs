@@ -83,13 +83,17 @@ def main():
         clip=options[0]
         entries[ident]=prepare_clip(proto,ident,clip,source,clip["asset"]["sha256"],"stock")
         sources[ident]=source
-    for ident in args.review:
-        base=proto/"art/run-v2"
+    base=proto/"art/run-v2"
+    # This marker is shipped only with the explicit Vàng-in-yard release.
+    # Merely adding a candidate PNG/JSON must not promote it to the stock set.
+    live_authored={"vang-battle"} if (base/"vang-battle.js").is_file() else set()
+    for ident in sorted(live_authored|set(args.review)):
         clip=read(base/(ident+".json"))
         require(clip["version"]==1 and clip["id"]==ident and clip["asset"]["file"]==ident+".png",
                 f"Unexpected authored Run manifest: {ident}")
         source=(base/clip["asset"]["file"]).resolve()
-        entries[ident]=prepare_clip(proto,ident,clip,source,clip["asset"]["sha256"],"review")
+        scope="stock-authored" if ident in live_authored else "review"
+        entries[ident]=prepare_clip(proto,ident,clip,source,clip["asset"]["sha256"],scope)
         sources[ident]=source
     (out/"atlases").mkdir(parents=True)
     (out/"sprites").mkdir()
