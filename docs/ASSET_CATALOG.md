@@ -12,6 +12,16 @@ Mỗi phiên bản một dòng. Dùng ID ổn định dạng `od-<nhóm>-<tên>`
 | od-yard-clean | v001 | P0A.5-02 | Nháp | ImageGen | yard.png, nền dọc không HUD | od-concept-yard v002 | Thử nghiệm | Chờ kiểm tra trên máy |
 | od-dog-run | v001 | P0A.5-02 | Nháp | ImageGen | pack.png, 1024×1536, 6 giống × 4 tư thế, lật ngang | Bảng chín giống | Thử nghiệm | 24 khung, chưa kiểm chứng bốn hướng |
 
+## Gói dùng trong Xóm nhỏ P0A.5-04
+
+| Gói | Ở đâu trong game | Nguồn, phiên bản và ranh giới |
+|---|---|---|
+| [Bốn nền đấu](../prototypes/p0a5-04/art/generated-yard/README.md) | Ngõ tre, Bờ mương, Bến nước, Đầu làng | 4 tranh sinh riêng, cùng lưới 5×6; [manifest và cách xuất](../prototypes/p0a5-04/art/generated-yard/manifest.json). Sân phơi và sân nhà Goal v1 không thay hình. |
+| [Sổ cún và trang bị](../prototypes/p0a5-04/art/generated-dogs/README.md) | Sáu chân dung ở Sổ đàn, mười món ở Trang bị | Giữ cá thể và ảnh công khai đã chọn; icon mới là cutout từ tấm gốc. [Xem hai mẫu vòng đỏ](../prototypes/p0a5-04/art/generated-dogs/review.html) ở cỡ thật, không coi mẫu thử là mười bộ đồ đang đeo trong trận. |
+| Milo + Na, bốn hướng | Sân → 4 hướng | Album dùng đúng atlas đang có. Sổ mẫu riêng kiểm pose đánh dấu của Milo và chân trụ; không tráo run/idle/mark. Chưa duyệt toàn bộ chuyển động sản xuất. |
+
+Xem [bằng chứng chạy](../prototypes/p0a5-04/tests/CLASSIC_MVP.md). Việc đã tích hợp ảnh vào prototype không thay quyết định duyệt mỹ thuật; chưa có số liệu cảm giác hoặc hiệu năng trên điện thoại vật lý.
+
 ## Hồ sơ chi tiết khi cần
 
 - Mục đích, nơi hiển thị, mốc và biến thể. Nếu là chó, ghi giống, tuổi, dáng, hướng và biểu cảm.

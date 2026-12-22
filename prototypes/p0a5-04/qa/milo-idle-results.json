@@ -1,0 +1,109 @@
+{
+  "temporary_fixture_only": true,
+  "candidate_atlas_sha256": "3cde1b5cee9eacb7e53a74ae522d117c52a6f1777fd43e4c23d478d69106934d",
+  "pass": 6,
+  "cases": [
+    {
+      "package": "legacy",
+      "motion": "reduce",
+      "verified": {
+        "samples": [
+          "33.3333%",
+          "33.3333%",
+          "33.3333%",
+          "33.3333%",
+          "33.3333%"
+        ],
+        "size": "400% 400%",
+        "ym": "0px",
+        "source": "milo256.png",
+        "animation": "none"
+      }
+    },
+    {
+      "package": "legacy",
+      "motion": "no-preference",
+      "verified": {
+        "samples": [
+          "33.3333%",
+          "33.3333%",
+          "33.3333%",
+          "33.3333%",
+          "33.3333%"
+        ],
+        "size": "400% 400%",
+        "ym": "0px",
+        "source": "milo256.png",
+        "animation": "none"
+      }
+    },
+    {
+      "package": "correct",
+      "motion": "reduce",
+      "verified": {
+        "samples": [
+          "0%",
+          "0%",
+          "0%",
+          "0%",
+          "0%"
+        ],
+        "size": "200% 400%",
+        "ym": "0%",
+        "source": "idle.png",
+        "animation": "none"
+      }
+    },
+    {
+      "package": "correct",
+      "motion": "no-preference",
+      "verified": {
+        "samples": [
+          "0%",
+          "0%",
+          "100%",
+          "100%",
+          "0%"
+        ],
+        "size": "200% 400%",
+        "ym": "0%",
+        "source": "idle.png",
+        "animation": "od-milo-idle"
+      }
+    },
+    {
+      "package": "wrong-size",
+      "motion": "reduce",
+      "verified": {
+        "samples": [
+          "33.3333%",
+          "33.3333%",
+          "33.3333%",
+          "33.3333%",
+          "33.3333%"
+        ],
+        "size": "400% 400%",
+        "ym": "0px",
+        "source": "milo256.png",
+        "animation": "none"
+      }
+    },
+    {
+      "package": "wrong-size",
+      "motion": "no-preference",
+      "verified": {
+        "samples": [
+          "33.3333%",
+          "33.3333%",
+          "33.3333%",
+          "33.3333%",
+          "33.3333%"
+        ],
+        "size": "400% 400%",
+        "ym": "0px",
+        "source": "milo256.png",
+        "animation": "none"
+      }
+    }
+  ]
+}

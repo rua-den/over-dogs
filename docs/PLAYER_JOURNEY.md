@@ -1,6 +1,6 @@
 # P0A.5 • Từ lúc mở game đến khi trở về sân
 
-**Trạng thái — Đã đặc tả, chưa chạy thử.** [Kế hoạch v0.6](PLAN.md) · [Art Bible](ART_BIBLE.md) · [UI/UX](UI_UX_GUIDE.md) · [Quy trình asset](ASSET_PIPELINE.md)
+**Trạng thái — Có [prototype HTML chơi được](../prototypes/p0a5-04/index.html) và [bằng chứng QA](../prototypes/p0a5-04/tests/CLASSIC_MVP.md).** Còn mở: điện thoại thật, cảm nhận một tay và duyệt mỹ thuật/chuyển động trước khi chốt P0A.5. [Kế hoạch v0.6](PLAN.md) · [Art Bible](ART_BIBLE.md) · [UI/UX](UI_UX_GUIDE.md) · [Quy trình asset](ASSET_PIPELINE.md)
 
 Mở đầu bằng một bản bấm thử dọc trên điện thoại. Dùng cùng sân nhà cho cả lần đầu, lần trở lại và lúc đàn lớn. Dùng dữ liệu giả, các trạng thái trận và phần thưởng được dựng sẵn. Để người thử chuyển giữa các kịch bản và đặt lại dữ liệu. F12 sau này kiểm tra đủ sáu cụm màn hình với UI đã duyệt.
 
