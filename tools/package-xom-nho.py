@@ -3,6 +3,9 @@ Usage: python3 tools/package-xom-nho.py /path/to/new-or-empty-destination
 """
 from pathlib import Path
 import argparse
+import hashlib
+import json
+import re
 import shutil
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
@@ -15,8 +18,26 @@ files=[Path('index.html')]
 legacy=Path('prototypes/p0a5-03');play=Path('prototypes/p0a5-04')
 files += [legacy/f'{name}.png' for name in ('yard','scenes','dogs','pack','milo256','na256')]
 files += [play/name for name in ('index.html','style.css','app.js','yard-roam.js','motion-preview.js','art/asset-set.js','art/rice-bowl-v001.svg','art/veranda-planter-v001.svg','battle/battle.js','battle/battle.css','campaign/battle.js','campaign/battle.css','campaign/panels.js','campaign/panels.css','campaign/economy.js','battle/assets/od-san-phoi_v001-play.webp')]
-for glob in ('art/roster-v003/*.webp','art/run/*.webp','battle/assets/dog-*.png','art/generated-dogs/gear/*.webp','art/generated-dogs/portraits/*.webp','art/generated-dogs/pose/*.webp','art/generated-dogs/review.html','art/generated-dogs/review.js','art/generated-dogs/manifest.js','art/generated-yard/ngo-tre.webp','art/generated-yard/san-phoi-giu-co.webp','art/generated-yard/bo-muong.webp','art/generated-yard/ben-nuoc.webp','art/generated-yard/dau-lang.webp'):
+roster=Path('art/roster-v003')
+files += [play/roster/name for name in ('gallery.html','gallery.js','gallery.css','canonical-manifest.js')]
+catalog=json.loads((root/play/roster/'canonical-manifest.json').read_text())
+if len(catalog['roster'])!=16:
+    raise SystemExit('The roster manifest must contain 16 approved portraits.')
+# The gallery is the only new runtime consumer. Follow its exact proven files,
+# never copy arbitrary PNGs or private reference material from the working tree.
+for dog in catalog['roster']+catalog['household']:
+    entries=([dog['portrait']] if dog.get('portrait') else [])+[clip['asset'] for clip in dog['clips']]
+    for item in entries:
+        rel=(root/play/roster/item['file']).resolve().relative_to(root)
+        p=rel.as_posix()
+        if not re.fullmatch(r'prototypes/(?:p0a5-03/(?:dogs|na256|milo256)\.png|p0a5-04/art/(?:run/[a-z-]+\.webp|roster-v003/(?:[a-z0-9-]+\.webp|atlas/(?:lab|milo)/[a-z-]+\.png)))',p):
+            raise SystemExit('Unapproved roster runtime path: '+p)
+        if not (root/rel).is_file() or hashlib.sha256((root/rel).read_bytes()).hexdigest()!=item['sha256']:
+            raise SystemExit('Roster source does not match manifest: '+p)
+        files.append(rel)
+for glob in ('art/run/*.webp','battle/assets/dog-*.png','art/generated-dogs/gear/*.webp','art/generated-dogs/portraits/*.webp','art/generated-dogs/pose/*.webp','art/generated-dogs/review.html','art/generated-dogs/review.js','art/generated-dogs/manifest.js','art/generated-yard/ngo-tre.webp','art/generated-yard/san-phoi-giu-co.webp','art/generated-yard/bo-muong.webp','art/generated-yard/ben-nuoc.webp','art/generated-yard/dau-lang.webp'):
     files+=sorted(x.relative_to(root) for x in (root/play).glob(glob))
+files=list(dict.fromkeys(files))
 missing=[str(p) for p in files if not (root/p).is_file()]
 if missing: raise SystemExit('Missing runtime file: '+', '.join(missing))
 for rel in files:

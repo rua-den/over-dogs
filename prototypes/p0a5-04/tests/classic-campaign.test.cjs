@@ -10,7 +10,7 @@ function open(query=''){
  let ctx,seen=[],events={},mounted=0,cleaned=0;
  const N=()=>({dataset:{},style:{setProperty(){}},scrollTop:0,value:'Vàng',focus(){},insertAdjacentHTML(_,s){seen.push(s)},addEventListener:(ev,fn)=>{events[ev]=fn}});
  const main=N(),live=N();Object.defineProperty(main,'innerHTML',{set(x){seen=[x]}});
- const doc={baseURI:'https://g.invalid/index.html',currentScript:{src:'https://g.invalid/campaign/battle.js'},querySelector:k=>k==='#app'?main:k==='#live'?live:N()};
+ const doc={addEventListener(){},baseURI:'https://g.invalid/index.html',currentScript:{src:'https://g.invalid/campaign/battle.js'},querySelector:k=>k==='#app'?main:k==='#live'?live:N()};
  ctx=vm.createContext({document:doc,location:{search:query},URL,URLSearchParams,setTimeout:()=>0,clearTimeout(){},Date:Clock,
    localStorage:{getItem:k=>m.get(k)??null,setItem(k,v){m.set(k,v);history.push(k)}},ODYardRoam:{mount(){mounted++},unmount(){cleaned++}}});
  ctx.window=ctx;for(const name of ['campaign/economy.js','campaign/battle.js'])vm.runInContext(fs.readFileSync(path.join(root,name),'utf8'),ctx);

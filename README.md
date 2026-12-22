@@ -13,6 +13,7 @@ Chạy `python3 -m http.server 8000` từ gốc repo rồi mở **http://localho
 1. Gặp Vàng, đặt tên, cho ăn rồi đưa đội năm cún vào trận hướng dẫn. Bốn bạn đầu là khách mượn; phần thưởng ba cơm chỉ cộng khi bấm nhận.
 2. Kết bạn với đàn, xếp đội, mở năm chặng qua ba vùng. Có chặng giữ hai trong ba cọc, chặng đánh trùm, đất sinh cơm, huấn luyện và mười món trang bị.
 3. Đóng tab rồi quay lại để xem sổ sân. Trong **Cài đặt → Kịch bản thử**, các ca mẫu có lượt lưu riêng; trở về lượt chính thì đàn và số cơm vẫn còn. Tiến độ chỉ ở trình duyệt đang dùng, chưa đồng bộ qua máy hay tên miền khác.
+4. Mở **Cài đặt → Thư viện 16 cún** để phân biệt mẫu hình đã duyệt với chuyển động đã có. Sổ này không tự mở khóa cún hay đổi đội hình. Trong sân, **Chạy 4 hướng** cho xem Na và Milo chạy thật, có chạy chậm, dừng và xem từng khung. Chạm gạch trống để tối đa ba cún có sprite chạy gần nhất đuổi bóng.
 
 Đây là **prototype HTML P0A.5**, không phải bản phát hành cuối. [Phạm vi, giới hạn và cách chạy QA](prototypes/p0a5-04/tests/CLASSIC_MVP.md) · [Cổng nghiệm thu còn mở](docs/PLAYER_JOURNEY.md) · [Sổ trang bị và chuyển động](prototypes/p0a5-04/art/generated-dogs/review.html).
 

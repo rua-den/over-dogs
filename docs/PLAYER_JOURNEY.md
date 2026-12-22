@@ -25,6 +25,9 @@ Mở đầu bằng một bản bấm thử dọc trên điện thoại. Dùng c�
 - Nếu có phát sinh, hiện một thẻ gọn về sản lượng, thức ăn đã dùng và thay đổi lãnh thổ. Có thể thu gọn để xem đàn. Phân biệt khoản tự hạch toán với thưởng còn chờ nhận. Mở lại, đóng thẻ và bấm hai lần đều không nhân đôi tài nguyên.
 - Thanh dưới giữ Nhà, Túi, Nhiệm vụ, Bản đồ. Từ sân vào Đàn chó để lọc, chọn cá thể, mở hồ sơ, huấn luyện và trang bị. Từ bản đồ mở chi tiết đất, đội hình rồi xuất trận. Cài đặt ở góc trên. Nút quay lại giữ lựa chọn và vị trí cuộn.
 
+- **Chạy 4 hướng** mở đường chạy thử Na và Milo trên chính sân Goal v1. Nút hướng hoặc phím mũi tên đổi hướng; có tốc độ một nửa, tạm dừng và xem từng khung bằng album riêng. Chạm khoảng trống sân để ném bóng cho tối đa ba cún chuyển động gần nhất, không đổi chó đã chọn hay sổ đàn. Nếu máy bật giảm chuyển động, chỉ xem dáng đứng.
+- **Cài đặt → Thư viện 16 cún** là thư viện hình tham chiếu và sprite đang có, không phải danh sách cún đã kiếm được trong campaign. Nút Về sân trở lại đúng lượt chơi; mẫu 1/5/10 không đổi lượt lưu chính.
+
 ## 3. Sân nhà khi đàn lớn
 
 Hình 2 gợi ý chất liệu, ánh sáng và cảm giác trở về nhà. Bố cục dùng cho một chó cần được dựng lại để chừa sân. Giữ mái ngói, xe và cây ở rìa. Tách nền sạch, đạo cụ, lớp che phía trước, bóng, từng chó, phản hồi chọn và HUD. Không gắn sẵn chó, bát dùng được, chữ hoặc nút vào nền.

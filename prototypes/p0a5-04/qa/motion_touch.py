@@ -13,7 +13,7 @@ def run(url,out):
         p=ctx.new_page();p.set_default_timeout(45000);p.goto(url)
         tap=lambda a:finger(p,p.locator('[data-a="'+a+'"]'))
         tap('adopt');raw=p.evaluate('(k)=>localStorage.getItem(k)',KEY)
-        tap('motion')
+        tap('runDemo');tap('motion')
         s=p.locator('.od-motion-preview')
         assert p.locator('[data-a=motionToggle]').is_disabled()
         for dog in ['na','milo']:
@@ -33,7 +33,7 @@ def run(url,out):
                 assert s.get_attribute('data-pose')=='0'
                 cases.append([dog,direction,[0,1,2,3,0]])
         tap('home');assert p.evaluate('(k)=>localStorage.getItem(k)',KEY)==raw
-        p.emulate_media(reduced_motion='no-preference');tap('motion');start=s.get_attribute('data-pose')
+        p.emulate_media(reduced_motion='no-preference');tap('runDemo');tap('motion');start=s.get_attribute('data-pose')
         p.wait_for_function('(start)=>document.querySelector(".od-motion-preview").dataset.pose!==start',arg=start)
         tap('motionToggle');before=s.get_attribute('data-pose');p.wait_for_timeout(450);assert s.get_attribute('data-pose')==before
         tap('motionStep');assert int(s.get_attribute('data-pose'))==(int(before)+1)%4
