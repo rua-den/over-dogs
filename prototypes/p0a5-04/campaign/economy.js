@@ -12,6 +12,16 @@
     ['dachshund','Lạp Xưởng','Dachshund','dachshund','Lanh lợi',131,24,104,2,'prologue',0],
     ['pug','Bánh Bao','Pug','pug','Dai sức',147,27,103,2,'campaign',10]
   ];
+  // Individual effects are separate from breed/base stats. Classic tutorial guests are unchanged.
+  const personalities=Object.freeze({
+    vang:{desc:'Vẫn tập được từ 25 độ no thay vì 35.',minFood:25},
+    collie:{desc:'Canh tuyến đầu: thêm 10 HP mỗi khi ra trận.',health:10},
+    milo:{desc:'Tích thanh hành động nhanh hơn: +4 tốc.',speed:4},
+    golden:{desc:'Tiếng sủa nặng hơn: +2 lực cho mỗi đòn.',power:2},
+    dachshund:{desc:'Học nhanh: mỗi buổi tập chỉ tốn 1 xu thay vì 2.',price:1},
+    pug:{desc:'Mỗi buổi tập chỉ mất 10 độ no thay vì 15.',effort:10}
+  });
+  const trainingRule=id=>({minFood:personalities[id]?.minFood??35,price:personalities[id]?.price??2,effort:personalities[id]?.effort??15});
   const arts=['vang','collie','milo','golden','dachshund','pug'];
   const ROSTER=Object.freeze(rows.map(([id,name,breed,art,trait,health,power,speed,range,unlock,price],i)=>
     Object.freeze({id,name,breed,art,battleArt:arts[i],trait,health,power,speed,range,unlock,price})));
@@ -69,6 +79,8 @@
          num(s.activeRun.token,1,s.nextRun-1)&&num(s.activeRun.cost,0,12)))||
        !isObj(s.away)||typeof s.away.clockRollback!=='boolean'||
        !['rice','spent','unpaid','produced','elapsedMs','clampedMs'].every(k=>num(s.away[k],0,Number.MAX_SAFE_INTEGER))) return false;
+    if(s.nextMealAt!==undefined && !num(s.nextMealAt,s.tickAt+1,Number.MAX_SAFE_INTEGER))return false;
+    if(s.land && s.nextMealAt!==undefined && s.nextMealAt!==s.land.nextFoodAt)return false;
     if(s.pendingStage&&s.activeRun) return false;
     const used=new Set();
     for(const [k,holder] of Object.entries(s.gear)) if(holder!==null){
@@ -111,6 +123,7 @@
     if(!base||!s.owned.includes(id))return null;
     const n=s.dogs[id].training;
     const value={health:base.health+6*n,power:base.power+2*n,speed:base.speed+3*n,range:base.range};
+    for(const k of ['health','power','speed'])value[k]+=personalities[id][k]??0;
     for(const [item,holder] of Object.entries(s.gear))if(holder===id){
       const g=gearBy[item];for(const k of ['health','power','speed'])value[k]+=g[k];
     }
@@ -150,36 +163,35 @@
   }
   function checkpoint(s,now) {
     now=at(now);
-    if(now<s.tickAt){if(s.land)s.away.clockRollback=true;return;}
-    if(!s.land){s.tickAt=now;return;}
-    const span=now-s.tickAt, effective=Math.min(now,s.tickAt+CAP_MS), skip=now-effective;
+    if(now<s.tickAt){if(s.fed||s.land)s.away.clockRollback=true;return;}
+    // The first hand-fed bowl opens care; it never consumes an onboarding player's only rice.
+    if(!s.fed&&!s.land){s.tickAt=now;return;}
+    // v1 migration: inherit the old land clock, or the last known household checkpoint.
+    const nextMeal=s.nextMealAt??s.land?.nextFoodAt??s.tickAt+FOOD_MS;
+    const effective=Math.min(now,s.tickAt+CAP_MS), skip=now-effective;
     s.away.elapsedMs=sat(s.away.elapsedMs,effective-s.tickAt);
     s.away.clampedMs=sat(s.away.clampedMs,skip);
-    // Current deployed team and territory keeper uniquely consume food; kennel dogs do not.
-    const service=new Set([...s.team,s.owned[0]]);
-    while(Math.min(s.land.nextIncomeAt,s.land.nextFoodAt)<=effective) {
-      if(s.land.nextFoodAt<=s.land.nextIncomeAt) {
-        s.land.nextFoodAt+=FOOD_MS;
-        for(const id of service) {
-          if(s.wallet.rice>0){s.wallet.rice--;s.away.spent=sat(s.away.spent,1);s.dogs[id].food=Math.min(100,s.dogs[id].food+10);}
-          else{s.away.unpaid=sat(s.away.unpaid,1);s.dogs[id].food=Math.max(0,s.dogs[id].food-8);}
-        }
-      } else {
-        s.land.nextIncomeAt+=INCOME_MS;
-        s.away.produced=sat(s.away.produced,1);
-        s.away.rice=Math.min(MAX_RICE,s.away.rice+1);
-      }
+    const service=serviceIds(s);
+    const meals=effective<nextMeal?0:1+Math.floor((effective-nextMeal)/FOOD_MS);
+    // At most 12 rounds per catch-up; held food is distinct from unclaimed territory production.
+    for(let i=0;i<meals;i++)for(const id of service){
+      if(s.wallet.rice>0){s.wallet.rice--;s.away.spent=sat(s.away.spent,1);s.dogs[id].food=Math.min(100,s.dogs[id].food+10);}
+      else{s.away.unpaid=sat(s.away.unpaid,1);s.dogs[id].food=Math.max(0,s.dogs[id].food-8);}
     }
-    if(span>CAP_MS) {
-      s.land.nextIncomeAt+=skip;
-      s.land.nextFoodAt+=skip;
+    s.nextMealAt=nextMeal+meals*FOOD_MS+skip;
+    if(s.land){
+      const n=effective<s.land.nextIncomeAt?0:1+Math.floor((effective-s.land.nextIncomeAt)/INCOME_MS);
+      s.away.produced=sat(s.away.produced,n);s.away.rice=Math.min(MAX_RICE,s.away.rice+n);
+      s.land.nextIncomeAt+=n*INCOME_MS+skip;s.land.nextFoodAt=s.nextMealAt;
     }
     s.tickAt=now;
   }
+  function serviceIds(s){return [...new Set([...s.team,...(s.land?[s.owned[0]]:[])])];}
   function awayPreview(s,now=Date.now()){
     const p=copy(s);
     checkpoint(p,now);
     return {...p.away,accrued:p.away.rice,income:p.away.rice,
+      service:serviceIds(p),nextMealMs:p.nextMealAt?Math.max(0,p.nextMealAt-p.tickAt):null,
       ownedLand:!!p.land, nextInMs:p.land?Math.max(0,Math.min(INCOME_MS,p.land.nextIncomeAt-p.tickAt)):null};
   }
   const actions={
@@ -199,9 +211,10 @@
       if(!s.adopted||!s.owned.includes(a.id))return fail('not-owned');
       const d=s.dogs[a.id];
       if(d.training===4)return fail('training-cap');
-      if(d.food<35)return fail('hungry');
-      if(s.wallet.coins<2)return fail('not-enough-coins');
-      s.wallet.coins-=2;d.food-=15;d.training++;
+      const rules=trainingRule(a.id);
+      if(d.food<rules.minFood)return fail('hungry');
+      if(s.wallet.coins<rules.price)return fail('not-enough-coins');
+      s.wallet.coins-=rules.price;d.food-=rules.effort;d.training++;
       return pass({training:d.training,stats:totals(s,a.id)});},
     settlePrologue(s,a){
       if(!s.adopted||!s.fed)return fail('must-feed');
@@ -261,11 +274,15 @@
       if(!s.land){
         // high-water timestamp prevents a backwards device clock from granting double revenue.
         const t=Math.max(s.tickAt,at(now));
-        s.land={stageId:p.id,nextIncomeAt:t+INCOME_MS,nextFoodAt:t+FOOD_MS};unlockedLand=true;
+        s.land={stageId:p.id,nextIncomeAt:t+INCOME_MS,nextFoodAt:s.nextMealAt??t+FOOD_MS};unlockedLand=true;
       }
       if(p.gearId&&!own(s.gear,p.gearId)){s.gear[p.gearId]=null;gear=p.gearId;}
       return pass({id:p.id,rice:addRice(s,p.rice),coins:addCoins(s,p.coins),gear,unlockedLand});},
     touch(){return pass();},
+    acknowledgeCare(s){
+      if(s.away.rice>0||!(s.away.spent||s.away.unpaid||s.away.clampedMs||s.away.clockRollback))return fail('nothing-to-claim');
+      s.away=ledger();return pass();
+    },
     claimAway(s){
       if(!s.land||s.away.rice<1)return fail('nothing-to-claim');
       // Only an explicit claim credits territory income; the persisted high-water mark stays.
@@ -288,7 +305,7 @@
     return {state:next,ok:true,reason:null,event:{type:action.type,...event}};
   }
   const api=Object.freeze({VERSION,KEY,STAGE_ORDER,ROSTER,GEAR,fresh,load,save,valid,dispatch,stats:totals,recruitStatus,stageStatus,awayPreview,
-    rules:Object.freeze({incomeMs:INCOME_MS,foodMs:FOOD_MS,capMs:CAP_MS,maxRice:MAX_RICE,trainingCap:4})});
+    trainingRule,traitText:id=>personalities[id]?.desc??'',rules:Object.freeze({incomeMs:INCOME_MS,foodMs:FOOD_MS,capMs:CAP_MS,maxRice:MAX_RICE,trainingCap:4})});
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.OverDogsMVP=api;
 })(typeof globalThis==='undefined'?this:globalThis);

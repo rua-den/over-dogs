@@ -23,7 +23,7 @@ function open(query=''){
 function has(page,text){A.ok(page.html().includes(text),text)}
 let p=open();has(p,'Một người bạn nhỏ');A.equal(m.size,0);p.click('adopt');p.click('feed:0');p.click('map');p.click('stage');p.click('battle');
 p.classic().onResult({outcome:'won',formation:[22,16,18,25,29]});p.click('claim');p.click('claim');
-A.deepEqual(p.key().owned,[0]);A.equal(p.key().rice,3);A.equal(p.key().campaign,undefined);has(p,'Kết bạn với đàn hàng xóm');
+A.deepEqual(p.key().owned,[0]);A.equal(p.key().rice,3);A.equal(p.key().campaign.prologue,'claimed');A.ok(p.key().campaign.nextMealAt>p.key().campaign.tickAt);has(p,'Kết bạn với đàn hàng xóm');
 m.set('overdogs.mvp.lab.economy.v001','do-not-read-or-touch');let acts=k=>p.click('campaign:'+k);
 acts('team');for(const id of ['collie','milo','golden','dachshund'])acts('recruit-'+id);
 A.equal(p.key().owned.length,5);A.equal(p.key().campaign.team.length,5);let pathResults=[];

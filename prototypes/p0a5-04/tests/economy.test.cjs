@@ -191,3 +191,51 @@ test('draw refunds exact entry cost once; loss never adds extra cost or fatigue'
  assert.equal(l.result.state.wallet.rice,1);
  assert.deepEqual(l.result.state.dogs,s.dogs);
 });
+
+test('care opens after first guided meal, independent of land; no invented pre-adoption debt',()=>{
+ const hour=3600000,wake=t+hour*24;
+ let s=ok(E.fresh(t),'adopt').state;s=ok(s,'touch',{},wake).state;
+ assert.equal(s.wallet.rice,1);assert.equal(s.away.unpaid,0);
+ s=ok(s,'feed',{id:'vang'},wake).state;
+ s=ok(s,'touch',{},wake+30*60000).state;assert.equal(s.away.unpaid,1);
+ assert.equal(s.land,null);assert.equal(s.dogs.vang.food,62);
+ const snap=JSON.stringify(s);assert.equal(JSON.stringify(ok(s,'touch',{},s.tickAt).state),snap);
+ s=ok(s,'acknowledgeCare',{},s.tickAt).state;assert.equal(s.away.unpaid,0);
+ s=ok(s,'gather',{},s.tickAt).state;assert.equal(s.wallet.rice,2);
+});
+test('migrate v1 care deadline without restarting, continuous pre-land cycle, bounded long sleep',()=>{
+ let s=first();delete s.nextMealAt;s.land.nextFoodAt=t+17*60000;s=ok(s,'touch',{},t+16*60000).state;
+ assert.equal(s.nextMealAt,t+17*60000);s=ok(s,'touch',{},t+17*60000).state;assert.equal(s.away.spent,5);
+ const old=preCampaign();delete old.nextMealAt;const now=t+14*86400000;
+ const wake=ok(old,'touch',{},now).state;
+ assert.equal(wake.away.spent+wake.away.unpaid,12*5);assert.equal(wake.away.rice,0);
+ const saved=JSON.stringify(wake);
+ const repeats=ok(ok(wake,'touch',{},now-86400000).state,'touch',{},now).state;
+ assert.equal(repeats.tickAt,now);assert.equal(repeats.away.spent,wake.away.spent);
+ assert.deepEqual(repeats.dogs,JSON.parse(saved).dogs);
+ const prior=ok(preCampaign(),'touch',{},t+20*60000).state;
+ const land=first(prior,t+20*60000);
+ assert.equal(land.nextMealAt,t+30*60000);assert.equal(land.land.nextFoodAt,land.nextMealAt);
+});
+test('settle old team before swap; off-team keeper served once; resting dog really free',()=>{
+ let s=first();s=ok(s,'recruit',{id:'pug'}).state;
+ s=ok(s,'team',{ids:['collie','pug']},t+30*60000).state;
+ assert.equal(s.away.spent,5);assert.equal(s.dogs.pug.food,55);
+ const a=E.awayPreview(s,t+60*60000);assert.deepEqual(a.service,['collie','pug','vang']);
+ assert.equal(a.spent+a.unpaid,8);s=ok(s,'touch',{},t+60*60000).state;
+ assert.equal(s.dogs.milo.food,65);assert.equal(s.dogs.pug.food,47);
+});
+test('all six individual personalities change either battle stats or actual training transaction',()=>{
+ let s=first();s=ok(s,'recruit',{id:'pug'}).state;
+ s.wallet.coins=30;
+ for(const id of ['collie','milo','golden']){
+   const key={collie:'health',milo:'speed',golden:'power'}[id],n={collie:10,milo:4,golden:2}[id];
+   const base=E.ROSTER.find(x=>x.id===id);
+   assert.equal(ok(s,'beginStage',{stage:stages[0]}).event.team.find(x=>x.id===id)[key],base[key]+n);
+ }
+ s.dogs.vang.food=25;s.dogs.milo.food=25;fail(s,'train','hungry',{id:'milo'});
+ assert.equal(ok(s,'train',{id:'vang'}).state.dogs.vang.food,10);
+ assert.equal(ok(s,'train',{id:'dachshund'}).state.wallet.coins,29);
+ assert.equal(ok(s,'train',{id:'pug'}).state.dogs.pug.food,45);
+ for(const d of E.ROSTER)assert.ok(E.traitText(d.id).length>=15);
+});

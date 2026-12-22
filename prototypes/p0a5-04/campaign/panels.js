@@ -11,7 +11,7 @@ const CampaignUI=(()=>{
   const why=k=>F[k]||'Thao tác chưa khả dụng.';
   let stageIndex=0,subject='vang',lastResult=null,runToken=null,formCache=null;
   function read(now=Date.now()){
-    if(!state.firstBattleClaimed)return null;
+    if(!state.fed&&!state.firstBattleClaimed)return null;
     let s;
     if(Object.hasOwn(state,'campaign')){
       if(!E.valid(state.campaign))return null;
@@ -21,7 +21,7 @@ const CampaignUI=(()=>{
       s.owned=E.ROSTER.map(d=>d.id).filter(id=>state.owned.includes(numId[id]));
       s.team=s.owned.slice(0,5);s.dogs=Object.fromEntries(s.owned.map(id=>[id,{food:55,training:0}]));
     }
-    s.name=state.name;s.wallet={rice:state.rice,coins:state.coins};
+    s.prologue=state.firstBattleClaimed?'claimed':'unplayed';s.name=state.name;s.wallet={rice:state.rice,coins:state.coins};
     s.owned.forEach(id=>s.dogs[id].food=state.food[numId[id]]??55);
     return E.valid(s)?s:null;
   }
@@ -35,9 +35,10 @@ const CampaignUI=(()=>{
     }state.food[n]=s.dogs[id].food}
     save();return out.event;
   }
-  function resume(){if(!Object.hasOwn(state,'campaign'))return;
-    const s=read();if(!s)return;if(s.activeRun){transact({type:'settleStage',stage:s.activeRun.id,token:s.activeRun.token,outcome:'abandoned'})}
-    else if(s.land)transact({type:'touch'});
+  function resume(interrupted=true){if(!state.fed&&!state.firstBattleClaimed)return;
+    // Legacy saves without a timestamp start now; never retroactively charge unknown time.
+    const s=read();if(!s)return;if(s.activeRun&&interrupted){transact({type:'settleStage',stage:s.activeRun.id,token:s.activeRun.token,outcome:'abandoned'})}
+    else transact({type:'touch'});
   }
   const link=(key,label,cls='sub',extra='')=>btn('campaign:'+key,label,cls,'',extra);
   const panel=(over,title,html,back='home')=>layout('book',book(over,title,'<div class="scroll od-c-list">'+html+'</div>',back));
@@ -53,11 +54,21 @@ const CampaignUI=(()=>{
     layout('map',mid,slab(stage.region+' · '+s.cleared.length+'/5 chặng','Đường qua xóm',tip(s),foot,'flag'))
   }
   function append(host,html){if(host)host.insertAdjacentHTML('beforeend',html)}
+  function receipt(){
+    const s=read();if(!s)return '';
+    const a=E.awayPreview(s);
+    if(!(a.spent||a.unpaid||a.rice||a.clampedMs||a.clockRollback))return '';
+    return link('ledger','Sổ khi vắng · ăn '+a.spent+' · thiếu '+a.unpaid+' · thu '+a.rice,'od-receipt');
+  }
   function decorate(view){
     const s=read();if(!s)return;
     if(view==='home'){
+      append($('.view'),receipt());
+      if(!state.firstBattleClaimed)return;
       const msg=s.pendingStage?'Nhận thưởng chặng':s.owned.length<5?'Kết bạn với đàn hàng xóm':'Tiếp tục hành trình';
       append($('.slab'),link(s.pendingStage?'reward':s.owned.length<5?'team':'trail',msg,'sub'))
+    }else if(!state.firstBattleClaimed){
+      if(view==='bag'&&state.fed)append($('.book'),link('ledger','Sổ khẩu phần'));
     }else if(view==='kennel')append($('.book'),link('team','Tuyển bạn · Đội ra trận','sub'));
     else if(view==='bag')append($('.book'),'<div class="actionrow">'+link('items','Trang bị')+link('ledger','Sổ đất')+(!s.wallet.rice?link('gather','Xin 2 cơm','action'):'')+'</div>');
     else if(view==='profile'&&s.owned.includes(dogId(sel)))append($('.scroll'),link('care-'+dogId(sel),'Huấn luyện · Trang bị','action'))
@@ -77,8 +88,9 @@ const CampaignUI=(()=>{
   function care(){
     const s=read();if(!s)return fallback();const d=s.dogs[subject],stats=E.stats(s,subject);
     if(!d||!stats)return team();const worn=E.GEAR.filter(g=>s.gear[g.id]===subject).map(g=>g.name);
-    panel('Hồ sơ · '+spec(subject).trait,names(subject),row('Buổi tập '+d.training+'/4','HP '+stats.health+' · Lực '+stats.power+' · Tốc '+stats.speed+' · No '+d.food+'/100')+
-      row('Tập sức bền','2 xu, -15 độ no. Mỗi buổi +6 HP, +2 lực, +3 tốc.',link('train','Tập · 2 xu','action',''+(d.training>=4||d.food<35||s.wallet.coins<2?'disabled':'')))+
+    const rule=E.trainingRule(subject);
+    panel('Hồ sơ · '+spec(subject).trait,esc(names(subject)),row('Tính cách · '+spec(subject).trait,E.traitText(subject))+row('Buổi tập '+d.training+'/4','HP '+stats.health+' · Lực '+stats.power+' · Tốc '+stats.speed+' · No '+d.food+'/100')+
+      row('Tập sức bền',rule.price+' xu, −'+rule.effort+' độ no; cần '+rule.minFood+' độ no. +6 HP, +2 lực, +3 tốc.',link('train','Tập · '+rule.price+' xu','action',''+(d.training>=4||d.food<rule.minFood||s.wallet.coins<rule.price?'disabled':'')))+
       row('Phần cơm','Túi: '+s.wallet.rice+' cơm · '+s.wallet.coins+' xu',link('meal','Ăn · 1 cơm','sub',(s.wallet.rice<1||d.food>=100)?'disabled':''))+
       row('Đang mặc',worn.join(', ')||'Chưa đeo món nào',link('gear','Chọn đồ'))+link('team','Về sổ đàn'),'home')
   }
@@ -90,7 +102,7 @@ const CampaignUI=(()=>{
       if(owned)detail+=' · '+(who?'Đang đeo: '+names(who):'Trong túi');
       return row(g.name,detail,owned?link('equip-'+g.id,who===subject?'Tháo':who?'Chuyển sang '+names(subject):'Đeo','sub'):link('buy-'+g.id,'Mua · '+g.price+' xu','sub',s.wallet.coins<g.price?'disabled':''))
     }).join('');
-    panel(s.wallet.coins+' xu · '+Object.keys(s.gear).length+'/10 món','Đồ của '+names(subject),row('Mỗi vị trí đeo một món','Đổi vật phẩm sẽ cất món cũ vào túi. Đổi cún ở Sổ đàn.',link('team','Đổi cún'))+lines,'bag')
+    panel(s.wallet.coins+' xu · '+Object.keys(s.gear).length+'/10 món','Đồ của '+esc(names(subject)),row('Mỗi vị trí đeo một món','Đổi vật phẩm sẽ cất món cũ vào túi. Đổi cún ở Sổ đàn.',link('team','Đổi cún'))+lines,'bag')
   }
   function trail(){
     const s=read();if(!s)return fallback();
@@ -130,13 +142,15 @@ const CampaignUI=(()=>{
     panel('Kết quả · '+B.stages[stageIndex].region,won?'Thắng lại':draw?'Hòa trận':'Chưa qua chặng',row(B.stages[stageIndex].name,whyResult)+(r?row('Trận vừa rồi',r.turns+' lượt · '+r.detail.seconds+' giây mô phỏng'):'')+link('again','Xếp lại đội','action')+link('trail','Về bản đồ'),'map')
   }
   function ledger(){const s=read();if(!s)return fallback();const a=E.awayPreview(s);
+    const n=a.service.length, mins=Math.ceil((a.nextMealMs??E.rules.foodMs)/60000);
     panel('Sổ thu chi · '+(s.land?'Đất đã giữ':'Đất chưa mở'),'Sổ đất',row(s.land?'Ngõ tre · Nguồn cơm':'Chưa có đất sản xuất',s.land?'Mỗi 5 phút có 1 cơm để nhận. Mỗi 30 phút đàn hoạt động ăn; chó trong chuồng nghỉ miễn phí.':'Vượt Ngõ tre và nhận thưởng để mở nguồn cơm.')+
-    row('Kể từ lần nhận trước',Math.floor(a.elapsedMs/60000)+' phút · Sản lượng '+a.produced+' · Đã ăn '+a.spent+' · Thiếu '+a.unpaid)+
-    row('Chờ nhập túi',a.rice+' phần'+(a.clockRollback?' · Đồng hồ máy đã lùi, không cộng hai lần.':'')+(a.clampedMs?' · Chỉ tính tối đa sáu giờ mỗi đợt.':''),link('harvest','Nhận cơm','action',a.rice?'':'disabled'))+link('trail','Về đường qua xóm'),'bag')
+    row('Khẩu phần tự động',a.service.map(names).join(', ')+' · '+n+' phần mỗi 30 phút. Bữa tới sau '+mins+' phút; đủ '+Math.floor(s.wallet.rice/n)+' bữa trọn đàn. Chó nghỉ không tiêu cơm; cơm đất chưa nhận không dùng để ăn.')+
+    row('Kể từ lần chốt sổ',Math.floor(a.elapsedMs/60000)+' phút · Sản lượng '+a.produced+' · Đã ăn '+a.spent+' · Thiếu '+a.unpaid)+
+    row('Chờ nhập túi',a.rice+' phần'+(a.clockRollback?' · Đồng hồ máy đã lùi, không cộng hai lần.':'')+(a.clampedMs?' · Chỉ tính tối đa sáu giờ mỗi đợt.':''),a.rice?link('harvest','Nhận cơm','action'):(a.spent||a.unpaid||a.clampedMs||a.clockRollback)?link('ack','Đã xem','sub'):'')+(state.firstBattleClaimed?link('trail','Về đường qua xóm'):btn('home','Về sân','sub')),'bag')
   }
   function feed(n){const id=dogId(n);if(transact({type:'feed',id}))say(names(id)+' ăn một phần cơm.')}
   function action(key){
-    if(!state.firstBattleClaimed)return;
+    if(!state.firstBattleClaimed&&(!state.fed||!['ledger','ack','harvest'].includes(key)))return;
     const s=read();if(!s)return note(why('invalid-save'));
     if(key.startsWith('recruit-')){const id=key.slice(8);if(transact({type:'recruit',id}))say(names(id)+' đã về với đàn.');return}
     if(key.startsWith('toggle-')){const id=key.slice(7),ids=s.team.includes(id)?s.team.filter(k=>k!==id):[...s.team,id];if(transact({type:'team',ids})){formCache=null;say('Đã cập nhật đội.')}return}
@@ -147,6 +161,7 @@ const CampaignUI=(()=>{
     switch(key){
       case 'meal':return feed(numId[subject]);case 'train':if(transact({type:'train',id:subject}))say('Đã tập xong một buổi.');return;
       case 'claim':if(s.pendingStage&&transact({type:'claimStage',stageId:s.pendingStage.id})){lastResult=null;jump('map');note('Đã nhận thưởng chặng.')}return;
+      case 'ack':if(transact({type:'acknowledgeCare'}))say('Đã ghi nhận sổ khẩu phần.');return;
       case 'harvest':if(transact({type:'claimAway'}))say('Đã nhập cơm từ đất.');return;
       case 'gather':if(transact({type:'gather'}))say('Đã xin được 2 phần cơm.');return;
       case 'items':subject=s.team[0];return jump('campaignGear');
