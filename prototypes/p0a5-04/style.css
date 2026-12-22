@@ -5,3 +5,28 @@
 #app[data-back=yard]:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(art/veranda-planter-v001.svg) center/cover no-repeat}
 #app[data-milo-atlas="idle-v002"] .pup.milo{background-image:var(--od-milo-idle);background-size:200% 400%;background-position-y:0%!important;background-position-x:0%;animation:none;transform:none}
 @media(prefers-reduced-motion:no-preference){#app[data-milo-atlas="idle-v002"] .pup.milo{animation:od-milo-idle 840ms step-end infinite}@keyframes od-milo-idle{0%,100%{background-position-x:0%}50%{background-position-x:100%}}}
+
+/* P0A.5-03 (Goal v1): keep the brick court visible, with two compact teal/gold rails. */
+body{background:radial-gradient(ellipse at center,#225457,#071f23)}
+#app{width:min(100vw,64dvh,600px);height:100dvh;max-height:none}
+#app[data-scene=home]:before{background:url(../p0a5-03/yard.png) center / 100% 100% no-repeat}
+#app[data-scene=home]:after{display:none}
+#app .shell{padding-inline:2.4cqw}
+.yardIcon{display:inline-block;width:clamp(23px,6cqw,34px);aspect-ratio:1;flex:none;background:url(../p0a5-03/dogs.png) 0 0/400% 400% no-repeat}
+.od-hud,.od-dock,.motions,.ballBtn,.yardTip,.od-receipt{background:linear-gradient(#184f50,#082c30);color:#fff2cb;border:2px solid #ebc366;box-shadow:inset 0 0 0 2px #123839,0 2px 0 2px #172927;border-radius:13px}
+.od-hud,.od-dock{display:flex;gap:0;align-items:center;padding:2px 4px}
+.od-hud button,.od-dock button{display:flex;align-items:center;justify-content:center;flex-direction:row;gap:3px;min-height:44px;padding:1px 5px;background:none;color:#fff3d4;font-size:clamp(14px,3.65cqw,20px);font-weight:780;text-shadow:0 1px #062628;border-radius:0;white-space:nowrap}
+.od-hud button+button,.od-dock button+button{border-left:1px solid #b4a2637a}.od-hud .count{margin-right:auto}.od-hud .gear{width:44px}
+.od-dock button{flex:1}.od-dock .teamtab,.od-dock button[aria-current=page]{background:linear-gradient(#ffe993,#ffb729);color:#462b10;border-radius:9px;text-shadow:none;box-shadow:inset 0 0 0 2px #eaa040}
+#app[data-scene=home] .view>.label{display:none}
+#app[data-scene=home] .pet{width:clamp(62px,19cqw,107px)}.pet[aria-pressed=true]:before{border:2px solid #ffdf80;box-shadow:0 0 6px #ffbd41;background:#bd79245c;height:18%;bottom:7%}
+.pet .tag{bottom:93%;background:#173d39;color:#ffebac;border-color:#e5c173}
+.motions,.ballBtn,.od-receipt,.yardTip{position:absolute;z-index:120;display:flex;align-items:center;gap:4px;min-height:44px;font-size:clamp(14px,3.6cqw,19px);font-weight:760;padding:4px 9px}.motions{right:0;top:0}.motions .yardIcon{width:24px}
+.ballBtn{right:2px;bottom:1px;width:48px;border-radius:50%;justify-content:center}.ballBtn i,.od-ball{display:block;width:25px;height:25px;border-radius:50%;border:2px solid #c6efff;background:radial-gradient(circle at 32% 25%,#e9feff,#18c5ff 30%,#155cae 72%,#0a2e73)}
+.od-ball{position:absolute;transform:translate(-50%,-70%);pointer-events:none;box-shadow:0 4px 2px #67472877;z-index:28}
+.yardTip,.od-receipt{left:0;max-width:65%;font-size:14px}.yardTip{top:0}.od-receipt{bottom:0}
+.od-motion-preview{width:min(55%,200px);aspect-ratio:1;margin:6% auto 12%;background-image:url(art/run/milo.webp);background-size:400% 400%;background-position:0 var(--row)}
+@media(prefers-reduced-motion:no-preference){.od-motion-preview{animation:odfour .46s step-end infinite}@keyframes odfour{25%{background-position:33.333% var(--row)}50%{background-position:66.666% var(--row)}75%{background-position:100% var(--row)}}}
+@media(max-width:359px){.od-dock button{padding-inline:2px;gap:1px;font-size:13px}.od-dock .yardIcon{width:21px}}
+
+.yardBack{position:absolute;top:0;right:0;min-height:44px;display:flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #ebc366;border-radius:10px;background:#103e3e;color:#fff2c5;font-weight:750}

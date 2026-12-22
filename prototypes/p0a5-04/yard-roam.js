@@ -67,5 +67,12 @@
     yard={zone,ps,ratio:1.78};const resize=()=>{if(yard?.zone===zone&&zone.clientWidth)yard.ratio=clamp(zone.clientHeight/zone.clientWidth,.6,3)};
     resize();if(typeof ResizeObserver!=='undefined'){yard.observer=new ResizeObserver(resize);yard.observer.observe(zone)}ps.forEach(draw);schedule();
   }
-  window.ODYardRoam=Object.freeze({mount,unmount});
+  function toss(){
+    if(!yard||!yard.ps.length)return false;
+    const x=rand(25,75),y=rand(45,75),old=yard.zone.querySelector('.od-ball');
+    old?.remove();const ball=document.createElement('span');ball.className='od-ball';ball.setAttribute('aria-hidden','true');ball.style.left=x+'%';ball.style.top=y+'%';yard.zone.append(ball);
+    yard.ps.forEach((p,i)=>{const a=2*Math.PI*i/yard.ps.length;p.tx=clamp(x+8*Math.cos(a),13,87);p.ty=clamp(y+5*Math.sin(a),32,84);p.v=30;p.wait=0});
+    return true;
+  }
+  window.ODYardRoam=Object.freeze({mount,unmount,toss});
 })();

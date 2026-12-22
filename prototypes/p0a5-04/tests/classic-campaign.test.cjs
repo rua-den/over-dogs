@@ -4,12 +4,14 @@
 const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=fs.existsSync(path.join(__dirname,'../app.js'))?path.join(__dirname,'..'):path.join(__dirname,'../dist');
 const K='overdogs.p0a5.home.v004',m=new Map,history=[];
+let now=1_800_000_000_000;
+class Clock extends Date {static now(){return now}}
 function open(query=''){
  let ctx,seen=[],events={},mounted=0,cleaned=0;
  const N=()=>({dataset:{},style:{setProperty(){}},scrollTop:0,value:'Vàng',focus(){},insertAdjacentHTML(_,s){seen.push(s)},addEventListener:(ev,fn)=>{events[ev]=fn}});
  const main=N(),live=N();Object.defineProperty(main,'innerHTML',{set(x){seen=[x]}});
  const doc={baseURI:'https://g.invalid/index.html',currentScript:{src:'https://g.invalid/campaign/battle.js'},querySelector:k=>k==='#app'?main:k==='#live'?live:N()};
- ctx=vm.createContext({document:doc,location:{search:query},URL,URLSearchParams,setTimeout:()=>0,clearTimeout(){},Date,
+ ctx=vm.createContext({document:doc,location:{search:query},URL,URLSearchParams,setTimeout:()=>0,clearTimeout(){},Date:Clock,
    localStorage:{getItem:k=>m.get(k)??null,setItem(k,v){m.set(k,v);history.push(k)}},ODYardRoam:{mount(){mounted++},unmount(){cleaned++}}});
  ctx.window=ctx;for(const name of ['campaign/economy.js','campaign/battle.js'])vm.runInContext(fs.readFileSync(path.join(root,name),'utf8'),ctx);
  const core=ctx.ODMVPBattle;let battleController,classicController,form;
@@ -22,7 +24,9 @@ function open(query=''){
 }
 function has(page,text){A.ok(page.html().includes(text),text)}
 let p=open();has(p,'Một người bạn nhỏ');A.equal(m.size,0);p.click('adopt');p.click('feed:0');p.click('map');p.click('stage');p.click('battle');
-p.classic().onResult({outcome:'won',formation:[22,16,18,25,29]});p.click('claim');p.click('claim');
+p.classic().onResult({outcome:'won',formation:[22,16,18,25,29]});
+now+=90*60000;p.click('claim');A.equal(p.key().campaign.away.spent,0);
+A.equal(p.key().campaign.away.unpaid,3);A.equal(p.key().rice,3);has(p,'Sổ khi vắng');p.click('claim');
 A.deepEqual(p.key().owned,[0]);A.equal(p.key().rice,3);A.equal(p.key().campaign.prologue,'claimed');A.ok(p.key().campaign.nextMealAt>p.key().campaign.tickAt);has(p,'Kết bạn với đàn hàng xóm');
 m.set('overdogs.mvp.lab.economy.v001','do-not-read-or-touch');let acts=k=>p.click('campaign:'+k);
 acts('team');for(const id of ['collie','milo','golden','dachshund'])acts('recruit-'+id);

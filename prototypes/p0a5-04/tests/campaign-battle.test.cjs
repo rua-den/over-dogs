@@ -88,6 +88,14 @@ doer('adopt');doer('feed',{id:'vang'});doer('settlePrologue',{outcome:'won'});do
 for(const id of roster.slice(1).map(x=>x.id))doer('recruit',{id});
 const fullPath=[];
 for(const stage of b.stages){
+ if(stage.id===hold){
+   const failed=doer('beginStage',{stage}),r=run(stage.id,failed.team,4,[28,26,15,24,20]);
+   assert.equal(r.outcome,'lost');assert.equal(r.detail.seconds,90);
+   doer('settleStage',{stage:stage.id,token:failed.token,outcome:r.outcome});
+   assert.equal(state.pendingStage,null);
+   const retry=run(stage.id,failed.team,4,b.standard);
+   assert.equal(retry.outcome,'won');assert.equal(retry.detail.seconds,53.4);
+ }
  const ev=doer('beginStage',{stage});const r=b.simulate(stage.id,ev.team);
  assert.equal(r.outcome,'won',stage.id);assert.deepEqual(r.detail.squadIds,state.team);
  doer('settleStage',{stage:stage.id,token:ev.token,outcome:r.outcome});

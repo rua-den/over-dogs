@@ -21,7 +21,7 @@ const CampaignUI=(()=>{
       s.owned=E.ROSTER.map(d=>d.id).filter(id=>state.owned.includes(numId[id]));
       s.team=s.owned.slice(0,5);s.dogs=Object.fromEntries(s.owned.map(id=>[id,{food:55,training:0}]));
     }
-    s.prologue=state.firstBattleClaimed?'claimed':'unplayed';s.name=state.name;s.wallet={rice:state.rice,coins:state.coins};
+    s.prologue=state.firstBattleClaimed?'claimed':state.award?'pending':'unplayed';s.name=state.name;s.wallet={rice:state.rice,coins:state.coins};
     s.owned.forEach(id=>s.dogs[id].food=state.food[numId[id]]??55);
     return E.valid(s)?s:null;
   }
@@ -29,7 +29,7 @@ const CampaignUI=(()=>{
     const before=read();if(!before){note(why('invalid-save'));return null}
     const out=E.dispatch(before,a);
     if(!out.ok){note(why(out.reason));return null}
-    const s=out.state;state.campaign=s;state.rice=s.wallet.rice;state.coins=s.wallet.coins;
+    const s=out.state;if(a.type==='claimPrologue'){state.award=false;state.firstBattleClaimed=true}state.campaign=s;state.rice=s.wallet.rice;state.coins=s.wallet.coins;
     for(const id of s.owned){const n=numId[id];if(!state.owned.includes(n)){
       state.owned.push(n);if(state.yard.length<6)state.yard.push(n)
     }state.food[n]=s.dogs[id].food}
@@ -66,12 +66,12 @@ const CampaignUI=(()=>{
       append($('.view'),receipt());
       if(!state.firstBattleClaimed)return;
       const msg=s.pendingStage?'Nhận thưởng chặng':s.owned.length<5?'Kết bạn với đàn hàng xóm':'Tiếp tục hành trình';
-      append($('.slab'),link(s.pendingStage?'reward':s.owned.length<5?'team':'trail',msg,'sub'))
+      if(s.pendingStage||s.owned.length<5)append($('.view'),link(s.pendingStage?'reward':'team',msg,'yardTip'));
     }else if(!state.firstBattleClaimed){
       if(view==='bag'&&state.fed)append($('.book'),link('ledger','Sổ khẩu phần'));
     }else if(view==='kennel')append($('.book'),link('team','Tuyển bạn · Đội ra trận','sub'));
     else if(view==='bag')append($('.book'),'<div class="actionrow">'+link('items','Trang bị')+link('ledger','Sổ đất')+(!s.wallet.rice?link('gather','Xin 2 cơm','action'):'')+'</div>');
-    else if(view==='profile'&&s.owned.includes(dogId(sel)))append($('.scroll'),link('care-'+dogId(sel),'Huấn luyện · Trang bị','action'))
+    else if(view==='profile'&&s.owned.includes(dogId(sel)))append($('.scroll'),row('Tính cách · '+spec(dogId(sel)).trait,E.traitText(dogId(sel)))+link('care-'+dogId(sel),'Huấn luyện · Trang bị','action'))
   }
   function team(){
     const s=read();if(!s)return fallback();
@@ -144,7 +144,7 @@ const CampaignUI=(()=>{
   function ledger(){const s=read();if(!s)return fallback();const a=E.awayPreview(s);
     const n=a.service.length, mins=Math.ceil((a.nextMealMs??E.rules.foodMs)/60000);
     panel('Sổ thu chi · '+(s.land?'Đất đã giữ':'Đất chưa mở'),'Sổ đất',row(s.land?'Ngõ tre · Nguồn cơm':'Chưa có đất sản xuất',s.land?'Mỗi 5 phút có 1 cơm để nhận. Mỗi 30 phút đàn hoạt động ăn; chó trong chuồng nghỉ miễn phí.':'Vượt Ngõ tre và nhận thưởng để mở nguồn cơm.')+
-    row('Khẩu phần tự động',a.service.map(names).join(', ')+' · '+n+' phần mỗi 30 phút. Bữa tới sau '+mins+' phút; đủ '+Math.floor(s.wallet.rice/n)+' bữa trọn đàn. Chó nghỉ không tiêu cơm; cơm đất chưa nhận không dùng để ăn.')+
+    row('Khẩu phần tự động',a.service.map(names).join(', ')+' · '+n+' phần mỗi 30 phút. Bữa tới sau '+mins+' phút; đủ '+Math.floor(a.walletRice/n)+' bữa trọn đàn. Chó nghỉ không tiêu cơm; cơm đất chưa nhận không dùng để ăn.')+
     row('Kể từ lần chốt sổ',Math.floor(a.elapsedMs/60000)+' phút · Sản lượng '+a.produced+' · Đã ăn '+a.spent+' · Thiếu '+a.unpaid)+
     row('Chờ nhập túi',a.rice+' phần'+(a.clockRollback?' · Đồng hồ máy đã lùi, không cộng hai lần.':'')+(a.clampedMs?' · Chỉ tính tối đa sáu giờ mỗi đợt.':''),a.rice?link('harvest','Nhận cơm','action'):(a.spent||a.unpaid||a.clampedMs||a.clockRollback)?link('ack','Đã xem','sub'):'')+(state.firstBattleClaimed?link('trail','Về đường qua xóm'):btn('home','Về sân','sub')),'bag')
   }
@@ -168,5 +168,5 @@ const CampaignUI=(()=>{
       default:{const to={team:'campaignTeam',trail:'campaignTrail',reward:'campaignReward',ledger:'campaignLedger',gear:'campaignGear',fight:'campaignFight',again:'campaignBrief'}[key];if(to)jump(to)}
     }
   }
-  return Object.freeze({map,decorate,action,resume,feed,hasDog:n=>read()?.owned.includes(dogId(n)),views:Object.freeze({campaignTeam:team,campaignCare:care,campaignGear:gear,campaignTrail:trail,campaignBrief:briefing,campaignFight:fight,campaignReward:reward,campaignLedger:ledger})});
+  return Object.freeze({map,decorate,claimFirst:()=>transact({type:'claimPrologue'}),action,resume,feed,hasDog:n=>read()?.owned.includes(dogId(n)),views:Object.freeze({campaignTeam:team,campaignCare:care,campaignGear:gear,campaignTrail:trail,campaignBrief:briefing,campaignFight:fight,campaignReward:reward,campaignLedger:ledger})});
 })();

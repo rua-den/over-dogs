@@ -191,7 +191,7 @@
     const p=copy(s);
     checkpoint(p,now);
     return {...p.away,accrued:p.away.rice,income:p.away.rice,
-      service:serviceIds(p),nextMealMs:p.nextMealAt?Math.max(0,p.nextMealAt-p.tickAt):null,
+      walletRice:p.wallet.rice,service:serviceIds(p),nextMealMs:p.nextMealAt?Math.max(0,p.nextMealAt-p.tickAt):null,
       ownedLand:!!p.land, nextInMs:p.land?Math.max(0,Math.min(INCOME_MS,p.land.nextIncomeAt-p.tickAt)):null};
   }
   const actions={
