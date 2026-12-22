@@ -5,16 +5,17 @@
   const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
   const route=[[24,41],[65,41],[65,68],[24,68]];
   const dirs=['Xuống','Trái','Phải','Lên'];
-  const startAt=[1,2,0,3];
+  const startAt=[1,2,0,3], ballHold=1.25, stillHoldMs=1850;
+  const flank=[0,-10,10], ballRadiusPx=11.5;
   function heading(x,y,last){
     if(Math.abs(x)+Math.abs(y)<.01)return last??0;
     const horizontal=Math.abs(x)>Math.abs(y)*(last===1||last===2 ? .82 : 1.18);
     return horizontal?(x>0?2:1):(y>0?0:3);
   }
-  function cycle(p,dx,dy,dt){
-    const dir=heading(dx,dy,p.dir);
-    if(dir!==p.dir)p.phase=0;
-    p.dir=dir;p.running=true;p.phase=(p.phase+dt*clamp(p.v*.43,7,14))%4;
+  function cycle(p,dx,dy,travel){
+    // All stock sheets author the same four-beat sequence in each row.
+    // Preserve footfall phase through a turn; idle/acceleration do not count as steps.
+    p.dir=heading(dx,dy,p.dir);p.running=true;p.phase=(p.phase+travel*.43)%4;
   }
   function normalize(rect,x,y){
     return [clamp((x-rect.left)*100/rect.width,14,86),clamp((y-rect.top)*100/rect.height,32,82)];
@@ -24,7 +25,24 @@
   function nearest(ps,x,y,ratio){
     return ps.filter(p=>p.clip&&!held(p)).sort((a,b)=>distance(a,x,y,ratio)-distance(b,x,y,ratio)).slice(0,3);
   }
-  if(typeof module!=='undefined')module.exports={heading,cycle,normalize,nearest};
+  function makeRoll(x,y,ratio,pxPerPercent){
+    let ox=86,oy=82;
+    if(Math.hypot(x-ox,(y-oy)*ratio)<12){ox=73;oy=73}
+    const dx=x-ox,dy=y-oy,len=Math.hypot(dx,dy*ratio);
+    return {x,y,ox,oy,dx,dy,duration:clamp(.47+len*.009,.58,1.34),
+      height:clamp(len*.48,11,37),distancePx:len*pxPerPercent};
+  }
+  function sampleRoll(roll,t){
+    const u=clamp(t/roll.duration,0,1),progress=1-(1-u)**2;
+    const hop=u<=.26?u/.26:u<=.43?(u-.26)/.17:0;
+    const lift=4*hop*(1-hop)*roll.height*(u<=.26?1:.24);
+    const x=u===1?roll.x:roll.ox+roll.dx*progress;
+    const y=u===1?roll.y:roll.oy+roll.dy*progress;
+    // The seam turns with ground distance, not a CSS timer or a separate speed.
+    const angle=progress*roll.distancePx/ballRadiusPx*180/Math.PI*(roll.dx<0?-1:1);
+    return {x,y,lift,angle,motion:u>=1?'resting':lift>.05?'bouncing':'rolling'};
+  }
+  if(typeof module!=='undefined')module.exports={heading,cycle,normalize,nearest,makeRoll,sampleRoll};
   if(typeof window==='undefined')return;
 
   const files={
@@ -42,25 +60,40 @@
   const pref=window.matchMedia('(prefers-reduced-motion: reduce)');
   let yard=null,cover=null,raf=0,last=0,ballTimer=0;
 
-  function aim(p){p.tx=rand(13,87);p.ty=rand(32,84);p.v=rand(12,26);p.chasing=false}
-  function move(p,dx,dy,len,dt,ratio){
-    const step=Math.min(dt*p.v,len);
+  function aim(p){p.tx=rand(13,87);p.ty=rand(32,84);p.v=rand(12,26);p.chasing=false;p.speed=0}
+  function move(p,dx,dy,len,step,ratio){
     if(!step)return;
-    cycle(p,dx,dy,step/p.v);
+    cycle(p,dx,dy,step);
     p.x+=dx/len*step;p.y+=dy/len*step/ratio;
   }
   function tickHome(s,dt){
     const {ps,ratio}=s;
+    if(s.ball?.roll){
+      const b=s.ball;
+      b.age+=dt;
+      if(b.age>=b.roll.duration+ballHold)clearBall(s);else renderBall(b,sampleRoll(b.roll,b.age));
+    }
+    // Track where the ball will be in about one fast stride, not where the old
+    // static marker appeared. The original nearest-three assignment stays fixed.
+    const lead=s.ball?.roll?sampleRoll(s.ball.roll,s.ball.age+.16):null;
     for(const p of ps){
       p.running=false;
-      if(!p.clip||held(p))continue;
+      if(!p.clip||held(p)){p.speed=0;continue}
       if(p.wait>0){p.wait-=dt;continue}
+      if(p.chasing&&lead){
+        p.tx=clamp(lead.x+flank[p.slot],13,87);
+        p.ty=clamp(lead.y+(p.slot?5:1),32,84);
+      }
       const dx=p.tx-p.x,dy=(p.ty-p.y)*ratio,len=Math.hypot(dx,dy);
       if(len<1.2){
-        if(p.chasing&&s.ball&&distance(p,s.ball.x,s.ball.y,ratio)<4)expireIn(s,250);
+        if(p.chasing){p.speed=0;continue}
         p.wait=rand(.45,2.6);aim(p);continue;
       }
-      move(p,dx,dy,len,dt,ratio);
+      // Smooth acceleration and ease into the stop; no change to initial pad
+      // locations, chase eligibility, or the authentic background crops.
+      const desired=Math.min(p.v,Math.sqrt(len*145)),blend=1-Math.exp(-dt*12);
+      p.speed+=(desired-p.speed)*blend;
+      move(p,dx,dy,len,Math.min(dt*p.speed,len),ratio);
     }
     for(let i=0;i<ps.length;i++)for(let j=0;j<i;j++){
       const a=ps[i],b=ps[j];
@@ -77,12 +110,17 @@
   }
   function tickRoute(s,dt){
     const a=s.ps[0],b=s.ps[1];
-    dt*=s.slow ? .5 : 1;
-    const target=route[s.waypoint];
-    const dx=target[0]-a.x,dy=(target[1]-a.y)*s.ratio,len=Math.hypot(dx,dy);
-    if(len<.001){s.waypoint=(s.waypoint+1)%4;return}
-    move(a,dx,dy,len,dt,s.ratio);
-    cycle(b,dx,dy,Math.min(dt,len/b.v));b.x=a.x+19;b.y=a.y+5;
+    let remaining=a.v*dt*(s.slow ? .5 : 1);
+    // Spend the same world's distance at a corner. Returning before consuming
+    // the residual step used to insert a visible one-frame pause at every bend.
+    while(remaining>1e-6){
+      const target=route[s.waypoint],dx=target[0]-a.x,dy=(target[1]-a.y)*s.ratio,len=Math.hypot(dx,dy);
+      if(len<1e-6){s.waypoint=(s.waypoint+1)%4;continue}
+      const step=Math.min(remaining,len);
+      move(a,dx,dy,len,step,s.ratio);cycle(b,dx,dy,step);
+      b.x=a.x+19;b.y=a.y+5;remaining-=step;
+      if(step>=len-1e-6)s.waypoint=(s.waypoint+1)%4;
+    }
   }
   function drawFour(p){
     const pose=p.running?Math.floor(p.phase):1;
@@ -112,7 +150,7 @@
     }
   }
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
-  function schedule(){if(yard&&(yard.demo||yard.ps.some(p=>p.clip))&&!yard.paused&&!pref.matches&&!document.hidden&&!raf)raf=requestAnimationFrame(advance)}
+  function schedule(){if(yard&&(yard.demo||yard.ball?.roll||yard.ps.some(p=>p.clip))&&!yard.paused&&!pref.matches&&!document.hidden&&!raf)raf=requestAnimationFrame(advance)}
   function advance(ts){
     raf=0;
     if(!yard||yard.paused||!yard.zone.isConnected||document.hidden||pref.matches)return;
@@ -123,21 +161,32 @@
   function clearBall(s){
     if(!s.ball)return;
     clearTimeout(ballTimer);ballTimer=0;s.ball.el.remove();s.ball=null;
-    for(const p of s.ps)if(p.chasing){aim(p);p.wait=.2;draw(p)}
+    for(const p of s.ps)if(p.chasing){aim(p);p.wait=.2;p.running=false;draw(p)}
   }
-  function expireIn(s,ms){
-    if(!s.ball)return;
-    const at=performance.now()+ms;
-    if(s.ball.until<=at)return;
-    s.ball.until=at;clearTimeout(ballTimer);
-    ballTimer=setTimeout(()=>{if(yard===s)clearBall(s)},ms);
+  function renderBall(b,pose){
+    if(b.pose?.motion==='resting'&&pose.motion==='resting')return;
+    b.pose=pose;
+    const {x,y,lift,angle,motion}=pose,el=b.el;
+    el.style.left=x+'%';el.style.top=y+'%';el.style.zIndex=String(Math.round(y));
+    el.style.setProperty('--od-ball-lift',-lift.toFixed(2)+'px');
+    el.style.setProperty('--od-ball-spin',angle.toFixed(2)+'deg');
+    el.style.setProperty('--od-ball-shadow',String(1-lift/90));
+    el.dataset.motion=motion;
+  }
+  function settleWithoutMotion(s){
+    const b=s.ball;if(!b)return;
+    const angle=b.pose?.angle||0;
+    b.roll=null;
+    renderBall(b,{x:b.x,y:b.y,lift:0,angle,motion:'resting'});
+    clearTimeout(ballTimer);
+    ballTimer=setTimeout(()=>{if(yard===s&&s.ball===b)clearBall(s)},stillHoldMs);
   }
   function sync(){
     stop();
     if(yard){
-      if(yard.ball?.until<=performance.now())clearBall(yard);
       if(pref.matches){
-        for(const p of yard.ps){if(p.chasing)aim(p);p.running=false}
+        if(yard.ball?.roll)settleWithoutMotion(yard);
+        for(const p of yard.ps){if(p.chasing)aim(p);p.running=false;p.speed=0}
         refresh(yard);
       }
       if(yard.pace)yard.pace.disabled=pref.matches;
@@ -216,13 +265,19 @@
     const s=yard;
     if(!s||s.demo||!s.ps.length)return false;
     clearBall(s);
+    x=clamp(x,14,86);y=clamp(y,32,82);
     const el=document.createElement('span');el.className='od-ball';el.setAttribute('aria-hidden','true');
-    el.style.left=x+'%';el.style.top=y+'%';s.zone.append(el);s.ball={x,y,el,until:Infinity};
-    if(!pref.matches)nearest(s.ps,x,y,s.ratio).forEach((p,i)=>{
-      p.tx=clamp(x+[0,-12,12][i],13,87);p.ty=clamp(y+(i?5:1),32,84);
-      p.v=rand(31,38);p.wait=0;p.chasing=true;draw(p);
+    for(const klass of ['od-ball-shadow','od-ball-shell']){
+      const part=document.createElement('i');part.className=klass;el.append(part);
+    }
+    s.zone.append(el);s.ball={x,y,el,age:0};
+    if(pref.matches){settleWithoutMotion(s);return true}
+    const roll=makeRoll(x,y,s.ratio,s.zone.clientWidth/100);
+    s.ball.roll=roll;renderBall(s.ball,sampleRoll(roll,0));
+    nearest(s.ps,x,y,s.ratio).forEach((p,i)=>{
+      p.v=rand(31,38);p.wait=0;p.chasing=true;p.slot=i;draw(p);
     });
-    expireIn(s,4000);return true;
+    schedule();return true;
   }
   window.ODYardRoam=Object.freeze({mount,mountGate,unmount,toss,steer,setPace,setPaused});
 })();

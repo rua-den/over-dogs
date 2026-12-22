@@ -52,15 +52,23 @@ OBSERVE = """()=>{
   },true);
   window.addEventListener('click',e=>{
     if(!e.target.matches('.zone')||e.target.classList.contains('od-run-zone'))return;
-    const c=window.yardClicks.at(-1),el=document.querySelector('.od-ball'),r=el?.getBoundingClientRect(),z=e.target.getBoundingClientRect();
+    const c=window.yardClicks.at(-1),el=document.querySelector('.od-ball'),z=e.target.getBoundingClientRect();
     c.actual=[...document.querySelectorAll('.pet[data-chasing]')].map(p=>p.dataset.a).sort();
     c.goal=c.normalized.map((n,i)=>(i?z.top:z.left)+n*(i?z.height:z.width)/100);
-    c.orb=el?[parseFloat(el.style.left),parseFloat(el.style.top)]:[];
-    c.center=r?[r.left+r.width/2,r.top+r.height/2]:[];
+    c.samples=[];
+    const collect=t=>{
+      if(!el?.isConnected||c.samples.length>360)return;
+      const r=el.getBoundingClientRect(),skin=el.querySelector('.od-ball-shell').getBoundingClientRect(),s=el.style;
+      c.samples.push({t,xy:[parseFloat(s.left),parseFloat(s.top)],center:[r.left+r.width/2,r.top+r.height/2],
+                      angle:parseFloat(s.getPropertyValue('--od-ball-spin')),lift:r.top-skin.top,motion:el.dataset.motion,
+                      dogs:[...document.querySelectorAll('.pet[data-chasing]')].map(p=>[p.dataset.a,parseFloat(p.style.left),parseFloat(p.style.top)])});
+      if(c.samples.filter(v=>v.motion==='resting').length<10)requestAnimationFrame(collect);
+    };
+    collect(performance.now());
   });
 }"""
 
-def run(base,out):
+def run(base,out,width,height):
     checks,rec=[],{}
     def check(label,truth):
         assert truth,label
@@ -81,25 +89,44 @@ def run(base,out):
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=os.getenv('CHROME_BIN','/usr/bin/chromium'),
           args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--renderer-process-limit=2','--no-zygote'])
-        ctx=b.new_context(viewport={'width':360,'height':640},is_mobile=True,has_touch=True,reduced_motion='no-preference')
+        ctx=b.new_context(viewport={'width':width,'height':height},is_mobile=True,has_touch=True,reduced_motion='no-preference')
         p=page(ctx);p.goto(base);scene(p,'welcome');tap(p,'adopt');scene(p,'home')
         url=p.url;owned=state(p)
         puppy=p.locator('.zone .pet[data-kind=vang]')
         initial=puppy.get_attribute('style')
         p.wait_for_timeout(550)
-        check('Actual first yard: earned Vàng remains a puppy/still; no adult running atlas',
+        puppy.locator('canvas.od-live-idle:visible').wait_for(timeout=15000)
+        check('Actual first yard: earned Vàng idles in place; no adult running atlas',
               not puppy.get_attribute('data-atlas') and puppy.get_attribute('style')==initial
-              and 'dogs.png' in puppy.locator('.pup').evaluate('e=>getComputedStyle(e).backgroundImage'))
+              and puppy.locator('.pup').get_attribute('data-actor-identity')=='vang-battle')
         p.evaluate(OBSERVE)
         field=p.locator('.zone');ball=p.locator('.od-ball')
         tap_point=field.evaluate(POINT,False)
         assert tap_point is not None
         p.touchscreen.tap(*tap_point)
-        check('Actual empty-yard touch creates exactly one ball at the touch coordinates (not a random point)',
-             ball.count()==1 and live_toss(p)['inside_exact'] and not p.locator('.pet[data-chasing]').count())
+        first=live_toss(p);rec['puppy']=first
+        check('Actual empty-yard touch: one ball moves, hops, rolls and rests at the exact clamped tap with no puppy chase',
+              ball.count()==1 and animated(first) and not p.locator('.pet[data-chasing]').count())
         shot(p,'puppy-ball')
         ball.wait_for(state='detached',timeout=8500)
         check('Ball despawns without a chaser; transient play never changes earned save',state(p)==owned)
+        # Replace the exact original node while it is mid-roll, not after disposal.
+        p.touchscreen.tap(*field.evaluate(POINT,False))
+        p.evaluate("()=>{window.oldRoll=document.querySelector('.od-ball')}")
+        tap(p,'ball')
+        check('The Ném bóng control immediately replaces an active throw, without a second shadow or stale timer',
+              ball.count()==1 and p.evaluate("()=>window.oldRoll&&!window.oldRoll.isConnected&&document.querySelector('.od-ball')!==window.oldRoll"))
+        p.emulate_media(reduced_motion='reduce')
+        p.wait_for_function("()=>document.querySelector('.od-ball')?.dataset.motion==='resting'")
+        fixed=ball.get_attribute('style')
+        p.wait_for_timeout(320)
+        check('Turning reduced motion on during a roll parks the ball and releases every chaser',
+              ball.get_attribute('style')==fixed and not p.locator('.pet[data-chasing]').count())
+        p.touchscreen.tap(*field.evaluate(POINT,False))
+        still=live_toss(p)
+        check('Reduced-motion taps show a stable exact target, without bounce or rotation',
+              still['inside_exact'] and all(r['motion']=='resting' and r['angle']==0 and r['lift']==0 for r in still['samples']))
+        p.emulate_media(reduced_motion='no-preference')
         tap(p,'runDemo');scene(p,'yardRun')
         check('Live demo has exactly two world bodies, not the album',
              p.locator('.od-run-zone .pet').count()==2 and not p.locator('.od-motion-preview').count())
@@ -129,10 +156,13 @@ def run(base,out):
             shot(p,'route-'+str(direction))
         rec['routes']=bydir
         p.keyboard.press('ArrowRight');f=snapshots(p,28)
-        full=(dogs(f[-1])[0]['x']-dogs(f[0])[0]['x'])/(f[-1]['t']-f[0]['t'])
+        # World motion deliberately caps one stalled frame at 60ms. Measure
+        # against consumed simulation time, not scheduler stalls on a shared host.
+        full=(dogs(f[-1])[0]['x']-dogs(f[0])[0]['x'])/sum(min(60,b['t']-a['t']) for a,b in zip(f,f[1:]))
         check('Physical arrow-key input starts a right-facing run and updates both actors',full>0 and all(d['dir']==2 for d in dogs(f[-1])))
         tap(p,'runPace');p.keyboard.press('ArrowRight');f=snapshots(p,28)
-        half=(dogs(f[-1])[0]['x']-dogs(f[0])[0]['x'])/(f[-1]['t']-f[0]['t'])
+        half=(dogs(f[-1])[0]['x']-dogs(f[0])[0]['x'])/sum(min(60,b['t']-a['t']) for a,b in zip(f,f[1:]))
+        print('measured world pace (% per simulation second)',full*1000,half*1000,flush=True)
         check('Half-speed control changes world motion, not only the label',.37<half/full<.63 and p.locator('[data-a=runPace]').get_attribute('aria-pressed')=='true')
         rec['pace']={'full_percent_per_second':full*1000,'half_percent_per_second':half*1000,'ratio':half/full}
         tap(p,'runPause');f=snapshots(p,16)
@@ -166,11 +196,12 @@ def run(base,out):
                 print(f'{count} fixture tap {coords}',flush=True)
                 q.touchscreen.tap(*coords);first=live_toss(q)
                 check(str(count)+' body case selects the actual nearest three eligible atlas runners only',
-                      first['inside_exact'] and len(first['nearest'])==3 and sorted(first['nearest'])==first['actual'])
+                      animated(first) and len(first['nearest'])==3 and sorted(first['nearest'])==first['actual'] and
+                      all(len({tuple(d[1:]) for f in first['samples'] for d in f['dogs'] if d[0]==i})>=3 for i in first['actual']))
                 replacement=field.evaluate(POINT,True);assert replacement is not None
                 q.mouse.click(*replacement);again=live_toss(q)
                 check(str(count)+' repeat toss clamps to valid play area; previous ball/chase not duplicated',
-                      again['inside_exact'] and again['raw']!=again['normalized'] and q.locator('.od-ball').count()==1
+                      animated(again) and again['raw']!=again['normalized'] and q.locator('.od-ball').count()==1
                       and sorted(again['nearest'])==again['actual'])
                 if count==6:shot(q,'six-nearest-ball')
                 rec['toss_'+str(count)]=[first,again]
@@ -181,7 +212,7 @@ def run(base,out):
             q.close()
         check('No sandbox visits alter the earned save',ctx.new_page().goto(url).ok)
         z=ctx.pages[-1];scene(z,'home');check('Earned household reopened unchanged',state(z)==owned)
-        result={'browser':b.version,'result':'PASS','checks':checks,'traces':rec,
+        result={'browser':b.version,'viewport':[width,height],'result':'PASS','checks':checks,'traces':rec,
                 'not_measured':['physical mobile input','GPU frame-rate','human animation quality','owner approval']}
         ctx.close();b.close()
     (out/'run-yard-touch.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
@@ -189,13 +220,21 @@ def run(base,out):
 
 def live_toss(p):
     try:
-        p.wait_for_function('()=>window.yardClicks.at(-1)?.orb',timeout=2000)
+        p.wait_for_function("()=>window.yardClicks.at(-1)?.samples?.filter(x=>x.motion==='resting').length===10",timeout=17000)
     except Exception as e:
-        raise AssertionError(('No real background click/ball was seen',p.evaluate('()=>window.lastYardInput'))) from e
+        raise AssertionError(('No completed real throw',p.evaluate('()=>window.lastYardInput'),p.evaluate('()=>window.yardClicks.at(-1)'))) from e
     trace=p.evaluate('()=>window.yardClicks.at(-1)')
-    trace['inside_exact']=(len(trace['orb'])==2 and all(math.isclose(a,b,abs_tol=.0001) for a,b in zip(trace['orb'],trace['normalized'])) and
-        all(math.isclose(a,b,abs_tol=.04) for a,b in zip(trace['center'],trace['goal'])))
+    actual=trace['samples'][-1]
+    trace['inside_exact']=(all(math.isclose(a,b,abs_tol=.0001) for a,b in zip(actual['xy'],trace['normalized'])) and
+        all(math.isclose(a,b,abs_tol=.05) for a,b in zip(actual['center'],trace['goal'])))
     return trace
+
+def animated(t):
+    frames=t['samples']
+    return (t['inside_exact'] and len({tuple(f['xy']) for f in frames})>=8 and max(f['lift'] for f in frames)>6
+            and abs(frames[-1]['angle']-frames[0]['angle'])>40 and {'bouncing','rolling','resting'}<={f['motion'] for f in frames}
+            and all(f['xy']==frames[-1]['xy'] and f['angle']==frames[-1]['angle'] and f['lift']==0
+                    for f in frames if f['motion']=='resting'))
 
 def fixture_roster(p,count,tap,scene):
     tap(p,'yardRoster');scene(p,'yardRoster')
@@ -204,11 +243,11 @@ def fixture_roster(p,count,tap,scene):
     return found
 
 if __name__=='__main__':
-    pp=argparse.ArgumentParser();pp.add_argument('--output',type=Path);pp.add_argument('--base');a=pp.parse_args()
+    pp=argparse.ArgumentParser();pp.add_argument('--output',type=Path);pp.add_argument('--base');pp.add_argument('--width',type=int,default=360);pp.add_argument('--height',type=int,default=640);a=pp.parse_args()
     out=a.output or Path(tempfile.mkdtemp(prefix='overdogs-run-yard-'));out.mkdir(parents=True,exist_ok=True)
-    if a.base:run(a.base,out)
+    if a.base:run(a.base,out,a.width,a.height)
     else:
         with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT))) as srv:
             threading.Thread(target=srv.serve_forever,daemon=True).start()
-            try:run(f'http://127.0.0.1:{srv.server_port}/',out)
+            try:run(f'http://127.0.0.1:{srv.server_port}/',out,a.width,a.height)
             finally:srv.shutdown()
