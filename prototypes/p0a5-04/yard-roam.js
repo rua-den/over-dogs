@@ -32,9 +32,15 @@
     'pack:0':'art/run/co-vang.webp','pack:1':'art/run/golden-retriever.webp',
     'pack:4':'art/run/border-collie.webp',dachshund:'art/run/dachshund.webp',pug:'art/run/pug.webp'
   };
+  // Household identity, not a guessed breed/name. Catalogue and source timing
+  // are shared with battle and Godot, but movement/saves stay in this scene.
+  const idleDogs={vang:'vang-battle',na:'na',milo:'milo',dachshund:'dachshund',pug:'pug',
+    'pack:0':'co-vang','pack:1':'golden-retriever','pack:2':'pembroke-corgi',
+    'pack:3':'siberian-husky','pack:4':'border-collie','pack:5':'beagle'};
+  const facing=['down','left','right','up'];
   const src=document.currentScript.src, rand=(lo,hi)=>lo+Math.random()*(hi-lo);
   const pref=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let yard=null,raf=0,last=0,ballTimer=0;
+  let yard=null,cover=null,raf=0,last=0,ballTimer=0;
 
   function aim(p){p.tx=rand(13,87);p.ty=rand(32,84);p.v=rand(12,26);p.chasing=false}
   function move(p,dx,dy,len,dt,ratio){
@@ -95,6 +101,7 @@
       p.drawnChasing=!!p.chasing;el.toggleAttribute('data-chasing',p.drawnChasing);
     }
     if(p.clip)drawFour(p);
+    p.showIdle?.(facing[p.dir],!p.running);
   }
   function refresh(s){
     s.ps.forEach(draw);
@@ -105,7 +112,7 @@
     }
   }
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
-  function schedule(){if(yard&&!yard.paused&&!pref.matches&&!document.hidden&&!raf)raf=requestAnimationFrame(advance)}
+  function schedule(){if(yard&&(yard.demo||yard.ps.some(p=>p.clip))&&!yard.paused&&!pref.matches&&!document.hidden&&!raf)raf=requestAnimationFrame(advance)}
   function advance(ts){
     raf=0;
     if(!yard||yard.paused||!yard.zone.isConnected||document.hidden||pref.matches)return;
@@ -143,15 +150,18 @@
   document.addEventListener('visibilitychange',sync);
   function unmount(){
     stop();
-    if(yard){clearBall(yard);yard.observer?.disconnect();yard.zone.removeEventListener('click',tap)}
+    if(cover){cover.destroy();cover=null;}
+    if(yard){yard.idles?.destroy();clearBall(yard);yard.observer?.disconnect();yard.zone.removeEventListener('click',tap)}
     yard=null;
   }
   function mount(zone,{demo=false,label=null,pace=null,pause=null,reduced=null}={}){
     unmount();if(!zone)return;
+    const idles=demo?null:window.ODBattleIdle?.create();
     const ps=[...zone.querySelectorAll('.pet')].map((el,i)=>{
       const icon=el.querySelector('.pup'),type=el.dataset.kind;
       const clip=Object.hasOwn(files,type)?new URL(files[type],src).href:null;
       const p={el,icon,clip,x:parseFloat(el.style.left),y:parseFloat(el.style.top),wait:i===0?.4:i*.08,phase:0,dir:demo?2:0};
+      if(idles&&Object.hasOwn(idleDogs,type))p.showIdle=idles.actor(icon,i,idleDogs[type],'down');
       if(clip){
         el.dataset.atlas=type;
         icon.style.backgroundImage='url('+JSON.stringify(clip)+')';
@@ -165,13 +175,17 @@
       el.addEventListener('blur',()=>{p.keyHeld=false});
       return p;
     });
-    yard={zone,ps,demo,label,pace,pause,reduced,ratio:1.78,waypoint:1,slow:false,paused:false,ball:null};
+    yard={zone,ps,idles,demo,label,pace,pause,reduced,ratio:1.78,waypoint:1,slow:false,paused:false,ball:null};
     const resize=()=>{if(yard?.zone===zone&&!demo&&zone.clientWidth)yard.ratio=clamp(zone.clientHeight/zone.clientWidth,.6,3)};
     if(!demo){
       resize();zone.addEventListener('click',tap);
       if(typeof ResizeObserver!=='undefined'){yard.observer=new ResizeObserver(resize);yard.observer.observe(zone)}
     }
     refresh(yard);sync();
+  }
+  function mountGate(host){
+    unmount();if(!host)return;
+    cover=window.ODBattleIdle?.create();cover?.actor(host,0,'vang-battle','down');
   }
   function steer(dir){
     if(!yard?.demo||!Number.isInteger(dir)||dir<0||dir>=dirs.length)return;
@@ -210,5 +224,5 @@
     });
     expireIn(s,4000);return true;
   }
-  window.ODYardRoam=Object.freeze({mount,unmount,toss,steer,setPace,setPaused});
+  window.ODYardRoam=Object.freeze({mount,mountGate,unmount,toss,steer,setPace,setPaused});
 })();
