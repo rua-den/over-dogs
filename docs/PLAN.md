@@ -98,6 +98,8 @@ Logo và menu chính có thể dùng bản đơn giản. Bắt đầu từ luồ
 
 ### Thử thao tác từ P0-F03 và P0-F04
 
+**Bản thử hiện có:** [So sánh bàn cờ](../prototypes/p0a5-04/compare/index.html) là nhánh thao tác riêng trong Cài đặt. [Biên bản P0B](P0B_GRID_COMPARE.md) tách kết quả trình duyệt khỏi đo một tay trên điện thoại. Chưa chốt lưới, chưa thay luật Xóm nhỏ và chưa hoàn tất P0B.
+
 So sánh xếp đội ở lưới 5×6 và 6×7. Chạm một chó rồi chạm ô trống hoặc đồng đội để đổi chỗ. Ghi số lần chọn nhầm, đổi tay và vị trí khó thấy. Sau Bắt đầu, kiểm tra trận tự kết thúc mà không cần chạm. Thử đổi tốc độ và tạm dừng giữa lượt.
 
 ### Danh mục sản phẩm P0 theo mã
