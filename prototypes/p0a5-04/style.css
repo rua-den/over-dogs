@@ -67,3 +67,6 @@ body{background:radial-gradient(ellipse at center,#225457,#071f23)}
 .od-run-controls .sub{white-space:nowrap}
 .od-run-controls .motion-dirs .choice{padding-inline:2px}
 .od-run-banner{gap:7px;min-height:44px;padding-inline:9px}
+
+/* Milo's native front run reads oversized; scale only the art about its foot pivot. */
+.zone .pet[data-atlas="milo"][data-dir="0"]>.pup{transform:scale(.82);transform-origin:50% 92.96875%}

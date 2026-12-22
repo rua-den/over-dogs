@@ -9,7 +9,7 @@ const CampaignUI=(()=>{
   const names=id=>dogName(numId[id]),spec=id=>E.ROSTER.find(d=>d.id===id);
   const F=Object.freeze({ 'need-five':'Chọn đủ năm cún trong Sổ đàn.', 'stage-locked':'Hoàn thành và nhận thưởng chặng trước.', 'reward-pending':'Nhận phần thưởng đang chờ trước.', 'not-enough-rice':'Hết cơm. Vào Túi để xin hai phần cơm.', 'not-enough-coins':'Chưa đủ xu.', 'training-cap':'Đã tập đủ bốn buổi.', 'hungry':'Cún cần ít nhất 35 độ no để tập.', 'campaign-locked':'Cần thắng và nhận thưởng Ngõ tre.', 'nothing-to-claim':'Chưa có phần để nhận.', 'already-full':'Cún đã no.', 'battle-active':'Còn một trận chưa kết thúc.', 'invalid-save':'Không đọc được chương đã lưu; dữ liệu vẫn được giữ nguyên.'});
   const why=k=>F[k]||'Thao tác chưa khả dụng.';
-  let stageIndex=0,subject='vang',lastResult=null,runToken=null,formCache=null;
+  let stageIndex=0,subject='vang',lastResult=null,runToken=null;
   function read(now=Date.now()){
     if(!state.fed&&!state.firstBattleClaimed)return null;
     let s;
@@ -118,9 +118,9 @@ const CampaignUI=(()=>{
     const s=read();if(!s)return fallback();
     const lines=B.stages.map((d,i)=>{
       const locked=i>s.cleared.length,done=s.cleared.includes(d.id);
-      return row((i+1)+'. '+d.name,d.region+' · '+(d.boss?'Thủ lĩnh':d.goal==='hold'?'Giữ 3 cọc':'Hạ đội đối thủ')+' · '+(locked?'Chưa mở':done?'Đã qua':'Chưa qua'),link('stage-'+i,locked?'Đang khóa':done?'Đấu lại':'Xem chặng','sub',locked?'disabled':''))
+      return row((i+1)+'. '+d.name,d.region+' · '+(d.boss?'Thủ lĩnh':d.goal==='hold'?'Giữ 2/3 cọc':'Đẩy lùi quái')+' · '+(locked?'Chưa mở':done?'Đã qua':'Chưa qua'),link('stage-'+i,locked?'Đang khóa':done?'Đấu lại':'Xem chặng','sub',locked?'disabled':''))
     }).join('');
-    panel('3 vùng · '+s.cleared.length+'/5 chặng','Đường qua xóm',row('Chặng hướng dẫn','Sân phơi · 5 đấu 5, bốn bạn cho mượn',btn('stage','Đấu tập','sub'))+
+    panel('3 vùng · '+s.cleared.length+'/5 chặng','Đường qua xóm',row('Chặng hướng dẫn','Sân phơi · 5 cún đẩy lùi 5 quái phá sân',btn('stage','Đấu tập','sub'))+
     (s.pendingStage?link('reward','Nhận thưởng đang chờ','action'):'')+lines+link('team','Chỉnh đội hình'),'map')
   }
   function briefing(){
@@ -138,8 +138,8 @@ const CampaignUI=(()=>{
     app.dataset.back='battle';app.dataset.scene='campaignFight';app.innerHTML='<section id="combat-slot" aria-label="Trận chiến trong xóm"></section>';
     const finish=out=>{if(runToken===null)return false;const ev=transact({type:'settleStage',stage:d.id,token:runToken,outcome:out});
       runToken=null;return !!ev};
-    battle=B.mount($('#combat-slot'),{stageId:d.id,squad,formation:formCache,
-      onFormationChange:f=>{formCache=f},onStart:()=>{const ev=transact({type:'beginStage',stage:d});runToken=ev?.token??null;return !!ev},
+    battle=B.mount($('#combat-slot'),{stageId:d.id,squad,formation:recallDeployment('campaign',s.team),
+      onFormationChange:f=>rememberDeployment('campaign',s.team,f),onStart:()=>{const ev=transact({type:'beginStage',stage:d});runToken=ev?.token??null;return !!ev},
       onRetreat:()=>finish('retreated'),onBack:()=>jump('campaignBrief'),
       onResult:r=>{if(finish(r.outcome)){lastResult=r;jump('campaignReward')}}
     })
@@ -163,7 +163,7 @@ const CampaignUI=(()=>{
     if(!state.firstBattleClaimed&&(!state.fed||!['ledger','ack','harvest'].includes(key)))return;
     const s=read();if(!s)return note(why('invalid-save'));
     if(key.startsWith('recruit-')){const id=key.slice(8);if(transact({type:'recruit',id}))say(names(id)+' đã về với đàn.');return}
-    if(key.startsWith('toggle-')){const id=key.slice(7),ids=s.team.includes(id)?s.team.filter(k=>k!==id):[...s.team,id];if(transact({type:'team',ids})){formCache=null;say('Đã cập nhật đội.')}return}
+    if(key.startsWith('toggle-')){const id=key.slice(7),ids=s.team.includes(id)?s.team.filter(k=>k!==id):[...s.team,id];if(transact({type:'team',ids})){say('Đã cập nhật đội.')}return}
     if(key.startsWith('care-')){subject=key.slice(5);if(s.owned.includes(subject))jump('campaignCare');return}
     if(key.startsWith('stage-')){const i=Number(key.slice(6));if(Number.isInteger(i)&&B.stages[i]&&i<=s.cleared.length){stageIndex=i;jump('campaignBrief')}return}
     if(key.startsWith('equip-')||key.startsWith('buy-')){const buy=key.startsWith('buy-'),itemId=key.slice(buy?4:6);

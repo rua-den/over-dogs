@@ -17,7 +17,18 @@ if dest==root or root in dest.parents or (dest.exists() and (not dest.is_dir() o
 files=[Path('index.html')]
 legacy=Path('prototypes/p0a5-03');play=Path('prototypes/p0a5-04')
 files += [legacy/f'{name}.png' for name in ('yard','scenes','dogs','pack','milo256','na256')]
+files += [play/'ui'/name for name in ('polish.css','type.css','fonts/regular.woff','fonts/bold.woff','fonts/OFL.txt')]
 files += [play/name for name in ('index.html','style.css','app.js','yard-roam.js','motion-preview.js','art/asset-set.js','art/rice-bowl-v001.svg','art/veranda-planter-v001.svg','battle/battle.js','battle/battle.css','campaign/battle.js','campaign/battle.css','campaign/panels.js','campaign/panels.css','campaign/economy.js','battle/assets/od-san-phoi_v001-play.webp')]
+files += [play/'battle'/name for name in ('idle-catalog.js','idle-catalog.json','idle-renderer.js')]
+# Export only handoff-approved public battle sheets named in the shared Godot/browser catalog.
+battle_catalog=json.loads((root/play/'battle/idle-catalog.json').read_text())
+files.append(play/'battle/assets/unknown-foe.svg')
+if set(battle_catalog['foes']) & set(battle_catalog['clips']):raise SystemExit('Duplicate identity across factions.')
+for ident,clip in (battle_catalog['clips'] | battle_catalog['foes']).items():
+    path=clip['file']
+    if not re.fullmatch(r'art/(?:battle-idle-v1/[a-z0-9-]+|roster-v003/atlas/(?:milo/idle|lab/[a-z0-9-]+))\.png',path):
+        raise SystemExit('Invalid battle Idle runtime path: '+path)
+    files.append(play/path)
 roster=Path('art/roster-v003')
 files += [play/roster/name for name in ('gallery.html','gallery.js','gallery.css','canonical-manifest.js')]
 catalog=json.loads((root/play/roster/'canonical-manifest.json').read_text())

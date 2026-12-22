@@ -56,3 +56,6 @@ button.od-b-portrait{touch-action:manipulation;cursor:pointer}
 @media(min-width:510px){.od-b-top{padding-right:12px;padding-left:12px}}
 @media(prefers-reduced-motion:reduce){.od-b-wrap *{animation:none!important;transition:none!important}}
 
+
+/* Fixed square/paw registration shared by tutorial + campaign; no mirroring of asymmetric marks. */
+.od-b-token .od-idle-frame{display:block;grid-area:1/1;align-self:end;justify-self:center;width:min(92%,calc(var(--od-cell) * .84));max-height:100%;aspect-ratio:1;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 1px #42241f);transform:scale(var(--idle-facing-scale,1));pointer-events:none}

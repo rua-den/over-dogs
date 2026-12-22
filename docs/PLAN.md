@@ -2,7 +2,15 @@
 
 21/12/2026 · Bản rà soát dựa trên 48/48 câu trả lời · Chờ duyệt các giả thuyết chơi thử
 
+## Điều chỉnh đã chốt · Các cún không đánh đồng loại
+
+Người chơi lập đội **cún đồng minh**, không dùng chó làm đối thủ. Các trận Xóm nhỏ chuyển sang chống sinh vật không phải chó: từ sâu bọ, chuột, chim quấy phá tới quái đầm lầy và quái giả tưởng. Giữ bàn cờ, ATB, điều kiện thắng, tài nguyên, dữ liệu người chơi và mã stage hiện có; chỉ đổi đối thủ và cách diễn giải. Bộ chó đã chốt giữ cho đội đồng minh và thư viện. Những ví dụ bên dưới cho chó đánh chó ở bản cũ không còn là mục tiêu.
+
+Lộ trình có thể mở rộng đến sinh vật ngoài hành tinh trong chương tương lai; prototype hiện tại không có chặng vũ trụ. Mục PvP bất đồng bộ mà hai đàn cún đánh nhau không còn là mục tiêu của P6. Nếu cần thử online, chỉ giữ các yêu cầu hạ tầng đã có như đồng hồ máy chủ và chống nhận thưởng trùng; chưa chốt một chế độ online thay thế.
+
 ## 1. Trải nghiệm cốt lõi
+
+**Chốt phe của bản chơi 22/12/2026:** mọi cún đều là đồng đội hoặc cún để nuôi; không có cún địch. Cả hướng dẫn lẫn năm chặng đều là PvE. Mở ở xóm với chuột, bọ và quạ; qua bờ mương gặp cóc đầm, đốm lửa ma; cuối xóm gặp Hộ Vệ Đa Cổ. Đối thủ ngoài hành tinh dành cho giai đoạn vũ trụ sau này, không phải màn đã có. Các mockup cũ thể hiện hai đàn chó không còn là hướng dùng cho phe địch. Việc này không đổi ATB, đội hình năm cún, mục tiêu giữ cọc, phí hay thưởng.
 
 Từ một chú chó cỏ ở xóm nhỏ Việt Nam, người chơi nuôi và chỉ huy một bầy năm con trên bàn cờ chiến thuật. Khi cả đàn đã có giáp vũ trụ, chú chó đầu tiên vẫn có thể đi đánh boss cuối nhờ được nuôi và huấn luyện đúng cách.
 
@@ -21,7 +29,7 @@ Bốn điều người chơi muốn giữ gồm gắn bó, sưu tập, xây đ�
 | 14–20, 47 · Một chó ban đầu, kho không giới hạn, thời gian thực | Bỏ giả định thoát game là dừng và mô phỏng sân quá sâu | Tách danh sách sở hữu, đội ra trận, chó đang hiện trong sân và khẩu phần |
 | 26, 35–37 · Đồ mặc thấy được, giống chó dễ nhận ra | Hoãn vẽ hàng loạt | Thử giáp phủ toàn thân trên nhiều dáng chó ngay ở kích thước ô thật |
 | 30–34 · Sản xuất, canh đất, sự kiện có thể diễn ra khi vắng mặt | Đưa một lãnh thổ có thu nhập vào bản chơi đầu | Tách quyền sở hữu đất khỏi sản lượng tạm thời để thử mức phạt |
-| 40–45 · Mobile chính, PC và web, PvP bất đồng bộ, thương mại lâu dài | Bỏ giả định sản phẩm cuối offline hoàn toàn | MVP thử cục bộ. Lên kế hoạch riêng cho máy chủ, quảng cáo và PvP |
+| 40–45 · Mobile chính, PC và web, thương mại lâu dài | MVP thử cục bộ, không khóa khả năng online về sau | Lên kế hoạch riêng cho hạ tầng và quảng cáo. Ý định PvP hai đàn từ khảo sát cũ đã được thay bằng hướng PvE. |
 | 44, 46, 48 · Bảo vệ Trái Đất rồi chơi tiếp | Không bắt buộc chinh phục cả thiên hà để xem kết | Đề xuất đánh trận cuối ở ngoài không gian, sau đó mở chế độ vô tận |
 
 ## 3. Phase 0 • Vẽ và bấm thử trước khi lập trình gameplay
@@ -53,7 +61,7 @@ Dùng lại nền, luồng thao tác và kích thước đã thử. Nếu một 
 
 ### P0-F01C • Sân phơi
 
-**Đầu ra màn hình** — Ba ảnh tĩnh dọc 9:16 để xem riêng trên điện thoại và một bảng đặt cạnh nhau. Dùng chung cảnh sân phơi có hàng rào tre, sân gạch và cây chuối. Giữ nguyên vị trí 5 chó mỗi phe, ba cọc đánh dấu, một chó đang được chọn, một chó ít máu và hàng năm chân dung. Dùng cùng trạng thái trận và cùng cỡ chữ. Chưa cần code hay vẽ đủ bộ sprite.
+**Đầu ra màn hình** — Ba ảnh tĩnh dọc 9:16 để xem riêng trên điện thoại và một bảng đặt cạnh nhau. Dùng chung cảnh sân phơi có hàng rào tre, sân gạch và cây chuối. Giữ nguyên vị trí 5 cún đồng minh và 5 sinh vật đối thủ, ba cọc đánh dấu, một chó đang được chọn, một chó ít máu và hàng năm chân dung. Dùng cùng trạng thái trận và cùng cỡ chữ. Chưa cần code hay vẽ đủ bộ sprite.
 
 | Bản thử | Chỉ thay cách thể hiện hình ảnh |
 |---|---|
@@ -116,7 +124,7 @@ So sánh xếp đội ở lưới 5×6 và 6×7. Chạm một chó rồi chạm 
 **Luật tạm để kiểm thử ở P2** — Mỗi phe có đồng hồ riêng. Cọc đang tranh chấp không tính cho bên nào. Đồng hồ chỉ chạy khi phe đó giữ ít nhất hai cọc, dừng mà không mất số giây đã tích lũy khi mất ưu thế. Đạt 20 giây thì thắng ngay. Khi hết 90 giây, xét mốc 20 giây trước, sau đó so thời gian tích lũy. Nếu bằng nhau thì hòa, cho thử lại miễn phí. Hiển thị cả hai đồng hồ và trạng thái cọc.
 
 1. Trước trận, người chơi thấy phần thưởng là nguồn cơm và cơ hội rớt vòng cổ. Đặt chó cỏ ở trung tâm, một con chạy nhanh ở cánh, một con giữ điểm. Hai vị trí còn lại tùy người chơi.
-2. Chó đánh dấu bằng cách đái lên cọc. Đối thủ có thể đái đè. Biểu tượng trên cọc thể hiện chủ sở hữu và thời gian đang chiếm. Thử cho phép gián đoạn bằng sủa hoặc đẩy.
+2. Đàn cún đánh dấu cọc bằng mùi. Sinh vật đối thủ có thể tranh lại cọc. Biểu tượng trên cọc thể hiện chủ sở hữu và thời gian đang chiếm. Thử cho phép gián đoạn bằng sủa hoặc đẩy.
 3. Đội mạnh dồn vào giữa có thể để hở hai cánh. Thử lại cùng đối thủ và cùng điều kiện, chỉ đổi vị trí ban đầu. Nếu chỉ tăng sức mạnh mới thắng, cần sửa luật và AI.
 4. Thắng mở sản lượng và bảng rớt đồ. Thua hiển thị chi phí trước khi thử lại. Nếu cạn thức ăn, đề xuất nhiệm vụ kiếm cơm miễn phí để tránh kẹt tiến trình.
 
@@ -124,7 +132,7 @@ So sánh xếp đội ở lưới 5×6 và 6×7. Chạm một chó rồi chạm 
 
 Người chơi xếp đội trước trận. Sau một lần bấm Bắt đầu, cả hai phe tự chọn mục tiêu, di chuyển và dùng kỹ năng đến khi có kết quả. Không yêu cầu xác nhận từng lượt. Điều khiển tay và bán tự động nằm ngoài bản thử này.
 
-- Mỗi chó còn chiến đấu có thanh hành động độc lập tích theo Speed. Đầy thanh thì hành động và tiêu hao một lượt. Chó nhanh có thể đi nhiều lần hơn. Nếu cùng thời điểm, dùng thứ tự ID ổn định. Bỏ qua chó đã rời trận.
+- Mỗi đơn vị còn chiến đấu có thanh hành động độc lập tích theo Speed. Đầy thanh thì hành động và tiêu hao một lượt. Đơn vị nhanh có thể đi nhiều lần hơn. Nếu cùng thời điểm, dùng thứ tự ID ổn định. Bỏ qua đơn vị đã rời trận.
 - Mặc định ×1, chuyển ngay ×2 hoặc ×4 kể cả khi trận đang chạy. Tạm dừng giữ nguyên trạng thái. Xử lý cùng chuỗi sự kiện theo thời gian mô phỏng ở mọi tốc độ. Không nhân sát thương, thay thứ tự hay đổi thưởng.
 - P0A.5-01 thử 5v5 ở Sân phơi với bốn đồng đội mượn, thắng khi loại hết đối phương. Giữ nguyên một chó sở hữu ban đầu. Đây là bài thử nhịp xem trận và xếp đội. Kịch bản ba cọc phía trên dành cho P2, thời gian giữ cọc cũng tính theo đồng hồ mô phỏng.
 - Kiểm tra cùng đội hình ở cả ba tốc độ, so từng hành động, HP cuối, kết quả và thưởng. Thay đội hình phải ảnh hưởng tiếp cận mục tiêu. Thử thua, xếp lại, chơi lại và nhận thưởng một lần.
@@ -151,7 +159,7 @@ Người chơi xếp đội trước trận. Sau một lần bấm Bắt đầu,
 | P3 • Nuôi và mở đội | Bắt đầu một chó, cho ăn, huấn luyện, tính cách, tuyển thêm, lưu và tải | Đi từ một tới năm chó. Chó đầu tiên tiếp tục hữu dụng. Tự cho ăn khi vắng hoạt động đúng |
 | P4 • MVP xóm nhỏ | Sáu chó có thể sở hữu để chọn năm, ba vùng, năm stage gồm một boss, 10 món trang bị mẫu, một nguồn thu đất | Chơi trọn 15–25 phút, có thắng, thua, đổi đội, tái đấu, về nhà và tiếp tục từ bản lưu |
 | P5 • Kinh tế và nội dung | Thêm nguồn thức ăn, canh đất, sự kiện, thời tiết, thêm mục tiêu, trang bị nhiều lớp | Thử kinh tế với đàn lớn. Người chơi quay lại hiểu được diễn biến khi vắng |
-| P6 • Thử dịch vụ online | Đội phòng thủ lưu sẵn, mô phỏng trận bất đồng bộ, xác thực kết quả, thời gian máy chủ, thử quảng cáo tự nguyện riêng | Tải lại không nhận thưởng hai lần. Không xem quảng cáo vẫn qua được nội dung |
+| P6 • Thử dịch vụ online | Hạ tầng đề xuất: xác thực kết quả, thời gian máy chủ, phần thưởng. Bỏ mục PvP hai đàn cún; chưa chốt chế độ online thay thế. Quảng cáo tự nguyện là đề xuất riêng | Tải lại không nhận thưởng hai lần. Không xem quảng cáo vẫn qua được nội dung |
 | P7 • Nông thôn | Mở rộng xóm và đồng quê | Thử đội hình khác nhau theo địa hình |
 | P8 • Đô thị | Thị trấn và thành phố | Mở mục tiêu chiến đấu và nguồn tiếp tế mới |
 | P9 • Thế giới | Quốc gia, châu lục và thế giới | Các giống mới tạo lựa chọn chiến thuật riêng |
@@ -160,13 +168,13 @@ Người chơi xếp đội trước trận. Sau một lần bấm Bắt đầu,
 
 **Đo thời lượng trước khi mở rộng nội dung** — Đo riêng thời gian giao chiến từ lúc bắt đầu đến kết quả, thời gian xếp đội, chăm sóc và thời gian ở các màn khác. Tính cả trận tái đấu thực tế, tách hướng dẫn, tải, tạm dừng và treo máy. Báo tỷ trọng giao chiến trên tổng thời gian hoạt động sau hướng dẫn và báo riêng thời lượng toàn phiên. Nếu 15–25 phút đều là thời gian hoạt động, 70% tương ứng 10,5–17,5 phút giao chiến. Năm trận 90 giây chỉ đạt tối đa 7,5 phút nếu mỗi trận chơi một lần. Mốc 90 giây chỉ áp dụng cho trận mẫu. Đo một vòng rồi điều chỉnh mục tiêu thời lượng hoặc số trận, tránh ép người chơi thua hoặc lặp màn để đạt tỷ lệ.
 
-Các con số MVP là ngân sách nội dung thử nghiệm, chưa phải cam kết phát hành. Có thể dùng năm giống và sáu cá thể để thử ngay hai con cùng giống khác tính cách. Chưa đưa PvP thật, quảng cáo, lai giống, hàng trăm giống hay chiến dịch vũ trụ vào MVP. Nếu PvP là lý do chính để người chơi quay lại, đưa thử nghiệm đội phòng thủ giả lập lên P4.
+Các con số MVP là ngân sách nội dung thử nghiệm, chưa phải cam kết phát hành. Có thể dùng năm giống và sáu cá thể để thử ngay hai con cùng giống khác tính cách. Chưa đưa PvP thật, quảng cáo, lai giống, hàng trăm giống hay chiến dịch vũ trụ vào MVP. Không đưa đội phòng thủ là đàn chó đối thủ vào P4.
 
 ## 7. Công nghệ đề xuất
 
 - **Thiết kế** — Aseprite cho sprite, HTML/CSS/JS cho prototype cảm ứng. Figma hoặc Stitch tùy nhu cầu. Duyệt hình trong đúng kích thước chiến trường.
 - **Game** — Godot 4.x và GDScript có kiểu. Thử renderer Compatibility sớm trên Windows, Linux, web và thiết bị di động. Tách nền pixel khỏi UI để chữ và vùng chạm không bị bó theo lưới pixel.
-- **Mô phỏng** — Tách trạng thái ô, luật, AI và đồng hồ khỏi hiển thị. Lưu phiên bản luật, đội hình, chỉ số tại thời điểm vào trận, hạt giống ngẫu nhiên và lệnh theo nhịp mô phỏng. So kết quả phát lại giữa các bản build trước khi dùng cho PvP.
+- **Mô phỏng** — Tách trạng thái ô, luật, AI và đồng hồ khỏi hiển thị. Lưu phiên bản luật, đội hình, chỉ số tại thời điểm vào trận, hạt giống ngẫu nhiên và lệnh theo nhịp mô phỏng. So kết quả phát lại giữa các bản build trước khi thử xác thực qua máy chủ.
 - **Dữ liệu** — Tách giống, cá thể, ngoại hình, trang bị, kỹ năng, stage và bảng thưởng. Bản lưu có phiên bản. Dùng thời gian máy cục bộ cho thử nghiệm. Khi có phần thưởng cạnh tranh, chuyển quyền quyết định thời gian, kết quả và phát thưởng sang máy chủ.
 - **Phân phối** — Mobile là chuẩn UX. Windows và Linux là nơi thử đầu tiên. Web dùng để chia sẻ nhanh. Chưa chốt thứ tự ra mắt Android, iOS và PC. Kiểm tra hiệu năng trên máy thật trước khi vẽ hàng loạt.
 
@@ -178,7 +186,7 @@ Các lựa chọn dưới đây chưa được duyệt. Mã câu nối tiếp b�
 |---|---|---|
 | 50 | Chó nghỉ trong kho có tiêu thụ thức ăn không? | Chỉ đội hoạt động và chó canh ăn |
 | 51 | Bị đánh khi vắng mặt sẽ mất đất, sản lượng hay tài nguyên? | Tạm khóa sản lượng đến khi phản công |
-| 52 | Bên tấn công PvP có được ra lệnh không? | Cả hai bên tự động |
+| 52 | Điều khiển khi PvP | Không áp dụng cho hướng PvE hiện tại; chưa chốt hướng online thay thế |
 | 53 | Giữ lưới nhìn từ trên với sprite thẳng hoặc nghiêng 3/4, hay thử cả bàn isometric? | Thử góc nghiêng 3/4 để nhìn rõ mặt và thân |
 | 54 | Vào game sẽ thấy sân nhà, menu, bản đồ hay đội hình? | Mở thẳng sân nhà có HUD |
 
@@ -186,4 +194,4 @@ Các lựa chọn dưới đây chưa được duyệt. Mã câu nối tiếp b�
 
 - **P0-F01 → F02** — Duyệt phong cách và góc nhìn (53) trước khi nhân rộng các dáng chó.
 - **P0A.5, P0-F04 và F12** — Thử điểm vào game (54) ngay ở P0A.5, thử khả năng đọc lượt ATB và đổi tốc độ ở F04 rồi kiểm tra lại cả hai ở F12. Kiểm tra lại nhịp bằng trận thật ở P2.
-- **P3, P5, P6** — Lần lượt chốt khẩu phần (50), hậu quả khi mất đất (51) và quyền điều khiển PvP (52). Nếu đưa đối thủ mô phỏng vào P4, xác định trước cách điều khiển của bản thử. PvP thật vẫn nằm ngoài MVP.
+- **P3, P5, P6** — Lần lượt chốt khẩu phần (50), hậu quả khi mất đất (51) và phạm vi hạ tầng online; câu PvP (52) không còn là gate của hướng PvE.

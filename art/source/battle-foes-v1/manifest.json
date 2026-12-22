@@ -1,0 +1,1128 @@
+{
+  "version": 1,
+  "source": "Independent original built-in ImageGen outputs; retained lossless working masters. No dog art used.",
+  "sprites": {
+    "rat": {
+      "label": "Chuột kho",
+      "type": "enemy",
+      "sheet": "rat.png",
+      "sha256": "5964f631924e61790231c0bef601b14bb00342e9ee8d54977eaba9c34c289e68",
+      "sizePx": [
+        256,
+        512
+      ],
+      "cellPx": 128,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "loop": true,
+      "filter": "nearest",
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        }
+      ],
+      "changes": [
+        {
+          "direction": "down",
+          "changedSourcePixels": 616,
+          "changedAt48px": 86,
+          "supportLockY": 97
+        },
+        {
+          "direction": "left",
+          "changedSourcePixels": 483,
+          "changedAt48px": 69,
+          "supportLockY": 111
+        },
+        {
+          "direction": "right",
+          "changedSourcePixels": 601,
+          "changedAt48px": 83,
+          "supportLockY": 111
+        },
+        {
+          "direction": "up",
+          "changedSourcePixels": 711,
+          "changedAt48px": 102,
+          "supportLockY": 106
+        }
+      ]
+    },
+    "beetle": {
+      "label": "Bọ sừng",
+      "type": "enemy",
+      "sheet": "beetle.png",
+      "sha256": "59946f317f16df6ab3dfcbac4cb1a22b19ffba663d53dd33c8da50e9c05d03e6",
+      "sizePx": [
+        256,
+        512
+      ],
+      "cellPx": 128,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "loop": true,
+      "filter": "nearest",
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        }
+      ],
+      "changes": [
+        {
+          "direction": "down",
+          "changedSourcePixels": 584,
+          "changedAt48px": 79,
+          "supportLockY": 94
+        },
+        {
+          "direction": "left",
+          "changedSourcePixels": 1157,
+          "changedAt48px": 158,
+          "supportLockY": 109
+        },
+        {
+          "direction": "right",
+          "changedSourcePixels": 1095,
+          "changedAt48px": 146,
+          "supportLockY": 109
+        },
+        {
+          "direction": "up",
+          "changedSourcePixels": 580,
+          "changedAt48px": 86,
+          "supportLockY": 93
+        }
+      ]
+    },
+    "crow": {
+      "label": "Quạ quấy rối",
+      "type": "enemy",
+      "sheet": "crow.png",
+      "sha256": "4636907a38a0dfc92f2a50e3a9a933c0ea904a648695aa407fd338eaa778aa85",
+      "sizePx": [
+        256,
+        512
+      ],
+      "cellPx": 128,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "loop": true,
+      "filter": "nearest",
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        }
+      ],
+      "changes": [
+        {
+          "direction": "down",
+          "changedSourcePixels": 693,
+          "changedAt48px": 104,
+          "supportLockY": 97
+        },
+        {
+          "direction": "left",
+          "changedSourcePixels": 985,
+          "changedAt48px": 146,
+          "supportLockY": 100
+        },
+        {
+          "direction": "right",
+          "changedSourcePixels": 1030,
+          "changedAt48px": 144,
+          "supportLockY": 101
+        },
+        {
+          "direction": "up",
+          "changedSourcePixels": 1139,
+          "changedAt48px": 163,
+          "supportLockY": 104
+        }
+      ]
+    },
+    "bog-toad": {
+      "label": "Cóc đầm",
+      "type": "enemy",
+      "sheet": "bog-toad.png",
+      "sha256": "d84c11deb0025217f9ff91eb4cb078b1752fe74c3779a301b500bd804c7a2a76",
+      "sizePx": [
+        256,
+        512
+      ],
+      "cellPx": 128,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "loop": true,
+      "filter": "nearest",
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        }
+      ],
+      "changes": [
+        {
+          "direction": "down",
+          "changedSourcePixels": 938,
+          "changedAt48px": 139,
+          "supportLockY": 107
+        },
+        {
+          "direction": "left",
+          "changedSourcePixels": 489,
+          "changedAt48px": 73,
+          "supportLockY": 107
+        },
+        {
+          "direction": "right",
+          "changedSourcePixels": 584,
+          "changedAt48px": 79,
+          "supportLockY": 107
+        },
+        {
+          "direction": "up",
+          "changedSourcePixels": 1152,
+          "changedAt48px": 184,
+          "supportLockY": 102
+        }
+      ]
+    },
+    "wisp": {
+      "label": "Đốm lửa ma",
+      "type": "enemy",
+      "sheet": "wisp.png",
+      "sha256": "2cbfff1cf840c5acc97eb73915fa0d6f3f13eef0b7f3d6e1e273c8a50826b683",
+      "sizePx": [
+        256,
+        512
+      ],
+      "cellPx": 128,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "loop": true,
+      "filter": "nearest",
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        }
+      ],
+      "changes": [
+        {
+          "direction": "down",
+          "changedSourcePixels": 1670,
+          "changedAt48px": 224,
+          "supportLockY": null
+        },
+        {
+          "direction": "left",
+          "changedSourcePixels": 1391,
+          "changedAt48px": 192,
+          "supportLockY": null
+        },
+        {
+          "direction": "right",
+          "changedSourcePixels": 1546,
+          "changedAt48px": 217,
+          "supportLockY": null
+        },
+        {
+          "direction": "up",
+          "changedSourcePixels": 1392,
+          "changedAt48px": 187,
+          "supportLockY": null
+        }
+      ]
+    },
+    "root-guardian": {
+      "label": "Hộ vệ đa cổ",
+      "type": "enemy",
+      "sheet": "root-guardian.png",
+      "sha256": "ddd51d29beed964f5d1959b7d3a938e96b9bb04ad4009c16e5913acdcc3e787f",
+      "sizePx": [
+        256,
+        512
+      ],
+      "cellPx": 128,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "loop": true,
+      "filter": "nearest",
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 480,
+          "event": null,
+          "pose": "alert"
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            119
+          ],
+          "ms": 420,
+          "event": null,
+          "pose": "breathe"
+        }
+      ],
+      "changes": [
+        {
+          "direction": "down",
+          "changedSourcePixels": 2157,
+          "changedAt48px": 310,
+          "supportLockY": 91
+        },
+        {
+          "direction": "left",
+          "changedSourcePixels": 3134,
+          "changedAt48px": 436,
+          "supportLockY": 106
+        },
+        {
+          "direction": "right",
+          "changedSourcePixels": 2975,
+          "changedAt48px": 407,
+          "supportLockY": 106
+        },
+        {
+          "direction": "up",
+          "changedSourcePixels": 3236,
+          "changedAt48px": 461,
+          "supportLockY": 103
+        }
+      ]
+    }
+  }
+}
