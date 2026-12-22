@@ -18,7 +18,8 @@ Mỗi phiên bản một dòng. Dùng ID ổn định dạng `od-<nhóm>-<tên>`
 |---|---|---|
 | [Bốn nền đấu](../prototypes/p0a5-04/art/generated-yard/README.md) | Ngõ tre, Bờ mương, Bến nước, Đầu làng | 4 tranh sinh riêng, cùng lưới 5×6; [manifest và cách xuất](../prototypes/p0a5-04/art/generated-yard/manifest.json). Sân phơi và sân nhà Goal v1 không thay hình. |
 | [Sổ cún và trang bị](../prototypes/p0a5-04/art/generated-dogs/README.md) | Sáu chân dung ở Sổ đàn, mười món ở Trang bị | Giữ cá thể và ảnh công khai đã chọn; icon mới là cutout từ tấm gốc. [Xem hai mẫu vòng đỏ](../prototypes/p0a5-04/art/generated-dogs/review.html) ở cỡ thật, không coi mẫu thử là mười bộ đồ đang đeo trong trận. |
-| Milo + Na, bốn hướng | Sân → 4 hướng | Album dùng đúng atlas đang có. Sổ mẫu riêng kiểm pose đánh dấu của Milo và chân trụ; không tráo run/idle/mark. Chưa duyệt toàn bộ chuyển động sản xuất. |
+| [Thư viện roster v003.1](../prototypes/p0a5-04/art/roster-v003/CATALOG.md) | Cài đặt → Thư viện 16 cún | 16/16 chân dung đã chốt giữ nguyên từng byte. 12/16 có khung 4 hướng: 8 có chuỗi động thật, 4 chỉ có dáng đứng. 4 còn lại chỉ có chân dung: Dalmatian, Samoyed, Poodle và Schnauzer. [Đối chiếu từng khung](../prototypes/p0a5-04/art/roster-v003/gallery.html) không đổi đàn đang nuôi. |
+| Milo + Na, bốn hướng | Sân → Chạy 4 hướng → Xem từng khung | Chuyển động trong sân và album đều dùng atlas gốc. Thư viện còn có 5 clip Milo v002 (đứng, đi, chạy, cắn, đánh dấu) với 72 khung thật, không đổi luật trận. Các clip thử chưa thay việc duyệt animation sản xuất. |
 
 Xem [bằng chứng chạy](../prototypes/p0a5-04/tests/CLASSIC_MVP.md). Việc đã tích hợp ảnh vào prototype không thay quyết định duyệt mỹ thuật; chưa có số liệu cảm giác hoặc hiệu năng trên điện thoại vật lý.
 

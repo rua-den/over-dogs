@@ -9,8 +9,8 @@
 /* P0A.5-03 (Goal v1): keep the brick court visible, with two compact teal/gold rails. */
 body{background:radial-gradient(ellipse at center,#225457,#071f23)}
 #app{width:min(100vw,64dvh,600px);height:100dvh;max-height:none}
-#app[data-scene=home]:before{background:url(../p0a5-03/yard.png) center / 100% 100% no-repeat}
-#app[data-scene=home]:after{display:none}
+#app[data-scene=home]:before,#app[data-scene=yardRun]:before{background:url(../p0a5-03/yard.png) center / 100% 100% no-repeat}
+#app[data-scene=home]:after,#app[data-scene=yardRun]:after{display:none}
 #app .shell{padding-inline:2.4cqw}
 .yardIcon{display:inline-block;width:clamp(23px,6cqw,34px);aspect-ratio:1;flex:none;background:url(../p0a5-03/dogs.png) 0 0/400% 400% no-repeat}
 .od-hud,.od-dock,.motions,.ballBtn,.yardTip,.od-receipt{background:linear-gradient(#184f50,#082c30);color:#fff2cb;border:2px solid #ebc366;box-shadow:inset 0 0 0 2px #123839,0 2px 0 2px #172927;border-radius:13px}
@@ -23,7 +23,7 @@ body{background:radial-gradient(ellipse at center,#225457,#071f23)}
 .pet .tag{bottom:93%;background:#173d39;color:#ffebac;border-color:#e5c173}
 .motions,.ballBtn,.od-receipt,.yardTip{position:absolute;z-index:120;display:flex;align-items:center;gap:4px;min-height:44px;font-size:clamp(14px,3.6cqw,19px);font-weight:760;padding:4px 9px}.motions{right:0;top:0}.motions .yardIcon{width:24px}
 .ballBtn{right:2px;bottom:1px;width:48px;border-radius:50%;justify-content:center}.ballBtn i,.od-ball{display:block;width:25px;height:25px;border-radius:50%;border:2px solid #c6efff;background:radial-gradient(circle at 32% 25%,#e9feff,#18c5ff 30%,#155cae 72%,#0a2e73)}
-.od-ball{position:absolute;transform:translate(-50%,-70%);pointer-events:none;box-shadow:0 4px 2px #67472877;z-index:28}
+.od-ball{position:absolute;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 4px 2px #67472877;z-index:28}
 .yardTip,.od-receipt{left:0;max-width:65%;font-size:14px}.yardTip{top:0}.od-receipt{bottom:0}
 .od-motion-stage{position:relative;display:grid;place-items:center;flex:0 0 auto;min-height:110px;border-radius:12px;border:1px solid #b5ad81;background:radial-gradient(ellipse at center bottom,#c6c59c,#ebe7c5 70%)}
 .od-motion-preview{width:clamp(95px,37cqw,162px);aspect-ratio:1;background-size:400% 400%;background-repeat:no-repeat}
@@ -53,3 +53,17 @@ body{background:radial-gradient(ellipse at center,#225457,#071f23)}
 .od-hud .stock,.od-hud .cash{min-width:44px}
 .opening{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:6px;background:#143c37;color:#fff1ce}
 .opening span{font-weight:750;letter-spacing:.04em}
+
+/* Runtime link to the curated gallery. The link does not touch the yard save. */
+.roster-link{justify-content:flex-start;min-height:44px;text-decoration:none;background:#e7efd0;border-color:#8c9e70;color:#214133}
+.roster-link .glyph:last-child{margin-left:auto;width:19px}
+.roster-link:focus-visible{outline:3px solid #285b48;outline-offset:2px}
+/* Goal v1: the field itself accepts empty taps; buttons on top keep their own actions. */
+#app[data-scene=home] .zone{pointer-events:auto;touch-action:manipulation}
+.zone .pet[data-atlas]{aspect-ratio:1;transform:translate(-50%,-92.97%)}
+.zone .pet[data-atlas]:before{bottom:4%}
+.od-run-zone .pet{pointer-events:none}
+.od-run-controls button{min-width:44px}
+.od-run-controls .sub{white-space:nowrap}
+.od-run-controls .motion-dirs .choice{padding-inline:2px}
+.od-run-banner{gap:7px;min-height:44px;padding-inline:9px}
