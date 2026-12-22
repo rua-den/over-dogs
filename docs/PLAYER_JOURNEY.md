@@ -27,6 +27,8 @@ Mở đầu bằng một bản bấm thử dọc trên điện thoại. Dùng c�
 
 - **Chạy 4 hướng** mở đường chạy thử Na và Milo trên chính sân Goal v1. Nút hướng hoặc phím mũi tên đổi hướng; có tốc độ một nửa, tạm dừng và xem từng khung bằng album riêng. Chạm khoảng trống sân để ném bóng cho tối đa ba cún chuyển động gần nhất, không đổi chó đã chọn hay sổ đàn. Nếu máy bật giảm chuyển động, chỉ xem dáng đứng.
 - **Cài đặt → Thư viện 16 cún** là thư viện hình tham chiếu và sprite đang có, không phải danh sách cún đã kiếm được trong campaign. Nút Về sân trở lại đúng lượt chơi; mẫu 1/5/10 không đổi lượt lưu chính.
+- **Cài đặt → So sánh bàn cờ** là [bài thử P0B F03–04](P0B_GRID_COMPARE.md) opt-in, không đổi đội đã lưu và không đóng mốc P0A.5. Phần cầm máy thực tế vẫn chưa kiểm.
+
 
 ## 3. Sân nhà khi đàn lớn
 
