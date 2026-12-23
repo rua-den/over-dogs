@@ -1,0 +1,12 @@
+{
+  "compatible": true,
+  "exactCadenceFrames": [
+    1380,
+    120
+  ],
+  "godot": "4.8-stable (official)",
+  "issues": [],
+  "nativeBodyAndLayerLoops": 44,
+  "nativeCrops": 88,
+  "sourceSHA256": "06dfacc48a8ee2beeb60be02534dc406aa7d4571750d6288e13cde563b131f10"
+}

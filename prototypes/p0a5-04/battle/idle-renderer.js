@@ -11,15 +11,17 @@
   // source clip, opposing unit or moving yard actor keeps its original pixels.
   const fittedIdles=new Map([
     ['vang-battle',{file:'art/battle-idle-v1/vang-battle.png',cell:128,folder:'gear-vang-idle-v1'}],
-    ['milo',{file:'art/roster-v003/atlas/milo/idle.png',cell:256,folder:'gear-milo-idle-v1'}]
+    ['milo',{file:'art/roster-v003/atlas/milo/idle.png',cell:256,folder:'gear-milo-idle-v1'}],
+    ['border-collie',{file:'art/roster-v003/atlas/lab/border-collie.png',cell:256,folder:'gear-collie-idle-v1',owner:'collie'}],
+    ['golden-retriever',{file:'art/roster-v003/atlas/lab/golden-retriever.png',cell:256,folder:'gear-golden-idle-v1',owner:'golden'}]
   ]);
   const wornSlots=[
     ['field-vest'],['soft-paws','leather-paws','runner-paws'],
     ['cloth-band','blue-band','guard-band'],['red-collar','reed-collar','tin-collar']
   ];
-  function registered(identity, foe, clip, items) {
+  function registered(identity, {foe,rosterId}, clip, items) {
     const fit=fittedIdles.get(identity);
-    if(foe||!fit||clip.file!==fit.file||clip.cell!==fit.cell||clip.ms.length!==2||!Array.isArray(items))return [];
+    if(foe||!fit||(fit.owner&&fit.owner!==rosterId)||clip.file!==fit.file||clip.cell!==fit.cell||clip.ms.length!==2||!Array.isArray(items))return [];
     return wornSlots.map(slot=>slot.find(id=>items.includes(id))).filter(Boolean)
       .map(id=>[id,'art/'+fit.folder+'/'+id+'.png']);
   }
@@ -118,7 +120,7 @@
       ctx.imageSmoothingEnabled=false;canvas.dataset.identity=identity;canvas.dataset.faction=u.foe?'foe':'ally';
       canvas.style.transformOrigin=clip.pivot.map(x=>(x*100/clip.cell)+'%').join(' ');
       entries.set(u.id,v);token.append(canvas);
-      for(const [id,file] of registered(identity,u.foe,clip,wornIds)){
+      for(const [id,file] of registered(identity,u,clip,wornIds)){
         v.gear.set(id,null); // stable painter order, independent of download order.
         sheet({file,cell:clip.cell,ms:clip.ms}).then(layer=>{
           if(ended||entries.get(u.id)!==v)return;
@@ -133,8 +135,8 @@
     }
     // Independent of battle units: live scene actors keep their own geometry, hit
     // target, and source artwork fallback. Walking shows their real Run instead.
-    function actor(host,id,identity,facing='down',wornIds=[]){
-      add(host,{id,art:identity,foe:false,dir:1},true,wornIds);
+    function actor(host,id,identity,facing='down',wornIds=[],rosterId=null){
+      add(host,{id,art:identity,foe:false,dir:1,rosterId},true,wornIds);
       const v=entries.get(id);if(!v)return null;
       v.facing=facing;host.dataset.actorIdentity=identity;
       return (dir,showIdle)=>{

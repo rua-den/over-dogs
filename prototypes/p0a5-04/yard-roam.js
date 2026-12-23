@@ -296,8 +296,13 @@
       const icon=el.querySelector('.pup'),type=el.dataset.kind;
       const clip=Object.hasOwn(files,type)?new URL(files[type],src).href:null;
       const p={el,icon,clip,x:parseFloat(el.style.left),y:parseFloat(el.style.top),wait:i===0?.4:i*.08,phase:0,dir:demo?2:0,ballOnly:!demo&&type==='vang'};
-      const worn=type==='vang'?(wornByOwner.vang??vangWorn):type==='milo'?wornByOwner.milo:[];
-      if(idles&&Object.hasOwn(idleDogs,type))p.showIdle=idles.actor(icon,i,idleDogs[type],'down',worn);
+      // Two golden dogs use pack:1 but only the roster pet Bắp (10) owns gear.
+      // Stage previews and borrowed/neighbour dogs do not pass an owner.
+      const owner=type==='vang'?'vang':type==='milo'?'milo':
+        type==='pack:4'&&el.dataset.a==='dog:5'?'collie':
+        type==='pack:1'&&el.dataset.a==='dog:10'?'golden':null;
+      const worn=owner==='vang'?(wornByOwner.vang??vangWorn):owner?wornByOwner[owner]:[];
+      if(idles&&Object.hasOwn(idleDogs,type))p.showIdle=idles.actor(icon,i,idleDogs[type],'down',worn,owner);
       if(clip){
         el.dataset.atlas=type;
         icon.style.backgroundImage='url('+JSON.stringify(clip)+')';
