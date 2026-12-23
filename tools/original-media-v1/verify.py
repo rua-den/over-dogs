@@ -82,7 +82,7 @@ with tempfile.TemporaryDirectory() as tmp:
       p.reload();act('settings');p.locator('[data-od-sound=music]').tap();p.wait_for_timeout(260)
       ck('music off silences the master without touching SFX',level()<.0001 and p.locator('[data-od-sound=sfx]').get_attribute('aria-pressed')=='true')
       p.locator('[data-od-sound=sfx]').tap();p.locator('[data-od-sound=mute]').tap()
-      p.reload();act('settings');ck('separate user preferences persist',p.evaluate('JSON.parse(localStorage.getItem("overdogs.presentation.v1"))')=={'mute':True,'music':False,'sfx':False})
+      p.reload();act('settings');ck('separate user preferences persist',p.evaluate('JSON.parse(localStorage.getItem("overdogs.presentation.v1"))')=={'mute':True,'music':False,'sfx':False,'musicLevel':100,'sfxLevel':100})
       ck('muted after reload and user gesture',not labels())
       p.locator('[data-od-sound=mute]').tap();p.locator('[data-od-sound=music]').tap();heard('yard')
       p.wait_for_timeout(250);ck('unmute restores normal master decoded PCM',level()>.004)
