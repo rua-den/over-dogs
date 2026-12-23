@@ -1,0 +1,22 @@
+{
+  "assets": {
+    "poodle": {
+      "cycleMs": {
+        "down": 360,
+        "left": 360,
+        "right": 360,
+        "up": 360
+      },
+      "frameCount": 4,
+      "scope": "review",
+      "source": "p0a5-04/art/run-v2/poodle.png",
+      "sourcePivotsKnown": true
+    }
+  },
+  "directionClips": 4,
+  "distinctTransparentCrops": 16,
+  "godot": "4.8-stable (official)",
+  "identities": 1,
+  "issues": [],
+  "playedThroughLoop": 4
+}
