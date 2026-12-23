@@ -1,27 +1,17 @@
 # Kiểm tra trên Android
 
-Trạng thái ngày 2026-12-23: **chưa build được APK, chưa chạy trên máy thật nào.**
+Trạng thái ngày 2026-12-24: **đã xuất được APK debug arm64, đã mở được trên máy ảo Android 14. Chưa chạy trên điện thoại thật nào.**
 
-## Đang thiếu gì
+## Đã thấy trên máy ảo
 
-Máy build đã có: Godot 4.8, export template 4.8, JDK 21.
+- Cài được, mở được, danh sách màn hiện đúng, chữ tiếng Việt đủ dấu.
+- Chạm mở được màn Ngõ tre, bàn cờ và 5 cún hiện đúng.
+- **Chưa thử:** đánh hết một trận bằng tay, nút Back, chuyển app, tốc độ khung hình. Máy ảo phải dịch lệnh arm64 nên tốc độ của nó không nói gì về máy thật.
+- Nhật ký có lỗi shader 3D khi máy ảo vẽ bằng CPU. Dùng card đồ họa của máy tính thì không thấy lỗi này. Game chỉ vẽ 2D.
 
-Còn thiếu:
+## Còn thiếu
 
-- Android SDK và `adb`.
-- `Java SDK Path` trong Editor Settings đang để trống.
-- Debug keystore chưa có.
-- Một điện thoại Android dùng GPU Mali.
-
-Lỗi thật khi thử export (mã thoát 1, không tạo APK):
-
-```
-ERROR: Cannot export project with preset "Android" due to configuration errors:
-Debug keystore not configured in the Editor Settings nor in the preset.
-Invalid Java SDK path in Editor Settings.
-Unable to find Android SDK package 'platform-tools'.
-ERROR: Project export for preset "Android" failed.
-```
+- Một điện thoại Android thật, và một máy dùng GPU Mali.
 
 ## Gói SDK mà Godot 4.8 cần
 
@@ -36,7 +26,9 @@ Theo [tài liệu export Android của Godot 4.8](https://docs.godotengine.org/e
 | `ndk` | 29.0.14206865 |
 | `cmake` | 3.22.1 |
 
-JDK: Godot khuyên dùng 17, bản cao hơn vẫn được hỗ trợ. JDK 21 trên máy này chưa được thử export.
+JDK: Godot khuyên dùng 17, bản cao hơn vẫn được hỗ trợ. JDK 21 đã xuất được APK.
+
+Godot 4.8 đòi đúng `build-tools/36.1.0`. APK hiện tại xuất bằng `build-tools` 37.0.0 đặt dưới tên 36.1.0, vì bước xuất không Gradle chỉ dùng công cụ ký. NDK và CMake chỉ cần khi bật Gradle.
 
 ## Cài và build (người dùng tự làm, tự đọc và nhận giấy phép)
 

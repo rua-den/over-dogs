@@ -23,6 +23,7 @@ Chép nguyên byte từ kho, không vẽ lại và không sửa. Trạng thái t
 | sprites/idle-catalog.json | prototypes/p0a5-04/battle/idle-catalog.json | Dữ liệu khung, hướng, điểm neo |
 | sprites/roster-manifest.json | prototypes/p0a5-04/art/roster-v003/canonical-manifest.json | Dữ liệu clip run/bite của Milo |
 | bg/san-phoi.webp | prototypes/p0a5-04/battle/assets/od-san-phoi_v001-play.webp | od-san-phoi v001, bản chơi; sổ asset chỉ ghi "Sân phơi và sân nhà Goal v1 không thay hình", không ghi trạng thái duyệt |
+| icon.png | cắt từ prototypes/p0a5-04/art/battle-idle-v1/vang-battle.png, ghép nền xanh | Icon tạm để thử APK, chưa duyệt |
 | fonts/regular.woff | prototypes/p0a5-04/ui/fonts/regular.woff | Yard Sans (tập con Noto Sans 2.004), SIL OFL 1.1; không thuộc sổ asset |
 | fonts/bold.woff | prototypes/p0a5-04/ui/fonts/bold.woff | Như trên |
 | fonts/OFL.txt | prototypes/p0a5-04/ui/fonts/OFL.txt | Giấy phép phông |

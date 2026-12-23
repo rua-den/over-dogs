@@ -35,7 +35,7 @@ Phần này thay các đoạn cũ bên dưới khi hai bên khác nhau. Đoạn 
 | Bước | Việc |
 |---|---|
 | 0 · Dọn hướng (xong) | Cập nhật tài liệu cho khớp. Lập [sổ quyền dùng](RIGHTS_LEDGER.md) cho tranh, âm thanh, font |
-| 1 · Khung Godot trên máy thật (đang làm: đã có khung, **chưa thử trên điện thoại**, xem [phiếu Android](ANDROID_CHECK.md)) | Chuyển phần tính trận sang GDScript, cùng đội hình ra đúng từng đòn như bản web. Thử trên Android rẻ (có cả chip Mali): ×4 trong 10 phút, tắt mở 20 lần, thử plugin mua hàng. Đạt khi 95% khung hình ≤33 ms và không mất bản lưu |
+| 1 · Khung Godot trên máy thật (đang làm: đã có khung và APK, **chưa thử trên điện thoại**, xem [phiếu Android](ANDROID_CHECK.md)) | Chuyển phần tính trận sang GDScript, cùng đội hình ra đúng từng đòn như bản web. Thử trên Android rẻ (có cả chip Mali): ×4 trong 10 phút, tắt mở 20 lần, thử plugin mua hàng. Đạt khi 95% khung hình ≤33 ms và không mất bản lưu |
 | 2 · Số liệu và máy cân bằng | Cún, đồ, màn, giá nằm trong tệp dữ liệu. Máy cân bằng chạy trên đúng luật trận của game. Bản lưu có phiên bản, bản dự phòng, sổ mua hàng riêng |
 | 3 · Bản 20 màn | Chương 1 và 2, 6 cún, tập tính, 2 bộ đồ, 3 món ăn, chụp ảnh. Sau đó cho người lạ chơi thử |
 | 4 · Đủ 60 màn, 12 cún | Thêm tháp, trùm tuần, nhiệm vụ, tiếng Anh. Sau đó thử kín trên Google Play |
