@@ -1,0 +1,225 @@
+extends RefCounted
+## Đổi một sự kiện của DogBattle thành cử động và hiệu ứng. Chỉ đọc trận.
+
+const Board := preload("res://ui/board.gd")
+const UnitToken := preload("res://ui/unit_token.gd")
+
+## Nhịp dừng cho một chiêu ở ×1; ×4 gần như không dừng.
+const BEAT_MS := {1: 500.0, 2: 250.0, 4: 40.0}
+## Cứu bạn là cảnh chính của game, được dừng lâu hơn.
+const RESCUE_BEAT_MS := {1: 900.0, 2: 450.0, 4: 60.0}
+## Chiêu có đường đi thì đòn tới nơi ở phần này của thời lượng.
+const ARRIVE := {"dig": 0.85, "leap": 0.9, "guard": 0.6, "nip": 0.45, "bark": 0.45, "mark": 0.4}
+
+
+## Áp sự kiện vào trạng thái hiển thị. Trả {beat: mili giây phải dừng, skill: mã chiêu cần hiện tên, sound}.
+static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
+	var actor: UnitToken = board.tokens[int(event.actor)]
+	var kind := String(event.kind)
+	var skill := String(event.skill)
+	var effects: Array = event.effects
+	actor.shown_gauge -= 1000
+	if actor.shown_mark > 0:
+		actor.shown_mark -= 1
+	# Che bạn mà không che ai thì chỉ là đòn thường: không hiện tên chiêu.
+	if skill == "guard" and not effects.any(func(e: Dictionary) -> bool: return e.kind == "shield"):
+		skill = ""
+		kind = "attack"
+
+	var length := maxf(240.0, 640.0 / speed)
+	var arrive: float = length * ARRIVE.get(skill, 0.0)
+	var target: UnitToken = board.tokens[int(event.target)] if int(event.target) >= 0 else null
+	var toward := Vector2.ZERO
+	if target != null:
+		toward = board.cell_vector(target.shown_cell) - board.cell_vector(actor.shown_cell)
+	var start := board.centre(actor.shown_cell)
+	var hit_at := board.centre(target.shown_cell) if target != null else start
+	var moved := false
+	var sound := ""
+	var rescue := maxf(330.0, 900.0 / speed)
+	if skill == "guard":
+		_rescue(board, actor, event, rescue)
+		arrive = rescue * 0.68
+
+	if kind == "windup":
+		actor.shown_windup = true
+		board.spawn("warn", start, start, length)
+		sound = "windup"
+	elif kind == "sweep":
+		actor.shown_windup = false
+		actor.act("hop", length * 0.6, toward)
+		board.spawn("sweep", start, hit_at, length)
+
+	# Con ra chiêu có chạy thì khiên của nó hiện ở ô đích, lúc đã tới nơi.
+	var home := actor.shown_cell
+	for effect: Dictionary in effects:
+		if effect.kind == "move" and int(effect.unit) == int(event.actor):
+			home = int(effect.to)
+	var runs := home != actor.shown_cell
+
+	for effect: Dictionary in effects:
+		var token: UnitToken = board.tokens[int(effect.unit)]
+		var at := board.centre(token.shown_cell)
+		var amount := int(effect.amount)
+		match String(effect.kind):
+			"move":
+				moved = true
+				var to := int(effect.to)
+				var style: String = {"dig": "burrow", "leap": "arc", "zoom": "zoom"}.get(skill, "walk")
+				var goal := board.centre(to)
+				token.shown_cell = to
+				if skill == "guard":
+					# _rescue đã cho Vàng chạy.
+					continue
+				token.move_to(board.cell_position(to), length * (1.0 if skill in ["dig", "leap", "zoom"] else 0.6) if skill != "" else 260.0 / speed, style)
+				match skill:
+					"dig":
+						board.spawn("mound", at, goal, length)
+					"leap":
+						board.spawn("arc", at, goal, length)
+					"zoom":
+						board.spawn("zoom_trail", at, goal, length)
+				start = goal
+				if target != null:
+					toward = board.cell_vector(target.shown_cell) - board.cell_vector(to)
+			"push":
+				var to := int(effect.to)
+				board.spawn("push_arrow", at, board.centre(to), length)
+				token.shown_cell = to
+				token.move_to(board.cell_position(to), length * 0.6, "push")
+				token.direction = "down" if token.unit.is_foe else "up"
+			"damage":
+				token.shown_hp = int(effect.to)
+				token.delay_bars(arrive)
+				token.hurt(arrive)
+				board.spawn("num_damage", at, board.centre(token.shown_cell), length, arrive, str(amount))
+				sound = "hit" if sound == "" else sound
+			"heal":
+				token.shown_hp = int(effect.to)
+				var delay := 0.0
+				if skill == "bark":
+					# Tha đồ từ chỗ quái gục về cho bạn.
+					delay = arrive + length * 0.6
+					board.spawn("fetch", hit_at, at, length * 0.8, arrive)
+					token.delay_bars(delay)
+				board.spawn("heart", at, at, length, delay)
+				board.spawn("num_heal", at, at, length, delay, str(amount))
+			"shield":
+				token.shown_shield = int(effect.to)
+				var own := runs and int(effect.unit) == int(event.actor)
+				var after := (rescue if skill == "guard" else length) if own else arrive
+				var spot := board.centre(home if own else token.shown_cell)
+				token.delay_bars(after)
+				board.spawn("bubble", spot, spot, length, after)
+				board.spawn("num_shield", spot, spot, length, after, str(amount))
+			"blocked":
+				token.shown_shield = int(effect.to)
+				board.spawn("num_blocked", at, at, length, arrive, str(amount))
+			"gauge":
+				var up := int(effect.to) > int(effect.from)
+				token.shown_gauge = int(effect.to)
+				token.delay_bars(arrive)
+				token.flash_gauge(up)
+				board.spawn("gauge_up" if up else "gauge_down", at, at, length, arrive)
+				if skill == "howl" and up:
+					token.act("howl", length * 0.8, Vector2.ZERO, length * 0.25)
+					board.spawn("note", at, at, length, length * 0.25, "Auu!")
+			"mark":
+				token.shown_mark = int(effect.to)
+				board.spawn("paw", at, at, length * 0.7, arrive)
+			"focus":
+				token.shown_focus = int(effect.to)
+				if int(effect.to) >= 0:
+					var puller: UnitToken = board.tokens[int(effect.to)]
+					var turn := board.cell_vector(puller.shown_cell) - board.cell_vector(token.shown_cell)
+					board.spawn("alert", at, board.centre(token.shown_cell), length, arrive)
+					if skill == "guard":
+						# Giật đầu quay sang Vàng đúng lúc nó sủa.
+						token.act("snap", length * 0.35, turn, arrive)
+					else:
+						token.face(turn)
+			"faint":
+				token.shown_hp = 0
+				token.delay_bars(arrive + 120.0 / speed)
+
+	match skill:
+		"":
+			if (kind == "attack" or kind == "sweep") and target != null:
+				if kind == "attack":
+					actor.act("lunge", maxf(160.0, 300.0 / speed), toward)
+		"guard":
+			pass
+		"herd":
+			board.spawn("circle", start, hit_at, length)
+			actor.act("circle", length * 0.8, toward)
+		"aura":
+			board.spawn("glow", start, start, length)
+			actor.act("hop", length * 0.6)
+		"nip":
+			actor.act("heel", length, toward)
+			board.spawn("bite", start, hit_at + Vector2(0, board.cell_px * 0.2), length * 0.7, arrive)
+		"dig":
+			# Đứng sẵn cạnh mồi thì vẫn đào tại chỗ.
+			if not moved:
+				actor.move_to(actor.position, length, "burrow")
+				board.spawn("mound", start, start, length)
+			board.spawn("impact", start, hit_at, length * 0.4, arrive)
+		"leap":
+			if not moved:
+				actor.act("hop", length, toward)
+			board.spawn("impact", start, hit_at, length * 0.5, arrive)
+		"bark":
+			actor.act("lunge", length * 0.6, toward)
+			board.spawn("bark_ring", start, hit_at, length)
+		"mark":
+			actor.act("lunge", length * 0.5, toward)
+			board.spawn("sniff", start, hit_at, length)
+		"trick":
+			actor.act("spin", length)
+			board.spawn("twirl", start, start, length)
+			for effect: Dictionary in effects:
+				if effect.kind == "gauge":
+					var at := board.centre(board.tokens[int(effect.unit)].shown_cell)
+					board.spawn("question", at, at, length, length * 0.25)
+		"howl":
+			actor.act("howl", length)
+			board.spawn("howl_ring", start, start, length)
+			board.spawn("moon", start, start, length)
+		"nap":
+			actor.act("sleep", length)
+			board.spawn("zzz", start, start, length)
+			board.spawn("snore", start, start, length)
+
+	if skill != "":
+		sound = "skill"
+	var beat: float = RESCUE_BEAT_MS[speed] if skill == "guard" else BEAT_MS[speed]
+	return {"beat": beat if skill != "" else 0.0, "skill": skill, "sound": sound}
+
+
+## Vàng cứu bạn: bạn run lên, Vàng phóng tới trước mặt bạn (dù ô đích ở đâu), sủa "Gâu!", rồi về ô.
+static func _rescue(board: Board, actor: UnitToken, event: Dictionary, total: float) -> void:
+	var friend: UnitToken = null
+	var goal_cell := actor.shown_cell
+	for effect: Dictionary in event.effects:
+		if effect.kind == "shield" and int(effect.unit) != int(event.actor):
+			friend = board.tokens[int(effect.unit)]
+		elif effect.kind == "move" and int(effect.unit) == int(event.actor):
+			goal_cell = int(effect.to)
+	if friend == null:
+		return
+	var friend_at := board.centre(friend.shown_cell)
+	var start := board.centre(actor.shown_cell)
+	# "Trước mặt" là phía quái (phía trên bàn), lệch về bên Vàng xuất phát để khỏi đè con quái đối diện.
+	var side := -1.0 if start.x < friend_at.x else 1.0
+	var front := friend_at + Vector2(side * 0.5, -0.45) * board.cell_px
+	var wait := total * 0.22
+	var run := total * 0.78
+	friend.act("tremble", total * 0.6)
+	board.spawn("sweat", friend_at, friend_at, total * 0.55)
+	actor.move_to(board.cell_position(goal_cell), run, "rescue", wait,
+			front - Vector2(0.5, 0.5) * board.cell_px)
+	board.spawn("run_dust", start, front, run * 0.75, wait)
+	board.spawn("dash_trail", start, front, run * 0.75, wait)
+	var land := wait + run * 0.55
+	board.spawn("impact", front, front + Vector2(0, board.cell_px * 0.25), total * 0.3, land)
+	board.spawn("bark_text", front, front, total * 0.7, land, "Gâu!")

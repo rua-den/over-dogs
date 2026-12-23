@@ -1,5 +1,6 @@
 extends VBoxContainer
-## Xếp đội, xem đánh, kết quả. Tốc độ chỉ đổi số nhịp tiêu thụ mỗi giây thật.
+## Xếp đội, xem đánh, kết quả trên DogBattle. Tốc độ và nhịp dừng cho chiêu chỉ đổi
+## cách xem, không đổi kết quả.
 
 signal left
 signal formation_changed(formation: Array[int])
@@ -9,21 +10,32 @@ signal fight_finished(result: Dictionary)
 const UiTheme := preload("res://ui/ui_theme.gd")
 const Board := preload("res://ui/board.gd")
 const ResultPanel := preload("res://ui/result_panel.gd")
+const Director := preload("res://ui/battle_fx/director.gd")
+const Sfx := preload("res://ui/battle_fx/sfx.gd")
+const Texts := preload("res://ui/battle_fx/texts.gd")
+const SpriteDb := preload("res://ui/sprite_db.gd")
+const BattleMusic := preload("res://ui/battle_fx/music.gd")
+const DEFAULT_CELLS: Array[int] = [22, 16, 18, 25, 29]
 const SPEEDS: Array[int] = [1, 2, 4]
 ## Sau khi khựng, không tua bù quá mức này.
 const MAX_FRAME_SECONDS := 0.25
 const MAX_STEPS_PER_FRAME := 4
-const END_DELAY_MS := 800.0
+const END_DELAY_MS := 900.0
+## Màn chào đầu trận: cún vểnh tai, quái nhảy. Chạm bàn để bỏ qua.
+const INTRO_MS := 600.0
 
 enum Mode { SETUP, FIGHT, ENDING, RESULT }
 
 var mode: Mode = Mode.SETUP
 var stage: Dictionary
 var squad: Array[Dictionary]
+var foe_pm: int = 1000
+var stage_name: String = ""
 var formation: Array[int]
 var speed: int = 1
 var paused: bool = false
-var sim: BattleSim
+var sim: DogBattle
+var sfx: Sfx
 var result_panel: ResultPanel
 
 var board: Board
@@ -36,6 +48,15 @@ var confirm: Control
 
 var _selected: int = -1
 var _accumulator: float = 0.0
+## Sự kiện đã tính nhưng chưa phát, và thời gian còn dừng cho chiêu đang xem.
+var _queue: Array[Dictionary] = []
+var _hold_left: float = 0.0
+var _intro_left: float = 0.0
+var _loading: Array[String] = []
+var _requested: bool = false
+var _frames_waited: int = 0
+var _seen_events: int = 0
+var _start_cells: Array[int] = []
 var _end_left: float = 0.0
 var _count_label: Label
 var _hold_box: VBoxContainer
@@ -48,14 +69,20 @@ var _fight_bar: HBoxContainer
 var _overlay_host: Control
 
 
-func build(source_stage: Dictionary, source_formation: Array[int], source_speed: int, overlay_host: Control) -> void:
+func build(source_stage: Dictionary, source_formation: Array[int], source_squad: Array[Dictionary],
+		source_foe_pm: int, source_speed: int, overlay_host: Control) -> void:
 	stage = source_stage
-	squad = StageCatalog.demo_squad()
-	formation = source_formation.duplicate()
-	if not BattleSim.is_legal_formation(formation):
-		formation = BattleSim.STANDARD.duplicate()
-	speed = source_speed
+	squad = source_squad
+	foe_pm = source_foe_pm
+	stage_name = str(stage.get("name", GameData.stage(int(stage.id) if stage.id is int else 0).get("name", "Trận")))
+	formation = source_formation.slice(0, squad.size())
+	if DogBattle.check(stage, formation, squad, foe_pm) != "":
+		formation = DEFAULT_CELLS.slice(0, squad.size())
+	speed = source_speed if source_speed in SPEEDS else 1
 	_overlay_host = overlay_host
+	_preload_art()
+	sfx = Sfx.new()
+	add_child(sfx, false, Node.INTERNAL_MODE_BACK)
 	add_theme_constant_override("separation", 6)
 
 	var head := HBoxContainer.new()
@@ -63,7 +90,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_speed:
 	add_child(head)
 	back_button = UiTheme.button("Lùi", func() -> void: go_back(), Vector2(62, 50))
 	head.add_child(back_button)
-	var title := UiTheme.label(String(stage.name), 18, UiTheme.INK, true)
+	var title := UiTheme.label(stage_name, 18, UiTheme.INK, true)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -90,6 +117,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_speed:
 
 	board = Board.new()
 	board.cell_tapped.connect(tap_cell)
+	board.skipped.connect(skip_intro)
 	add_child(board)
 
 	_text_label = UiTheme.label("", 14)
@@ -97,8 +125,6 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_speed:
 	_text_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_text_label.max_lines_visible = 2
-	_text_label.clip_text = true
 	add_child(_text_label)
 
 	_setup_bar = _bar()
@@ -121,6 +147,49 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_speed:
 	enter_setup()
 
 
+## Ghi lại các tệp hình cần nạp. Chưa nạp ngay: để khung đầu (bàn, thanh, nút) vẽ xong đã,
+## vì luồng nạp chạy cùng lúc dựng màn làm khung đầu chậm hẳn.
+func _preload_art() -> void:
+	for unit: Dictionary in squad + stage.foes:
+		for path: String in SpriteDb.files(String(unit.art)):
+			if not path in _loading:
+				_loading.append(path)
+
+
+func is_loading() -> bool:
+	return not _loading.is_empty()
+
+
+## Chờ nốt phần còn lại (nếu có) rồi gắn hình cho quân trên bàn.
+func finish_loading() -> void:
+	# Giữ tham chiếu đến khi SpriteDb cất vào bộ đệm của nó.
+	var held: Array[Resource] = []
+	for path: String in _loading:
+		held.append(ResourceLoader.load_threaded_get(path) if _requested else load(path))
+	_loading.clear()
+	for unit: Dictionary in squad + stage.foes:
+		SpriteDb.get_art(String(unit.art))
+	for token: Board.UnitToken in board.tokens:
+		token.art = SpriteDb.get_art(token.unit.art)
+		token.queue_redraw()
+
+
+func _poll_loading() -> void:
+	if not _requested:
+		# Lần gọi đầu còn trước khung vẽ đầu tiên.
+		_frames_waited += 1
+		if _frames_waited < 2:
+			return
+		for path: String in _loading:
+			ResourceLoader.load_threaded_request(path)
+		_requested = true
+		return
+	for path: String in _loading:
+		if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			return
+	finish_loading()
+
+
 func _bar() -> HBoxContainer:
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 8)
@@ -139,17 +208,32 @@ func enter_setup() -> void:
 
 
 func _refresh_setup() -> void:
-	sim = BattleSim.create(stage, formation, squad)
+	BattleMusic.begin(self)
+	sim = DogBattle.create(stage, formation, squad, foe_pm)
 	board.selected_id = _selected
+	board.range_id = _selected
+	board.card.visible = false
 	board.show_sim(sim, false)
 	_update_status()
 	if _selected >= 0:
-		var unit := sim.units[_selected]
-		_text_label.text = "%s · %s. Chạm ô viền vàng để đổi chỗ." % [unit.name, "Cận chiến" if unit.range == 1 else "Tầm xa"]
+		_show_unit_card(_selected)
+		_text_label.text = "Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ."
 	elif stage.goal == "hold":
-		_text_label.text = "Giữ 2/3 cọc đủ 20 giây để thắng, tối đa 90 giây. Chạm cún để đổi chỗ."
+		_text_label.text = "Giữ 2/3 cọc đủ 20 giây để thắng, tối đa 90 giây. Chạm cún hoặc quái để xem."
 	else:
-		_text_label.text = "Chạm một cún, rồi chạm ô khác để đổi chỗ."
+		_text_label.text = "Chạm cún hoặc quái để xem. Chạm cún rồi chạm ô để đổi chỗ."
+
+
+## Thẻ nhỏ: vai, tập tính một dòng. Cún thì thẻ ở trên, quái thì thẻ ở dưới.
+func _show_unit_card(id: int) -> void:
+	var unit := sim.units[id]
+	var reach := "tầm %d" % unit.range
+	if unit.is_foe:
+		board.show_card("%s · %s" % [unit.name, reach], Texts.FOES.get(unit.roster_id, "Quái."), false)
+	else:
+		var skill: Array = Texts.SKILLS.get(unit.skill, ["", ""])
+		board.show_card("%s · %s · %s" % [unit.name, Texts.ROLES.get(unit.role, ""), reach],
+				"%s: %s" % [skill[0], skill[1]], true)
 
 
 ## Chỉ khi xếp đội: chọn cún rồi chọn ô đích để dời hoặc đổi chỗ.
@@ -157,7 +241,16 @@ func tap_cell(cell: int) -> void:
 	if mode != Mode.SETUP:
 		return
 	var here := formation.find(cell)
-	if _selected < 0:
+	for unit: DogUnit in sim.units:
+		if unit.is_foe and unit.cell == cell:
+			_selected = -1
+			_refresh_setup()
+			board.range_id = unit.id
+			_show_unit_card(unit.id)
+			return
+	if cell < 15:
+		_selected = -1
+	elif _selected < 0:
 		_selected = here
 	elif here == _selected:
 		_selected = -1
@@ -172,29 +265,46 @@ func tap_cell(cell: int) -> void:
 
 
 func reset_formation() -> void:
-	formation = BattleSim.STANDARD.duplicate()
+	formation = DEFAULT_CELLS.slice(0, squad.size())
 	_selected = -1
 	formation_changed.emit(formation)
 	_refresh_setup()
 
 
 func start() -> void:
+	BattleMusic.begin(self)
+	if is_loading():
+		finish_loading()
 	_close_overlays()
-	sim = BattleSim.create(stage, formation, squad)
+	sim = DogBattle.create(stage, formation, squad, foe_pm)
 	if sim == null:
 		_text_label.text = "Không bắt đầu được trận này."
 		return
 	mode = Mode.FIGHT
 	_selected = -1
 	_accumulator = 0.0
+	_hold_left = 0.0
+	_intro_left = 0.0
+	_queue.clear()
+	_seen_events = 0
+	_start_cells = formation.duplicate()
 	set_paused(false)
 	set_speed(speed)
 	_setup_bar.visible = false
 	_fight_bar.visible = true
 	board.selected_id = -1
+	board.range_id = -1
 	board.show_sim(sim, true)
 	_text_label.text = "Cún tự đánh khi thanh vàng đầy."
 	_update_status()
+	_intro_left = INTRO_MS
+	for token: Board.UnitToken in board.tokens:
+		token.act("snap" if token.unit.is_foe else "hop", INTRO_MS * 0.6, Vector2.ZERO,
+				INTRO_MS * (0.35 if token.unit.is_foe else 0.0))
+
+
+func skip_intro() -> void:
+	_intro_left = 0.0
 
 
 func set_speed(value: int) -> void:
@@ -210,6 +320,8 @@ func set_paused(value: bool) -> void:
 
 
 func _process(delta: float) -> void:
+	if is_loading():
+		_poll_loading()
 	if sim == null or confirm != null:
 		return
 	var real := minf(delta, MAX_FRAME_SECONDS)
@@ -218,37 +330,85 @@ func _process(delta: float) -> void:
 		return
 	if paused or mode == Mode.RESULT:
 		return
-	board.advance(real * 1000.0, speed)
+	var ms := real * 1000.0
+	board.advance(ms, speed)
+	if _intro_left > 0.0:
+		_intro_left -= ms
+		return
 	if mode == Mode.ENDING:
-		_end_left -= real * 1000.0
+		_end_left -= ms
 		if _end_left <= 0.0:
 			_show_result()
 		return
-	_accumulator += real * 1000.0 * speed
+	# Đang dừng cho một chiêu thì trận không chạy và không tích lũy để tua bù.
+	if _hold_left > 0.0:
+		_hold_left -= ms
+		if _hold_left > 0.0:
+			return
+	else:
+		_accumulator += ms * speed
+	_drain()
 	var steps := 0
-	while _accumulator >= BattleSim.TICK_MS and steps < MAX_STEPS_PER_FRAME and sim.outcome.is_empty():
-		_accumulator -= BattleSim.TICK_MS
+	while _queue.is_empty() and _hold_left <= 0.0 and _accumulator >= DogBattle.TICK_MS \
+			and steps < MAX_STEPS_PER_FRAME and sim.outcome.is_empty():
+		_accumulator -= DogBattle.TICK_MS
 		steps += 1
-		var seen := sim.events.size()
-		sim.step()
-		board.apply_events(seen, speed)
-		board.sync_units(speed)
-		if sim.events.size() > seen:
-			_text_label.text = String(sim.events.back().text)
+		step_sim()
+		_drain()
 	if steps == MAX_STEPS_PER_FRAME:
-		_accumulator = minf(_accumulator, BattleSim.TICK_MS)
+		_accumulator = minf(_accumulator, DogBattle.TICK_MS)
 	if steps > 0:
 		_update_status()
-	if not sim.outcome.is_empty():
-		mode = Mode.ENDING
-		_end_left = END_DELAY_MS
-		# Ghi ngay khi trận xong, trước cả khi bảng kết quả hiện.
-		fight_finished.emit(sim.result())
+	if not sim.outcome.is_empty() and _queue.is_empty() and _hold_left <= 0.0:
+		_end_fight()
+
+
+## Một nhịp luật: cộng thanh cho bản hiển thị và xếp sự kiện mới vào hàng chờ.
+func step_sim() -> void:
+	sim.step()
+	board.begin_tick()
+	while _seen_events < sim.events.size():
+		_queue.append(sim.events[_seen_events])
+		_seen_events += 1
+
+
+## Phát sự kiện theo thứ tự; gặp chiêu thì dừng một nhịp.
+func _drain() -> void:
+	while not _queue.is_empty() and _hold_left <= 0.0:
+		_play_next()
+
+
+func _play_next() -> void:
+	var event: Dictionary = _queue.pop_front()
+	var played := Director.play(board, event, speed)
+	_hold_left = played.beat
+	if played.skill != "":
+		board.show_skill(int(event.actor), played.skill, maxf(700.0 / speed, 350.0))
+		_text_label.text = "%s: %s" % [sim.units[int(event.actor)].name, Texts.SKILLS[played.skill][1]]
+	if played.sound != "":
+		sfx.play(played.sound)
+
+
+## Phát hết phần còn lại ngay (khi người chơi bỏ qua).
+func flush() -> void:
+	while not _queue.is_empty():
+		_play_next()
+	_hold_left = 0.0
+
+
+func _end_fight() -> void:
+	mode = Mode.ENDING
+	_end_left = END_DELAY_MS
+	_update_status()
+	# Nhường chỗ cho tiếng thắng, thua.
+	BattleMusic.end(self)
+	sfx.play("win" if sim.outcome == "won" else "lose")
+	fight_finished.emit(sim.result())
 
 
 func _alive(foe: bool) -> int:
 	var count := 0
-	for unit: BattleUnit in sim.units:
+	for unit: DogUnit in sim.units:
 		if unit.is_foe == foe and unit.hp > 0:
 			count += 1
 	return count
@@ -257,7 +417,7 @@ func _alive(foe: bool) -> int:
 func _update_status() -> void:
 	_count_label.text = "Cún %d · Quái %d" % [_alive(false), _alive(true)]
 	if stage.goal == "hold":
-		_clock_label.text = "Trận %s / 90 giây · giữ 2/3 cọc" % UiTheme.seconds(sim.tick * BattleSim.TICK_MS)
+		_clock_label.text = "Trận %s / 90 giây · giữ 2/3 cọc" % UiTheme.seconds(sim.tick * DogBattle.TICK_MS)
 		_ally_label.text = "● Đàn %s / 20s" % UiTheme.seconds(sim.hold_ms[0])
 		_foe_label.text = "Quái %s / 20s ▼" % UiTheme.seconds(sim.hold_ms[1])
 
@@ -265,7 +425,7 @@ func _update_status() -> void:
 func _show_result() -> void:
 	mode = Mode.RESULT
 	result_panel = ResultPanel.new()
-	result_panel.build(sim.result(), String(stage.name), _alive(false), _alive(true))
+	result_panel.build(sim, stage_name, squad, _start_cells)
 	result_panel.replay_pressed.connect(start)
 	result_panel.formation_pressed.connect(enter_setup)
 	result_panel.list_pressed.connect(func() -> void: left.emit())
@@ -320,4 +480,7 @@ func _close_overlays() -> void:
 
 
 func _exit_tree() -> void:
+	if is_loading():
+		finish_loading()
+	BattleMusic.end(self)
 	_close_overlays()

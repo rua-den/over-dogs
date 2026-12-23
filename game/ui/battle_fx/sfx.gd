@@ -1,0 +1,36 @@
+extends Node
+## Âm báo. Mỗi tiếng một bộ phát: đang kêu thì không phát chồng.
+
+## Cài đặt chung, 0..1. 0 là tắt.
+static var volume: float = 0.8
+
+## Trần âm lượng: thấp hơn nhạc (màn gốc phát nhạc ở -8 dB).
+const CEILING_DB := -9.0
+const CUES := {
+	"hit": preload("res://assets/audio/hit.ogg"),
+	"skill": preload("res://assets/audio/equip.ogg"),
+	"windup": preload("res://assets/audio/windup.ogg"),
+	"win": preload("res://assets/audio/victory.ogg"),
+	"lose": preload("res://assets/audio/defeat.ogg"),
+}
+
+## Bù theo số đo (RMS của đoạn 50 ms to nhất), không phải nghe tai: ba tiếng dài nhỉnh hơn hit và equip.
+const TRIM_DB := {"windup": -1.0, "win": -1.0, "lose": -3.0}
+
+var _players: Dictionary = {}
+
+
+func _init() -> void:
+	for cue: String in CUES:
+		var player := AudioStreamPlayer.new()
+		player.stream = CUES[cue]
+		add_child(player)
+		_players[cue] = player
+
+
+func play(cue: String) -> void:
+	var player: AudioStreamPlayer = _players[cue]
+	if volume <= 0.0 or not is_inside_tree() or player.playing:
+		return
+	player.volume_db = CEILING_DB + float(TRIM_DB.get(cue, 0.0)) + linear_to_db(clampf(volume, 0.0, 1.0))
+	player.play()

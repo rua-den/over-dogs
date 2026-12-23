@@ -27,3 +27,40 @@ Chép nguyên byte từ kho, không vẽ lại và không sửa. Trạng thái t
 | fonts/regular.woff | prototypes/p0a5-04/ui/fonts/regular.woff | Yard Sans (tập con Noto Sans 2.004), SIL OFL 1.1; không thuộc sổ asset |
 | fonts/bold.woff | prototypes/p0a5-04/ui/fonts/bold.woff | Như trên |
 | fonts/OFL.txt | prototypes/p0a5-04/ui/fonts/OFL.txt | Giấy phép phông |
+| sprites/samoyed_idle.png | prototypes/p0a5-04/art/battle-idle-v1/samoyed.png | Bộ Idle của catalog trận (battle-idle-v1), thử nghiệm, chưa duyệt |
+| sprites/phu-quoc_idle.png | prototypes/p0a5-04/art/battle-idle-v1/phu-quoc.png | Bộ Idle của catalog trận (battle-idle-v1), thử nghiệm, chưa duyệt |
+| sprites/poodle_idle.png | prototypes/p0a5-04/art/battle-idle-v1/poodle.png | Bộ Idle của catalog trận (battle-idle-v1), thử nghiệm, chưa duyệt |
+| sprites/pug_idle.png | prototypes/p0a5-04/art/battle-idle-v1/pug.png | Bộ Idle của catalog trận (battle-idle-v1), thử nghiệm, chưa duyệt |
+| sprites/beagle_idle.png | prototypes/p0a5-04/art/battle-idle-v1/beagle.png | Bộ Idle của catalog trận (battle-idle-v1), thử nghiệm, chưa duyệt |
+| sprites/siberian-husky_idle.png | prototypes/p0a5-04/art/roster-v003/atlas/lab/siberian-husky.png | Atlas Idle thư viện roster v003.1; không ghi duyệt |
+| sprites/pembroke-corgi_idle.png | prototypes/p0a5-04/art/roster-v003/atlas/lab/pembroke-corgi.png | Atlas Idle thư viện roster v003.1; không ghi duyệt |
+| sprites/samoyed_run.png | prototypes/p0a5-04/art/run-v2/samoyed.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/samoyed_run.json | prototypes/p0a5-04/art/run-v2/samoyed.json | Metadata của Run |
+| sprites/phu-quoc_run.png | prototypes/p0a5-04/art/run-v2/phu-quoc.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/phu-quoc_run.json | prototypes/p0a5-04/art/run-v2/phu-quoc.json | Metadata của Run |
+| sprites/poodle_run.png | prototypes/p0a5-04/art/run-v2/poodle.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/poodle_run.json | prototypes/p0a5-04/art/run-v2/poodle.json | Metadata của Run |
+| sprites/siberian-husky_run.png | prototypes/p0a5-04/art/run-v2/siberian-husky.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/siberian-husky_run.json | prototypes/p0a5-04/art/run-v2/siberian-husky.json | Metadata của Run |
+| sprites/pembroke-corgi_run.png | prototypes/p0a5-04/art/run-v2/pembroke-corgi.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/pembroke-corgi_run.json | prototypes/p0a5-04/art/run-v2/pembroke-corgi.json | Metadata của Run |
+| sprites/beagle_run.png | prototypes/p0a5-04/art/run-v2/beagle.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/beagle_run.json | prototypes/p0a5-04/art/run-v2/beagle.json | Metadata của Run |
+| sprites/border-collie_run.webp | prototypes/p0a5-04/art/run/border-collie.webp | Bản Run đang dùng ở sân web; catalogue ghi pivot null (chưa đo), điểm neo trong game đo từ đáy alpha |
+| sprites/golden-retriever_run.webp | prototypes/p0a5-04/art/run/golden-retriever.webp | Bản Run đang dùng ở sân web; catalogue ghi pivot null (chưa đo), điểm neo trong game đo từ đáy alpha |
+| sprites/dachshund_run.webp | prototypes/p0a5-04/art/run/dachshund.webp | Bản Run đang dùng ở sân web; catalogue ghi pivot null (chưa đo), điểm neo trong game đo từ đáy alpha |
+| sprites/pug_run.webp | prototypes/p0a5-04/art/run/pug.webp | Bản Run đang dùng ở sân web; catalogue ghi pivot null (chưa đo), điểm neo trong game đo từ đáy alpha |
+| audio/hit.ogg | prototypes/p0a5-04/presentation/audio/hit.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| audio/equip.ogg | prototypes/p0a5-04/presentation/audio/equip.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| audio/windup.ogg | prototypes/p0a5-04/presentation/audio/windup.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| audio/victory.ogg | prototypes/p0a5-04/presentation/audio/victory.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| audio/defeat.ogg | prototypes/p0a5-04/presentation/audio/defeat.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| bg/san-nha.png | prototypes/p0a5-03/yard.png | Sân nhà Goal v1; Art Bible ghi đã chọn bố cục sân và HUD (21/12/2026), chưa phải duyệt asset sản xuất |
+| audio/yard.ogg, map.ogg, feed.ogg, ball.ogg | prototypes/p0a5-04/presentation/audio | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| portraits/vang-battle.webp | prototypes/p0a5-04/art/generated-dogs/portraits/vang.webp | Chân dung Vàng con; không ghi duyệt sản xuất |
+| portraits/*.webp còn lại | prototypes/p0a5-04/art/roster-v003/<giống>-v*.webp | Chân dung roster v003.1: "owner-confirmed static appearance only" |
+| gear/<art>/*.png | prototypes/p0a5-04/art/gear-{vang,collie,dachshund,golden,milo,pug}-idle-v1 | Lớp đồ khớp dáng Idle của 6 cún; bản thử, không ghi duyệt |
+| gear/icon/*.webp | prototypes/p0a5-04/art/generated-dogs/gear | Biểu tượng 10 món; bản thử, không ghi duyệt |
+| bg/map-1.webp, bg/map-2.webp | prototypes/p0a5-04/art/generated-yard/ngo-tre.webp, bo-muong.webp | od-ground-ngo-tre, od-ground-bo-muong; nền bản đồ, không ghi duyệt sản xuất |
+| audio/battle.ogg | prototypes/p0a5-04/presentation/audio/battle.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| bg/ground-ngo-tre.webp, ground-bo-muong.webp, ground-ben-nuoc.webp, ground-dau-lang.webp | prototypes/p0a5-04/art/generated-yard/<cùng tên, không có "ground-"> | od-ground-*, nền trận; không ghi duyệt sản xuất |

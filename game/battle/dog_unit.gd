@@ -35,6 +35,8 @@ var focus: int = -1
 
 var skill: String = ""
 var skill_pm: int = 1000
+## Cơm trước trận: chiêu đầu nhân thêm.
+var first_skill_pm: int = 1000
 var set4: String = ""
 ## Số lượt từ lần tung chiêu trước; đã tung lần nào chưa.
 var charge: int = 0

@@ -39,6 +39,10 @@ var stop_after: String = ""
 var blocked_file: String = ""
 
 var _directory: String
+## Dấu (checksum) của những bản instance này đã đọc hoặc tự ghi. Bản mới nhất trên đĩa
+## không nằm trong đây nghĩa là cửa sổ khác đã ghi sau lần đọc.
+var _known: Dictionary = {}
+var _loaded: bool = false
 
 
 func _init(directory: String = "user://save") -> void:
@@ -62,6 +66,11 @@ func load_state() -> Dictionary:
 	var temp := _read(TEMP)
 	var backup := _read(BACKUP)
 	last_revision = 0
+	_loaded = true
+	_known.clear()
+	for slot: Dictionary in [main, temp, backup]:
+		if slot.kind == Kind.GOOD:
+			_known[slot.checksum] = true
 	if _any_is(Kind.NEWER, [main, temp, backup]):
 		last_load_status = "newer"
 		return default_state()
@@ -85,6 +94,7 @@ func load_state() -> Dictionary:
 ## OK chỉ khi trạng thái mới đã nằm ở tệp chính.
 ## ERR_UNAVAILABLE: có bản lưu của phiên bản mới hơn, không ghi gì.
 ## ERR_BUSY: lần đọc gần nhất gặp tệp bị khóa, phải load_state lại trước.
+## ERR_ALREADY_IN_USE: cửa sổ khác đã ghi sau lần đọc; không ghi, load_state để lấy bản đó.
 func save_state(state: Dictionary) -> Error:
 	if last_load_status == "blocked":
 		return ERR_BUSY
@@ -99,6 +109,13 @@ func save_state(state: Dictionary) -> Error:
 	# Tệp đang bị khóa thì không đoán nội dung, để lần sau.
 	if _any_is(Kind.BLOCKED, [main, temp, backup]):
 		return ERR_FILE_CANT_OPEN
+
+	var latest := {}
+	for slot: Dictionary in [main, temp, backup]:
+		if slot.kind == Kind.GOOD and (latest.is_empty() or int(slot.revision) > int(latest.revision)):
+			latest = slot
+	if _loaded and not latest.is_empty() and not _known.has(latest.checksum):
+		return ERR_ALREADY_IN_USE
 
 	var revision: int = 1
 	for slot: Dictionary in [main, temp, backup]:
@@ -138,6 +155,7 @@ func save_state(state: Dictionary) -> Error:
 	file.close()
 	if not stored or error != OK:
 		return ERR_FILE_CANT_WRITE
+	_known[str(_parse(text).checksum)] = true
 	if stop_after == "tmp_written":
 		return ERR_SKIP
 
@@ -169,6 +187,25 @@ func save_state(state: Dictionary) -> Error:
 	last_revision = revision
 	if stop_after == "tmp_promoted":
 		return ERR_SKIP
+	return OK
+
+
+## Xóa toàn bộ tiến trình (người chơi đã xác nhận). Sổ mua hàng và ảnh không đụng tới.
+## Không xóa khi có bản của phiên bản mới hơn hoặc tệp đang bị khóa.
+func erase() -> Error:
+	load_state()
+	if last_load_status == "blocked":
+		return ERR_BUSY
+	if last_load_status == "newer":
+		return ERR_UNAVAILABLE
+	if DirAccess.dir_exists_absolute(_directory):
+		for file_name: String in DirAccess.get_files_at(_directory):
+			if file_name.begins_with("save."):
+				var error := DirAccess.remove_absolute(_path(file_name))
+				if error != OK:
+					return error
+	last_load_status = "new"
+	last_revision = 0
 	return OK
 
 
@@ -225,7 +262,7 @@ func _read(file_name: String) -> Dictionary:
 	var clean := _sanitize(state)
 	if version == 1:
 		Player.new(clean.player).import_legacy(clean.cleared)
-	return {"kind": Kind.GOOD, "revision": int(revision), "state": clean}
+	return {"kind": Kind.GOOD, "revision": int(revision), "state": clean, "checksum": envelope.checksum}
 
 
 static func _parse(text: String) -> Variant:

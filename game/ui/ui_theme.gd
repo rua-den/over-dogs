@@ -40,7 +40,19 @@ static func make() -> Theme:
 	theme.set_stylebox("hover", "Button", box(PANEL_HI, Color("#4d8570"), 2))
 	theme.set_stylebox("pressed", "Button", box(PANEL, GOLD, 2))
 	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	theme.set_stylebox("disabled", "Button", box(Color("#1b3a30"), Color("#33584a"), 2))
+	theme.set_color("font_disabled_color", "Button", Color("#7f9c8e"))
+	theme.set_stylebox("panel", "PanelContainer", panel_box())
+	theme.set_stylebox("normal", "LineEdit", box(Color("#10251e"), GOLD, 2))
+	theme.set_stylebox("focus", "LineEdit", StyleBoxEmpty.new())
+	theme.set_color("font_color", "LineEdit", INK)
 	return theme
+
+
+static func panel_box(color: Color = PANEL, border: Color = Color("#4d8570")) -> StyleBoxFlat:
+	var style := box(color, border, 2)
+	style.set_content_margin_all(10)
+	return style
 
 
 static func button(text: String, action: Callable, min_size: Vector2 = Vector2(64, 52)) -> Button:

@@ -151,7 +151,7 @@ static func stage_for_battle(n: int) -> Dictionary:
 		for key: String in ["id", "name", "art", "tag", "hp", "power", "speed", "range", "pattern"]:
 			entry[key] = foe[key]
 		foes.append(entry)
-	return {"id": n, "goal": stage.goal, "foes": foes}
+	return {"id": n, "name": stage.name, "goal": stage.goal, "foes": foes}
 
 
 static func _mul(value: int, pm: int) -> int:

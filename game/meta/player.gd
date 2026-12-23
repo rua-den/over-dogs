@@ -6,6 +6,18 @@ extends RefCounted
 const TEAM_SIZE := 5
 const CAP := 1_000_000_000
 const DAY_HISTORY := 60
+const NAME_LIMIT := 12
+const MEAL_FIGHTS := 5
+## Mây về đàn ở ngày chơi thứ 7, và được cho mượn ở trùm nhỏ đầu tiên.
+const MAY_ID := "may"
+const MAY_DAY := 7
+const MAY_LOAN_STAGE := 5
+## Miễn phí, mỗi lúc một món.
+const MEALS := {
+	"chao": {"name": "Cháo", "text": "Vào trận có khiên 8% máu."},
+	"comnam": {"name": "Cơm nắm", "text": "Vào trận đầy sẵn 20% thanh."},
+	"xuong": {"name": "Xương hầm", "text": "Chiêu đầu mạnh thêm 20%."},
+}
 ## Màn của bản cũ, theo thứ tự, ứng với màn 1..5 mới.
 const LEGACY_STAGES: Array[String] = ["ngo-tre", "san-phoi-giu-co", "bo-muong", "ben-nuoc", "dau-lang"]
 const REASONS := {
@@ -49,6 +61,13 @@ static func default_state() -> Dictionary:
 		"claimed": 0,
 		"day": "",
 		"days": [],
+		"name": "",
+		"sound": true,
+		"meal": {"id": "", "left": 0},
+		"seen": [],
+		"imported": false,
+		"played": 0,
+		"last_played": "",
 	}
 
 
@@ -113,7 +132,33 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 					"replays": _int(entry.get("replays"), 0, CAP, 0),
 				})
 		out.days = out.days.slice(maxi(0, out.days.size() - DAY_HISTORY))
+	if raw.get("name") is String:
+		out.name = String(raw.name).strip_edges().left(NAME_LIMIT)
+	out.sound = raw.get("sound") != false
+	var meal := _dict(raw.get("meal"))
+	var left := _int(meal.get("left"), 0, MEAL_FIGHTS, 0)
+	var meal_id: Variant = meal.get("id")
+	if left > 0 and meal_id is String and MEALS.has(meal_id):
+		out.meal = {"id": meal_id, "left": left}
+	if raw.get("seen") is Array:
+		for flag: Variant in raw.seen:
+			if flag is String and not out.seen.has(flag) and out.seen.size() < 100:
+				out.seen.append(flag)
+	out.imported = raw.get("imported") == true
+	if raw.has("played"):
+		out.played = _int(raw.played, 0, CAP, 0)
+		if _is_day(raw.get("last_played")):
+			out.last_played = raw.last_played
+	else:
+		# Bản lưu trước khi có bộ đếm: lấy các ngày đã nhớ.
+		for entry: Dictionary in out.days:
+			out.played += 1
+			out.last_played = maxi_day(out.last_played, entry.day)
 	return out
+
+
+static func maxi_day(a: String, b: String) -> String:
+	return b if b > a else a
 
 
 static func _dict(value: Variant) -> Dictionary:
@@ -128,6 +173,46 @@ static func _int(value: Variant, low: int, high: int, fallback: int) -> int:
 
 static func _is_day(value: Variant) -> bool:
 	return value is String and value.length() == 10 and Time.get_unix_time_from_datetime_string(value) > 0
+
+
+# --- Tên, món ăn ---
+
+## Tên hiện trong game; chỉ con cún đầu đàn đặt được tên, lưu trên máy.
+func dog_name(dog_id: String) -> String:
+	if dog_id == GameData.economy().start_dog and state.name != "":
+		return state.name
+	return GameData.dog(dog_id).name
+
+
+func set_dog_name(text: String) -> void:
+	state.name = text.strip_edges().left(NAME_LIMIT)
+
+
+func choose_meal(id: String) -> Dictionary:
+	if not MEALS.has(id):
+		return _no("unknown")
+	state.meal = {"id": id, "left": MEAL_FIGHTS}
+	return _yes()
+
+
+## Gọi một lần sau mỗi trận, thắng hay thua.
+func meal_fought() -> void:
+	if state.meal.left > 0:
+		state.meal.left -= 1
+		if state.meal.left == 0:
+			state.meal.id = ""
+
+
+func _apply_meal(unit: Dictionary) -> void:
+	if state.meal.left <= 0:
+		return
+	match state.meal.id:
+		"chao":
+			unit.start_shield = Progression._mul(unit.hp, 80)
+		"comnam":
+			unit.start_gauge = mini(1000, int(unit.start_gauge) + 200)
+		"xuong":
+			unit.first_skill_pm = 1200
 
 
 # --- Cún, đồ, đội ---
@@ -246,7 +331,34 @@ func team_for_stage(n: int) -> Array:
 		for id: String in GameData.economy().guests:
 			if team.size() < TEAM_SIZE and not state.dogs.has(id):
 				team.append(id)
+	# Trùm nhỏ đầu tiên, chưa qua: Mây sang giúp, thay con cuối đội (không thay Vàng).
+	if lends_may(n):
+		var out := team.size() - 1 if team.size() >= TEAM_SIZE else team.size()
+		if out < team.size() and team[out] == GameData.economy().start_dog:
+			out -= 1
+		if out == team.size():
+			team.append(MAY_ID)
+		else:
+			team[out] = MAY_ID
 	return team
+
+
+func lends_may(n: int) -> bool:
+	return n == MAY_LOAN_STAGE and state.claimed < n and not state.dogs.has(MAY_ID)
+
+
+## Cún mới về mà chuyện cứu chưa được xem.
+func unseen_stories() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in state.dogs:
+		if id != GameData.economy().start_dog and not state.seen.has("story:" + id):
+			out.append(id)
+	return out
+
+
+func see(flag: String) -> void:
+	if not state.seen.has(flag):
+		state.seen.append(flag)
 
 
 ## Cún cho DogBattle, cùng thứ tự với team_for_stage.
@@ -255,7 +367,12 @@ func squad_for_stage(n: int) -> Array[Dictionary]:
 	var squad: Array[Dictionary] = []
 	for id: String in team:
 		var build: Dictionary = state.dogs[id] if state.dogs.has(id) else _new_dog(_join_level())
-		squad.append(Progression.build_unit(id, build, state.slots, team))
+		var unit := Progression.build_unit(id, build, state.slots, team)
+		unit.name = dog_name(id)
+		if id == MAY_ID and lends_may(n):
+			unit.name += " (mượn)"
+		_apply_meal(unit)
+		squad.append(unit)
 	return squad
 
 
@@ -331,6 +448,15 @@ func refresh_day() -> Dictionary:
 		record.daily = true
 		record.replays = GameData.economy().replay.per_day
 	state.day = today
+	# Đếm ngày đã chơi, không cần liền nhau. Chỉ ngày mới hơn mọi ngày trước mới tính,
+	# nên chỉnh giờ lùi rồi tiến lại không đếm thêm.
+	if today > state.last_played:
+		state.last_played = today
+		state.played += 1
+	if state.played >= MAY_DAY and state.claimed > 0 and not state.dogs.has(MAY_ID):
+		state.dogs[MAY_ID] = _new_dog(_join_level())
+		if state.team.size() < TEAM_SIZE:
+			state.team.append(MAY_ID)
 	return record
 
 
@@ -386,8 +512,8 @@ func next_goal() -> Dictionary:
 		return {"kind": "done", "dog": "", "level": 0, "missing": 0, "text": "Cả đội đã tới cấp cao nhất."}
 	var level: int = state.dogs[best].level
 	var missing := maxi(0, Progression.level_cost(level) - int(state.rice))
-	var name: String = GameData.dog(best).name
-	var text := "còn %d cơm nữa là %s lên cấp %d" % [missing, name, level + 1]
+	var name := dog_name(best)
+	var text := "còn %s cơm nữa là %s lên cấp %d" % [group(missing), name, level + 1]
 	if missing == 0:
 		text = "đủ cơm để %s lên cấp %d" % [name, level + 1]
 	return {"kind": "level", "dog": best, "level": level + 1, "missing": missing, "text": text}
@@ -410,6 +536,16 @@ func _give_shards(dog_id: String, amount: int, reward: Dictionary) -> void:
 func _give_item(item: String, tier: int) -> void:
 	var key := "%s:%d" % [item, tier]
 	state.bag[key] = int(state.bag.get(key, 0)) + 1
+
+
+## Số kiểu Việt Nam: 3620 -> "3.620". Chỉ dùng cho số không âm.
+static func group(value: int) -> String:
+	var digits := str(value)
+	var out := ""
+	while digits.length() > 3:
+		out = "." + digits.right(3) + out
+		digits = digits.left(digits.length() - 3)
+	return digits + out
 
 
 static func _yes(extra: Dictionary = {}) -> Dictionary:

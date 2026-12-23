@@ -1,0 +1,185 @@
+extends "res://ui/screens/screen.gd"
+## Đồ theo ô, bốn rãnh nâng chung cả đội, và "mặc nhanh".
+
+const SLOT_NAMES := {"collar": "Vòng cổ", "vest": "Áo", "band": "Khăn", "paws": "Giày"}
+const SLOT_GAINS := {"collar": "lực", "vest": "máu", "band": "máu, lực", "paws": "tốc"}
+const TIER_NAMES: Array[String] = ["", "Thường", "Tốt", "Quý"]
+
+var dog_id: String = ""
+var slot: String = "collar"
+var dog_buttons: Dictionary = {}
+var track_buttons: Dictionary = {}
+var tab_buttons: Dictionary = {}
+var item_buttons: Dictionary = {}
+
+
+func back() -> void:
+	if args.has("dog"):
+		app.go("dog", {"dog": dog_id})
+	else:
+		app.go("home")
+
+
+func build() -> void:
+	dog_id = args.get("dog", player.state.team[0])
+	slot = args.get("slot", "collar")
+	frame("Đồ của %s" % player.dog_name(dog_id))
+
+	var people := ScrollContainer.new()
+	people.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	people.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	body.add_child(people)
+	var line := row(people, 6)
+	for id: String in player.state.dogs:
+		var node := tile(_show.bind(id, slot), Vector2(58, 58), [portrait(GameData.dog(id).art, 48)], id == dog_id)
+		line.add_child(node)
+		dog_buttons[id] = node
+
+	var tracks := card(body)
+	tracks.add_child(wrapped("Rãnh đồ chung cả đội. Thay đồ không mất gì.", 13, UiTheme.MUTED))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
+	tracks.add_child(grid)
+	for key: String in GameData.SLOTS:
+		var level: int = player.state.slots[key]
+		var top: bool = level >= GameData.economy().growth.max_slot
+		var cost := Progression.slot_cost(level)
+		var node := button("%s cấp %d\n%s" % [SLOT_NAMES[key], level, "Tối đa" if top else "Nâng: %s đá" % Player.group(cost)],
+				_upgrade.bind(key))
+		node.add_theme_font_size_override("font_size", 13)
+		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		node.disabled = top or player.state.stone < cost
+		grid.add_child(node)
+		track_buttons[key] = node
+
+	var tabs := row(body, 6)
+	for key: String in GameData.SLOTS:
+		var tab := button(SLOT_NAMES[key], _show.bind(dog_id, key), 56, 52)
+		tab.add_theme_font_size_override("font_size", 14)
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		UiTheme.set_gold(tab, key == slot)
+		tabs.add_child(tab)
+		tab_buttons[key] = tab
+	_build_items()
+	primary("Mặc nhanh cho %s" % player.dog_name(dog_id), _best)
+
+
+func _build_items() -> void:
+	var worn: Dictionary = player.state.dogs[dog_id].gear.get(slot, {})
+	if not worn.is_empty():
+		_item_row(worn.item, worn.tier, 1, true)
+	for entry: Dictionary in GameData.gear().items:
+		if entry.slot != slot:
+			continue
+		for tier: int in [3, 2, 1]:
+			var count: int = player.state.bag.get("%s:%d" % [entry.id, tier], 0)
+			if count > 0 and not (worn.get("item") == entry.id and worn.get("tier") == tier):
+				_item_row(entry.id, tier, count, false)
+	if item_buttons.is_empty():
+		body.add_child(wrapped("Chưa có %s nào. Qua màn mới sẽ có thêm." % SLOT_NAMES[slot].to_lower(), 14,
+				UiTheme.MUTED, false, true))
+
+
+func _item_row(item: String, tier: int, count: int, wearing: bool) -> void:
+	var data := GameData.item(item)
+	var box := card(body, UiTheme.GOLD if wearing else Color("#4d8570"))
+	var line := row(box)
+	line.add_child(gear_icon(item, 48))
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(words)
+	words.add_child(wrapped("%s%s" % [data.name, " ×%d" % count if count > 1 else ""], 15, UiTheme.INK, true))
+	var about := "%s · thêm %s" % [TIER_NAMES[tier], SLOT_GAINS[data.slot]]
+	if app.unlocked("sets"):
+		for entry: Dictionary in GameData.gear().sets:
+			if entry.id == data.set:
+				about += " · bộ " + entry.name
+	words.add_child(wrapped(about, 13, UiTheme.MUTED))
+	var node := button("Cởi" if wearing else "Mặc", _wear.bind("" if wearing else item, tier), 72, 52)
+	line.add_child(node)
+	item_buttons["%s:%d%s" % [item, tier, ":worn" if wearing else ""]] = node
+
+
+func _show(id: String, key: String) -> void:
+	var next := {"dog": id, "slot": key}
+	app.go("bag", next)
+
+
+func _upgrade(key: String) -> void:
+	if app.done(player.slot_up(key), "equip"):
+		app.go("bag", {"dog": dog_id, "slot": slot})
+
+
+func _wear(item: String, tier: int) -> void:
+	if app.done(player.equip(dog_id, slot, item, tier), "equip"):
+		app.go("bag", {"dog": dog_id, "slot": slot})
+
+
+func _best() -> void:
+	if wear_best(player, dog_id) > 0:
+		app.save_now()
+		app.play("equip")
+		app.go("bag", {"dog": dog_id, "slot": slot})
+	else:
+		app.show_toast("Đang mặc bộ tốt nhất rồi.")
+
+
+## Thử mọi cách ráp từ đồ đang mặc và trong túi, lấy cái mạnh nhất. Trả số ô đã đổi.
+static func wear_best(who: Player, id: String) -> int:
+	var dog: Dictionary = who.state.dogs[id]
+	var choices := {}
+	for key: String in GameData.SLOTS:
+		var list: Array = [{}]
+		if dog.gear.has(key):
+			list = [dog.gear[key].duplicate()]
+		for owned: String in who.state.bag:
+			var item := owned.get_slice(":", 0)
+			if GameData.item(item).slot == key:
+				list.append({"item": item, "tier": int(owned.get_slice(":", 1))})
+		choices[key] = list
+	var best: Dictionary = dog.gear.duplicate()
+	var best_score := _score(who, id, dog, best)
+	for a: Dictionary in choices.collar:
+		for b: Dictionary in choices.vest:
+			for c: Dictionary in choices.band:
+				for d: Dictionary in choices.paws:
+					var gear := {}
+					for pair: Array in [["collar", a], ["vest", b], ["band", c], ["paws", d]]:
+						if not pair[1].is_empty():
+							gear[pair[0]] = pair[1]
+					var score := _score(who, id, dog, gear)
+					if score > best_score:
+						best_score = score
+						best = gear
+	var changed := 0
+	for key: String in best:
+		if dog.gear.get(key, {}) != best[key] and who.equip(id, key, best[key].item, best[key].tier).ok:
+			changed += 1
+	return changed
+
+
+## Cún trong đội được lợi nhất nếu mặc thêm món này; "" nếu không ai mạnh hơn.
+static func best_wearer(who: Player, item: String, tier: int) -> String:
+	if who.state.bag.get("%s:%d" % [item, tier], 0) < 1:
+		return ""
+	var slot: String = GameData.item(item).slot
+	var best := ""
+	var best_gain := 1.001
+	for id: String in who.state.team:
+		var dog: Dictionary = who.state.dogs[id]
+		var gear: Dictionary = dog.gear.duplicate()
+		gear[slot] = {"item": item, "tier": tier}
+		var gain := _score(who, id, dog, gear) / _score(who, id, dog, dog.gear)
+		if gain > best_gain:
+			best_gain = gain
+			best = id
+	return best
+
+
+## Máu × lực × tốc, bộ 4 món tính thêm 10%.
+static func _score(who: Player, id: String, dog: Dictionary, gear: Dictionary) -> float:
+	var build := {"level": dog.level, "star": dog.star, "gear": gear}
+	var stats := Progression.stats(id, build, who.state.slots, who.state.team)
+	return float(stats.hp) * float(stats.power_m) * float(stats.speed) * (1.1 if stats.set4 != "" else 1.0)

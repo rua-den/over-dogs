@@ -1,0 +1,32 @@
+extends RefCounted
+## Câu chữ về cún và quái. battle/ không chứa chữ nên để ở giao diện.
+
+const ROLES := {"do": "Đỡ đòn", "can": "Cắn", "sua": "Sủa xa", "ho": "Hỗ trợ"}
+## mã chiêu -> [tên, tập tính một dòng]
+const SKILLS := {
+	"guard": ["Che bạn", "Chạy tới bạn dưới nửa máu, dựng khiên, kéo quái về mình."],
+	"herd": ["Lùa bầy", "Đẩy quái vào giữa một ô, làm chậm lượt của nó."],
+	"aura": ["Ôm ấm", "Hồi máu các bạn đứng sát bên."],
+	"nip": ["Cắn gót", "Cắn mạnh, lùi nửa thanh; quái quay sang đánh Milo."],
+	"dig": ["Đào hầm", "Chui ra sau con đánh xa mà cắn."],
+	"leap": ["Vồ", "Nhảy vào con yếu nhất; hạ được thì sớm tới lượt."],
+	"bark": ["Sủa vang", "Trúng cả quái bên cạnh; hạ quái thì tha đồ cho bạn."],
+	"mark": ["Đánh hơi", "Đánh dấu: quái chịu thêm sát thương của cả đàn."],
+	"trick": ["Làm trò", "Hai quái đứng xem, bị lùi thanh."],
+	"howl": ["Hú", "Bạn gần được thêm thanh; quái gần nhắm vào Mây."],
+	"nap": ["Ngủ khì", "Ngáy hồi máu mọi bạn trong 2 ô."],
+	"zoom": ["Chạy cuồng", "Dựng khiên cho bạn gần rồi vụt sang cánh kia."],
+}
+const FOES := {
+	"chuot": "Đánh con gần nhất.",
+	"chuot-lau": "Lẻn tới con ít máu nhất.",
+	"chuot-dau-dan": "To khỏe, đánh đau.",
+	"bo": "Có vỏ: đòn thường bớt đau, chiêu đánh đủ.",
+	"qua": "Đứng xa, mổ con ít máu nhất.",
+	"qua-den": "Đứng xa, mổ con gần nhất.",
+	"coc": "Trâu máu, phóng lưỡi gần.",
+	"lua": "Đứng xa, đốt con ít máu nhất.",
+	"ho-ve": "Trùm: lấy đà rồi quét ngang các con đứng sát.",
+	"cua-gom": "Có vỏ: đòn thường bớt đau, chiêu đánh đủ.",
+	"coc-tia": "Trùm: lấy đà rồi đánh lan. Đừng đứng sát.",
+}

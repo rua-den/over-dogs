@@ -1,57 +1,110 @@
 extends Control
-## Một quân trên bàn. Chỉ đọc BattleUnit; hoạt cảnh chạy theo advance() của bàn.
-## Phe phân biệt bằng hình và màu: cún là vòng tròn xanh, quái là tam giác đỏ.
+## Một quân trên bàn. Giữ trạng thái "đang hiển thị", đổi theo sự kiện phát lại;
+## không sửa DogUnit. Phe phân biệt bằng hình và màu: cún vòng tròn xanh, quái tam giác đỏ.
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const SpriteDb := preload("res://ui/sprite_db.gd")
+## Quái dùng chung hình thì khác cỡ và sắc: [hệ số cỡ, màu nhân].
+const FOE_LOOKS := {
+	"chuot-lau": [0.9, Color(0.8, 0.85, 1.0)],
+	"chuot-dau-dan": [1.35, Color(1.0, 0.82, 0.7)],
+	"qua-den": [1.0, Color(0.65, 0.62, 0.75)],
+	"coc-tia": [1.5, Color(0.9, 0.6, 1.0)],
+	"ho-ve": [1.2, Color.WHITE],
+}
 
-var unit: BattleUnit
+var unit: DogUnit
 var art: Dictionary = {}
 var cell_px: float = 64.0
 var direction: String = "down"
 var show_bars: bool = false
 var selected: bool = false
+
+# Trạng thái đang hiển thị; sau khi phát hết sự kiện phải bằng DogUnit.
 var shown_hp: int = 0
-var gauge: float = 0.0
+var shown_shield: int = 0
+var shown_gauge: int = 0
+var shown_cell: int = 0
+var shown_mark: int = 0
+var shown_focus: int = -1
+var shown_windup: bool = false
+
+# Biểu tượng trạng thái hiện trễ cùng thanh máu, chờ đòn tới nơi.
+var _icon_shield: int = 0
+var _icon_mark: int = 0
+var _icon_focus: int = -1
 
 var _clock: float = 0.0
-var _move_from: Vector2
-var _move_to: Vector2
-var _move_left: float = 0.0
-var _move_total: float = 0.0
-var _lunge_left: float = 0.0
-var _lunge_total: float = 0.0
-var _lunge_dir: Vector2
+var _bar_hp: float = 0.0
+var _bar_gauge: float = 0.0
+var _bar_delay: float = 0.0
+var _move: Dictionary = {}
+var _act: Dictionary = {}
+var _hurt_delay: float = -1.0
 var _hurt_left: float = 0.0
-var _damage_text: String = ""
-var _damage_left: float = 0.0
+var _flash_left: float = 0.0
+var _flash_up: bool = true
 var _fall: float = -1.0
 
 
-func setup(source: BattleUnit) -> void:
+func setup(source: DogUnit) -> void:
 	unit = source
-	art = SpriteDb.get_art(source.art)
+	# Chưa nạp xong thì quân hiện thanh trước, hình tới sau (BattleScreen.finish_loading).
+	art = SpriteDb.get_art(source.art) if SpriteDb.is_ready(source.art) else {}
 	shown_hp = source.hp
-	gauge = source.gauge / 1000.0
+	shown_shield = source.shield
+	shown_gauge = source.gauge
+	shown_cell = source.cell
+	shown_mark = source.mark_turns
+	shown_focus = source.focus
+	shown_windup = source.windup
+	_bar_hp = source.hp
+	_icon_shield = source.shield
+	_icon_mark = source.mark_turns
+	_icon_focus = source.focus
+	_bar_gauge = source.gauge
 	_clock = source.id * 137.0
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 
 func place(at: Vector2) -> void:
+	_move = {}
 	position = at
-	_move_to = at
-	_move_left = 0.0
 	queue_redraw()
 
 
-func move_to(at: Vector2, ms: float) -> void:
-	if at.is_equal_approx(_move_to):
-		return
-	_move_from = position
-	_move_to = at
-	_move_total = ms
-	_move_left = ms
+## Độ phình của cú vồ: lệch ngang đường bay (về phía giữa bàn) và nhấc lên.
+static func arc_offset(a: Vector2, b: Vector2, k: float, s: float) -> Vector2:
+	var side := (b - a).orthogonal().normalized()
+	if side.y > 0.0:
+		side = -side
+	return (side * 0.9 + Vector2(0, -0.35)) * sin(k * PI) * s
+
+
+## Bàn đổi cỡ (dòng chữ dưới bàn cao thêm): dời cả đường đang chạy theo, không cắt ngang.
+func relayout(old_origin: Vector2, old_cell: float, new_origin: Vector2) -> void:
+	var map := func(p: Vector2) -> Vector2: return new_origin + (p - old_origin) / old_cell * cell_px
+	if _move.is_empty():
+		position = map.call(position)
+	else:
+		for key: String in ["from", "to", "via"]:
+			_move[key] = map.call(_move[key])
+		position = map.call(position)
+
+
+## style: walk, dash, arc, burrow, zoom, push, rescue (chạy qua `via`, sủa, rồi về đích).
+func move_to(at: Vector2, ms: float, style: String, delay: float = 0.0, via: Vector2 = Vector2.ZERO) -> void:
+	if delay <= 0.0:
+		face((at - position) / cell_px)
+	_move = {"from": position, "to": at, "t": -delay, "ms": ms, "style": style, "via": via}
+
+
+## style: lunge, heel, circle, spin, howl, sleep, hop, tremble, snap. Quay mặt khi cử động bắt đầu.
+func act(style: String, ms: float, toward: Vector2 = Vector2.ZERO, delay: float = 0.0) -> void:
+	if delay <= 0.0:
+		face(toward)
+	_act = {"style": style, "t": -delay, "ms": ms, "dir": toward.normalized(), "len": toward.length(), "face": toward}
 
 
 func face(delta_cells: Vector2) -> void:
@@ -63,36 +116,88 @@ func face(delta_cells: Vector2) -> void:
 		direction = "down" if delta_cells.y > 0 else "up"
 
 
-func lunge(toward: Vector2, ms: float) -> void:
-	face(toward)
-	_lunge_dir = toward.normalized()
-	_lunge_total = ms
-	_lunge_left = ms
+func hurt(delay: float) -> void:
+	_hurt_delay = delay
 
 
-func hurt(damage: int, ms: float) -> void:
-	_hurt_left = ms
-	_damage_text = "-%d" % damage
-	_damage_left = ms * 2.0
+## Thanh máu và thanh lượt chỉ bắt đầu chạy sau `delay` (chờ đòn tới nơi).
+func delay_bars(delay: float) -> void:
+	_bar_delay = maxf(_bar_delay, delay)
 
 
-func fall() -> void:
-	if _fall < 0.0:
-		_fall = 0.0
+func flash_gauge(up: bool) -> void:
+	_flash_up = up
+	_flash_left = 600.0
+
+
+func is_busy() -> bool:
+	return not _move.is_empty() or not _act.is_empty()
 
 
 func advance(ms: float, speed: int) -> void:
 	_clock += ms
-	if _move_left > 0.0:
-		_move_left = maxf(0.0, _move_left - ms)
-		position = _move_from.lerp(_move_to, 1.0 - _move_left / _move_total)
-	_lunge_left = maxf(0.0, _lunge_left - ms)
+	var fast := ms * maxf(1.0, speed)
+	if not _move.is_empty():
+		var waiting: bool = _move.t < 0.0
+		_move.t += ms
+		var k := clampf(_move.t / _move.ms, 0.0, 1.0)
+		if _move.t >= 0.0:
+			if waiting:
+				face((_move.to - _move.from) / cell_px)
+			var before := position
+			position = _move_point(k)
+			if _move.style == "rescue" and not position.is_equal_approx(before):
+				face((position - before) / cell_px)
+		if k >= 1.0:
+			_move = {}
+	if not _act.is_empty():
+		var pending: bool = _act.t < 0.0
+		_act.t += ms
+		if pending and _act.t >= 0.0:
+			face(_act.face)
+		if _act.t >= _act.ms:
+			_act = {}
+	if _hurt_delay >= 0.0:
+		_hurt_delay -= ms
+		if _hurt_delay < 0.0:
+			_hurt_left = maxf(180.0, 300.0 / speed)
 	_hurt_left = maxf(0.0, _hurt_left - ms)
-	_damage_left = maxf(0.0, _damage_left - ms)
+	_flash_left = maxf(0.0, _flash_left - fast)
+	_bar_delay = maxf(0.0, _bar_delay - ms)
+	if _bar_delay <= 0.0:
+		_bar_hp = move_toward(_bar_hp, shown_hp, fast * unit.max_hp / 500.0)
+		_bar_gauge = move_toward(_bar_gauge, shown_gauge, fast * 2.5)
+		_icon_shield = shown_shield
+		_icon_mark = shown_mark
+		_icon_focus = shown_focus
+		if shown_hp <= 0 and _fall < 0.0:
+			_fall = 0.0
 	if _fall >= 0.0:
-		_fall = minf(1.0, _fall + ms * speed / 500.0)
+		_fall = minf(1.0, _fall + fast / 500.0)
 		visible = _fall < 1.0
 	queue_redraw()
+
+
+func _move_point(k: float) -> Vector2:
+	var a: Vector2 = _move.from
+	var b: Vector2 = _move.to
+	match _move.style:
+		"arc":
+			return a.lerp(b, k) + arc_offset(a, b, k, cell_px)
+		"burrow":
+			# Đào tại chỗ, đi ngầm, rồi mới hiện ở đích.
+			return a if k < 0.3 else (a.lerp(b, (k - 0.3) / 0.45) if k < 0.75 else b)
+		"zoom":
+			return a.lerp(b, k) + Vector2(0, sin(k * PI * 6.0) * cell_px * 0.22)
+		"rescue":
+			var via: Vector2 = _move.via
+			if k < 0.55:
+				return a.lerp(via, 1.0 - pow(1.0 - k / 0.55, 2.0))
+			# Đứng chắn trước mặt bạn mà sủa rồi mới về ô.
+			return via if k < 0.8 else via.lerp(b, (k - 0.8) / 0.2)
+		"dash", "push":
+			return a.lerp(b, 1.0 - pow(1.0 - k, 3.0))
+	return a.lerp(b, k)
 
 
 func _frame(clip: Dictionary) -> int:
@@ -113,52 +218,117 @@ func _draw() -> void:
 	var feet := Vector2(s * 0.5, s * (0.80 if show_bars else 0.90))
 	var team := UiTheme.FOE if unit.is_foe else UiTheme.ALLY
 	var alpha := 1.0 if _fall < 0.0 else 1.0 - _fall
-	_draw_base(feet, team, alpha)
-	if not art.is_empty():
-		var clip: Dictionary = art.idle
-		var frame := -1
-		if _move_left > 0.0 and art.has("run"):
-			clip = art.run
-		elif _lunge_left > 0.0 and art.has("bite"):
-			clip = art.bite
-			frame = mini(int((1.0 - _lunge_left / _lunge_total) * clip.ms.size()), clip.ms.size() - 1)
-		if frame < 0:
-			frame = _frame(clip)
-		var cell: int = clip.cell
-		var scale_to := s * (1.45 if unit.art == "root-guardian" else 1.25) / cell
-		if direction == "down":
-			scale_to *= float(art.down_scale)
-		var stretch := Vector2.ONE
-		var offset := Vector2.ZERO
-		if _lunge_left > 0.0:
-			var t := sin(PI * (1.0 - _lunge_left / _lunge_total))
-			offset = _lunge_dir * s * 0.22 * t
-			stretch = Vector2(1.0 + 0.10 * t, 1.0 - 0.08 * t)
-		var tint := Color.WHITE
-		if _hurt_left > 0.0:
-			tint = Color(1.0, 0.45, 0.4)
-			offset.x += sin(_clock * 0.09) * s * 0.03
-		if _fall >= 0.0:
-			stretch = Vector2(1.0 + 0.3 * _fall, 1.0 - 0.6 * _fall)
-		tint.a = alpha
-		var row: int = clip.rows.find(direction)
-		draw_set_transform(feet + offset, 0.0, stretch * scale_to)
-		draw_texture_rect_region(clip.texture, Rect2(-clip.pivot, Vector2(cell, cell)),
-				Rect2(frame * cell, row * cell, cell, cell), tint)
-		draw_set_transform(Vector2.ZERO)
-	_draw_sign(team, alpha)
-	if show_bars and _fall < 0.0:
-		_draw_bars()
-	if unit.windup and _fall < 0.0:
-		_outlined(Vector2(s * 0.74, s * 0.32), "!", int(s * 0.36), UiTheme.GOLD)
-	if _damage_left > 0.0:
-		_outlined(Vector2(s * 0.34, s * 0.36 - (1.0 - _damage_left / 600.0) * s * 0.12),
-				_damage_text, maxi(13, int(s * 0.24)), Color.WHITE)
+	var burrow := _burrow()
+	if burrow < 1.0:
+		_draw_base(feet, team, alpha)
+		_draw_sprite(feet, alpha, burrow)
+		_draw_sign(team, alpha)
+		if _fall < 0.0:
+			_draw_status()
+			if show_bars:
+				_draw_bars()
 
 
-func _outlined(at: Vector2, text: String, size_px: int, color: Color) -> void:
-	draw_string_outline(UiTheme.BOLD, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, 5, Color(0.1, 0.05, 0.02))
-	draw_string(UiTheme.BOLD, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, color)
+## 0 là đứng trên mặt đất, 1 là chui hẳn xuống.
+func _burrow() -> float:
+	if _move.is_empty() or _move.style != "burrow":
+		return 0.0
+	var k: float = clampf(_move.t / _move.ms, 0.0, 1.0)
+	if k < 0.3:
+		return clampf(k / 0.3, 0.0, 0.999)
+	if k < 0.75:
+		return 1.0
+	return clampf(1.0 - (k - 0.75) / 0.25, 0.0, 0.999)
+
+
+func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
+	if art.is_empty():
+		return
+	var s := cell_px
+	var clip: Dictionary = art.idle
+	var frame := -1
+	var offset := Vector2.ZERO
+	var stretch := Vector2.ONE
+	var turn := 0.0
+	var facing := direction
+	if not _move.is_empty() and _move.t >= 0.0 and art.has("run") and not (_move.style == "rescue" and _move.t > _move.ms * 0.55 and _move.t < _move.ms * 0.8):
+		clip = art.run
+	if not _act.is_empty() and _act.t >= 0.0:
+		var k: float = _act.t / _act.ms
+		var wave := sin(PI * k)
+		var dir: Vector2 = _act.dir
+		match _act.style:
+			"lunge":
+				offset = dir * s * 0.28 * wave
+				stretch = Vector2(1.0 + 0.12 * wave, 1.0 - 0.08 * wave)
+			"circle":
+				# Chạy một vòng quanh con mồi rồi về chỗ.
+				var centre: Vector2 = dir * _act.len * s
+				offset = centre - centre.rotated(k * TAU)
+				facing = ["right", "down", "left", "up"][int(k * 4.0 + 0.5) % 4]
+			"heel":
+				# Vòng ra sau gót, nhìn ngang để thấy đúng khung cắn, rồi về.
+				var reach := minf(1.0, wave * 1.6)
+				offset = (dir * _act.len * s + Vector2(-s * 0.48, s * 0.22)) * reach
+				facing = "right"
+				if art.has("bite"):
+					clip = art.bite
+					frame = mini(int(k * clip.ms.size()), clip.ms.size() - 1)
+			"spin":
+				facing = ["down", "left", "up", "right"][int(k * 10.0) % 4]
+				offset.y = -wave * s * 0.18
+			"howl":
+				var right := facing != "left"
+				facing = "right" if right else "left"
+				turn = (-0.55 if right else 0.55) * minf(1.0, wave * 1.8)
+			"sleep":
+				stretch = Vector2(1.0 + 0.16 * wave, 1.0 - 0.34 * minf(1.0, wave * 2.0) + 0.05 * sin(k * 20.0))
+			"hop":
+				offset.y = -wave * s * 0.25
+			"tremble":
+				offset.x = sin(_act.t * 0.11) * s * 0.07
+				stretch = Vector2(1.04, 0.9)
+			"snap":
+				offset.y = -wave * s * 0.20
+				stretch = Vector2(1.0 - 0.12 * wave, 1.0 + 0.14 * wave)
+	if frame < 0:
+		var saved := direction
+		direction = facing
+		frame = _frame(clip)
+		direction = saved
+	var cell: int = clip.cell
+	var look: Array = FOE_LOOKS.get(unit.roster_id, [1.0, Color.WHITE]) if unit.is_foe else [1.0, Color.WHITE]
+	var scale_to: float = s * 1.2 * look[0] / cell
+	if facing == "down":
+		scale_to *= float(art.down_scale)
+	if not _move.is_empty() and _move.style == "arc":
+		scale_to *= 1.0 + 0.3 * sin(PI * clampf(_move.t / _move.ms, 0.0, 1.0))
+	var tint: Color = look[1]
+	if _hurt_left > 0.0:
+		tint = Color(1.0, 0.35, 0.3)
+		offset.x += sin(_clock * 0.09) * s * 0.04
+	if _fall >= 0.0:
+		stretch = Vector2(1.0 + 0.3 * _fall, 1.0 - 0.6 * _fall)
+	tint.a = alpha
+	var row: int = clip.rows.find(facing)
+	var source := Rect2(frame * cell, row * cell, cell, cell)
+	var target := Rect2(-clip.pivot, Vector2(cell, cell))
+	if burrow > 0.0:
+		# Nhìn ngang: đầu xuống trước, đuôi mất sau cùng.
+		facing = "left" if direction == "left" else "right"
+		row = clip.rows.find(facing)
+		source.position.y = row * cell
+		var keep := cell * (1.0 - burrow)
+		if facing == "left":
+			source.position.x += cell - keep
+			target.position.x += cell - keep
+		source.size.x = keep
+		target.size.x = keep
+		turn = (-1.0 if facing == "left" else 1.0) * 0.7 * minf(1.0, burrow * 2.0)
+		offset.y += burrow * s * 0.2
+	draw_set_transform(feet + offset, turn, stretch * scale_to)
+	draw_texture_rect_region(clip.texture, target, source, tint)
+	draw_set_transform(Vector2.ZERO)
 
 
 func _draw_base(feet: Vector2, team: Color, alpha: float) -> void:
@@ -194,13 +364,56 @@ func _draw_sign(team: Color, alpha: float) -> void:
 		draw_arc(at, r, 0, TAU, 20, dark, 1.5, true)
 
 
+## Trạng thái còn hiệu lực: bong bóng khiên, dấu chân (bị đánh dấu), hồng tâm (bị kéo chú ý).
+func _draw_status() -> void:
+	var s := cell_px
+	if _icon_shield > 0:
+		var centre := Vector2(s * 0.5, s * 0.48)
+		draw_circle(centre, s * 0.46, Color(0.45, 0.8, 1.0, 0.10))
+		draw_arc(centre, s * 0.46, 0, TAU, 32, Color(0.75, 0.95, 1.0, 0.95), 2.0, true)
+		var at := Vector2(s - 10, s * 0.52)
+		draw_colored_polygon(PackedVector2Array([at + Vector2(-6, -6), at + Vector2(6, -6), at + Vector2(6, 1),
+				at + Vector2(0, 8), at + Vector2(-6, 1)]), UiTheme.ALLY)
+		draw_polyline(PackedVector2Array([at + Vector2(-6, -6), at + Vector2(6, -6), at + Vector2(6, 1),
+				at + Vector2(0, 8), at + Vector2(-6, 1), at + Vector2(-6, -6)]), Color.WHITE, 1.5)
+	if _icon_mark > 0:
+		var at := Vector2(s - 11, 12)
+		var green := Color(0.72, 1.0, 0.25)
+		draw_circle(at, 11, Color(0.08, 0.15, 0.0, 0.9))
+		draw_circle(at + Vector2(0, 3), 4.5, green)
+		for p: Vector2 in [Vector2(-6, -2), Vector2(-2.2, -6), Vector2(2.2, -6), Vector2(6, -2)]:
+			draw_circle(at + p, 2.2, green)
+	if _icon_focus >= 0:
+		var at := Vector2(s - 11, 36 if _icon_mark > 0 else 12)
+		draw_circle(at, 9, Color(0.1, 0.02, 0.02, 0.9))
+		draw_arc(at, 6, 0, TAU, 20, Color(1.0, 0.75, 0.2), 2.0, true)
+		for d: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+			draw_line(at + d * 4, at + d * 9, Color(1.0, 0.75, 0.2), 2.0)
+	if shown_windup:
+		draw_string_outline(UiTheme.BOLD, Vector2(s * 0.74, s * 0.34), "!", HORIZONTAL_ALIGNMENT_LEFT, -1,
+				int(s * 0.4), 6, Color(0.15, 0.02, 0.0))
+		draw_string(UiTheme.BOLD, Vector2(s * 0.74, s * 0.34), "!", HORIZONTAL_ALIGNMENT_LEFT, -1,
+				int(s * 0.4), UiTheme.GOLD)
+
+
 func _draw_bars() -> void:
 	var s := cell_px
-	var x := s * 0.10
-	var w := s * 0.80
-	var y := s - 13.0
-	draw_rect(Rect2(x - 1, y - 1, w + 2, 12), Color(0.08, 0.06, 0.04, 0.92))
-	var ratio := clampf(float(shown_hp) / unit.max_hp, 0.0, 1.0)
+	var x := s * 0.08
+	var w := s * 0.84
+	var y := s - 14.0
+	draw_rect(Rect2(x - 1, y - 1, w + 2, 14), Color(0.08, 0.06, 0.04, 0.92))
+	var ratio := clampf(_bar_hp / unit.max_hp, 0.0, 1.0)
 	var hp_color := UiTheme.HP_LOW if ratio <= 0.3 else (UiTheme.FOE if unit.is_foe else UiTheme.HP)
 	draw_rect(Rect2(x, y, w * ratio, 6), hp_color)
-	draw_rect(Rect2(x, y + 7, w * clampf(gauge, 0.0, 1.0), 3), UiTheme.GAUGE)
+	var real := clampf(float(shown_hp) / unit.max_hp, 0.0, 1.0)
+	if ratio > real:
+		draw_rect(Rect2(x + w * real, y, w * (ratio - real), 6), Color(1, 1, 1, 0.85))
+	if _icon_shield > 0:
+		draw_rect(Rect2(x, y, w * clampf(float(_icon_shield) / unit.max_hp, 0.0, 1.0), 2), Color(0.8, 0.96, 1.0))
+	var gauge_color := UiTheme.GAUGE
+	var height := 5.0
+	if _flash_left > 0.0:
+		gauge_color = Color(0.35, 1.0, 1.0) if _flash_up else Color(1.0, 0.4, 0.95)
+		height = 6.0
+		draw_rect(Rect2(x - 2, y + 5, w + 4, 10), gauge_color, false, 1.5)
+	draw_rect(Rect2(x, y + 7, w * clampf(_bar_gauge / 1000.0, 0.0, 1.0), height), gauge_color)

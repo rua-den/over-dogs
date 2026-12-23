@@ -177,6 +177,9 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 				return "Chỉ số %s không hợp lệ cho %s." % [limit[0], u["id"]]
 		if not ["", "canh", "chay", "san"].has(u.get("set4")):
 			return "set4 không hợp lệ cho %s." % u["id"]
+		# Khóa tùy chọn từ món ăn.
+		if not _is_int(u.get("start_shield", 0), 0, 1000000) or not _is_int(u.get("first_skill_pm", 1000), 1000, 3000):
+			return "Món ăn không hợp lệ cho %s." % u["id"]
 		var skill: Variant = u.get("skill")
 		if not skill is Dictionary or not KINDS.has(skill.get("kind", "")):
 			return "Chiêu không hợp lệ cho %s." % u["id"]
@@ -247,6 +250,8 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		u.set_canh = u.set4 == "canh"
 		u.set_san = u.set4 == "san"
 		u.gauge = int(source["start_gauge"])
+		u.shield = int(source.get("start_shield", 0))
+		u.first_skill_pm = int(source.get("first_skill_pm", 1000))
 		# Bộ Chạy Đồng đã nằm trong start_gauge do Progression tính.
 		if u.set4 == "chay":
 			u.stat_set = u.gauge
@@ -388,7 +393,14 @@ func _turn(u: DogUnit) -> void:
 			_set_focus(u, -1)
 	else:
 		u.charge += 1
-		if u.kind != Kind.NONE and u.charge >= (u.every if u.skill_used else u.first) and _use_skill(u):
+		var used := false
+		if u.kind != Kind.NONE and u.charge >= (u.every if u.skill_used else u.first):
+			var plain_pm := u.skill_pm
+			if not u.skill_used:
+				u.skill_pm = Fx.mul(plain_pm, u.first_skill_pm)
+			used = _use_skill(u)
+			u.skill_pm = plain_pm
+		if used:
 			u.charge = 0
 			u.skill_used = true
 			_ev_kind = "skill"

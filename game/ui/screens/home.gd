@@ -1,0 +1,268 @@
+extends "res://ui/screens/screen.gd"
+## Sân nhà: đàn đi lại; bát cơm, rương, máy ảnh chạm ngay trong sân.
+
+const YardDog := preload("res://ui/screens/yard_dog.gd")
+const YardItem := preload("res://ui/screens/yard_item.gd")
+const GearButton := preload("res://ui/screens/gear_button.gd")
+const YARD := preload("res://assets/bg/san-nha.png")
+## Chỗ đặt đồ vật, theo điểm ảnh của tranh sân; bát vẽ sẵn trong tranh.
+const BOWL := Vector2(729, 290)
+const CHEST := Vector2(520, 352)
+const CAMERA := Vector2(250, 410)
+## Khoảng cách tối thiểu giữa hai bàn chân: ngang, dọc.
+const ROOM := Vector2(58, 36)
+
+var dogs: Array = []
+var goal_button: Button
+var chest_button: Button
+var photo_button: Button
+var settings_button: Button
+var dogs_button: Button
+var bag_button: Button
+var team_button: Button
+var map_button: Button
+var bowl_button: Button
+
+var _yard: Control
+var _bottom: VBoxContainer
+var _speaker: Button
+
+
+func build() -> void:
+	var picture := TextureRect.new()
+	picture.texture = YARD
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(picture)
+	_yard = Control.new()
+	_yard.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_yard.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_yard)
+
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	margin_box(self).add_child(column)
+	var hud := PanelContainer.new()
+	hud.add_theme_stylebox_override("panel", UiTheme.box(Color(UiTheme.BG, 0.94), UiTheme.GOLD, 2))
+	column.add_child(hud)
+	var strip := row(hud)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.add_theme_constant_override("separation", 0)
+	strip.add_child(words)
+	var pack := UiTheme.label("Đàn %s · %d cún" % [player.dog_name("vang"), player.state.dogs.size()], 15, UiTheme.INK, true)
+	pack.clip_text = true
+	pack.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	words.add_child(pack)
+	money_label = UiTheme.label("", 14, UiTheme.GOLD, true)
+	words.add_child(money_label)
+	refresh_money()
+	settings_button = GearButton.new()
+	settings_button.pressed.connect(func() -> void: app.go("settings"))
+	strip.add_child(settings_button)
+	var gap := Control.new()
+	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(gap)
+
+	_bottom = VBoxContainer.new()
+	_bottom.add_theme_constant_override("separation", 6)
+	column.add_child(_bottom)
+	toast_slot(_bottom)
+	_build_bottom()
+
+	for id: String in player.state.dogs:
+		var dog: Button = YardDog.new()
+		dog.setup(id, player.state.dogs[id].gear)
+		dog.pressed.connect(_poke.bind(dog))
+		dog.spoke.connect(_on_spoke)
+		_yard.add_child(dog)
+		dogs.append(dog)
+
+	if app.unlocked("meals"):
+		bowl_button = _item("bowl", "Bát cơm", show_meals)
+		_refresh_meal()
+	if app.unlocked("chest"):
+		chest_button = _item("chest", "Rương", open_chest)
+		var record := player.refresh_day()
+		chest_button.ready_bounce = not record.is_empty() and not record.daily
+	if app.unlocked("photo"):
+		photo_button = _item("photo", "Ảnh đàn", func() -> void: app.go("photo"))
+	resized.connect(_layout)
+	_layout.call_deferred()
+
+
+func _item(kind: String, text: String, action: Callable) -> Button:
+	var node: Button = YardItem.new()
+	node.setup(kind, text)
+	node.pressed.connect(action)
+	add_child(node)
+	return node
+
+
+func _build_bottom() -> void:
+	var goal := player.next_goal()
+	var text: String = goal.text
+	text = text.left(1).to_upper() + text.substr(1)
+	if app.unlocked("level"):
+		goal_button = button("◎ " + text, _go_goal, 56, 52)
+		goal_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		goal_button.add_theme_font_size_override("font_size", 14)
+		_bottom.add_child(goal_button)
+
+	var nav := row(_bottom, 6)
+	if app.unlocked("level"):
+		dogs_button = _nav(nav, "Đàn chó", func() -> void: app.go("dogs"))
+	if app.unlocked("gear"):
+		bag_button = _nav(nav, "Đồ", func() -> void: app.go("bag"))
+	if app.unlocked("team"):
+		team_button = _nav(nav, "Đội", func() -> void: app.go("team"))
+	map_button = _nav(nav, "Bản đồ", func() -> void: app.go("map"))
+
+	var next: int = mini(player.state.claimed + 1, GameData.stage_count())
+	var all_done: bool = player.state.claimed >= GameData.stage_count()
+	primary_button = button("Chơi lại màn %d" % next if all_done else "Đi tiếp: Màn %d" % next,
+			func() -> void: app.open_stage(next))
+	UiTheme.set_gold(primary_button, true)
+	primary_button.add_theme_font_size_override("font_size", 19)
+	_bottom.add_child(primary_button)
+
+
+## Mục tiêu dẫn tới nơi làm được nó: đủ cơm thì tới cún, thiếu thì đi đánh.
+func _go_goal() -> void:
+	var goal := player.next_goal()
+	if goal.kind == "done":
+		app.go("dogs")
+	elif goal.missing == 0:
+		app.go("dog", {"dog": goal.dog})
+	else:
+		app.go("map")
+
+
+func _nav(parent: Control, text: String, action: Callable) -> Button:
+	var node := button(text, action, 56, 52)
+	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	node.add_theme_font_size_override("font_size", 14)
+	parent.add_child(node)
+	return node
+
+
+## Khoảng sân cún được đi: dưới các đồ vật, trên các nút.
+func yard_rect() -> Rect2:
+	var top := maxf(150.0, size.y * 0.24)
+	for node: Button in [bowl_button, chest_button, photo_button]:
+		if node != null:
+			top = maxf(top, node.position.y + node.size.y - 14.0)
+	var bottom := _bottom.global_position.y - global_position.y - 4.0
+	return Rect2(14, top, size.x - 28, maxf(bottom - top, YardDog.SIDE))
+
+
+## Điểm trên tranh sân -> điểm trên màn.
+func _on_picture(at: Vector2) -> Vector2:
+	var cover := maxf(size.x / YARD.get_width(), size.y / YARD.get_height())
+	return (size - YARD.get_size() * cover) / 2.0 + at * cover
+
+
+func _layout() -> void:
+	if not is_inside_tree():
+		return
+	await get_tree().process_frame
+	for pair: Array in [[bowl_button, BOWL], [chest_button, CHEST], [photo_button, CAMERA]]:
+		if pair[0] != null:
+			var at := _on_picture(pair[1]) - Vector2(YardItem.SIDE.x / 2.0, 30.0)
+			pair[0].position = at.clamp(Vector2(8, 74), size - YardItem.SIDE - Vector2(8, 0))
+	var rect := yard_rect()
+	var spots: Array[Vector2] = [Vector2(0.5, 0.55), Vector2(0.08, 0.15), Vector2(0.85, 0.2), Vector2(0.1, 0.9),
+		Vector2(0.9, 0.85), Vector2(0.45, 0.02), Vector2(0.62, 1.0), Vector2(0.27, 0.45), Vector2(1.0, 0.55),
+		Vector2(0.0, 0.55), Vector2(0.72, 0.55), Vector2(0.32, 0.85)]
+	for i: int in dogs.size():
+		dogs[i].place(rect, rect.position + spots[i % spots.size()] * (rect.size - dogs[i].size))
+
+
+## Cún giữ khoảng cách và xếp trước sau theo bàn chân.
+func _process(_delta: float) -> void:
+	for i: int in dogs.size():
+		for j: int in range(i + 1, dogs.size()):
+			var a: Button = dogs[i]
+			var b: Button = dogs[j]
+			var gap: Vector2 = (b.position - a.position) / ROOM
+			var near := gap.length()
+			if near >= 1.0:
+				continue
+			var push: Vector2 = (gap.normalized() if near > 0.001 else Vector2.RIGHT) * (1.0 - near) * ROOM * 0.12
+			# Con đang diễn trò giữ đường của nó, con kia tránh ra.
+			if not a.busy:
+				a.nudge(-push if not b.busy else -push * 2.0)
+			if not b.busy:
+				b.nudge(push if not a.busy else push * 2.0)
+	var order := dogs.duplicate()
+	order.sort_custom(func(a: Button, b: Button) -> bool: return a.position.y < b.position.y)
+	for i: int in order.size():
+		if order[i].get_index() != i:
+			_yard.move_child(order[i], i)
+
+
+func _refresh_meal() -> void:
+	if bowl_button == null:
+		return
+	var meal: Dictionary = player.state.meal
+	bowl_button.caption("%s ×%d" % [Player.MEALS[meal.id].name, meal.left] if meal.left > 0 else "Bát cơm")
+
+
+## Mỗi lúc chỉ một con nói.
+func _on_spoke(dog: Button) -> void:
+	if _speaker != null and _speaker != dog:
+		_speaker.hush()
+	_speaker = dog
+
+
+func _poke(dog: Button) -> void:
+	app.play("ball")
+	dog.react(dogs.filter(func(other: Button) -> bool: return other != dog))
+
+
+func show_meals() -> void:
+	var parts: Array = [wrapped("Cả đàn ăn chung một món, dùng trong %d trận. Miễn phí." % Player.MEAL_FIGHTS,
+			14, UiTheme.MUTED, false, true)]
+	var choices: Array = []
+	for id: String in Player.MEALS:
+		var meal: Dictionary = Player.MEALS[id]
+		var mark: String = "✓ " if player.state.meal.id == id else ""
+		choices.append([mark + "%s · %s" % [meal.name, meal.text], _eat.bind(id), player.state.meal.id == id])
+	choices.append(["Đóng", func() -> void: pass])
+	var box: Control = app.popup("Bát cơm", parts, choices)
+	for node: Node in box.find_children("*", "Button", true, false):
+		node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		node.add_theme_font_size_override("font_size", 14)
+
+
+func _eat(id: String) -> void:
+	if app.done(player.choose_meal(id), "feed"):
+		app.show_toast("Cả đàn ăn %s." % Player.MEALS[id].name.to_lower())
+		_refresh_meal()
+		for dog: Button in dogs:
+			dog.hop()
+
+
+func open_chest() -> void:
+	var got := player.claim_daily()
+	if not got.ok:
+		app.show_toast("Rương hôm nay đã mở. Mai quay lại nhé." if got.reason == "claimed" else Player.REASONS[got.reason])
+		return
+	app.save_now()
+	refresh_money()
+	chest_button.ready_bounce = false
+	chest_button.queue_redraw()
+	if app.unsaved != "":
+		app.popup("Chưa lưu được", [wrapped("Quà trong rương đang được giữ, chưa vào kho.", 16, UiTheme.INK, false, true)],
+				[["Đóng", func() -> void: app.go("home"), true]])
+		return
+	app.play("equip")
+	var lines: Array = [wrapped("+%s cơm" % Player.group(got.reward.rice), 18, UiTheme.INK, true, true),
+		wrapped("+%s đá rèn" % Player.group(got.reward.stone), 18, UiTheme.INK, true, true)]
+	for id: String in got.reward.shards:
+		lines.append(wrapped("+%d mảnh %s" % [got.reward.shards[id], player.dog_name(id)], 18, UiTheme.INK, true, true))
+	app.popup("Rương vắng nhà", lines, [["Nhận", func() -> void: app.go("home"), true]])

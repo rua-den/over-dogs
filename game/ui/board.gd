@@ -1,25 +1,50 @@
 extends Control
-## Bàn 5 x 6, ô vuông tính từ vùng còn trống. Chỉ đọc trạng thái trận.
+## Bàn 5 x 6, ô vuông tính từ vùng còn trống. Phát lại sự kiện; không sửa trận.
 
 signal cell_tapped(cell: int)
+## Chạm vào bàn lúc đang đánh (để bỏ qua màn chào).
+signal skipped
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const UnitToken := preload("res://ui/unit_token.gd")
-const BACKGROUND: Texture2D = preload("res://assets/bg/san-phoi.webp")
+const Effect := preload("res://ui/battle_fx/effect.gd")
+const Texts := preload("res://ui/battle_fx/texts.gd")
+## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
+const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong"}
+## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
+const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc"}
+const COLS := 5
+const ROWS := 6
 const PLAYER_FIRST_CELL := 15
 const STAKE_NAMES: Array[String] = ["Trái", "Giữa", "Phải"]
+## Trần số hiệu ứng cùng lúc; đầy thì bỏ cái cũ nhất.
+const MAX_EFFECTS := 48
+## Dải trên bàn dành cho tên chiêu, để tên luôn ở một chỗ mà không che đòn.
+const BANNER_STRIP := 40.0
+## Các hiệu ứng là chữ: mỗi cái giữ một ô riêng, không đè lên nhau.
+const LABELS: Array[String] = ["num_damage", "num_heal", "num_shield", "num_blocked", "alert", "question", "note", "bark_text"]
 
-var sim: BattleSim
+var background: Texture2D
+var sim: DogBattle
 var cell_px: float = 64.0
 var origin: Vector2
 var tokens: Array[UnitToken] = []
 var cell_buttons: Dictionary = {}
 var selected_id: int = -1
+## Con đang xem thẻ: tô các ô trong tầm của nó.
+var range_id: int = -1
 var fighting: bool = false
+var banner: Label
+var card: PanelContainer
 
 var _overlay: Control
 var _units_layer: Control
+var _fx_layer: Node2D
 var _buttons_layer: Control
+var _banner_left: float = 0.0
+var _card_text: Label
+var _card_title: Label
+var _card_at_top: bool = true
 
 
 func _init() -> void:
@@ -32,10 +57,12 @@ func _init() -> void:
 	_units_layer = Control.new()
 	_units_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_units_layer)
+	_fx_layer = Node2D.new()
+	add_child(_fx_layer)
 	_buttons_layer = Control.new()
 	_buttons_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_buttons_layer)
-	for cell: int in range(PLAYER_FIRST_CELL, BattleSim.COLS * BattleSim.ROWS):
+	for cell: int in COLS * ROWS:
 		var node := Button.new()
 		node.flat = true
 		node.focus_mode = Control.FOCUS_NONE
@@ -44,46 +71,246 @@ func _init() -> void:
 		node.pressed.connect(func() -> void: cell_tapped.emit(cell))
 		_buttons_layer.add_child(node)
 		cell_buttons[cell] = node
+
+	banner = UiTheme.label("", 17, UiTheme.GOLD_INK, true)
+	banner.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.GOLD, Color("#fff0b8"), 2))
+	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	banner.visible = false
+	add_child(banner)
+
+	card = PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiTheme.box(Color(0.08, 0.17, 0.13, 0.94), UiTheme.GOLD, 2))
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.visible = false
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 0)
+	card.add_child(column)
+	_card_title = UiTheme.label("", 15, UiTheme.GOLD, true)
+	column.add_child(_card_title)
+	_card_text = UiTheme.label("", 13)
+	_card_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_card_text.custom_minimum_size = Vector2(100, 0)
+	column.add_child(_card_text)
+	add_child(card)
 	resized.connect(_layout)
+	gui_input.connect(_on_input)
+
+
+func _on_input(event: InputEvent) -> void:
+	if fighting and event is InputEventMouseButton and event.pressed:
+		skipped.emit()
 
 
 ## Dựng quân mới cho một trận (hoặc bản xem trước khi xếp đội).
-func show_sim(source: BattleSim, in_fight: bool) -> void:
+func show_sim(source: DogBattle, in_fight: bool) -> void:
 	sim = source
 	fighting = in_fight
+	background = background_for(int(source.stage.id))
+	queue_redraw()
+	clear_effects()
 	for token: UnitToken in tokens:
 		_units_layer.remove_child(token)
 		token.queue_free()
 	tokens.clear()
-	for unit: BattleUnit in sim.units:
+	for unit: DogUnit in sim.units:
 		var token := UnitToken.new()
 		token.setup(unit)
 		token.show_bars = in_fight
 		token.selected = unit.id == selected_id
+		token.size = Vector2.ZERO
 		_units_layer.add_child(token)
 		tokens.append(token)
 	_buttons_layer.visible = not in_fight
+	if in_fight:
+		card.visible = false
+		range_id = -1
 	_layout()
 
 
+func cell_vector(cell: int) -> Vector2:
+	@warning_ignore("integer_division")
+	return Vector2(cell % COLS, cell / COLS)
+
+
 func cell_position(cell: int) -> Vector2:
-	return origin + Vector2(cell % BattleSim.COLS, cell / BattleSim.COLS) * cell_px
+	return origin + cell_vector(cell) * cell_px
+
+
+func centre(cell: int) -> Vector2:
+	return cell_position(cell) + Vector2(0.5, 0.5) * cell_px
+
+
+func spawn(kind: String, from: Vector2, to: Vector2, duration: float, delay: float = 0.0, text: String = "") -> void:
+	if _fx_layer.get_child_count() >= MAX_EFFECTS:
+		var oldest := _fx_layer.get_child(0)
+		_fx_layer.remove_child(oldest)
+		oldest.queue_free()
+	var node := Effect.new()
+	node.fx_kind = kind
+	node.from = from
+	node.to = to
+	node.s = cell_px
+	node.duration = duration
+	node.delay = delay
+	node.text = text
+	node.visible = delay <= 0.0
+	if kind in LABELS:
+		node.rect = _place_label(kind, to, text)
+	_fx_layer.add_child(node)
+
+
+## Chỗ ưa thích là trên đầu (dấu "!" lệch sang trái). Bị chiếm thì thử ô kế bên, hàng trên, hàng dưới.
+func _place_label(kind: String, at: Vector2, text: String) -> Rect2:
+	var box := Effect.label_size(kind, text, cell_px)
+	var home := Vector2(at.x - box.x * 0.5, at.y - cell_px * 0.40 - box.y)
+	if kind == "alert":
+		home.x = at.x - cell_px * 0.38 - box.x * 0.5
+	if home.y < BANNER_STRIP:
+		# Hàng trên cùng không còn chỗ trên đầu: ghi xuống dưới chân thay vì đè mặt.
+		home.y = at.y + cell_px * 0.2
+	var taken := label_rects()
+	var best := Rect2()
+	var best_area := INF
+	# Góc bàn đông chữ thì phải tìm xa hơn (mép bàn kẹp nhiều chỗ thử vào một).
+	for row: int in [0, 1, -1, 2, -2, -3, -4, 3, -5, -6, -7, -8, -9, -10]:
+		for column: int in [0, 1, -1, 2, -2, 3, -3, 4]:
+			var spot := home + Vector2(column * (box.x + 2.0), -row * (box.y + 1.0))
+			spot.x = clampf(spot.x, 0.0, maxf(0.0, size.x - box.x))
+			spot.y = clampf(spot.y, BANNER_STRIP, maxf(BANNER_STRIP, size.y - box.y))
+			var rect := Rect2(spot, box)
+			var area := 0.0
+			for other: Rect2 in taken:
+				area += rect.intersection(other).get_area()
+			if area <= 0.0:
+				return rect
+			if area < best_area:
+				best = rect
+				best_area = area
+	return best
+
+
+func label_nodes() -> Array[Effect]:
+	var out: Array[Effect] = []
+	for node: Node in _fx_layer.get_children():
+		if not node.is_queued_for_deletion() and node.fx_kind in LABELS:
+			out.append(node)
+	return out
+
+
+func label_rects() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for node: Effect in label_nodes():
+		if node.rect.has_area():
+			out.append(node.rect)
+	return out
+
+
+## Rỗng khi không có hai ô chữ nào đè nhau và không ô nào lấn dải tên chiêu.
+func label_overlap() -> String:
+	var rects := label_rects()
+	for i: int in rects.size():
+		if rects[i].position.y < BANNER_STRIP:
+			return "ô chữ lấn dải tên: %s" % rects[i]
+		for j: int in range(i + 1, rects.size()):
+			if rects[i].intersects(rects[j]):
+				return "hai ô chữ đè nhau: %s và %s" % [rects[i], rects[j]]
+	return ""
+
+
+func active_fx_kinds() -> Array[String]:
+	var out: Array[String] = []
+	for node: Node in _fx_layer.get_children():
+		if not node.is_queued_for_deletion():
+			out.append(node.fx_kind)
+	return out
+
+
+func clear_effects() -> void:
+	for node: Node in _fx_layer.get_children():
+		_fx_layer.remove_child(node)
+		node.queue_free()
+	banner.visible = false
+	_banner_left = 0.0
+
+
+## Chỉ một dòng tên chiêu trên màn hình: dùng lại đúng một nhãn.
+func show_skill(unit_id: int, skill: String, ms: float) -> void:
+	banner.text = "%s: %s" % [tokens[unit_id].unit.name, Texts.SKILLS[skill][0]]
+	banner.visible = true
+	_banner_left = ms
+	banner.reset_size()
+	banner.size.x += 16
+	banner.position = Vector2((size.x - banner.size.x) * 0.5, maxf(1.0, origin.y - banner.size.y - 1.0))
+
+
+func show_card(title: String, text: String, at_top: bool) -> void:
+	_card_title.text = title
+	_card_text.text = text
+	_card_at_top = at_top
+	card.visible = true
+	_place_card()
+
+
+func _place_card() -> void:
+	if not card.visible:
+		return
+	# Cho dòng chữ đúng bề rộng trước, không thì thẻ cao theo lúc còn hẹp.
+	_card_text.custom_minimum_size.x = size.x - 40
+	card.size = Vector2(size.x - 12, 0)
+	card.position = Vector2(6, 6 if _card_at_top else size.y - card.get_combined_minimum_size().y - 6)
+
+
+## Mỗi nhịp mọi con còn sống được cộng speed, như luật trận.
+func begin_tick() -> void:
+	for token: UnitToken in tokens:
+		if token.shown_hp > 0:
+			token.shown_gauge += token.unit.speed
+
+
+## Trả chuỗi mô tả chỗ lệch đầu tiên so với trận, rỗng khi khớp.
+func mismatch() -> String:
+	for token: UnitToken in tokens:
+		var unit := token.unit
+		var shown := [token.shown_hp, token.shown_shield, token.shown_gauge, token.shown_cell, token.shown_mark,
+				token.shown_focus, token.shown_windup]
+		var real := [unit.hp, unit.shield, unit.gauge, unit.cell, unit.mark_turns, unit.focus, unit.windup]
+		if unit.hp <= 0:
+			if token.shown_hp != 0:
+				return "%s: đã gục nhưng hiện %d máu" % [unit.name, token.shown_hp]
+		elif shown != real:
+			return "%s: hiện %s, trận %s" % [unit.name, shown, real]
+	return ""
 
 
 func _layout() -> void:
-	cell_px = floorf(minf(size.x / BattleSim.COLS, size.y / BattleSim.ROWS))
-	origin = ((size - Vector2(BattleSim.COLS, BattleSim.ROWS) * cell_px) * 0.5).floor()
+	var old_origin := origin
+	var old_cell := cell_px
+	cell_px = floorf(minf(size.x / COLS, (size.y - BANNER_STRIP) / ROWS))
+	origin = ((size - Vector2(COLS, ROWS) * cell_px) * 0.5).floor()
+	origin.y = maxf(origin.y, BANNER_STRIP)
 	for cell: int in cell_buttons:
 		var node: Button = cell_buttons[cell]
 		node.position = cell_position(cell)
 		node.size = Vector2(cell_px, cell_px)
 	for token: UnitToken in tokens:
 		token.cell_px = cell_px
+		var fresh := token.size.x <= 0.0
 		token.size = Vector2(cell_px, cell_px)
-		token.place(cell_position(token.unit.cell))
+		if fresh:
+			token.place(cell_position(token.shown_cell))
+		else:
+			token.relayout(old_origin, old_cell, origin)
 	_sort()
+	_place_card()
 	queue_redraw()
 	_overlay.queue_redraw()
+
+
+static func background_for(stage_id: int) -> Texture2D:
+	var chapter := int(GameData.stage(stage_id).get("chapter", 1))
+	var file: String = STAGE_BACKGROUND.get(stage_id, CHAPTER_BACKGROUND.get(chapter, "ground-ngo-tre"))
+	return load("res://assets/bg/%s.webp" % file)
 
 
 ## Hàng dưới vẽ đè hàng trên.
@@ -96,67 +323,58 @@ func _sort() -> void:
 			_units_layer.move_child(ordered[i], i)
 
 
-## Gọi sau sim.step(): đổi các sự kiện mới thành hoạt cảnh ngắn.
-func apply_events(from_index: int, speed: int) -> void:
-	var ms := 300.0 / speed
-	for i: int in range(from_index, sim.events.size()):
-		var event: Dictionary = sim.events[i]
-		var actor := tokens[int(event.actor)]
-		var target := int(event.target)
-		var damage := int(event.damage)
-		if damage > 0 and target >= 0:
-			var other := tokens[target]
-			actor.lunge(Vector2(other.unit.cell % 5 - actor.unit.cell % 5, other.unit.cell / 5 - actor.unit.cell / 5), ms * 1.2)
-			other.hurt(damage, maxf(ms, 140.0))
-			for hit: Array in event.splash:
-				tokens[int(hit[0])].hurt(int(hit[1]), maxf(ms, 140.0))
-
-
-func sync_units(speed: int) -> void:
-	for token: UnitToken in tokens:
-		var unit := token.unit
-		var at := cell_position(unit.cell)
-		if not at.is_equal_approx(token.position):
-			var delta := (at - token.position) / cell_px
-			token.face(delta)
-			token.move_to(at, 260.0 / speed)
-		token.shown_hp = unit.hp
-		token.gauge = unit.gauge / 1000.0
-		if unit.hp <= 0:
-			token.fall()
-	_overlay.queue_redraw()
-
-
 func advance(ms: float, speed: int) -> void:
 	for token: UnitToken in tokens:
 		token.advance(ms, speed)
+	for node: Node in _fx_layer.get_children():
+		node.advance(ms)
+	if _banner_left > 0.0:
+		_banner_left -= ms
+		banner.visible = _banner_left > 0.0
 	_sort()
+	_overlay.queue_redraw()
 
 
 func _draw() -> void:
 	# Phủ kín vùng bằng cách cắt ảnh, không kéo méo.
-	var tex := BACKGROUND.get_size()
+	if background == null:
+		return
+	var tex := background.get_size()
 	var scale_to := maxf(size.x / tex.x, size.y / tex.y)
 	var region := size / scale_to
-	draw_texture_rect_region(BACKGROUND, Rect2(Vector2.ZERO, size), Rect2(Vector2((tex.x - region.x) * 0.5, 0), region))
+	draw_texture_rect_region(background, Rect2(Vector2.ZERO, size), Rect2(Vector2((tex.x - region.x) * 0.5, 0), region))
 
 
 func _draw_overlay() -> void:
-	var grid := Vector2(BattleSim.COLS, BattleSim.ROWS) * cell_px
+	var grid := Vector2(COLS, ROWS) * cell_px
 	_overlay.draw_rect(Rect2(origin + Vector2(0, cell_px * 3), Vector2(grid.x, cell_px * 3)), Color(UiTheme.ALLY, 0.16))
-	for x: int in BattleSim.COLS + 1:
+	for x: int in COLS + 1:
 		_overlay.draw_line(origin + Vector2(x * cell_px, 0), origin + Vector2(x * cell_px, grid.y), Color(1, 0.95, 0.8, 0.28), 1.0)
-	for y: int in BattleSim.ROWS + 1:
+	for y: int in ROWS + 1:
 		_overlay.draw_line(origin + Vector2(0, y * cell_px), origin + Vector2(grid.x, y * cell_px), Color(1, 0.95, 0.8, 0.28), 1.0)
 	if sim == null:
 		return
 	if not fighting and selected_id >= 0:
-		for cell: int in cell_buttons:
+		for cell: int in range(PLAYER_FIRST_CELL, COLS * ROWS):
 			_overlay.draw_rect(Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-3), Color(UiTheme.GOLD, 0.7), false, 1.5)
+	if range_id >= 0:
+		_draw_range(sim.units[range_id])
 	if sim.stage.goal != "hold":
 		return
 	for i: int in sim.stakes.size():
 		_draw_stake(i, sim.stakes[i])
+
+
+func _draw_range(unit: DogUnit) -> void:
+	var colour := UiTheme.FOE if unit.is_foe else Color.WHITE
+	var here := cell_vector(unit.cell)
+	for cell: int in COLS * ROWS:
+		var d := cell_vector(cell) - here
+		var steps := int(absf(d.x) + absf(d.y))
+		if steps >= 1 and steps <= unit.range:
+			var rect := Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-5)
+			_overlay.draw_rect(rect, Color(colour, 0.30))
+			_overlay.draw_rect(rect, colour, false, 2.0)
 
 
 ## Cọc: tròn là đàn mình, tam giác là quái, vuông rỗng là chưa ai giữ.

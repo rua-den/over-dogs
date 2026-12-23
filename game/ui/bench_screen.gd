@@ -6,6 +6,7 @@ signal closed
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const BattleScreen := preload("res://ui/battle_screen.gd")
+const SpriteDb := preload("res://ui/sprite_db.gd")
 const FrameStats := preload("res://ui/frame_stats.gd")
 var report_path: String = "user://frame_report.txt"
 const DURATIONS_MIN: Array[int] = [1, 10]
@@ -25,9 +26,12 @@ var _last_usec: int = 0
 var _result_usec: int = 0
 var _shown_second: int = -1
 var _memory_start: int = 0
-var _stages: Array[Dictionary] = []
 var _stage_index: int = 0
 var _timer_label: Label
+## Trận nào, giây thứ mấy có khung tệ nhất.
+var _fight_start_usec: int = 0
+var _worst_fight: int = 0
+var _worst_at_usec: int = 0
 var _margin: MarginContainer
 var _result_host: Control
 
@@ -73,7 +77,6 @@ func _show_menu() -> void:
 
 func start(seconds: float) -> void:
 	_clear()
-	_stages = StageCatalog.all()
 	_stage_index = 0
 	fights = 0
 	stats = FrameStats.new()
@@ -81,6 +84,7 @@ func start(seconds: float) -> void:
 	_last_usec = 0
 	_result_usec = 0
 	_shown_second = -1
+	_preload_all()
 	_memory_start = OS.get_static_memory_usage()
 	DisplayServer.screen_set_keep_on(true)
 
@@ -120,16 +124,38 @@ func start(seconds: float) -> void:
 	running = true
 
 
+## Nạp hết hình trước khi bắt đầu tính giờ.
+func _preload_all() -> void:
+	for dog: Dictionary in GameData.dogs():
+		SpriteDb.get_art(String(dog.art))
+	for foe: Dictionary in GameData.data().foes.foes:
+		SpriteDb.get_art(String(foe.art))
+
+
 func _next_fight() -> void:
 	if battle != null:
 		_margin.remove_child(battle)
 		battle.queue_free()
 	battle = BattleScreen.new()
 	_margin.add_child(battle)
-	var formation: Array[int] = BattleSim.STANDARD.duplicate()
-	battle.build(_stages[_stage_index % _stages.size()], formation, 4, _result_host)
+	var n := _stage_index % GameData.stage_count() + 1
+	battle.build(Progression.stage_for_battle(n), [] as Array[int], squad_for(_stage_index), Progression.foe_pm(n),
+			4, _result_host)
 	_stage_index += 1
 	battle.start()
+	_fight_start_usec = Time.get_ticks_usec()
+
+
+## Đội xoay vòng qua cả 12 cún, cấp 20, để mọi chiêu và hiệu ứng đều được đo.
+static func squad_for(index: int) -> Array[Dictionary]:
+	var team: Array = []
+	for i: int in 5:
+		team.append(GameData.DOG_IDS[(index * 5 + i) % GameData.DOG_IDS.size()])
+	var slots := {"collar": 5, "vest": 5, "band": 5, "paws": 5}
+	var squad: Array[Dictionary] = []
+	for id: String in team:
+		squad.append(Progression.build_unit(id, {"level": 20, "star": 2, "gear": {}}, slots, team))
+	return squad
 
 
 func _process(_delta: float) -> void:
@@ -137,6 +163,9 @@ func _process(_delta: float) -> void:
 		return
 	var now := Time.get_ticks_usec()
 	if _last_usec > 0:
+		if now - _last_usec > stats.worst_usec:
+			_worst_fight = _stage_index
+			_worst_at_usec = now - _fight_start_usec
 		stats.add(now - _last_usec)
 	_last_usec = now
 	if battle.mode == BattleScreen.Mode.RESULT:
@@ -194,6 +223,7 @@ func _make_report() -> String:
 		"Trung vị: %.1f ms" % (stats.percentile_usec(50) / 1000.0),
 		"p95: %.1f ms" % (stats.percentile_usec(95) / 1000.0),
 		"Khung tệ nhất: %.1f ms" % (stats.worst_usec / 1000.0),
+		"Khung tệ nhất ở trận %d, %.2f giây sau khi trận mở" % [_worst_fight, _worst_at_usec / 1000000.0],
 		"Số trận đánh xong: %d" % fights,
 		"Bộ nhớ tĩnh đầu: %.1f MB" % (_memory_start / 1048576.0),
 		"Bộ nhớ tĩnh cuối: %.1f MB" % (OS.get_static_memory_usage() / 1048576.0),
