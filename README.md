@@ -28,6 +28,7 @@ Dự án chuyển sang Godot 4.8. Thư mục `game/` là khung kỹ thuật đ�
 - Mở `game/project.godot` bằng Godot 4.8.
 - Chạy kiểm tra: `game/tests/run_all.sh`. Đặt biến `GODOT` trỏ tới tệp chạy Godot nếu cần.
 - Bản HTML ở trên giữ làm tham chiếu.
+- [Bản đồ thiết kế](prototypes/game-map/index.html): 52 màn hình, đường đi giữa các màn, phần còn thiếu và công nghệ. Mở qua máy chủ tĩnh ở mục trên. Đây là đề xuất, chưa phải hình đã duyệt.
 
 ## Định hướng
 

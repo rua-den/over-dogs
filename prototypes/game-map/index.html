@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OverDogs · Bản đồ toàn game</title>
+<link rel="stylesheet" href="../p0a5-04/ui/type.css">
+<link rel="stylesheet" href="screens.css">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header class="bar">
+  <button class="tool only-small" id="toggleLayers" aria-expanded="false">Danh sách màn</button>
+  <strong class="file">OverDogs · Bản đồ toàn game</strong>
+  <div class="toggles" role="group" aria-label="Lớp hiển thị">
+    <button class="tool" id="tCore" aria-pressed="true"><i class="sw core"></i>Core loop</button>
+    <button class="tool" id="tFlow" aria-pressed="true"><i class="sw flow"></i>Đường đi</button>
+    <button class="tool" id="tGap" aria-pressed="true"><i class="sw gap"></i>Chỗ thiếu</button>
+  </div>
+  <div class="zoom" role="group" aria-label="Thu phóng">
+    <button class="tool" id="zOut" aria-label="Thu nhỏ">−</button>
+    <button class="tool num" id="zFit" title="Xem toàn bộ (phím 0)">100%</button>
+    <button class="tool" id="zIn" aria-label="Phóng to">+</button>
+  </div>
+  <button class="tool play" id="play">▶ Bấm thử</button>
+</header>
+<main class="app">
+  <nav class="layers" id="layers" aria-label="Danh sách màn"></nav>
+  <div class="canvas" id="canvas" tabindex="0" aria-label="Canvas. Kéo để di chuyển, Ctrl và lăn chuột để phóng to.">
+    <div class="world" id="world">
+      <div id="sections"></div>
+      <div id="frames"></div>
+      <svg id="edges" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <aside class="inspect" id="inspect" aria-live="polite"></aside>
+</main>
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Bấm thử" hidden>
+  <div class="pbar"><button class="tool" id="pBack">← Lùi</button><span id="pName"></span><button class="tool" id="pClose">Đóng</button></div>
+  <div class="pstage"><div id="pHost"></div></div>
+</div>
+<script src="screens.js"></script>
+<script src="screens-later.js"></script>
+<script src="screens-unique.js"></script>
+<script src="boards.js"></script>
+<script src="boards-build.js"></script>
+<script src="board.js"></script>
+</body>
+</html>
