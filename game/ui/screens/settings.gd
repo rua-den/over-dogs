@@ -5,6 +5,9 @@ var sound_button: Button
 var speed_buttons: Dictionary = {}
 var erase_button: Button
 var bench_button: Button
+var log_button: Button
+var clear_log_button: Button
+var new_player_button: Button
 
 
 func build() -> void:
@@ -34,6 +37,8 @@ func build() -> void:
 	if app.bench_enabled:
 		bench_button = button("Đo máy (bản debug)", app.open_bench)
 		body.add_child(bench_button)
+	if app.playtest_enabled:
+		_playtest()
 	var danger := card(body, UiTheme.FOE)
 	danger.add_child(wrapped("Xóa bản lưu thì mất cả đàn và tiến trình. Ảnh đã chụp vẫn còn.", 14, UiTheme.MUTED))
 	erase_button = button("Xóa bản lưu", _ask)
@@ -41,8 +46,39 @@ func build() -> void:
 	_refresh()
 
 
+## Chỉ bản debug: nhật ký chơi thử và đổi người chơi.
+func _playtest() -> void:
+	var box := card(body)
+	box.add_child(wrapped("Bản thử ghi thao tác trong game (màn, thắng thua, nâng cấp) vào playtest/log.csv trên máy này. "
+			+ "Không gửi đi, không ghi tên.", 14, UiTheme.MUTED))
+	log_button = button("", func() -> void:
+		app.play_log.set_enabled(not app.play_log.enabled())
+		_refresh())
+	box.add_child(log_button)
+	clear_log_button = button("Xóa nhật ký", func() -> void:
+		app.play_log.clear()
+		app.show_toast("Đã xóa nhật ký."))
+	box.add_child(clear_log_button)
+	new_player_button = button("Người chơi mới", _ask_new_player)
+	box.add_child(new_player_button)
+
+
+func _ask_new_player() -> void:
+	app.popup("Người chơi mới?", [wrapped("Bản lưu đang chơi được cất riêng, game bắt đầu lại từ đầu.", 15,
+			UiTheme.INK, false, true)],
+			[["Thôi", func() -> void: pass, true], ["Đổi người", _ask_new_player_again]])
+
+
+func _ask_new_player_again() -> void:
+	app.popup("Đưa máy cho người khác?", [wrapped("Người đang chơi sẽ không thấy đàn của mình nữa.", 15,
+			UiTheme.HP_LOW, true, true)],
+			[["Chưa", func() -> void: pass, true], ["Bắt đầu mới", app.new_player]])
+
+
 func _refresh() -> void:
 	sound_button.text = "Âm thanh: %s" % ("Bật" if player.state.sound else "Tắt")
+	if log_button != null:
+		log_button.text = "Ghi nhật ký: %s" % ("Bật" if app.play_log.enabled() else "Tắt")
 	for value: int in speed_buttons:
 		UiTheme.set_gold(speed_buttons[value], value == int(app.state.speed))
 

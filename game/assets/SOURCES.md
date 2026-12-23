@@ -64,3 +64,4 @@ Chép nguyên byte từ kho, không vẽ lại và không sửa. Trạng thái t
 | bg/map-1.webp, bg/map-2.webp | prototypes/p0a5-04/art/generated-yard/ngo-tre.webp, bo-muong.webp | od-ground-ngo-tre, od-ground-bo-muong; nền bản đồ, không ghi duyệt sản xuất |
 | audio/battle.ogg | prototypes/p0a5-04/presentation/audio/battle.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
 | bg/ground-ngo-tre.webp, ground-bo-muong.webp, ground-ben-nuoc.webp, ground-dau-lang.webp | prototypes/p0a5-04/art/generated-yard/<cùng tên, không có "ground-"> | od-ground-*, nền trận; không ghi duyệt sản xuất |
+| gear/icon/leather-vest.svg, rain-coat.svg | SVG viết tay trong repo | Biểu tượng Áo da, Áo mưa; tranh tạm, chưa duyệt. Chưa có lớp đồ trên cún |

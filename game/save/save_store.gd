@@ -209,6 +209,38 @@ func erase() -> Error:
 	return OK
 
 
+## Cất nguyên bản lưu hiện tại vào thư mục player-N để người kế tiếp chơi từ đầu.
+## Sổ mua hàng và ảnh không đụng tới. Một tệp dời không được thì trả mọi thứ về chỗ cũ.
+func archive() -> Error:
+	load_state()
+	if last_load_status == "blocked":
+		return ERR_BUSY
+	if last_load_status == "newer":
+		return ERR_UNAVAILABLE
+	var names: Array[String] = []
+	for file_name: String in DirAccess.get_files_at(_directory):
+		if file_name.begins_with("save."):
+			names.append(file_name)
+	if not names.is_empty():
+		var number := 1
+		while DirAccess.dir_exists_absolute(_path("player-%d" % number)):
+			number += 1
+		var folder := _path("player-%d" % number)
+		var error := DirAccess.make_dir_absolute(folder)
+		if error != OK:
+			return error
+		for index: int in names.size():
+			error = DirAccess.rename_absolute(_path(names[index]), folder.path_join(names[index]))
+			if error != OK:
+				for back: int in index:
+					DirAccess.rename_absolute(folder.path_join(names[back]), _path(names[back]))
+				return error
+	last_load_status = "new"
+	last_revision = 0
+	_known.clear()
+	return OK
+
+
 func _path(file_name: String) -> String:
 	return _directory.path_join(file_name)
 

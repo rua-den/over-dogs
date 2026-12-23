@@ -164,6 +164,9 @@ func portrait(art: String, side: float) -> TextureRect:
 
 func gear_icon(item: String, side: float) -> Control:
 	var path := "res://assets/gear/icon/%s.webp" % item
+	# Món chưa có tranh webp dùng hình SVG tạm.
+	if not ResourceLoader.exists(path):
+		path = "res://assets/gear/icon/%s.svg" % item
 	if item != "" and ResourceLoader.exists(path):
 		var node := TextureRect.new()
 		node.texture = load(path)

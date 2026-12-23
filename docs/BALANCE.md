@@ -79,18 +79,29 @@ Người chơi bình thường: nhận quà ngày đầu, lên cấp và mặc �
 
 Mẹo màn 6 ("đổi chỗ trước, chưa cần nâng cấp") đúng với số này. Ở cấp 1 không cách nào trong 60 cách thắng, nhưng người chơi không tới đó ở cấp 1. `tests/test_balance_stages.gd` giữ tính chất của màn 1 và 6, kể cả khi có món ăn. Mây cho mượn ở màn 5 đã được tính.
 
-Màn 10–20 phần lớn thua ở thế mặc định với người chỉ đi thẳng, còn 14–33 cách một nước để thắng. Màn 10 và 20 khi thấp 2 cấp gần như không có: cần nâng cấp.
+Màn 10–20 phần lớn thua ở thế mặc định với người chỉ đi thẳng. Màn 10 và 20 khi thấp 2 cấp gần như không có: cần nâng cấp.
+
+Màn 16–19 mỗi màn hỏi người chơi một điều mới (đo với đội đang có: Vàng, Mực, Milo, Bắp, Lạp Xưởng, Bánh Bao; chưa tính Mây). Thế mặc định đều thua.
+
+| Màn | Điều phải quyết | Nước thắng | Đội thắng được (trong 6) |
+|---|---|---|---|
+| 16 Vách vỏ | ai vòng ra sau vách bọ để bắt quạ | 15/60 | 5 |
+| 17 Hai cọc bị chiếm (giữ cọc) | cún nào về cọc nào | 15/60 | 6 |
+| 18 Hai gốc đa | tách đội trước hai cú quét | 16/60 | 4 |
+| 19 Cóc Tía ló đầu | tập né cú đánh lan trước màn 20 | 11/60 | 6 |
+
+"Đội thắng được" nghĩa là thắng ở thế mặc định hoặc sau một nước. `tests/test_balance_stages.gd` giữ: thế mặc định thua, ít nhất 8/60 nước thắng, ít nhất 3 đội thắng được. Sáu đội này chỉ khác nhau một con.
 
 ### Nhịp (8 người chơi mô phỏng mỗi mức)
 
 | Trận/ngày | d1 | d3 | d7 | d14 | d21 | Xong | Kẹt lâu nhất |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 9 | 21 | 33 | 47 | 57 | ngày 24 | 2 ngày |
-| 20 | 13 | 21 | 34 | 49 | 59 | ngày 22 | 2 ngày |
-| 40 | 20 | 24 | 35 | 49 | 59 | ngày 22 | 2 ngày |
+| 10 | 9 | 21 | 33 | 49 | 58 | ngày 23 | 2 ngày |
+| 20 | 13 | 22 | 37 | 49 | 60 | ngày 22 | 2 ngày |
+| 40 | 20 | 25 | 37 | 53 | 60 | ngày 21 | 3 ngày (màn 50) |
 | Thiết kế (20 trận) | 14 | 24 | 39 | 51 | | khoảng 25 | |
 
-Không ai kẹt cứng, trống lâu nhất 2 ngày. Nâng tối đa mạnh hơn màn 60 1,48 lần (thiết kế 1,35). **Lệch:** xong sớm khoảng 3 ngày, còn d7 tới màn 34 thay vì 39.
+Không ai kẹt cứng. Kẹt lâu nhất 2 ngày, riêng mức 40 trận có 3 ngày ở trùm màn 50 (đoạn ước lượng). Nâng tối đa mạnh hơn màn 60 1,52 lần (thiết kế 1,35). **Lệch:** xong sớm khoảng 3 ngày, d7 tới màn 37 so với 39.
 
 Nguyên nhân chỗ kẹt ở d7 trước đây (mọi mức đều dừng ở màn 29): trùm mỗi 10 màn mạnh thêm 10% thành một bậc cửa, mất 3–5 ngày mới đủ sức, chơi nhiều trận cũng không nhanh hơn vì sức mạnh đến từ quà ngày và màn mới. Đã hạ còn 4%. Màn 21–60 chưa có dữ liệu nên đoạn này là ước lượng; khi soạn màn thật, độ khó trùm chỉnh bằng `tune_pm`.
 
@@ -119,13 +130,13 @@ Nguyên nhân chỗ kẹt ở d7 trước đây (mọi mức đều dừng ở m
 
 ### `campaign.json` • `tune_pm`
 
-Đội quái giữ nguyên.
+Đội quái giữ nguyên, trừ màn 16–19 (màn 17 chuyển thành giữ cọc).
 
 | Màn | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `tune_pm` | 1200 | 2000 | 1700 | 2600 | 1350 | 1625 | 1800 | 1800 | 1600 | 1800 |
 | **Màn** | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
-| `tune_pm` | 2150 | 1550 | 1750 | 1850 | 1350 | 1300 | 1700 | 1550 | 1200 | 1300 |
+| `tune_pm` | 2150 | 1550 | 1750 | 1850 | 1350 | 1765 | 1575 | 1525 | 1575 | 1300 |
 
 `tune_pm` chênh nhau nhiều vì mỗi đội quái mạnh yếu rất khác nhau ở cùng hệ số.
 

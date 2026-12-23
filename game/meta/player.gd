@@ -37,6 +37,9 @@ const REASONS := {
 	"clock": "Giờ máy không hợp lệ.",
 }
 
+## Người chơi vừa làm một việc (chỉ mã và số), cho nhật ký chơi thử.
+signal acted(kind: String, detail: Dictionary)
+
 var state: Dictionary
 ## Trả ngày theo máy, dạng "YYYY-MM-DD".
 var _today: Callable
@@ -192,6 +195,7 @@ func choose_meal(id: String) -> Dictionary:
 	if not MEALS.has(id):
 		return _no("unknown")
 	state.meal = {"id": id, "left": MEAL_FIGHTS}
+	acted.emit("meal", {"meal": id})
 	return _yes()
 
 
@@ -242,6 +246,7 @@ func level_up(dog_id: String, target: int = 0) -> Dictionary:
 	for step: int in range(level, goal):
 		state.rice -= Progression.level_cost(step)
 	state.dogs[dog_id].level = goal
+	acted.emit("level_up", {"dog": dog_id, "level": goal})
 	return _yes()
 
 
@@ -260,6 +265,7 @@ func star_up(dog_id: String) -> Dictionary:
 	else:
 		state.shards[dog_id] = have - cost
 	state.dogs[dog_id].star = star + 1
+	acted.emit("star_up", {"dog": dog_id, "star": star + 1})
 	return _yes()
 
 
@@ -275,6 +281,7 @@ func slot_up(slot: String) -> Dictionary:
 		return _no("stone")
 	state.stone -= cost
 	state.slots[slot] = level + 1
+	acted.emit("slot_up", {"slot": slot, "level": level + 1})
 	return _yes()
 
 
@@ -300,6 +307,7 @@ func equip(dog_id: String, slot: String, item: String, tier: int = 0) -> Diction
 		if state.bag[key] == 0:
 			state.bag.erase(key)
 		gear[slot] = {"item": item, "tier": tier}
+	acted.emit("gear", {"dog": dog_id, "slot": slot, "item": item if item != "" else "none", "tier": tier})
 	return _yes()
 
 
@@ -313,6 +321,7 @@ func set_team(ids: Array) -> Dictionary:
 			return _no("team")
 		team.append(id)
 	state.team = team
+	acted.emit("team", {"team": team})
 	return _yes()
 
 

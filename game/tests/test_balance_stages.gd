@@ -1,5 +1,5 @@
 extends SceneTree
-## Giữ tính chất của màn 1 và màn 6 (tools/balance/early.gd dựng người chơi bình thường).
+## Giữ tính chất của màn 1, màn 6 và màn 16-19 (tools/balance/early.gd dựng người chơi bình thường).
 
 const Early := preload("res://tools/balance/early.gd")
 
@@ -27,6 +27,33 @@ func _init() -> void:
 			if meal == "":
 				var wins := Early.singles(6, squad)
 				_check(wins >= 8, "màn 6 có %d/60 nước thắng ở cấp %d" % [wins, delta])
+	# Màn 16-19: người chơi bình thường để thế mặc định thì thua, ít nhất 8 trong 60 nước đi thắng,
+	# và ít nhất 3 trong các đội lập được từ cún đang có thắng được (mặc định hoặc một nước).
+	for n: int in [16, 17, 18, 19]:
+		var player := Early.arrival(n)
+		var squad := player.squad_for_stage(n)
+		_check(Early.fight(n, squad, Early.DEFAULT)[0] == 0, "màn %d thế mặc định phải thua" % n)
+		var wins := Early.singles(n, squad)
+		_check(wins >= 8, "màn %d có %d/60 nước thắng" % [n, wins])
+		var owned: Array = player.state.dogs.keys()
+		var winning: Array = []
+		for team: Array in _teams(owned, 0, []):
+			player.state.team = team
+			var other := player.squad_for_stage(n)
+			if Early.fight(n, other, Early.DEFAULT)[0] == 1 or Early.singles(n, other) > 0:
+				winning.append(team)
+		print("màn %d: %d/60 nước, %d đội thắng được: %s" % [n, wins, winning.size(), winning])
+		_check(winning.size() >= 3, "màn %d chỉ có %d đội thắng được" % [n, winning.size()])
 	if _failures == 0:
 		print("PASS test_balance_stages")
 	quit(1 if _failures else 0)
+
+
+## Mọi đội 5 con lập được từ danh sách cún.
+func _teams(owned: Array, from: int, picked: Array) -> Array:
+	if picked.size() == 5:
+		return [picked]
+	var out: Array = []
+	for i in range(from, owned.size()):
+		out.append_array(_teams(owned, i + 1, picked + [owned[i]]))
+	return out

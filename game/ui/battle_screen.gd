@@ -6,6 +6,7 @@ signal left
 signal formation_changed(formation: Array[int])
 signal speed_changed(speed: int)
 signal fight_finished(result: Dictionary)
+signal fight_started
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const Board := preload("res://ui/board.gd")
@@ -306,6 +307,7 @@ func start() -> void:
 	_text_label.text = "Cún tự đánh khi thanh vàng đầy."
 	_update_status()
 	_intro_left = INTRO_MS
+	fight_started.emit()
 	for token: Board.UnitToken in board.tokens:
 		if token.is_boss():
 			_intro_left = BOSS_INTRO_MS

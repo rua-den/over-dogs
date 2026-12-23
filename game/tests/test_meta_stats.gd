@@ -32,7 +32,7 @@ func _data() -> void:
 	_check(GameData.gear().items.size() == 12, "12 món")
 	for n: int in range(1, 21):
 		var stage := GameData.stage(n)
-		var want := "hold" if n in [4, 8, 14] else "eliminate"
+		var want := "hold" if n in [4, 8, 14, 17] else "eliminate"
 		_check(stage.goal == want, "màn %d: mục tiêu" % n)
 		_check(stage.chapter == (1 if n <= 10 else 2), "màn %d: chương" % n)
 	for dog: Dictionary in GameData.dogs():

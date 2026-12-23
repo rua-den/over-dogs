@@ -5,6 +5,7 @@ const UiTheme := preload("res://ui/ui_theme.gd")
 const BattleScreen := preload("res://ui/battle_screen.gd")
 const BenchScreen := preload("res://ui/bench_screen.gd")
 const LossHint := preload("res://meta/loss_hint.gd")
+const PlayLog := preload("res://meta/play_log.gd")
 ## Mỗi khung dành tối đa chừng này cho việc tìm gợi ý.
 const HINT_SLICE := 6000
 const STRIP := 56
@@ -44,6 +45,14 @@ var overlay: Control
 ## "Đo máy" chỉ có ở bản debug.
 var bench_enabled: bool = OS.is_debug_build()
 var toast: Label
+## Công cụ cho buổi chơi thử (nhật ký, "Người chơi mới") chỉ có ở bản debug.
+var playtest_enabled: bool = OS.is_debug_build()
+## Trống thì theo chỗ lưu: user://playtest, hoặc thư mục con khi kiểm tra.
+var playtest_directory: String = ""
+var play_log: PlayLog
+## Số lần đổi chỗ trước khi bấm bắt đầu.
+var _moves: int = 0
+var _quit_logged: bool = false
 ## "" đã lưu; "failed" ghi lỗi, thử lại được; "conflict" cửa sổ khác đã ghi.
 var unsaved: String = ""
 var save_button: Button
@@ -101,6 +110,11 @@ func _ready() -> void:
 	add_child(save_button)
 	resized.connect(_fit_column)
 	_fit_column()
+	if playtest_directory == "":
+		playtest_directory = "user://playtest" if save_directory == "user://save" \
+				else save_directory.path_join("playtest")
+	play_log = PlayLog.new(playtest_directory, playtest_enabled)
+	play_log.begin()
 	store = SaveStore.new(save_directory)
 	store.blocked_file = blocked_at_start
 	_load()
@@ -110,6 +124,7 @@ func _ready() -> void:
 func _load() -> void:
 	state = store.load_state()
 	player = Player.new(state.player, today)
+	player.acted.connect(func(kind: String, detail: Dictionary) -> void: play_log.event(kind, detail))
 	_set_unsaved("")
 	var played: int = player.state.played
 	# Màn đã qua ở bản cũ: nhận một lần duy nhất.
@@ -276,6 +291,7 @@ func _clear_screen() -> void:
 func go(name: String, args: Dictionary = {}) -> void:
 	_clear_screen()
 	screen_name = name
+	play_log.event("screen", {"name": name})
 	screen = SCREENS[name].new()
 	_host.add_child(screen)
 	screen.setup(self, args)
@@ -315,6 +331,11 @@ func open_stage(n: int) -> void:
 	battle.build(Progression.stage_for_battle(n), formation, squad, Progression.foe_pm(n), int(state.speed), self)
 	battle.left.connect(_leave_battle.bind(n))
 	battle.formation_changed.connect(_on_formation)
+	_moves = 0
+	battle.formation_changed.connect(func(_cells: Array[int]) -> void: _moves += 1)
+	battle.fight_started.connect(func() -> void:
+		play_log.event("stage_start", _fight_detail(n))
+		_moves = 0)
 	battle.speed_changed.connect(func(value: int) -> void: state.speed = value)
 	battle.fight_finished.connect(_on_fight_finished.bind(n))
 
@@ -331,6 +352,7 @@ func _on_formation(cells: Array[int]) -> void:
 
 func _on_fight_finished(result: Dictionary, n: int) -> void:
 	state.battles = int(state.battles) + 1
+	play_log.event("win" if result.outcome == "won" else "loss", _fight_detail(n))
 	player.meal_fought()
 	if result.outcome == "won" or n != _lost_stage:
 		_losses = 0
@@ -377,17 +399,38 @@ func _run_hint() -> void:
 		_hint_shown = true
 		if hint.result.is_empty():
 			return
+		play_log.event("hint_shown", {"stage": _lost_stage, "kind": "move" if hint.result.has("cells") else "level"})
 		battle.result_panel.show_hint(hint.result.text, "Đổi giúp" if hint.result.has("cells") else "Tới chỗ nâng")
 		battle.result_panel.hint_pressed.connect(_apply_hint.bind(hint.result))
 
 
 func _apply_hint(found: Dictionary) -> void:
+	play_log.event("hint_used", {"stage": _lost_stage, "kind": "move" if found.has("cells") else "level"})
 	if found.has("dog"):
 		go("dog", {"dog": found.dog})
 		return
 	battle.formation.assign(found.cells)
 	battle.formation_changed.emit(battle.formation)
 	battle.enter_setup()
+
+
+func _fight_detail(n: int) -> Dictionary:
+	return {"stage": n, "speed": battle.speed, "team": player.team_for_stage(n), "moves": _moves}
+
+
+## Người kế tiếp chơi từ đầu; bản lưu đang có được cất vào thư mục đánh số.
+func new_player() -> void:
+	if not playtest_enabled:
+		return
+	if save_now() != OK or store.archive() != OK:
+		show_toast("Chưa cất được bản lưu cũ, chưa đổi người chơi.")
+		return
+	_pending.clear()
+	_losses = 0
+	play_log.event("new_player")
+	_load()
+	play_log.begin()
+	start()
 
 
 func _leave_battle(n: int) -> void:
@@ -526,6 +569,9 @@ func go_back() -> void:
 ## Lưu, dừng mọi bộ phát, chờ máy âm thanh buông playback rồi mới thoát.
 func quit_game() -> void:
 	save_now()
+	if not _quit_logged:
+		_quit_logged = true
+		play_log.event("quit")
 	for node: Node in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
 		node.stop()
 		node.stream = null
