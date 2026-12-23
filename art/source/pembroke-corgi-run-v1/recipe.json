@@ -1,0 +1,20 @@
+{
+  "referenceCommit": "f1cd96a1f4d4a723277a6d2313f3330ed56ae3b0",
+  "reference": "prototypes/p0a5-04/art/roster-v003/atlas/lab/pembroke-corgi.png",
+  "referenceSha256": "015c7e649e26ddb1955af334763a13390ced4b66a3892e58c790714887e9de40",
+  "source": "master.webp",
+  "sourceSha256": "2616134ac39fc7d3ac0f9422652c7659cbdbe2291ffe1d2a581819c246bb73ba",
+  "originalPngSha256": "25b2c3d8c6f9695f079f862646fddc7dbbb5fd64642745993c65430ac8034a78",
+  "tool": "OpenAI ImageGen",
+  "canvas": [
+    1254,
+    1254
+  ],
+  "prompt": "Animate the attached individual dog, adult red white PEMBROKE corgi, tiny white tail nub, no long tail, distinctive centered white blaze, white chest, fox ears, red back, stocky long shape and short legs, no collar, no merle coat, in a clean four-direction RUNNING sprite atlas for Over Dogs. Preserve exactly this dog's colors, coat markings and silhouette. Professional hand-authored game art, warm crisp dark contours, small number of clean readable pixel-like color shapes. Square canvas with exactly 4 rows × 4 columns of isolated full-body sprites with transparent margins. In every cell of ROW 1 show front view running directly TOWARD viewer; ROW 2 all LEFT profiles nose left; ROW 3 all RIGHT profiles nose right; ROW 4 all BACK views running AWAY, no eyes or muzzle visible. Every column is a distinctly new running pose: first suspension/reach with forelegs forward and hind legs extending back; second front-paw contact bearing weight while body compresses and hips swing forward; third all legs tucked, paws gathered beneath belly; fourth hind legs pushing back, front paws curled upward. Make the foot positions unmistakably different even seen from front or back. Show four legs, keep body proportions same; no mirroring, no extra limbs or tail. Neutral warm lighting aimed from upper left across all rows. Draw each animal completely within its own 4×4 cell, generous empty gutters, similar scale across cells, no clipping. No text, no grid, no emblems/buttons, shadows, background, equipment or collar. Must read at 44px. Use the source as identity reference, not the two poses to repeat. Transparent background.",
+  "liftPx": [
+    3,
+    0,
+    5,
+    0
+  ]
+}
