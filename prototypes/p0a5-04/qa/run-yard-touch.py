@@ -47,7 +47,7 @@ OBSERVE = """()=>{
     const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
     const raw=[(e.clientX-r.left)*100/r.width,(e.clientY-r.top)*100/r.height];
     const x=clamp(raw[0],14,86),y=clamp(raw[1],32,82);
-    const nearest=[...z.querySelectorAll('.pet:is([data-atlas],[data-vang-run=ready])')].map(p=>[p.dataset.a,Math.hypot(parseFloat(p.style.left)-x,(parseFloat(p.style.top)-y)*ratio)]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(v=>v[0]);
+    const nearest=[...z.querySelectorAll('.pet:is([data-atlas],[data-authored-run])')].map(p=>[p.dataset.a,Math.hypot(parseFloat(p.style.left)-x,(parseFloat(p.style.top)-y)*ratio)]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(v=>v[0]);
     window.yardClicks.push({raw,normalized:[x,y],nearest});
   },true);
   window.addEventListener('click',e=>{

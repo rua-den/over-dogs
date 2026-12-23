@@ -1,5 +1,7 @@
 # OVERDOGS • Kế hoạch thiết kế v0.6
 
+[Sổ triển khai v1: scope, asset, người phụ trách và nghiệm thu](ROADMAP_WORKPACK_V1.md) · [Matrice test và bàn giao](WAVE2_ACCEPTANCE.md).
+
 21/12/2026 · Bản rà soát dựa trên 48/48 câu trả lời · Chờ duyệt các giả thuyết chơi thử
 
 ## Điều chỉnh đã chốt · Các cún không đánh đồng loại

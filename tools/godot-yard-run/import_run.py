@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
 
@@ -87,6 +88,9 @@ def main():
     # This marker is shipped only with the explicit Vàng-in-yard release.
     # Merely adding a candidate PNG/JSON must not promote it to the stock set.
     live_authored={"vang-battle"} if (base/"vang-battle.js").is_file() else set()
+    catalog=runpy.run_path(str(repo/"tools/yard-runs/catalog.py"))
+    approved,_=catalog["compile_clips"](repo)
+    live_authored.update(approved)
     for ident in sorted(live_authored|set(args.review)):
         clip=read(base/(ident+".json"))
         require(clip["version"]==1 and clip["id"]==ident and clip["asset"]["file"]==ident+".png",
@@ -106,7 +110,7 @@ def main():
     (out/"project.godot").write_text(
         'config_version=5\n[application]\nconfig/name="Over Dogs Yard Run Atlas Preview"\n'
         'run/main_scene="res://preview.tscn"\n[display]\nwindow/size/viewport_width=680\n'
-        'window/size/viewport_height=490\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n'
+        f'window/size/viewport_height={max(490,len(entries)*52+52)}\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n'
         'environment/defaults/default_clear_color=Color(0.085, 0.20, 0.15, 1)\n',encoding="utf-8")
     (out/"preview.tscn").write_text('[gd_scene format=3]\n\n[node name="Imports" type="Node2D"]\n',encoding="utf-8")
     shutil.copyfile(Path(__file__).with_name("verify_run.gd"),out/"verify_run.gd")

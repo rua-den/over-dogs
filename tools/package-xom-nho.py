@@ -26,6 +26,10 @@ vang=runpy.run_path(str(root/'tools/export-vang-run-catalog.py'))
 if (root/vang['BROWSER']).read_text()!=vang['build_vang_catalog'](root):
     raise SystemExit('Regenerate stale Vàng Run browser metadata.')
 files += [vang['SHEET'],vang['BROWSER']]
+yard_runs=runpy.run_path(str(root/'tools/yard-runs/catalog.py'))
+data,sheets=yard_runs['export'](root)
+if data!=(root/yard_runs['BROWSER']).read_text():raise SystemExit('Regenerate the authored yard Run catalog.')
+files += [yard_runs['BROWSER'],*sheets]
 files += [play/'compare'/name for name in ('index.html','compare.css','compare.js')]
 # Export only handoff-approved public battle sheets named in the shared Godot/browser catalog.
 battle_catalog=json.loads((root/play/'battle/idle-catalog.json').read_text())
