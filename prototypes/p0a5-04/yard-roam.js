@@ -229,10 +229,22 @@
     }
   }
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
-  function schedule(){if(yard&&(yard.demo||yard.ball?.roll||yard.ps.some(p=>p.clip||p.vangRun&&!p.ballOnly))&&!yard.paused&&!pref.matches&&!document.hidden&&!raf)raf=requestAnimationFrame(advance)}
+  // A compositor frame can see a new motion preference before its change event
+  // is delivered. Never leave a bare moving pose on screen when suspending RAF.
+  function park(s){
+    if(s.ball?.roll)settleWithoutMotion(s);
+    for(const p of s.ps){if(p.chasing)aim(p);p.running=false;p.speed=0}
+    refresh(s);
+  }
+  function schedule(){
+    if(!yard)return;
+    if(pref.matches){park(yard);return}
+    if((yard.demo||yard.ball?.roll||yard.ps.some(p=>p.clip||p.vangRun&&!p.ballOnly))&&!yard.paused&&!document.hidden&&!raf)raf=requestAnimationFrame(advance);
+  }
   function advance(ts){
     raf=0;
-    if(!yard||yard.paused||!yard.zone.isConnected||document.hidden||pref.matches)return;
+    if(!yard||yard.paused||!yard.zone.isConnected||document.hidden)return;
+    if(pref.matches){last=0;park(yard);return}
     const dt=last?clamp((ts-last)/1000,0,.06):0;last=ts;
     if(yard.demo){if(dt)tickRoute(yard,dt)}else tickHome(yard,dt);
     refresh(yard);schedule();
@@ -263,11 +275,6 @@
   function sync(){
     stop();
     if(yard){
-      if(pref.matches){
-        if(yard.ball?.roll)settleWithoutMotion(yard);
-        for(const p of yard.ps){if(p.chasing)aim(p);p.running=false;p.speed=0}
-        refresh(yard);
-      }
       if(yard.pace)yard.pace.disabled=pref.matches;
       if(yard.pause)yard.pause.disabled=pref.matches;
       if(yard.reduced)yard.reduced.hidden=!pref.matches;
