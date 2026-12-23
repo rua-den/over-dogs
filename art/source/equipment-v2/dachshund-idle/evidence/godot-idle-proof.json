@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "banks": 11,
+    "excluded_contexts": 6,
+    "facing_playbacks": 4,
+    "missing_layer_fallback": 1,
+    "native_regions": 88,
+    "preview_controls": 4,
+    "rgba_composites": 112
+  },
+  "comparison": "Straight-alpha CPU composite from live Godot node AtlasTextures vs independent Pillow RGBA; not a GPU screenshot.",
+  "godot": "4.8-stable (official)",
+  "issues": [],
+  "max_channel_drift": 1,
+  "source_manifest_sha256": "59f179b74b584659478939fc82b6f24346f0f2785249190aa6371a518a63c150",
+  "scope": "Exact adult Dachshund isolated Godot 4.8 wardrobe; native frame 0 \u2192 authored frame 1 \u2192 wrap frame 0 on all four headings. Not the browser runtime or GPU gameplay.",
+  "sourceSHA256": {
+    "base": "21ade0712201a8738ff1f466d573c14c95d80b4f14c22558b45fc898805dd5be",
+    "field-vest": "1d0c4cf5405f719e7b0c03e905e0540c42fd6dc6855b85f3e09c3b52afe74f18",
+    "soft-paws": "2c9af4e4c11263eb6facfe3f2e38d17efe2a62647ef749c63b0d41f6f7ac4cea",
+    "leather-paws": "b946d7da6c8b850e738b1b84ad9ab96e6c56d0ee428882be0ba42f675480201e",
+    "runner-paws": "c3adfaf483e86f900184b1b3ac7bb66922e1c0da6379c72350f28c4a23c2d4cc",
+    "cloth-band": "f3322a060338941489a3782df22f0eef0d8cd8b1d265a6ab40ecb21b8f272104",
+    "blue-band": "106e16f4a1ba18adbb3da7985a7c6abd541e21dbceeb693da8df3d30bdbd626d",
+    "guard-band": "f079a9ac4c5c93a250db22ab4fbf2eb60946c7df7b005ff21e7b1ceb86adb26e",
+    "red-collar": "41ff3aeb6c3e2d1f47ec8562f4b3ce205b2c449ce0a66bf75bc44daffd653345",
+    "reed-collar": "2676a5d279cf22d77c60cae4c771443aa68f27fd6bf271437c89bd27b510ede4",
+    "tin-collar": "71c2adaa33769d5517632873c934e8fc1813c89941e25d0ae0af58d0d59d2bc6"
+  }
+}
