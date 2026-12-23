@@ -62,6 +62,13 @@
 
   const vangClip=window.ODVangRun;
   const sheets=new Map(), authored=window.ODYardRunCatalog||{};
+  // Preserve palette/age: only the original juvenile chart has fitted Run gear.
+  // One item per slot; order matches the portrait and genuine Idle renderer.
+  const wearSlots=[
+    ['field-vest'],['soft-paws','leather-paws','runner-paws'],
+    ['cloth-band','blue-band','guard-band'],['red-collar','reed-collar','tin-collar']
+  ];
+  const wearSheets=new Map(wearSlots.flat().map(id=>[id,{file:'art/gear-vang-run-v1/'+id+'.png',sheet:[512,512]}]));
   function loadRunSheet(clip){
     if(!clip)return null;
     if(!sheets.has(clip)){
@@ -74,12 +81,23 @@
     }
     return sheets.get(clip);
   }
-  function attachRun(p,image,clip,id){
+  function attachRun(p,image,clip,id,wornIds=[]){
     const canvas=document.createElement('canvas');canvas.width=canvas.height=clip.cell;
     canvas.className='od-vang-run';canvas.hidden=true;canvas.dataset.runId=id;canvas.setAttribute('aria-hidden','true');
     canvas.style.transformOrigin=clip.pivot.map(x=>(100*x/clip.cell)+'%').join(' ');
     const ctx=canvas.getContext('2d');if(!ctx)return;ctx.imageSmoothingEnabled=false;
-    p.vangRun={canvas,ctx,image,clip,clock:0,row:-1,frame:-1,totals:clip.rows.map(row=>row.reduce((sum,f)=>sum+f.ms,0))};
+    const gear=new Map();
+    const run=p.vangRun={canvas,ctx,image,clip,gear,clock:0,row:-1,frame:-1,totals:clip.rows.map(row=>row.reduce((sum,f)=>sum+f.ms,0))};
+    if(id==='vang-battle'&&p.ballOnly&&Array.isArray(wornIds)){
+      for(const slot of wearSlots){
+        const id=slot.find(x=>wornIds.includes(x));if(!id)continue;
+        gear.set(id,null); // Decode order cannot change exported z-order.
+        loadRunSheet(wearSheets.get(id))?.then(layer=>{
+          if(!layer||!canvas.isConnected||p.vangRun!==run)return;
+          gear.set(id,layer);run.frame=-1; // Repaint once; reuse existing yard RAF.
+        });
+      }
+    }
     p.icon.append(canvas);p.el.dataset.authoredRun=id;if(p.ballOnly)p.el.dataset.vangRun='ready';
   }
   function aim(p){
@@ -168,7 +186,17 @@
       if(run.row!==p.dir||run.frame!==frame){
         const {cell}=run.clip;
         run.ctx.clearRect(0,0,cell,cell);
-        run.ctx.drawImage(run.image,...row[frame].rect,0,0,cell,cell);
+        const rect=row[frame].rect;
+        run.ctx.drawImage(run.image,...rect,0,0,cell,cell);
+        const drawn=[];
+        for(const [id,layer] of run.gear){
+          if(!layer)continue;
+          run.ctx.drawImage(layer,...rect,0,0,cell,cell);drawn.push(id);
+        }
+        if(drawn.length){
+          run.canvas.dataset.equippedItems=drawn.join(' ');
+          run.canvas.dataset.equippedFrames='run:'+run.clip.directions[p.dir]+':'+frame;
+        }else{delete run.canvas.dataset.equippedItems;delete run.canvas.dataset.equippedFrames;}
         run.canvas.dataset.facing=run.clip.directions[p.dir];
         run.canvas.dataset.frame=String(frame);
         run.row=p.dir;run.frame=frame;
@@ -254,14 +282,15 @@
     if(yard){yard.idles?.destroy();clearBall(yard);yard.observer?.disconnect();yard.zone.removeEventListener('click',tap)}
     yard=null;
   }
-  function mount(zone,{demo=false,label=null,pace=null,pause=null,reduced=null,allowVangRun=false,vangWorn=[]}={}){
+  function mount(zone,{demo=false,label=null,pace=null,pause=null,reduced=null,allowVangRun=false,vangWorn=[],wornByOwner={}}={}){
     unmount();if(!zone)return;
     const idles=demo?null:window.ODBattleIdle?.create();
     const ps=[...zone.querySelectorAll('.pet')].map((el,i)=>{
       const icon=el.querySelector('.pup'),type=el.dataset.kind;
       const clip=Object.hasOwn(files,type)?new URL(files[type],src).href:null;
       const p={el,icon,clip,x:parseFloat(el.style.left),y:parseFloat(el.style.top),wait:i===0?.4:i*.08,phase:0,dir:demo?2:0,ballOnly:!demo&&type==='vang'};
-      if(idles&&Object.hasOwn(idleDogs,type))p.showIdle=idles.actor(icon,i,idleDogs[type],'down',type==='vang'?vangWorn:[]);
+      const worn=type==='vang'?(wornByOwner.vang??vangWorn):type==='milo'?wornByOwner.milo:[];
+      if(idles&&Object.hasOwn(idleDogs,type))p.showIdle=idles.actor(icon,i,idleDogs[type],'down',worn);
       if(clip){
         el.dataset.atlas=type;
         icon.style.backgroundImage='url('+JSON.stringify(clip)+')';
@@ -281,7 +310,7 @@
     if(puppy){
       const pending=loadRunSheet(vangClip);
       if(allowVangRun)pending?.then(image=>{
-        if(image&&yard===mounted&&zone.isConnected)attachRun(puppy,image,vangClip,'vang-battle');
+        if(image&&yard===mounted&&zone.isConnected)attachRun(puppy,image,vangClip,'vang-battle',wornByOwner.vang??vangWorn);
       });
     }
     if(!demo)for(const p of ps){

@@ -144,6 +144,12 @@ const CampaignUI=(()=>{
     return link('ledger','Sổ khi vắng · ăn '+a.spent+' · thiếu '+a.unpaid+' · thu '+a.rice,'od-receipt');
   }
   const wornBy=(s,id)=>E.GEAR.filter(g=>s.gear[g.id]===id);
+  // One checked household snapshot, keyed by owned identity rather than
+  // breed, translated name, portrait or position in the formation.
+  function wornForActors(s=read()){
+    if(!state.firstBattleClaimed||!s)return {};
+    return Object.fromEntries(['vang','milo'].filter(id=>s.owned.includes(id)).map(id=>[id,wornBy(s,id).map(g=>g.id)]));
+  }
   function profileData(n){
     if(!state.firstBattleClaimed)return null;
     const s=read(), id=dogId(n);
@@ -257,7 +263,7 @@ const CampaignUI=(()=>{
     if(!kilnOpen(s)||s.team.length!==5)return kilnBrief();
     const ids=[...s.team],squad=ids.map(id=>({...spec(id),...E.stats(s,id),name:names(id)}));
     app.dataset.back='battle';app.dataset.scene='campaignFight';app.innerHTML='<section id="combat-slot" aria-label="Trận ngoại truyện sân lò gốm"></section>';
-    battle=B.mount($('#combat-slot'),{stageId:B.sideStage.id,squad,vangWorn:wornBy(s,'vang').map(g=>g.id),formation:recallDeployment('campaign',ids),
+    battle=B.mount($('#combat-slot'),{stageId:B.sideStage.id,squad,wornByOwner:wornForActors(s),formation:recallDeployment('campaign',ids),
       onFormationChange:f=>rememberDeployment('campaign',ids,f),onStart:()=>kilnOpen(read()),
       retreatMessage:'Rời lò gốm không mất cơm. Bạn có thể quay lại bất cứ lúc nào.',onBack:()=>jump('kilnBrief'),
       onResult:r=>{lastResult=r;if(r.outcome==='won'&&!marked()){state.kilnWatchWon=true;save()}jump('kilnResult')}
@@ -277,7 +283,7 @@ const CampaignUI=(()=>{
     app.dataset.back='battle';app.dataset.scene='campaignFight';app.innerHTML='<section id="combat-slot" aria-label="Trận chiến trong xóm"></section>';
     const finish=out=>{if(runToken===null)return false;const ev=transact({type:'settleStage',stage:d.id,token:runToken,outcome:out});
       runToken=null;return !!ev};
-    battle=B.mount($('#combat-slot'),{stageId:d.id,squad,vangWorn:wornBy(s,'vang').map(g=>g.id),formation:recallDeployment('campaign',s.team),
+    battle=B.mount($('#combat-slot'),{stageId:d.id,squad,wornByOwner:wornForActors(s),formation:recallDeployment('campaign',s.team),
       onFormationChange:f=>rememberDeployment('campaign',s.team,f),onStart:()=>{const ev=transact({type:'beginStage',stage:d});runToken=ev?.token??null;return !!ev},
       onRetreat:()=>finish('retreated'),onBack:()=>jump('campaignBrief'),
       onResult:r=>{if(finish(r.outcome)){lastResult=r;jump('campaignReward')}}
@@ -327,5 +333,5 @@ const CampaignUI=(()=>{
       default:{const to={team:'campaignTeam',trail:'campaignTrail',reward:'campaignReward',ledger:'campaignLedger',gear:'campaignGear',fight:'campaignFight',again:'campaignBrief'}[key];if(to)jump(to)}
     }
   }
-  return Object.freeze({map,prologueBrief,decorate,claimFirst:()=>transact({type:'claimPrologue'}),action,resume,feed,profileData,hasDog:n=>read()?.owned.includes(dogId(n)),views:Object.freeze({campaignTeam:team,campaignCare:care,campaignGear:gear,campaignTrail:trail,campaignBrief:briefing,campaignFight:fight,campaignReward:reward,campaignLedger:ledger,kilnBrief,kilnResult})});
+  return Object.freeze({map,prologueBrief,decorate,claimFirst:()=>transact({type:'claimPrologue'}),action,resume,feed,profileData,wornForActors,hasDog:n=>read()?.owned.includes(dogId(n)),views:Object.freeze({campaignTeam:team,campaignCare:care,campaignGear:gear,campaignTrail:trail,campaignBrief:briefing,campaignFight:fight,campaignReward:reward,campaignLedger:ledger,kilnBrief,kilnResult})});
 })();

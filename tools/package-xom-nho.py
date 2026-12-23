@@ -67,6 +67,19 @@ files += [play/'art/generated-yard'/name for name in ('san-lo-gom.webp','kiln-cr
 files += [play/'art/gear-fit-v2'/name for name in ('manifest.json','vang.png','collie.png','milo.png','golden.png','dachshund.png','pug.png')]
 # Authored Idle layer exports only, never include the source master or the rest of the folder.
 files += [play/'art/gear-vang-idle-v1'/name for name in ('manifest.json','field-vest.png','soft-paws.png','leather-paws.png','runner-paws.png','cloth-band.png','blue-band.png','guard-band.png','red-collar.png','reed-collar.png','tin-collar.png')]
+files += [play/'art/gear-milo-idle-v1'/name for name in ('manifest.json','field-vest.png','soft-paws.png','leather-paws.png','runner-paws.png','cloth-band.png','blue-band.png','guard-band.png','red-collar.png','reed-collar.png','tin-collar.png')]
+# Exact verified gear reference is paired with the reviewed juvenile Run source.
+vang_run_gear=play/'art/gear-vang-run-v1'
+run_wear_ids=('field-vest','soft-paws','leather-paws','runner-paws','cloth-band','blue-band','guard-band','red-collar','reed-collar','tin-collar')
+run_wear_manifest=json.loads((root/vang_run_gear/'manifest.json').read_text())
+if run_wear_manifest['identity']!='vang-battle' or run_wear_manifest['reference']['sha256']!=hashlib.sha256((root/vang['SHEET']).read_bytes()).hexdigest():
+    raise SystemExit('Vàng Run wear depends on the exact approved juvenile sheet.')
+files.append(vang_run_gear/'manifest.json')
+for id in run_wear_ids:
+    rel=vang_run_gear/(id+'.png')
+    if run_wear_manifest['items'][id]['file']!=rel.name or hashlib.sha256((root/rel).read_bytes()).hexdigest()!=run_wear_manifest['items'][id]['sha256']:
+        raise SystemExit('Mismatched Vàng Run outfit texture: '+id)
+    files.append(rel)
 files=list(dict.fromkeys(files))
 missing=[str(p) for p in files if not (root/p).is_file()]
 if missing: raise SystemExit('Missing runtime file: '+', '.join(missing))
