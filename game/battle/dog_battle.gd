@@ -1,0 +1,910 @@
+class_name DogBattle
+extends RefCounted
+## Luật trận 12 cún (game/CONTRACT_2.md). Tất định, chỉ số nguyên, không Node, giờ thật hay ngẫu nhiên.
+## Đặt record_events = false ngay sau create() khi chỉ cần kết quả (máy cân bằng).
+##
+## Phát lại từ sự kiện: mỗi nhịp mọi con còn sống cộng speed vào gauge; mỗi sự kiện thì actor
+## trừ 1000 gauge, giảm 1 dấu; sau đó gán giá trị `to` của từng hiệu ứng.
+## damage/heal: from-to là máu. blocked/shield: khiên. gauge: thanh. push/move: ô.
+## mark: số lượt dấu. focus: mã con bị nhắm (-1 là hết). faint: máu 0.
+
+@warning_ignore_start("integer_division")
+
+const RULES_VERSION := "dogs-1"
+const TICK_MS := 300
+const COLS := 5
+const ROWS := 6
+const CELLS := 30
+## Giới hạn mặc định (90 giây); màn có thể ghi đè bằng khóa max_ticks.
+const MAX_TICKS := 300
+const STAKE_CELLS: Array[int] = [10, 12, 14]
+const HOLD_MS := 20000
+const LIMIT_MS := 90000
+const MAX_TEAM := 5
+const MAX_FOES := 15
+
+const COUNTER_PM := 1250
+const SHELL_PM := 850
+const SAN_PM := 1400
+const CANH_BELOW_PM := 400
+const CANH_SHIELD_PM := 120
+const FOE_SPECIAL_PM := 1300
+const SWEEP_SIDE_PM := 550
+
+enum Kind { NONE, GUARD, HERD, AURA, NIP, DIG, LEAP, BARK, MARK, TRICK, HOWL, NAP, ZOOM }
+const KINDS: Array[String] = ["", "guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom"]
+
+## Khóa skill{} mỗi chiêu đọc, kèm số mặc định (đúng CONTRACT_2).
+## Chiêu nào cũng đọc thêm `every` (bắt buộc) và `first` (mặc định bằng every). Cờ: true/false hoặc 1/0.
+const SKILL_KEYS := {
+	"guard": {"reach": 4, "below_pm": 500, "shield_pm": 1800, "self_pm": 900, "hit_pm": 1100},
+	"herd": {"hit_pm": 1200, "cut": 450},
+	"aura": {"reach": 1, "heal_pm": 1100, "need_pm": 850},
+	"nip": {"hit_pm": 1600, "cut": 500},
+	"dig": {"hit_pm": 1900, "draws": 0},
+	"leap": {"reach": 4, "hit_pm": 1900, "kill_gauge": 400, "kill_any": 0, "draws": 0},
+	"bark": {"hit_pm": 1100, "splash_pm": 500, "fetch_pm": 800},
+	"mark": {"hit_pm": 1000, "turns": 3, "mark_pm": 1200},
+	"trick": {"targets": 2, "cut": 550},
+	"howl": {"reach": 2, "gauge": 550},
+	"nap": {"reach": 2, "heal_pm": 1400, "need_pm": 850},
+	"zoom": {"reach": 2, "shield_pm": 1250},
+}
+
+const _MAX_RANGE := 9
+const _DOG_LIMITS := [["hp", 1, 1000000], ["power_m", 1, 100000000], ["speed", 1, 1000],
+	["range", 1, 8], ["armor_pm", 0, 1000], ["skill_pm", 0, 10000], ["start_gauge", 0, 1000]]
+const _FOE_LIMITS := [["hp", 1, 1000000], ["power", 1, 100000], ["speed", 1, 1000], ["range", 1, 8], ["cell", 0, 14]]
+## Bảng dùng chung: khoảng cách giữa hai ô, và mặt nạ bit các ô trong tầm r của một ô.
+static var _dist: PackedInt32Array = PackedInt32Array()
+static var _within: PackedInt64Array = PackedInt64Array()
+
+var units: Array[DogUnit] = []
+var events: Array[Dictionary] = []
+var record_events: bool = true
+var tick: int = 0
+var outcome: String = ""
+var reason: String = ""
+## Thời gian giữ cộng dồn: [cún, quái].
+var hold_ms: Array[int] = [0, 0]
+var stakes: Array[Dictionary] = []
+var stage: Dictionary = {}
+
+var _allies: Array[DogUnit] = []
+var _foes: Array[DogUnit] = []
+var _ally_alive := 0
+var _foe_alive := 0
+var _hold := false
+var _max_ticks := MAX_TICKS
+## Ô -> mã con đang đứng, -1 khi trống.
+var _grid: PackedInt32Array = PackedInt32Array()
+var _queue: PackedInt32Array = PackedInt32Array()
+var _first: PackedInt32Array = PackedInt32Array()
+# Sự kiện đang dựng.
+var _fx: Array = []
+var _ev_kind := ""
+var _ev_skill := ""
+var _ev_target := -1
+
+
+static func create(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle:
+	var error := check(stage_data, formation, squad, foe_pm)
+	if error != "":
+		push_error(error)
+		return null
+	_build_tables()
+	var battle := DogBattle.new()
+	battle._setup(stage_data, formation, squad, foe_pm)
+	return battle
+
+
+func step() -> void:
+	if outcome != "":
+		return
+	tick += 1
+	for u in units:
+		if u.hp > 0:
+			u.gauge += u.speed
+	for u in units:
+		if u.hp <= 0 or u.gauge < 1000:
+			continue
+		_turn(u)
+		if not _hold:
+			if _foe_alive == 0:
+				_finish("won", "elimination")
+				return
+			if _ally_alive == 0:
+				_finish("lost", "elimination")
+				return
+	if _hold:
+		_update_stakes()
+	if outcome == "" and tick >= _max_ticks:
+		_finish("lost", "timeout")
+
+
+func run() -> Dictionary:
+	while outcome == "":
+		step()
+	return result()
+
+
+func result() -> Dictionary:
+	var stats: Array[Dictionary] = []
+	for u in _allies:
+		stats.append({
+			"id": u.roster_id, "unit": u.id, "damage": u.stat_damage, "taken": u.stat_taken,
+			"healed": u.stat_healed, "shielded": u.stat_shielded, "gauge_given": u.stat_gauge_given,
+			"gauge_cut": u.stat_gauge_cut, "set_value": u.stat_set,
+		})
+	return {"outcome": outcome, "reason": reason, "ticks": tick, "units_left": _ally_alive, "stats": stats}
+
+
+# --- Kiểm đầu vào và dựng trận ---
+
+static func _is_int(value: Variant, low: int, high: int) -> bool:
+	if value is int:
+		return value >= low and value <= high
+	# JSON trả mọi số thành float.
+	if value is float:
+		return value == floorf(value) and value >= low and value <= high
+	return false
+
+
+## Trả câu lỗi, rỗng khi đầu vào dùng được. create() gọi hàm này.
+static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> String:
+	if not stage_data.has_all(["id", "goal", "foes"]):
+		return "Màn thiếu id, goal hoặc foes."
+	if not stage_data["goal"] is String or not ["eliminate", "hold"].has(stage_data["goal"]):
+		return "Mục tiêu màn không hợp lệ."
+	if not _is_int(stage_data.get("max_ticks", MAX_TICKS), 1, 100000):
+		return "max_ticks không hợp lệ."
+	if foe_pm < 1 or foe_pm > 1000000:
+		return "foe_pm ngoài khoảng."
+	if squad.is_empty() or squad.size() > MAX_TEAM or formation.size() != squad.size():
+		return "Đội phải có 1 tới 5 cún, mỗi con một ô."
+	var used := {}
+	for cell in formation:
+		if cell < 15 or cell >= CELLS or used.has(cell):
+			return "Đội hình không hợp lệ."
+		used[cell] = true
+	var ids := {}
+	for u in squad:
+		if not u.get("id") is String or u["id"] == "" or ids.has(u["id"]):
+			return "Mã cún thiếu hoặc trùng."
+		ids[u["id"]] = true
+		for limit: Array in _DOG_LIMITS:
+			if not _is_int(u.get(limit[0]), limit[1], limit[2]):
+				return "Chỉ số %s không hợp lệ cho %s." % [limit[0], u["id"]]
+		if not ["", "canh", "chay", "san"].has(u.get("set4")):
+			return "set4 không hợp lệ cho %s." % u["id"]
+		var skill: Variant = u.get("skill")
+		if not skill is Dictionary or not KINDS.has(skill.get("kind", "")):
+			return "Chiêu không hợp lệ cho %s." % u["id"]
+		if skill.get("kind", "") != "":
+			if not _is_int(skill.get("every"), 1, 100) or not _is_int(skill.get("first", 1), 1, 100):
+				return "every/first của chiêu không hợp lệ cho %s." % u["id"]
+			var keys: Dictionary = SKILL_KEYS[skill["kind"]]
+			for key: String in keys:
+				var value: Variant = skill.get(key, keys[key])
+				if not value is bool and not _is_int(value, 0, 100000):
+					return "Số %s của chiêu %s không hợp lệ." % [key, skill["kind"]]
+	var foes: Variant = stage_data["foes"]
+	if not foes is Array or foes.is_empty() or foes.size() > MAX_FOES:
+		return "Danh sách quái không hợp lệ."
+	for f: Variant in foes:
+		if not f is Dictionary:
+			return "Quái không hợp lệ."
+		for limit: Array in _FOE_LIMITS:
+			if not _is_int(f.get(limit[0]), limit[1], limit[2]):
+				return "Chỉ số %s của quái không hợp lệ." % limit[0]
+		if used.has(int(f["cell"])):
+			return "Hai con trùng một ô."
+		used[int(f["cell"])] = true
+		if not ["near", "weak", "boss"].has(f.get("pattern", "near")):
+			return "pattern không hợp lệ."
+	return ""
+
+
+static func _build_tables() -> void:
+	if not _dist.is_empty():
+		return
+	var dist := PackedInt32Array()
+	dist.resize(CELLS * CELLS)
+	var within := PackedInt64Array()
+	within.resize(CELLS * _MAX_RANGE)
+	for a in CELLS:
+		for b in CELLS:
+			var d := absi(a % COLS - b % COLS) + absi(a / COLS - b / COLS)
+			dist[a * CELLS + b] = d
+			for r in range(d, _MAX_RANGE):
+				within[a * _MAX_RANGE + r] |= 1 << b
+	_within = within
+	_dist = dist
+
+
+func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> void:
+	stage = stage_data
+	_hold = stage_data["goal"] == "hold"
+	_max_ticks = int(stage_data.get("max_ticks", MAX_TICKS))
+	_grid.resize(CELLS)
+	_grid.fill(-1)
+	_queue.resize(CELLS)
+	_first.resize(CELLS)
+	for i in squad.size():
+		var source: Dictionary = squad[i]
+		var u := DogUnit.new()
+		u.roster_id = source["id"]
+		u.name = str(source.get("name", u.roster_id))
+		u.art = str(source.get("art", ""))
+		u.role = str(source.get("role", ""))
+		u.max_hp = int(source["hp"])
+		u.power_m = int(source["power_m"])
+		u.speed = int(source["speed"])
+		u.range = int(source["range"])
+		u.armor_pm = int(source["armor_pm"])
+		u.skill_pm = int(source["skill_pm"])
+		u.set4 = source["set4"]
+		u.set_canh = u.set4 == "canh"
+		u.set_san = u.set4 == "san"
+		u.gauge = int(source["start_gauge"])
+		# Bộ Chạy Đồng đã nằm trong start_gauge do Progression tính.
+		if u.set4 == "chay":
+			u.stat_set = u.gauge
+		_load_skill(u, source["skill"])
+		u.cell = formation[i]
+		_add(u, _allies)
+	for source: Dictionary in stage_data["foes"]:
+		var u := DogUnit.new()
+		u.is_foe = true
+		u.facing = -1
+		u.roster_id = str(source.get("id", ""))
+		u.name = str(source.get("name", u.roster_id))
+		u.art = str(source.get("art", ""))
+		u.tag = str(source.get("tag", ""))
+		u.pattern = source.get("pattern", "near")
+		u.shell = u.tag == "shell" or source.get("shell", false) == true
+		u.prey_bite = u.tag == "rat" or u.tag == "toad"
+		u.prey_bark = u.tag == "crow" or u.tag == "wisp"
+		u.max_hp = maxi(1, Fx.mul(int(source["hp"]), foe_pm))
+		u.power_m = maxi(1, Fx.mul(int(source["power"]) * Fx.ONE, foe_pm))
+		u.speed = int(source["speed"])
+		u.range = int(source["range"])
+		u.cell = int(source["cell"])
+		_add(u, _foes)
+	_ally_alive = _allies.size()
+	_foe_alive = _foes.size()
+	if _hold:
+		_assign_stakes(_allies)
+		_assign_stakes(_foes)
+	for cell in STAKE_CELLS:
+		stakes.append({"cell": cell, "owner": null, "contested": false})
+
+
+func _add(u: DogUnit, team: Array[DogUnit]) -> void:
+	u.id = units.size()
+	u.hp = u.max_hp
+	_grid[u.cell] = u.id
+	units.append(u)
+	team.append(u)
+
+
+func _load_skill(u: DogUnit, data: Dictionary) -> void:
+	u.skill = data.get("kind", "")
+	u.kind = KINDS.find(u.skill)
+	if u.kind == Kind.NONE:
+		return
+	var defaults: Dictionary = SKILL_KEYS[u.skill]
+	var n := {}
+	for key: String in defaults:
+		n[key] = int(data.get(key, defaults[key]))
+	u.every = int(data["every"])
+	u.first = int(data.get("first", u.every))
+	u.hit_pm = n.get("hit_pm", 0)
+	u.cut = n.get("cut", 0)
+	u.shield_pm = n.get("shield_pm", 0)
+	u.self_pm = n.get("self_pm", 0)
+	u.heal_pm = n.get("heal_pm", 0)
+	u.need_pm = n.get("need_pm", 0)
+	u.splash_pm = n.get("splash_pm", 0)
+	u.fetch_pm = n.get("fetch_pm", 0)
+	u.reach = n.get("reach", 0)
+	u.gauge_gain = n.get("gauge", 0)
+	u.turns = n.get("turns", 0)
+	u.targets = n.get("targets", 0)
+	u.kill_gauge = n.get("kill_gauge", 0)
+	u.kill_any = n.get("kill_any", 0) != 0
+	u.draws = n.get("draws", 0) != 0
+	u.below_pm = n.get("below_pm", 0)
+	u.new_mark_pm = n.get("mark_pm", 0)
+
+
+## Cánh trái/phải lúc dàn trận quyết định con nào tới cọc nào; năm con thì chia 2-1-2 như bản web.
+func _assign_stakes(team: Array[DogUnit]) -> void:
+	var flank := team.duplicate()
+	flank.sort_custom(func(a: DogUnit, b: DogUnit) -> bool:
+		if a.cell % COLS != b.cell % COLS:
+			return a.cell % COLS < b.cell % COLS
+		return a.id < b.id)
+	var n := flank.size()
+	for i in n:
+		flank[i].stake = STAKE_CELLS[(2 * i + 1) * 3 / (2 * n)]
+
+
+func _finish(new_outcome: String, new_reason: String) -> void:
+	outcome = new_outcome
+	reason = new_reason
+
+
+func _update_stakes() -> void:
+	var held_ally := 0
+	var held_foe := 0
+	for stake in stakes:
+		var mask := _within[int(stake["cell"]) * _MAX_RANGE + 1]
+		var ally := false
+		var foe := false
+		for u in units:
+			if u.hp > 0 and mask & (1 << u.cell):
+				if u.is_foe:
+					foe = true
+				else:
+					ally = true
+		stake["contested"] = ally and foe
+		if ally != foe:
+			stake["owner"] = "ally" if ally else "foe"
+		if not stake["contested"] and stake["owner"] != null:
+			if stake["owner"] == "ally":
+				held_ally += 1
+			else:
+				held_foe += 1
+	if held_ally >= 2:
+		hold_ms[0] = mini(HOLD_MS, hold_ms[0] + TICK_MS)
+	if held_foe >= 2:
+		hold_ms[1] = mini(HOLD_MS, hold_ms[1] + TICK_MS)
+	# Chỉ cún giữ nhiều hơn mới là thắng; hòa tính là thua.
+	var leader := "won" if hold_ms[0] > hold_ms[1] else "lost"
+	if hold_ms[0] >= HOLD_MS or hold_ms[1] >= HOLD_MS:
+		_finish(leader, "hold-target")
+	elif tick * TICK_MS >= LIMIT_MS:
+		_finish(leader, "timeout")
+
+
+# --- Một lượt ---
+
+func _turn(u: DogUnit) -> void:
+	u.gauge -= 1000
+	u.acts += 1
+	u.cuts = 0
+	if u.mark_turns > 0:
+		u.mark_turns -= 1
+	if record_events:
+		_fx = []
+		_ev_kind = "wait"
+		_ev_skill = ""
+		_ev_target = -1
+	if u.is_foe:
+		_foe_turn(u)
+		# Kéo chú ý hết sau lượt kế, đánh được hay không.
+		if u.focus >= 0:
+			_set_focus(u, -1)
+	else:
+		u.charge += 1
+		if u.kind != Kind.NONE and u.charge >= (u.every if u.skill_used else u.first) and _use_skill(u):
+			u.charge = 0
+			u.skill_used = true
+			_ev_kind = "skill"
+			_ev_skill = u.skill
+		else:
+			var t := _pick(u)
+			if t != null:
+				_basic_attack(u, t, Fx.ONE)
+			else:
+				_advance(u)
+	if record_events:
+		events.append({"tick": tick, "actor": u.id, "kind": _ev_kind, "skill": _ev_skill, "target": _ev_target, "effects": _fx})
+
+
+func _foe_turn(u: DogUnit) -> void:
+	var t := _pick(u)
+	if u.focus >= 0:
+		var wanted := units[u.focus]
+		if wanted.hp > 0 and _dist[u.cell * CELLS + wanted.cell] <= u.range:
+			t = wanted
+	if t == null:
+		_advance(u)
+		return
+	var boss := u.pattern == "boss"
+	if boss and not u.windup and u.acts % 3 == 0:
+		u.windup = true
+		_ev_kind = "windup"
+		_ev_target = t.id
+		return
+	if boss and u.windup:
+		u.windup = false
+		var centre := t.cell
+		_face(u, centre)
+		_hit(u, t, Fx.ONE, false)
+		for v in _allies:
+			if v != t and v.hp > 0 and _dist[centre * CELLS + v.cell] == 1:
+				_hit(u, v, SWEEP_SIDE_PM, false)
+		_ev_kind = "sweep"
+		_ev_target = t.id
+		return
+	_basic_attack(u, t, FOE_SPECIAL_PM if not boss and u.acts % 3 == 1 else Fx.ONE)
+
+
+## Con trong tầm: gần nhất, ít máu, mã nhỏ. `weak`: ít máu, gần, mã nhỏ.
+func _pick(u: DogUnit) -> DogUnit:
+	var best: DogUnit = null
+	var best_score := 0
+	var weak := u.pattern == "weak"
+	var row := u.cell * CELLS
+	for v in (_allies if u.is_foe else _foes):
+		if v.hp <= 0:
+			continue
+		var d := _dist[row + v.cell]
+		if d > u.range:
+			continue
+		var score := v.hp * 64 + d if weak else d * 16777216 + v.hp
+		if best == null or score < best_score:
+			best = v
+			best_score = score
+	return best
+
+
+func _basic_attack(u: DogUnit, t: DogUnit, hit_pm: int) -> void:
+	_face(u, t.cell)
+	_hit(u, t, hit_pm, false)
+	_ev_kind = "attack"
+	_ev_target = t.id
+
+
+func _face(u: DogUnit, cell: int) -> void:
+	if cell % COLS != u.cell % COLS:
+		u.facing = 1 if cell % COLS > u.cell % COLS else -1
+
+
+func _advance(u: DogUnit) -> void:
+	if u.stake != -1:
+		if _dist[u.cell * CELLS + u.stake] <= 1:
+			return
+		var to_stake := _path(u, _within[u.stake * _MAX_RANGE + 1])
+		if to_stake != -1:
+			_move(u, to_stake, "move")
+			_ev_kind = "move"
+			return
+	var enemies := _allies if u.is_foe else _foes
+	var next := -1
+	if u.pattern == "weak":
+		var desired: DogUnit = null
+		for v in enemies:
+			if v.hp > 0 and (desired == null or v.hp < desired.hp):
+				desired = v
+		if desired != null:
+			next = _path(u, _within[desired.cell * _MAX_RANGE + u.range])
+	if next == -1:
+		var goal := 0
+		for v in enemies:
+			if v.hp > 0:
+				goal |= _within[v.cell * _MAX_RANGE + u.range]
+		if goal != 0:
+			next = _path(u, goal)
+	if next != -1:
+		_move(u, next, "move")
+		_ev_kind = "move"
+
+
+## Tìm đường theo chiều rộng tới ô thuộc `goal`; trả bước đầu tiên, -1 khi không có.
+func _path(u: DogUnit, goal: int) -> int:
+	var seen := 1 << u.cell
+	if goal & seen:
+		return -1
+	var forward := COLS if u.is_foe else -COLS
+	_queue[0] = u.cell
+	_first[0] = -1
+	var head := 0
+	var tail := 1
+	while head < tail:
+		var cell := _queue[head]
+		var first := _first[head]
+		head += 1
+		if first != -1 and goal & (1 << cell):
+			return first
+		for k in 4:
+			var p: int
+			if k == 0:
+				p = cell + forward
+			elif k == 1:
+				p = cell - 1 if cell % COLS > 0 else -1
+			elif k == 2:
+				p = cell + 1 if cell % COLS < COLS - 1 else -1
+			else:
+				p = cell - forward
+			if p < 0 or p >= CELLS or seen & (1 << p) or _grid[p] != -1:
+				continue
+			seen |= 1 << p
+			_queue[tail] = p
+			_first[tail] = p if first == -1 else first
+			tail += 1
+	return -1
+
+
+# --- Thay đổi trạng thái; mỗi thay đổi ghi một hiệu ứng ---
+
+func _effect(unit: int, kind: String, amount: int, from: int, to: int) -> void:
+	if record_events:
+		_fx.append({"unit": unit, "kind": kind, "amount": amount, "from": from, "to": to})
+
+
+func _move(u: DogUnit, cell: int, kind: String) -> void:
+	_face(u, cell)
+	_effect(u.id, kind, 0, u.cell, cell)
+	_grid[u.cell] = -1
+	_grid[cell] = u.id
+	u.cell = cell
+
+
+## Một đòn: lực × hệ số × bậc chiêu, khắc chế, vỏ, Săn Đêm, dấu, giảm sát thương, làm tròn, khiên, máu.
+func _hit(a: DogUnit, t: DogUnit, hit_pm: int, is_skill: bool) -> void:
+	var v := Fx.mul(a.power_m, hit_pm)
+	if is_skill:
+		v = Fx.mul(v, a.skill_pm)
+	if (t.prey_bite and a.role == "can") or (t.prey_bark and a.role == "sua"):
+		v = Fx.mul(v, COUNTER_PM)
+	if t.shell and not is_skill:
+		v = Fx.mul(v, SHELL_PM)
+	var plain := -1
+	if a.set_san and not a.san_mask & (1 << t.id):
+		a.san_mask |= 1 << t.id
+		plain = v
+		v = Fx.mul(v, SAN_PM)
+	if t.mark_turns > 0:
+		v = Fx.mul(v, t.mark_pm)
+		if plain >= 0:
+			plain = Fx.mul(plain, t.mark_pm)
+	v = Fx.mul(v, t.armor_pm)
+	var amount := Fx.points(v)
+	if plain >= 0:
+		var pool := t.hp + t.shield
+		a.stat_set += mini(pool, amount) - mini(pool, Fx.points(Fx.mul(plain, t.armor_pm)))
+	if t.shield > 0:
+		var blocked := mini(t.shield, amount)
+		_effect(t.id, "blocked", blocked, t.shield, t.shield - blocked)
+		t.shield -= blocked
+		amount -= blocked
+		if t.canh_shield:
+			t.stat_set += blocked
+	var dealt := mini(t.hp, amount)
+	if dealt <= 0:
+		return
+	_effect(t.id, "damage", dealt, t.hp, t.hp - dealt)
+	t.hp -= dealt
+	a.stat_damage += dealt
+	t.stat_taken += dealt
+	if t.hp == 0:
+		_faint(a, t, is_skill)
+	elif t.set_canh and not t.canh_used and t.hp * 1000 < t.max_hp * CANH_BELOW_PM:
+		t.canh_used = true
+		if _give_shield(t, Fx.mul(t.max_hp, CANH_SHIELD_PM)) > 0:
+			t.canh_shield = true
+
+
+func _faint(a: DogUnit, t: DogUnit, by_skill: bool) -> void:
+	_effect(t.id, "faint", 0, 0, 0)
+	_grid[t.cell] = -1
+	if not t.is_foe:
+		_ally_alive -= 1
+		return
+	_foe_alive -= 1
+	if a.kind == Kind.LEAP and (by_skill or a.kill_any):
+		_effect(a.id, "gauge", a.kill_gauge, a.gauge, a.gauge + a.kill_gauge)
+		a.gauge += a.kill_gauge
+	elif a.kind == Kind.BARK:
+		var weakest: DogUnit = null
+		for v in _allies:
+			if v != a and v.hp > 0 and v.hp < v.max_hp and (weakest == null or v.hp < weakest.hp):
+				weakest = v
+		if weakest != null:
+			_heal(a, weakest, a.fetch_pm)
+
+
+## Trả lượng máu hồi được.
+func _heal(a: DogUnit, t: DogUnit, pm: int) -> int:
+	var amount := mini(t.max_hp - t.hp, Fx.points(Fx.mul(Fx.mul(a.power_m, pm), a.skill_pm)))
+	if amount <= 0:
+		return 0
+	_effect(t.id, "heal", amount, t.hp, t.hp + amount)
+	t.hp += amount
+	a.stat_healed += amount
+	return amount
+
+
+func _shield_amount(a: DogUnit, pm: int) -> int:
+	return Fx.points(Fx.mul(Fx.mul(a.power_m, pm), a.skill_pm))
+
+
+## Khiên không cộng dồn, lấy giá trị lớn hơn. Trả phần tăng thêm.
+func _give_shield(t: DogUnit, amount: int) -> int:
+	var gain := amount - t.shield
+	if gain <= 0:
+		return 0
+	_effect(t.id, "shield", gain, t.shield, amount)
+	t.shield = amount
+	t.canh_shield = false
+	return gain
+
+
+## Lần lùi thứ k từ lượt gần nhất của quái chỉ còn 1/2^(k-1).
+func _cut(a: DogUnit, t: DogUnit, amount: int) -> void:
+	if t.hp <= 0:
+		return
+	var removed := mini(t.gauge, amount >> mini(t.cuts, 30))
+	t.cuts += 1
+	if removed <= 0:
+		return
+	_effect(t.id, "gauge", removed, t.gauge, t.gauge - removed)
+	t.gauge -= removed
+	a.stat_gauge_cut += removed
+
+
+## Lần kéo sau thay lần trước.
+func _set_focus(t: DogUnit, on: int) -> void:
+	if t.hp <= 0 or t.focus == on:
+		return
+	_effect(t.id, "focus", 0, t.focus, on)
+	t.focus = on
+
+
+# --- Chiêu. Trả false (không đổi gì) khi chưa dùng được, chiêu được giữ lại. ---
+
+func _use_skill(u: DogUnit) -> bool:
+	match u.kind:
+		Kind.GUARD:
+			return _guard(u)
+		Kind.AURA:
+			if not _heal_around(u):
+				return false
+			_follow_up(u)
+			return true
+		Kind.NAP:
+			return _heal_around(u)
+		Kind.DIG:
+			return _dig(u)
+		Kind.LEAP:
+			return _leap(u)
+		Kind.TRICK:
+			return _trick(u)
+		Kind.HOWL:
+			return _howl(u)
+		Kind.ZOOM:
+			return _zoom(u)
+	# herd, nip, bark, mark: đánh mục tiêu thường trong tầm.
+	var t := _pick(u)
+	if t == null:
+		return false
+	_face(u, t.cell)
+	_ev_target = t.id
+	var centre := t.cell
+	_hit(u, t, u.hit_pm, true)
+	match u.kind:
+		Kind.HERD:
+			_cut(u, t, u.cut)
+			var col := t.cell % COLS
+			if t.hp > 0 and col != COLS / 2:
+				var to := t.cell + (1 if col < COLS / 2 else -1)
+				if _grid[to] == -1:
+					_move(t, to, "push")
+		Kind.NIP:
+			_cut(u, t, u.cut)
+			_set_focus(t, u.id)
+		Kind.BARK:
+			for v in _foes:
+				if v != t and v.hp > 0 and _dist[centre * CELLS + v.cell] == 1:
+					_hit(u, v, u.splash_pm, true)
+		Kind.MARK:
+			if t.hp > 0:
+				_effect(t.id, "mark", u.turns, t.mark_turns, u.turns)
+				t.mark_turns = u.turns
+				t.mark_pm = u.new_mark_pm
+	return true
+
+
+## Đánh thường kèm theo chiêu, chỉ khi có quái trong tầm; không đi.
+func _follow_up(u: DogUnit) -> void:
+	var t := _pick(u)
+	if t != null:
+		_face(u, t.cell)
+		_hit(u, t, Fx.ONE, false)
+		_ev_target = t.id
+
+
+## Ô kề đích để tới: ô đang đứng nếu đã kề, không thì ô trống gần nhất rồi số nhỏ. -1 khi kín.
+func _cell_beside(u: DogUnit, target: int) -> int:
+	if _dist[u.cell * CELLS + target] == 1:
+		return u.cell
+	var best := -1
+	var best_d := 99
+	var mask := _within[target * _MAX_RANGE + 1]
+	for p in CELLS:
+		if p != target and mask & (1 << p) and _grid[p] == -1 and _dist[u.cell * CELLS + p] < best_d:
+			best = p
+			best_d = _dist[u.cell * CELLS + p]
+	return best
+
+
+func _guard(u: DogUnit) -> bool:
+	var amount := _shield_amount(u, u.shield_pm)
+	var own := _shield_amount(u, u.self_pm)
+	var friend: DogUnit = null
+	var spot := -1
+	for v in _allies:
+		if v == u or v.hp <= 0 or v.hp * 1000 >= v.max_hp * u.below_pm:
+			continue
+		if _dist[u.cell * CELLS + v.cell] > u.reach or (v.shield >= amount and u.shield >= own):
+			continue
+		if friend != null and v.hp >= friend.hp:
+			continue
+		var p := _cell_beside(u, v.cell)
+		if p != -1:
+			friend = v
+			spot = p
+	if friend == null:
+		var t := _pick(u)
+		if t == null:
+			return false
+		_face(u, t.cell)
+		_ev_target = t.id
+		_hit(u, t, u.hit_pm, true)
+		return true
+	if spot != u.cell:
+		_move(u, spot, "move")
+	u.stat_shielded += _give_shield(friend, amount)
+	u.stat_shielded += _give_shield(u, own)
+	for f in _foes:
+		if f.hp > 0 and _dist[f.cell * CELLS + friend.cell] <= f.range:
+			_set_focus(f, u.id)
+	_ev_target = friend.id
+	return true
+
+
+## Hồi cho mọi con trong tầm chiêu (cả mình), khi có ít nhất một con dưới need_pm máu.
+func _heal_around(u: DogUnit) -> bool:
+	var needed := false
+	for v in _allies:
+		if v.hp > 0 and v.hp * 1000 < v.max_hp * u.need_pm and _dist[u.cell * CELLS + v.cell] <= u.reach:
+			needed = true
+			break
+	if not needed:
+		return false
+	var healed := 0
+	for v in _allies:
+		if v.hp > 0 and _dist[u.cell * CELLS + v.cell] <= u.reach:
+			healed += _heal(u, v, u.heal_pm)
+	return healed > 0
+
+
+## Quái kề ô đáp quay sang con vừa đáp.
+func _draw_neighbours(u: DogUnit) -> void:
+	if not u.draws:
+		return
+	for f in _foes:
+		if f.hp > 0 and _dist[u.cell * CELLS + f.cell] == 1:
+			_set_focus(f, u.id)
+
+
+func _dig(u: DogUnit) -> bool:
+	var best: DogUnit = null
+	var spot := -1
+	for f in _foes:
+		if f.hp <= 0:
+			continue
+		if best != null and (f.range < best.range or (f.range == best.range and f.hp >= best.hp)):
+			continue
+		var p := u.cell if _dist[u.cell * CELLS + f.cell] == 1 else -1
+		if p == -1:
+			# Sau lưng (phía trên) trước, rồi hai bên, rồi trước mặt.
+			if f.cell >= COLS and _grid[f.cell - COLS] == -1:
+				p = f.cell - COLS
+			elif f.cell % COLS > 0 and _grid[f.cell - 1] == -1:
+				p = f.cell - 1
+			elif f.cell % COLS < COLS - 1 and _grid[f.cell + 1] == -1:
+				p = f.cell + 1
+			elif f.cell + COLS < CELLS and _grid[f.cell + COLS] == -1:
+				p = f.cell + COLS
+		if p != -1:
+			best = f
+			spot = p
+	if best == null:
+		return false
+	if spot != u.cell:
+		_move(u, spot, "move")
+	_face(u, best.cell)
+	_ev_target = best.id
+	_hit(u, best, u.hit_pm, true)
+	_draw_neighbours(u)
+	return true
+
+
+func _leap(u: DogUnit) -> bool:
+	var best: DogUnit = null
+	var spot := -1
+	for f in _foes:
+		if f.hp <= 0 or _dist[u.cell * CELLS + f.cell] > u.reach:
+			continue
+		if best != null and f.hp >= best.hp:
+			continue
+		var p := _cell_beside(u, f.cell)
+		if p != -1:
+			best = f
+			spot = p
+	if best == null:
+		return false
+	if spot != u.cell:
+		_move(u, spot, "move")
+	_face(u, best.cell)
+	_ev_target = best.id
+	_hit(u, best, u.hit_pm, true)
+	_draw_neighbours(u)
+	return true
+
+
+## Lùi thanh các quái trong tầm, chọn theo thứ tự nhắm thường (gần, ít máu, mã nhỏ).
+func _trick(u: DogUnit) -> bool:
+	var amount := Fx.mul(u.cut, u.skill_pm)
+	var done := 0
+	var taken := 0
+	while done < u.targets:
+		var best: DogUnit = null
+		var best_score := 0
+		for f in _foes:
+			if f.hp <= 0 or taken & (1 << f.id):
+				continue
+			var d := _dist[u.cell * CELLS + f.cell]
+			if d > u.range:
+				continue
+			var score := d * 16777216 + f.hp
+			if best == null or score < best_score:
+				best = f
+				best_score = score
+		if best == null:
+			break
+		if done == 0:
+			_face(u, best.cell)
+			_ev_target = best.id
+		taken |= 1 << best.id
+		_cut(u, best, amount)
+		done += 1
+	return done > 0
+
+
+func _howl(u: DogUnit) -> bool:
+	var amount := Fx.mul(u.gauge_gain, u.skill_pm)
+	var any := false
+	for v in _allies:
+		if v != u and v.hp > 0 and _dist[u.cell * CELLS + v.cell] <= u.reach:
+			_effect(v.id, "gauge", amount, v.gauge, v.gauge + amount)
+			v.gauge += amount
+			u.stat_gauge_given += amount
+			any = true
+	if not any:
+		return false
+	for f in _foes:
+		if f.hp > 0 and _dist[u.cell * CELLS + f.cell] <= u.range:
+			_set_focus(f, u.id)
+	_follow_up(u)
+	return true
+
+
+func _zoom(u: DogUnit) -> bool:
+	var amount := _shield_amount(u, u.shield_pm)
+	var gained := 0
+	for v in _allies:
+		if v.hp > 0 and _dist[u.cell * CELLS + v.cell] <= u.reach:
+			gained += _give_shield(v, amount)
+	if gained == 0:
+		return false
+	u.stat_shielded += gained
+	var mirror := u.cell - u.cell % COLS + (COLS - 1 - u.cell % COLS)
+	if _grid[mirror] == -1:
+		_move(u, mirror, "move")
+	_follow_up(u)
+	return true

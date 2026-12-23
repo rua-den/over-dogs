@@ -1,0 +1,15 @@
+{
+  "foes": [
+    {"id": "chuot", "name": "Chuột đồng", "art": "rat", "tag": "rat", "hp": 80, "power": 13, "speed": 100, "range": 1, "pattern": "near"},
+    {"id": "chuot-lau", "name": "Chuột lẻn", "art": "rat", "tag": "rat", "hp": 70, "power": 12, "speed": 112, "range": 1, "pattern": "weak"},
+    {"id": "chuot-dau-dan", "name": "Chuột đầu đàn", "art": "rat", "tag": "rat", "hp": 240, "power": 22, "speed": 104, "range": 1, "pattern": "near"},
+    {"id": "bo", "name": "Bọ sừng", "art": "beetle", "tag": "shell", "hp": 110, "power": 14, "speed": 86, "range": 1, "pattern": "near", "shell": true},
+    {"id": "qua", "name": "Quạ xám", "art": "crow", "tag": "crow", "hp": 70, "power": 13, "speed": 92, "range": 3, "pattern": "weak"},
+    {"id": "qua-den", "name": "Quạ đen", "art": "crow", "tag": "crow", "hp": 90, "power": 14, "speed": 98, "range": 2, "pattern": "near"},
+    {"id": "coc", "name": "Cóc bùn", "art": "bog-toad", "tag": "toad", "hp": 135, "power": 16, "speed": 86, "range": 1, "pattern": "near"},
+    {"id": "lua", "name": "Lửa ma", "art": "wisp", "tag": "wisp", "hp": 75, "power": 15, "speed": 106, "range": 3, "pattern": "weak"},
+    {"id": "ho-ve", "name": "Hộ Vệ Đa Cổ", "art": "root-guardian", "tag": "boss", "hp": 340, "power": 28, "speed": 96, "range": 2, "pattern": "boss"},
+    {"id": "cua-gom", "name": "Cua Gốm", "art": "kiln-crab", "tag": "shell", "hp": 260, "power": 24, "speed": 94, "range": 1, "pattern": "near", "shell": true},
+    {"id": "coc-tia", "name": "Cóc Tía", "art": "bog-toad", "tag": "toad", "hp": 380, "power": 29, "speed": 98, "range": 2, "pattern": "boss", "art_note": "tranh tạm"}
+  ]
+}

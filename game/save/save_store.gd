@@ -8,7 +8,10 @@ extends RefCounted
 ## tệp đích luôn được dời hoặc xóa trước.
 ## FileAccess.flush không phải fsync, nên chưa bảo đảm khi mất điện đột ngột.
 
-const VERSION := 1
+## 2: thêm "player" (xem meta/player.gd). Bản 1 đọc được và được chuyển khi đọc:
+## ngo-tre, san-phoi-giu-co, bo-muong, ben-nuoc, dau-lang ứng với màn 1..5, chỉ tính
+## đoạn liền từ màn đầu; "cleared" cũ giữ nguyên cho giao diện hiện tại.
+const VERSION := 2
 const MAIN := "save.json"
 const BACKUP := "save.bak.json"
 const TEMP := "save.tmp.json"
@@ -49,6 +52,7 @@ static func default_state() -> Dictionary:
 		"speed": 1,
 		"cleared": [] as Array[String],
 		"battles": 0,
+		"player": Player.default_state(),
 	}
 
 
@@ -218,7 +222,10 @@ func _read(file_name: String) -> Dictionary:
 	var state: Variant = _parse(body)
 	if not state is Dictionary:
 		return {"kind": Kind.BAD}
-	return {"kind": Kind.GOOD, "revision": int(revision), "state": _sanitize(state)}
+	var clean := _sanitize(state)
+	if version == 1:
+		Player.new(clean.player).import_legacy(clean.cleared)
+	return {"kind": Kind.GOOD, "revision": int(revision), "state": clean}
 
 
 static func _parse(text: String) -> Variant:
@@ -275,5 +282,9 @@ static func _sanitize(raw: Dictionary) -> Dictionary:
 	var battles: Variant = raw.get("battles")
 	if _is_number(battles):
 		state.battles = int(clampf(float(battles), 0.0, 1e9))
+
+	var player: Variant = raw.get("player")
+	if player is Dictionary:
+		state.player = Player.sanitize(player)
 
 	return state
