@@ -1,0 +1,31 @@
+{
+  "compatible": true,
+  "godot": "4.8-stable (official)",
+  "issues": [],
+  "nativeBodyAndLayerLoops": 44,
+  "nativeCrops": 176,
+  "nativeMs": [
+    84,
+    77,
+    84,
+    77
+  ],
+  "sourceSHA256": "817b32fae2bf30ff210c697fc8a6bb49f73cc0727b9cf89aa21b6f3fb259c3d2",
+  "authoredPivot": null,
+  "reviewOnlyPivot": [
+    64,
+    119
+  ],
+  "itemSHA256": {
+    "red-collar": "57738d8baf9b21da6ae66dce0f873ff4f5d29145e82bcf64464ea96689b03e12",
+    "reed-collar": "52a5e8d57cd9c1d23e6f47fb5b4f902f0534a523e58f27fe30e4b2dd66284693",
+    "tin-collar": "ee944f529cec360320467fa158110690262a2dfb3dc593d5de19f0b942c2f318",
+    "cloth-band": "db7e8b297d86f820a33a95622edc6d968a40e596c950dfe4e83c716a7957edb8",
+    "blue-band": "33046a5ad21be838cf82ab3bf45483d6c9edb74bd999304eef1b644ea7615c9b",
+    "guard-band": "78b95aefadacdb1bc49e30b27f9afb045fb816bb22177e29557c7bdf2546c9c4",
+    "soft-paws": "daaea63a807c38bc8c358ffbf1b1d423a11fa6fefdb03e61e6a8ac04271f2d1c",
+    "leather-paws": "1110688fd5f6039e8d4dbbc54be3fb6c001c7fdb4070b484b4833ce3d6a38a43",
+    "runner-paws": "6db9dd279a757d54b62cdc6b93f07bf60b8abb0e4a8e91c79b4ea7afab407570",
+    "field-vest": "8353feb6d9f6ee5ce3246897198dc2ec31217d7aae5cf71900af5aad07e1a2bd"
+  }
+}

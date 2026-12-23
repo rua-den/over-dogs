@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "identity": "pug",
+  "saveOwner": "pug",
+  "ownerId": "pug",
+  "ownerRosterIndex": 14,
+  "age": "adult",
+  "action": "run",
+  "loop": true,
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "cell": [
+    128,
+    128
+  ],
+  "attachmentOrigin": [
+    0,
+    0
+  ],
+  "pivot": null,
+  "frameMs": [
+    95,
+    95,
+    105,
+    105
+  ],
+  "paintOrder": [
+    "vest",
+    "paws",
+    "band",
+    "collar"
+  ],
+  "reference": {
+    "src": "../run/pug.webp",
+    "sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+    "scope": "shipped-yard-run",
+    "upstream": {
+      "commit": "54fd39cb42e454d52a9af2a8877a3bea4fb221e5",
+      "path": "prototypes/p0a5-04/art/run/pug.webp",
+      "gitBlob": "c3997f93013806c83b8a30792809c08a1cfdef78"
+    }
+  },
+  "sourceSHA256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+  "frames": [
+    {
+      "direction": "down",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 95,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "down",
+      "index": 1,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 95,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "down",
+      "index": 2,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 105,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "down",
+      "index": 3,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 105,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "left",
+      "index": 0,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 95,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "left",
+      "index": 1,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 95,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "left",
+      "index": 2,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 105,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "left",
+      "index": 3,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 105,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "right",
+      "index": 0,
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 95,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "right",
+      "index": 1,
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 95,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "right",
+      "index": 2,
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 105,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "right",
+      "index": 3,
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 105,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "up",
+      "index": 0,
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 95,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "up",
+      "index": 1,
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 95,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "up",
+      "index": 2,
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 105,
+      "event": null,
+      "pose": null
+    },
+    {
+      "direction": "up",
+      "index": 3,
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "pivot": null,
+      "ms": 105,
+      "event": null,
+      "pose": null
+    }
+  ],
+  "auditedWebFrames": "Existing stock yard drives its Run crop by walked distance. Native milliseconds preserve the canonical source manifest; overlays use the exact pose index, no extra timer or pivot.",
+  "items": {
+    "red-collar": {
+      "slot": "collar",
+      "file": "red-collar.png",
+      "sha256": "21d7b30f5d83dc52cb90e7bec0c4ae5ab8105ca43b32ed7123c1791dcd7d5809"
+    },
+    "reed-collar": {
+      "slot": "collar",
+      "file": "reed-collar.png",
+      "sha256": "577032a1a10b45a3071cbef4980104ec26adba85704c53d980948923c2f55bbe"
+    },
+    "tin-collar": {
+      "slot": "collar",
+      "file": "tin-collar.png",
+      "sha256": "c776fc980765107112d9709e17239431d480c14b9a10be7cbd2d7e3e9149cd06"
+    },
+    "cloth-band": {
+      "slot": "band",
+      "file": "cloth-band.png",
+      "sha256": "ff11b960f42cd5e6618083f058b96546ffc2f266d750c222b7a66e56e9ea644d"
+    },
+    "blue-band": {
+      "slot": "band",
+      "file": "blue-band.png",
+      "sha256": "61b3d0cbce4077040a9727a26340bbea6494a781965fd1721baf734fd8f1c4d3"
+    },
+    "guard-band": {
+      "slot": "band",
+      "file": "guard-band.png",
+      "sha256": "a74aa393de6adf99a413f82fb91c4db74a982f4748924b0cbef1c9c71c0fa3b5"
+    },
+    "soft-paws": {
+      "slot": "paws",
+      "file": "soft-paws.png",
+      "sha256": "5dbaea6072bd47a437fcfb70e687bb273d19fcf55f0228652a22c45cb701bf45"
+    },
+    "leather-paws": {
+      "slot": "paws",
+      "file": "leather-paws.png",
+      "sha256": "9535f10a424bd090df5568a25e02e08909781da0da87be25346582e94a9db54e"
+    },
+    "runner-paws": {
+      "slot": "paws",
+      "file": "runner-paws.png",
+      "sha256": "56cddc420da1b7d781a0f785ffd9de633cb739641f042900559d8b81c01cf578"
+    },
+    "field-vest": {
+      "slot": "vest",
+      "file": "field-vest.png",
+      "sha256": "122c37426b07e46a045e93d7d4a0f0fdf9a64c621b67e237b097f4153ef42e76"
+    }
+  }
+}

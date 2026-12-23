@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Milo and Mực: fitted overlays follow the original stock distance-clock Run."""
+"""Stock fitted Run: exact body and real travel-selected frame, default or --final-three."""
 import functools
 import json
 import os
@@ -26,8 +26,22 @@ DOGS = {
     "milo":(2,"milo",256,"../p0a5-03/milo256.png","0485a75ec89f9b274027748977eba94068c8a341535cb72060cc8196f43a71b8"),
     "collie":(5,"border-collie",128,"art/run/border-collie.webp","fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2"),
 }
-MILO=["field-vest","soft-paws","cloth-band","red-collar"]
-MUC=["leather-paws","blue-band","reed-collar"]
+KITS = {
+    "milo":["field-vest","soft-paws","cloth-band","red-collar"],
+    "collie":["leather-paws","blue-band","reed-collar"],
+}
+FINAL="--final-three" in sys.argv[3:]
+if FINAL:
+    DOGS = {
+        "golden":(10,"golden-retriever",128,"art/run/golden-retriever.webp","817b32fae2bf30ff210c697fc8a6bb49f73cc0727b9cf89aa21b6f3fb259c3d2"),
+        "dachshund":(13,"dachshund",128,"art/run/dachshund.webp","aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2"),
+        "pug":(14,"pug",128,"art/run/pug.webp","9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480"),
+    }
+    KITS = {
+        "golden":["field-vest","soft-paws","red-collar"],
+        "dachshund":["leather-paws","cloth-band","reed-collar"],
+        "pug":["runner-paws","blue-band","tin-collar"],
+    }
 ALL={f"{d}:{n}" for d in ("down","left","right","up") for n in range(4)}
 RECEIPT={}
 ERRORS=[]
@@ -158,16 +172,31 @@ def journey(browser,w,h,full=False):
     p.goto(URL+'?scene=ten')
     # A stocked preview supplies coins only; kennel/gear/ball/state writes are
     # produced by actual touch and button actions.
-    wear('milo',MILO)
-    wear('collie',MUC)
-    idle(p,'milo',MILO);idle(p,'collie',MUC)
-    assert p.locator('.pet:not([data-a="dog:2"]):not([data-a="dog:5"]) .od-stock-run-gear').count()==0
-    others=p.locator('.pet:not([data-a="dog:2"]):not([data-a="dog:5"])').evaluate_all('ds=>ds.map(e=>e.dataset.a.split(":")[1])')
+    for owner,kit in KITS.items(): wear(owner,kit)
+    for owner,kit in KITS.items(): idle(p,owner,kit)
+    first,last=next(iter(KITS)),next(reversed(KITS))
+    first_yard=yard(DOGS[first][0])
+    exclusions=''.join(f':not([data-a="dog:{spec[0]}"])' for spec in DOGS.values())
+    others_selector='.pet'+exclusions
+    assert p.locator(others_selector+' .od-stock-run-gear').count()==0
+    if FINAL:
+        # Real UI adds Gạo next to Bắp; the two share a body but not an owner.
+        act('yardRoster');act('yardpick:8');act('swap');act('yardRoster');act('home')
+        act('kennel');act('pick:4');act('profile');act('swap');act('kennel');act('home')
+        p.emulate_media(reduced_motion='no-preference')
+        p.wait_for_function('''()=>{const g=document.querySelector('.pet[data-a="dog:4"] .pup');
+          return g?.querySelector('.od-live-idle')?.hidden &&
+            getComputedStyle(g).backgroundImage.includes('golden-retriever.webp')&&
+            !g.querySelector('.od-stock-run-gear')}''')
+        assert not p.locator(yard(4)+' .od-stock-run-gear').count()
+        p.emulate_media(reduced_motion='reduce')
+        assert not p.locator(yard(4)+' [data-equipped-items]').count()
+    others=p.locator(others_selector).evaluate_all('ds=>ds.map(e=>e.dataset.a.split(":")[1])')
     for n in others:
         act('yardRoster');act('yardpick:'+n);act('swap')
         act('yardRoster');act('home')
-    assert p.locator('.pet').count()==2
-    p.evaluate(PREP,[DOGS,{'milo':MILO,'collie':MUC}])
+    assert p.locator('.pet').count()==len(DOGS)
+    p.evaluate(PREP,[DOGS,KITS])
     p.emulate_media(reduced_motion="no-preference")
     for j,(x,y) in enumerate([(84,56),(16,56),(16,34),(17,80),(84,80),(81,34),(34,35),(72,77)]):
         throw(x,y)
@@ -183,16 +212,17 @@ def journey(browser,w,h,full=False):
         assert all(set(v['seen'])==ALL for v in taken['dogs'].values()),taken
     # Capture an actual worn moving state, then switch preferences while it moves.
     throw(84,71)
-    p.wait_for_selector(yard(2)+' canvas.od-stock-run-gear:visible')
+    p.wait_for_selector(first_yard+' canvas.od-stock-run-gear:visible')
     p.screenshot(path=str(OUT/f'{w}-live-run.png'),animations='allow')
     p.emulate_media(reduced_motion='reduce')
-    idle(p,'milo',MILO);idle(p,'collie',MUC)
+    for owner,kit in KITS.items(): idle(p,owner,kit)
     assert not p.locator('.od-stock-run-gear:visible').count()
     p.reload()
-    idle(p,'milo',MILO);idle(p,'collie',MUC)
-    wear('collie',['field-vest'],buy=False)
-    idle(p,'milo',MILO[1:]);idle(p,'collie',['field-vest',*MUC])
-    p.evaluate(PREP,[DOGS,{'milo':MILO[1:],'collie':['field-vest',*MUC]}])
+    for owner,kit in KITS.items(): idle(p,owner,kit)
+    wear(last,['field-vest'],buy=False)
+    after_transfer={**KITS,first:KITS[first][1:],last:['field-vest',*KITS[last]]}
+    for owner,kit in after_transfer.items(): idle(p,owner,kit)
+    p.evaluate(PREP,[DOGS,after_transfer])
     p.emulate_media(reduced_motion='no-preference')
     throw(82,57);p.locator('.od-ball').wait_for(state='detached')
     after=good_receipt()
@@ -201,20 +231,21 @@ def journey(browser,w,h,full=False):
     act('runDemo')
     assert p.locator('.od-run-zone .od-stock-run-gear').count()==0
     assert p.locator('.od-run-zone [data-kind=milo]').count()==1
-    act('home');select('milo')
-    for item in MILO[1:]:
+    act('home');select(first)
+    for item in after_transfer[first]:
         act('campaign:equip-'+item)
         assert p.evaluate('(id)=>state.campaign.gear[id]',item) is None
     home();p.reload()
-    idle(p,'milo',[]);idle(p,'collie',['field-vest',*MUC])
-    assert not p.locator(yard(2)+' .od-stock-run-gear').count()
+    for owner,kit in after_transfer.items(): idle(p,owner,[] if owner==first else kit)
+    assert not p.locator(first_yard+' .od-stock-run-gear').count()
     p.emulate_media(reduced_motion='no-preference')
     throw(81,73)
-    p.wait_for_function('''s=>{const t=document.querySelector(s);return t?.querySelector('.od-live-idle').hidden &&
-      getComputedStyle(t.querySelector('.pup')).backgroundImage.includes('milo256.png') &&
-      !t.querySelector('.od-stock-run-gear')}''',arg=yard(2))
+    p.wait_for_function('''([s,body])=>{const t=document.querySelector(s);return t?.querySelector('.od-live-idle').hidden &&
+      getComputedStyle(t.querySelector('.pup')).backgroundImage.includes(body) &&
+      !t.querySelector('.od-stock-run-gear')}''',arg=[first_yard,DOGS[first][3].split('/')[-1]])
     RECEIPT[str(w)]={'original':taken,'afterTransfer':after,'prefersReduceIdle':True,
-                     'noGearInCompareRoute':True,'removedGearPersistAndBodyStillRuns':True}
+                     'noGearInCompareRoute':True,'removedGearPersistAndBodyStillRuns':True,
+                     'sameBreedGaoBare':True if FINAL else None}
     ctx.close()
     print(f"{w}px: original CSS body, exact independently painted moving layers, transfer, reduced Idle",flush=True)
 
