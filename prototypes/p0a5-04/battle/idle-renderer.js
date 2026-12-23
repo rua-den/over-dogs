@@ -7,6 +7,17 @@
   const sheets = new Map();
   const aliases = {vang:'vang-battle',collie:'border-collie',husky:'siberian-husky',golden:'golden-retriever',pembroke:'pembroke-corgi'};
 
+  // Only this exact ontogenetic/pose identity has audited transparent layers.
+  // Old and unrelated dogs, foes, running actors and not-yet-loaded files retain
+  // their unmodified authored sprites. Match slot order of the equipment portrait.
+  const wornSlots=[
+    ['field-vest'],['soft-paws','leather-paws','runner-paws'],
+    ['cloth-band','blue-band','guard-band'],['red-collar','reed-collar','tin-collar']
+  ];
+  function registered(identity, foe, items) {
+    if(foe||identity!=='vang-battle'||!Array.isArray(items)) return [];
+    return wornSlots.map(slot=>slot.find(id=>items.includes(id))).filter(Boolean);
+  }
   function sheet(clip) {
     if (!sheets.has(clip.file)) {
       const image=new Image();
@@ -41,6 +52,15 @@
       const {cell}=v.clip,ctx=v.ctx;
       ctx.clearRect(0,0,cell,cell);
       ctx.drawImage(v.image,frame*cell,row*cell,cell,cell,0,0,cell,cell);
+      const drawn=[];
+      for(const [id,layer] of v.gear){
+        if(!layer)continue;
+        ctx.drawImage(layer,frame*cell,row*cell,cell,cell,0,0,cell,cell);drawn.push(id);
+      }
+      if(drawn.length){
+        v.canvas.dataset.equippedItems=drawn.join(' ');
+        v.canvas.dataset.equippedFrames='idle:'+catalog.directions[row]+':'+frame;
+      }else{delete v.canvas.dataset.equippedItems;delete v.canvas.dataset.equippedFrames;}
       if(v.row!==row){
         const facing=catalog.directions[row];
         v.canvas.style.setProperty('--idle-facing-scale',String(v.clip.facingScale?.[facing]??1));
@@ -77,7 +97,7 @@
     const vis=()=>{last=performance.now(); update();};
     window.addEventListener('blur',blur);window.addEventListener('focus',focus);
     document.addEventListener('visibilitychange',vis);reduced.addEventListener('change',vis);
-    function add(token,u,live=false){
+    function add(token,u,live=false,wornIds=[]){
       // Never resolve an opposing unit from the canine namespace.
       const group=u.foe?catalog.foes:catalog.clips;
       const identity=u.foe?u.art:(aliases[u.art]||u.art);
@@ -88,11 +108,18 @@
       const ctx=canvas.getContext('2d');if(!ctx)return;
       const totals=catalog.directions.map(facing=>(clip.facingMs?.[facing]||clip.ms).reduce((a,b)=>a+b,0));
       // Different individual animals breathe/blink at different times.
-      const v={clip,ctx,canvas,totals,token,live,showIdle:true,pos:u.pos,facing:u.dir<0?'left':'right',frame:-1,row:-1,image:null,actionUntil:0,windup:false,offset:u.id*193};
+      const v={clip,ctx,canvas,totals,token,live,gear:new Map(),showIdle:true,pos:u.pos,facing:u.dir<0?'left':'right',frame:-1,row:-1,image:null,actionUntil:0,windup:false,offset:u.id*193};
       const fallback=token.querySelector('.od-b-dog');
       ctx.imageSmoothingEnabled=false;canvas.dataset.identity=identity;canvas.dataset.faction=u.foe?'foe':'ally';
       canvas.style.transformOrigin=clip.pivot.map(x=>(x*100/clip.cell)+'%').join(' ');
       entries.set(u.id,v);token.append(canvas);
+      for(const id of registered(identity,u.foe,wornIds)){
+        v.gear.set(id,null); // stable painter order, independent of download order.
+        sheet({file:'art/gear-vang-idle-v1/'+id+'.png',cell:clip.cell,ms:clip.ms}).then(layer=>{
+          if(ended||entries.get(u.id)!==v)return;
+          v.gear.set(id,layer);v.frame=-1;update(); // also paint a stationary/reduced-motion actor.
+        }).catch(()=>{}); // a missing garment never hides the dog.
+      }
       sheet(clip).then(img=>{
         if(ended || entries.get(u.id)!==v)return;
         v.image=img;update();canvas.hidden=live&&!v.showIdle;
@@ -101,8 +128,8 @@
     }
     // Independent of battle units: live scene actors keep their own geometry, hit
     // target, and source artwork fallback. Walking shows their real Run instead.
-    function actor(host,id,identity,facing='down'){
-      add(host,{id,art:identity,foe:false,dir:1},true);
+    function actor(host,id,identity,facing='down',wornIds=[]){
+      add(host,{id,art:identity,foe:false,dir:1},true,wornIds);
       const v=entries.get(id);if(!v)return null;
       v.facing=facing;host.dataset.actorIdentity=identity;
       return (dir,showIdle)=>{

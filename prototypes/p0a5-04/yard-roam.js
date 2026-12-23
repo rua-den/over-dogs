@@ -254,14 +254,14 @@
     if(yard){yard.idles?.destroy();clearBall(yard);yard.observer?.disconnect();yard.zone.removeEventListener('click',tap)}
     yard=null;
   }
-  function mount(zone,{demo=false,label=null,pace=null,pause=null,reduced=null,allowVangRun=false}={}){
+  function mount(zone,{demo=false,label=null,pace=null,pause=null,reduced=null,allowVangRun=false,vangWorn=[]}={}){
     unmount();if(!zone)return;
     const idles=demo?null:window.ODBattleIdle?.create();
     const ps=[...zone.querySelectorAll('.pet')].map((el,i)=>{
       const icon=el.querySelector('.pup'),type=el.dataset.kind;
       const clip=Object.hasOwn(files,type)?new URL(files[type],src).href:null;
       const p={el,icon,clip,x:parseFloat(el.style.left),y:parseFloat(el.style.top),wait:i===0?.4:i*.08,phase:0,dir:demo?2:0,ballOnly:!demo&&type==='vang'};
-      if(idles&&Object.hasOwn(idleDogs,type))p.showIdle=idles.actor(icon,i,idleDogs[type],'down');
+      if(idles&&Object.hasOwn(idleDogs,type))p.showIdle=idles.actor(icon,i,idleDogs[type],'down',type==='vang'?vangWorn:[]);
       if(clip){
         el.dataset.atlas=type;
         icon.style.backgroundImage='url('+JSON.stringify(clip)+')';
