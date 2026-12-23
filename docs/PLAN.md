@@ -41,6 +41,8 @@ Phần này thay các đoạn cũ bên dưới khi hai bên khác nhau. Đoạn 
 | 4 · Đủ 60 màn, 12 cún | Thêm tháp, trùm tuần, nhiệm vụ, tiếng Anh. Sau đó thử kín trên Google Play |
 | 5 · Ra mắt nhỏ | Đo người chơi quay lại trước khi làm thêm |
 | 6 · Mở bán | Chỉ sau khi Bước 5 đạt |
+
+**Tình trạng 24/12/2026:** Bước 1 còn thiếu phép thử trên điện thoại thật (hoãn, đang làm bản PC trước). Bước 2 đã nằm trong game, còn phải hạ Milo và Vàng trong nhóm đội mạnh và chỉnh nhịp ngày 7, xem [BALANCE](BALANCE.md). Bước 3 chơi được đủ 20 màn trên PC, còn thiếu dáng đánh, trúng đòn, ngã và tranh Cóc Tía. Cổng A cần người lạ chơi thử, chưa làm.
 | 7 · Mở rộng | Vùng đồng quê, tài khoản, bày trận quái, sàn diễn |
 
 ## Điều chỉnh đã chốt · Các cún không đánh đồng loại

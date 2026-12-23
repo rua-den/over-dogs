@@ -26,24 +26,24 @@ Bốn vai: Đỡ đòn, Cắn, Sủa xa, Hỗ trợ.
 
 | Cún | Giống | Vai | Máu | Lực | Tốc | Tầm | Riêng |
 |---|---|---|---:|---:|---:|---:|---|
-| Vàng | Chó cỏ | Đỡ đòn | 180 | 27 | 109 | 1 | |
-| Mực | Border Collie | Đỡ đòn | 200 | 26 | 94 | 1 | Giảm 12% sát thương |
-| Tuyết | Samoyed | Đỡ đòn | 215 | 23 | 90 | 1 | Giảm 10% sát thương |
+| Vàng | Chó cỏ | Đỡ đòn | 171 | 27 | 106 | 1 | |
+| Mực | Border Collie | Đỡ đòn | 190 | 26 | 94 | 1 | Giảm 12% sát thương |
+| Tuyết | Samoyed | Đỡ đòn | 215 | 23 | 87 | 1 | Giảm 10% sát thương |
 | Milo | Corgi Cardigan | Cắn | 165 | 29 | 117 | 1 | |
-| Lạp Xưởng | Dachshund | Cắn | 140 | 25 | 104 | 2 | |
-| Xoáy | Phú Quốc | Cắn | 155 | 31 | 112 | 1 | |
-| Bắp | Golden | Sủa xa | 110 | 22 | 106 | 3 | |
+| Lạp Xưởng | Dachshund | Cắn | 140 | 24 | 104 | 2 | |
+| Xoáy | Phú Quốc | Cắn | 147 | 31 | 112 | 1 | |
+| Bắp | Golden | Sủa xa | 116 | 22 | 106 | 3 | |
 | Đậu | Beagle | Sủa xa | 112 | 21 | 104 | 3 | |
 | Xù | Poodle | Sủa xa | 118 | 23 | 107 | 3 | |
 | Mây | Husky | Hỗ trợ | 185 | 27 | 98 | 1 | |
-| Bánh Bao | Pug | Hỗ trợ | 155 | 24 | 103 | 2 | |
+| Bánh Bao | Pug | Hỗ trợ | 155 | 24 | 97 | 2 | |
 | Bông | Corgi Pembroke | Hỗ trợ | 145 | 24 | 108 | 1 | |
 
 Tên Tuyết, Xù, Xoáy là đề xuất.
 
 ## 2. Chiêu
 
-Chiêu tự dùng ở lượt thứ 3. Riêng Lạp Xưởng ở lượt thứ 4.
+Chiêu tự dùng sau mỗi 3 lượt. Đậu và Xù: 2 lượt. Tuyết: 4 lượt. Lạp Xưởng: 5 lượt. Lần đầu, Mây dùng ở lượt 2, Xoáy ở lượt 4. Chưa dùng được thì chiêu được giữ lại.
 
 | Cún | Chiêu | Tác dụng | Cái giá |
 |---|---|---|---|
@@ -52,10 +52,10 @@ Chiêu tự dùng ở lượt thứ 3. Riêng Lạp Xưởng ở lượt thứ 4
 | Tuyết | Ôm ấm | Hồi máu các bạn đứng sát | Đứng cụm thì dễ dính đòn quét |
 | Milo | Cắn gót | 160% lực, lùi nửa thanh | Con quái đó quay sang đánh Milo |
 | Lạp Xưởng | Đào hầm | Chui ra sau lưng con đánh xa, 190% lực | Ra đó một mình |
-| Xoáy | Vồ | Nhảy vào con yếu nhất trong 4 ô, 190% lực, hạ được thì thêm 40% thanh | Dễ phá đội hình |
+| Xoáy | Vồ | Nhảy vào con yếu nhất trong 4 ô, 190% lực, hạ được bằng cú vồ thì thêm 40% thanh | Dễ phá đội hình |
 | Bắp | Sủa vang | Trúng cả quái bên cạnh. Hạ quái thì tha đồ về, hồi máu cho bạn yếu nhất | |
 | Đậu | Đánh hơi | Con bị đánh dấu chịu thêm 20% sát thương từ cả đàn | |
-| Xù | Làm trò | Hai con quái đứng xem, lùi 55% thanh | Lượt đó không gây sát thương |
+| Xù | Làm trò | Hai con quái đứng xem, lùi 75% thanh | Lượt đó không gây sát thương |
 | Mây | Hú | Bạn trong 2 ô được thêm 55% thanh | Quái gần đó nhắm vào Mây |
 | Bánh Bao | Ngủ khì | Tiếng ngáy hồi máu mọi bạn trong 2 ô | Lượt đó không đánh |
 | Bông | Chạy cuồng | Tạo khiên cho bạn trong 2 ô rồi vụt sang cánh kia | |
@@ -157,15 +157,15 @@ Mười món đã có tranh trên 6 cún. Còn thiếu 2 áo.
 
 ### Sáu cách ráp
 
-Đủ 4 món của một bộ, hoặc 2+2. Cách tốt nhất theo mô phỏng (đo trước khi giảm bộ Chạy Đồng và thêm luật chống khóa lượt, phải đo lại ở Bước 2):
+Đủ 4 món của một bộ, hoặc 2+2. Đo lại ngày 24/12/2026 trên luật trận thật:
 
-- **Canh Sân 4:** Vàng, Mực, Milo, Xoáy. Xoáy lao vào giữa nên cần sống lâu hơn cần đau.
-- **Săn Đêm 4:** Lạp Xưởng, Bắp, Đậu, Xù, Bánh Bao.
-- **Chạy Đồng 4:** Mây, để hú sớm.
-- **Chạy Đồng 2 + Săn Đêm 2:** Bông. Bắp và Đậu dùng cũng gần bằng bộ tốt nhất.
-- **Canh Sân 2 + Săn Đêm 2:** Tuyết, ngang với Săn Đêm 4.
+- **Canh Sân** hợp Mực, Xoáy.
+- **Săn Đêm** hợp Lạp Xưởng, Bắp, Xù.
+- **Chạy Đồng** hợp Vàng, Milo, Mây, Bông.
+- **Chạy Đồng 2 + Săn Đêm 2** hợp Đậu.
+- Tuyết mặc bộ nào cũng gần như nhau.
 
-Chọn đúng bộ thay vì sai bộ đổi được khoảng 5–10 điểm phần trăm tỉ lệ thắng cho một con.
+Chọn đúng bộ thay vì sai bộ đổi được 1–12 điểm phần trăm tỉ lệ thắng cho một con.
 
 ### Bùa, mở ở màn 43
 
@@ -179,7 +179,7 @@ Cuối trận ghi, ví dụ, "Canh Sân đỡ 312 sát thương". Lưu được 
 
 **Không có con nào mạnh nhất mọi nơi. Đó là chủ ý.**
 
-- Thử mọi đội 5 con ở cùng sức mạnh: các đội có một con bất kỳ thắng trung bình 48–52%. Cuối game là 50–54%, Mây thấp nhất. Nhờ vậy không ai phải có cún mới mới thắng được.
+- Thử mọi đội 5 con ở cùng sức mạnh: các đội có một con bất kỳ thắng trung bình 48–52%. Cuối game là 47–54%. Nhờ vậy không ai phải có cún mới mới thắng được.
 - Con nào vượt trội hơn 10 điểm ở mọi loại trận thì phải chỉnh lại.
 
 ### Mạnh theo từng việc
@@ -190,21 +190,19 @@ Cuối trận ghi, ví dụ, "Canh Sân đỡ 312 sát thương". Lưu được 
 - **Giữ đội sống:** Bông, rồi Tuyết.
 - **Gánh trùm:** Vàng. Hạng nhì khi đánh Cua Gốm, yếu khi gặp nhiều quạ.
 
-### Năm đội mạnh cuối game
+### Vài đội mạnh cuối game
 
-Đo lại ngày 23/12/2026 theo luật chống khóa lượt và bậc chiêu mới, chưa mặc đồ. Đội trung bình thắng khoảng 50%.
+Đo ngày 24/12/2026 trên luật trận thật, đủ 792 đội, không có thưởng bộ đồ. Đội trung bình thắng khoảng 50%. Cách đo và số đầy đủ: [BALANCE](BALANCE.md).
 
-| Đội | Thành viên | Tỉ lệ thắng |
-|---|---|---:|
-| Lùa rồi vồ | Vàng, Mực, Milo, Lạp Xưởng, Xoáy | 77% |
-| Đàn săn | Vàng, Tuyết, Milo, Lạp Xưởng, Xoáy | 74% |
-| Tường dày | Vàng, Mực, Tuyết, Lạp Xưởng, Xoáy | 65% |
-| Vàng dẫn đàn | Vàng, Lạp Xưởng, Xoáy, Bông, Bắp | 63% |
-| Ôm nhau bắn xa | Mực, Tuyết, Bánh Bao, Bắp, Đậu | 60% |
+| Thành viên | Tỉ lệ thắng |
+|---|---:|
+| Vàng, Milo, Lạp Xưởng, Bắp, Mây | 97% |
+| Vàng, Mực, Milo, Lạp Xưởng, Xoáy | 93% |
+| Vàng, Xoáy, Đậu, Xù, Bánh Bao | 93% |
+| Tuyết, Bắp, Đậu, Mây, Bánh Bao | 87% |
+| Vàng, Lạp Xưởng, Xoáy, Xù, Bông | 77% |
 
-**Phải chỉnh ở Bước 2:** Vàng, Lạp Xưởng, Xoáy có mặt trong hầu hết đội mạnh. Đội xoay quanh Mây và Bông chỉ còn 50–55%.
-
-Đội tệ nhất thắng 13%: Vàng, Mực, Tuyết, Bông, Xù, nhiều con đỡ mà thiếu con cắn.
+**Còn phải chỉnh:** Milo có mặt trong 75% của 40 đội mạnh nhất cuối game, Vàng 65%, Bắp 63%. Mục tiêu là không quá 60%.
 
 **Xếp đội có nghĩa thật:** cùng sức mạnh, thế đứng tốt nhất chịu được quái mạnh hơn 15%. Thế tệ nhất chỉ chịu được quái yếu hơn 14%.
 
@@ -212,7 +210,7 @@ Cuối trận ghi, ví dụ, "Canh Sân đỡ 312 sát thương". Lưu được 
 
 ### Độ khó
 
-- Màn 1–10: quái +5,5% mỗi màn. Từ màn 11: +3,5%. Màn trùm nhân thêm 1,1.
+- Màn 1–10: quái +5,5% mỗi màn. Từ màn 11: +2,9%. Màn trùm nhân thêm 1,1.
 - Đã thử nhân 1,25 cho trùm: người chơi kẹt một chỗ 5–8 ngày. Giữ 1,1 thì chỗ kẹt dài nhất khoảng 3 ngày, trong lúc đó vẫn lên sao, lên chiêu.
 - Thua thì màn hình nói rõ vì sao và gợi ý: đổi chỗ, đổi bộ đồ, hay nâng cấp.
 
@@ -244,7 +242,7 @@ Cuối trận ghi, ví dụ, "Canh Sân đỡ 312 sát thương". Lưu được 
 - Khoảng trống dài nhất không có gì mới là 2 ngày.
 - Chơi 10 trận thì xong khoảng ngày 29, có thể trống tới 4 ngày. Chơi 40 trận thì khoảng ngày 21.
 - Lúc qua màn 60: khoảng cấp 40, 4 sao, ô đồ cấp 16. Nâng tối đa thì mạnh hơn màn 60 khoảng 1,35 lần, nên không ai bị kẹt cứng.
-- Nhịp này nhạy: đổi 3,5% thành 4% có thể làm chậm khoảng hai tuần. Phải chỉnh lại bằng số liệu người chơi thật.
+- Nhịp này nhạy: đổi mức tăng nửa điểm phần trăm có thể làm chậm khoảng hai tuần. Phải chỉnh lại bằng số liệu người chơi thật.
 
 ## 8. 60 màn, 6 chương
 

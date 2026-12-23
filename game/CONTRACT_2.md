@@ -1,5 +1,7 @@
 # Hợp đồng Bước 2 • Luật 12 cún, số liệu, máy cân bằng
 
+Con số trong `data/*.json` là số đang dùng. Số trong tệp này là số lúc khởi đầu, xem phần đã đổi ở [BALANCE](../docs/BALANCE.md).
+
 Số gốc: [GAME_DESIGN](../docs/GAME_DESIGN.md). Tệp này chốt chỗ mà tài liệu đó chưa nói rõ. Luật web cũ (`sim/`) giữ nguyên tới khi màn chơi chuyển hẳn sang luật mới.
 
 ## Số nguyên
@@ -27,7 +29,7 @@ Số gốc: [GAME_DESIGN](../docs/GAME_DESIGN.md). Tệp này chốt chỗ mà t
 - **Cấp ô là 4 rãnh chung cho cả đội** (vòng cổ, áo, khăn, giày), không thuộc về con cún. Thay cún không mất gì. Món đồ thì cún mặc.
 - Bậc chiêu theo cấp: 10, 25, 40.
 - `build_unit(dog_id, build, slot_levels, team_ids) -> Dictionary` cho `DogBattle`. `build`: `{level, star, gear: {collar, vest, band, paws}}`, mỗi món `{item, tier}`.
-- `foe_pm(stage) -> int`: màn 1–10 `1055^(n-1)`, từ 11 `1035`, trùm chương (n chia hết 10) nhân `1100`, nhân `tune_pm`. Áp cho máu và lực quái.
+- `foe_pm(stage) -> int`: màn 1–10 `1055^(n-1)`, từ 11 `1029`, trùm chương (n chia hết 10) nhân `1100`, nhân `tune_pm`. Áp cho máu và lực quái.
 - Giá: `level_cost(L) = 40 L`, `star_cost`, `slot_cost(L) = 5 L` (một rãnh thay cho năm, tổng chi không đổi), thưởng màn, rương, đánh lại.
 
 ## Trận • `battle/dog_battle.gd` (`class_name DogBattle extends RefCounted`), `battle/dog_unit.gd` (`DogUnit`)
