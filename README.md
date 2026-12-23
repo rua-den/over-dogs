@@ -8,7 +8,7 @@ Nuôi một chú chó cỏ ở vùng quê Việt Nam, tập hợp đội hình n
 
 ## Chơi thử Xóm nhỏ
 
-Chạy `python3 -m http.server 8000` từ gốc repo rồi mở **http://localhost:8000/**. Không cần npm, tài khoản hay Godot. [Điểm vào của game](prototypes/p0a5-04/index.html) dùng cùng bộ asset khi đưa lên web tĩnh; giữ cả thư mục `prototypes/p0a5-03/` vì chứa sân Goal v1 và sprite gốc.
+Chạy `python3 -m http.server 8000 --bind 127.0.0.1` (Windows: `py -m http.server 8000 --bind 127.0.0.1`) từ gốc repo rồi mở **http://127.0.0.1:8000/**. Không cần npm, tài khoản hay Godot. [Điểm vào của game](prototypes/p0a5-04/index.html) dùng cùng bộ asset khi đưa lên web tĩnh; giữ cả thư mục `prototypes/p0a5-03/` vì chứa sân Goal v1 và sprite gốc.
 
 1. Gặp Vàng, đặt tên, cho ăn rồi đưa đội năm cún vào trận hướng dẫn. Bốn bạn đầu là khách mượn; phần thưởng ba cơm chỉ cộng khi bấm nhận.
 2. Kết bạn với đàn, xếp đội, mở năm chặng qua ba vùng. Có chặng giữ hai trong ba cọc, chặng đánh trùm, đất sinh cơm, huấn luyện và mười món trang bị.
