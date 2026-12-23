@@ -102,6 +102,33 @@ for id in wear_ids:
     if run_wear_manifest['items'][id]['file']!=rel.name or hashlib.sha256((root/rel).read_bytes()).hexdigest()!=run_wear_manifest['items'][id]['sha256']:
         raise SystemExit('Mismatched Vàng Run outfit texture: '+id)
     files.append(rel)
+# Stock body sheets remain the exact CSS sources, with additive owned Run layers.
+for owner,identity,body,cell in (
+    ('milo','milo',legacy/'milo256.png',256),('collie','border-collie',play/'art/run/border-collie.webp',128),
+):
+    bank=play/'art'/('gear-'+owner+'-run-v1')
+    manifest=json.loads((root/bank/'manifest.json').read_text())
+    poses=manifest.get('frames')
+    signed_grid=poses==4 or isinstance(poses,list) and len(poses)==16 and all(
+        f['direction']==battle_catalog['directions'][i//4] and f['index']==i%4
+        and f['rect']==[i%4*cell,i//4*cell,cell,cell] for i,f in enumerate(poses))
+    if (manifest['identity']!=identity or manifest.get('ownerId',manifest.get('saveOwner'))!=owner
+        or not signed_grid or (manifest.get('action')!='run' and manifest.get('actions')!=['run'])
+        or manifest['directions']!=battle_catalog['directions'] or manifest['cell']!=[cell,cell]
+        or manifest.get('attachmentOrigin',manifest.get('origin'))!=[0,0]
+        or manifest['paintOrder']!=['vest','paws','band','collar']
+        or manifest.get('sourceSHA256',manifest.get('reference',{}).get('sha256'))!=hashlib.sha256((root/body).read_bytes()).hexdigest()
+        or set(manifest['items'])!=set(wear_ids)):
+        raise SystemExit('Invalid exact stock Run wardrobe registration: '+str(bank))
+    files.append(bank/'manifest.json')
+    for item in wear_ids:
+        rel=bank/(item+'.png')
+        data=(root/rel).read_bytes()
+        if (manifest['items'][item]['file']!=rel.name or hashlib.sha256(data).hexdigest()!=manifest['items'][item]['sha256']
+            or data[:16]!=b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR'
+            or int.from_bytes(data[16:20],'big')!=4*cell or int.from_bytes(data[20:24],'big')!=4*cell):
+            raise SystemExit('Mismatched stock Run outfit texture/grid: '+str(rel))
+        files.append(rel)
 files=list(dict.fromkeys(files))
 missing=[str(p) for p in files if not (root/p).is_file()]
 if missing: raise SystemExit('Missing runtime file: '+', '.join(missing))

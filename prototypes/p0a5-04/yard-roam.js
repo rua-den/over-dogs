@@ -62,13 +62,20 @@
 
   const vangClip=window.ODVangRun;
   const sheets=new Map(), authored=window.ODYardRunCatalog||{};
-  // Preserve palette/age: only the original juvenile chart has fitted Run gear.
+  // Fitted layers always use the matching registered body and original animation.
   // One item per slot; order matches the portrait and genuine Idle renderer.
   const wearSlots=[
     ['field-vest'],['soft-paws','leather-paws','runner-paws'],
     ['cloth-band','blue-band','guard-band'],['red-collar','reed-collar','tin-collar']
   ];
-  const wearSheets=new Map(wearSlots.flat().map(id=>[id,{file:'art/gear-vang-run-v1/'+id+'.png',sheet:[512,512]}]));
+  const layerBank=(folder,cell)=>new Map(wearSlots.flat().map(id=>[id,{file:'art/'+folder+'/'+id+'.png',sheet:[cell*4,cell*4]}]));
+  const wearSheets=layerBank('gear-vang-run-v1',128);
+  // These CSS runners still use the exact stock source/rasterizer and distance
+  // clock. Layer registration is by household owner AND actual body/scene.
+  const stockWear=new Map([
+    ['milo',{id:'milo',action:'dog:2',base:files.milo,cell:256,bank:layerBank('gear-milo-run-v1',256)}],
+    ['collie',{id:'border-collie',action:'dog:5',base:files['pack:4'],cell:128,bank:layerBank('gear-collie-run-v1',128)}]
+  ]);
   function loadRunSheet(clip){
     if(!clip)return null;
     if(!sheets.has(clip)){
@@ -99,6 +106,44 @@
       }
     }
     p.icon.append(canvas);p.el.dataset.authoredRun=id;if(p.ballOnly)p.el.dataset.vangRun='ready';
+  }
+  function attachStockWear(p,owner,items){
+    const fit=stockWear.get(owner);
+    if(!fit||p.el.dataset.a!==fit.action||p.clip!==new URL(fit.base,src).href||!Array.isArray(items))return;
+    const ids=wearSlots.map(slot=>slot.find(id=>items.includes(id))).filter(Boolean);
+    if(!ids.length)return;
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=fit.cell;
+    canvas.className='od-stock-run-gear';canvas.hidden=true;canvas.dataset.runId=fit.id;canvas.setAttribute('aria-hidden','true');
+    const ctx=canvas.getContext('2d');if(!ctx)return;ctx.imageSmoothingEnabled=false;
+    const gear=new Map(ids.map(id=>[id,null]));
+    const run=p.stockWear={canvas,ctx,gear,cell:fit.cell,row:-1,frame:-1};
+    p.icon.append(canvas);
+    for(const id of ids)loadRunSheet(fit.bank.get(id))?.then(layer=>{
+      if(!layer||!canvas.isConnected||p.stockWear!==run)return;
+      gear.set(id,layer);run.frame=-1;
+    });
+  }
+  function drawStockWear(p,running){
+    const run=p.stockWear;
+    if(!run)return;
+    if(!running||pref.matches){run.canvas.hidden=true;return}
+    // Mirror the exact drawFour sample without replacing/rescaling the body
+    // or restarting its frame clock. Milo inherits the existing single .82 transform.
+    const row=p.drawnDir, frame=p.drawnPose, {canvas,ctx,cell}=run;
+    if(run.row!==row||run.frame!==frame){
+      ctx.clearRect(0,0,cell,cell);
+      const ids=[];
+      for(const [id,img] of run.gear)if(img){
+        ctx.drawImage(img,frame*cell,row*cell,cell,cell,0,0,cell,cell);ids.push(id);
+      }
+      if(ids.length){
+        canvas.dataset.equippedItems=ids.join(' ');
+        canvas.dataset.equippedFrames='run:'+facing[row]+':'+frame;
+      }else{delete canvas.dataset.equippedItems;delete canvas.dataset.equippedFrames;}
+      canvas.dataset.facing=facing[row];canvas.dataset.frame=String(frame);
+      run.row=row;run.frame=frame;
+    }
+    canvas.hidden=!canvas.hasAttribute('data-equipped-items');
   }
   function aim(p){
     p.chasing=false;p.speed=0;
@@ -219,6 +264,7 @@
     if(p.clip)drawFour(p);
     const running=p.vangRun?drawVang(p):p.running;
     p.showIdle?.(facing[p.dir],!running);
+    drawStockWear(p,running);
   }
   function refresh(s){
     s.ps.forEach(draw);
@@ -312,6 +358,7 @@
       }
       aim(p);
       if(demo){p.v=23;return p}
+      if(p.clip)attachStockWear(p,owner,worn);
       el.addEventListener('pointerdown',()=>{p.pointerHeld=true});
       for(const ev of ['pointerup','pointercancel','lostpointercapture','pointerleave'])el.addEventListener(ev,()=>{p.pointerHeld=false});
       el.addEventListener('focus',()=>{p.keyHeld=el.matches(':focus-visible')});
