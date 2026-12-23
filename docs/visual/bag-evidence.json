@@ -1,0 +1,39 @@
+{
+  "revision": "557352a7154cd874694f435b98aaa6b2741f69be",
+  "browser": "158.0.8127.0",
+  "method": "Prototype and source skin from file://; isolated context, 360x640 touch emulation at DPR 1, temporary CSS binding",
+  "cases": {
+    "home": {
+      "resources": [
+        "Cơm\n× 6",
+        "Xu\n× 120"
+      ],
+      "pending": [
+        "Không có phần thưởng chờ nhận."
+      ],
+      "screen": [
+        "Khẩu phần"
+      ],
+      "screenshot": "bag-skin-360x640.png",
+      "sha256": "bd03191d28e04fbf10f5a050cdf62b75453b59a17a6cbaab57be467f42ba6e97",
+      "cta_opens_kennel": true,
+      "page_errors": []
+    },
+    "win": {
+      "resources": [
+        "Cơm\n× 6",
+        "Xu\n× 120"
+      ],
+      "pending": [
+        "Chờ nhận: 3 phần cơm từ trận đầu."
+      ],
+      "screen": [
+        "Khẩu phần"
+      ],
+      "screenshot": "bag-pending-360x640.png",
+      "sha256": "e313141ebe591f63ab7b835b464d2130c63df398e3fdc47d689a0bb3bf60ff0a",
+      "cta_opens_kennel": true,
+      "page_errors": []
+    }
+  }
+}

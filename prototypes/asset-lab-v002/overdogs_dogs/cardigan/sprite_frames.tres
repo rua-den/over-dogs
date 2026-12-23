@@ -1,0 +1,58 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://overdogs_dogs/cardigan/od-dog-cardigan_v002_stand.png" id="1_8gt4d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exq5u"]
+atlas = ExtResource("1_8gt4d")
+region = Rect2(0, 0, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sai5h"]
+atlas = ExtResource("1_8gt4d")
+region = Rect2(0, 256, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ie45g"]
+atlas = ExtResource("1_8gt4d")
+region = Rect2(0, 512, 256, 256)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85jjc"]
+atlas = ExtResource("1_8gt4d")
+region = Rect2(0, 768, 256, 256)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exq5u")
+}],
+"loop": 0,
+"name": &"stand_down",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sai5h")
+}],
+"loop": 0,
+"name": &"stand_left",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ie45g")
+}],
+"loop": 0,
+"name": &"stand_right",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85jjc")
+}],
+"loop": 0,
+"name": &"stand_up",
+"speed": 1.0
+}]
