@@ -83,6 +83,8 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 
 ## Dòng gợi ý và nút làm theo, nằm ngay trên "Đánh lại".
 func show_hint(text: String, action: String) -> void:
+	# Đã có lời khuyên được thử thì chỉ hiện nó.
+	reason_label.visible = false
 	hint_label = UiTheme.label(text + ".", 14, UiTheme.HP, true)
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

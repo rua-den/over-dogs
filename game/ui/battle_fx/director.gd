@@ -9,6 +9,10 @@ const BEAT_MS := {1: 500.0, 2: 250.0, 4: 40.0}
 ## Cứu bạn là cảnh chính của game, được dừng lâu hơn.
 const RESCUE_BEAT_MS := {1: 900.0, 2: 450.0, 4: 60.0}
 ## Chiêu có đường đi thì đòn tới nơi ở phần này của thời lượng.
+const DOG_STRIKES := {"do": "shove", "can": "bite", "sua": "recoil", "ho": "tap"}
+const FOE_STRIKES := {"rat": "scurry", "toad": "toad_hop", "crow": "swoop", "wisp": "flicker", "shell": "slam", "boss": "slam"}
+## Khựng một chút khi đòn mạnh chạm, chỉ ở ×1.
+const HITSTOP_MS := 70.0
 const ARRIVE := {"dig": 0.85, "leap": 0.9, "guard": 0.6, "nip": 0.45, "bark": 0.45, "mark": 0.4}
 
 
@@ -41,14 +45,29 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 		_rescue(board, actor, event, rescue)
 		arrive = rescue * 0.68
 
+	var strong := false
+	var strike := maxf(150.0, 420.0 / speed)
+	var sweep := maxf(240.0, 700.0 / speed)
+	if kind == "attack" and target != null:
+		arrive = strike * UnitToken.CONTACT
+		var a := actor.unit
+		strong = (a.role == "can" and target.unit.prey_bite) or (a.role == "sua" and target.unit.prey_bark) \
+				or (a.is_foe and a.pattern != "boss" and a.acts % 3 == 1)
+	elif kind == "sweep":
+		# Ô bị quét sáng lên trước, rồi đòn mới chạm.
+		arrive = sweep * 0.6
+		strong = true
+		if target != null:
+			board.flash_sweep(target.shown_cell, arrive)
+
 	if kind == "windup":
 		actor.shown_windup = true
 		board.spawn("warn", start, start, length)
 		sound = "windup"
 	elif kind == "sweep":
 		actor.shown_windup = false
-		actor.act("hop", length * 0.6, toward)
-		board.spawn("sweep", start, hit_at, length)
+		actor.act("slam", arrive / UnitToken.CONTACT, toward)
+		board.spawn("sweep", start, hit_at, sweep - arrive, arrive)
 
 	# Con ra chiêu có chạy thì khiên của nó hiện ở ô đích, lúc đã tới nơi.
 	var home := actor.shown_cell
@@ -91,7 +110,8 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 			"damage":
 				token.shown_hp = int(effect.to)
 				token.delay_bars(arrive)
-				token.hurt(arrive)
+				var away := board.cell_vector(token.shown_cell) - board.cell_vector(actor.shown_cell)
+				token.hurt(arrive, away, float(amount) / token.unit.max_hp * 4.0)
 				board.spawn("num_damage", at, board.centre(token.shown_cell), length, arrive, str(amount))
 				sound = "hit" if sound == "" else sound
 			"heal":
@@ -144,9 +164,19 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 
 	match skill:
 		"":
-			if (kind == "attack" or kind == "sweep") and target != null:
-				if kind == "attack":
-					actor.act("lunge", maxf(160.0, 300.0 / speed), toward)
+			if kind == "attack" and target != null:
+				var a := actor.unit
+				var style: String = FOE_STRIKES.get(a.tag, "lunge") if a.is_foe else DOG_STRIKES.get(a.role, "lunge")
+				actor.act(style, strike, toward)
+				match style:
+					"recoil":
+						board.spawn("bark_shot", start, hit_at, arrive * 0.7, arrive * 0.3)
+					"bite", "scurry":
+						board.spawn("bite", start, hit_at + Vector2(0, board.cell_px * 0.2), strike * 0.45, arrive)
+					"slam", "toad_hop", "shove":
+						board.spawn("impact", start, hit_at, strike * 0.5, arrive)
+					"tap":
+						board.spawn("impact", start, hit_at.lerp(start, 0.35), strike * 0.3, arrive)
 		"guard":
 			pass
 		"herd":
@@ -193,7 +223,9 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 	if skill != "":
 		sound = "skill"
 	var beat: float = RESCUE_BEAT_MS[speed] if skill == "guard" else BEAT_MS[speed]
-	return {"beat": beat if skill != "" else 0.0, "skill": skill, "sound": sound}
+	var basic := kind == "attack" or kind == "sweep"
+	return {"beat": beat if skill != "" or kind == "sweep" else 0.0, "skill": skill, "sound": sound,
+			"sound_delay": arrive if basic else 0.0, "stop_in": arrive if strong and speed == 1 else -1.0}
 
 
 ## Vàng cứu bạn: bạn run lên, Vàng phóng tới trước mặt bạn (dù ô đích ở đâu), sủa "Gâu!", rồi về ô.

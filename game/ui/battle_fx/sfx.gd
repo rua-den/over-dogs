@@ -18,6 +18,8 @@ const CUES := {
 const TRIM_DB := {"windup": -1.0, "win": -1.0, "lose": -3.0}
 
 var _players: Dictionary = {}
+## Tiếng chờ đòn chạm: cue -> mili giây còn lại. Màn trận đếm, nên tạm dừng thì chờ theo.
+var _waiting: Dictionary = {}
 
 
 func _init() -> void:
@@ -28,9 +30,21 @@ func _init() -> void:
 		_players[cue] = player
 
 
-func play(cue: String) -> void:
+func play(cue: String, delay: float = 0.0) -> void:
+	if delay > 0.0:
+		if not _waiting.has(cue):
+			_waiting[cue] = delay
+		return
 	var player: AudioStreamPlayer = _players[cue]
 	if volume <= 0.0 or not is_inside_tree() or player.playing:
 		return
 	player.volume_db = CEILING_DB + float(TRIM_DB.get(cue, 0.0)) + linear_to_db(clampf(volume, 0.0, 1.0))
 	player.play()
+
+
+func advance(ms: float) -> void:
+	for cue: String in _waiting.keys():
+		_waiting[cue] -= ms
+		if _waiting[cue] <= 0.0:
+			_waiting.erase(cue)
+			play(cue)

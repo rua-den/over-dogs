@@ -30,42 +30,25 @@ static func top_foe(sim: DogBattle) -> Dictionary:
 	return best
 
 
-static func reason_text(sim: DogBattle, start_cells: Array[int]) -> String:
+## Chỉ kể chuyện đã xảy ra. Lời khuyên là việc của gợi ý đã được thử (ResultPanel.show_hint).
+static func reason_text(sim: DogBattle, _start_cells: Array[int]) -> String:
 	var foes_left := 0
 	for unit: DogUnit in sim.units:
 		if unit.is_foe and unit.hp > 0:
 			foes_left += 1
 	var won := sim.outcome == "won"
 	if sim.stage.goal == "hold" and sim.reason != "elimination":
-		var times := "Đàn giữ cọc %s giây, quái %s giây." % [UiTheme.seconds(sim.hold_ms[0]), UiTheme.seconds(sim.hold_ms[1])]
-		return times if won else times + " Thử cho cún máu dày đứng gần cọc giữa và giữ cả hai bên."
+		return "Đàn giữ cọc %s giây, quái %s giây." % [UiTheme.seconds(sim.hold_ms[0]), UiTheme.seconds(sim.hold_ms[1])]
 	if won:
 		return "Đàn đã đuổi hết quái."
 	var fall := first_fall(sim)
 	var top := top_foe(sim)
 	var lines: Array[String] = []
 	if sim.reason == "timeout":
-		lines.append("Hết giờ mà còn %d quái: đàn đánh chưa đủ mạnh." % foes_left)
+		lines.append("Hết giờ mà còn %d quái." % foes_left)
 	if not fall.is_empty():
-		var victim: DogUnit = fall.victim
-		var killer: DogUnit = fall.killer
-		lines.append("%s gục sớm nhất (giây %s) vì %s." % [victim.name,
-				UiTheme.seconds(int(fall.tick) * DogBattle.TICK_MS), killer.name])
-		@warning_ignore("integer_division")
-		var row := start_cells[victim.id] / 5
-		if killer.pattern == "boss":
-			lines.append("Thử tách các cún ra để khỏi dính đòn lan.")
-		elif victim.role == "do":
-			# Con đỡ đòn gục trước thì lùi nó đi là vô lý.
-			lines.append("Thử đặt cún hỗ trợ cạnh %s, hoặc lên cấp cho đàn." % victim.name)
-		elif row < 5 and victim.range > 1:
-			lines.append("Thử lùi %s xuống một hàng." % victim.name)
-		elif killer.range > 1:
-			lines.append("Thử đưa cún cắn đứng phía %s để áp sát sớm." % killer.name)
-		elif row < 5:
-			lines.append("Thử lùi %s một hàng, để cún đỡ đòn đứng trước." % victim.name)
-		else:
-			lines.append("Thử đặt cún đỡ đòn hoặc hỗ trợ cạnh %s." % victim.name)
+		lines.append("%s gục sớm nhất (giây %s) vì %s." % [fall.victim.name,
+				UiTheme.seconds(int(fall.tick) * DogBattle.TICK_MS), fall.killer.name])
 	if top.amount > 0:
 		lines.append("Gây đau nhất: %s (%d)." % [top.name, top.amount])
 	return " ".join(lines)

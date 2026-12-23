@@ -71,6 +71,12 @@ func _fade(to_db: float, seconds: float) -> void:
 	_tween.tween_property(self, "volume_db", to_db, seconds)
 
 
+## Thoát game: dừng và buông tệp nhạc để không còn playback treo.
+func _exit_tree() -> void:
+	stop()
+	stream = null
+
+
 ## App xuống nền thì dừng, quay lại thì chạy tiếp đúng chỗ, không mở bản thứ hai.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED:

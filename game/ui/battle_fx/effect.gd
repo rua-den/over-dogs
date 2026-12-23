@@ -74,6 +74,15 @@ func _draw() -> void:
 			draw_polyline(points, Color(1, 0.95, 0.7, fade), 4.0)
 			for i: int in range(0, 13, 3):
 				draw_circle(points[i] + Vector2(0, s * 0.25), s * 0.06 * (1.0 - t), Color(0.85, 0.75, 0.6, fade))
+		"bark_shot":
+			# Vòng sủa bay tới mục tiêu.
+			var at := from.lerp(to, t)
+			var aim := (to - from).angle()
+			for i: int in 3:
+				draw_arc(at - (to - from).normalized() * i * s * 0.14, s * (0.24 - i * 0.04), aim - 0.9, aim + 0.9, 12,
+						Color(0.1, 0.05, 0.0, 0.8), 5.0, true)
+				draw_arc(at - (to - from).normalized() * i * s * 0.14, s * (0.24 - i * 0.04), aim - 0.9, aim + 0.9, 12,
+						Color(1.0, 0.95, 0.7), 2.5, true)
 		"bubble":
 			var r := s * (0.30 + 0.22 * minf(1.0, t * 3.0))
 			draw_circle(to, r, Color(0.45, 0.8, 1.0, 0.10 * fade))

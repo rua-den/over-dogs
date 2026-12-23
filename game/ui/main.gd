@@ -65,6 +65,7 @@ func _ready() -> void:
 	theme = UiTheme.make()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	get_tree().quit_on_go_back = false
+	get_tree().auto_accept_quit = false
 	var background := ColorRect.new()
 	background.color = UiTheme.BG
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -517,10 +518,19 @@ func go_back() -> void:
 	elif battle != null:
 		battle.go_back()
 	elif screen_name in ["home", "intro"]:
-		save_now()
-		get_tree().quit()
+		quit_game()
 	else:
 		screen.back()
+
+
+## Lưu, dừng mọi bộ phát, chờ máy âm thanh buông playback rồi mới thoát.
+func quit_game() -> void:
+	save_now()
+	for node: Node in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
+		node.stop()
+		node.stream = null
+	await get_tree().create_timer(0.15, true, false, true).timeout
+	get_tree().quit()
 
 
 ## Máy tính: Esc lùi, Space hoặc Enter bấm nút chính. Esc ở sân không thoát game.
@@ -569,6 +579,6 @@ func _notification(what: int) -> void:
 				battle.set_paused(true)
 			save_now()
 		NOTIFICATION_WM_CLOSE_REQUEST:
-			save_now()
+			quit_game()
 		NOTIFICATION_WM_GO_BACK_REQUEST:
 			go_back()

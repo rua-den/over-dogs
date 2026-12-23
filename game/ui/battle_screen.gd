@@ -20,7 +20,10 @@ const SPEEDS: Array[int] = [1, 2, 4]
 ## Sau khi khựng, không tua bù quá mức này.
 const MAX_FRAME_SECONDS := 0.25
 const MAX_STEPS_PER_FRAME := 4
-const END_DELAY_MS := 900.0
+## Đủ để xem đàn ăn mừng hoặc đi về; chạm bàn để qua luôn.
+const END_DELAY_MS := {1: 1700.0, 2: 1300.0, 4: 1000.0}
+## Màn có trùm thì màn chào dài hơn để trùm ra sân.
+const BOSS_INTRO_MS := 1300.0
 ## Màn chào đầu trận: cún vểnh tai, quái nhảy. Chạm bàn để bỏ qua.
 const INTRO_MS := 600.0
 
@@ -52,6 +55,9 @@ var _accumulator: float = 0.0
 var _queue: Array[Dictionary] = []
 var _hold_left: float = 0.0
 var _intro_left: float = 0.0
+## Đếm tới lúc đòn mạnh chạm, rồi khựng.
+var _stop_in: float = -1.0
+var _freeze_left: float = 0.0
 var _loading: Array[String] = []
 var _requested: bool = false
 var _frames_waited: int = 0
@@ -285,6 +291,8 @@ func start() -> void:
 	_accumulator = 0.0
 	_hold_left = 0.0
 	_intro_left = 0.0
+	_stop_in = -1.0
+	_freeze_left = 0.0
 	_queue.clear()
 	_seen_events = 0
 	_start_cells = formation.duplicate()
@@ -299,12 +307,23 @@ func start() -> void:
 	_update_status()
 	_intro_left = INTRO_MS
 	for token: Board.UnitToken in board.tokens:
-		token.act("snap" if token.unit.is_foe else "hop", INTRO_MS * 0.6, Vector2.ZERO,
-				INTRO_MS * (0.35 if token.unit.is_foe else 0.0))
+		if token.is_boss():
+			_intro_left = BOSS_INTRO_MS
+			token.act("entrance", 800.0, Vector2.ZERO, 250.0)
+			var feet := board.centre(token.shown_cell) + Vector2(0, board.cell_px * 0.3)
+			board.spawn("impact", feet, feet, 350.0, 690.0)
+			board.spawn("run_dust", feet - Vector2(board.cell_px, 0), feet + Vector2(board.cell_px, 0), 500.0, 690.0)
+			board.show_banner("%s ra sân" % token.unit.name, BOSS_INTRO_MS)
+		else:
+			token.act("snap" if token.unit.is_foe else "hop", INTRO_MS * 0.6, Vector2.ZERO,
+					INTRO_MS * (0.35 if token.unit.is_foe else 0.0))
 
 
+## Chạm bàn: bỏ màn chào, hoặc qua luôn màn cuối trận.
 func skip_intro() -> void:
 	_intro_left = 0.0
+	if mode == Mode.ENDING:
+		_show_result()
 
 
 func set_speed(value: int) -> void:
@@ -331,7 +350,15 @@ func _process(delta: float) -> void:
 	if paused or mode == Mode.RESULT:
 		return
 	var ms := real * 1000.0
+	if _freeze_left > 0.0:
+		_freeze_left -= ms
+		return
+	if _stop_in >= 0.0:
+		_stop_in -= ms
+		if _stop_in < 0.0:
+			_freeze_left = Director.HITSTOP_MS
 	board.advance(ms, speed)
+	sfx.advance(ms)
 	if _intro_left > 0.0:
 		_intro_left -= ms
 		return
@@ -386,7 +413,9 @@ func _play_next() -> void:
 		board.show_skill(int(event.actor), played.skill, maxf(700.0 / speed, 350.0))
 		_text_label.text = "%s: %s" % [sim.units[int(event.actor)].name, Texts.SKILLS[played.skill][1]]
 	if played.sound != "":
-		sfx.play(played.sound)
+		sfx.play(played.sound, played.sound_delay)
+	if played.stop_in >= 0.0:
+		_stop_in = played.stop_in
 
 
 ## Phát hết phần còn lại ngay (khi người chơi bỏ qua).
@@ -398,11 +427,15 @@ func flush() -> void:
 
 func _end_fight() -> void:
 	mode = Mode.ENDING
-	_end_left = END_DELAY_MS
+	_end_left = END_DELAY_MS[speed]
 	_update_status()
 	# Nhường chỗ cho tiếng thắng, thua.
 	BattleMusic.end(self)
 	sfx.play("win" if sim.outcome == "won" else "lose")
+	if sim.outcome == "won":
+		board.celebrate(END_DELAY_MS[speed])
+	else:
+		board.walk_home(END_DELAY_MS[speed] * 1.2)
 	fight_finished.emit(sim.result())
 
 

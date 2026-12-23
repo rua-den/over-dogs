@@ -25,6 +25,10 @@ const BANNER_STRIP := 40.0
 const LABELS: Array[String] = ["num_damage", "num_heal", "num_shield", "num_blocked", "alert", "question", "note", "bark_text"]
 
 var background: Texture2D
+## Ô đòn lan sắp đánh, lấy đúng từ sự kiện quét, hiện tới khi đòn chạm.
+var _sweep_cells: Array[int] = []
+var _sweep_left: float = 0.0
+var _pulse: float = 0.0
 var sim: DogBattle
 var cell_px: float = 64.0
 var origin: Vector2
@@ -109,6 +113,7 @@ func show_sim(source: DogBattle, in_fight: bool) -> void:
 	background = background_for(int(source.stage.id))
 	queue_redraw()
 	clear_effects()
+	_sweep_left = 0.0
 	for token: UnitToken in tokens:
 		_units_layer.remove_child(token)
 		token.queue_free()
@@ -236,12 +241,80 @@ func clear_effects() -> void:
 
 ## Chỉ một dòng tên chiêu trên màn hình: dùng lại đúng một nhãn.
 func show_skill(unit_id: int, skill: String, ms: float) -> void:
-	banner.text = "%s: %s" % [tokens[unit_id].unit.name, Texts.SKILLS[skill][0]]
+	show_banner("%s: %s" % [tokens[unit_id].unit.name, Texts.SKILLS[skill][0]], ms)
+
+
+func show_banner(text: String, ms: float) -> void:
+	banner.text = text
 	banner.visible = true
 	_banner_left = ms
 	banner.reset_size()
 	banner.size.x += 16
 	banner.position = Vector2((size.x - banner.size.x) * 0.5, maxf(1.0, origin.y - banner.size.y - 1.0))
+
+
+## Đòn lan: ô giữa và bốn ô kề cạnh, đúng như luật trận.
+func sweep_area(center_cell: int) -> Array[int]:
+	var out: Array[int] = []
+	for cell: int in COLS * ROWS:
+		var d := cell_vector(cell) - cell_vector(center_cell)
+		if absf(d.x) + absf(d.y) <= 1.0:
+			out.append(cell)
+	return out
+
+
+func flash_sweep(center_cell: int, ms: float) -> void:
+	_sweep_cells = sweep_area(center_cell)
+	_sweep_left = ms
+	_overlay.queue_redraw()
+
+
+## Các ô đang được cảnh báo: đòn quét sắp chạm, hoặc dự đoán khi trùm đang lấy đà
+## (cùng quy tắc chọn mục tiêu của luật, tính trên trạng thái đang hiện).
+func danger_cells() -> Array[int]:
+	if _sweep_left > 0.0:
+		return _sweep_cells
+	for boss: UnitToken in tokens:
+		if not (boss.is_boss() and boss.shown_windup and boss.shown_hp > 0):
+			continue
+		var best: UnitToken = null
+		var best_score := 0
+		for dog: UnitToken in tokens:
+			if dog.unit.is_foe or dog.shown_hp <= 0:
+				continue
+			var d := cell_vector(dog.shown_cell) - cell_vector(boss.shown_cell)
+			var steps := int(absf(d.x) + absf(d.y))
+			if steps > boss.unit.range:
+				continue
+			if boss.shown_focus == dog.unit.id:
+				best = dog
+				break
+			var score := steps * 16777216 + dog.shown_hp
+			if best == null or score < best_score:
+				best = dog
+				best_score = score
+		if best != null:
+			return sweep_area(best.shown_cell)
+	return []
+
+
+## Thắng: mỗi con ăn mừng một kiểu.
+func celebrate(ms: float) -> void:
+	const CHEERS: Array[String] = ["cheer_hop", "cheer_spin", "cheer_howl", "cheer_wag", "cheer_roll"]
+	var next := 0
+	for token: UnitToken in tokens:
+		if not token.unit.is_foe and token.shown_hp > 0:
+			token.act(CHEERS[next % CHEERS.size()], ms, Vector2.ZERO, next * 70.0)
+			next += 1
+
+
+## Thua: cả đàn cùng đi về phía dưới bàn, chụm lại gần nhau. Không có gì buồn hơn thế.
+func walk_home(ms: float) -> void:
+	for token: UnitToken in tokens:
+		if not token.unit.is_foe:
+			var start: Vector2 = token.get_meta("rest", token.position) if token.is_fallen() else token.position
+			var middle := size.x * 0.5 - cell_px * 0.5
+			token.go_home(Vector2(lerpf(start.x, middle, 0.45), size.y + cell_px * 0.2), ms)
 
 
 func show_card(title: String, text: String, at_top: bool) -> void:
@@ -317,6 +390,12 @@ static func background_for(stage_id: int) -> Texture2D:
 func _sort() -> void:
 	var ordered := tokens.duplicate()
 	ordered.sort_custom(func(a: UnitToken, b: UnitToken) -> bool:
+		# Trùm to nên vẽ dưới mọi con, để không che hàng xóm.
+		if a.is_boss() != b.is_boss():
+			return a.is_boss()
+		# Con đang ra đòn vẽ trên mục tiêu, không thì lúc chạm lại nấp sau lưng nó.
+		if a.is_striking() != b.is_striking():
+			return b.is_striking()
 		return a.position.y < b.position.y if a.position.y != b.position.y else a.unit.id < b.unit.id)
 	for i: int in ordered.size():
 		if ordered[i].get_index() != i:
@@ -328,6 +407,8 @@ func advance(ms: float, speed: int) -> void:
 		token.advance(ms, speed)
 	for node: Node in _fx_layer.get_children():
 		node.advance(ms)
+	_sweep_left = maxf(0.0, _sweep_left - ms)
+	_pulse += ms
 	if _banner_left > 0.0:
 		_banner_left -= ms
 		banner.visible = _banner_left > 0.0
@@ -357,6 +438,15 @@ func _draw_overlay() -> void:
 	if not fighting and selected_id >= 0:
 		for cell: int in range(PLAYER_FIRST_CELL, COLS * ROWS):
 			_overlay.draw_rect(Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-3), Color(UiTheme.GOLD, 0.7), false, 1.5)
+	var alarm := 0.5 + 0.5 * sin(_pulse * 0.014)
+	for cell: int in danger_cells():
+		var rect := Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-2)
+		_overlay.draw_rect(rect, Color(0.85, 0.05, 0.0, 0.30 + 0.25 * alarm))
+		for i: int in 3:
+			var at := rect.size.x * (i + 1) / 3.0
+			_overlay.draw_line(rect.position + Vector2(at, 0), rect.position + Vector2(0, at), Color(1.0, 0.85, 0.2, 0.55), 3.0)
+			_overlay.draw_line(rect.position + Vector2(rect.size.x, at), rect.position + Vector2(at, rect.size.y), Color(1.0, 0.85, 0.2, 0.55), 3.0)
+		_overlay.draw_rect(rect, Color(1.0, 0.9, 0.2), false, 2.0)
 	if range_id >= 0:
 		_draw_range(sim.units[range_id])
 	if sim.stage.goal != "hold":

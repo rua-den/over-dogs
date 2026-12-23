@@ -4,13 +4,32 @@ extends Control
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const SpriteDb := preload("res://ui/sprite_db.gd")
+## Cóc Tía dùng tranh cóc bùn: đổi các điểm xanh lá sang tím. Dấu chân xanh non (g > 0,9) giữ nguyên.
+const PURPLE_SHADER := """shader_type canvas_item;
+void fragment() {
+	if (COLOR.r < 0.78 && COLOR.g > COLOR.r * 0.74 && COLOR.g > COLOR.b * 1.1 && COLOR.g < 0.9 && COLOR.g > 0.08) {
+		float g = COLOR.g;
+		COLOR.rgb = vec3(g * 0.92, COLOR.r * 0.40, min(1.0, g * 1.40));
+	}
+}
+"""
+## Đòn thường: mọi kiểu đều chạm đích đúng giữa thời lượng.
+const CONTACT := 0.5
+## Cún gục: choáng, ngồi thở có sao, rồi lon ton rời sân. Quái: tan thành bụi. Đơn vị ms ở ×1.
+const DIZZY_MS := 350.0
+const SIT_MS := 900.0
+const TROT_MS := 1500.0
+const POOF_MS := 450.0
+
+static var _purple: ShaderMaterial
+
 ## Quái dùng chung hình thì khác cỡ và sắc: [hệ số cỡ, màu nhân].
 const FOE_LOOKS := {
 	"chuot-lau": [0.9, Color(0.8, 0.85, 1.0)],
 	"chuot-dau-dan": [1.35, Color(1.0, 0.82, 0.7)],
 	"qua-den": [1.0, Color(0.65, 0.62, 0.75)],
-	"coc-tia": [1.5, Color(0.9, 0.6, 1.0)],
-	"ho-ve": [1.2, Color.WHITE],
+	"coc-tia": [1.7, Color.WHITE],
+	"ho-ve": [1.45, Color.WHITE],
 }
 
 var unit: DogUnit
@@ -45,6 +64,10 @@ var _hurt_left: float = 0.0
 var _flash_left: float = 0.0
 var _flash_up: bool = true
 var _fall: float = -1.0
+var _hurt_away: Vector2 = Vector2.ZERO
+var _hurt_power: float = 0.3
+var _hurt_total: float = 1.0
+var _home: bool = false
 
 
 func setup(source: DogUnit) -> void:
@@ -64,6 +87,13 @@ func setup(source: DogUnit) -> void:
 	_icon_focus = source.focus
 	_bar_gauge = source.gauge
 	_clock = source.id * 137.0
+	if source.roster_id == "coc-tia":
+		if _purple == null:
+			var shader := Shader.new()
+			shader.code = PURPLE_SHADER
+			_purple = ShaderMaterial.new()
+			_purple.shader = shader
+		material = _purple
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
@@ -116,8 +146,37 @@ func face(delta_cells: Vector2) -> void:
 		direction = "down" if delta_cells.y > 0 else "up"
 
 
-func hurt(delay: float) -> void:
+## away: hướng từ kẻ đánh tới mình; power 0..1 theo phần máu mất.
+func hurt(delay: float, away: Vector2 = Vector2.ZERO, power: float = 0.3) -> void:
 	_hurt_delay = delay
+	_hurt_away = away.normalized()
+	_hurt_power = clampf(power, 0.2, 1.0)
+
+
+const STRIKES: Array[String] = ["shove", "bite", "recoil", "tap", "scurry", "toad_hop", "swoop", "flicker", "slam", "lunge"]
+
+
+func is_striking() -> bool:
+	return not _act.is_empty() and _act.t >= 0.0 and _act.style in STRIKES
+
+
+func is_boss() -> bool:
+	return unit.is_foe and unit.pattern == "boss"
+
+
+func is_fallen() -> bool:
+	return _fall >= 0.0
+
+
+## Thua: cả đàn, kể cả con đã rời sân, cùng lững thững về nhà.
+func go_home(to: Vector2, ms: float) -> void:
+	if _fall >= 0.0:
+		position = get_meta("rest", position)
+	_fall = -1.0
+	_home = true
+	visible = true
+	_act = {}
+	move_to(to, ms, "walk")
 
 
 ## Thanh máu và thanh lượt chỉ bắt đầu chạy sau `delay` (chờ đòn tới nơi).
@@ -160,7 +219,8 @@ func advance(ms: float, speed: int) -> void:
 	if _hurt_delay >= 0.0:
 		_hurt_delay -= ms
 		if _hurt_delay < 0.0:
-			_hurt_left = maxf(180.0, 300.0 / speed)
+			_hurt_total = maxf(180.0, 320.0 / speed)
+			_hurt_left = _hurt_total
 	_hurt_left = maxf(0.0, _hurt_left - ms)
 	_flash_left = maxf(0.0, _flash_left - fast)
 	_bar_delay = maxf(0.0, _bar_delay - ms)
@@ -170,11 +230,16 @@ func advance(ms: float, speed: int) -> void:
 		_icon_shield = shown_shield
 		_icon_mark = shown_mark
 		_icon_focus = shown_focus
-		if shown_hp <= 0 and _fall < 0.0:
+		if shown_hp <= 0 and _fall < 0.0 and not _home:
 			_fall = 0.0
+			set_meta("rest", position)
 	if _fall >= 0.0:
-		_fall = minf(1.0, _fall + fast / 500.0)
-		visible = _fall < 1.0
+		_fall += fast
+		visible = _fall < (POOF_MS if unit.is_foe else TROT_MS)
+		if not unit.is_foe and _fall > SIT_MS:
+			# Lon ton ra mép gần nhất.
+			var side := -1.0 if position.x + cell_px * 0.5 < get_parent_area_size().x * 0.5 else 1.0
+			position.x += side * fast * cell_px / 90.0
 	queue_redraw()
 
 
@@ -217,16 +282,47 @@ func _draw() -> void:
 	var s := cell_px
 	var feet := Vector2(s * 0.5, s * (0.80 if show_bars else 0.90))
 	var team := UiTheme.FOE if unit.is_foe else UiTheme.ALLY
-	var alpha := 1.0 if _fall < 0.0 else 1.0 - _fall
+	var alpha := 1.0
+	if _fall >= 0.0 and unit.is_foe:
+		alpha = 1.0 - clampf(_fall / (POOF_MS * 0.6), 0.0, 1.0)
+	elif _fall > SIT_MS:
+		alpha = 1.0 - clampf((_fall - TROT_MS + 250.0) / 250.0, 0.0, 1.0)
 	var burrow := _burrow()
 	if burrow < 1.0:
-		_draw_base(feet, team, alpha)
+		if _fall < 0.0 and not _home:
+			_draw_base(feet, team, alpha)
 		_draw_sprite(feet, alpha, burrow)
-		_draw_sign(team, alpha)
-		if _fall < 0.0:
+		if _fall < 0.0 and not _home:
+			_draw_sign(team, alpha)
 			_draw_status()
 			if show_bars:
 				_draw_bars()
+	if _fall >= 0.0:
+		if unit.is_foe:
+			_draw_poof(feet)
+		elif _fall < SIT_MS:
+			_draw_stars(Vector2(s * 0.5, s * 0.22))
+
+
+func _draw_poof(feet: Vector2) -> void:
+	var s := cell_px
+	var k := clampf(_fall / POOF_MS, 0.0, 1.0)
+	for i: int in 8:
+		var d := Vector2.from_angle(TAU * i / 8.0) * Vector2(1.0, 0.7)
+		draw_circle(feet + Vector2(0, -s * 0.28) + d * s * (0.12 + 0.34 * k), s * 0.15 * (1.0 - k), Color(0.93, 0.87, 0.74, 0.95))
+
+
+func _draw_stars(centre_at: Vector2) -> void:
+	var s := cell_px
+	for i: int in 3:
+		var a := _fall * 0.012 + TAU * i / 3.0
+		var at := centre_at + Vector2(cos(a) * s * 0.26, sin(a) * s * 0.08)
+		var points := PackedVector2Array()
+		for n: int in 10:
+			points.append(at + Vector2.from_angle(TAU * n / 10.0 - PI * 0.5) * s * (0.085 if n % 2 == 0 else 0.038))
+		draw_colored_polygon(points, UiTheme.GOLD)
+		points.append(points[0])
+		draw_polyline(points, Color(0.2, 0.1, 0.0), 1.0)
 
 
 ## 0 là đứng trên mặt đất, 1 là chui hẳn xuống.
@@ -253,11 +349,94 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 	var facing := direction
 	if not _move.is_empty() and _move.t >= 0.0 and art.has("run") and not (_move.style == "rescue" and _move.t > _move.ms * 0.55 and _move.t < _move.ms * 0.8):
 		clip = art.run
+	if _fall >= 0.0 and not unit.is_foe:
+		if _fall < DIZZY_MS:
+			turn = sin(_fall * 0.025) * 0.22
+		elif _fall < SIT_MS:
+			# Ngồi bệt xuống thở.
+			stretch = Vector2(1.14, 0.70)
+			facing = "down"
+		else:
+			facing = "left" if position.x + s * 0.5 < get_parent_area_size().x * 0.5 else "right"
+			offset.y = -absf(sin(_fall * 0.02)) * s * 0.1
+			if art.has("run"):
+				clip = art.run
+	if shown_windup and _fall < 0.0 and _act.is_empty():
+		# Lấy đà: phình to, rung.
+		var pulse := 0.5 + 0.5 * sin(_clock * 0.012)
+		stretch = Vector2(1.0 + 0.14 * pulse, 1.0 + 0.06 * pulse)
+		offset.x = sin(_clock * 0.07) * s * 0.03
+	var flicker := 1.0
 	if not _act.is_empty() and _act.t >= 0.0:
 		var k: float = _act.t / _act.ms
 		var wave := sin(PI * k)
 		var dir: Vector2 = _act.dir
 		match _act.style:
+			"shove":
+				# Đỡ đòn: rụt ngắn rồi ủi cả người.
+				var p := _strike(k, 0.10, 0.30)
+				offset = dir * s * p
+				var hit := _impact(k)
+				stretch = Vector2(1.0 + 0.22 * hit, 1.0 - 0.16 * hit)
+			"bite":
+				# Cắn: thu mình, lao nhanh, ngoạm.
+				offset = dir * s * _strike(k, 0.16, 0.55)
+				if k < 0.3:
+					stretch = Vector2(1.12, 0.84)
+				else:
+					var hit := _impact(k)
+					stretch = Vector2(1.0 - 0.14 * hit, 1.0 + 0.20 * hit)
+			"recoil":
+				# Sủa: chồm tới lúc sủa rồi giật lùi.
+				offset = -dir * s * (0.24 * sin(PI * clampf((k - 0.2) / 0.8, 0.0, 1.0)))
+				stretch = Vector2(1.0, 1.0 + 0.16 * sin(PI * clampf(k / 0.4, 0.0, 1.0)))
+			"tap":
+				offset = dir * s * _strike(k, 0.05, 0.18) + Vector2(0, -s * 0.10 * _impact(k))
+			"scurry":
+				var p := _strike(k, 0.06, 0.55)
+				offset = dir * s * p + dir.orthogonal() * sin(k * PI * 8.0) * s * 0.09
+				stretch = Vector2(1.0 + 0.18 * _impact(k), 1.0 - 0.14 * _impact(k))
+			"toad_hop":
+				offset = dir * s * _strike(k, 0.0, 0.50) + Vector2(0, -s * 0.45 * sin(PI * clampf(k / CONTACT, 0.0, 1.0)))
+				if k < 0.18 or (k > CONTACT and k < 0.7):
+					stretch = Vector2(1.22, 0.76)
+			"swoop":
+				var reach := maxf(0.4, _act.len - 0.45)
+				var p := _strike(k, 0.05, reach)
+				offset = dir * s * p + Vector2(0, -s * 0.55 * sin(PI * clampf(k / CONTACT, 0.0, 1.0)))
+				turn = 0.5 * signf(dir.x if dir.x != 0.0 else 1.0) * sin(PI * clampf(k / CONTACT, 0.0, 1.0))
+			"flicker":
+				offset = dir * s * _strike(k, 0.0, maxf(0.4, _act.len - 0.45))
+				flicker = 0.25 if int(k * 14.0) % 2 == 0 else 1.0
+				stretch = Vector2(1.0 - 0.15 * _impact(k), 1.0 + 0.25 * _impact(k))
+			"slam":
+				offset = dir * s * _strike(k, 0.0, 0.34) + Vector2(0, -s * 0.40 * sin(PI * clampf(k / CONTACT, 0.0, 1.0)))
+				if k >= CONTACT:
+					var hit := 1.0 - clampf((k - CONTACT) / 0.4, 0.0, 1.0)
+					stretch = Vector2(1.0 + 0.32 * hit, 1.0 - 0.28 * hit)
+			"entrance":
+				# Rơi từ trên xuống, chạm đất thì bẹp.
+				if k < 0.55:
+					offset.y = -s * 3.0 * (1.0 - pow(k / 0.55, 2.0))
+					stretch = Vector2(0.9, 1.15)
+				else:
+					var hit := 1.0 - (k - 0.55) / 0.45
+					stretch = Vector2(1.0 + 0.4 * hit, 1.0 - 0.3 * hit)
+			"cheer_hop":
+				offset.y = -absf(sin(k * PI * 4.0)) * s * 0.34
+			"cheer_spin":
+				facing = ["down", "left", "up", "right"][int(k * 12.0) % 4]
+			"cheer_howl":
+				var right := facing != "left"
+				facing = "right" if right else "left"
+				turn = (-0.5 if right else 0.5) * minf(1.0, sin(PI * k) * 2.0)
+			"cheer_wag":
+				facing = "up"
+				offset.x = sin(k * PI * 12.0) * s * 0.10
+				turn = sin(k * PI * 12.0) * 0.14
+			"cheer_roll":
+				turn = TAU * clampf(k * 1.6, 0.0, 1.0)
+				offset.y = -s * 0.28 - sin(PI * clampf(k * 1.6, 0.0, 1.0)) * s * 0.2
 			"lunge":
 				offset = dir * s * 0.28 * wave
 				stretch = Vector2(1.0 + 0.12 * wave, 1.0 - 0.08 * wave)
@@ -305,11 +484,13 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 		scale_to *= 1.0 + 0.3 * sin(PI * clampf(_move.t / _move.ms, 0.0, 1.0))
 	var tint: Color = look[1]
 	if _hurt_left > 0.0:
-		tint = Color(1.0, 0.35, 0.3)
-		offset.x += sin(_clock * 0.09) * s * 0.04
-	if _fall >= 0.0:
-		stretch = Vector2(1.0 + 0.3 * _fall, 1.0 - 0.6 * _fall)
-	tint.a = alpha
+		var h := _hurt_left / _hurt_total
+		offset += _hurt_away * s * 0.22 * _hurt_power * h
+		stretch *= Vector2(1.0 + 0.30 * _hurt_power * h, 1.0 - 0.26 * _hurt_power * h)
+		tint = Color(2.2, 2.0, 1.8) if h > 0.7 else Color(1.0, 0.35, 0.3)
+	if _fall >= 0.0 and unit.is_foe:
+		stretch *= 1.0 - 0.5 * clampf(_fall / POOF_MS, 0.0, 1.0)
+	tint.a = alpha * flicker
 	var row: int = clip.rows.find(facing)
 	var source := Rect2(frame * cell, row * cell, cell, cell)
 	var target := Rect2(-clip.pivot, Vector2(cell, cell))
@@ -329,6 +510,20 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 	draw_set_transform(feet + offset, turn, stretch * scale_to)
 	draw_texture_rect_region(clip.texture, target, source, tint)
 	draw_set_transform(Vector2.ZERO)
+
+
+## Vị trí dọc theo hướng đánh: lùi lấy đà tới -back, chạm ở reach đúng lúc CONTACT, rồi về.
+static func _strike(k: float, back: float, reach: float) -> float:
+	if k < 0.3:
+		return -back * sin(PI * 0.5 * k / 0.3)
+	if k < CONTACT:
+		return lerpf(-back, reach, pow((k - 0.3) / (CONTACT - 0.3), 2.0))
+	return reach * (1.0 - (k - CONTACT) / (1.0 - CONTACT))
+
+
+## 1 ngay lúc chạm, tắt nhanh.
+static func _impact(k: float) -> float:
+	return 0.0 if k < CONTACT - 0.04 else maxf(0.0, 1.0 - absf(k - CONTACT) / 0.22)
 
 
 func _draw_base(feet: Vector2, team: Color, alpha: float) -> void:
