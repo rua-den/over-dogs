@@ -101,3 +101,10 @@ button.od-map-pin{width:max-content;max-width:100%;touch-action:manipulation;cur
   .od-map-deck-art{height:35px}
   .od-map-pins{bottom:4px}.od-map-track{height:calc(100% - 50px)}
 }
+
+/* Named, separately persisted playtest only: never cover the board or move controls in normal play. */
+body.od-kiln-trial{display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.od-kiln-trial #app{height:min(calc(100dvh - 47px),843px);min-height:min(420px,calc(100dvh - 47px));}
+.od-trial-ribbon{display:flex;align-items:center;justify-content:space-between;width:min(100vw,57dvh,500px);height:47px;flex:none;padding:0 8px;background:#203f39;color:#ffe7b4;font-size:13px;line-height:1.1;}
+.od-trial-ribbon a{min-height:44px;padding:0 9px;display:inline-flex;align-items:center;color:#fff6d9;font-weight:bold;}
+.od-kiln-trial-link{display:flex;align-items:center;margin:.4rem 0;min-height:44px;}

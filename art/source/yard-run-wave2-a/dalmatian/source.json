@@ -1,0 +1,12 @@
+{
+  "tool": "ChatGPT ImageGen",
+  "identity": "dalmatian",
+  "referenceCommit": "f1cd96a1f4d4a723277a6d2313f3330ed56ae3b0",
+  "reference": "prototypes/p0a5-04/art/battle-idle-v1/dalmatian.png",
+  "referenceSHA256": "b3758b8eb1a9caaec1bba465a6f50b1e5153e0272974b37d201df363a3563cdc",
+  "generatorOutputSHA256": "4711b1d4f1de5b3ee9a1f1e06dd6a6cccdd4bd16af7ac3bd870f5174b592cc13",
+  "retainedSourceSHA256": "21ea0cc77e293c100ae869fbcfa612fbcb9b48f379d3e31a77e7def6d67ad593",
+  "retainedSource": "master.webp",
+  "retainedTransform": "Max 960 px per side, aspect preserved, RGBA lossless WebP",
+  "approved": false
+}
