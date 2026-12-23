@@ -70,7 +70,10 @@ files += [play/'art/gear-vang-idle-v1'/name for name in ('manifest.json','field-
 files += [play/'art/gear-milo-idle-v1'/name for name in ('manifest.json','field-vest.png','soft-paws.png','leather-paws.png','runner-paws.png','cloth-band.png','blue-band.png','guard-band.png','red-collar.png','reed-collar.png','tin-collar.png')]
 # Exact named owners and authoring references of the new Idle outfits.
 wear_ids=('field-vest','soft-paws','leather-paws','runner-paws','cloth-band','blue-band','guard-band','red-collar','reed-collar','tin-collar')
-for folder,identity,owner in (('gear-collie-idle-v1','border-collie','collie'),('gear-golden-idle-v1','golden-retriever','golden')):
+for folder,identity,owner in (
+    ('gear-collie-idle-v1','border-collie','collie'),('gear-golden-idle-v1','golden-retriever','golden'),
+    ('gear-dachshund-idle-v1','dachshund','dachshund'),('gear-pug-idle-v1','pug','pug'),
+):
     bank=play/'art'/folder
     manifest=json.loads((root/bank/'manifest.json').read_text())
     clip=battle_catalog['clips'][identity]
@@ -78,6 +81,7 @@ for folder,identity,owner in (('gear-collie-idle-v1','border-collie','collie'),(
         or manifest['actions']!=['idle'] or manifest['directions']!=battle_catalog['directions']
         or manifest['cell']!=[clip['cell']]*2 or manifest['frames']!=len(clip['ms'])
         or manifest['pivot']!=clip['pivot'] or manifest.get('frameMs',clip['ms'])!=clip['ms']
+        or manifest['attachmentOrigin']!=[0,0] or manifest['paintOrder']!=['vest','paws','band','collar']
         or manifest['sourceSHA256']!=hashlib.sha256((root/play/clip['file']).read_bytes()).hexdigest()
         or set(manifest['items'])!=set(wear_ids)):
         raise SystemExit('Invalid exact adult Idle outfit registration: '+folder)

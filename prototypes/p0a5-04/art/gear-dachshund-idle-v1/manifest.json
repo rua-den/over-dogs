@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "identity": "dachshund",
+  "saveOwner": "dachshund",
+  "age": "adult",
+  "actions": [
+    "idle"
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "frames": 2,
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    119
+  ],
+  "frameMs": [
+    1060,
+    160
+  ],
+  "attachmentOrigin": [
+    0,
+    0
+  ],
+  "registeredTo": "../battle-idle-v1/dachshund.png",
+  "sourceSHA256": "21ade0712201a8738ff1f466d573c14c95d80b4f14c22558b45fc898805dd5be",
+  "paintOrder": [
+    "vest",
+    "paws",
+    "band",
+    "collar"
+  ],
+  "items": {
+    "red-collar": {
+      "file": "red-collar.png",
+      "slot": "collar",
+      "sha256": "41ff3aeb6c3e2d1f47ec8562f4b3ce205b2c449ce0a66bf75bc44daffd653345"
+    },
+    "reed-collar": {
+      "file": "reed-collar.png",
+      "slot": "collar",
+      "sha256": "2676a5d279cf22d77c60cae4c771443aa68f27fd6bf271437c89bd27b510ede4"
+    },
+    "tin-collar": {
+      "file": "tin-collar.png",
+      "slot": "collar",
+      "sha256": "71c2adaa33769d5517632873c934e8fc1813c89941e25d0ae0af58d0d59d2bc6"
+    },
+    "cloth-band": {
+      "file": "cloth-band.png",
+      "slot": "band",
+      "sha256": "f3322a060338941489a3782df22f0eef0d8cd8b1d265a6ab40ecb21b8f272104"
+    },
+    "blue-band": {
+      "file": "blue-band.png",
+      "slot": "band",
+      "sha256": "106e16f4a1ba18adbb3da7985a7c6abd541e21dbceeb693da8df3d30bdbd626d"
+    },
+    "guard-band": {
+      "file": "guard-band.png",
+      "slot": "band",
+      "sha256": "f079a9ac4c5c93a250db22ab4fbf2eb60946c7df7b005ff21e7b1ceb86adb26e"
+    },
+    "soft-paws": {
+      "file": "soft-paws.png",
+      "slot": "paws",
+      "sha256": "2c9af4e4c11263eb6facfe3f2e38d17efe2a62647ef749c63b0d41f6f7ac4cea"
+    },
+    "leather-paws": {
+      "file": "leather-paws.png",
+      "slot": "paws",
+      "sha256": "b946d7da6c8b850e738b1b84ad9ab96e6c56d0ee428882be0ba42f675480201e"
+    },
+    "runner-paws": {
+      "file": "runner-paws.png",
+      "slot": "paws",
+      "sha256": "c3adfaf483e86f900184b1b3ac7bb66922e1c0da6379c72350f28c4a23c2d4cc"
+    },
+    "field-vest": {
+      "file": "field-vest.png",
+      "slot": "vest",
+      "sha256": "1d0c4cf5405f719e7b0c03e905e0540c42fd6dc6855b85f3e09c3b52afe74f18"
+    }
+  }
+}

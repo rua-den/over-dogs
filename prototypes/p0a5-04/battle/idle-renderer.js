@@ -13,7 +13,9 @@
     ['vang-battle',{file:'art/battle-idle-v1/vang-battle.png',cell:128,folder:'gear-vang-idle-v1'}],
     ['milo',{file:'art/roster-v003/atlas/milo/idle.png',cell:256,folder:'gear-milo-idle-v1'}],
     ['border-collie',{file:'art/roster-v003/atlas/lab/border-collie.png',cell:256,folder:'gear-collie-idle-v1',owner:'collie'}],
-    ['golden-retriever',{file:'art/roster-v003/atlas/lab/golden-retriever.png',cell:256,folder:'gear-golden-idle-v1',owner:'golden'}]
+    ['golden-retriever',{file:'art/roster-v003/atlas/lab/golden-retriever.png',cell:256,folder:'gear-golden-idle-v1',owner:'golden'}],
+    ['dachshund',{file:'art/battle-idle-v1/dachshund.png',cell:128,folder:'gear-dachshund-idle-v1',owner:'dachshund'}],
+    ['pug',{file:'art/battle-idle-v1/pug.png',cell:128,folder:'gear-pug-idle-v1',owner:'pug'}]
   ]);
   const wornSlots=[
     ['field-vest'],['soft-paws','leather-paws','runner-paws'],
