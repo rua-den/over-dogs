@@ -1,0 +1,1688 @@
+{
+  "sourceSHA256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+  "observations": [
+    {
+      "item": "red-collar",
+      "direction": "down",
+      "frame": 0,
+      "pixelChange": 140,
+      "deltaAt44px": 31,
+      "beyondWelt": 0,
+      "frameSHA256": "a90dbf93715ecbd9e04791c310cf54ef5b8687b3a7065a5a6c66d522b9a46000"
+    },
+    {
+      "item": "red-collar",
+      "direction": "down",
+      "frame": 1,
+      "pixelChange": 144,
+      "deltaAt44px": 28,
+      "beyondWelt": 0,
+      "frameSHA256": "8dcfb3531e5129177a5bbaf63a3a3399c40a4f34a0a9162ef8c5e1f012e5b794"
+    },
+    {
+      "item": "red-collar",
+      "direction": "down",
+      "frame": 2,
+      "pixelChange": 123,
+      "deltaAt44px": 23,
+      "beyondWelt": 0,
+      "frameSHA256": "86ec129066c6a00eb14c0e7d640b8094a385496cf640b622f7ab2b6fa16c463f"
+    },
+    {
+      "item": "red-collar",
+      "direction": "down",
+      "frame": 3,
+      "pixelChange": 107,
+      "deltaAt44px": 21,
+      "beyondWelt": 0,
+      "frameSHA256": "9537d1d4449c1a4fcdc313ce9b052ae67f3d363a620fd8df2cf8114f59469738"
+    },
+    {
+      "item": "red-collar",
+      "direction": "left",
+      "frame": 0,
+      "pixelChange": 102,
+      "deltaAt44px": 18,
+      "beyondWelt": 0,
+      "frameSHA256": "3e7d61f100674b348503a4f463e08c7956f8969087dd318ca67415d4e3d610aa"
+    },
+    {
+      "item": "red-collar",
+      "direction": "left",
+      "frame": 1,
+      "pixelChange": 76,
+      "deltaAt44px": 14,
+      "beyondWelt": 0,
+      "frameSHA256": "624575bc1d890279eaa123603a8419b37064879ae86a5c080c70c573bbcbe4fe"
+    },
+    {
+      "item": "red-collar",
+      "direction": "left",
+      "frame": 2,
+      "pixelChange": 56,
+      "deltaAt44px": 14,
+      "beyondWelt": 0,
+      "frameSHA256": "9727daff16efa31c05717c4c7b89fd72f532aa2984187578b68c760b59e86e07"
+    },
+    {
+      "item": "red-collar",
+      "direction": "left",
+      "frame": 3,
+      "pixelChange": 86,
+      "deltaAt44px": 18,
+      "beyondWelt": 0,
+      "frameSHA256": "e2a239764e5c36fcccea3f96c8c04b1a06b9ed8d1ec731a7cb7537d4057b823b"
+    },
+    {
+      "item": "red-collar",
+      "direction": "right",
+      "frame": 0,
+      "pixelChange": 116,
+      "deltaAt44px": 27,
+      "beyondWelt": 0,
+      "frameSHA256": "bc16df473aec4853aa0f12f179254df346efb93bd3637633fb1173c9b0119e85"
+    },
+    {
+      "item": "red-collar",
+      "direction": "right",
+      "frame": 1,
+      "pixelChange": 62,
+      "deltaAt44px": 16,
+      "beyondWelt": 0,
+      "frameSHA256": "778bb84dccc9abd98df829edf4f94dc507c27e83969fefc88df23d5c3920b7da"
+    },
+    {
+      "item": "red-collar",
+      "direction": "right",
+      "frame": 2,
+      "pixelChange": 75,
+      "deltaAt44px": 18,
+      "beyondWelt": 0,
+      "frameSHA256": "6484aa61f24da98f26df8f1b0f7f9d18eb9895edd3927b523684c7aa96038720"
+    },
+    {
+      "item": "red-collar",
+      "direction": "right",
+      "frame": 3,
+      "pixelChange": 85,
+      "deltaAt44px": 18,
+      "beyondWelt": 0,
+      "frameSHA256": "8310312f5261a220be08c163a255cffa2ff77d2f19f06cfaaead6c7262d7ae3a"
+    },
+    {
+      "item": "red-collar",
+      "direction": "up",
+      "frame": 0,
+      "pixelChange": 160,
+      "deltaAt44px": 26,
+      "beyondWelt": 0,
+      "frameSHA256": "0b327c776e55f90d0d91d93ddbe7d6277ab1a7844a0f79ec29e9a8b095d1729b"
+    },
+    {
+      "item": "red-collar",
+      "direction": "up",
+      "frame": 1,
+      "pixelChange": 177,
+      "deltaAt44px": 29,
+      "beyondWelt": 0,
+      "frameSHA256": "121118bcff47a365970eafed7144de032744084085f8369de14aa40e9b39ab91"
+    },
+    {
+      "item": "red-collar",
+      "direction": "up",
+      "frame": 2,
+      "pixelChange": 165,
+      "deltaAt44px": 34,
+      "beyondWelt": 0,
+      "frameSHA256": "d27ea3707462f07ba12d0a2b674eb586bbec23729ce0f73c177a07ea2b7ff62c"
+    },
+    {
+      "item": "red-collar",
+      "direction": "up",
+      "frame": 3,
+      "pixelChange": 149,
+      "deltaAt44px": 25,
+      "beyondWelt": 0,
+      "frameSHA256": "b0301cc2b1cd3296783231ef501636fcd640877067e8e0e0e66ecb79895b6f25"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "down",
+      "frame": 0,
+      "pixelChange": 134,
+      "deltaAt44px": 30,
+      "beyondWelt": 0,
+      "frameSHA256": "f3d784007f34fd493a84229a4ddfaa432222096981a7a4c66ad405e4f4d084d7"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "down",
+      "frame": 1,
+      "pixelChange": 145,
+      "deltaAt44px": 27,
+      "beyondWelt": 0,
+      "frameSHA256": "ec862c5055118e8042380e2e7f330e643ba68bfdeaa9327a272ea7ee0c83e95b"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "down",
+      "frame": 2,
+      "pixelChange": 120,
+      "deltaAt44px": 25,
+      "beyondWelt": 0,
+      "frameSHA256": "84af30572385d16e0e5b6abcd226f4023ffc11d0688daa739b7190bf3c67dfc5"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "down",
+      "frame": 3,
+      "pixelChange": 108,
+      "deltaAt44px": 22,
+      "beyondWelt": 0,
+      "frameSHA256": "340e11656c86f1fe72a4b6087fc194a63d2e579d4323a98c982cffdedcec9d08"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "left",
+      "frame": 0,
+      "pixelChange": 89,
+      "deltaAt44px": 18,
+      "beyondWelt": 0,
+      "frameSHA256": "0dd2c245fe9a9f6b4396050c49eb2ecca81473e364d0ae09c1b6e232f7a8f6f4"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "left",
+      "frame": 1,
+      "pixelChange": 71,
+      "deltaAt44px": 13,
+      "beyondWelt": 0,
+      "frameSHA256": "44793d506b398ee9255c36297912351afabe79828d9221e03955b2f2dec2693f"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "left",
+      "frame": 2,
+      "pixelChange": 52,
+      "deltaAt44px": 12,
+      "beyondWelt": 0,
+      "frameSHA256": "a863aeadb64fe60e19be959a733d98ad8f7335bcaacf77f27b37039d3149b39d"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "left",
+      "frame": 3,
+      "pixelChange": 77,
+      "deltaAt44px": 17,
+      "beyondWelt": 0,
+      "frameSHA256": "fd88a085c360fbba0be4fa113514fb815488ba021049fbf85ff31781a680d9b3"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "right",
+      "frame": 0,
+      "pixelChange": 107,
+      "deltaAt44px": 27,
+      "beyondWelt": 0,
+      "frameSHA256": "ad491f51552c08bc1e156f5aabb9ec7d01fa0d9542fde3c892bae3a442085922"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "right",
+      "frame": 1,
+      "pixelChange": 55,
+      "deltaAt44px": 16,
+      "beyondWelt": 0,
+      "frameSHA256": "4360c062a615dc3d6fadaf7f0ce6eebce26f2b7670591338fe80e15d4fcbb3f5"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "right",
+      "frame": 2,
+      "pixelChange": 73,
+      "deltaAt44px": 19,
+      "beyondWelt": 0,
+      "frameSHA256": "bf769c17f84d4d093c66143b057c9d36c50565eec5ad134aa6b545f0919dc71e"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "right",
+      "frame": 3,
+      "pixelChange": 73,
+      "deltaAt44px": 13,
+      "beyondWelt": 0,
+      "frameSHA256": "5779523a7ba9717af6622092b6acb9919b836a7a025069b119315a8e9f955d89"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "up",
+      "frame": 0,
+      "pixelChange": 160,
+      "deltaAt44px": 26,
+      "beyondWelt": 0,
+      "frameSHA256": "c885a801bd982f83e6d7955b0443f6485f73025d332dab81d7c7f6963dfad83a"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "up",
+      "frame": 1,
+      "pixelChange": 177,
+      "deltaAt44px": 29,
+      "beyondWelt": 0,
+      "frameSHA256": "03cfb31de99166cb4b37064bfb7dedd9b074c9cd05a1e7882d2d6669f67f67a6"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "up",
+      "frame": 2,
+      "pixelChange": 165,
+      "deltaAt44px": 34,
+      "beyondWelt": 0,
+      "frameSHA256": "b9943c6a1eff7cfcd756b58590c446a506acc19683f2c982e1aedf5d4c1eb28c"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "up",
+      "frame": 3,
+      "pixelChange": 149,
+      "deltaAt44px": 25,
+      "beyondWelt": 0,
+      "frameSHA256": "510757c3e7423ef1961aa2aef67ae2cda793a6944d8309e50c7bef1258dacfd5"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "down",
+      "frame": 0,
+      "pixelChange": 134,
+      "deltaAt44px": 33,
+      "beyondWelt": 0,
+      "frameSHA256": "67bffc9434ca1f46d460012619f828c39c9fd42774f709fa5f7044184cdaf82e"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "down",
+      "frame": 1,
+      "pixelChange": 142,
+      "deltaAt44px": 29,
+      "beyondWelt": 0,
+      "frameSHA256": "ee91b74cda8b54e9f100f5d1013f72075160143419414fea6b6aa6fab5837564"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "down",
+      "frame": 2,
+      "pixelChange": 121,
+      "deltaAt44px": 23,
+      "beyondWelt": 0,
+      "frameSHA256": "f60c47e9f8147e29ac2c06cb4dcfb14b1104ad443e8ad228507c5f56730a546b"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "down",
+      "frame": 3,
+      "pixelChange": 104,
+      "deltaAt44px": 21,
+      "beyondWelt": 0,
+      "frameSHA256": "e166a06446291c9e8ad5fbc0ae95a2f4df9d4b7c3e3be9fd33a1d97dea2b7090"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "left",
+      "frame": 0,
+      "pixelChange": 197,
+      "deltaAt44px": 34,
+      "beyondWelt": 0,
+      "frameSHA256": "7f45f0715c2a4b7d4cbad53860537e12d0945676f3af3931fcca72d963badb8c"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "left",
+      "frame": 1,
+      "pixelChange": 171,
+      "deltaAt44px": 31,
+      "beyondWelt": 0,
+      "frameSHA256": "02a0e7657a03d0f3c1d7549a3cc88bfde512593c44ac34d3668c2b398d2963f6"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "left",
+      "frame": 2,
+      "pixelChange": 185,
+      "deltaAt44px": 30,
+      "beyondWelt": 0,
+      "frameSHA256": "7bf3bcc7e07e803ad4636cd46b98258d3ff24fec5b785001857225ebab1d4ced"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "left",
+      "frame": 3,
+      "pixelChange": 191,
+      "deltaAt44px": 34,
+      "beyondWelt": 0,
+      "frameSHA256": "f350e1fc9b78b4a9d01b681a26ff9d2080f6f33de4594632d615af14db831f9d"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "right",
+      "frame": 0,
+      "pixelChange": 211,
+      "deltaAt44px": 36,
+      "beyondWelt": 0,
+      "frameSHA256": "3ccd0a680c318c9927d5d8be3b9adec771a8b97adc58405c3916372117b87b41"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "right",
+      "frame": 1,
+      "pixelChange": 164,
+      "deltaAt44px": 32,
+      "beyondWelt": 0,
+      "frameSHA256": "87f957a419a9ab477333db3a8a279be72cf07d088f4c90ae3af389ea055b6c97"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "right",
+      "frame": 2,
+      "pixelChange": 181,
+      "deltaAt44px": 34,
+      "beyondWelt": 0,
+      "frameSHA256": "6c324d7cb13eda3dc367c8d7eea134198d1a25bb16a66211afdb419d7aaa5643"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "right",
+      "frame": 3,
+      "pixelChange": 176,
+      "deltaAt44px": 30,
+      "beyondWelt": 0,
+      "frameSHA256": "a65f6c39fc6a144a468056a226c64a793a6f483d0ec8a5cfa9fe6635b89b5058"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "up",
+      "frame": 0,
+      "pixelChange": 160,
+      "deltaAt44px": 26,
+      "beyondWelt": 0,
+      "frameSHA256": "471c28dba2e0dbbf94be47de2fecc40272e3aeb651fc340d3720cbe34bf825c9"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "up",
+      "frame": 1,
+      "pixelChange": 177,
+      "deltaAt44px": 29,
+      "beyondWelt": 0,
+      "frameSHA256": "e223b8e6ebdd05980d8aecdf8e86d9ebf2bb0986749dfe82578ea02ac061d538"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "up",
+      "frame": 2,
+      "pixelChange": 165,
+      "deltaAt44px": 34,
+      "beyondWelt": 0,
+      "frameSHA256": "314a61d8f117fa330d6c56828f06f43d1bdebe400f6f81d51a2142b7aee552fe"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "up",
+      "frame": 3,
+      "pixelChange": 149,
+      "deltaAt44px": 25,
+      "beyondWelt": 0,
+      "frameSHA256": "cb6b9e3c660b60061f4ca02b3b7482a9525372654ac0a64decbc4c52670ab932"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "down",
+      "frame": 0,
+      "pixelChange": 384,
+      "deltaAt44px": 56,
+      "beyondWelt": 0,
+      "frameSHA256": "85620cde289a40cdeed7f7a1b9dc9e6e0dac302b2a2fa3456c9a9dc9ed53dd71"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "down",
+      "frame": 1,
+      "pixelChange": 374,
+      "deltaAt44px": 59,
+      "beyondWelt": 0,
+      "frameSHA256": "5f2e5d3b0aad6e59ace2bda558b551699913fa343b4c9433774bd596c58bf936"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "down",
+      "frame": 2,
+      "pixelChange": 369,
+      "deltaAt44px": 56,
+      "beyondWelt": 0,
+      "frameSHA256": "06fa69a739f8588c5fda01d2cfa7a501fda93c1970f00055237a47766b954728"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "down",
+      "frame": 3,
+      "pixelChange": 363,
+      "deltaAt44px": 54,
+      "beyondWelt": 0,
+      "frameSHA256": "281bf34be363a0f4d26d2d29ef08c350ab5630c134d526de92a93d8621b5bef6"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "left",
+      "frame": 0,
+      "pixelChange": 241,
+      "deltaAt44px": 41,
+      "beyondWelt": 0,
+      "frameSHA256": "da057624bb0f61e7164e8aeafed7954131552e6cde6214cf16207a17cb785632"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "left",
+      "frame": 1,
+      "pixelChange": 249,
+      "deltaAt44px": 42,
+      "beyondWelt": 0,
+      "frameSHA256": "96aef88d701d6326b70f707945335be5a5a837d70c13a8a1642bef567fe26322"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "left",
+      "frame": 2,
+      "pixelChange": 219,
+      "deltaAt44px": 40,
+      "beyondWelt": 0,
+      "frameSHA256": "752e29662ae265d863350df64725eb0d9784c36ac29c5350a158b45e139b931b"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "left",
+      "frame": 3,
+      "pixelChange": 223,
+      "deltaAt44px": 34,
+      "beyondWelt": 0,
+      "frameSHA256": "b8c950c9929f5d033859a65010bb1ff202a0831f9582e9ede35918f890122e3b"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "right",
+      "frame": 0,
+      "pixelChange": 203,
+      "deltaAt44px": 37,
+      "beyondWelt": 0,
+      "frameSHA256": "fbbdb414ef55110f90906dc855ae292bd42fcf65a2de8d1cc755ea19158ddf13"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "right",
+      "frame": 1,
+      "pixelChange": 168,
+      "deltaAt44px": 31,
+      "beyondWelt": 0,
+      "frameSHA256": "157ccee66b1c0f58a2db1c419c8c69bc9f910b393ff18f39be26c32ffdf79750"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "right",
+      "frame": 2,
+      "pixelChange": 171,
+      "deltaAt44px": 31,
+      "beyondWelt": 0,
+      "frameSHA256": "37fce2bdb184dd5b4d3a35fc21a3fdd2dbe820a68efe9394944d7149646dad62"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "right",
+      "frame": 3,
+      "pixelChange": 181,
+      "deltaAt44px": 31,
+      "beyondWelt": 0,
+      "frameSHA256": "424fc151f00875b82edb5694a62af3ff20ccd2c0abd45fe47494f86bd9d4f559"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "up",
+      "frame": 0,
+      "pixelChange": 177,
+      "deltaAt44px": 38,
+      "beyondWelt": 0,
+      "frameSHA256": "f7c6dcf1952b8060acd0415cdfef26b874efa838880e185f50cf645b2d2c66e5"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "up",
+      "frame": 1,
+      "pixelChange": 211,
+      "deltaAt44px": 39,
+      "beyondWelt": 0,
+      "frameSHA256": "5eb23b5d260d1ecfb4a25f2bc6aea0a8cc47aa4ca1125970607338bed62ab6f3"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "up",
+      "frame": 2,
+      "pixelChange": 202,
+      "deltaAt44px": 38,
+      "beyondWelt": 0,
+      "frameSHA256": "396933c4e12ba690d895a6c0a6b41e5bd02adbda63454f6e32685b5004acea09"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "up",
+      "frame": 3,
+      "pixelChange": 169,
+      "deltaAt44px": 32,
+      "beyondWelt": 0,
+      "frameSHA256": "9b775b8576867324c403f2085f3c018ed0d827bba6b0e5b0ea810110b7af6e8c"
+    },
+    {
+      "item": "blue-band",
+      "direction": "down",
+      "frame": 0,
+      "pixelChange": 384,
+      "deltaAt44px": 56,
+      "beyondWelt": 0,
+      "frameSHA256": "ecb220176bdc466c56a5c3646ee62adeed189766028bdb824d40068bc763c419"
+    },
+    {
+      "item": "blue-band",
+      "direction": "down",
+      "frame": 1,
+      "pixelChange": 374,
+      "deltaAt44px": 59,
+      "beyondWelt": 0,
+      "frameSHA256": "9a54aa7d8a5393e2638eeb1a2dbaf554b589a736b103238b009b92d93dfabe6c"
+    },
+    {
+      "item": "blue-band",
+      "direction": "down",
+      "frame": 2,
+      "pixelChange": 369,
+      "deltaAt44px": 56,
+      "beyondWelt": 0,
+      "frameSHA256": "5786bf8a102c190de1047192e7d6893fa08f994a44bf4566c7a6159c1f247f63"
+    },
+    {
+      "item": "blue-band",
+      "direction": "down",
+      "frame": 3,
+      "pixelChange": 363,
+      "deltaAt44px": 54,
+      "beyondWelt": 0,
+      "frameSHA256": "2c00121f9a5ccb22dc030587b78e7d1364149642a9c6636aa2148b10e88a1f8b"
+    },
+    {
+      "item": "blue-band",
+      "direction": "left",
+      "frame": 0,
+      "pixelChange": 244,
+      "deltaAt44px": 39,
+      "beyondWelt": 0,
+      "frameSHA256": "39a4fa9fb896d107b9b9fc28d07f0a9fbd68b2d1845af8aab5a1cec46406af98"
+    },
+    {
+      "item": "blue-band",
+      "direction": "left",
+      "frame": 1,
+      "pixelChange": 254,
+      "deltaAt44px": 43,
+      "beyondWelt": 0,
+      "frameSHA256": "50a693b7ff1ec78291b703f09cce1b6ac7aa4d6d00b93b5bc87a7d0b5169b245"
+    },
+    {
+      "item": "blue-band",
+      "direction": "left",
+      "frame": 2,
+      "pixelChange": 226,
+      "deltaAt44px": 39,
+      "beyondWelt": 0,
+      "frameSHA256": "97f0cd29df1510ec2cea50b9384909ce169aad1b417844195a83c64a9aa7852a"
+    },
+    {
+      "item": "blue-band",
+      "direction": "left",
+      "frame": 3,
+      "pixelChange": 231,
+      "deltaAt44px": 37,
+      "beyondWelt": 0,
+      "frameSHA256": "43083be50e8601d3e3424e37b9e4a979be7e9ca6202289363002702dc29877d1"
+    },
+    {
+      "item": "blue-band",
+      "direction": "right",
+      "frame": 0,
+      "pixelChange": 207,
+      "deltaAt44px": 33,
+      "beyondWelt": 0,
+      "frameSHA256": "f43d218b20578ce3698771f0db1470809abbb673ecb1d82aaf73507352f7b04d"
+    },
+    {
+      "item": "blue-band",
+      "direction": "right",
+      "frame": 1,
+      "pixelChange": 169,
+      "deltaAt44px": 28,
+      "beyondWelt": 0,
+      "frameSHA256": "94cea0e8df1aaa3efaaa6d8241ab7e51c22ac80e6317549c35f5ab7e3de13bed"
+    },
+    {
+      "item": "blue-band",
+      "direction": "right",
+      "frame": 2,
+      "pixelChange": 178,
+      "deltaAt44px": 32,
+      "beyondWelt": 0,
+      "frameSHA256": "60aeb0294f42475b8a8f78e9bef3f5b3c5a09fa34fcb6bc0eb54fcc97980d010"
+    },
+    {
+      "item": "blue-band",
+      "direction": "right",
+      "frame": 3,
+      "pixelChange": 183,
+      "deltaAt44px": 32,
+      "beyondWelt": 0,
+      "frameSHA256": "5fc4301a49710b2a08cb8b18b7f88423fac6f085eb3a603b07c1bfc19606f3db"
+    },
+    {
+      "item": "blue-band",
+      "direction": "up",
+      "frame": 0,
+      "pixelChange": 177,
+      "deltaAt44px": 38,
+      "beyondWelt": 0,
+      "frameSHA256": "6f96781a4a9e1b6f65f72be110bc1d8bf0ddc47c375f3fe5232be6e7713310fa"
+    },
+    {
+      "item": "blue-band",
+      "direction": "up",
+      "frame": 1,
+      "pixelChange": 211,
+      "deltaAt44px": 41,
+      "beyondWelt": 0,
+      "frameSHA256": "4c0012f646c040baa4113a87b53a635dc6f17c49d5464b256a852e088f0f606c"
+    },
+    {
+      "item": "blue-band",
+      "direction": "up",
+      "frame": 2,
+      "pixelChange": 202,
+      "deltaAt44px": 39,
+      "beyondWelt": 0,
+      "frameSHA256": "6147d9889f7afc49a35888cb09d6a959698781168892eeb37256fd6441c3170c"
+    },
+    {
+      "item": "blue-band",
+      "direction": "up",
+      "frame": 3,
+      "pixelChange": 169,
+      "deltaAt44px": 32,
+      "beyondWelt": 0,
+      "frameSHA256": "02f7f87be3bead9497b5f78c06fdeda84ce58d702d92d959e8d1ae9c5d74f73a"
+    },
+    {
+      "item": "guard-band",
+      "direction": "down",
+      "frame": 0,
+      "pixelChange": 384,
+      "deltaAt44px": 55,
+      "beyondWelt": 0,
+      "frameSHA256": "b3bfc9e3bb0d93c6ed6ce3e301a1ad6d4780935a106f907341dfc44b1e71e442"
+    },
+    {
+      "item": "guard-band",
+      "direction": "down",
+      "frame": 1,
+      "pixelChange": 374,
+      "deltaAt44px": 59,
+      "beyondWelt": 0,
+      "frameSHA256": "37c76c18e958d54f67999110a98b6941fc2ed779d96ebd4cbf7e82890e37beb1"
+    },
+    {
+      "item": "guard-band",
+      "direction": "down",
+      "frame": 2,
+      "pixelChange": 369,
+      "deltaAt44px": 56,
+      "beyondWelt": 0,
+      "frameSHA256": "012f2ad2cd4185baaa2a90b8aa0813bcdfd22989562a83a41866ce1bcbdd21a2"
+    },
+    {
+      "item": "guard-band",
+      "direction": "down",
+      "frame": 3,
+      "pixelChange": 363,
+      "deltaAt44px": 54,
+      "beyondWelt": 0,
+      "frameSHA256": "ff66641c541fa1ccf049626881f89faa8d44830a1ab1d4e84caa8ba2aac987dd"
+    },
+    {
+      "item": "guard-band",
+      "direction": "left",
+      "frame": 0,
+      "pixelChange": 259,
+      "deltaAt44px": 43,
+      "beyondWelt": 0,
+      "frameSHA256": "2ce754781c2e189a80472604b0583cc52b31e116100cf8b72d2d1ca421c479db"
+    },
+    {
+      "item": "guard-band",
+      "direction": "left",
+      "frame": 1,
+      "pixelChange": 267,
+      "deltaAt44px": 43,
+      "beyondWelt": 0,
+      "frameSHA256": "874a57a9dabdede2c896e28a2ac8ccb042230b20402851f5e3bd2592b44729b0"
+    },
+    {
+      "item": "guard-band",
+      "direction": "left",
+      "frame": 2,
+      "pixelChange": 243,
+      "deltaAt44px": 42,
+      "beyondWelt": 0,
+      "frameSHA256": "c5708d245391c947d35f4fa367c52ed775d0e29d4d8707532732de014fbfddc3"
+    },
+    {
+      "item": "guard-band",
+      "direction": "left",
+      "frame": 3,
+      "pixelChange": 245,
+      "deltaAt44px": 38,
+      "beyondWelt": 0,
+      "frameSHA256": "bc93c497054142cdb2d949caa0a19adf85488ba94c2ad39a12e96907caac2a2b"
+    },
+    {
+      "item": "guard-band",
+      "direction": "right",
+      "frame": 0,
+      "pixelChange": 218,
+      "deltaAt44px": 37,
+      "beyondWelt": 0,
+      "frameSHA256": "183264c5b174b558f7dbf31848148d8f93ae2df3229e1e22bc51d86e33db3f91"
+    },
+    {
+      "item": "guard-band",
+      "direction": "right",
+      "frame": 1,
+      "pixelChange": 179,
+      "deltaAt44px": 29,
+      "beyondWelt": 0,
+      "frameSHA256": "eaaf46258b55485d74a91f380b82963f9632b9beaeea130e9d92666b04cf29a2"
+    },
+    {
+      "item": "guard-band",
+      "direction": "right",
+      "frame": 2,
+      "pixelChange": 186,
+      "deltaAt44px": 33,
+      "beyondWelt": 0,
+      "frameSHA256": "7a6c19604f365d9426e5dee985a696ceab74878d9e76da754215ee1414604f80"
+    },
+    {
+      "item": "guard-band",
+      "direction": "right",
+      "frame": 3,
+      "pixelChange": 190,
+      "deltaAt44px": 32,
+      "beyondWelt": 0,
+      "frameSHA256": "f179424f2c06896dd0e8aecf14b5b2837358fd130908a71aa692257c9326204b"
+    },
+    {
+      "item": "guard-band",
+      "direction": "up",
+      "frame": 0,
+      "pixelChange": 177,
+      "deltaAt44px": 38,
+      "beyondWelt": 0,
+      "frameSHA256": "abed613a1d7063949ea85d6469be0ac3a8f6323b6ef7b8f96115fd629e42f7b8"
+    },
+    {
+      "item": "guard-band",
+      "direction": "up",
+      "frame": 1,
+      "pixelChange": 211,
+      "deltaAt44px": 40,
+      "beyondWelt": 0,
+      "frameSHA256": "6a98d641433aa781a5c2a4c4ba360fc1918f1a565e0b8c41bf0418252dde4fd3"
+    },
+    {
+      "item": "guard-band",
+      "direction": "up",
+      "frame": 2,
+      "pixelChange": 202,
+      "deltaAt44px": 37,
+      "beyondWelt": 0,
+      "frameSHA256": "c9f24d6d6e563ffe6bb82e685e9bb24c530ef58504ac05b6eb79dcacf883e67f"
+    },
+    {
+      "item": "guard-band",
+      "direction": "up",
+      "frame": 3,
+      "pixelChange": 169,
+      "deltaAt44px": 30,
+      "beyondWelt": 0,
+      "frameSHA256": "0f80dcc5d6d528a112bb2983a93636efafddb58036c5056b549940daccd73edb"
+    },
+    {
+      "item": "soft-paws",
+      "direction": "down",
+      "frame": 0,
+      "pixelChange": 347,
+      "deltaAt44px": 54,
+      "beyondWelt": 0,
+      "frameSHA256": "53d2a7823b259e1c004c8a4be334175ce3f21a993f42fd41118c09e93bb20426",
+      "pixelsWithin5pxOfEachToe": [
+        54,
+        58
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "down",
+      "frame": 1,
+      "pixelChange": 288,
+      "deltaAt44px": 47,
+      "beyondWelt": 0,
+      "frameSHA256": "3e9d6b8ab2e9e32b8ad87d2959210d11dc462f9b953972039fc1467f13244b01",
+      "pixelsWithin5pxOfEachToe": [
+        50,
+        57
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "down",
+      "frame": 2,
+      "pixelChange": 362,
+      "deltaAt44px": 57,
+      "beyondWelt": 0,
+      "frameSHA256": "ee0d5de4a312b7f7c482500b60ef5e51e413d9b85fd8c8f4cb5ed2a0f8e8a9ad",
+      "pixelsWithin5pxOfEachToe": [
+        60,
+        53
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "down",
+      "frame": 3,
+      "pixelChange": 263,
+      "deltaAt44px": 40,
+      "beyondWelt": 0,
+      "frameSHA256": "daf8d167e904f3d383fa44235201849d72c794c80f83f3fd7bc56e40e38a850b",
+      "pixelsWithin5pxOfEachToe": [
+        52,
+        53
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "left",
+      "frame": 0,
+      "pixelChange": 463,
+      "deltaAt44px": 77,
+      "beyondWelt": 0,
+      "frameSHA256": "a93510aff2f5f7268648f6eb8e64e4d2d9a80c64766cdcc1a59c3ca33e086d6f",
+      "pixelsWithin5pxOfEachToe": [
+        48,
+        30,
+        50,
+        44
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "left",
+      "frame": 1,
+      "pixelChange": 331,
+      "deltaAt44px": 54,
+      "beyondWelt": 0,
+      "frameSHA256": "f2bd2ddee98d9bbb435dd33319cd992ce64112dbfbcd7b473766073391b53310",
+      "pixelsWithin5pxOfEachToe": [
+        49,
+        68,
+        50,
+        45
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "left",
+      "frame": 2,
+      "pixelChange": 343,
+      "deltaAt44px": 64,
+      "beyondWelt": 0,
+      "frameSHA256": "55199de36b60077f52f00152f218d187acbfb5148b01ef0d5d862f773b1216e3",
+      "pixelsWithin5pxOfEachToe": [
+        48,
+        26,
+        58,
+        38
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "left",
+      "frame": 3,
+      "pixelChange": 241,
+      "deltaAt44px": 44,
+      "beyondWelt": 0,
+      "frameSHA256": "6e8c068cdd7d31cece59aac47609dff64252df6a8ac0db18c8c2bb9f8a7184f4",
+      "pixelsWithin5pxOfEachToe": [
+        44,
+        27,
+        49,
+        39
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "right",
+      "frame": 0,
+      "pixelChange": 511,
+      "deltaAt44px": 85,
+      "beyondWelt": 0,
+      "frameSHA256": "e484593011c6d1847a63b8764f31e38c02df40803ddb199d8e50ea4e459f83c8",
+      "pixelsWithin5pxOfEachToe": [
+        42,
+        45,
+        53,
+        53
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "right",
+      "frame": 1,
+      "pixelChange": 252,
+      "deltaAt44px": 44,
+      "beyondWelt": 0,
+      "frameSHA256": "4e6e4e86c34d4a60bb00ed5f152f751353a2494d5e6b5ee630f6072eb78da5d6",
+      "pixelsWithin5pxOfEachToe": [
+        28,
+        44,
+        53
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "right",
+      "frame": 2,
+      "pixelChange": 320,
+      "deltaAt44px": 53,
+      "beyondWelt": 0,
+      "frameSHA256": "925e01c7c9516425e2a41f2f2977600cf1db50a99e13c809230ce65c7ce62f30",
+      "pixelsWithin5pxOfEachToe": [
+        44,
+        41,
+        42,
+        46
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "right",
+      "frame": 3,
+      "pixelChange": 243,
+      "deltaAt44px": 44,
+      "beyondWelt": 0,
+      "frameSHA256": "29e5b727c82bfa64f247c19071dcf8dd60efbace5d7469afa3daa31c4ae74cfe",
+      "pixelsWithin5pxOfEachToe": [
+        43,
+        33,
+        50,
+        48
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "up",
+      "frame": 0,
+      "pixelChange": 299,
+      "deltaAt44px": 48,
+      "beyondWelt": 0,
+      "frameSHA256": "e9112da8a27cc1d41d55f5cf162249d9725b9ebd41b535cafa54756ecd451075",
+      "pixelsWithin5pxOfEachToe": [
+        33,
+        58
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "up",
+      "frame": 1,
+      "pixelChange": 288,
+      "deltaAt44px": 48,
+      "beyondWelt": 0,
+      "frameSHA256": "ff7ee079258e63ee03a4685d6f890cb8f13c8ded0530652ab9d0f1a4f565c6d8",
+      "pixelsWithin5pxOfEachToe": [
+        46,
+        54
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "up",
+      "frame": 2,
+      "pixelChange": 284,
+      "deltaAt44px": 46,
+      "beyondWelt": 0,
+      "frameSHA256": "9dcd119a62424a1522deb4d38139ba5a836274ba688ea062ab5936108507d652",
+      "pixelsWithin5pxOfEachToe": [
+        34,
+        53
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "up",
+      "frame": 3,
+      "pixelChange": 295,
+      "deltaAt44px": 48,
+      "beyondWelt": 0,
+      "frameSHA256": "da7b34aaa07a5cedbfd59c0ff7f22662ec9c5bdc929071b620a137c0b2c1ca43",
+      "pixelsWithin5pxOfEachToe": [
+        53,
+        53
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "down",
+      "frame": 0,
+      "pixelChange": 347,
+      "deltaAt44px": 54,
+      "beyondWelt": 0,
+      "frameSHA256": "c71936efebe67520fc754ee70c6e62318ef18032978235ef0fd17a184eeeface",
+      "pixelsWithin5pxOfEachToe": [
+        54,
+        58
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "down",
+      "frame": 1,
+      "pixelChange": 288,
+      "deltaAt44px": 47,
+      "beyondWelt": 0,
+      "frameSHA256": "db8a12864af83d3c57961537d34e753c3c8b17b454068d60bfd598dc02e97cd1",
+      "pixelsWithin5pxOfEachToe": [
+        50,
+        57
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "down",
+      "frame": 2,
+      "pixelChange": 362,
+      "deltaAt44px": 57,
+      "beyondWelt": 0,
+      "frameSHA256": "ddd48a4453dc5621e9afa2c736aa9188225fdf0b8372142530ef3bffb72df593",
+      "pixelsWithin5pxOfEachToe": [
+        60,
+        53
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "down",
+      "frame": 3,
+      "pixelChange": 263,
+      "deltaAt44px": 40,
+      "beyondWelt": 0,
+      "frameSHA256": "6f583174104b038e769fc7a1c9f79b392b81a5513da16ee8748f49c1ba1c803b",
+      "pixelsWithin5pxOfEachToe": [
+        52,
+        53
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "left",
+      "frame": 0,
+      "pixelChange": 463,
+      "deltaAt44px": 77,
+      "beyondWelt": 0,
+      "frameSHA256": "1263141b5bb362ea091554a0bb0a502198e1c10d55c360093afb9a8600d39151",
+      "pixelsWithin5pxOfEachToe": [
+        48,
+        30,
+        50,
+        44
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "left",
+      "frame": 1,
+      "pixelChange": 331,
+      "deltaAt44px": 54,
+      "beyondWelt": 0,
+      "frameSHA256": "53e2dd48d696fa021df06a0f632f9a28644f26b3cf99c7c8c67f29a5a524f54a",
+      "pixelsWithin5pxOfEachToe": [
+        49,
+        68,
+        50,
+        45
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "left",
+      "frame": 2,
+      "pixelChange": 343,
+      "deltaAt44px": 64,
+      "beyondWelt": 0,
+      "frameSHA256": "0038652d3d1f73cd6b61234c79d255d48312f550ebfc02ccfd30ff4146ff9234",
+      "pixelsWithin5pxOfEachToe": [
+        48,
+        26,
+        58,
+        38
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "left",
+      "frame": 3,
+      "pixelChange": 241,
+      "deltaAt44px": 44,
+      "beyondWelt": 0,
+      "frameSHA256": "e73d33492172d71faceab4bf59b9e40036b468d92f91155edfea4d02ef3bd922",
+      "pixelsWithin5pxOfEachToe": [
+        44,
+        27,
+        49,
+        39
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "right",
+      "frame": 0,
+      "pixelChange": 511,
+      "deltaAt44px": 85,
+      "beyondWelt": 0,
+      "frameSHA256": "15cac69f09c05a0433271d5ebc875f35c82ebe686aeb2bede701afb7387ed48c",
+      "pixelsWithin5pxOfEachToe": [
+        42,
+        45,
+        53,
+        53
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "right",
+      "frame": 1,
+      "pixelChange": 252,
+      "deltaAt44px": 44,
+      "beyondWelt": 0,
+      "frameSHA256": "62dfaa6016f97b728fe36cd420d26402ff778bf535c933bf13b48fa7121a72e1",
+      "pixelsWithin5pxOfEachToe": [
+        28,
+        44,
+        53
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "right",
+      "frame": 2,
+      "pixelChange": 320,
+      "deltaAt44px": 53,
+      "beyondWelt": 0,
+      "frameSHA256": "1c237195bbd47129feb82834a969ac798930168d79e6799c71d57c9d866ccd76",
+      "pixelsWithin5pxOfEachToe": [
+        44,
+        41,
+        42,
+        46
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "right",
+      "frame": 3,
+      "pixelChange": 243,
+      "deltaAt44px": 44,
+      "beyondWelt": 0,
+      "frameSHA256": "042919e99b30bebe1a8ccccc9ab51a1a2837d59d4d131ad3d3a48e0fbd827dd7",
+      "pixelsWithin5pxOfEachToe": [
+        43,
+        33,
+        50,
+        48
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "up",
+      "frame": 0,
+      "pixelChange": 299,
+      "deltaAt44px": 48,
+      "beyondWelt": 0,
+      "frameSHA256": "2da6984398fec0f3035da8ff0dec2da4a55059185cf906d7c98db795ed273172",
+      "pixelsWithin5pxOfEachToe": [
+        33,
+        58
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "up",
+      "frame": 1,
+      "pixelChange": 288,
+      "deltaAt44px": 48,
+      "beyondWelt": 0,
+      "frameSHA256": "d9847d790c56131583d0dc205a99fda502dfd5731f7a0ffde1886fd7f0de6abe",
+      "pixelsWithin5pxOfEachToe": [
+        46,
+        54
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "up",
+      "frame": 2,
+      "pixelChange": 284,
+      "deltaAt44px": 45,
+      "beyondWelt": 0,
+      "frameSHA256": "db9dda9feda05c139cc4a74629fe5f4a7df16a57545799d49c8f53d6841ba04c",
+      "pixelsWithin5pxOfEachToe": [
+        34,
+        53
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "up",
+      "frame": 3,
+      "pixelChange": 295,
+      "deltaAt44px": 48,
+      "beyondWelt": 0,
+      "frameSHA256": "e57814047ae46ed876302d754f9abaef225bdefdd898a83eaf1f1c800737a66e",
+      "pixelsWithin5pxOfEachToe": [
+        53,
+        53
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "down",
+      "frame": 0,
+      "pixelChange": 347,
+      "deltaAt44px": 54,
+      "beyondWelt": 0,
+      "frameSHA256": "e92944afb18dafd543773ff4c410f00bd65abab5a54b4a9d2df9ee94d91eb910",
+      "pixelsWithin5pxOfEachToe": [
+        54,
+        58
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "down",
+      "frame": 1,
+      "pixelChange": 288,
+      "deltaAt44px": 47,
+      "beyondWelt": 0,
+      "frameSHA256": "e27ebf26bfa08a28f4d670b296f0f6b7f801af56f7ccbb7d9dc1b17630b00e59",
+      "pixelsWithin5pxOfEachToe": [
+        50,
+        57
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "down",
+      "frame": 2,
+      "pixelChange": 362,
+      "deltaAt44px": 57,
+      "beyondWelt": 0,
+      "frameSHA256": "f91e8f52bf5dce8c982fb4f704a2bd37355a714b2bda709df7b668e8569bea84",
+      "pixelsWithin5pxOfEachToe": [
+        60,
+        53
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "down",
+      "frame": 3,
+      "pixelChange": 263,
+      "deltaAt44px": 40,
+      "beyondWelt": 0,
+      "frameSHA256": "6320d6beee535db429b70ac198d03f7484abc5a2dd06c8714b182f44e8ac65b3",
+      "pixelsWithin5pxOfEachToe": [
+        52,
+        53
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "left",
+      "frame": 0,
+      "pixelChange": 463,
+      "deltaAt44px": 77,
+      "beyondWelt": 0,
+      "frameSHA256": "2bf319ccdcfa39509aa467bff96f17ba7d1641e1b0ce33e0daad28bafd925e4c",
+      "pixelsWithin5pxOfEachToe": [
+        48,
+        30,
+        50,
+        44
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "left",
+      "frame": 1,
+      "pixelChange": 331,
+      "deltaAt44px": 54,
+      "beyondWelt": 0,
+      "frameSHA256": "53a0279a7ffd61728eb2072e9ef26b21dcd22c93629768f4445df5ac15a06da1",
+      "pixelsWithin5pxOfEachToe": [
+        49,
+        68,
+        50,
+        45
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "left",
+      "frame": 2,
+      "pixelChange": 343,
+      "deltaAt44px": 64,
+      "beyondWelt": 0,
+      "frameSHA256": "53133905bc233296dab811d32b2995c7cbb78106048f3ca84fc8b42a00a43ce6",
+      "pixelsWithin5pxOfEachToe": [
+        48,
+        26,
+        58,
+        38
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "left",
+      "frame": 3,
+      "pixelChange": 241,
+      "deltaAt44px": 44,
+      "beyondWelt": 0,
+      "frameSHA256": "a0f6eda0fe895915ced64a483f66dceb2a29e9164a5ef5fc2de630aafbd6eea1",
+      "pixelsWithin5pxOfEachToe": [
+        44,
+        27,
+        49,
+        39
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "right",
+      "frame": 0,
+      "pixelChange": 511,
+      "deltaAt44px": 85,
+      "beyondWelt": 0,
+      "frameSHA256": "97bdadcc0a4bdf61b401b101e5eb242075cb9c34bc368691668cbad440194c46",
+      "pixelsWithin5pxOfEachToe": [
+        42,
+        45,
+        53,
+        53
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "right",
+      "frame": 1,
+      "pixelChange": 252,
+      "deltaAt44px": 44,
+      "beyondWelt": 0,
+      "frameSHA256": "4e1f8cf2fec8779a0f2e0b28e4db74f611c35e49581bb91ee98a679a4eba5f0b",
+      "pixelsWithin5pxOfEachToe": [
+        28,
+        44,
+        53
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "right",
+      "frame": 2,
+      "pixelChange": 320,
+      "deltaAt44px": 53,
+      "beyondWelt": 0,
+      "frameSHA256": "3aaac3d524ad8a5f2cb64f8151917b67d08516f752f5c8683a052a647b8dd1f1",
+      "pixelsWithin5pxOfEachToe": [
+        44,
+        41,
+        42,
+        46
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "right",
+      "frame": 3,
+      "pixelChange": 243,
+      "deltaAt44px": 44,
+      "beyondWelt": 0,
+      "frameSHA256": "ae1a835a8c319f9081ff64bf1e76bf03bb413274a7276da4c29c1d3916d2254d",
+      "pixelsWithin5pxOfEachToe": [
+        43,
+        33,
+        50,
+        48
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "up",
+      "frame": 0,
+      "pixelChange": 299,
+      "deltaAt44px": 49,
+      "beyondWelt": 0,
+      "frameSHA256": "f34c571d78633c99fa92da0bd9b8f7755e94ffdb7c69e9826ac4d443e9975be0",
+      "pixelsWithin5pxOfEachToe": [
+        33,
+        58
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "up",
+      "frame": 1,
+      "pixelChange": 288,
+      "deltaAt44px": 49,
+      "beyondWelt": 0,
+      "frameSHA256": "1452be215e77efaf472397617418e8a553ec9879748fcb7a5cfc14a52497a2b0",
+      "pixelsWithin5pxOfEachToe": [
+        46,
+        54
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "up",
+      "frame": 2,
+      "pixelChange": 284,
+      "deltaAt44px": 46,
+      "beyondWelt": 0,
+      "frameSHA256": "48247aebb6b62e162d9bc1644c0860c3060d39fd40228610f5a52305953ed8d0",
+      "pixelsWithin5pxOfEachToe": [
+        34,
+        53
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "up",
+      "frame": 3,
+      "pixelChange": 295,
+      "deltaAt44px": 48,
+      "beyondWelt": 0,
+      "frameSHA256": "f007e893b8bfa9d713613b59a019b691f2781423c2f8b34e25a629a629e6b35b",
+      "pixelsWithin5pxOfEachToe": [
+        53,
+        53
+      ]
+    },
+    {
+      "item": "field-vest",
+      "direction": "down",
+      "frame": 0,
+      "pixelChange": 354,
+      "deltaAt44px": 57,
+      "beyondWelt": 0,
+      "frameSHA256": "cd2516f7e45f72509427b1ca24bd4de615aa7ccc5cfbcc83b2907d3b5b616120"
+    },
+    {
+      "item": "field-vest",
+      "direction": "down",
+      "frame": 1,
+      "pixelChange": 335,
+      "deltaAt44px": 55,
+      "beyondWelt": 0,
+      "frameSHA256": "d23dd81216996188efab7219ccd2fc5fe8fe53756bcdf3b042cc8bbcbd44b766"
+    },
+    {
+      "item": "field-vest",
+      "direction": "down",
+      "frame": 2,
+      "pixelChange": 363,
+      "deltaAt44px": 57,
+      "beyondWelt": 0,
+      "frameSHA256": "4b0fa5fc79d0cfdfa2101544f59a4597e1bba177cbdcfbbc293316e8b2719bb4"
+    },
+    {
+      "item": "field-vest",
+      "direction": "down",
+      "frame": 3,
+      "pixelChange": 331,
+      "deltaAt44px": 56,
+      "beyondWelt": 0,
+      "frameSHA256": "3488e8dbc0468c1c0e99ed72fa9e78d2c7c1c09788b987a9143de4af5dddb314"
+    },
+    {
+      "item": "field-vest",
+      "direction": "left",
+      "frame": 0,
+      "pixelChange": 777,
+      "deltaAt44px": 105,
+      "beyondWelt": 0,
+      "frameSHA256": "6c2a56a5f90ff034137098ce6db26014ae8d01a8b1dd95bf7889fe742ac234de"
+    },
+    {
+      "item": "field-vest",
+      "direction": "left",
+      "frame": 1,
+      "pixelChange": 703,
+      "deltaAt44px": 97,
+      "beyondWelt": 0,
+      "frameSHA256": "dda55d73f55bc815c080eefde862f3d1c4bccbb7ccd4dd5447f630c3a650e384"
+    },
+    {
+      "item": "field-vest",
+      "direction": "left",
+      "frame": 2,
+      "pixelChange": 711,
+      "deltaAt44px": 98,
+      "beyondWelt": 0,
+      "frameSHA256": "440cfba7d11dc337a7b8e4293f055264fdf994a02d61b06e201fa035b381a700"
+    },
+    {
+      "item": "field-vest",
+      "direction": "left",
+      "frame": 3,
+      "pixelChange": 766,
+      "deltaAt44px": 104,
+      "beyondWelt": 0,
+      "frameSHA256": "0dc30e1a7beb146f61cb300a8b7dd93e21c6848bbbc9dab79f36835172323d0e"
+    },
+    {
+      "item": "field-vest",
+      "direction": "right",
+      "frame": 0,
+      "pixelChange": 693,
+      "deltaAt44px": 92,
+      "beyondWelt": 0,
+      "frameSHA256": "26b443e0ab76ae3855face57150492c4d9fe952d23207af1171d5135f69330fb"
+    },
+    {
+      "item": "field-vest",
+      "direction": "right",
+      "frame": 1,
+      "pixelChange": 700,
+      "deltaAt44px": 100,
+      "beyondWelt": 0,
+      "frameSHA256": "cc40c70a20eeb58c2e5b61c81aa09f4d01ec5aef678eb9a712b6d275fa6b46db"
+    },
+    {
+      "item": "field-vest",
+      "direction": "right",
+      "frame": 2,
+      "pixelChange": 732,
+      "deltaAt44px": 103,
+      "beyondWelt": 0,
+      "frameSHA256": "b2d1dab4a6998e0bef007c42185b35ef27c90cb4af8a301901f657b2bf2bbd4d"
+    },
+    {
+      "item": "field-vest",
+      "direction": "right",
+      "frame": 3,
+      "pixelChange": 663,
+      "deltaAt44px": 95,
+      "beyondWelt": 0,
+      "frameSHA256": "96ec43eb2a6528407bbd6d13a7500a0a7494f4a3a500dc01eefe64991aa6010c"
+    },
+    {
+      "item": "field-vest",
+      "direction": "up",
+      "frame": 0,
+      "pixelChange": 496,
+      "deltaAt44px": 77,
+      "beyondWelt": 0,
+      "frameSHA256": "ded387f73e81425ce3b913a5082a04e929311c2466c454b95faf0d7951a530cd"
+    },
+    {
+      "item": "field-vest",
+      "direction": "up",
+      "frame": 1,
+      "pixelChange": 491,
+      "deltaAt44px": 76,
+      "beyondWelt": 0,
+      "frameSHA256": "db7bc06df8acd1130073f001a83d7e32c0c3fe7803d0bd104e9c6d5e4ed113c2"
+    },
+    {
+      "item": "field-vest",
+      "direction": "up",
+      "frame": 2,
+      "pixelChange": 505,
+      "deltaAt44px": 76,
+      "beyondWelt": 0,
+      "frameSHA256": "6cfc707d386aa26f5b099923a32e854326b3923929bdb740e5a90fc86e6a0305"
+    },
+    {
+      "item": "field-vest",
+      "direction": "up",
+      "frame": 3,
+      "pixelChange": 426,
+      "deltaAt44px": 65,
+      "beyondWelt": 0,
+      "frameSHA256": "c8ebda6301178658eb6948beade375beed7b64e8767172668b924526d27b06bf"
+    }
+  ],
+  "reviewLoopMs": [
+    95,
+    95,
+    105,
+    105
+  ]
+}

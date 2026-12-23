@@ -74,7 +74,10 @@
   // clock. Layer registration is by household owner AND actual body/scene.
   const stockWear=new Map([
     ['milo',{id:'milo',action:'dog:2',base:files.milo,cell:256,bank:layerBank('gear-milo-run-v1',256)}],
-    ['collie',{id:'border-collie',action:'dog:5',base:files['pack:4'],cell:128,bank:layerBank('gear-collie-run-v1',128)}]
+    ['collie',{id:'border-collie',action:'dog:5',base:files['pack:4'],cell:128,bank:layerBank('gear-collie-run-v1',128)}],
+    ['golden',{id:'golden-retriever',action:'dog:10',base:files['pack:1'],cell:128,bank:layerBank('gear-golden-run-v1',128)}],
+    ['dachshund',{id:'dachshund',action:'dog:13',base:files.dachshund,cell:128,bank:layerBank('gear-dachshund-run-v1',128)}],
+    ['pug',{id:'pug',action:'dog:14',base:files.pug,cell:128,bank:layerBank('gear-pug-run-v1',128)}]
   ]);
   function loadRunSheet(clip){
     if(!clip)return null;
@@ -126,7 +129,7 @@
   function drawStockWear(p,running){
     const run=p.stockWear;
     if(!run)return;
-    if(!running||pref.matches){run.canvas.hidden=true;return}
+    if(!running||pref.matches){if(!run.canvas.hidden)run.canvas.hidden=true;return}
     // Mirror the exact drawFour sample without replacing/rescaling the body
     // or restarting its frame clock. Milo inherits the existing single .82 transform.
     const row=p.drawnDir, frame=p.drawnPose, {canvas,ctx,cell}=run;
@@ -143,7 +146,8 @@
       canvas.dataset.facing=facing[row];canvas.dataset.frame=String(frame);
       run.row=row;run.frame=frame;
     }
-    canvas.hidden=!canvas.hasAttribute('data-equipped-items');
+    const hidden=!canvas.hasAttribute('data-equipped-items');
+    if(canvas.hidden!==hidden)canvas.hidden=hidden;
   }
   function aim(p){
     p.chasing=false;p.speed=0;

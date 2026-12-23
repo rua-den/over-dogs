@@ -105,6 +105,8 @@ for id in wear_ids:
 # Stock body sheets remain the exact CSS sources, with additive owned Run layers.
 for owner,identity,body,cell in (
     ('milo','milo',legacy/'milo256.png',256),('collie','border-collie',play/'art/run/border-collie.webp',128),
+    ('golden','golden-retriever',play/'art/run/golden-retriever.webp',128),
+    ('dachshund','dachshund',play/'art/run/dachshund.webp',128),('pug','pug',play/'art/run/pug.webp',128),
 ):
     bank=play/'art'/('gear-'+owner+'-run-v1')
     manifest=json.loads((root/bank/'manifest.json').read_text())
