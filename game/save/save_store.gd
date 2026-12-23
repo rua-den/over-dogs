@@ -1,0 +1,279 @@
+class_name SaveStore
+extends RefCounted
+## Bản lưu JSON có số phiên bản, revision và checksum, ghi qua tệp tạm.
+##
+## Thứ tự ghi: tệp tạm, đóng, đọc lại, xóa dự phòng cũ, chính -> dự phòng,
+## tạm -> chính. Mọi điểm dừng đều còn ít nhất một tệp đọc được.
+## Không dựa vào việc rename đè tệp đích (mỗi hệ điều hành làm một khác):
+## tệp đích luôn được dời hoặc xóa trước.
+## FileAccess.flush không phải fsync, nên chưa bảo đảm khi mất điện đột ngột.
+
+const VERSION := 1
+const MAIN := "save.json"
+const BACKUP := "save.bak.json"
+const TEMP := "save.tmp.json"
+const SPEEDS: Array[int] = [1, 2, 4]
+const DEFAULT_FORMATION: Array[int] = [22, 16, 18, 25, 29]
+const FIRST_CELL := 15
+const LAST_CELL := 29
+
+## Các điểm có thể giả lập dừng đột ngột, theo đúng thứ tự ghi.
+const STOP_POINTS: Array[String] = [
+	"tmp_partial", "tmp_written", "tmp_verified",
+	"backup_removed", "main_rotated", "tmp_promoted",
+]
+
+## Trạng thái của một tệp trên đĩa.
+enum Kind { MISSING, GOOD, BAD, NEWER, BLOCKED }
+
+var last_load_status: String = "new"
+## Revision của bản vừa đọc hoặc vừa lưu thành công; 0 nếu chưa có.
+## Tăng dần sau mỗi lần lưu, nằm ở vỏ tệp chứ không nằm trong trạng thái.
+var last_revision: int = 0
+## Chỉ dùng cho kiểm tra: tên một điểm trong STOP_POINTS.
+var stop_after: String = ""
+## Chỉ dùng cho kiểm tra: tên tệp giả như đang bị chương trình khác khóa.
+var blocked_file: String = ""
+
+var _directory: String
+
+
+func _init(directory: String = "user://save") -> void:
+	_directory = directory
+
+
+static func default_state() -> Dictionary:
+	return {
+		"version": VERSION,
+		"formation": DEFAULT_FORMATION.duplicate(),
+		"speed": 1,
+		"cleared": [] as Array[String],
+		"battles": 0,
+	}
+
+
+## Không sửa gì trên đĩa.
+func load_state() -> Dictionary:
+	var main := _read(MAIN)
+	var temp := _read(TEMP)
+	var backup := _read(BACKUP)
+	last_revision = 0
+	if _any_is(Kind.NEWER, [main, temp, backup]):
+		last_load_status = "newer"
+		return default_state()
+	# Tệp bị khóa có thể là bản mới nhất. Không chơi tiếp từ bản cũ rồi ghi đè nó:
+	# save_state từ chối cho tới khi load_state đọc được đủ.
+	if _any_is(Kind.BLOCKED, [main, temp, backup]):
+		last_load_status = "blocked"
+		return default_state()
+	# Tệp tạm chỉ được xét khi tệp chính không dùng được.
+	var chosen := _newest(main, backup) if main.kind == Kind.GOOD else _newest(temp, backup)
+	if not chosen.is_empty():
+		last_load_status = "ok" if is_same(chosen, main) else "recovered"
+		last_revision = chosen.revision
+		return chosen.state
+	# Chỉ có tệp tạm dở dang nghĩa là chưa từng lưu xong lần nào.
+	var nothing_saved: bool = main.kind == Kind.MISSING and backup.kind == Kind.MISSING
+	last_load_status = "new" if nothing_saved else "unreadable"
+	return default_state()
+
+
+## OK chỉ khi trạng thái mới đã nằm ở tệp chính.
+## ERR_UNAVAILABLE: có bản lưu của phiên bản mới hơn, không ghi gì.
+## ERR_BUSY: lần đọc gần nhất gặp tệp bị khóa, phải load_state lại trước.
+func save_state(state: Dictionary) -> Error:
+	if last_load_status == "blocked":
+		return ERR_BUSY
+	var made := DirAccess.make_dir_recursive_absolute(_directory)
+	if made != OK:
+		return made
+	var main := _read(MAIN)
+	var temp := _read(TEMP)
+	var backup := _read(BACKUP)
+	if _any_is(Kind.NEWER, [main, temp, backup]):
+		return ERR_UNAVAILABLE
+	# Tệp đang bị khóa thì không đoán nội dung, để lần sau.
+	if _any_is(Kind.BLOCKED, [main, temp, backup]):
+		return ERR_FILE_CANT_OPEN
+
+	var revision: int = 1
+	for slot: Dictionary in [main, temp, backup]:
+		if slot.kind == Kind.GOOD:
+			revision = maxi(revision, int(slot.revision) + 1)
+
+	var error := OK
+	# Tệp hỏng được cất riêng trước, không bao giờ xóa hay đẩy vào dự phòng.
+	if main.kind == Kind.BAD:
+		error = _set_aside(MAIN)
+		if error != OK:
+			return error
+		main = {"kind": Kind.MISSING}
+	if backup.kind == Kind.BAD:
+		error = _set_aside(BACKUP)
+		if error != OK:
+			return error
+		backup = {"kind": Kind.MISSING}
+	# Tệp tạm tốt đang là bản mới nhất: đưa về tệp chính trước khi ghi đè tệp tạm.
+	if main.kind == Kind.MISSING and is_same(_newest(temp, backup), temp) and temp.kind == Kind.GOOD:
+		error = DirAccess.rename_absolute(_path(TEMP), _path(MAIN))
+		if error != OK:
+			return error
+		main = temp
+
+	var text := _encode(state, revision)
+	var file := FileAccess.open(_path(TEMP), FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	if stop_after == "tmp_partial":
+		file.store_string(text.left(text.length() >> 1))
+		file.close()
+		return ERR_SKIP
+	var stored := file.store_string(text)
+	file.flush()
+	error = file.get_error()
+	file.close()
+	if not stored or error != OK:
+		return ERR_FILE_CANT_WRITE
+	if stop_after == "tmp_written":
+		return ERR_SKIP
+
+	if FileAccess.get_file_as_string(_path(TEMP)) != text or _read(TEMP).kind != Kind.GOOD:
+		return ERR_FILE_CORRUPT
+	if stop_after == "tmp_verified":
+		return ERR_SKIP
+
+	if main.kind == Kind.GOOD:
+		# Không để tệp chính cũ hơn đè lên dự phòng mới hơn.
+		if is_same(_newest(main, backup), main):
+			if FileAccess.file_exists(_path(BACKUP)):
+				error = DirAccess.remove_absolute(_path(BACKUP))
+				if error != OK:
+					return error
+			if stop_after == "backup_removed":
+				return ERR_SKIP
+			error = DirAccess.rename_absolute(_path(MAIN), _path(BACKUP))
+		else:
+			error = DirAccess.remove_absolute(_path(MAIN))
+		if error != OK:
+			return error
+		if stop_after == "main_rotated":
+			return ERR_SKIP
+
+	error = DirAccess.rename_absolute(_path(TEMP), _path(MAIN))
+	if error != OK:
+		return error
+	last_revision = revision
+	if stop_after == "tmp_promoted":
+		return ERR_SKIP
+	return OK
+
+
+func _path(file_name: String) -> String:
+	return _directory.path_join(file_name)
+
+
+func _any_is(kind: Kind, slots: Array) -> bool:
+	for slot: Dictionary in slots:
+		if slot.kind == kind:
+			return true
+	return false
+
+
+## Bản tốt có revision lớn hơn (bằng nhau thì a); {} nếu cả hai đều không tốt.
+func _newest(a: Dictionary, b: Dictionary) -> Dictionary:
+	if a.kind == Kind.GOOD and (b.kind != Kind.GOOD or int(a.revision) >= int(b.revision)):
+		return a
+	return b if b.kind == Kind.GOOD else {}
+
+
+func _set_aside(file_name: String) -> Error:
+	var index := 1
+	while FileAccess.file_exists(_path("%s.corrupt-%d" % [file_name, index])):
+		index += 1
+	return DirAccess.rename_absolute(_path(file_name), _path("%s.corrupt-%d" % [file_name, index]))
+
+
+func _read(file_name: String) -> Dictionary:
+	var path := _path(file_name)
+	if not FileAccess.file_exists(path):
+		return {"kind": Kind.MISSING}
+	var file := FileAccess.open(path, FileAccess.READ) if file_name != blocked_file else null
+	if file == null:
+		return {"kind": Kind.BLOCKED}
+	var bytes := file.get_buffer(file.get_length())
+	file.close()
+	var envelope: Variant = _parse(bytes.get_string_from_utf8())
+	if not envelope is Dictionary or not _is_number(envelope.get("version")):
+		return {"kind": Kind.BAD}
+	var version := int(envelope.version)
+	# Định dạng tương lai có thể khác hẳn, nên xét phiên bản trước checksum.
+	if version > VERSION:
+		return {"kind": Kind.NEWER}
+	var body: Variant = envelope.get("body")
+	var revision: Variant = envelope.get("revision")
+	if version < 1 or not body is String or not _is_number(revision) \
+			or not envelope.get("checksum") is String \
+			or envelope.get("checksum") != _checksum(version, int(revision), body):
+		return {"kind": Kind.BAD}
+	var state: Variant = _parse(body)
+	if not state is Dictionary:
+		return {"kind": Kind.BAD}
+	return {"kind": Kind.GOOD, "revision": int(revision), "state": _sanitize(state)}
+
+
+static func _parse(text: String) -> Variant:
+	var json := JSON.new()
+	return json.data if json.parse(text) == OK else null
+
+
+static func _checksum(version: int, revision: int, body: String) -> String:
+	return ("%d\n%d\n%s" % [version, revision, body]).sha256_text()
+
+
+static func _encode(state: Dictionary, revision: int) -> String:
+	var body := JSON.stringify(_sanitize(state))
+	return JSON.stringify({
+		"version": VERSION,
+		"revision": revision,
+		"checksum": _checksum(VERSION, revision, body),
+		"body": body,
+	})
+
+
+static func _is_number(value: Variant) -> bool:
+	return (value is int or value is float) and is_finite(value)
+
+
+static func _is_whole(value: Variant) -> bool:
+	return _is_number(value) and float(value) == floorf(float(value))
+
+
+static func _sanitize(raw: Dictionary) -> Dictionary:
+	var state := default_state()
+
+	var cells: Variant = raw.get("formation")
+	if cells is Array and cells.size() == 5:
+		var formation: Array[int] = []
+		for cell: Variant in cells:
+			if _is_whole(cell) and int(cell) >= FIRST_CELL and int(cell) <= LAST_CELL \
+					and not formation.has(int(cell)):
+				formation.append(int(cell))
+		if formation.size() == 5:
+			state.formation = formation
+
+	var speed: Variant = raw.get("speed")
+	if _is_whole(speed) and SPEEDS.has(int(speed)):
+		state.speed = int(speed)
+
+	var cleared: Variant = raw.get("cleared")
+	if cleared is Array:
+		var ids: Array[String] = state.cleared
+		for id: Variant in cleared:
+			if (id is String or id is StringName) and not String(id).is_empty() and not ids.has(String(id)):
+				ids.append(String(id))
+
+	var battles: Variant = raw.get("battles")
+	if _is_number(battles):
+		state.battles = int(clampf(float(battles), 0.0, 1e9))
+
+	return state

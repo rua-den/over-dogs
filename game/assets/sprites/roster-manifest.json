@@ -1,0 +1,5419 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "roster-v003.1",
+  "context": "P0A.5-04 prototype visual library; read-only",
+  "galleryHref": "gallery.html",
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "summary": {
+    "approvedPortraits": 16,
+    "rosterWithFourDirections": 12,
+    "rosterPortraitOnly": 4,
+    "portraitOnlyIds": [
+      "dalmatian",
+      "samoyed",
+      "poodle",
+      "schnauzer"
+    ],
+    "labIdleBreeds": 5,
+    "labStandBreeds": 5,
+    "miloV002Frames": 72,
+    "existingYardRunBreeds": 6
+  },
+  "roster": [
+    {
+      "id": "milo",
+      "name": "Milo",
+      "type": "individual",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "milo-v2.webp",
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "862bbbacab814a847dbace6529d713a7962572a36151039a9eaed05f4cc1f273",
+        "bytes": 10034,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/milo-v2.webp",
+          "gitBlob": "c640cdc2870ef1215a0172974a2dc83d57f0623a"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "milo-idle",
+          "label": "Milo v002 · Đứng thở",
+          "action": "idle",
+          "scope": "milo-v002",
+          "asset": {
+            "file": "atlas/milo/idle.png",
+            "size": [
+              512,
+              1024
+            ],
+            "sha256": "3cde1b5cee9eacb7e53a74ae522d117c52a6f1777fd43e4c23d478d69106934d",
+            "bytes": 398091,
+            "source": {
+              "commit": "9c5671c51994b79ee4f465a27f39a81467d01612",
+              "path": "assets/milo/v002/idle.png",
+              "gitBlob": "e22de6f7f1918e7036e9d4e2671f9ec8bc46f04a"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 2,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 420,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 420,
+              "event": null,
+              "pose": "relaxed"
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 420,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 420,
+              "event": null,
+              "pose": "relaxed"
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 420,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 420,
+              "event": null,
+              "pose": "relaxed"
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 420,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 420,
+              "event": null,
+              "pose": "relaxed"
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "published Milo v002 motion candidate; visual events, not gameplay attachment or approval"
+        },
+        {
+          "id": "milo-walk",
+          "label": "Milo v002 · Đi",
+          "action": "walk",
+          "scope": "milo-v002",
+          "asset": {
+            "file": "atlas/milo/walk.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "sha256": "f070cf16ff74fed73a9be36f3d35662c8c0a888eaf51baa5a27b9d4045d43430",
+            "bytes": 767032,
+            "source": {
+              "commit": "9c5671c51994b79ee4f465a27f39a81467d01612",
+              "path": "assets/milo/v002/walk.png",
+              "gitBlob": "940b6f07f336055f9b9e151eed337b74119ce12f"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "step_a"
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "pass_a"
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                512,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "step_b"
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                768,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "pass_b"
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "step_a"
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "pass_a"
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                512,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "step_b"
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                768,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "pass_b"
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "step_a"
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "pass_a"
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                512,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "step_b"
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                768,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "pass_b"
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "step_a"
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "pass_a"
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                512,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "step_b"
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                768,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 145,
+              "event": null,
+              "pose": "pass_b"
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "published Milo v002 motion candidate; visual events, not gameplay attachment or approval"
+        },
+        {
+          "id": "milo-run",
+          "label": "Milo v002 · Chạy",
+          "action": "run",
+          "scope": "milo-v002",
+          "asset": {
+            "file": "atlas/milo/run.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "sha256": "22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d",
+            "bytes": 793830,
+            "source": {
+              "commit": "9c5671c51994b79ee4f465a27f39a81467d01612",
+              "path": "assets/milo/v002/run.png",
+              "gitBlob": "85eec06bb70a795face96f1095e26865925427d4"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "reach_a"
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "gather_a"
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                512,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "reach_b"
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                768,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "gather_b"
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "reach_a"
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "gather_a"
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                512,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "reach_b"
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                768,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "gather_b"
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "reach_a"
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "gather_a"
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                512,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "reach_b"
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                768,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "gather_b"
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "reach_a"
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "gather_a"
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                512,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "reach_b"
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                768,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": "gather_b"
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "published Milo v002 motion candidate; visual events, not gameplay attachment or approval"
+        },
+        {
+          "id": "milo-bite",
+          "label": "Milo v002 · Cắn",
+          "action": "bite",
+          "scope": "milo-v002",
+          "asset": {
+            "file": "atlas/milo/bite.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "sha256": "4a6e50d39388825350293b0fd48b0bad172057b5d42e45df7fc46f0a9226dc88",
+            "bytes": 808860,
+            "source": {
+              "commit": "9c5671c51994b79ee4f465a27f39a81467d01612",
+              "path": "assets/milo/v002/bite.png",
+              "gitBlob": "2deb8572be91293805647333f8aeabd239433200"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 110,
+              "event": null,
+              "pose": "brace"
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 80,
+              "event": null,
+              "pose": "open"
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                512,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 95,
+              "event": "visual_bite_contact",
+              "pose": "contact"
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                768,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 155,
+              "event": null,
+              "pose": "recover"
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 110,
+              "event": null,
+              "pose": "brace"
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 80,
+              "event": null,
+              "pose": "open"
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                512,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 95,
+              "event": "visual_bite_contact",
+              "pose": "contact"
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                768,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 155,
+              "event": null,
+              "pose": "recover"
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 110,
+              "event": null,
+              "pose": "brace"
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 80,
+              "event": null,
+              "pose": "open"
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                512,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 95,
+              "event": "visual_bite_contact",
+              "pose": "contact"
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                768,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 155,
+              "event": null,
+              "pose": "recover"
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 110,
+              "event": null,
+              "pose": "brace"
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 80,
+              "event": null,
+              "pose": "open"
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                512,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 95,
+              "event": "visual_bite_contact",
+              "pose": "contact"
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                768,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 155,
+              "event": null,
+              "pose": "recover"
+            }
+          ],
+          "loop": false,
+          "canonical": false,
+          "usage": "published Milo v002 motion candidate; visual events, not gameplay attachment or approval"
+        },
+        {
+          "id": "milo-mark",
+          "label": "Milo v002 · Đánh dấu",
+          "action": "mark",
+          "scope": "milo-v002",
+          "asset": {
+            "file": "atlas/milo/mark.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "sha256": "a459e77ffae93ab87745944bbffe13051a417722084d2f6e2b1c80e08e5aabc0",
+            "bytes": 870115,
+            "source": {
+              "commit": "9c5671c51994b79ee4f465a27f39a81467d01612",
+              "path": "assets/milo/v002/mark.png",
+              "gitBlob": "d874700ce745a23856b0526013a901874b6620c7"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 130,
+              "event": null,
+              "pose": "stand"
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 150,
+              "event": null,
+              "pose": "shift"
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                512,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 310,
+              "event": "visual_leg_lift",
+              "pose": "leg_lift"
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                768,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 190,
+              "event": null,
+              "pose": "settle"
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 130,
+              "event": null,
+              "pose": "stand"
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 150,
+              "event": null,
+              "pose": "shift"
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                512,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 310,
+              "event": "visual_leg_lift",
+              "pose": "leg_lift"
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                768,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 190,
+              "event": null,
+              "pose": "settle"
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 130,
+              "event": null,
+              "pose": "stand"
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 150,
+              "event": null,
+              "pose": "shift"
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                512,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 310,
+              "event": "visual_leg_lift",
+              "pose": "leg_lift"
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                768,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 190,
+              "event": null,
+              "pose": "settle"
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 130,
+              "event": null,
+              "pose": "stand"
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 150,
+              "event": null,
+              "pose": "shift"
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                512,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 310,
+              "event": "visual_leg_lift",
+              "pose": "leg_lift"
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                768,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 190,
+              "event": null,
+              "pose": "settle"
+            }
+          ],
+          "loop": false,
+          "canonical": false,
+          "usage": "published Milo v002 motion candidate; visual events, not gameplay attachment or approval"
+        },
+        {
+          "id": "yard-run",
+          "label": "Chạy sân hiện tại",
+          "action": "run",
+          "scope": "shipped-yard-run",
+          "asset": {
+            "file": "../run/milo.webp",
+            "size": [
+              512,
+              512
+            ],
+            "sha256": "d253835f92f2e8b47040e2251820d9c219cd79e2a3cbe9ca0c5c57a68882cf37",
+            "bytes": 138304,
+            "source": {
+              "commit": "54fd39cb42e454d52a9af2a8877a3bea4fb221e5",
+              "path": "prototypes/p0a5-04/art/run/milo.webp",
+              "gitBlob": "eed5188d1a0c9b87b04b67f943041e708d93464c"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 128,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                384,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                256,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                384,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                128,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                256,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                384,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                256,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                384,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "existing yard playback, not a production approval"
+        },
+        {
+          "id": "classic-run",
+          "label": "Milo · Chạy sân gốc",
+          "action": "run",
+          "scope": "prototype-supper",
+          "asset": {
+            "file": "../../../p0a5-03/milo256.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "sha256": "0485a75ec89f9b274027748977eba94068c8a341535cb72060cc8196f43a71b8",
+            "bytes": 753118,
+            "source": {
+              "commit": "c4ef6c4bace5a79a5173887abcb5ec3fe558183f",
+              "path": "prototypes/p0a5-03/milo256.png",
+              "gitBlob": "b50d0d794cbbb196e5a787dcbe222890f63647a0"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                512,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                768,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                512,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                768,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                512,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                768,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                512,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                768,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "existing four-direction prototype-supper atlas"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "co-vang",
+      "name": "Chó cỏ Việt",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "co-vang-v2.webp",
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "de430b43fbd3f142b82dbc1815f791584788ed2d302b7fb350762b00a54dff9f",
+        "bytes": 7956,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/co-vang-v2.webp",
+          "gitBlob": "ba6880187c9f580d9b01addca6c6bebb009407c9"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "lab-idle",
+          "label": "Asset Lab · Đứng chớp mắt",
+          "action": "idle",
+          "scope": "lab-idle",
+          "asset": {
+            "file": "atlas/lab/co-vang.png",
+            "size": [
+              512,
+              1024
+            ],
+            "sha256": "c3dafea30a5ad6b46136a1ba983240c6fa3bc321319893baf9381e133e741ebb",
+            "bytes": 222838,
+            "source": {
+              "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+              "path": "prototypes/asset-lab-v002/overdogs_dogs/co-vang/od-dog-co-vang_v002_adult_idle.png",
+              "gitBlob": "52ffb5e23d0ae0945ac708dd162c44bc190b1ce9"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 2,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "ear_or_tail_settle"
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "Godot Asset Lab candidate; facing/idle only; not gait, production or equipped preview"
+        },
+        {
+          "id": "yard-run",
+          "label": "Chạy sân hiện tại",
+          "action": "run",
+          "scope": "shipped-yard-run",
+          "asset": {
+            "file": "../run/co-vang.webp",
+            "size": [
+              512,
+              512
+            ],
+            "sha256": "07e628cdc7950192ddeac1691fba39250c702e7c0e94969b36e06f902ad9b8d2",
+            "bytes": 91692,
+            "source": {
+              "commit": "54fd39cb42e454d52a9af2a8877a3bea4fb221e5",
+              "path": "prototypes/p0a5-04/art/run/co-vang.webp",
+              "gitBlob": "31826d2b99c57613293b26645543fe0355996208"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 128,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                384,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                256,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                384,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                128,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                256,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                384,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                256,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                384,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "existing yard playback, not a production approval"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "golden-retriever",
+      "name": "Golden Retriever",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V1",
+      "portrait": {
+        "file": "golden-retriever-v1.webp",
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "16d627564861d17fead7e048f31bf9b210ead3ca40349638f0e7f9a89f85dc50",
+        "bytes": 9688,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/golden-retriever-v1.webp",
+          "gitBlob": "d16feb7361ce4831777a93d67ef2dbb4949bc464"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "lab-idle",
+          "label": "Asset Lab · Đứng chớp mắt",
+          "action": "idle",
+          "scope": "lab-idle",
+          "asset": {
+            "file": "atlas/lab/golden-retriever.png",
+            "size": [
+              512,
+              1024
+            ],
+            "sha256": "06dfacc48a8ee2beeb60be02534dc406aa7d4571750d6288e13cde563b131f10",
+            "bytes": 302747,
+            "source": {
+              "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+              "path": "prototypes/asset-lab-v002/overdogs_dogs/golden-retriever/od-dog-golden-retriever_v002_adult_idle.png",
+              "gitBlob": "98ebfa98a443ce5b38844d466b4a5c7d760c8a1e"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 2,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "ear_or_tail_settle"
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "Godot Asset Lab candidate; facing/idle only; not gait, production or equipped preview"
+        },
+        {
+          "id": "yard-run",
+          "label": "Chạy sân hiện tại",
+          "action": "run",
+          "scope": "shipped-yard-run",
+          "asset": {
+            "file": "../run/golden-retriever.webp",
+            "size": [
+              512,
+              512
+            ],
+            "sha256": "817b32fae2bf30ff210c697fc8a6bb49f73cc0727b9cf89aa21b6f3fb259c3d2",
+            "bytes": 107778,
+            "source": {
+              "commit": "54fd39cb42e454d52a9af2a8877a3bea4fb221e5",
+              "path": "prototypes/p0a5-04/art/run/golden-retriever.webp",
+              "gitBlob": "dff1fa3edbb5deeb353c89dfcc44d45ea2a9983f"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 128,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                384,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                256,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                384,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                128,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                256,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                384,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                256,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 84,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                384,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 77,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "existing yard playback, not a production approval"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "pembroke-corgi",
+      "name": "Pembroke Corgi",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V1",
+      "portrait": {
+        "file": "pembroke-corgi-v1.webp",
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "1f66a21b3462a1f7b93d406d4a751d483634a219f378c35b407e5ea836586631",
+        "bytes": 7166,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/pembroke-corgi-v1.webp",
+          "gitBlob": "6a113630f50127c69a0894a340cac23a703e04e7"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "lab-idle",
+          "label": "Asset Lab · Đứng chớp mắt",
+          "action": "idle",
+          "scope": "lab-idle",
+          "asset": {
+            "file": "atlas/lab/pembroke-corgi.png",
+            "size": [
+              512,
+              1024
+            ],
+            "sha256": "015c7e649e26ddb1955af334763a13390ced4b66a3892e58c790714887e9de40",
+            "bytes": 225859,
+            "source": {
+              "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+              "path": "prototypes/asset-lab-v002/overdogs_dogs/pembroke-corgi/od-dog-pembroke-corgi_v002_adult_idle.png",
+              "gitBlob": "f3bc08b18aab38b61e90f13b6da61b28ce41afb7"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 2,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "ear_or_tail_settle"
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "Godot Asset Lab candidate; facing/idle only; not gait, production or equipped preview"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "siberian-husky",
+      "name": "Siberian Husky",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "siberian-husky-v2.webp",
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "7bb7fd9ff65afed99b26a0356ea8645cd705c0622d4f8adedd21c85776c26cb0",
+        "bytes": 9852,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/siberian-husky-v2.webp",
+          "gitBlob": "7811d2288cc5ace7bb20d1d4010982c7245b295e"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "lab-idle",
+          "label": "Asset Lab · Đứng chớp mắt",
+          "action": "idle",
+          "scope": "lab-idle",
+          "asset": {
+            "file": "atlas/lab/siberian-husky.png",
+            "size": [
+              512,
+              1024
+            ],
+            "sha256": "2f03e6f94376cd386dc2bdc9da111a3ff2bb503592781e7674f1bcbd908bbb07",
+            "bytes": 318082,
+            "source": {
+              "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+              "path": "prototypes/asset-lab-v002/overdogs_dogs/siberian-husky/od-dog-siberian-husky_v002_adult_idle.png",
+              "gitBlob": "edcce04312008b10db593d5d56aaad0c21e484d1"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 2,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "ear_or_tail_settle"
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "Godot Asset Lab candidate; facing/idle only; not gait, production or equipped preview"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "border-collie",
+      "name": "Border Collie",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "border-collie-v2.webp",
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "c01378a89a078f7d6534940d28b7d8988a82021cb0068898b9e907559d208178",
+        "bytes": 8186,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/border-collie-v2.webp",
+          "gitBlob": "ba1148ef7ccb7d74c2d0a8b24882b7acf4e31ae8"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "lab-idle",
+          "label": "Asset Lab · Đứng chớp mắt",
+          "action": "idle",
+          "scope": "lab-idle",
+          "asset": {
+            "file": "atlas/lab/border-collie.png",
+            "size": [
+              512,
+              1024
+            ],
+            "sha256": "398a08583f18d559d253c5cf8f1e1cd7f6e35bc7133dd16cb45bfc6cb44e99d2",
+            "bytes": 246670,
+            "source": {
+              "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+              "path": "prototypes/asset-lab-v002/overdogs_dogs/border-collie/od-dog-border-collie_v002_adult_idle.png",
+              "gitBlob": "e4b670e0b5ea84adbc9b2f436154dde9c8f45972"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 2,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "blink"
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 1380,
+              "event": null,
+              "pose": "attentive"
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 120,
+              "event": null,
+              "pose": "ear_or_tail_settle"
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "Godot Asset Lab candidate; facing/idle only; not gait, production or equipped preview"
+        },
+        {
+          "id": "yard-run",
+          "label": "Chạy sân hiện tại",
+          "action": "run",
+          "scope": "shipped-yard-run",
+          "asset": {
+            "file": "../run/border-collie.webp",
+            "size": [
+              512,
+              512
+            ],
+            "sha256": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2",
+            "bytes": 99234,
+            "source": {
+              "commit": "54fd39cb42e454d52a9af2a8877a3bea4fb221e5",
+              "path": "prototypes/p0a5-04/art/run/border-collie.webp",
+              "gitBlob": "90f7ae8cec7a18cec4b9cf6c0ff23c759b50ad5a"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 128,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                384,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                256,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                384,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                128,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                256,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                384,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                256,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                384,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 100,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "existing yard playback, not a production approval"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "beagle",
+      "name": "Beagle",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "beagle-v2.webp",
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "746884ea577e34fc631df6c9e53d92fe3122e65e7ab154301089e85e195fe136",
+        "bytes": 24998,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/beagle-v2.webp",
+          "gitBlob": "b84cf01e1f9ade592b7091388b7bf8c925fd2177"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "lab-stand",
+          "label": "Asset Lab · Bốn dáng đứng tĩnh",
+          "action": "stand",
+          "scope": "lab-stand",
+          "asset": {
+            "file": "atlas/lab/beagle.png",
+            "size": [
+              256,
+              1024
+            ],
+            "sha256": "b1eb40b00fecc0a4a70ac9a3621df89cc0ff160ec3dc93437374eb4f64ea80ff",
+            "bytes": 135977,
+            "source": {
+              "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+              "path": "prototypes/asset-lab-v002/overdogs_dogs/beagle/od-dog-beagle_v002_stand.png",
+              "gitBlob": "5e6a2d95fd6dc6f5ce4f97237abe4de94b964220"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 1,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": false,
+          "canonical": false,
+          "usage": "Godot Asset Lab candidate; facing/idle only; not gait, production or equipped preview"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "cardigan",
+      "name": "Cardigan blue-merle",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "cardigan-v2.webp",
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "a3bb07ab24cf8f688344d23f9e82e610530bb95f3fd895901dc308baa3b64463",
+        "bytes": 25278,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/cardigan-v2.webp",
+          "gitBlob": "2ada0daba370a82e1816c7664e1cbd9a9695fc01"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "lab-stand",
+          "label": "Asset Lab · Bốn dáng đứng tĩnh",
+          "action": "stand",
+          "scope": "lab-stand",
+          "asset": {
+            "file": "atlas/lab/cardigan.png",
+            "size": [
+              256,
+              1024
+            ],
+            "sha256": "31833db4a527983e3a52526ba258516695138ae22c4ae6725395379f2f293b09",
+            "bytes": 140610,
+            "source": {
+              "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+              "path": "prototypes/asset-lab-v002/overdogs_dogs/cardigan/od-dog-cardigan_v002_stand.png",
+              "gitBlob": "a6778a96f8377a3cb3c185ca1a912d0dba61f47f"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 1,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": false,
+          "canonical": false,
+          "usage": "Godot Asset Lab candidate; facing/idle only; not gait, production or equipped preview"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "phu-quoc",
+      "name": "Chó Phú Quốc",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V3",
+      "portrait": {
+        "file": "phu-quoc-v3.webp",
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "db0e73d36df8ce33d789fa4096361e5fbe80ca4024f9b277c29a10946c15903e",
+        "bytes": 31532,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/phu-quoc-v3.webp",
+          "gitBlob": "97a70c96ee34d804dfd048cdd5d5338755b01604"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "lab-stand",
+          "label": "Asset Lab · Bốn dáng đứng tĩnh",
+          "action": "stand",
+          "scope": "lab-stand",
+          "asset": {
+            "file": "atlas/lab/phu-quoc.png",
+            "size": [
+              256,
+              1024
+            ],
+            "sha256": "a3d8ea6ee168c3f291daedff29a687144ce0d8be638e5bfda77b6c55d286ed24",
+            "bytes": 150531,
+            "source": {
+              "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+              "path": "prototypes/asset-lab-v002/overdogs_dogs/phu-quoc/od-dog-phu-quoc_v002_stand.png",
+              "gitBlob": "a498aceeca54f3c10f28a9056342f492f467a129"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 1,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": false,
+          "canonical": false,
+          "usage": "Godot Asset Lab candidate; facing/idle only; not gait, production or equipped preview"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "chihuahua",
+      "name": "Chihuahua",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "chihuahua-v2.webp",
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "423b31b0d2f6a6dcf508108ff90783f6e0d556401ca76b1a178f759f85d0a91b",
+        "bytes": 19178,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/chihuahua-v2.webp",
+          "gitBlob": "cf5d5008e2190a386f32bc551b4579a14f0f682c"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "lab-stand",
+          "label": "Asset Lab · Bốn dáng đứng tĩnh",
+          "action": "stand",
+          "scope": "lab-stand",
+          "asset": {
+            "file": "atlas/lab/chihuahua.png",
+            "size": [
+              256,
+              1024
+            ],
+            "sha256": "85166c68ca384824deaad08c7feb553c4a889e79688b9a4e06a49a9e7e6e83bc",
+            "bytes": 105074,
+            "source": {
+              "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+              "path": "prototypes/asset-lab-v002/overdogs_dogs/chihuahua/od-dog-chihuahua_v002_stand.png",
+              "gitBlob": "bc1849791cf3707805fe04ca6c6f87a0853014ec"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 1,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": false,
+          "canonical": false,
+          "usage": "Godot Asset Lab candidate; facing/idle only; not gait, production or equipped preview"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "pug",
+      "name": "Pug",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "pug-v2.webp",
+        "size": [
+          256,
+          256
+        ],
+        "sha256": "c16a914b8049c37ee87cbdbffc8ee09f041014144bbe8d03e7e9b1839570deb0",
+        "bytes": 27986,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/pug-v2.webp",
+          "gitBlob": "f40a4ba4ae9deae001c0bbffbcfb0dc8212cefa4"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "lab-stand",
+          "label": "Asset Lab · Bốn dáng đứng tĩnh",
+          "action": "stand",
+          "scope": "lab-stand",
+          "asset": {
+            "file": "atlas/lab/pug.png",
+            "size": [
+              256,
+              1024
+            ],
+            "sha256": "1ef244ffb4b92788e30f2b90c77749f745edfee2e0575a4903cf1dd0f00fd553",
+            "bytes": 145428,
+            "source": {
+              "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+              "path": "prototypes/asset-lab-v002/overdogs_dogs/pug/od-dog-pug_v002_stand.png",
+              "gitBlob": "28757470245a71d7690c6b453465c53b0c30dbbd"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 1,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": null,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": false,
+          "canonical": false,
+          "usage": "Godot Asset Lab candidate; facing/idle only; not gait, production or equipped preview"
+        },
+        {
+          "id": "yard-run",
+          "label": "Chạy sân hiện tại",
+          "action": "run",
+          "scope": "shipped-yard-run",
+          "asset": {
+            "file": "../run/pug.webp",
+            "size": [
+              512,
+              512
+            ],
+            "sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+            "bytes": 90878,
+            "source": {
+              "commit": "54fd39cb42e454d52a9af2a8877a3bea4fb221e5",
+              "path": "prototypes/p0a5-04/art/run/pug.webp",
+              "gitBlob": "c3997f93013806c83b8a30792809c08a1cfdef78"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 128,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                384,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                256,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                384,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                128,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                256,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                384,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                256,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                384,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "existing yard playback, not a production approval"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "dachshund",
+      "name": "Dachshund",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "dachshund-v2.webp",
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "7f50417b88de17f65e2698397420146306a2274a104447f13dbe7d7b87f8dafb",
+        "bytes": 2682,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/dachshund-v2.webp",
+          "gitBlob": "d2c6bccae1ee3e9c16d0bc256ce20f69687c4b01"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [
+        {
+          "id": "yard-run",
+          "label": "Chạy sân hiện tại",
+          "action": "run",
+          "scope": "shipped-yard-run",
+          "asset": {
+            "file": "../run/dachshund.webp",
+            "size": [
+              512,
+              512
+            ],
+            "sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+            "bytes": 72524,
+            "source": {
+              "commit": "54fd39cb42e454d52a9af2a8877a3bea4fb221e5",
+              "path": "prototypes/p0a5-04/art/run/dachshund.webp",
+              "gitBlob": "242754fe02bb05a8ea4a9ed413ab354f47f04d92"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 128,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                128,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                256,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                384,
+                0,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                128,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                256,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                384,
+                128,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                128,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                256,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                384,
+                256,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                128,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 95,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                256,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                384,
+                384,
+                128,
+                128
+              ],
+              "pivot": null,
+              "ms": 105,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "existing yard playback, not a production approval"
+        }
+      ],
+      "availability": "four-direction"
+    },
+    {
+      "id": "dalmatian",
+      "name": "Dalmatian",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "dalmatian-v2.webp",
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "68612cdd8563ad9f2ca47846485e413d20703399206e365acc0ed63ac8a69cfc",
+        "bytes": 2622,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/dalmatian-v2.webp",
+          "gitBlob": "dc612da12410bf1a0edf4975b797f407c5526e89"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [],
+      "availability": "portrait-only"
+    },
+    {
+      "id": "samoyed",
+      "name": "Samoyed",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "samoyed-v2.webp",
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "4f231fda1d0a0c6aa67bf5c710b65ef3bd49281e8a4f69105cd2f3ac8f15fc48",
+        "bytes": 3832,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/samoyed-v2.webp",
+          "gitBlob": "729dac596c28a33c418311780cd759c963378c0c"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [],
+      "availability": "portrait-only"
+    },
+    {
+      "id": "poodle",
+      "name": "Poodle",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "poodle-v2.webp",
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "fb6cf015b1bd09e3fe0270a4408ce5a0290f08516bdf7ba81b3702bcabffaa49",
+        "bytes": 3484,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/poodle-v2.webp",
+          "gitBlob": "8f6d1401d1ea3f90cda68251e1db14a3a4050f54"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [],
+      "availability": "portrait-only"
+    },
+    {
+      "id": "schnauzer",
+      "name": "Schnauzer",
+      "type": "breed",
+      "age": "adult-reference",
+      "version": "V2",
+      "portrait": {
+        "file": "schnauzer-v2.webp",
+        "size": [
+          128,
+          128
+        ],
+        "sha256": "d87d53e22f710bfaa1edad8eedf9aee63191b731294962f964f477e890f50dde",
+        "bytes": 3640,
+        "source": {
+          "commit": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+          "path": "art/approved/dog-roster-v003/schnauzer-v2.webp",
+          "gitBlob": "79b583237835c423dcfd0e249c46142dbb2cf1cc"
+        },
+        "direction": "right",
+        "approval": "owner-confirmed static appearance only",
+        "role": "portrait"
+      },
+      "clips": [],
+      "availability": "portrait-only"
+    }
+  ],
+  "household": [
+    {
+      "id": "na",
+      "name": "Na",
+      "type": "yard-story",
+      "age": "character",
+      "portrait": null,
+      "clips": [
+        {
+          "id": "classic-run",
+          "label": "Na · Chạy bốn hướng",
+          "action": "run",
+          "scope": "prototype-supper",
+          "asset": {
+            "file": "../../../p0a5-03/na256.png",
+            "size": [
+              1024,
+              1024
+            ],
+            "sha256": "ac3c7ceeccf79a74f99806f1237a6ae12911f69c9fe97c7660a25fbdaf67c082",
+            "bytes": 685258,
+            "source": {
+              "commit": "c4ef6c4bace5a79a5173887abcb5ec3fe558183f",
+              "path": "prototypes/p0a5-03/na256.png",
+              "gitBlob": "c196e21b97e53a8078ce31a551aac59ebf0a8d9d"
+            },
+            "role": "direction-atlas"
+          },
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "framesPerDirection": 4,
+          "cellPx": 256,
+          "frames": [
+            {
+              "direction": "down",
+              "index": 0,
+              "rect": [
+                0,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 1,
+              "rect": [
+                256,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 2,
+              "rect": [
+                512,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "down",
+              "index": 3,
+              "rect": [
+                768,
+                0,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 0,
+              "rect": [
+                0,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 1,
+              "rect": [
+                256,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 2,
+              "rect": [
+                512,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "left",
+              "index": 3,
+              "rect": [
+                768,
+                256,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 0,
+              "rect": [
+                0,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 1,
+              "rect": [
+                256,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 2,
+              "rect": [
+                512,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "right",
+              "index": 3,
+              "rect": [
+                768,
+                512,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 0,
+              "rect": [
+                0,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 1,
+              "rect": [
+                256,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 2,
+              "rect": [
+                512,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            },
+            {
+              "direction": "up",
+              "index": 3,
+              "rect": [
+                768,
+                768,
+                256,
+                256
+              ],
+              "pivot": [
+                128,
+                238
+              ],
+              "ms": 100,
+              "event": null,
+              "pose": null
+            }
+          ],
+          "loop": true,
+          "canonical": false,
+          "usage": "existing four-direction prototype-supper atlas"
+        }
+      ]
+    },
+    {
+      "id": "vang-puppy",
+      "name": "Vàng con",
+      "type": "yard-story",
+      "age": "puppy",
+      "portrait": {
+        "file": "../../../p0a5-03/dogs.png",
+        "size": [
+          1254,
+          1254
+        ],
+        "sha256": "291e9c69cab7b67682d2f773a127c685df012bdc30f2e6e5d4b3e32615d2b0ff",
+        "bytes": 1388980,
+        "source": {
+          "commit": "c4ef6c4bace5a79a5173887abcb5ec3fe558183f",
+          "path": "prototypes/p0a5-03/dogs.png",
+          "gitBlob": "617d3a3fddb3ac678d2fa897dc876ba68167357c"
+        },
+        "rect": [
+          0,
+          0,
+          313,
+          313
+        ],
+        "approval": "original prototype puppy image, independent of co-vang adult reference",
+        "role": "portrait"
+      },
+      "clips": []
+    }
+  ],
+  "sources": {
+    "visualLock": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2",
+    "miloV002": "9c5671c51994b79ee4f465a27f39a81467d01612",
+    "prototypeSupper": "c4ef6c4bace5a79a5173887abcb5ec3fe558183f",
+    "preservedMain": "54fd39cb42e454d52a9af2a8877a3bea4fb221e5"
+  },
+  "approvalScope": "Static right-facing silhouette and breed identity reference only; not animation, gameplay or integration approval.",
+  "sourcePolicy": "First-party published OverDogs assets only. No private source, no new generation or relicensing."
+}

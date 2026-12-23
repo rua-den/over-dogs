@@ -1,0 +1,80 @@
+extends RefCounted
+## Màu, phông và kiểu nút dùng chung cho mọi màn.
+
+const BG := Color("#173229")
+const PANEL := Color("#21463a")
+const PANEL_HI := Color("#2e5c4c")
+const INK := Color("#fff6df")
+const MUTED := Color("#b9d3c2")
+const GOLD := Color("#ffc94d")
+const GOLD_INK := Color("#3a2500")
+const ALLY := Color("#3fb8ff")
+const FOE := Color("#ff5c4d")
+const HP := Color("#7be05a")
+const HP_LOW := Color("#ffb02e")
+const GAUGE := Color("#ffe66b")
+
+const REGULAR: FontFile = preload("res://assets/fonts/regular.woff")
+const BOLD: FontFile = preload("res://assets/fonts/bold.woff")
+
+
+static func box(color: Color, border: Color = Color.TRANSPARENT, width: int = 0) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.border_color = border
+	style.set_border_width_all(width)
+	style.set_corner_radius_all(8)
+	style.set_content_margin_all(6)
+	return style
+
+
+static func make() -> Theme:
+	var theme := Theme.new()
+	theme.default_font = REGULAR
+	theme.default_font_size = 15
+	theme.set_color("font_color", "Label", INK)
+	theme.set_font("font", "Button", BOLD)
+	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		theme.set_color(state, "Button", INK)
+	theme.set_stylebox("normal", "Button", box(PANEL_HI, Color("#4d8570"), 2))
+	theme.set_stylebox("hover", "Button", box(PANEL_HI, Color("#4d8570"), 2))
+	theme.set_stylebox("pressed", "Button", box(PANEL, GOLD, 2))
+	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	return theme
+
+
+static func button(text: String, action: Callable, min_size: Vector2 = Vector2(64, 52)) -> Button:
+	var node := Button.new()
+	node.text = text
+	node.custom_minimum_size = min_size
+	node.focus_mode = Control.FOCUS_NONE
+	node.pressed.connect(action)
+	return node
+
+
+static func label(text: String, size: int = 15, color: Color = INK, bold: bool = false) -> Label:
+	var node := Label.new()
+	node.text = text
+	node.add_theme_font_size_override("font_size", size)
+	node.add_theme_color_override("font_color", color)
+	if bold:
+		node.add_theme_font_override("font", BOLD)
+	return node
+
+
+## Nút vàng cho hành động chính, hoặc nút đang được chọn.
+static func set_gold(node: Button, gold: bool) -> void:
+	for state: String in ["normal", "hover", "pressed"]:
+		if gold:
+			node.add_theme_stylebox_override(state, box(GOLD, Color("#fff0b8"), 2))
+		else:
+			node.remove_theme_stylebox_override(state)
+	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		if gold:
+			node.add_theme_color_override(state, GOLD_INK)
+		else:
+			node.remove_theme_color_override(state)
+
+
+static func seconds(ms: int) -> String:
+	return ("%.1f" % (ms / 1000.0)).replace(".", ",")

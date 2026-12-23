@@ -4,7 +4,7 @@
 
 Nuôi một chú chó cỏ ở vùng quê Việt Nam, tập hợp đội hình năm con và chiến đấu trên bàn cờ để giành lãnh thổ. Hành trình kết thúc bằng trận chiến bảo vệ Trái Đất và mở ra chế độ vô tận.
 
-**[Kế hoạch thiết kế v0.6 và roadmap P0–P11](docs/PLAN.md)**
+**[Kế hoạch thiết kế](docs/PLAN.md)** · [Số liệu thiết kế](docs/GAME_DESIGN.md) · [Sổ quyền dùng](docs/RIGHTS_LEDGER.md)
 
 ## Chơi thử Xóm nhỏ
 
@@ -20,6 +20,14 @@ Chạy `python3 -m http.server 8000 --bind 127.0.0.1` (Windows: `py -m http.serv
 Đây là **prototype HTML P0A.5**, không phải bản phát hành cuối. [Phạm vi, giới hạn và cách chạy QA](prototypes/p0a5-04/tests/CLASSIC_MVP.md) · [Cổng nghiệm thu còn mở](docs/PLAYER_JOURNEY.md) · [Sổ trang bị và chuyển động](prototypes/p0a5-04/art/generated-dogs/review.html).
 
 Để host mà không công khai file nguồn, chạy `python3 tools/package-xom-nho.py ../xom-nho-web` với thư mục đích mới, rồi phục vụ riêng thư mục đó.
+
+## Bản Godot
+
+Dự án chuyển sang Godot 4.8. Thư mục `game/` là khung kỹ thuật đầu tiên, chưa phải bản chơi hoàn chỉnh.
+
+- Mở `game/project.godot` bằng Godot 4.8.
+- Chạy kiểm tra: `game/tests/run_all.sh`. Đặt biến `GODOT` trỏ tới tệp chạy Godot nếu cần.
+- Bản HTML ở trên giữ làm tham chiếu.
 
 ## Định hướng
 

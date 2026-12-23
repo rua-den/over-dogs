@@ -1,5 +1,7 @@
 # Over Dogs · Sổ triển khai và nghiệm thu v1
 
+**Lưu ý 23/12/2026:** thứ tự và phạm vi mới ở [PLAN](PLAN.md) và [GAME_DESIGN](GAME_DESIGN.md). Khi sổ này khác, theo hai tài liệu đó.
+
 Đối chiếu [PLAN](PLAN.md) trên Xóm nhỏ V8 **f1cd96a1f4d4a723277a6d2313f3330ed56ae3b0**, tree b8f319d58a7074cc1e565f0075ccc833a3914a58. Đây là kế hoạch, không phải thông báo phase PASS. Nhãn hoạt động: **đã chốt / đang làm / đề xuất / chưa kiểm**. HTML chơi được ≠ port Godot hoàn chỉnh ≠ duyệt một tay/duyệt mỹ thuật.
 
 ## Đã có và giới hạn

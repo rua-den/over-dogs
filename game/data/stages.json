@@ -1,0 +1,466 @@
+{
+  "stages": [
+    {
+      "id": "ngo-tre",
+      "name": "Ngõ tre",
+      "region": "Xóm nhỏ",
+      "regionId": "xom-nho",
+      "goal": "eliminate",
+      "description": "Đẩy lùi lũ chuột, bọ và quạ đang phá ngõ. Hai con chuột đánh cánh nhắm vào cún yếu.",
+      "winFood": 4,
+      "winCoins": 12,
+      "gearId": "red-collar",
+      "costFood": 1,
+      "foes": [
+        {
+          "name": "Chuột kho",
+          "breed": "Chuột đồng",
+          "art": "rat",
+          "health": 100,
+          "power": 16,
+          "speed": 88,
+          "range": 1,
+          "pos": 1,
+          "pattern": "near"
+        },
+        {
+          "name": "Bọ sừng",
+          "breed": "Bọ cánh cứng",
+          "art": "beetle",
+          "health": 112,
+          "power": 17,
+          "speed": 86,
+          "range": 1,
+          "pos": 3,
+          "pattern": "near"
+        },
+        {
+          "name": "Chuột rơm",
+          "breed": "Chuột đồng",
+          "art": "rat",
+          "health": 92,
+          "power": 17,
+          "speed": 116,
+          "range": 1,
+          "pos": 10,
+          "pattern": "weak"
+        },
+        {
+          "name": "Quạ xám",
+          "breed": "Quạ đồng",
+          "art": "crow",
+          "health": 85,
+          "power": 14,
+          "speed": 92,
+          "range": 2,
+          "pos": 2,
+          "pattern": "near"
+        },
+        {
+          "name": "Chuột nhắt",
+          "breed": "Chuột đồng",
+          "art": "rat",
+          "health": 88,
+          "power": 17,
+          "speed": 117,
+          "range": 1,
+          "pos": 14,
+          "pattern": "weak"
+        }
+      ]
+    },
+    {
+      "id": "san-phoi-giu-co",
+      "name": "Giữ sân phơi",
+      "region": "Xóm nhỏ",
+      "regionId": "xom-nho",
+      "goal": "hold",
+      "description": "Đừng để bọ và chuột chiếm sân. Giữ ít nhất 2 trong 3 cọc đủ 20 giây cộng dồn; trận tối đa 90 giây.",
+      "winFood": 5,
+      "winCoins": 18,
+      "gearId": "cloth-band",
+      "costFood": 1,
+      "foes": [
+        {
+          "name": "Bọ vỏ đất",
+          "breed": "Bọ cánh cứng",
+          "art": "beetle",
+          "health": 119,
+          "power": 17,
+          "speed": 102,
+          "range": 1,
+          "pos": 5,
+          "pattern": "near"
+        },
+        {
+          "name": "Bọ sừng",
+          "breed": "Bọ cánh cứng",
+          "art": "beetle",
+          "health": 135,
+          "power": 19,
+          "speed": 83,
+          "range": 1,
+          "pos": 7,
+          "pattern": "near"
+        },
+        {
+          "name": "Chuột rơm",
+          "breed": "Chuột đồng",
+          "art": "rat",
+          "health": 96,
+          "power": 16,
+          "speed": 111,
+          "range": 2,
+          "pos": 9,
+          "pattern": "near"
+        },
+        {
+          "name": "Quạ đen",
+          "breed": "Quạ đồng",
+          "art": "crow",
+          "health": 102,
+          "power": 15,
+          "speed": 97,
+          "range": 2,
+          "pos": 2,
+          "pattern": "near"
+        },
+        {
+          "name": "Chuột kho",
+          "breed": "Chuột đồng",
+          "art": "rat",
+          "health": 125,
+          "power": 18,
+          "speed": 94,
+          "range": 1,
+          "pos": 3,
+          "pattern": "near"
+        }
+      ]
+    },
+    {
+      "id": "bo-muong",
+      "name": "Bờ mương",
+      "region": "Bờ mương",
+      "regionId": "bo-muong",
+      "goal": "eliminate",
+      "description": "Hai con quạ núp sau đám cóc, chực mổ cún yếu. Trải đội hình dọc bờ mương.",
+      "winFood": 5,
+      "winCoins": 24,
+      "gearId": "soft-paws",
+      "costFood": 1,
+      "foes": [
+        {
+          "name": "Cóc bùn",
+          "breed": "Cóc đầm",
+          "art": "bog-toad",
+          "health": 165,
+          "power": 23,
+          "speed": 86,
+          "range": 1,
+          "pos": 6,
+          "pattern": "near"
+        },
+        {
+          "name": "Bọ bờ mương",
+          "breed": "Bọ cánh cứng",
+          "art": "beetle",
+          "health": 158,
+          "power": 22,
+          "speed": 92,
+          "range": 1,
+          "pos": 8,
+          "pattern": "near"
+        },
+        {
+          "name": "Quạ nước",
+          "breed": "Quạ đồng",
+          "art": "crow",
+          "health": 115,
+          "power": 24,
+          "speed": 96,
+          "range": 3,
+          "pos": 0,
+          "pattern": "weak"
+        },
+        {
+          "name": "Quạ sậy",
+          "breed": "Quạ đồng",
+          "art": "crow",
+          "health": 116,
+          "power": 23,
+          "speed": 103,
+          "range": 3,
+          "pos": 4,
+          "pattern": "weak"
+        },
+        {
+          "name": "Cóc rêu",
+          "breed": "Cóc đầm",
+          "art": "bog-toad",
+          "health": 111,
+          "power": 26,
+          "speed": 109,
+          "range": 1,
+          "pos": 12,
+          "pattern": "weak"
+        }
+      ]
+    },
+    {
+      "id": "ben-nuoc",
+      "name": "Bến nước",
+      "region": "Bờ mương",
+      "regionId": "bo-muong",
+      "goal": "eliminate",
+      "description": "Đốm lửa ma lập lòe sau tuyến cóc đầm. Dàn cún bảo vệ hai cánh để che cho bạn yếu.",
+      "winFood": 6,
+      "winCoins": 30,
+      "gearId": "guard-band",
+      "costFood": 1,
+      "foes": [
+        {
+          "name": "Cóc đá",
+          "breed": "Cóc đầm",
+          "art": "bog-toad",
+          "health": 175,
+          "power": 26,
+          "speed": 96,
+          "range": 1,
+          "pos": 7,
+          "pattern": "near"
+        },
+        {
+          "name": "Cóc lau",
+          "breed": "Cóc đầm",
+          "art": "bog-toad",
+          "health": 135,
+          "power": 28,
+          "speed": 128,
+          "range": 1,
+          "pos": 10,
+          "pattern": "weak"
+        },
+        {
+          "name": "Lửa sương",
+          "breed": "Đốm lửa ma",
+          "art": "wisp",
+          "health": 138,
+          "power": 27,
+          "speed": 120,
+          "range": 1,
+          "pos": 14,
+          "pattern": "weak"
+        },
+        {
+          "name": "Bọ bèo",
+          "breed": "Bọ cánh cứng",
+          "art": "beetle",
+          "health": 160,
+          "power": 25,
+          "speed": 91,
+          "range": 2,
+          "pos": 2,
+          "pattern": "near"
+        },
+        {
+          "name": "Lửa bến",
+          "breed": "Đốm lửa ma",
+          "art": "wisp",
+          "health": 122,
+          "power": 25,
+          "speed": 104,
+          "range": 3,
+          "pos": 3,
+          "pattern": "weak"
+        }
+      ]
+    },
+    {
+      "id": "dau-lang",
+      "name": "Thủ lĩnh đầu làng",
+      "region": "Đầu làng",
+      "regionId": "dau-lang",
+      "goal": "eliminate",
+      "description": "Hộ Vệ Đa Cổ nhấc rễ ở lượt hai, quét ngang ở lượt ba. Tách đàn để tránh đòn lan.",
+      "winFood": 10,
+      "winCoins": 55,
+      "gearId": "field-vest",
+      "costFood": 1,
+      "boss": true,
+      "foes": [
+        {
+          "name": "Hộ Vệ Đa Cổ",
+          "breed": "Mộc linh",
+          "art": "root-guardian",
+          "health": 325,
+          "power": 38,
+          "speed": 103,
+          "range": 2,
+          "pos": 7,
+          "pattern": "boss"
+        },
+        {
+          "name": "Cóc rễ",
+          "breed": "Cóc đầm",
+          "art": "bog-toad",
+          "health": 145,
+          "power": 26,
+          "speed": 84,
+          "range": 1,
+          "pos": 11,
+          "pattern": "near"
+        },
+        {
+          "name": "Bọ vỏ cây",
+          "breed": "Bọ cánh cứng",
+          "art": "beetle",
+          "health": 145,
+          "power": 26,
+          "speed": 86,
+          "range": 1,
+          "pos": 13,
+          "pattern": "near"
+        },
+        {
+          "name": "Lửa lá",
+          "breed": "Đốm lửa ma",
+          "art": "wisp",
+          "health": 129,
+          "power": 23,
+          "speed": 110,
+          "range": 1,
+          "pos": 1,
+          "pattern": "weak"
+        },
+        {
+          "name": "Lửa rêu",
+          "breed": "Đốm lửa ma",
+          "art": "wisp",
+          "health": 115,
+          "power": 24,
+          "speed": 100,
+          "range": 3,
+          "pos": 3,
+          "pattern": "weak"
+        }
+      ]
+    }
+  ],
+  "side_stage": {
+    "id": "san-lo-gom",
+    "name": "Sân lò gốm",
+    "region": "Ngoại truyện · Đầu làng",
+    "goal": "eliminate",
+    "description": "Mẻ gốm vừa ra lò bỗng cựa mình! Cua Gốm giữ giữa sân, còn hai đốm lửa rình ở hai mép. Che cho cún đánh xa khi bọ tràn tới.",
+    "foes": [
+      {
+        "name": "Cua Gốm",
+        "breed": "Linh vật lò gốm",
+        "art": "kiln-crab",
+        "health": 238,
+        "power": 30,
+        "speed": 98,
+        "range": 1,
+        "pos": 7,
+        "pattern": "near"
+      },
+      {
+        "name": "Bọ đất nung",
+        "breed": "Bọ cánh cứng",
+        "art": "beetle",
+        "health": 146,
+        "power": 22,
+        "speed": 90,
+        "range": 1,
+        "pos": 10,
+        "pattern": "near"
+      },
+      {
+        "name": "Bọ tro",
+        "breed": "Bọ cánh cứng",
+        "art": "beetle",
+        "health": 146,
+        "power": 22,
+        "speed": 90,
+        "range": 1,
+        "pos": 14,
+        "pattern": "near"
+      },
+      {
+        "name": "Lửa men lam",
+        "breed": "Đốm lửa ma",
+        "art": "wisp",
+        "health": 104,
+        "power": 25,
+        "speed": 105,
+        "range": 3,
+        "pos": 0,
+        "pattern": "weak"
+      },
+      {
+        "name": "Lửa than",
+        "breed": "Đốm lửa ma",
+        "art": "wisp",
+        "health": 104,
+        "power": 25,
+        "speed": 105,
+        "range": 3,
+        "pos": 4,
+        "pattern": "weak"
+      }
+    ]
+  },
+  "demo_squad": [
+    {
+      "id": "vang",
+      "name": "Vàng",
+      "breed": "Chó cỏ Việt",
+      "art": "vang",
+      "health": 155,
+      "power": 28,
+      "speed": 109,
+      "range": 1
+    },
+    {
+      "id": "collie",
+      "name": "Mực",
+      "breed": "Border Collie",
+      "art": "border-collie",
+      "health": 180,
+      "power": 25,
+      "speed": 94,
+      "range": 1
+    },
+    {
+      "id": "milo",
+      "name": "Milo",
+      "breed": "Welsh Corgi Cardigan",
+      "art": "milo",
+      "health": 150,
+      "power": 25,
+      "speed": 117,
+      "range": 1
+    },
+    {
+      "id": "golden",
+      "name": "Bắp",
+      "breed": "Golden Retriever",
+      "art": "golden-retriever",
+      "health": 121,
+      "power": 25,
+      "speed": 106,
+      "range": 3
+    },
+    {
+      "id": "dachshund",
+      "name": "Lạp Xưởng",
+      "breed": "Dachshund",
+      "art": "dachshund",
+      "health": 131,
+      "power": 24,
+      "speed": 104,
+      "range": 2
+    }
+  ]
+}

@@ -2,7 +2,46 @@
 
 [Sổ triển khai v1: scope, asset, người phụ trách và nghiệm thu](ROADMAP_WORKPACK_V1.md) · [Matrice test và bàn giao](WAVE2_ACCEPTANCE.md).
 
-21/12/2026 · Bản rà soát dựa trên 48/48 câu trả lời · Chờ duyệt các giả thuyết chơi thử
+21/12/2026, cập nhật 23/12/2026 · Bản rà soát dựa trên 48/48 câu trả lời · Chờ duyệt các giả thuyết chơi thử
+
+## Cập nhật 23/12/2026 · Chọn Godot, gọn phạm vi
+
+Phần này thay các đoạn cũ bên dưới khi hai bên khác nhau. Đoạn đã thay được gạch ngang và ghi **Đã thay**, để vẫn đọc được lịch sử. Số liệu chi tiết nằm ở [GAME_DESIGN.md](GAME_DESIGN.md).
+
+**Công nghệ:** Godot 4.8, GDScript có kiểu. Không dùng React hay Capacitor. Bản HTML giữ làm tham chiếu.
+
+**Giữ nguyên**
+
+- 5 cún, lưới 5×6, tự đánh, tốc độ ×1 / ×2 / ×4, màn hình dọc, chó không đánh chó.
+- 70% đánh, 30% chăm. Vàng đi được từ trận đầu tới trùm cuối.
+- Giữ cọc, đất có cún canh, cứu hộ cún, đồ mặc thấy được.
+
+**Giữ nhưng làm gọn**
+
+- Con non lớn lên: chỉ Vàng đổi dáng, ở cấp 10 và 20.
+- Cùng giống khác tính cách: mỗi cún có tính cách riêng, mở cái thứ hai bằng gắn bó. Hai con cùng giống để bản cập nhật sau.
+- Đất bị đánh khi vắng nhà: thành trận thưởng tự chọn, không mất đất.
+- Mục tiêu trận: hạ hết, giữ cọc, sống sót. Phá căn cứ và hộ tống để sau.
+- Nâng cấp còn 4 thứ: cấp, sao, chiêu, ô đồ.
+
+**Bỏ, vì phạt người mới học chơi**
+
+- Thua mất cơm và thể lực.
+- Cún đói bị yếu đi.
+- Kho chó vô hạn lúc ra mắt.
+
+**Thứ tự làm**
+
+| Bước | Việc |
+|---|---|
+| 0 · Dọn hướng (xong) | Cập nhật tài liệu cho khớp. Lập [sổ quyền dùng](RIGHTS_LEDGER.md) cho tranh, âm thanh, font |
+| 1 · Khung Godot trên máy thật (đang làm: đã có khung, **chưa thử trên điện thoại**, xem [phiếu Android](ANDROID_CHECK.md)) | Chuyển phần tính trận sang GDScript, cùng đội hình ra đúng từng đòn như bản web. Thử trên Android rẻ (có cả chip Mali): ×4 trong 10 phút, tắt mở 20 lần, thử plugin mua hàng. Đạt khi 95% khung hình ≤33 ms và không mất bản lưu |
+| 2 · Số liệu và máy cân bằng | Cún, đồ, màn, giá nằm trong tệp dữ liệu. Máy cân bằng chạy trên đúng luật trận của game. Bản lưu có phiên bản, bản dự phòng, sổ mua hàng riêng |
+| 3 · Bản 20 màn | Chương 1 và 2, 6 cún, tập tính, 2 bộ đồ, 3 món ăn, chụp ảnh. Sau đó cho người lạ chơi thử |
+| 4 · Đủ 60 màn, 12 cún | Thêm tháp, trùm tuần, nhiệm vụ, tiếng Anh. Sau đó thử kín trên Google Play |
+| 5 · Ra mắt nhỏ | Đo người chơi quay lại trước khi làm thêm |
+| 6 · Mở bán | Chỉ sau khi Bước 5 đạt |
+| 7 · Mở rộng | Vùng đồng quê, tài khoản, bày trận quái, sàn diễn |
 
 ## Điều chỉnh đã chốt · Các cún không đánh đồng loại
 
@@ -20,7 +59,7 @@ Bốn điều người chơi muốn giữ gồm gắn bó, sưu tập, xây đ�
 
 **Trọng tâm** — 70% chiến đấu, 30% chăm sóc. Người chơi là huấn luyện viên vô hình. Sân nhà có vài hành vi tự nhiên. Mỗi lần về nhà nên có ít nhất một quyết định hữu ích cho trận tới. Đo tỷ lệ thời gian trong phiên chơi bình thường sau hướng dẫn, loại thời gian treo máy.
 
-**Giọng điệu** — Sự thiếu thốn, tranh đất và giông bão mang sắc thái sinh tồn. Tập tính chó tạo tiếng cười. Kỷ niệm với đàn chó tạo cảm xúc. Hội thoại ngắn, có thể bỏ qua. Chó choáng, bỏ chạy hoặc bị thương nhẹ, không già chết. Thua mất một phần thức ăn và thể lực.
+**Giọng điệu** — Sự thiếu thốn, tranh đất và giông bão mang sắc thái sinh tồn. Tập tính chó tạo tiếng cười. Kỷ niệm với đàn chó tạo cảm xúc. Hội thoại ngắn, có thể bỏ qua. Chó choáng, bỏ chạy hoặc bị thương nhẹ, không già chết. ~~Thua mất một phần thức ăn và thể lực.~~ **Đã thay:** thua không mất cơm hay thể lực.
 
 ## 2. Những thay đổi so với bản đầu
 
@@ -28,7 +67,7 @@ Bốn điều người chơi muốn giữ gồm gắn bó, sưu tập, xây đ�
 |---|---|---|
 | 7, 38, 41 · Dọc 9:16, top-down cả hai cảnh | Bỏ khung ngang 640×360 và đấu ngang | Duyệt ở kích thước điện thoại trước, dùng chuột để thử trên máy tính |
 | 6–8, 13 và quyết định 49C | Ưu tiên xếp đội trước trận | ATB, Full Auto mặc định, ×1 / ×2 / ×4 |
-| 14–20, 47 · Một chó ban đầu, kho không giới hạn, thời gian thực | Bỏ giả định thoát game là dừng và mô phỏng sân quá sâu | Tách danh sách sở hữu, đội ra trận, chó đang hiện trong sân và khẩu phần |
+| 14–20, 47 · Một chó ban đầu, ~~kho không giới hạn~~ (**Đã thay:** không làm kho vô hạn lúc ra mắt), thời gian thực | Bỏ giả định thoát game là dừng và mô phỏng sân quá sâu | Tách danh sách sở hữu, đội ra trận, chó đang hiện trong sân và khẩu phần |
 | 26, 35–37 · Đồ mặc thấy được, giống chó dễ nhận ra | Hoãn vẽ hàng loạt | Thử giáp phủ toàn thân trên nhiều dáng chó ngay ở kích thước ô thật |
 | 30–34 · Sản xuất, canh đất, sự kiện có thể diễn ra khi vắng mặt | Đưa một lãnh thổ có thu nhập vào bản chơi đầu | Tách quyền sở hữu đất khỏi sản lượng tạm thời để thử mức phạt |
 | 40–45 · Mobile chính, PC và web, thương mại lâu dài | MVP thử cục bộ, không khóa khả năng online về sau | Lên kế hoạch riêng cho hạ tầng và quảng cáo. Ý định PvP hai đàn từ khảo sát cũ đã được thay bằng hướng PvE. |
@@ -130,7 +169,7 @@ So sánh xếp đội ở lưới 5×6 và 6×7. Chạm một chó rồi chạm 
 1. Trước trận, người chơi thấy phần thưởng là nguồn cơm và cơ hội rớt vòng cổ. Đặt chó cỏ ở trung tâm, một con chạy nhanh ở cánh, một con giữ điểm. Hai vị trí còn lại tùy người chơi.
 2. Đàn cún đánh dấu cọc bằng mùi. Sinh vật đối thủ có thể tranh lại cọc. Biểu tượng trên cọc thể hiện chủ sở hữu và thời gian đang chiếm. Thử cho phép gián đoạn bằng sủa hoặc đẩy.
 3. Đội mạnh dồn vào giữa có thể để hở hai cánh. Thử lại cùng đối thủ và cùng điều kiện, chỉ đổi vị trí ban đầu. Nếu chỉ tăng sức mạnh mới thắng, cần sửa luật và AI.
-4. Thắng mở sản lượng và bảng rớt đồ. Thua hiển thị chi phí trước khi thử lại. Nếu cạn thức ăn, đề xuất nhiệm vụ kiếm cơm miễn phí để tránh kẹt tiến trình.
+4. Thắng mở sản lượng và bảng rớt đồ. ~~Thua hiển thị chi phí trước khi thử lại. Nếu cạn thức ăn, đề xuất nhiệm vụ kiếm cơm miễn phí để tránh kẹt tiến trình.~~ **Đã thay:** đánh lại miễn phí. Cơm chỉ dùng để lên cấp.
 
 ### Quyết định 49C • ATB và Full Auto mặc định
 
@@ -145,15 +184,17 @@ Người chơi xếp đội trước trận. Sau một lần bấm Bắt đầu,
 
 ## 5. Nuôi đàn, tài nguyên và thời gian vắng mặt
 
-- Nhận chó qua cứu hộ, cửa hàng, nhiệm vụ và thu phục. Nuôi nhiều cá thể cùng giống. Kho sở hữu không giới hạn theo thiết kế, mỗi trận tối đa năm chó. Dùng tìm kiếm, lọc và đánh dấu yêu thích từ sớm.
+- Nhận chó qua cứu hộ, cửa hàng, nhiệm vụ và thu phục. Mỗi trận tối đa năm chó. ~~Nuôi nhiều cá thể cùng giống. Kho sở hữu không giới hạn theo thiết kế.~~ **Đã thay:** ra mắt với 12 cún, hai con cùng giống để bản sau. Dùng tìm kiếm, lọc và đánh dấu yêu thích từ sớm.
 - Tăng trưởng dựa trên ngày trong game, dinh dưỡng và huấn luyện. Thời gian thật khi offline dùng cho ăn và sản xuất. Chưa suy ra rằng chỉ cần chờ offline là chó trưởng thành. Lai giống để sau.
-- Đề xuất tự cho ăn theo nhóm đang hoạt động và canh đất. Chó trong kho nghỉ miễn phí. Cần duyệt vì sẽ thay đổi giá trị của thức ăn. Nếu muốn mọi chó đều ăn, thử bảng chi phí ở 5, 50 và 200 con trước khi quyết định.
-- Không chết vì thiếu thức ăn. Khi cạn kho, thử tạm dừng thưởng tăng trưởng. Hiển thị lượng tiêu thụ, thời gian còn đủ và chế độ chăm riêng hoặc hàng loạt.
+- ~~Đề xuất tự cho ăn theo nhóm đang hoạt động và canh đất. Chó trong kho nghỉ miễn phí. Cần duyệt vì sẽ thay đổi giá trị của thức ăn. Nếu muốn mọi chó đều ăn, thử bảng chi phí ở 5, 50 và 200 con trước khi quyết định.~~ **Đã thay:** không có khẩu phần. Cơm chỉ dùng để lên cấp.
+- ~~Không chết vì thiếu thức ăn. Khi cạn kho, thử tạm dừng thưởng tăng trưởng. Hiển thị lượng tiêu thụ, thời gian còn đủ và chế độ chăm riêng hoặc hàng loạt.~~ **Đã thay:** không có đói, cún không yếu đi.
 - Công trình ở vị trí cố định. Đất mở nguồn nguyên liệu, công trình, giống chó và cơ hội rớt trang bị. Thử hiển thị trước và sau khi chiếm. Cần phân biệt mở một món mới với tăng xác suất của món đã có.
-- Câu 31 chọn cả C và D. Tạm hiểu chỉ sự kiện đặc biệt mới có thể đánh đất khi offline. Đề xuất báo trước, bảo vệ sân nhà và cho cơ hội tái chiếm. Thử hai hậu quả là mất đất thật hoặc ngưng sản lượng tới khi phản công. Chưa chọn thay người chơi.
+- ~~Câu 31 chọn cả C và D. Tạm hiểu chỉ sự kiện đặc biệt mới có thể đánh đất khi offline. Đề xuất báo trước, bảo vệ sân nhà và cho cơ hội tái chiếm. Thử hai hậu quả là mất đất thật hoặc ngưng sản lượng tới khi phản công. Chưa chọn thay người chơi.~~ **Đã thay:** đất bị đánh khi vắng nhà thành trận thưởng tự chọn, không mất đất.
 - Khi trở lại, hiển thị một bảng thu chi gồm thời gian vắng, lượng ăn, sản lượng, biến động đất và lý do. Kiểm thử mở lại hai lần, chỉnh lùi giờ máy, cạn kho, đội canh trùng đội xuất trận. Không cộng trùng thu nhập hoặc trừ trùng khẩu phần.
 
 ## 6. Roadmap và điều kiện kiểm chứng
+
+**Đã thay** thứ tự P0–P11 bằng Bước 0–7 ở đầu tài liệu. Bảng dưới giữ để tra cứu lịch sử và ý tưởng.
 
 | Phase | Phạm vi đề xuất | Kết quả cần thấy |
 |---|---|---|
@@ -177,7 +218,7 @@ Các con số MVP là ngân sách nội dung thử nghiệm, chưa phải cam k�
 ## 7. Công nghệ đề xuất
 
 - **Thiết kế** — Aseprite cho sprite, HTML/CSS/JS cho prototype cảm ứng. Figma hoặc Stitch tùy nhu cầu. Duyệt hình trong đúng kích thước chiến trường.
-- **Game** — Godot 4.x và GDScript có kiểu. Thử renderer Compatibility sớm trên Windows, Linux, web và thiết bị di động. Tách nền pixel khỏi UI để chữ và vùng chạm không bị bó theo lưới pixel.
+- **Game** — Godot 4.8 (đã chốt) và GDScript có kiểu. Thử renderer Compatibility sớm trên Windows, Linux, web và thiết bị di động. Tách nền pixel khỏi UI để chữ và vùng chạm không bị bó theo lưới pixel.
 - **Mô phỏng** — Tách trạng thái ô, luật, AI và đồng hồ khỏi hiển thị. Lưu phiên bản luật, đội hình, chỉ số tại thời điểm vào trận, hạt giống ngẫu nhiên và lệnh theo nhịp mô phỏng. So kết quả phát lại giữa các bản build trước khi thử xác thực qua máy chủ.
 - **Dữ liệu** — Tách giống, cá thể, ngoại hình, trang bị, kỹ năng, stage và bảng thưởng. Bản lưu có phiên bản. Dùng thời gian máy cục bộ cho thử nghiệm. Khi có phần thưởng cạnh tranh, chuyển quyền quyết định thời gian, kết quả và phát thưởng sang máy chủ.
 - **Phân phối** — Mobile là chuẩn UX. Windows và Linux là nơi thử đầu tiên. Web dùng để chia sẻ nhanh. Chưa chốt thứ tự ra mắt Android, iOS và PC. Kiểm tra hiệu năng trên máy thật trước khi vẽ hàng loạt.
@@ -188,8 +229,8 @@ Các lựa chọn dưới đây chưa được duyệt. Mã câu nối tiếp b�
 
 | Câu | Quyết định | Phương án thử trước |
 |---|---|---|
-| 50 | Chó nghỉ trong kho có tiêu thụ thức ăn không? | Chỉ đội hoạt động và chó canh ăn |
-| 51 | Bị đánh khi vắng mặt sẽ mất đất, sản lượng hay tài nguyên? | Tạm khóa sản lượng đến khi phản công |
+| 50 | ~~Chó nghỉ trong kho có tiêu thụ thức ăn không?~~ | **Đã thay:** không có khẩu phần |
+| 51 | ~~Bị đánh khi vắng mặt sẽ mất đất, sản lượng hay tài nguyên?~~ | **Đã chốt:** không mất gì, thành trận thưởng tự chọn |
 | 52 | Điều khiển khi PvP | Không áp dụng cho hướng PvE hiện tại; chưa chốt hướng online thay thế |
 | 53 | Giữ lưới nhìn từ trên với sprite thẳng hoặc nghiêng 3/4, hay thử cả bàn isometric? | Thử góc nghiêng 3/4 để nhìn rõ mặt và thân |
 | 54 | Vào game sẽ thấy sân nhà, menu, bản đồ hay đội hình? | Mở thẳng sân nhà có HUD |
@@ -198,4 +239,4 @@ Các lựa chọn dưới đây chưa được duyệt. Mã câu nối tiếp b�
 
 - **P0-F01 → F02** — Duyệt phong cách và góc nhìn (53) trước khi nhân rộng các dáng chó.
 - **P0A.5, P0-F04 và F12** — Thử điểm vào game (54) ngay ở P0A.5, thử khả năng đọc lượt ATB và đổi tốc độ ở F04 rồi kiểm tra lại cả hai ở F12. Kiểm tra lại nhịp bằng trận thật ở P2.
-- **P3, P5, P6** — Lần lượt chốt khẩu phần (50), hậu quả khi mất đất (51) và phạm vi hạ tầng online; câu PvP (52) không còn là gate của hướng PvE.
+- **P3, P5, P6** — Khẩu phần (50) và mất đất (51) đã chốt ở trên. Còn phạm vi hạ tầng online; câu PvP (52) không còn là gate của hướng PvE.
