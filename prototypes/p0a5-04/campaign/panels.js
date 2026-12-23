@@ -148,7 +148,7 @@ const CampaignUI=(()=>{
   // breed, translated name, portrait or position in the formation.
   function wornForActors(s=read()){
     if(!state.firstBattleClaimed||!s)return {};
-    return Object.fromEntries(['vang','milo','collie','golden'].filter(id=>s.owned.includes(id)).map(id=>[id,wornBy(s,id).map(g=>g.id)]));
+    return Object.fromEntries(Object.keys(numId).filter(id=>s.owned.includes(id)).map(id=>[id,wornBy(s,id).map(g=>g.id)]));
   }
   function profileData(n){
     if(!state.firstBattleClaimed)return null;

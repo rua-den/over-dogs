@@ -300,7 +300,9 @@
       // Stage previews and borrowed/neighbour dogs do not pass an owner.
       const owner=type==='vang'?'vang':type==='milo'?'milo':
         type==='pack:4'&&el.dataset.a==='dog:5'?'collie':
-        type==='pack:1'&&el.dataset.a==='dog:10'?'golden':null;
+        type==='pack:1'&&el.dataset.a==='dog:10'?'golden':
+        type==='dachshund'&&el.dataset.a==='dog:13'?'dachshund':
+        type==='pug'&&el.dataset.a==='dog:14'?'pug':null;
       const worn=owner==='vang'?(wornByOwner.vang??vangWorn):owner?wornByOwner[owner]:[];
       if(idles&&Object.hasOwn(idleDogs,type))p.showIdle=idles.actor(icon,i,idleDogs[type],'down',worn,owner);
       if(clip){
