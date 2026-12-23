@@ -61,34 +61,26 @@
   let yard=null,cover=null,raf=0,last=0,ballTimer=0;
 
   const vangClip=window.ODVangRun;
-  let vangSheet;
-  function loadVangSheet(){
-    if(!vangClip)return null;
-    if(!vangSheet){
+  const sheets=new Map(), authored=window.ODYardRunCatalog||{};
+  function loadRunSheet(clip){
+    if(!clip)return null;
+    if(!sheets.has(clip)){
       const image=new Image();
-      vangSheet=new Promise(resolve=>{
-        image.onload=()=>resolve([image.naturalWidth,image.naturalHeight].every((x,i)=>x===vangClip.sheet[i])?image:null);
-        image.onerror=()=>resolve(null);
-        image.src=new URL(vangClip.file,src).href;
+      const job=new Promise(resolve=>{
+        image.onload=()=>resolve(image.naturalWidth===clip.sheet[0]&&image.naturalHeight===clip.sheet[1]?image:null);
+        image.onerror=()=>resolve(null);image.src=new URL(clip.file,src).href;
       });
-      vangSheet.then(image=>{if(!image)vangSheet=null});
+      sheets.set(clip,job);job.then(image=>{if(!image)sheets.delete(clip)});
     }
-    return vangSheet;
+    return sheets.get(clip);
   }
-  function attachVangRun(p,image){
-    const canvas=document.createElement('canvas');
-    canvas.width=canvas.height=vangClip.cell;
-    canvas.className='od-vang-run';
-    canvas.setAttribute('aria-hidden','true');
-    canvas.hidden=true;
-    canvas.style.transformOrigin=vangClip.pivot.map(x=>(100*x/vangClip.cell)+'%').join(' ');
-    const ctx=canvas.getContext('2d');
-    if(!ctx)return;
-    ctx.imageSmoothingEnabled=false;
-    p.vangRun={canvas,ctx,image,clock:0,row:-1,frame:-1,
-      totals:vangClip.rows.map(row=>row.reduce((sum,f)=>sum+f.ms,0))};
-    p.icon.append(canvas);
-    p.el.dataset.vangRun='ready';
+  function attachRun(p,image,clip,id){
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=clip.cell;
+    canvas.className='od-vang-run';canvas.hidden=true;canvas.dataset.runId=id;canvas.setAttribute('aria-hidden','true');
+    canvas.style.transformOrigin=clip.pivot.map(x=>(100*x/clip.cell)+'%').join(' ');
+    const ctx=canvas.getContext('2d');if(!ctx)return;ctx.imageSmoothingEnabled=false;
+    p.vangRun={canvas,ctx,image,clip,clock:0,row:-1,frame:-1,totals:clip.rows.map(row=>row.reduce((sum,f)=>sum+f.ms,0))};
+    p.icon.append(canvas);p.el.dataset.authoredRun=id;if(p.ballOnly)p.el.dataset.vangRun='ready';
   }
   function aim(p){
     p.chasing=false;p.speed=0;
@@ -112,7 +104,7 @@
     const lead=s.ball?.roll?sampleRoll(s.ball.roll,s.ball.age+.16):null;
     for(const p of ps){
       p.running=false;
-      if(!(p.clip||p.vangRun&&p.chasing&&lead)||held(p)){p.speed=0;continue}
+      if(!(p.clip||p.vangRun&&(!p.ballOnly||p.chasing&&lead))||held(p)){p.speed=0;continue}
       if(p.wait>0){p.wait-=dt;continue}
       if(p.chasing&&lead){
         p.tx=clamp(lead.x+flank[p.slot],13,87);
@@ -168,16 +160,16 @@
   function drawVang(p){
     const run=p.vangRun;
     if(!run)return false;
-    const active=Boolean(p.running&&p.chasing&&!pref.matches);
+    const active=Boolean(p.running&&(!p.ballOnly||p.chasing)&&!pref.matches);
     if(active){
-      const row=vangClip.rows[p.dir];
+      const row=run.clip.rows[p.dir];
       let elapsed=run.clock,frame=0;
       while(frame<row.length-1&&elapsed>=row[frame].ms){elapsed-=row[frame].ms;frame++}
       if(run.row!==p.dir||run.frame!==frame){
-        const {cell}=vangClip;
+        const {cell}=run.clip;
         run.ctx.clearRect(0,0,cell,cell);
         run.ctx.drawImage(run.image,...row[frame].rect,0,0,cell,cell);
-        run.canvas.dataset.facing=vangClip.directions[p.dir];
+        run.canvas.dataset.facing=run.clip.directions[p.dir];
         run.canvas.dataset.frame=String(frame);
         run.row=p.dir;run.frame=frame;
       }
@@ -209,7 +201,7 @@
     }
   }
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
-  function schedule(){if(yard&&(yard.demo||yard.ball?.roll||yard.ps.some(p=>p.clip))&&!yard.paused&&!pref.matches&&!document.hidden&&!raf)raf=requestAnimationFrame(advance)}
+  function schedule(){if(yard&&(yard.demo||yard.ball?.roll||yard.ps.some(p=>p.clip||p.vangRun&&!p.ballOnly))&&!yard.paused&&!pref.matches&&!document.hidden&&!raf)raf=requestAnimationFrame(advance)}
   function advance(ts){
     raf=0;
     if(!yard||yard.paused||!yard.zone.isConnected||document.hidden||pref.matches)return;
@@ -287,10 +279,15 @@
     const mounted=yard, puppy=ps.find(p=>p.ballOnly);
     // Warm the reviewed sheet during the first yard, with no pre-meal Run actor.
     if(puppy){
-      const pending=loadVangSheet();
+      const pending=loadRunSheet(vangClip);
       if(allowVangRun)pending?.then(image=>{
-        if(image&&yard===mounted&&zone.isConnected)attachVangRun(puppy,image);
+        if(image&&yard===mounted&&zone.isConnected)attachRun(puppy,image,vangClip,'vang-battle');
       });
+    }
+    if(!demo)for(const p of ps){
+      const id=idleDogs[p.el.dataset.kind], clip=authored[id];
+      if(!clip||p.clip||p.ballOnly)continue;
+      loadRunSheet(clip)?.then(image=>{if(image&&yard===mounted&&zone.isConnected){attachRun(p,image,clip,id);schedule()}});
     }
     const resize=()=>{if(yard?.zone===zone&&!demo&&zone.clientWidth)yard.ratio=clamp(zone.clientHeight/zone.clientWidth,.6,3)};
     if(!demo){

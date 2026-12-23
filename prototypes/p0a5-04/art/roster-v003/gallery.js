@@ -26,7 +26,12 @@
         direction,index,rect:[index*cell,row*cell,cell,cell],pivot,ms:delay
       })))
     };
-    available.set(dog.id,[current,...dog.clips.filter(c=>c!==prior)]);
+    const authored=dog.id==='vang-puppy'?window.ODVangRun:window.ODYardRunCatalog?.[dog.id];
+    const run=authored?{id:'yard-run-authored',label:'Run · Chạy 4 hướng',action:'run',scope:'yard-run-authored',
+      asset:{file:new URL(authored.file,root).href},framesPerDirection:authored.rows[0].length,loop:true,
+      frames:authored.rows.flatMap((row,r)=>row.map((f,i)=>({direction:authored.directions[r],index:i,rect:f.rect,pivot:authored.pivot,ms:f.ms})))
+    }:null;
+    available.set(dog.id,[current,...(run?[run]:[]),...dog.clips.filter(c=>c!==prior)]);
   }
   const clipsFor=d=>available.get(d.id)||d.clips;
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,7 +58,7 @@
     ctx.drawImage(image,x,y,w,h,0,0,w,h);
   }
   function badgeText(d){
-    if(available.has(d.id))return d.clips.some(c=>c.action==='run')?'Idle + chạy':'Idle · 4 hướng';
+    if(available.has(d.id))return clipsFor(d).some(c=>c.action==='run')?'Idle + chạy':'Idle · 4 hướng';
     if(d.clips.some(c=>c.action==='run'))return 'Có clip chạy';
     if(d.clips.some(c=>c.action==='idle'))return 'Đứng 2 khung';
     if(d.clips.some(c=>c.action==='stand'))return '4 dáng tĩnh';
@@ -94,6 +99,10 @@
   function updateOrigin(){
     const p=selectedClip?.asset.source||chosen.portrait?.source;
     const scope=selectedClip?.scope;
+    if(scope==='yard-run-authored'){
+      $('provenance').textContent='Cùng khung, nhịp và neo chân với bản nhập Godot. Chưa phải duyệt mỹ thuật cuối.';
+      $('source').hidden=false;$('source').href=selectedClip.asset.file;$('source').textContent='Mở atlas Run';return;
+    }
     if(scope==='battle-idle'){
       $('provenance').textContent='Idle của prototype, xem đúng atlas và thời lượng từng khung. Chưa phải duyệt animation cho bản sản xuất.';
       $('source').hidden=false;$('source').href=selectedClip.asset.file;
