@@ -1,0 +1,446 @@
+{
+  "checks": {
+    "fresh": {
+      "tutorialOriginalVang": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "right",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "tutorialMiloCount": 0,
+      "recruitedMilo": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "afterRealPrologue": true
+    },
+    "320": {
+      "yardBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "juvenileBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "yardWorn": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest soft-paws cloth-band red-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "vangUnaffected": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "yardReload": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest soft-paws cloth-band red-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "unmodifiedRun": {
+        "hiddenIdle": true,
+        "legacySource": "../p0a5-03/milo256.png",
+        "atlas": "milo",
+        "decodedStockAtlas": {
+          "width": 1024,
+          "height": 1024,
+          "hash": "0485a75ec89f9b274027748977eba94068c8a341535cb72060cc8196f43a71b8"
+        }
+      },
+      "sameGearAfterRun": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest soft-paws cloth-band red-collar",
+        "face": "right",
+        "frame": 0,
+        "width": 256,
+        "scale": "1"
+      },
+      "battleSetupWorn": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest soft-paws cloth-band red-collar",
+        "face": "right",
+        "frame": 0,
+        "width": 256,
+        "scale": "1"
+      },
+      "battleVangBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "right",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "battleFightWorn": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest soft-paws cloth-band red-collar",
+        "face": "right",
+        "frame": 0,
+        "width": 256,
+        "scale": "1"
+      },
+      "afterInterruptedBattle": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest soft-paws cloth-band red-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "miloTailoredAfterTransfer": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest soft-paws cloth-band",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "vangRealTransfer": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "red-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "removedBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "sameTicksVangE2E": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "red-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      }
+    },
+    "390": {
+      "yardBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "juvenileBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "yardWorn": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest leather-paws blue-band reed-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "vangUnaffected": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "yardReload": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest leather-paws blue-band reed-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "unmodifiedRun": {
+        "hiddenIdle": true,
+        "legacySource": "../p0a5-03/milo256.png",
+        "atlas": "milo",
+        "decodedStockAtlas": {
+          "width": 1024,
+          "height": 1024,
+          "hash": "0485a75ec89f9b274027748977eba94068c8a341535cb72060cc8196f43a71b8"
+        }
+      },
+      "sameGearAfterRun": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest leather-paws blue-band reed-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "battleSetupWorn": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest leather-paws blue-band reed-collar",
+        "face": "right",
+        "frame": 0,
+        "width": 256,
+        "scale": "1"
+      },
+      "battleVangBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "right",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "battleFightWorn": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest leather-paws blue-band reed-collar",
+        "face": "right",
+        "frame": 0,
+        "width": 256,
+        "scale": "1"
+      },
+      "afterInterruptedBattle": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest leather-paws blue-band reed-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "miloTailoredAfterTransfer": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest leather-paws blue-band",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "vangRealTransfer": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "reed-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "removedBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "sameTicksVangE2E": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "reed-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      }
+    },
+    "1280": {
+      "yardBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "juvenileBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "yardWorn": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest runner-paws guard-band tin-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "vangUnaffected": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "yardReload": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest runner-paws guard-band tin-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "unmodifiedRun": {
+        "hiddenIdle": true,
+        "legacySource": "../p0a5-03/milo256.png",
+        "atlas": "milo",
+        "decodedStockAtlas": {
+          "width": 1024,
+          "height": 1024,
+          "hash": "0485a75ec89f9b274027748977eba94068c8a341535cb72060cc8196f43a71b8"
+        }
+      },
+      "sameGearAfterRun": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest runner-paws guard-band tin-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "battleSetupWorn": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest runner-paws guard-band tin-collar",
+        "face": "right",
+        "frame": 0,
+        "width": 256,
+        "scale": "1"
+      },
+      "battleVangBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "right",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "battleFightWorn": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest runner-paws guard-band tin-collar",
+        "face": "right",
+        "frame": 0,
+        "width": 256,
+        "scale": "1"
+      },
+      "afterInterruptedBattle": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest runner-paws guard-band tin-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "miloTailoredAfterTransfer": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "field-vest runner-paws guard-band",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "vangRealTransfer": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "tin-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "removedBare": {
+        "matches": true,
+        "sameAsBare": true,
+        "items": "",
+        "face": "down",
+        "frame": 0,
+        "width": 256,
+        "scale": "0.82"
+      },
+      "sameTicksVangE2E": {
+        "matches": true,
+        "sameAsBare": false,
+        "items": "tin-collar",
+        "face": "down",
+        "frame": 0,
+        "width": 128,
+        "scale": "1"
+      },
+      "genericCardigan": {
+        "identity": "cardigan",
+        "visible": true,
+        "fitted": ""
+      }
+    }
+  },
+  "errors": []
+}

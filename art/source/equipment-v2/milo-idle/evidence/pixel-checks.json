@@ -1,0 +1,536 @@
+{
+  "baseSHA256": "3cde1b5cee9eacb7e53a74ae522d117c52a6f1777fd43e4c23d478d69106934d",
+  "at44UsesDownScale": 0.82,
+  "countLayers": 80,
+  "countKits": 8,
+  "perFrame": {
+    "down:0": {
+      "red-collar": {
+        "pixelChanges256": 1164,
+        "pixelChanges44": 23,
+        "opaquePx": 1079,
+        "furPixelsWithinProtectUnchanged": 39429
+      },
+      "reed-collar": {
+        "pixelChanges256": 1068,
+        "pixelChanges44": 20,
+        "opaquePx": 981,
+        "furPixelsWithinProtectUnchanged": 39429
+      },
+      "tin-collar": {
+        "pixelChanges256": 1099,
+        "pixelChanges44": 20,
+        "opaquePx": 1018,
+        "furPixelsWithinProtectUnchanged": 39429
+      },
+      "cloth-band": {
+        "pixelChanges256": 1648,
+        "pixelChanges44": 35,
+        "opaquePx": 1574,
+        "furPixelsWithinProtectUnchanged": 39429
+      },
+      "blue-band": {
+        "pixelChanges256": 1659,
+        "pixelChanges44": 34,
+        "opaquePx": 1574,
+        "furPixelsWithinProtectUnchanged": 39429
+      },
+      "guard-band": {
+        "pixelChanges256": 1588,
+        "pixelChanges44": 32,
+        "opaquePx": 1574,
+        "furPixelsWithinProtectUnchanged": 39429
+      },
+      "soft-paws": {
+        "pixelChanges256": 1475,
+        "pixelChanges44": 22,
+        "opaquePx": 1440,
+        "furPixelsWithinProtectUnchanged": 39429
+      },
+      "leather-paws": {
+        "pixelChanges256": 1443,
+        "pixelChanges44": 20,
+        "opaquePx": 1440,
+        "furPixelsWithinProtectUnchanged": 39429
+      },
+      "runner-paws": {
+        "pixelChanges256": 1510,
+        "pixelChanges44": 24,
+        "opaquePx": 1440,
+        "furPixelsWithinProtectUnchanged": 39429
+      },
+      "field-vest": {
+        "pixelChanges256": 3470,
+        "pixelChanges44": 70,
+        "opaquePx": 3331,
+        "furPixelsWithinProtectUnchanged": 39429
+      },
+      "kit": {
+        "pixelChanges256": 6031,
+        "pixelChanges44": 115
+      }
+    },
+    "down:1": {
+      "red-collar": {
+        "pixelChanges256": 1133,
+        "pixelChanges44": 25,
+        "opaquePx": 1045,
+        "furPixelsWithinProtectUnchanged": 39615
+      },
+      "reed-collar": {
+        "pixelChanges256": 1037,
+        "pixelChanges44": 21,
+        "opaquePx": 947,
+        "furPixelsWithinProtectUnchanged": 39615
+      },
+      "tin-collar": {
+        "pixelChanges256": 1067,
+        "pixelChanges44": 23,
+        "opaquePx": 984,
+        "furPixelsWithinProtectUnchanged": 39615
+      },
+      "cloth-band": {
+        "pixelChanges256": 1644,
+        "pixelChanges44": 32,
+        "opaquePx": 1574,
+        "furPixelsWithinProtectUnchanged": 39615
+      },
+      "blue-band": {
+        "pixelChanges256": 1657,
+        "pixelChanges44": 33,
+        "opaquePx": 1574,
+        "furPixelsWithinProtectUnchanged": 39615
+      },
+      "guard-band": {
+        "pixelChanges256": 1553,
+        "pixelChanges44": 28,
+        "opaquePx": 1574,
+        "furPixelsWithinProtectUnchanged": 39615
+      },
+      "soft-paws": {
+        "pixelChanges256": 1402,
+        "pixelChanges44": 26,
+        "opaquePx": 1335,
+        "furPixelsWithinProtectUnchanged": 39615
+      },
+      "leather-paws": {
+        "pixelChanges256": 1386,
+        "pixelChanges44": 26,
+        "opaquePx": 1335,
+        "furPixelsWithinProtectUnchanged": 39615
+      },
+      "runner-paws": {
+        "pixelChanges256": 1415,
+        "pixelChanges44": 26,
+        "opaquePx": 1335,
+        "furPixelsWithinProtectUnchanged": 39615
+      },
+      "field-vest": {
+        "pixelChanges256": 3484,
+        "pixelChanges44": 69,
+        "opaquePx": 3329,
+        "furPixelsWithinProtectUnchanged": 39615
+      },
+      "kit": {
+        "pixelChanges256": 5957,
+        "pixelChanges44": 119
+      }
+    },
+    "left:0": {
+      "red-collar": {
+        "pixelChanges256": 107,
+        "pixelChanges44": 3,
+        "opaquePx": 69,
+        "furPixelsWithinProtectUnchanged": 41072
+      },
+      "reed-collar": {
+        "pixelChanges256": 96,
+        "pixelChanges44": 4,
+        "opaquePx": 64,
+        "furPixelsWithinProtectUnchanged": 41072
+      },
+      "tin-collar": {
+        "pixelChanges256": 246,
+        "pixelChanges44": 7,
+        "opaquePx": 206,
+        "furPixelsWithinProtectUnchanged": 41072
+      },
+      "cloth-band": {
+        "pixelChanges256": 463,
+        "pixelChanges44": 15,
+        "opaquePx": 364,
+        "furPixelsWithinProtectUnchanged": 41072
+      },
+      "blue-band": {
+        "pixelChanges256": 491,
+        "pixelChanges44": 15,
+        "opaquePx": 360,
+        "furPixelsWithinProtectUnchanged": 41072
+      },
+      "guard-band": {
+        "pixelChanges256": 476,
+        "pixelChanges44": 15,
+        "opaquePx": 372,
+        "furPixelsWithinProtectUnchanged": 41072
+      },
+      "soft-paws": {
+        "pixelChanges256": 1384,
+        "pixelChanges44": 39,
+        "opaquePx": 1165,
+        "furPixelsWithinProtectUnchanged": 41072
+      },
+      "leather-paws": {
+        "pixelChanges256": 1483,
+        "pixelChanges44": 43,
+        "opaquePx": 1224,
+        "furPixelsWithinProtectUnchanged": 41072
+      },
+      "runner-paws": {
+        "pixelChanges256": 1430,
+        "pixelChanges44": 43,
+        "opaquePx": 1184,
+        "furPixelsWithinProtectUnchanged": 41072
+      },
+      "field-vest": {
+        "pixelChanges256": 2800,
+        "pixelChanges44": 72,
+        "opaquePx": 2644,
+        "furPixelsWithinProtectUnchanged": 41072
+      },
+      "kit": {
+        "pixelChanges256": 4777,
+        "pixelChanges44": 137
+      }
+    },
+    "left:1": {
+      "red-collar": {
+        "pixelChanges256": 183,
+        "pixelChanges44": 6,
+        "opaquePx": 127,
+        "furPixelsWithinProtectUnchanged": 41863
+      },
+      "reed-collar": {
+        "pixelChanges256": 177,
+        "pixelChanges44": 6,
+        "opaquePx": 101,
+        "furPixelsWithinProtectUnchanged": 41863
+      },
+      "tin-collar": {
+        "pixelChanges256": 332,
+        "pixelChanges44": 11,
+        "opaquePx": 293,
+        "furPixelsWithinProtectUnchanged": 41863
+      },
+      "cloth-band": {
+        "pixelChanges256": 555,
+        "pixelChanges44": 17,
+        "opaquePx": 416,
+        "furPixelsWithinProtectUnchanged": 41863
+      },
+      "blue-band": {
+        "pixelChanges256": 569,
+        "pixelChanges44": 19,
+        "opaquePx": 428,
+        "furPixelsWithinProtectUnchanged": 41863
+      },
+      "guard-band": {
+        "pixelChanges256": 569,
+        "pixelChanges44": 17,
+        "opaquePx": 444,
+        "furPixelsWithinProtectUnchanged": 41863
+      },
+      "soft-paws": {
+        "pixelChanges256": 1360,
+        "pixelChanges44": 41,
+        "opaquePx": 1168,
+        "furPixelsWithinProtectUnchanged": 41863
+      },
+      "leather-paws": {
+        "pixelChanges256": 1498,
+        "pixelChanges44": 44,
+        "opaquePx": 1260,
+        "furPixelsWithinProtectUnchanged": 41863
+      },
+      "runner-paws": {
+        "pixelChanges256": 1449,
+        "pixelChanges44": 42,
+        "opaquePx": 1225,
+        "furPixelsWithinProtectUnchanged": 41863
+      },
+      "field-vest": {
+        "pixelChanges256": 2762,
+        "pixelChanges44": 78,
+        "opaquePx": 2536,
+        "furPixelsWithinProtectUnchanged": 41863
+      },
+      "kit": {
+        "pixelChanges256": 4842,
+        "pixelChanges44": 145
+      }
+    },
+    "right:0": {
+      "red-collar": {
+        "pixelChanges256": 370,
+        "pixelChanges44": 9,
+        "opaquePx": 277,
+        "furPixelsWithinProtectUnchanged": 41160
+      },
+      "reed-collar": {
+        "pixelChanges256": 333,
+        "pixelChanges44": 9,
+        "opaquePx": 220,
+        "furPixelsWithinProtectUnchanged": 41160
+      },
+      "tin-collar": {
+        "pixelChanges256": 485,
+        "pixelChanges44": 12,
+        "opaquePx": 397,
+        "furPixelsWithinProtectUnchanged": 41160
+      },
+      "cloth-band": {
+        "pixelChanges256": 511,
+        "pixelChanges44": 15,
+        "opaquePx": 392,
+        "furPixelsWithinProtectUnchanged": 41160
+      },
+      "blue-band": {
+        "pixelChanges256": 538,
+        "pixelChanges44": 14,
+        "opaquePx": 392,
+        "furPixelsWithinProtectUnchanged": 41160
+      },
+      "guard-band": {
+        "pixelChanges256": 540,
+        "pixelChanges44": 15,
+        "opaquePx": 416,
+        "furPixelsWithinProtectUnchanged": 41160
+      },
+      "soft-paws": {
+        "pixelChanges256": 1478,
+        "pixelChanges44": 46,
+        "opaquePx": 1261,
+        "furPixelsWithinProtectUnchanged": 41160
+      },
+      "leather-paws": {
+        "pixelChanges256": 1543,
+        "pixelChanges44": 50,
+        "opaquePx": 1341,
+        "furPixelsWithinProtectUnchanged": 41160
+      },
+      "runner-paws": {
+        "pixelChanges256": 1499,
+        "pixelChanges44": 45,
+        "opaquePx": 1290,
+        "furPixelsWithinProtectUnchanged": 41160
+      },
+      "field-vest": {
+        "pixelChanges256": 2867,
+        "pixelChanges44": 85,
+        "opaquePx": 2576,
+        "furPixelsWithinProtectUnchanged": 41160
+      },
+      "kit": {
+        "pixelChanges256": 5235,
+        "pixelChanges44": 156
+      }
+    },
+    "right:1": {
+      "red-collar": {
+        "pixelChanges256": 449,
+        "pixelChanges44": 12,
+        "opaquePx": 353,
+        "furPixelsWithinProtectUnchanged": 41609
+      },
+      "reed-collar": {
+        "pixelChanges256": 392,
+        "pixelChanges44": 11,
+        "opaquePx": 277,
+        "furPixelsWithinProtectUnchanged": 41609
+      },
+      "tin-collar": {
+        "pixelChanges256": 550,
+        "pixelChanges44": 17,
+        "opaquePx": 468,
+        "furPixelsWithinProtectUnchanged": 41609
+      },
+      "cloth-band": {
+        "pixelChanges256": 561,
+        "pixelChanges44": 18,
+        "opaquePx": 420,
+        "furPixelsWithinProtectUnchanged": 41609
+      },
+      "blue-band": {
+        "pixelChanges256": 593,
+        "pixelChanges44": 16,
+        "opaquePx": 416,
+        "furPixelsWithinProtectUnchanged": 41609
+      },
+      "guard-band": {
+        "pixelChanges256": 572,
+        "pixelChanges44": 13,
+        "opaquePx": 448,
+        "furPixelsWithinProtectUnchanged": 41609
+      },
+      "soft-paws": {
+        "pixelChanges256": 1455,
+        "pixelChanges44": 42,
+        "opaquePx": 1248,
+        "furPixelsWithinProtectUnchanged": 41609
+      },
+      "leather-paws": {
+        "pixelChanges256": 1546,
+        "pixelChanges44": 45,
+        "opaquePx": 1328,
+        "furPixelsWithinProtectUnchanged": 41609
+      },
+      "runner-paws": {
+        "pixelChanges256": 1513,
+        "pixelChanges44": 45,
+        "opaquePx": 1280,
+        "furPixelsWithinProtectUnchanged": 41609
+      },
+      "field-vest": {
+        "pixelChanges256": 2781,
+        "pixelChanges44": 75,
+        "opaquePx": 2548,
+        "furPixelsWithinProtectUnchanged": 41609
+      },
+      "kit": {
+        "pixelChanges256": 5291,
+        "pixelChanges44": 152
+      }
+    },
+    "up:0": {
+      "red-collar": {
+        "pixelChanges256": 793,
+        "pixelChanges44": 23,
+        "opaquePx": 749,
+        "furPixelsWithinProtectUnchanged": 28678
+      },
+      "reed-collar": {
+        "pixelChanges256": 802,
+        "pixelChanges44": 23,
+        "opaquePx": 749,
+        "furPixelsWithinProtectUnchanged": 28678
+      },
+      "tin-collar": {
+        "pixelChanges256": 818,
+        "pixelChanges44": 25,
+        "opaquePx": 749,
+        "furPixelsWithinProtectUnchanged": 28678
+      },
+      "cloth-band": {
+        "pixelChanges256": 1417,
+        "pixelChanges44": 40,
+        "opaquePx": 1339,
+        "furPixelsWithinProtectUnchanged": 28678
+      },
+      "blue-band": {
+        "pixelChanges256": 1459,
+        "pixelChanges44": 42,
+        "opaquePx": 1339,
+        "furPixelsWithinProtectUnchanged": 28678
+      },
+      "guard-band": {
+        "pixelChanges256": 1216,
+        "pixelChanges44": 29,
+        "opaquePx": 1339,
+        "furPixelsWithinProtectUnchanged": 28678
+      },
+      "soft-paws": {
+        "pixelChanges256": 1170,
+        "pixelChanges44": 34,
+        "opaquePx": 1099,
+        "furPixelsWithinProtectUnchanged": 28678
+      },
+      "leather-paws": {
+        "pixelChanges256": 1168,
+        "pixelChanges44": 33,
+        "opaquePx": 1099,
+        "furPixelsWithinProtectUnchanged": 28678
+      },
+      "runner-paws": {
+        "pixelChanges256": 1175,
+        "pixelChanges44": 34,
+        "opaquePx": 1099,
+        "furPixelsWithinProtectUnchanged": 28678
+      },
+      "field-vest": {
+        "pixelChanges256": 4063,
+        "pixelChanges44": 118,
+        "opaquePx": 3954,
+        "furPixelsWithinProtectUnchanged": 28678
+      },
+      "kit": {
+        "pixelChanges256": 6664,
+        "pixelChanges44": 198
+      }
+    },
+    "up:1": {
+      "red-collar": {
+        "pixelChanges256": 847,
+        "pixelChanges44": 23,
+        "opaquePx": 789,
+        "furPixelsWithinProtectUnchanged": 28694
+      },
+      "reed-collar": {
+        "pixelChanges256": 854,
+        "pixelChanges44": 24,
+        "opaquePx": 789,
+        "furPixelsWithinProtectUnchanged": 28694
+      },
+      "tin-collar": {
+        "pixelChanges256": 871,
+        "pixelChanges44": 24,
+        "opaquePx": 789,
+        "furPixelsWithinProtectUnchanged": 28694
+      },
+      "cloth-band": {
+        "pixelChanges256": 1393,
+        "pixelChanges44": 37,
+        "opaquePx": 1339,
+        "furPixelsWithinProtectUnchanged": 28694
+      },
+      "blue-band": {
+        "pixelChanges256": 1456,
+        "pixelChanges44": 42,
+        "opaquePx": 1339,
+        "furPixelsWithinProtectUnchanged": 28694
+      },
+      "guard-band": {
+        "pixelChanges256": 1281,
+        "pixelChanges44": 36,
+        "opaquePx": 1339,
+        "furPixelsWithinProtectUnchanged": 28694
+      },
+      "soft-paws": {
+        "pixelChanges256": 1166,
+        "pixelChanges44": 33,
+        "opaquePx": 1100,
+        "furPixelsWithinProtectUnchanged": 28694
+      },
+      "leather-paws": {
+        "pixelChanges256": 1161,
+        "pixelChanges44": 33,
+        "opaquePx": 1100,
+        "furPixelsWithinProtectUnchanged": 28694
+      },
+      "runner-paws": {
+        "pixelChanges256": 1175,
+        "pixelChanges44": 34,
+        "opaquePx": 1100,
+        "furPixelsWithinProtectUnchanged": 28694
+      },
+      "field-vest": {
+        "pixelChanges256": 4266,
+        "pixelChanges44": 122,
+        "opaquePx": 4149,
+        "furPixelsWithinProtectUnchanged": 28694
+      },
+      "kit": {
+        "pixelChanges256": 6917,
+        "pixelChanges44": 200
+      }
+    }
+  }
+}

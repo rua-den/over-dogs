@@ -7,16 +7,21 @@
   const sheets = new Map();
   const aliases = {vang:'vang-battle',collie:'border-collie',husky:'siberian-husky',golden:'golden-retriever',pembroke:'pembroke-corgi'};
 
-  // Only this exact ontogenetic/pose identity has audited transparent layers.
-  // Old and unrelated dogs, foes, running actors and not-yet-loaded files retain
-  // their unmodified authored sprites. Match slot order of the equipment portrait.
+  // Exact identity and Idle grid; these are not breed-wide skins. An unfamiliar
+  // source clip, opposing unit or moving yard actor keeps its original pixels.
+  const fittedIdles=new Map([
+    ['vang-battle',{file:'art/battle-idle-v1/vang-battle.png',cell:128,folder:'gear-vang-idle-v1'}],
+    ['milo',{file:'art/roster-v003/atlas/milo/idle.png',cell:256,folder:'gear-milo-idle-v1'}]
+  ]);
   const wornSlots=[
     ['field-vest'],['soft-paws','leather-paws','runner-paws'],
     ['cloth-band','blue-band','guard-band'],['red-collar','reed-collar','tin-collar']
   ];
-  function registered(identity, foe, items) {
-    if(foe||identity!=='vang-battle'||!Array.isArray(items)) return [];
-    return wornSlots.map(slot=>slot.find(id=>items.includes(id))).filter(Boolean);
+  function registered(identity, foe, clip, items) {
+    const fit=fittedIdles.get(identity);
+    if(foe||!fit||clip.file!==fit.file||clip.cell!==fit.cell||clip.ms.length!==2||!Array.isArray(items))return [];
+    return wornSlots.map(slot=>slot.find(id=>items.includes(id))).filter(Boolean)
+      .map(id=>[id,'art/'+fit.folder+'/'+id+'.png']);
   }
   function sheet(clip) {
     if (!sheets.has(clip.file)) {
@@ -113,9 +118,9 @@
       ctx.imageSmoothingEnabled=false;canvas.dataset.identity=identity;canvas.dataset.faction=u.foe?'foe':'ally';
       canvas.style.transformOrigin=clip.pivot.map(x=>(x*100/clip.cell)+'%').join(' ');
       entries.set(u.id,v);token.append(canvas);
-      for(const id of registered(identity,u.foe,wornIds)){
+      for(const [id,file] of registered(identity,u.foe,clip,wornIds)){
         v.gear.set(id,null); // stable painter order, independent of download order.
-        sheet({file:'art/gear-vang-idle-v1/'+id+'.png',cell:clip.cell,ms:clip.ms}).then(layer=>{
+        sheet({file,cell:clip.cell,ms:clip.ms}).then(layer=>{
           if(ended||entries.get(u.id)!==v)return;
           v.gear.set(id,layer);v.frame=-1;update(); // also paint a stationary/reduced-motion actor.
         }).catch(()=>{}); // a missing garment never hides the dog.
