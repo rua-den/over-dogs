@@ -225,7 +225,8 @@
         if(u.hp<=0) continue;
         const token=renderToken(u,setupMode,m.logs.at(-1),selected,imageBase);
         token.style.gridArea=(PY(u.pos)+1)+' / '+(PX(u.pos)+1);
-        const worn=u.foe?[]:u.rosterId==='vang'?(options.wornByOwner?.vang??options.vangWorn):u.rosterId==='milo'?options.wornByOwner?.milo:[];
+        const worn=u.foe?[]:u.rosterId==='vang'?(options.wornByOwner?.vang??options.vangWorn):
+          Object.hasOwn(options.wornByOwner??{},u.rosterId)?options.wornByOwner[u.rosterId]:[];
         tokenRefs.set(u.id,token);mat.append(token);idle?.add(token,u,false,worn);
       }
       return el('div',{class:'od-b-scene'},[mat]);
