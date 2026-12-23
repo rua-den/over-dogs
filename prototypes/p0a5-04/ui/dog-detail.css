@@ -29,3 +29,20 @@
 .od-detail .od-detail-fit-sticky{position:sticky;top:0;z-index:3;margin:0 0 2px}
 .od-detail-fit-sticky .od-detail-stage{height:clamp(82px,25cqw,142px)}
 .od-detail .od-detail-drawing .pup{width:100%;align-self:stretch}
+/* Native transparent layers exactly register to the dog, rather than an abstract badge. */
+.od-fitted-tile{position:absolute;inset:0;background-size:500% 200%;background-repeat:no-repeat;image-rendering:pixelated}
+.od-worn-kit{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:3px;gap:4px;background:#d7dcbc;color:#284635;border:1px solid #a7aa80;border-top:0;border-radius:0 0 9px 9px}
+.od-worn-kit li{display:flex;gap:3px;align-items:center;justify-content:center;line-height:1.1;min-height:25px;min-width:0;font-size:10px;font-weight:650}
+.od-worn-kit img{width:22px;height:22px;object-fit:contain;image-rendering:pixelated}
+.od-worn-kit i{width:11px;height:11px;border:1px dashed #879779;border-radius:3px}
+.od-worn-kit .has-gear{border-radius:4px;background:#f4edcf}
+.od-detail-fit-sticky:has(.od-worn-kit) .od-detail-hero{border-radius:11px 11px 0 0}
+.od-detail-stage::before{content:none}
+.od-detail-fit-sticky .od-detail-stage{height:clamp(99px,31cqw,160px)}
+.od-detail-fit-sticky:has(.od-kit-zoom[open]) .od-detail-stage{height:clamp(140px,min(58cqw,30vh),244px)}
+.od-kit-zoom{position:absolute;right:5px;top:3px;z-index:1}
+.od-kit-zoom summary{list-style:none;display:grid;place-items:center;min-width:44px;min-height:44px;color:#395545;cursor:pointer;font-size:11px}
+.od-kit-zoom summary::-webkit-details-marker{display:none}
+.od-kit-zoom summary span,.od-kit-zoom summary b{border:1px solid #a0a77f;background:#f7f1d5;padding:3px 6px;border-radius:6px;font-weight:650}
+.od-kit-zoom summary b,.od-kit-zoom[open] summary span{display:none}
+.od-kit-zoom[open] summary b{display:block}

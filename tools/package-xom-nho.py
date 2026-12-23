@@ -21,6 +21,9 @@ files += [legacy/f'{name}.png' for name in ('yard','scenes','dogs','pack','milo2
 files += [play/'ui'/name for name in ('dog-detail.css','dog-detail.js','polish.css','map.css','type.css','fonts/regular.woff','fonts/bold.woff','fonts/OFL.txt')]
 files += [play/name for name in ('index.html','style.css','app.js','yard-roam.js','motion-preview.js','art/asset-set.js','art/rice-bowl-v001.svg','art/veranda-planter-v001.svg','battle/battle.js','battle/battle.css','campaign/battle.js','campaign/battle.css','campaign/panels.js','campaign/panels.css','campaign/economy.js','battle/assets/od-san-phoi_v001-play.webp')]
 files += [play/'battle'/name for name in ('idle-catalog.js','idle-catalog.json','idle-renderer.js')]
+# Explicit runtime bank; exclude source generator, QA files and private material.
+files += [play/'presentation'/name for name in ('media.css','media.js')]
+files += [play/'presentation/audio'/(name+'.ogg') for name in ('yard','map','battle','feed','equip','ball','hit','windup','victory','defeat')]
 # Vàng's one handoff-reviewed Run: intentionally do not glob the review atlas folder.
 vang=runpy.run_path(str(root/'tools/export-vang-run-catalog.py'))
 if (root/vang['BROWSER']).read_text()!=vang['build_vang_catalog'](root):
@@ -59,6 +62,9 @@ for dog in catalog['roster']+catalog['household']:
         files.append(rel)
 for glob in ('art/run/*.webp','battle/assets/dog-*.png','art/generated-dogs/gear/*.webp','art/generated-dogs/portraits/*.webp','art/generated-dogs/pose/*.webp','art/generated-dogs/review.html','art/generated-dogs/review.js','art/generated-dogs/manifest.js','art/generated-yard/ngo-tre.webp','art/generated-yard/san-phoi-giu-co.webp','art/generated-yard/bo-muong.webp','art/generated-yard/ben-nuoc.webp','art/generated-yard/dau-lang.webp'):
     files+=sorted(x.relative_to(root) for x in (root/play).glob(glob))
+# Never ship editing masters: resident profiles and optional kiln have fixed runtime names.
+files += [play/'art/generated-yard'/name for name in ('san-lo-gom.webp','kiln-crab.webp')]
+files += [play/'art/gear-fit-v2'/name for name in ('manifest.json','vang.png','collie.png','milo.png','golden.png','dachshund.png','pug.png')]
 files=list(dict.fromkeys(files))
 missing=[str(p) for p in files if not (root/p).is_file()]
 if missing: raise SystemExit('Missing runtime file: '+', '.join(missing))

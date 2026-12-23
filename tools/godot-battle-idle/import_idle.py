@@ -15,7 +15,7 @@ OPTIONAL = {
     "co-vang", "beagle", "cardigan", "phu-quoc",
     "chihuahua", "dalmatian", "samoyed", "poodle", "schnauzer", "na",
 }
-FOES = {"rat", "beetle", "crow", "bog-toad", "wisp", "root-guardian"}
+FOES = {"rat", "beetle", "crow", "bog-toad", "wisp", "root-guardian", "kiln-crab"}
 ID = re.compile(r"[a-z0-9][a-z0-9-]{0,45}")
 ART = re.compile(r"art/(?:battle-idle-v1/[a-z0-9-]+\.png|roster-v003/atlas/(?:lab/[a-z0-9-]+|milo/idle)\.png)")
 
@@ -34,7 +34,7 @@ def normalize_clips(proto, catalogfile, coverage):
         ensure(required <= clips.keys(), "Missing required Idle asset IDs: " + ", ".join(sorted(required - clips.keys())))
         ensure(clips.keys() <= STOCK | OPTIONAL, "Unrecognized dog Idle asset ID")
         foes = catalog.get("foes", {})
-        ensure(foes.keys() == FOES, "Foe catalog must contain exactly the six approved non-dog IDs: "
+        ensure(foes.keys() == FOES, "Foe catalog must contain exactly the expected non-dog IDs: "
                + ", ".join(sorted(FOES - foes.keys())))
         ensure(not (clips.keys() & foes.keys()), "Foe and dog asset IDs must be disjoint")
         for foe_id, item in foes.items():

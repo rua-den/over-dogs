@@ -81,8 +81,10 @@ def main():
             check('first claim updates exactly to 3 rice and first region still needs team',
                   state()['rice']==3 and '1/5' in deck.inner_text() and 'Tập hợp đàn' in deck.inner_text())
             cp('trail')
-            check('3 named groups / 5 rows; the four future rows have text reasons and no clickable locked row',
-                  page.locator('.od-map-region').count()==3 and page.locator('.od-map-stop').count()==5 and
+            check('3 original regions/5 canonical rows + distinct locked optional Sân lò gốm; four canonical locks explain the next step',
+                  page.locator('.od-map-region:not([aria-label="Ngoại truyện"])').count()==3 and page.locator('.od-map-stop:not([data-stage="san-lo-gom"])').count()==5 and
+                  page.locator('.od-map-region[aria-label="Ngoại truyện"] [data-stage="san-lo-gom"] .od-map-lock').count()==1 and
+                  page.locator('[data-stage="san-lo-gom"] [data-a]').count()==0 and
                   page.locator('.od-map-stop[data-state="locked"]').count()==4 and
                   page.locator('.od-map-stop[data-state="locked"] [data-a]').count()==0 and 'Cần nhận thưởng Ngõ tre' in root.inner_text())
             shot('03-320-route'); go(); cp('team')

@@ -50,7 +50,7 @@ for(const id of ['vang-battle','beagle','cardigan','chihuahua','dalmatian','samo
 for(const id of ['dachshund','pug','poodle','na'])assert.deepEqual(catalog.clips[id].ms,[1060,160],id);
 for(const id of ['phu-quoc','schnauzer'])assert.deepEqual(catalog.clips[id].ms,[620,320],id);
 assert.deepEqual(catalog.clips.milo.facingScale,{down:0.82});
-assert.deepEqual(new Set(Object.keys(catalog.foes)),new Set(['rat','beetle','crow','bog-toad','wisp','root-guardian']));
+assert.deepEqual(new Set(Object.keys(catalog.foes)),new Set(['rat','beetle','crow','bog-toad','wisp','root-guardian','kiln-crab']));
 for(const [id,clip] of Object.entries(catalog.foes)){
   assert.ok(!Object.hasOwn(catalog.clips,id));
   assert.equal(clip.file,'art/battle-idle-v1/'+id+'.png');

@@ -106,6 +106,7 @@
     const base=caseName==='loss-demo'?LOSS:STANDARD;
     let form=legal(options.formation)?[...options.formation]:[...base], selected=null;
     let match=null, id=0, pause=false, speed=1, last=0, fraction=0,endDelay=0, destroyed=false, didEnd=false;
+    const audio=globalThis.OverDogsSound;let nextCue=0;
     let tokenRefs=new Map(), panel=null, score=null, log=null, eventText=null, currentClock=null, controls=null;
     const wrap=el('section',{class:'od-b-wrap','aria-label':'Sân phơi'});
     host.replaceChildren(wrap);
@@ -153,7 +154,9 @@
       ]);
       const go=button(setupMode?'‹ Bản đồ':'Rút lui',setupMode?'back':'retreat',setupMode?back:retreat,'od-b-back');
       score=el('strong',{class:'od-b-score',text:'5 : 5','aria-label':'Cún và quái còn trên sân'});
-      return el('header',{class:'od-b-top'},[go,title,score]);
+      const tools=el('div',{class:'od-media-tools'},[score]);
+      if(audio)tools.prepend(el('button',{class:'od-media-quick',type:'button','data-od-sound':'mute',text:'Âm'}));
+      return el('header',{class:'od-b-top'},[go,title,tools]);
     }
     function portraits(m,setupMode){
       const rail=el('div',{class:'od-b-rail','aria-label':'Năm cún đội mình'});
@@ -185,6 +188,7 @@
           button('Bắt đầu','start',start,'gold')
         ])
       ]));
+      audio?.paint();
       if(focusAction)wrap.querySelector('[data-action="'+focusAction+'"]')?.focus({preventScroll:true});
     }
     function retreat(){
@@ -216,9 +220,10 @@
       controls=el('div',{class:'od-b-actions od-b-control','aria-label':'Điều khiển trận'});
       panel=el('section',{class:'od-b-dock'},[portraits(match,false),log,controls]);
       wrap.replaceChildren(head(false),board(match,false),panel);
-      updateControls();id=requestAnimationFrame(frame);
+      nextCue=0;audio?.paint();updateControls();id=requestAnimationFrame(frame);
     }
     function refresh(beforeTick){
+      if(audio)nextCue=audio.batch(match.logs,nextCue,tokenRefs);
       const acting=new Map();
       for(let i=match.logs.length-1;i>=0 && match.logs[i].tick>beforeTick;i--){const event=match.logs[i];if(!acting.has(event.actor))acting.set(event.actor,event.target);}
       const lastEvent=match.logs.at(-1);
@@ -248,7 +253,7 @@
         if(match.outcome){
           endDelay+=delta;
           if(endDelay>=450){
-            didEnd=true;idle?.pause(true);
+            didEnd=true;idle?.pause(true);if(match.outcome!=='draw')audio?.cue(match.outcome==='won'?'victory':'defeat');
             const data=resultData(match,form,options.battleKey);
             if(options.onResult)options.onResult(data);
             else {

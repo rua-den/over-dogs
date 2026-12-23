@@ -32,3 +32,7 @@ Xem [bằng chứng chạy](../prototypes/p0a5-04/tests/CLASSIC_MVP.md). Việc 
 - Tệp gốc, cách tạo, công cụ, tham chiếu và tình trạng quyền sử dụng. Với hình tạo bằng AI, ghi mô tả có thể dùng lại và phần đã chỉnh bằng tay.
 - Kích thước nguồn, kích thước hiển thị, palette, lớp, điểm neo, thứ tự vẽ và thời gian từng khung nếu có.
 - ID phụ thuộc kèm phiên bản, quyết định duyệt, ảnh thử ở cỡ thật, kết quả QA, điều chưa kiểm chứng và cách xuất lại.
+
+### Nhạc và phản hồi bản thử
+
+[Ngân hàng âm thanh Xóm nhỏ v001](../tools/original-media-v1/README.md): ba vòng nhạc gốc (sân, đường đi, trận), bảy âm báo và hiệu ứng điểm ảnh nhỏ tại nhân vật. Có nguồn dựng, Ogg dùng lại cho Godot và biên bản kiểm trên Linux. **Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật.**

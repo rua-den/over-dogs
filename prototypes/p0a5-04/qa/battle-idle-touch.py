@@ -13,7 +13,7 @@ ap.add_argument('--existing-only',action='store_true',help='Pre-art QA: do NOT c
 args=ap.parse_args();root=args.root.resolve();proof=args.proof.resolve();proof.mkdir(exist_ok=True,parents=True)
 proto=root/'prototypes/p0a5-04'; cat=json.loads((proto/'battle/idle-catalog.json').read_text())
 all_clips=cat['clips']|cat['foes'];actual={i for i,c in all_clips.items() if (proto/c['file']).is_file()}
-assert len(actual)==24 or args.existing_only
+assert (len(actual)==25 and actual==set(all_clips)) or args.existing_only
 checks=[];notes=[];exceptions=[];snapshots=[]
 
 class Quiet(http.server.SimpleHTTPRequestHandler):

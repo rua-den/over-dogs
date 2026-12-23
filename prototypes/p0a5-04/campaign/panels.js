@@ -62,6 +62,8 @@ const CampaignUI=(()=>{
     {id:'dau-lang',name:'Đầu làng'}
   ];
   const stages=B?.stages??[];
+  const kilnOpen=s=>!!s?.cleared.includes('dau-lang')&&!s.pendingStage&&!s.activeRun;
+  const marked=()=>state.kilnWatchWon===true;
   const placeArt=(id,cls='od-map-thumb')=>id==='san-phoi-giu-co'
     ?'<span class="'+cls+' od-map-phoi-art" aria-hidden="true"></span>'
     :'<img class="'+cls+'" alt="" src="art/generated-yard/'+id+'.webp">';
@@ -110,11 +112,11 @@ const CampaignUI=(()=>{
     const text=s.pendingStage?'Nhận thưởng để mở đường tiếp theo.':all?'Đã đi hết 3 vùng. Chọn chặng để thử đội hình khác.':
       check.reason==='need-five'?'Cần 5 cún để xuất phát. Hiện có '+s.team.length+'/5 trong đội.':
       check.reason==='not-enough-rice'?'Cần '+d.costFood+' cơm để xuất phát. Có thể xin cơm miễn phí.':goal(d)+' · '+d.costFood+' cơm/lượt.';
-    const primary=s.pendingStage?cAction('reward','Nhận thưởng',true):all?cAction('trail','Xem lộ trình',true):
+    const primary=s.pendingStage?cAction('reward','Nhận thưởng',true):all?cAction('kiln','Tới sân lò gốm',true):
       check.reason==='need-five'?cAction('team','Tập hợp đàn',true):check.reason==='not-enough-rice'?cAction('gather','Xin 2 cơm',true):cAction('stage-'+i,'Xem chặng',true);
     const chosen=s.pendingStage?stages.find(x=>x.id===s.pendingStage.id):d;
     layout('map',world(s),overviewPanel(all?'Chương 01 · Hoàn tất':chosen.region+' · Chặng '+(stages.indexOf(chosen)+1),
-      all?'Đã đi hết tuyến':chosen.name,text,chosen.id,primary+(all?'':cAction('trail','Lộ trình'))+cAction('ledger','Sổ đất'),status));
+      all?'Đã đi hết tuyến':chosen.name,text,chosen.id,primary+cAction('trail','Lộ trình')+cAction('ledger','Sổ đất'),status));
   }
   function mapDetail(top,title,html,back='map'){
     layout('map',book(top,title,'<div class="scroll od-map-scroll">'+html+'</div>',back,'od-map-sheet'),'',true);
@@ -196,7 +198,7 @@ const CampaignUI=(()=>{
     const s=read();if(!s)return fallback();if(!s.owned.includes(subject))subject='vang';
     const worn=wornBy(s,subject);
     const fitted='<div class="od-detail-fit-sticky">'+ODDogDetail.hero(subject,esc(names(subject)),esc(spec(subject).breed),
-      worn.map(g=>esc(g.name)).join(', ')||'Chưa đeo món nào',worn)+'</div>';
+      worn.map(g=>esc(g.name)).join(', ')||'Chưa đeo món nào',worn)+ODDogDetail.loadout(worn)+'</div>';
     const slots={collar:'Vòng cổ',band:'Khăn',paws:'Chân',vest:'Áo'};
     const lines=E.GEAR.map(g=>{
       const owned=Object.hasOwn(s.gear,g.id),who=s.gear[g.id];let detail=[slots[g.slot],g.health?'+'+g.health+' HP':'',g.power?'+'+g.power+' lực':'',g.speed?'+'+g.speed+' tốc':''].filter(Boolean).join(' · ');
@@ -227,7 +229,7 @@ const CampaignUI=(()=>{
     }).join('');
     mapDetail('Chương 01 · '+s.cleared.length+'/'+stages.length+' chặng','Lộ trình qua xóm',
       '<div class="od-map-prologue"><div><strong>Mở đầu · Sân phơi</strong>'+badge('done')+'</div>'+mapAction('stage','Đấu tập')+'</div>'+
-        groups+'<div class="od-map-buttons">'+cAction('team','Chỉnh đội hình')+cAction('ledger','Sổ đất')+'</div>');
+        groups+'<section class="od-map-region" aria-label="Ngoại truyện"><h2>Ngoại truyện <small>Ngoài 5 chặng chính</small></h2><ol><li class="od-map-stop" data-stage="san-lo-gom">'+placeArt('san-lo-gom')+'<div><h3>Sân lò gốm</h3><p>'+(!kilnOpen(s)?'Mở sau khi nhận thưởng Đầu làng.':marked()?'Đã bảo vệ lò. Có thể chơi lại.':'Giúp thợ gốm giữ lửa. Không tốn cơm.')+'</p></div>'+(kilnOpen(s)?cAction('kiln','Xem sân'):'<span class="od-map-lock">Khóa</span>')+'</li></ol></section><div class="od-map-buttons">'+cAction('team','Chỉnh đội hình')+cAction('ledger','Sổ đất')+'</div>');
   }
   function briefing(){
     const s=read(),d=stages[stageIndex];if(!s||!d)return fallback();const check=E.stageStatus(s,d),kind=stateFor(s,stageIndex);
@@ -244,8 +246,33 @@ const CampaignUI=(()=>{
       '<div class="od-map-buttons">'+(check.ok?cAction('fight','Xếp đội trên sân',true):statusFix?cAction(...statusFix,true):'')+
       cAction('trail','Về lộ trình')+'</div>');
   }
+  function kilnBrief(){
+    const s=read();if(!kilnOpen(s))return map();
+    const d=B.sideStage;
+    mapDetail('Ngoại truyện · Sau Đầu làng',d.name,detailArt(d.id,marked()?'done':'next','Đẩy lùi Cua Gốm và đồng bọn',d.description)+
+      '<dl class="od-map-details">'+summary('Xuất phát','Miễn phí · 5 cún trong đội')+summary('Kỷ niệm',marked()?'Đã nhận dấu Giữ lửa.':'Thắng để lưu dấu Giữ lửa. Không có thưởng cơm, xu hay trang bị.')+'</dl>'+
+      '<div class="od-map-buttons">'+(s.team.length===5?cAction('kiln-fight','Xếp đội trên sân',true):cAction('team','Chọn đủ 5 cún',true))+cAction('trail','Về lộ trình')+'</div>');
+  }
+  function kilnFight(s){
+    if(!kilnOpen(s)||s.team.length!==5)return kilnBrief();
+    const ids=[...s.team],squad=ids.map(id=>({...spec(id),...E.stats(s,id),name:names(id)}));
+    app.dataset.back='battle';app.dataset.scene='campaignFight';app.innerHTML='<section id="combat-slot" aria-label="Trận ngoại truyện sân lò gốm"></section>';
+    battle=B.mount($('#combat-slot'),{stageId:B.sideStage.id,squad,formation:recallDeployment('campaign',ids),
+      onFormationChange:f=>rememberDeployment('campaign',ids,f),onStart:()=>kilnOpen(read()),
+      retreatMessage:'Rời lò gốm không mất cơm. Bạn có thể quay lại bất cứ lúc nào.',onBack:()=>jump('kilnBrief'),
+      onResult:r=>{lastResult=r;if(r.outcome==='won'&&!marked()){state.kilnWatchWon=true;save()}jump('kilnResult')}
+    });
+  }
+  function kilnResult(){
+    if(!lastResult||lastResult.stageId!==B.sideStage.id||!kilnOpen(read()))return kilnBrief();
+    const r=lastResult,won=r.outcome==='won';
+    panel('Ngoại truyện · Sân lò gốm',won?'Giữ lửa thành công':r.outcome==='draw'?'Lò gốm chưa yên':'Đàn rút về',
+      row(won?'Dấu Giữ lửa':'Thử đổi đội hình',won?'Lửa trong lò đã yên. Dấu kỷ niệm đã ghi vào sổ xóm.':'Đừng để hai đốm lửa chạm tới cún đánh xa. Lượt thử lại không mất cơm.')+
+      row('Trận vừa rồi',r.turns+' lượt · '+r.detail.seconds+' giây mô phỏng')+link('kiln-fight','Xếp đội lại','action')+link('trail','Về lộ trình'),'map');
+  }
   function fight(){
-    const s=read(),d=B.stages[stageIndex];if(!s||!E.stageStatus(s,d).ok)return briefing();
+    const s=read();if(stageIndex===-1)return kilnFight(s);
+    const d=B.stages[stageIndex];if(!s||!E.stageStatus(s,d).ok)return briefing();
     const squad=s.team.map(id=>({...spec(id),...E.stats(s,id),name:names(id)}));
     app.dataset.back='battle';app.dataset.scene='campaignFight';app.innerHTML='<section id="combat-slot" aria-label="Trận chiến trong xóm"></section>';
     const finish=out=>{if(runToken===null)return false;const ev=transact({type:'settleStage',stage:d.id,token:runToken,outcome:out});
@@ -270,7 +297,7 @@ const CampaignUI=(()=>{
     row('Kể từ lần chốt sổ',Math.floor(a.elapsedMs/60000)+' phút · Sản lượng '+a.produced+' · Đã ăn '+a.spent+' · Thiếu '+a.unpaid)+
     row('Chờ nhập túi',a.rice+' phần'+(a.clockRollback?' · Đồng hồ máy đã lùi, không cộng hai lần.':'')+(a.clampedMs?' · Chỉ tính tối đa sáu giờ mỗi đợt.':''),a.rice?link('harvest','Nhận cơm','action'):(a.spent||a.unpaid||a.clampedMs||a.clockRollback)?link('ack','Đã xem','sub'):'')+(state.firstBattleClaimed?link('trail','Về đường qua xóm'):btn('home','Về sân','sub')),'bag')
   }
-  function feed(n){const id=dogId(n);if(transact({type:'feed',id}))say(names(id)+' ăn một phần cơm.')}
+  function feed(n){const id=dogId(n);if(transact({type:'feed',id})){say(names(id)+' ăn một phần cơm.');window.OverDogsSound?.cue('feed',$('.od-detail-hero')||$('.pet[aria-pressed="true"]'))}}
   function action(key){
     if(!state.firstBattleClaimed&&(!state.fed||!['ledger','ack','harvest'].includes(key)))return;
     const s=read();if(!s)return note(why('invalid-save'));
@@ -278,11 +305,16 @@ const CampaignUI=(()=>{
     if(key.startsWith('toggle-')){const id=key.slice(7),ids=s.team.includes(id)?s.team.filter(k=>k!==id):[...s.team,id];if(transact({type:'team',ids})){say('Đã cập nhật đội.')}return}
     if(key.startsWith('gear-for-')){const id=key.slice(9);if(s.owned.includes(id)){subject=id;jump('campaignGear')}return}
     if(key.startsWith('care-')){subject=key.slice(5);if(s.owned.includes(subject))jump('campaignCare');return}
+    if(key==='kiln'||key==='kiln-fight'){
+      if(!kilnOpen(s))return note('Nhận thưởng Đầu làng để mở sân lò gốm.');
+      stageIndex=-1;return jump(key==='kiln'?'kilnBrief':'campaignFight');
+    }
     if(key.startsWith('stage-')){const i=Number(key.slice(6));if(Number.isInteger(i)&&B.stages[i]&&i<=s.cleared.length){stageIndex=i;jump('campaignBrief')}return}
     if(key.startsWith('equip-')||key.startsWith('buy-')){const buy=key.startsWith('buy-'),itemId=key.slice(buy?4:6);
       const list=current==='campaignGear'?$('.od-detail-flow'):null,offset=list?.scrollTop;
       if(transact(buy?{type:'buyGear',itemId}:{type:'equip',id:subject,itemId})){
         say(buy?'Đã mua và cất vào túi.':'Đã cập nhật món đang đeo.');
+        if(!buy)window.OverDogsSound?.cue('equip',$('.od-detail-hero'));
         if(offset!=null){const next=$('.od-detail-flow');next.scrollTop=offset;const target=next.querySelector('[data-a="campaign:'+key+'"]');target?.focus({preventScroll:true})}
       }return}
     switch(key){
@@ -295,5 +327,5 @@ const CampaignUI=(()=>{
       default:{const to={team:'campaignTeam',trail:'campaignTrail',reward:'campaignReward',ledger:'campaignLedger',gear:'campaignGear',fight:'campaignFight',again:'campaignBrief'}[key];if(to)jump(to)}
     }
   }
-  return Object.freeze({map,prologueBrief,decorate,claimFirst:()=>transact({type:'claimPrologue'}),action,resume,feed,profileData,hasDog:n=>read()?.owned.includes(dogId(n)),views:Object.freeze({campaignTeam:team,campaignCare:care,campaignGear:gear,campaignTrail:trail,campaignBrief:briefing,campaignFight:fight,campaignReward:reward,campaignLedger:ledger})});
+  return Object.freeze({map,prologueBrief,decorate,claimFirst:()=>transact({type:'claimPrologue'}),action,resume,feed,profileData,hasDog:n=>read()?.owned.includes(dogId(n)),views:Object.freeze({campaignTeam:team,campaignCare:care,campaignGear:gear,campaignTrail:trail,campaignBrief:briefing,campaignFight:fight,campaignReward:reward,campaignLedger:ledger,kilnBrief,kilnResult})});
 })();

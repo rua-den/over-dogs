@@ -1,0 +1,49 @@
+{
+  "runtimeSHA": "b8fe3183fea54926e26d8bc360038bdf6d2c7cf5",
+  "browser": "Chrome Headless Shell 143.0.7499.169, Linux; emulated viewports, not a physical handset",
+  "cases": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "priorStages": 4,
+      "transport": "http",
+      "locked": true,
+      "errors": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "priorStages": 5,
+      "transport": "http",
+      "boardAndCrab": true,
+      "retreat": true,
+      "errors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "priorStages": 5,
+      "transport": "http",
+      "boardAndCrab": true,
+      "lossRetryWinPersisted": true,
+      "errors": []
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "priorStages": 5,
+      "transport": "file",
+      "boardAndCrab": true,
+      "retreat": true,
+      "errors": []
+    }
+  ]
+}

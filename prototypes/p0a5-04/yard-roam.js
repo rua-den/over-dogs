@@ -334,7 +334,7 @@
     for(const klass of ['od-ball-shadow','od-ball-shell']){
       const part=document.createElement('i');part.className=klass;el.append(part);
     }
-    s.zone.append(el);s.ball={x,y,el,age:0};
+    s.zone.append(el);window.OverDogsSound?.cue('ball');s.ball={x,y,el,age:0};
     if(pref.matches){settleWithoutMotion(s);return true}
     const roll=makeRoll(x,y,s.ratio,s.zone.clientWidth/100);
     s.ball.roll=roll;renderBall(s.ball,sampleRoll(roll,0));
