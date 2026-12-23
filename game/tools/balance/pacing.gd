@@ -28,7 +28,9 @@ static func extend_data() -> void:
 	var drops: Array = data.economy.drops
 	for n in range(stages.size() + 1, 61):
 		stages.append({"id": n, "goal": "eliminate", "foes": [], "tune_pm": 1000})
-		drops.append(drops[(n - 1) % 20])
+	# Đồ rơi nằm trong economy, mà lib.patch() có thể đã trả nó về bản gốc: kiểm riêng.
+	for n in range(drops.size(), 60):
+		drops.append(drops[n % 20])
 
 
 static func spend(player: Player, pref: Dictionary) -> void:
@@ -102,6 +104,7 @@ static func simulate(spec: Dictionary) -> Dictionary:
 	var clear_day := 0
 	var losses := {}
 	var marks := ""
+	var trace := []
 	for d in range(1, DAYS + 1):
 		day[0] = d
 		player.claim_daily()
@@ -149,6 +152,9 @@ static func simulate(spec: Dictionary) -> Dictionary:
 				gap = maxi(gap, d - last_new)
 			last_new = d
 			reached["news"] = news
+		# [ngày, màn đã qua, sức đội, sức màn kế cần (màn 21+)].
+		trace.append([d, state.claimed, snappedf(team_power(state, state.team, spec.skill), 0.01),
+			snappedf(float(spec.need_ratio) * Progression.foe_pm(mini(60, state.claimed + 1)), 0.01)])
 		if d in SAMPLES:
 			reached["d%d" % d] = state.claimed
 		if clear_day > 0:
@@ -171,6 +177,7 @@ static func simulate(spec: Dictionary) -> Dictionary:
 	reached["at60_star"] = state.dogs[state.team[0]].star
 	reached["at60_slot"] = state.slots.collar
 	reached["losses"] = losses
+	reached["trace"] = trace
 	return reached
 
 

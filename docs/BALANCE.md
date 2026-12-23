@@ -13,6 +13,7 @@ Cần Godot 4.8 và Node. Đặt biến `GODOT` trỏ tới bản console, rồi
 | `node report.mjs c` | bộ đồ hợp nhất cho từng cún (ghi `pref.json`) |
 | `node report.mjs d` | độ khó màn 1–20 với người chơi bình thường |
 | `node report.mjs e --seeds=8` | nhịp ngày, chỗ kẹt |
+| `node compare.mjs <cands.json>` | so vài bản vá số cùng lúc, đủ 792 đội |
 | `node early.mjs show` | màn 1–9, kể cả khi có món ăn |
 | `node early.mjs scan 7 1500 2200 100 --singles=1` | thử nhiều `tune_pm` cho một màn |
 | `node search.mjs --state=<tệp>` | tự dò số cún, từng bước một |
@@ -31,36 +32,38 @@ Tỉ lệ thắng của mỗi cún (%), và phần có mặt trong 40 đội m�
 
 | Cún | Đầu | Cuối | Đầu (kiểm lại) | Cuối (kiểm lại) | Top 40 đầu / cuối |
 |---|---:|---:|---:|---:|---|
-| Vàng | 49,6 | 52,3 | 46,8 | 49,3 | 53 / 65 |
-| Mực | 49,0 | 48,4 | 47,5 | 48,5 | 38 / 25 |
-| Tuyết | 49,3 | 47,9 | 47,8 | 46,5 | 33 / 23 |
-| Milo | 51,3 | 51,9 | 54,0 | 52,8 | 63 / 75 |
-| Lạp Xưởng | 50,5 | 47,9 | 51,8 | 50,5 | 40 / 23 |
-| Xoáy | 49,2 | 48,4 | 49,3 | 48,6 | 40 / 38 |
-| Bắp | 51,4 | 53,1 | 53,2 | 54,1 | 45 / 63 |
-| Đậu | 50,7 | 52,1 | 52,4 | 53,0 | 48 / 53 |
-| Xù | 48,5 | 47,8 | 47,6 | 46,7 | 20 / 33 |
-| Mây | 50,1 | 49,6 | 48,0 | 47,4 | 55 / 38 |
-| Bánh Bao | 49,7 | 51,0 | 50,7 | 52,5 | 20 / 43 |
-| Bông | 50,7 | 49,6 | 51,0 | 50,3 | 48 / 25 |
-
-### Đạt và chưa đạt
+| Vàng | 50,1 | 49,5 | 46,7 | 47,0 | 60 / 50 |
+| Mực | 49,7 | 48,9 | 48,2 | 49,0 | 43 / 35 |
+| Tuyết | 49,3 | 48,7 | 48,1 | 47,4 | 35 / 40 |
+| Milo | 49,3 | 49,7 | 52,1 | 52,0 | 45 / 48 |
+| Lạp Xưởng | 50,3 | 48,2 | 51,5 | 49,8 | 53 / 30 |
+| Xoáy | 48,6 | 48,3 | 48,9 | 48,4 | 38 / 18 |
+| Bắp | 50,6 | 52,8 | 52,2 | 53,5 | 48 / 63 |
+| Đậu | 50,2 | 52,3 | 51,9 | 53,3 | 35 / 60 |
+| Xù | 48,8 | 48,4 | 48,3 | 47,4 | 28 / 38 |
+| Mây | 51,0 | 50,6 | 48,8 | 47,7 | 55 / 43 |
+| Bánh Bao | 50,4 | 52,1 | 51,3 | 53,3 | 23 / 63 |
+| Bông | 51,8 | 50,6 | 52,0 | 51,1 | 40 / 15 |
 
 | Ngưỡng | Kết quả |
 |---|---|
-| Từng cún 48–52% đầu, 47–54% cuối | Đạt trên bộ dùng để chỉnh. Trên bộ kiểm lại lệch tới 2 điểm: Milo, Bắp, Đậu cao; Vàng, Mực, Tuyết, Xù thấp |
-| Không cún nào quá 60% top 40 | **Chưa đạt**: Milo 63% đầu, 75% cuối; Vàng 65% và Bắp 63% cuối |
-| Đội mạnh nhất khoảng 75% | **Chưa đạt**: 87% đầu, 97% cuối |
-| Ít nhất 6 đội khác nhau trên 58% | Đạt (trên 30 đội) |
-| Quái mất dưới 30% lượt | Đạt: trung bình 6–7%, đội nhiều nhất 18% |
+| Từng cún 48–52% đầu, 47–54% cuối | Đạt |
+| Bộ kiểm lại trong 46–55% | Đạt (46,7 tới 53,5) |
+| Không cún nào quá 60% top 40 | **Gần đạt**: Bắp và Bánh Bao 63% cuối game. Trên bộ kiểm lại Milo 70% đầu, 68% cuối, Bắp 65% cuối |
+| Ít nhất 15 đội cách đội mạnh nhất không quá 10 điểm, dùng đủ 12 cún | **Chưa đạt** trên bộ chỉnh: đầu 10 đội (đủ 12 cún), cuối 3 đội (9 cún). Bộ kiểm lại: 23 và 34 đội, đủ 12 cún |
+| Quái mất dưới 30% lượt | Đạt: trung bình 6–7% |
 
-Hai mục chưa đạt có chung một lý do: trận không có may rủi, nên ở mức "trung bình thắng 50%" một đội nhỉnh hơn sẽ thắng gần hết. Bộ dò chỉ dùng 2 thế đứng và 1/6 số đội, ở đó đội mạnh nhất là 75%; đo đủ thì cao hơn. Muốn hạ tiếp phải chỉnh tương tác vai và phối hợp đội, chưa làm.
+Đội mạnh nhất (chỉ để biết): 87% đầu game, 97% cuối game. Trận không có may rủi nên ở mức trung bình 50% một đội nhỉnh hơn thắng gần hết.
 
-Đội yếu nhất thắng 13% cả đầu lẫn cuối game.
+Phần top 40 rất nhạy: đổi một số nhỏ, hoặc chỉ đổi mức sức quái lúc đo, có thể làm một cún lệch 5–10 điểm. Đừng chỉnh tiếp chỉ để qua vạch 60%.
+
+### Vì sao Milo từng áp đảo
+
+Đo từng phần: lực của cú Cắn gót là phần chính (160% xuống 100% làm Milo mất khoảng 4 điểm thắng), phần lùi thanh ít hơn (bỏ hẳn mất khoảng 2 điểm), thưởng 2 Cắn khoảng 1 điểm.
 
 ### Bộ đồ
 
-Chọn đúng bộ hơn chọn sai bộ 1–12 điểm. Canh Sân hợp Mực, Xoáy. Săn Đêm hợp Lạp Xưởng, Bắp, Xù. Chạy Đồng mạnh cho Vàng, Milo, Mây, Bông. Đậu hợp Chạy Đồng 2 + Săn Đêm 2. Tuyết mặc gì cũng gần như nhau.
+Đo trước đợt chỉnh cuối: chọn đúng bộ hơn chọn sai bộ 1–12 điểm. Canh Sân hợp Mực, Xoáy. Săn Đêm hợp Lạp Xưởng, Bắp, Xù. Chạy Đồng mạnh cho Vàng, Milo, Mây, Bông.
 
 ### Phiên đầu
 
@@ -68,57 +71,61 @@ Người chơi bình thường: nhận quà ngày đầu, lên cấp và mặc �
 
 | Màn | Chưa nâng | Nâng bình thường |
 |---|---|---|
-| 1 | thắng, không ai gục | thắng |
-| 2 | thắng, mất khoảng 40% máu | thắng |
+| 1, 2 | thắng, không ai gục | thắng |
 | 3 | thắng, 1 con gục | thắng, không ai gục |
 | 4, 5 | thắng, 2 con gục | thắng, 1 con gục |
-| 6 | thua | thua ở thế mặc định; 30 trong 60 cách dời hoặc đổi một con thì thắng (thấp 2 cấp: 17) |
+| 6 | thua | thua ở thế mặc định; 21 trong 60 cách dời hoặc đổi một con thì thắng (thấp 2 cấp: 8, đúng vạch) |
 | 7–9 | thua | thắng |
 
-Mẹo màn 6 ("đổi chỗ trước, chưa cần nâng cấp") đúng với số này. Ở cấp 1 thì không cách nào trong 60 cách thắng, nhưng người chơi không tới đó ở cấp 1. Món ăn không làm đổi các tính chất của màn 1 và 6 (`tests/test_balance_stages.gd` giữ). Mây được cho mượn ở màn 5 đã được tính.
+Mẹo màn 6 ("đổi chỗ trước, chưa cần nâng cấp") đúng với số này. Ở cấp 1 không cách nào trong 60 cách thắng, nhưng người chơi không tới đó ở cấp 1. `tests/test_balance_stages.gd` giữ tính chất của màn 1 và 6, kể cả khi có món ăn. Mây cho mượn ở màn 5 đã được tính.
 
-Màn 10–20 thua ở thế mặc định với người chỉ đi thẳng (trừ 12 và 18), nhưng còn 8–33 cách một nước để thắng. Màn 20 khi thấp 2 cấp không có cách một nước nào: cần nâng cấp.
+Màn 10–20 phần lớn thua ở thế mặc định với người chỉ đi thẳng, còn 14–33 cách một nước để thắng. Màn 10 và 20 khi thấp 2 cấp gần như không có: cần nâng cấp.
 
 ### Nhịp (8 người chơi mô phỏng mỗi mức)
 
 | Trận/ngày | d1 | d3 | d7 | d14 | d21 | Xong | Kẹt lâu nhất |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 9 | 21 | 29 | 47 | 57 | ngày 27 | 5 ngày |
-| 20 | 15 | 21 | 29 | 49 | 59 | ngày 25 | 4 ngày |
-| 40 | 19 | 21 | 29 | 49 | 59 | ngày 24 | 5 ngày |
+| 10 | 9 | 21 | 33 | 47 | 57 | ngày 24 | 2 ngày |
+| 20 | 13 | 21 | 34 | 49 | 59 | ngày 22 | 2 ngày |
+| 40 | 20 | 24 | 35 | 49 | 59 | ngày 22 | 2 ngày |
 | Thiết kế (20 trận) | 14 | 24 | 39 | 51 | | khoảng 25 | |
 
-Không ai kẹt cứng. Trống lâu nhất không có gì mới: 3 ngày (thiết kế 2). Nâng tối đa mạnh hơn màn 60 1,42 lần (thiết kế 1,35). **Lệch:** d7 chỉ tới màn 29 thay vì 39. Màn 21–60 chưa có dữ liệu nên đoạn này là ước lượng.
+Không ai kẹt cứng, trống lâu nhất 2 ngày. Nâng tối đa mạnh hơn màn 60 1,48 lần (thiết kế 1,35). **Lệch:** xong sớm khoảng 3 ngày, còn d7 tới màn 34 thay vì 39.
+
+Nguyên nhân chỗ kẹt ở d7 trước đây (mọi mức đều dừng ở màn 29): trùm mỗi 10 màn mạnh thêm 10% thành một bậc cửa, mất 3–5 ngày mới đủ sức, chơi nhiều trận cũng không nhanh hơn vì sức mạnh đến từ quà ngày và màn mới. Đã hạ còn 4%. Màn 21–60 chưa có dữ liệu nên đoạn này là ước lượng; khi soạn màn thật, độ khó trùm chỉnh bằng `tune_pm`.
 
 ## Đã đổi gì so với GAME_DESIGN
 
 ### `dogs.json`
 
-| Cún | Đổi | Vì sao |
-|---|---|---|
-| Vàng | máu 180 → 171; tốc 109 → 106 | có mặt trong hầu hết đội mạnh |
-| Mực | máu 200 → 190 | hơi mạnh |
-| Tuyết | tốc 90 → 87; chiêu 3 → 4 lượt; `need_pm` 850 → 750 | chỉnh cùng cả đàn |
-| Lạp Xưởng | lực 25 → 24; chiêu 4 → 5 lượt | quá mạnh (83% top 40) |
-| Xoáy | máu 155 → 147; `first` = 4 | quá mạnh |
-| Bắp | máu 110 → 116 | hơi yếu |
-| Đậu | chiêu 3 → 2 lượt | yếu |
-| Xù | chiêu 3 → 2 lượt; `first` = 2; `cut` 550 → 750 | yếu nhất (40–42%) |
-| Bánh Bao | tốc 103 → 97 | mạnh ở cuối game |
+| Cún | Đổi (so với bản thiết kế gốc) |
+|---|---|
+| Vàng | máu 180 → 170; tốc 109 → 106; bậc chiêu `tier_pm` 100/120/140/160 → 100/110/120/130% |
+| Mực | máu 200 → 190 |
+| Tuyết | tốc 90 → 87; chiêu 3 → 4 lượt; `need_pm` 850 → 750 |
+| Milo | Cắn gót 160% → 140% |
+| Lạp Xưởng | lực 25 → 24; chiêu 4 → 5 lượt |
+| Xoáy | máu 155 → 147; `first` = 4 |
+| Bắp | máu 110 → 116; Sủa vang 110% → 100%, lan 50% → 40% |
+| Đậu | tốc 104 → 101; chiêu 3 → 2 lượt |
+| Xù | chiêu 3 → 2 lượt; `first` = 2; `cut` 550 → 750 |
+| Bánh Bao | tốc 103 → 97 |
 
 ### `economy.json`
 
-`foe_pm.late_pm` 1035 → 1029 (từ màn 11 quái tăng 2,9% mỗi màn). Với 3,5% thì người chơi 20 trận mỗi ngày mất 44 ngày và nâng tối đa chỉ hơn màn 60 có 1,09 lần. `tune_pm` màn 11–20 đã nhân bù, nên độ khó các màn này không đổi theo số này.
+- `foe_pm.late_pm` 1035 → 1029 (từ màn 11 quái tăng 2,9% mỗi màn).
+- `foe_pm.boss_pm` 1100 → 1040.
+- Phối hợp đội: 2 Cắn +8% → +6% lực, 3 Cắn +13% → +11% lực.
 
 ### `campaign.json` • `tune_pm`
 
-Trước đó màn 6 là 1600, các màn khác 1000. Đội quái giữ nguyên.
+Đội quái giữ nguyên.
 
 | Màn | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `tune_pm` | 1200 | 2000 | 1700 | 2600 | 1400 | 1600 | 1800 | 1800 | 1600 | 1725 |
+| `tune_pm` | 1200 | 2000 | 1700 | 2600 | 1350 | 1625 | 1800 | 1800 | 1600 | 1800 |
 | **Màn** | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
-| `tune_pm` | 2215 | 1595 | 1830 | 1740 | 1390 | 1345 | 1770 | 1570 | 1265 | 1270 |
+| `tune_pm` | 2150 | 1550 | 1750 | 1850 | 1350 | 1300 | 1700 | 1550 | 1200 | 1300 |
 
 `tune_pm` chênh nhau nhiều vì mỗi đội quái mạnh yếu rất khác nhau ở cùng hệ số.
 

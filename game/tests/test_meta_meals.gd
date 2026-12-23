@@ -27,8 +27,8 @@ func _init() -> void:
 	# Cùng trận, chỉ khác món: chiêu đầu của Milo gây đúng 120%, chiêu sau như cũ.
 	var with_meal := _milo_hits(1200)
 	var without := _milo_hits(1000)
-	# 29 lực × 1,6 = 46,4; thêm 1,2 = 55,68.
-	_check(with_meal.size() >= 2 and without.size() >= 2 and with_meal[0] == 56 and without[0] == 46 \
+	# 29 lực × 1,4 = 40,6; thêm 1,2 = 48,72.
+	_check(with_meal.size() >= 2 and without.size() >= 2 and with_meal[0] == 49 and without[0] == 41 \
 			and with_meal[1] == without[1], "chiêu đầu +20%%: %s / %s" % [with_meal, without])
 
 	var bad := squad.duplicate(true)

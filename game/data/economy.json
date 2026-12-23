@@ -8,12 +8,12 @@
   "story_shards": {"dog": "vang", "amount": 15, "every": 10},
   "daily": {"stone": 40, "shards": 8, "chest_stage_rewards": 3},
   "replay": {"reward_pm": 300, "per_day": 10},
-  "foe_pm": {"early_pm": 1055, "late_pm": 1029, "early_last": 10, "boss_every": 10, "boss_pm": 1100},
+  "foe_pm": {"early_pm": 1055, "late_pm": 1029, "early_last": 10, "boss_every": 10, "boss_pm": 1040},
   "synergy": [
     {"role": "do", "count": 2, "stat": "hp", "pm": 100},
     {"role": "ho", "count": 2, "stat": "hp", "pm": 80},
-    {"role": "can", "count": 2, "stat": "power", "pm": 80},
-    {"role": "can", "count": 3, "stat": "power", "pm": 130},
+    {"role": "can", "count": 2, "stat": "power", "pm": 60},
+    {"role": "can", "count": 3, "stat": "power", "pm": 110},
     {"role": "sua", "count": 2, "stat": "power", "pm": 80},
     {"role": "all", "count": 4, "stat": "both", "pm": 60}
   ],

@@ -122,6 +122,7 @@ async function reportE() {
     const wall = list.reduce((w, p) => (p.wall > w.wall ? p : w));
     console.log(`${String(perDay).padStart(6)}    ${[1, 3, 7, 14, 21].map((d) => String(mid(`d${d}`)).padStart(3)).join(" ")}   ${mid("clear_day")}/${worst("clear_day")}   ${wall.wall}@${wall.wall_stage}   ${worst("gap")}   ${list.filter((p) => p.stuck).length}   x${mid("margin").toFixed(2)} (lúc xong: cấp ${mid("at60_level")}, ${mid("at60_star")} sao, rãnh ${mid("at60_slot")})`);
   }
+  if (a.trace) console.log("ngày:màn:sức/cần", merged["20-" + first][0].trace.map((t) => `${t[0]}:${t[1]}:${t[2]}/${t[3]}`).join(" "), "| need_ratio", needRatio);
   const lost = {};
   for (const [, v] of Object.entries(merged))
     for (const [n, c] of Object.entries(v[0].losses)) lost[n] = (lost[n] ?? 0) + c / Object.keys(merged).length;

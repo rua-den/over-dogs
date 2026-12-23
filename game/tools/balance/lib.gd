@@ -121,19 +121,21 @@ static func fight(stage: Dictionary, cells: Array[int], units: Array[Dictionary]
 	return battle
 
 
-## Vá dữ liệu trong bộ nhớ để thử một thay đổi: {"dogs.xoay.hp": 150, "dogs.vang.skill.reach": 3}.
+## Vá dữ liệu trong bộ nhớ để thử một thay đổi: {"dogs.xoay.hp": 150, "dogs.vang.skill.reach": 3,
+## "economy.synergy.2.pm": 60}.
 static var _base: Dictionary = {}
 
 
 static func patch(changes: Dictionary) -> void:
 	var data := GameData.data()
 	if _base.is_empty():
-		_base = data.dogs.duplicate(true)
-	data.dogs = _base.duplicate(true)
+		_base = {"dogs": data.dogs.duplicate(true), "economy": data.economy.duplicate(true)}
+	for file: String in _base:
+		data[file] = _base[file].duplicate(true)
 	for path: String in changes:
 		var parts := path.split(".")
-		var target: Variant = GameData.dog(parts[1])
-		for i in range(2, parts.size() - 1):
-			target = target[parts[i]]
+		var target: Variant = GameData.dog(parts[1]) if parts[0] == "dogs" else data[parts[0]]
+		for i in range(2 if parts[0] == "dogs" else 1, parts.size() - 1):
+			target = target[int(parts[i])] if target is Array else target[parts[i]]
 		var value: Variant = changes[path]
 		target[parts[parts.size() - 1]] = int(value) if value is float else value

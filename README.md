@@ -23,7 +23,7 @@ Chạy `python3 -m http.server 8000 --bind 127.0.0.1` (Windows: `py -m http.serv
 
 ## Bản Godot
 
-Dự án chuyển sang Godot 4.8. Thư mục `game/` là khung kỹ thuật đầu tiên, chưa phải bản chơi hoàn chỉnh.
+Dự án chuyển sang Godot 4.8. Thư mục `game/` là bản chơi 20 màn trên PC: sân nhà, bản đồ, nuôi cún, mặc đồ, chụp ảnh. Chưa thử trên điện thoại thật.
 
 - Mở `game/project.godot` bằng Godot 4.8.
 - Chạy kiểm tra: `game/tests/run_all.sh`. Đặt biến `GODOT` trỏ tới tệp chạy Godot nếu cần.

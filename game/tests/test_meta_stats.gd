@@ -55,20 +55,20 @@ func _stats() -> void:
 	var one := {"collar": 1, "vest": 1, "band": 1, "paws": 1}
 	var top := {"collar": 20, "vest": 20, "band": 20, "paws": 20}
 	var base := Progression.stats("vang", _build(1, 1), one, ["vang"])
-	_check(base == {"hp": 171, "power_m": 27000, "speed": 106, "set4": ""}, "Vàng cấp 1: %s" % base)
-	# 171 × 3,36 × 1,6 = 919,3; 27 × 5,376 = 145,152.
+	_check(base == {"hp": 170, "power_m": 27000, "speed": 106, "set4": ""}, "Vàng cấp 1: %s" % base)
+	# 170 × 3,36 × 1,6 = 913,9; 27 × 5,376 = 145,152.
 	var grown := Progression.stats("vang", _build(60, 5), top, ["vang"])
-	_check(grown.hp == 919 and grown.power_m == 145152 and grown.speed == 106, "Vàng 60 5★: %s" % grown)
-	# Đồ tối đa +45% máu, lực, +12% tốc: 1333, 210,47, 118,7.
+	_check(grown.hp == 914 and grown.power_m == 145152 and grown.speed == 106, "Vàng 60 5★: %s" % grown)
+	# Đồ tối đa +45% máu, lực, +12% tốc: 1325, 210,47, 118,7.
 	var full := {"collar": _worn("tin-collar"), "vest": _worn("field-vest"),
 		"band": _worn("cloth-band"), "paws": _worn("soft-paws")}
 	var geared := Progression.stats("vang", _build(60, 5, full), top, ["vang"], false)
-	_check(geared.hp == 1333 and geared.power_m == 210470 and geared.speed == 119, "đồ tối đa: %s" % geared)
+	_check(geared.hp == 1325 and geared.power_m == 210470 and geared.speed == 119, "đồ tối đa: %s" % geared)
 	# Một món, một nửa lẻ: vòng cổ Thường ô cấp 1 = 5,75%; khăn chia đôi 2,875%.
 	var collar := Progression.stats("vang", _build(1, 1, {"collar": _worn("red-collar", 1)}), one, ["vang"])
-	_check(collar.power_m == 28553 and collar.hp == 171, "vòng cổ: %s" % collar)
+	_check(collar.power_m == 28553 and collar.hp == 170, "vòng cổ: %s" % collar)
 	var band := Progression.stats("vang", _build(1, 1, {"band": _worn("cloth-band", 1)}), one, ["vang"])
-	_check(band.power_m == 27776 and band.hp == 176, "khăn: %s" % band)
+	_check(band.power_m == 27776 and band.hp == 175, "khăn: %s" % band)
 	_check(Progression.gear_bonus({}, top) == {"hp": 0, "power": 0, "speed": 0}, "ô trống cho 0")
 
 
@@ -77,8 +77,8 @@ func _units() -> void:
 	var canh := {"collar": _worn("tin-collar"), "vest": _worn("field-vest"),
 		"band": _worn("guard-band"), "paws": _worn("leather-paws")}
 	var unit := Progression.build_unit("vang", _build(1, 1, canh), one, ["vang"])
-	# Áo 15,75% + nửa khăn 7,875% + bộ 10% = 33,625%: 171 → 228,5 → 228.
-	_check(unit.set4 == "canh" and unit.hp == 228 and unit.start_gauge == 0, "Canh Sân 4: %s" % unit)
+	# Áo 15,75% + nửa khăn 7,875% + bộ 10% = 33,625%: 170 → 227,2 → 227.
+	_check(unit.set4 == "canh" and unit.hp == 227 and unit.start_gauge == 0, "Canh Sân 4: %s" % unit)
 	var chay := {"collar": _worn("reed-collar"), "vest": _worn("rain-coat"),
 		"band": _worn("blue-band"), "paws": _worn("runner-paws")}
 	unit = Progression.build_unit("may", _build(1, 1, chay), one, ["may"])
@@ -91,11 +91,11 @@ func _units() -> void:
 			"skill", "skill_pm", "set4", "start_gauge"]:
 		_check(unit.has(key), "build_unit thiếu " + key)
 	for pair: Array in [[1, 1000], [9, 1000], [10, 1200], [25, 1400], [40, 1600]]:
-		_check(Progression.build_unit("vang", _build(pair[0], 1), one, []).skill_pm == pair[1], "bậc chiêu %d" % pair[0])
+		_check(Progression.build_unit("muc", _build(pair[0], 1), one, []).skill_pm == pair[1], "bậc chiêu %d" % pair[0])
 	_check(Progression.build_unit("bong", _build(40, 1), one, []).skill_pm == 1300, "Bông bậc 4")
 	_check(Progression.build_unit("may", _build(40, 1), one, []).skill_pm == 1300, "Mây bậc 4")
 	_check(Progression.synergy(["vang", "muc", "milo", "bap", "bao"]) == {"hp": 160, "power": 60}, "đỡ đòn + đủ 4 vai")
-	_check(Progression.synergy(["milo", "lap", "xoay"]) == {"hp": 0, "power": 130}, "3 Cắn không cộng mức 2")
+	_check(Progression.synergy(["milo", "lap", "xoay"]) == {"hp": 0, "power": 110}, "3 Cắn không cộng mức 2")
 	_check(Progression.synergy(["may", "bao", "bap", "dau"]) == {"hp": 80, "power": 80}, "2 Hỗ trợ, 2 Sủa")
 
 
@@ -117,9 +117,9 @@ func _costs() -> void:
 		tunes[n] = GameData.stage(n).tune_pm
 		GameData.stage(n).tune_pm = 1000
 	_check(Progression.foe_pm(1) == 1000 and Progression.foe_pm(2) == 1055 and Progression.foe_pm(3) == 1113, "foe_pm đầu")
-	# 1055 chín lần là 1619, trùm chương × 1,1; màn 11 nối từ 1619 bằng 1029; màn 20 lại × 1,1.
-	_check(Progression.foe_pm(9) == 1535 and Progression.foe_pm(10) == 1781, "foe_pm trùm 10")
-	_check(Progression.foe_pm(11) == 1666 and Progression.foe_pm(20) == 2371, "foe_pm 11 và 20")
+	# 1055 chín lần là 1619, trùm chương × 1,04; màn 11 nối từ 1619 bằng 1029; màn 20 lại × 1,04.
+	_check(Progression.foe_pm(9) == 1535 and Progression.foe_pm(10) == 1684, "foe_pm trùm 10")
+	_check(Progression.foe_pm(11) == 1666 and Progression.foe_pm(20) == 2241, "foe_pm 11 và 20")
 	for n: int in tunes:
 		GameData.stage(n).tune_pm = tunes[n]
 	var stage := Progression.stage_for_battle(10)

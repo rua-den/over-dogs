@@ -26,14 +26,14 @@ Bốn vai: Đỡ đòn, Cắn, Sủa xa, Hỗ trợ.
 
 | Cún | Giống | Vai | Máu | Lực | Tốc | Tầm | Riêng |
 |---|---|---|---:|---:|---:|---:|---|
-| Vàng | Chó cỏ | Đỡ đòn | 171 | 27 | 106 | 1 | |
+| Vàng | Chó cỏ | Đỡ đòn | 170 | 27 | 106 | 1 | |
 | Mực | Border Collie | Đỡ đòn | 190 | 26 | 94 | 1 | Giảm 12% sát thương |
 | Tuyết | Samoyed | Đỡ đòn | 215 | 23 | 87 | 1 | Giảm 10% sát thương |
 | Milo | Corgi Cardigan | Cắn | 165 | 29 | 117 | 1 | |
 | Lạp Xưởng | Dachshund | Cắn | 140 | 24 | 104 | 2 | |
 | Xoáy | Phú Quốc | Cắn | 147 | 31 | 112 | 1 | |
 | Bắp | Golden | Sủa xa | 116 | 22 | 106 | 3 | |
-| Đậu | Beagle | Sủa xa | 112 | 21 | 104 | 3 | |
+| Đậu | Beagle | Sủa xa | 112 | 21 | 101 | 3 | |
 | Xù | Poodle | Sủa xa | 118 | 23 | 107 | 3 | |
 | Mây | Husky | Hỗ trợ | 185 | 27 | 98 | 1 | |
 | Bánh Bao | Pug | Hỗ trợ | 155 | 24 | 97 | 2 | |
@@ -50,7 +50,7 @@ Chiêu tự dùng sau mỗi 3 lượt. Đậu và Xù: 2 lượt. Tuyết: 4 lư
 | Vàng | Che bạn | Chạy tới bạn dưới nửa máu, dựng khiên và kéo quái về mình | Phải rời ô |
 | Mực | Lùa bầy | Đẩy quái một ô vào giữa, lùi 45% thanh của nó | Có thể đẩy nhầm vào hàng sau |
 | Tuyết | Ôm ấm | Hồi máu các bạn đứng sát | Đứng cụm thì dễ dính đòn quét |
-| Milo | Cắn gót | 160% lực, lùi nửa thanh | Con quái đó quay sang đánh Milo |
+| Milo | Cắn gót | 140% lực, lùi nửa thanh | Con quái đó quay sang đánh Milo |
 | Lạp Xưởng | Đào hầm | Chui ra sau lưng con đánh xa, 190% lực | Ra đó một mình |
 | Xoáy | Vồ | Nhảy vào con yếu nhất trong 4 ô, 190% lực, hạ được bằng cú vồ thì thêm 40% thanh | Dễ phá đội hình |
 | Bắp | Sủa vang | Trúng cả quái bên cạnh. Hạ quái thì tha đồ về, hồi máu cho bạn yếu nhất | |
@@ -80,8 +80,8 @@ Chiêu tự dùng sau mỗi 3 lượt. Đậu và Xù: 2 lượt. Tuyết: 4 lư
 |---|---|
 | 2 Đỡ đòn | +10% máu |
 | 2 Hỗ trợ | +8% máu |
-| 2 Cắn | +8% lực |
-| 3 Cắn | +13% lực |
+| 2 Cắn | +6% lực |
+| 3 Cắn | +11% lực |
 | 2 Sủa xa | +8% lực |
 | Đủ cả 4 vai | +6% máu và lực |
 
@@ -109,6 +109,7 @@ Có 4 thứ: cấp, sao, chiêu, ô đồ.
 - Mở ở cấp 10, 25 và 40. Hiệu lực thành 120%, 140%, 160%.
 - Riêng Bông mỗi bậc chỉ +10%, vì khiên của nó quá mạnh ở cuối game.
 - Riêng tiếng hú của Mây dừng ở 130%.
+- Riêng Vàng mỗi bậc chỉ +10% (110%, 120%, 130%).
 
 ### Hạng cún: Quen, Khéo, Độc
 
@@ -124,9 +125,9 @@ Tăng nhờ tắm, gãi, ném bóng. Mở chuyện riêng, dáng chụp ảnh, t
 
 ### Ví dụ: Vàng
 
-- Cấp 1: 180 máu, 27 lực.
-- Cấp 60, 5 sao, chưa mặc đồ: khoảng 968 máu, 145 lực.
-- Thêm đồ tối đa, chưa tính bộ: khoảng 1.400 máu, 210 lực, 122 tốc.
+- Cấp 1: 170 máu, 27 lực.
+- Cấp 60, 5 sao, chưa mặc đồ: khoảng 914 máu, 145 lực.
+- Thêm đồ tối đa, chưa tính bộ: khoảng 1.325 máu, 210 lực, 119 tốc.
 
 ## 5. Đồ
 
@@ -196,13 +197,13 @@ Cuối trận ghi, ví dụ, "Canh Sân đỡ 312 sát thương". Lưu được 
 
 | Thành viên | Tỉ lệ thắng |
 |---|---:|
-| Vàng, Milo, Lạp Xưởng, Bắp, Mây | 97% |
-| Vàng, Mực, Milo, Lạp Xưởng, Xoáy | 93% |
-| Vàng, Xoáy, Đậu, Xù, Bánh Bao | 93% |
-| Tuyết, Bắp, Đậu, Mây, Bánh Bao | 87% |
-| Vàng, Lạp Xưởng, Xoáy, Xù, Bông | 77% |
+| Vàng, Mực, Milo, Lạp Xưởng, Xoáy | 97% |
+| Vàng, Milo, Bắp, Đậu, Mây | 90% |
+| Vàng, Milo, Bắp, Đậu, Bánh Bao | 87% |
+| Mực, Milo, Bắp, Đậu, Mây | 83% |
+| Vàng, Tuyết, Milo, Lạp Xưởng, Xoáy | 80% |
 
-**Còn phải chỉnh:** Milo có mặt trong 75% của 40 đội mạnh nhất cuối game, Vàng 65%, Bắp 63%. Mục tiêu là không quá 60%.
+**Còn phải chỉnh:** Bắp và Bánh Bao có mặt trong 63% của 40 đội mạnh nhất cuối game. Mục tiêu là không quá 60%.
 
 **Xếp đội có nghĩa thật:** cùng sức mạnh, thế đứng tốt nhất chịu được quái mạnh hơn 15%. Thế tệ nhất chỉ chịu được quái yếu hơn 14%.
 
@@ -210,8 +211,8 @@ Cuối trận ghi, ví dụ, "Canh Sân đỡ 312 sát thương". Lưu được 
 
 ### Độ khó
 
-- Màn 1–10: quái +5,5% mỗi màn. Từ màn 11: +2,9%. Màn trùm nhân thêm 1,1.
-- Đã thử nhân 1,25 cho trùm: người chơi kẹt một chỗ 5–8 ngày. Giữ 1,1 thì chỗ kẹt dài nhất khoảng 3 ngày, trong lúc đó vẫn lên sao, lên chiêu.
+- Màn 1–10: quái +5,5% mỗi màn. Từ màn 11: +2,9%. Màn trùm nhân thêm 1,04.
+- Đã thử nhân 1,25 cho trùm: người chơi kẹt một chỗ 5–8 ngày. Ở 1,04 thì chỗ kẹt dài nhất khoảng 2 ngày, trong lúc đó vẫn lên sao, lên chiêu.
 - Thua thì màn hình nói rõ vì sao và gợi ý: đổi chỗ, đổi bộ đồ, hay nâng cấp.
 
 ### Bốn loại tiền

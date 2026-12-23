@@ -42,7 +42,7 @@ Phần này thay các đoạn cũ bên dưới khi hai bên khác nhau. Đoạn 
 | 5 · Ra mắt nhỏ | Đo người chơi quay lại trước khi làm thêm |
 | 6 · Mở bán | Chỉ sau khi Bước 5 đạt |
 
-**Tình trạng 24/12/2026:** Bước 1 còn thiếu phép thử trên điện thoại thật (hoãn, đang làm bản PC trước). Bước 2 đã nằm trong game, còn phải hạ Milo và Vàng trong nhóm đội mạnh và chỉnh nhịp ngày 7, xem [BALANCE](BALANCE.md). Bước 3 chơi được đủ 20 màn trên PC, còn thiếu dáng đánh, trúng đòn, ngã và tranh Cóc Tía. Cổng A cần người lạ chơi thử, chưa làm.
+**Tình trạng 24/12/2026:** Bước 1 còn thiếu phép thử trên điện thoại thật (hoãn, làm bản PC trước). Bước 2 xong phần máy: 12 cún nằm trong khoảng cho phép, không ai kẹt quá 2 ngày trong mô phỏng, xem [BALANCE](BALANCE.md) cho các chỗ còn lệch. Bước 3 chơi được đủ 20 màn trên PC, động tác đánh, trúng đòn, ngã làm bằng code; còn thiếu tranh riêng cho Cóc Tía và số đo độ mượt mới. **Cổng A cần 10–15 người lạ chơi thử, chưa làm. Chưa qua cổng này thì chưa làm Bước 4.**
 | 7 · Mở rộng | Vùng đồng quê, tài khoản, bày trận quái, sàn diễn |
 
 ## Điều chỉnh đã chốt · Các cún không đánh đồng loại
