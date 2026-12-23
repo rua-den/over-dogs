@@ -257,7 +257,7 @@ const CampaignUI=(()=>{
     if(!kilnOpen(s)||s.team.length!==5)return kilnBrief();
     const ids=[...s.team],squad=ids.map(id=>({...spec(id),...E.stats(s,id),name:names(id)}));
     app.dataset.back='battle';app.dataset.scene='campaignFight';app.innerHTML='<section id="combat-slot" aria-label="Trận ngoại truyện sân lò gốm"></section>';
-    battle=B.mount($('#combat-slot'),{stageId:B.sideStage.id,squad,formation:recallDeployment('campaign',ids),
+    battle=B.mount($('#combat-slot'),{stageId:B.sideStage.id,squad,vangWorn:wornBy(s,'vang').map(g=>g.id),formation:recallDeployment('campaign',ids),
       onFormationChange:f=>rememberDeployment('campaign',ids,f),onStart:()=>kilnOpen(read()),
       retreatMessage:'Rời lò gốm không mất cơm. Bạn có thể quay lại bất cứ lúc nào.',onBack:()=>jump('kilnBrief'),
       onResult:r=>{lastResult=r;if(r.outcome==='won'&&!marked()){state.kilnWatchWon=true;save()}jump('kilnResult')}
@@ -277,7 +277,7 @@ const CampaignUI=(()=>{
     app.dataset.back='battle';app.dataset.scene='campaignFight';app.innerHTML='<section id="combat-slot" aria-label="Trận chiến trong xóm"></section>';
     const finish=out=>{if(runToken===null)return false;const ev=transact({type:'settleStage',stage:d.id,token:runToken,outcome:out});
       runToken=null;return !!ev};
-    battle=B.mount($('#combat-slot'),{stageId:d.id,squad,formation:recallDeployment('campaign',s.team),
+    battle=B.mount($('#combat-slot'),{stageId:d.id,squad,vangWorn:wornBy(s,'vang').map(g=>g.id),formation:recallDeployment('campaign',s.team),
       onFormationChange:f=>rememberDeployment('campaign',s.team,f),onStart:()=>{const ev=transact({type:'beginStage',stage:d});runToken=ev?.token??null;return !!ev},
       onRetreat:()=>finish('retreated'),onBack:()=>jump('campaignBrief'),
       onResult:r=>{if(finish(r.outcome)){lastResult=r;jump('campaignReward')}}

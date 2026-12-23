@@ -65,6 +65,8 @@ for glob in ('art/run/*.webp','battle/assets/dog-*.png','art/generated-dogs/gear
 # Never ship editing masters: resident profiles and optional kiln have fixed runtime names.
 files += [play/'art/generated-yard'/name for name in ('san-lo-gom.webp','kiln-crab.webp')]
 files += [play/'art/gear-fit-v2'/name for name in ('manifest.json','vang.png','collie.png','milo.png','golden.png','dachshund.png','pug.png')]
+# Authored Idle layer exports only, never include the source master or the rest of the folder.
+files += [play/'art/gear-vang-idle-v1'/name for name in ('manifest.json','field-vest.png','soft-paws.png','leather-paws.png','runner-paws.png','cloth-band.png','blue-band.png','guard-band.png','red-collar.png','reed-collar.png','tin-collar.png')]
 files=list(dict.fromkeys(files))
 missing=[str(p) for p in files if not (root/p).is_file()]
 if missing: raise SystemExit('Missing runtime file: '+', '.join(missing))

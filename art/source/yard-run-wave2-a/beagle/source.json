@@ -1,0 +1,12 @@
+{
+  "tool": "ChatGPT ImageGen",
+  "identity": "beagle",
+  "referenceCommit": "f1cd96a1f4d4a723277a6d2313f3330ed56ae3b0",
+  "reference": "prototypes/p0a5-04/art/battle-idle-v1/beagle.png",
+  "referenceSHA256": "a5f3f563dd5c65e1719287cae010080a379e7540c7fb1bc53ea6dd91da2b6c8c",
+  "generatorOutputSHA256": "d1d7be1a581fa4d354c64f34e3f294022f18e29ae22473a5001aeda56deab057",
+  "retainedSourceSHA256": "a45ea6bb61bf8be488027539ac11063d6654be4b5c633a6b9211179c48d5321c",
+  "retainedSource": "master.webp",
+  "retainedTransform": "Max 960 px per side, aspect preserved, RGBA lossless WebP",
+  "approved": false
+}

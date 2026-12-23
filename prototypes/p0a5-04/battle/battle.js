@@ -144,7 +144,7 @@
         if(u.hp<=0) continue;
         const token=renderToken(u,setupMode,m.logs.at(-1),selected);
         token.style.gridArea=(PY(u.pos)+1)+' / '+(PX(u.pos)+1);
-        tokenRefs.set(u.id,token);mat.append(token);idle?.add(token,u);
+        tokenRefs.set(u.id,token);mat.append(token);idle?.add(token,u,false,!u.foe&&u.id===0?options.vangWorn:[]);
       }
       return el('div',{class:'od-b-scene'},[mat]);
     }
