@@ -335,6 +335,18 @@
         480,
         420
       ]
+    },
+    "kiln-crab": {
+      "file": "art/battle-idle-v1/kiln-crab.png",
+      "cell": 128,
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": [
+        620,
+        260
+      ]
     }
   }
 }

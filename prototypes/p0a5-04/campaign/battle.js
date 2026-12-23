@@ -26,7 +26,13 @@
      src('Hộ Vệ Đa Cổ','Mộc linh','root-guardian',325,38,103,2,7,'boss'),src('Cóc rễ','Cóc đầm','bog-toad',145,26,84,1,11),src('Bọ vỏ cây','Bọ cánh cứng','beetle',145,26,86,1,13),src('Lửa lá','Đốm lửa ma','wisp',129,23,110,1,1,'weak'),src('Lửa rêu','Đốm lửa ma','wisp',115,24,100,3,3,'weak')]}
   ];
   const deepFreeze=x=>{for(const v of Object.values(x))if(v&&typeof v==='object')deepFreeze(v);return Object.freeze(x);};deepFreeze(stages);
-  const byId=new Map(stages.map(s=>[s.id,s]));
+  // A non-economic neighborhood side route. Do not include in the five required stages.
+  const sideStage=deepFreeze({id:'san-lo-gom',name:'Sân lò gốm',region:'Ngoại truyện · Đầu làng',goal:'eliminate',
+    description:'Mẻ gốm vừa ra lò bỗng cựa mình! Cua Gốm giữ giữa sân, còn hai đốm lửa rình ở hai mép. Che cho cún đánh xa khi bọ tràn tới.',
+    foes:[src('Cua Gốm','Linh vật lò gốm','kiln-crab',238,30,98,1,7),
+          src('Bọ đất nung','Bọ cánh cứng','beetle',146,22,90,1,10),src('Bọ tro','Bọ cánh cứng','beetle',146,22,90,1,14),
+          src('Lửa men lam','Đốm lửa ma','wisp',104,25,105,3,0,'weak'),src('Lửa than','Đốm lửa ma','wisp',104,25,105,3,4,'weak')]});
+  const byId=new Map([...stages,sideStage].map(s=>[s.id,s]));
   function validateSquad(squad){
     if(!Array.isArray(squad)||squad.length!==5)throw Error('Chọn đúng năm cún.');
     if(new Set(squad.map(u=>u?.id)).size!==5)throw Error('Không xếp cùng một cá thể hai lần.');
@@ -86,7 +92,7 @@
         return event('splash','quét rễ trúng '+t.name+' −'+damage+(splash.length?' · '+splash.length+' cún lân cận':''),t.id,damage,splash);
       }
       const special=u.acts%3===0, damage=unitDamage(u.pow+(special?Math.floor(u.pow*.30):0),t);
-      return event('hit',(special?'tung chiêu':u.foe?({rat:'vồ',beetle:'húc',crow:'mổ','bog-toad':'phóng lưỡi trúng',wisp:'phóng lửa về phía','root-guardian':'quật rễ trúng'}[u.art]||'đánh'):u.range>=2?'sủa':'cắn')+' '+t.name+' −'+damage,t.id,damage);
+      return event('hit',(special?'tung chiêu':u.foe?({rat:'vồ',beetle:'húc','kiln-crab':'kẹp',crow:'mổ','bog-toad':'phóng lưỡi trúng',wisp:'phóng lửa về phía','root-guardian':'quật rễ trúng'}[u.art]||'đánh'):u.range>=2?'sủa':'cắn')+' '+t.name+' −'+damage,t.id,damage);
     }
     if(u.stake!==null){
       const stake=m.stakes.find(s=>s.cell===u.stake);
@@ -152,7 +158,7 @@
   const button=(text,action,click,klass='')=>el('button',{type:'button',class:'od-b-btn '+klass,text,action,click});
   // One approved portrait per adult; derive only a horizontal facing transform, never substitute a breed.
   const locks={'co-vang':'co-vang-v2','border-collie':'border-collie-v2','golden-retriever':'golden-retriever-v1','siberian-husky':'siberian-husky-v2','pembroke-corgi':'pembroke-corgi-v1','beagle':'beagle-v2','cardigan':'cardigan-v2','phu-quoc':'phu-quoc-v3','milo':'milo-v2','dachshund':'dachshund-v2','pug':'pug-v2'};
-  const dogSrc=(u,face,base)=>u.foe?new URL('../battle/assets/unknown-foe.svg',scriptURL).href:u.art==='vang-battle'?new URL('../battle/assets/dog-vang.png',scriptURL).href:new URL('../art/roster-v003/'+locks[u.art]+'.webp',scriptURL).href;
+  const dogSrc=(u,face,base)=>u.foe?new URL(u.art==='kiln-crab'?'../art/generated-yard/kiln-crab.webp':'../battle/assets/unknown-foe.svg',scriptURL).href:u.art==='vang-battle'?new URL('../battle/assets/dog-vang.png',scriptURL).href:new URL('../art/roster-v003/'+locks[u.art]+'.webp',scriptURL).href;
   const image=(u,face='down',base)=>el('img',{class:'od-b-dog',alt:'',draggable:'false',src:dogSrc(u,face,base)});
   function meter(kind,fill){
     const i=el('i');i.style.width=Math.min(100,Math.max(0,fill))+'%';
@@ -176,7 +182,7 @@
     let form=legal(options.formation)?[...options.formation]:[...base], selected=null;
     let match=null, id=0, pause=false, speed=1, last=0, fraction=0,endDelay=0, destroyed=false, didEnd=false;
     const audio=globalThis.OverDogsSound;
-    let lastSoundTick=-1,started=false;
+    let nextCue=0,started=false;
     let stakeRefs=[], holdStatus=null;
     let tokenRefs=new Map(), panel=null, score=null, log=null, eventText=null, currentClock=null, controls=null;
     const wrap=el('section',{class:'od-b-wrap od-mvp-battle','aria-label':stage.name,'data-stage':stage.id});
@@ -230,7 +236,7 @@
       const go=button(setupMode?'Bản đồ':'Rút lui',setupMode?'back':'retreat',setupMode?()=>back():retreat,'od-b-back');
       score=el('strong',{class:'od-b-score',text:'5 : 5','aria-label':'Cún và quái còn trên sân'});
       const tools=el('div',{class:'od-b-headtools'},[score]);
-      if(audio){const volume=el('button',{class:'od-sound',type:'button','data-od-sound':'','aria-label':'Âm thanh'});tools.prepend(volume);}
+      if(audio){const volume=el('button',{class:'od-media-quick',type:'button','data-od-sound':'mute','aria-label':'Âm thanh'});tools.prepend(volume);}
       return el('header',{class:'od-b-top'},[go,title,tools]);
     }
     function portraits(m,setupMode){
@@ -297,10 +303,11 @@
       holdStatus=stage.goal==='hold'?el('p',{class:'od-mvp-hold','aria-label':'Thời lượng giữ cọc',text:'Mình 0,0 / 20s · Địch 0,0 / 20s'}):null;
       panel=el('section',{class:'od-b-dock'},[portraits(match,false),...(holdStatus?[holdStatus]:[]),log,controls]);
       wrap.replaceChildren(head(false),board(match,false),panel);
-      audio?.paint();audio?.cue('start');lastSoundTick=-1;
+      audio?.paint();nextCue=0;
       updateControls();id=requestAnimationFrame(frame);
     }
     function refresh(beforeTick){
+      if(audio)nextCue=audio.batch(match.logs,nextCue,tokenRefs);
       const acting=new Map();
       for(let i=match.logs.length-1;i>=0 && match.logs[i].tick>beforeTick;i--){const event=match.logs[i];if(!acting.has(event.actor))acting.set(event.actor,event.target);}
       const lastEvent=match.logs.at(-1);
@@ -328,7 +335,7 @@
         holdStatus.textContent='Mình '+sec(match.hold[0])+' / 20s · Địch '+sec(match.hold[1])+' / 20s';
         holdStatus.setAttribute('aria-label',holdStatus.textContent+'. '+match.stakes.map((s,i)=>STAKE_NAMES[i]+': '+names[s.contested?'contested':s.owner||'empty']).join(', '));
       }
-      if(lastEvent){eventText.textContent=lastEvent.text;if(lastEvent.tick!==lastSoundTick){lastSoundTick=lastEvent.tick;audio?.cue('battle');}}
+      if(lastEvent)eventText.textContent=lastEvent.text;
     }
     function frame(now){
       if(destroyed||didEnd)return;
@@ -341,7 +348,7 @@
         if(match.outcome){
           endDelay+=delta;
           if(endDelay>=450){
-            didEnd=true;idle?.pause(true);
+            didEnd=true;idle?.pause(true);if(match.outcome!=='draw')audio?.cue(match.outcome==='won'?'victory':'defeat');
             const data=resultData(match,form);
             if(options.onResult)options.onResult(data);
             else {
@@ -364,5 +371,5 @@
     while(!m.outcome)step(m);
     return resultData(m,formation);
   }
-  globalThis.ODMVPBattle=Object.freeze({mount,simulate,stages,standard:STANDARD});
+  globalThis.ODMVPBattle=Object.freeze({mount,simulate,stages,sideStage,standard:STANDARD});
 })();

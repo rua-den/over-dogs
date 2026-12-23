@@ -1,0 +1,82 @@
+{
+  "yard": {
+    "file": "yard.ogg",
+    "frames": 548571,
+    "sample_rate": 24000,
+    "loop": true,
+    "bytes": 51006,
+    "sha256": "b474c12b38d3366414d38104116e5445c96116c744c75dd13c760868a3e2935f"
+  },
+  "map": {
+    "file": "map.ogg",
+    "frames": 606316,
+    "sample_rate": 24000,
+    "loop": true,
+    "bytes": 55140,
+    "sha256": "10b5d42cf8b03e5c8e37ec6e75134d36b9b102da435782096dad62219dedac45"
+  },
+  "battle": {
+    "file": "battle.ogg",
+    "frames": 411429,
+    "sample_rate": 24000,
+    "loop": true,
+    "bytes": 52273,
+    "sha256": "3ea4fe3e356e892481d3aaa6e21e61c3416fd83f987bcd7ce02d71b7c7afe039"
+  },
+  "feed": {
+    "file": "feed.ogg",
+    "frames": 10680,
+    "sample_rate": 24000,
+    "loop": false,
+    "bytes": 4951,
+    "sha256": "13a64f7eb257bc9579213cdd107e12bd721733b398150fd33a465f4ba0afdc26"
+  },
+  "equip": {
+    "file": "equip.ogg",
+    "frames": 10320,
+    "sample_rate": 24000,
+    "loop": false,
+    "bytes": 4865,
+    "sha256": "75bd44269b1f83289514d75a11557032a28d848a786c55fc2738f7f0a4948d3b"
+  },
+  "ball": {
+    "file": "ball.ogg",
+    "frames": 11040,
+    "sample_rate": 24000,
+    "loop": false,
+    "bytes": 5050,
+    "sha256": "5cdb69250b412244f1502f1a495358e0366c1439d141f0e966a02d53fe23b8ba"
+  },
+  "hit": {
+    "file": "hit.ogg",
+    "frames": 4152,
+    "sample_rate": 24000,
+    "loop": false,
+    "bytes": 4362,
+    "sha256": "a84db4583321d056c05ea6f81ce2d1dd020304aaf12240b4bb0a9c4269fda2c0"
+  },
+  "windup": {
+    "file": "windup.ogg",
+    "frames": 26280,
+    "sample_rate": 24000,
+    "loop": false,
+    "bytes": 5487,
+    "sha256": "fbedf306799dbe6917cbad9cfa9a21de841fe1fea5a757b8d9797096552a3955"
+  },
+  "victory": {
+    "file": "victory.ogg",
+    "frames": 30360,
+    "sample_rate": 24000,
+    "loop": false,
+    "bytes": 6560,
+    "sha256": "cdafd124d81e882b1bcbf880d0f4edb31984e4706ff49dda35ac497853f52a17"
+  },
+  "defeat": {
+    "file": "defeat.ogg",
+    "frames": 28440,
+    "sample_rate": 24000,
+    "loop": false,
+    "bytes": 5495,
+    "sha256": "e3c9e99a841e7ff673cc9d25a5dda2713b113e561be18c525585cd5b2cfee248"
+  }
+}

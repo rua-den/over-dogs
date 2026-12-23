@@ -5,6 +5,7 @@
 .od-mvp-battle .od-b-scene{width:100%;min-height:0}
 /* The authored Sân phơi / tutorial terrain remains the fallback below every new plate.
    Art and clickable tiles are independent layers; a missing plate cannot disable a fight. */
+.od-mvp-battle[data-stage="san-lo-gom"] .od-b-scene{--od-terrain:url("../art/generated-yard/san-lo-gom.webp")}
 .od-mvp-battle[data-stage="ngo-tre"] .od-b-scene{--od-terrain:url("../art/generated-yard/ngo-tre.webp")}
 .od-mvp-battle[data-stage="bo-muong"] .od-b-scene{--od-terrain:url("../art/generated-yard/bo-muong.webp")}
 .od-mvp-battle[data-stage="ben-nuoc"] .od-b-scene{--od-terrain:url("../art/generated-yard/ben-nuoc.webp")}
