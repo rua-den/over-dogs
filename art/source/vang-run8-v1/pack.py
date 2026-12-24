@@ -26,7 +26,8 @@ def bbox_art(im):
     im=im.copy(); im.putalpha(Image.fromarray(np.uint8(keep)*255))
     return im.crop(bounds),bounds,round(counts[order[1]]/peak,3) if len(order)>2 else 0
 def atlas(direction):
-    master=ROOT/'masters'/f'{direction}.png'; im=Image.open(master).convert('RGBA'); w,h=im.size
+    state=json.loads((ROOT/'review-state.json').read_text()).get(direction,{'master':direction+'.png','decision':'UNREVIEWED','note':''})
+    master=ROOT/'masters'/state['master']; im=Image.open(master).convert('RGBA'); w,h=im.size
     cells=[]
     for i in range(12):
         x=i%4;y=i//4; box=(round(x*w/4),round(y*h/3),round((x+1)*w/4),round((y+1)*h/3))
@@ -45,10 +46,10 @@ def atlas(direction):
           'actual48_sha256_rgba':hashlib.sha256(icon.tobytes()).hexdigest(),'duration_ms':30,'lift_px':LIFT[i]})
     if len({f['sha256_rgba'] for f in frames})!=12: raise ValueError('identical decoded poses '+direction)
     dst=ROOT/'atlas'/f'{direction}.png';out.save(dst,optimize=True);mini.save(ROOT/'proof'/f'{direction}-actual48.png',optimize=True)
-    return {'source':'masters/'+master.name,'source_sha256':digest(master),'source_px':[w,h],'atlas':'atlas/'+dst.name,
+    return {'art_decision':state['decision'],'review_note':state['note'],'source':'masters/'+master.name,'source_sha256':digest(master),'source_px':[w,h],'atlas':'atlas/'+dst.name,
        'atlas_sha256':digest(dst),'pixel_scale':round(scale,6),'frame_px':[128,128],'pivot':PIVOT,'loop_ms':360,'frames':frames}
 def resource(ds):
-    s=[f'[gd_resource type="SpriteFrames" load_steps={2+13*len(ds)} format=3]','']
+    s=[f'[gd_resource type="SpriteFrames" load_steps={1+13*len(ds)} format=3]','']
     for d in ds:s.append(f'[ext_resource type="Texture2D" path="res://atlas/{d}.png" id="A_{d}"]')
     s.append('')
     for d in ds:

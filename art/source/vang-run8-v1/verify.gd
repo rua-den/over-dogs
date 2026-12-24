@@ -35,7 +35,23 @@ func _verify() -> void:
             if decoded.has(key):
                 fail("duplicate decoded pose " + str(i) + " in " + str(d)); return
             decoded[key]=true
-        print("PASS Godot direction ",d,": imported atlas, twelve unique decoded poses and SpriteFrames regions")
+        dog.stop()
+        dog.play(anim)
+        var visited := {}
+        var previous: int = -1
+        var wrapped := false
+        for tick in 140:
+            await process_frame
+            var index: int = dog.frame
+            visited[index] = true
+            if previous >= 0 and index < previous:
+                wrapped = true
+            previous = index
+            if wrapped and visited.size() == 12:
+                break
+        if not wrapped or visited.size() != 12:
+            fail("did not observe complete 12-frame playback loop: " + str(d) + " " + str(visited)); return
+        print("PASS Godot direction ",d,": 12 unique decoded poses, atlas regions and complete live playback loop")
     print("PASS ",data.facing_order.size(),"/8 candidate direction(s); static art and orientation require visual review")
     dog.queue_free(); quit(0)
 
