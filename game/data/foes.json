@@ -40,6 +40,7 @@
     {"id": "ken-nhat-thuc", "name": "Kén Nhật Thực", "art": "root-guardian", "tag": "boss", "hp": 430, "power": 26, "speed": 95, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Hộ Vệ. Cọc từ trường và dải che có dấu riêng, chưa có sprite Kén Nhật Thực."},
     {"id": "bao-tu-sao", "name": "Bào Tử Sao", "art": "wisp", "tag": "wisp", "hp": 155, "power": 19, "speed": 96, "range": 2, "pattern": "weak", "art_note": "Tạm dùng atlas Lửa ma. Hình thoi báo đợt tách thật; chưa có sprite bào tử riêng."},
     {"id": "bao-tu-con", "name": "Bào Tử Con", "art": "wisp", "tag": "wisp", "hp": 65, "power": 12, "speed": 90, "range": 1, "pattern": "near", "art_note": "Tạm dùng atlas Lửa ma cỡ nhỏ. Không tự sinh thêm con."},
-    {"id": "bo-vo-trang", "name": "Bọ Vỏ Trăng", "art": "beetle", "tag": "shell", "hp": 168, "power": 19, "speed": 92, "range": 1, "pattern": "near", "shell": true, "art_note": "Tạm dùng atlas Bọ sừng; dùng luật vỏ thường, chưa có sprite vỏ trăng."}
+    {"id": "bo-vo-trang", "name": "Bọ Vỏ Trăng", "art": "beetle", "tag": "shell", "hp": 168, "power": 19, "speed": 92, "range": 1, "pattern": "near", "shell": true, "art_note": "Tạm dùng atlas Bọ sừng; dùng luật vỏ thường, chưa có sprite vỏ trăng."},
+    {"id": "mau-sao-tinh", "name": "Mẫu Sào Tinh", "art": "root-guardian", "tag": "boss", "hp": 425, "power": 25, "speed": 95, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Hộ Vệ; giáp gương và ô báo tách do bàn chiến đấu hiển thị."}
   ]
 }

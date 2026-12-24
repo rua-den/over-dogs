@@ -590,7 +590,10 @@ func _foe_turn(u: DogUnit) -> void:
 		_ev_kind = "sweep"
 		_ev_target = t.id
 		return
-	_basic_attack(u, t, FOE_SPECIAL_PM if not boss and u.acts % 3 == 1 else Fx.ONE)
+	# The final broodmother gives up her mirror and charged attacks after the hatch.
+	# Keep the ordinary-foe cadence everywhere else, including stage 76.
+	var charged := not boss and u.split_phase != 2 and u.acts % 3 == 1
+	_basic_attack(u, t, FOE_SPECIAL_PM if charged else Fx.ONE)
 
 
 ## Telegraph on one actor turn and resolve on the next even if the chosen column is now empty.
