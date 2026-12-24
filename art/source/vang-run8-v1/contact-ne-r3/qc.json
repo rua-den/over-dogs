@@ -1,0 +1,122 @@
+{
+  "baseline": "23dc3ca728c5f2c7c3e5cc24ecf98b12700d4b35",
+  "changed_1based": [
+    8,
+    9
+  ],
+  "unchanged_r2_positions": 94,
+  "source_sha256": "38a1dd34328466f684002e490087a30959bd63f4452d11978e7a8bbd4b816a84",
+  "reference_sha256": "8e0f8f2a0dcecd21a4afd89101503e0451c6635803135420f109cbcf70e66782",
+  "source_boxes": [
+    [
+      298,
+      144,
+      765,
+      642
+    ],
+    [
+      1142,
+      139,
+      1639,
+      646
+    ]
+  ],
+  "scale": 0.16716417910447762,
+  "pivot": [
+    64,
+    119
+  ],
+  "clock_ms": [
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30
+  ],
+  "old_mask48": [
+    23.7,
+    26.3,
+    20.5,
+    7.6,
+    21.1,
+    20.9,
+    20.6,
+    41.5,
+    21.3,
+    28.1,
+    38.4,
+    10.2
+  ],
+  "new_mask48": [
+    23.7,
+    26.3,
+    20.5,
+    7.6,
+    21.1,
+    20.9,
+    21.2,
+    16.7,
+    17.3,
+    28.1,
+    38.4,
+    10.2
+  ],
+  "sha256_rgba128": [
+    "fad66c1d336d179726823bfa0f42e2e11b5e272a56969502e28aea05944d5c7e",
+    "d1ca85277b18748636f5c531406323e590b9dab4d1550bda025e3fb6af5615ce",
+    "a4df9f2ed44b68cdc9441d31abc00d0f38335d5ec8ad0e73c79a02fc22638c4a",
+    "b35e6664e56a7c31d08cf52f898cd5db578efd0cb3bda213c43856ec2fb1b461",
+    "e537bf0206c6cd165092e6fefc8eedca518f294cb741fae02a84b04c1c99136b",
+    "05f3f0d4e6fb5fe7fe00a4ebf94e4c89b67b11f3431e7939e9d3ab39db2b71e5",
+    "3399ed9167e12ea8c57f33b417fc65d2d8478510aaeda782614eece936cb7ed9",
+    "c04e80897e81022940154a370dd63451c5a25dc733a0ffb56b03f904f9d67f46",
+    "99c452dec6da9089e6177089813a7417fa707369a3dd43911353a50185b244c9",
+    "056362442cf18003392e0fee13c2d6bd305441a3be27d062c5dfc3dafd0890b5",
+    "51f54e16f5e7f47c0abcd8c221a44aa63243dcff6d679d7b539b69e1a44b1834",
+    "f6421dcbe93701b59829385e47bc3d3b1502ef0d3c05867899246559aeef94a5"
+  ],
+  "sha256_rgba48": [
+    "e966f67d03791b9360645ca67e79a431f84e530c91900231e968bf3266926800",
+    "86f02d998f2f57544836c0e4b04105171632d555635aff8eb93a020b443669fa",
+    "582d38a6c4c748139105c1a9f4218f72bf834ec0dcf86bf948e24d571c1e6013",
+    "a94b8b56f6a26a1aed09c0ce1d4d55b076f6eef72a5c81f203d341b063732023",
+    "84572deda66f404c411b9f184c709a70fe5042006ae3a1e23cb27360921990e4",
+    "04d12f52e94b3babe084471379c8711f7c664d4cf5db653528848c3fe31f11ec",
+    "286c314175cd63f8bbc0604efac78a1bd5fd983d4d64c247f409ee0de2c0237f",
+    "7e4bcc02214c2d3f5d980b2ae6b5404dc7315463b0250f249d4824541ebf1150",
+    "0305d556042ca151c90bc77966a5c7c4d5f0fd2b73c765caeef61ed898ac76a4",
+    "feef01ce0cfeb6d363d09be0705f59c0bc3139b012668aa96a78b98b63a6a45f",
+    "e3e6ab9530c4be10de640b4b5a4bdef6934f7bd832e871726dc924e8a8c09248",
+    "b0d9eb5cdcae10c4260a33ca384e2a02499f7c854b87a02104cc3588d66a7b92"
+  ],
+  "atlas_sha256": "80ec06343379da22a092510fad36498ce92d03ef37d735ac5340135f3fc0fc99",
+  "collar_centroid_oldnew": [
+    [
+      [
+        75.3,
+        75.5
+      ],
+      [
+        75.2,
+        71.4
+      ]
+    ],
+    [
+      [
+        77.0,
+        66.1
+      ],
+      [
+        77.6,
+        72.2
+      ]
+    ]
+  ]
+}
