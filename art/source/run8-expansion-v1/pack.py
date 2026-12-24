@@ -23,6 +23,12 @@ def main(folder, only=None):
   # Some independently painted limbs cross a mathematical 1/4-width line
   # despite intact transparent space between neighbours. Find the real gutters;
   # never clip the limb or silently recover a sheet missing a major component.
+  audit_overrides={}
+  matte_cfg=D/'source-alpha.json'
+  if matte_cfg.exists() and d in json.loads(matte_cfg.read_text()):
+   recipe=json.loads(matte_cfg.read_text())[d]
+   assert recipe['master_sha256']==h(path.read_bytes()) and 112<=recipe['floor']<=192
+   aa=np.array(im.getchannel('A'));aa[aa<recipe['floor']]=0;im.putalpha(Image.fromarray(aa));audit_overrides['source_alpha']=recipe
   mask=np.asarray(im)[:,:,3]>=112; cc,num=ndimage.label(mask,structure=np.ones((3,3)))
   cleanup_info=None
   spec=D/'source-cleanups.json'
@@ -34,13 +40,22 @@ def main(folder, only=None):
    cc,num=ndimage.label(mask,structure=np.ones((3,3)));assert num==12
    cleanup_info={'method':recipe['method'],'min_body_area':int(sz[rank[11]]),'largest_rejected_disconnected_area':int(sz[rank[12]]),'original_intact':True,'note':recipe['note']}
   bounds=[(sl[1].start,sl[0].start,sl[1].stop,sl[0].stop) for sl in ndimage.find_objects(cc) if sl and sl[1].stop-sl[1].start>w*.022 and sl[0].stop-sl[0].start>hh*.035 and np.sum(mask[sl])>350]
+  ys=[round(y*hh/3) for y in range(4)]
+  gutter_cfg=D/'source-gutters.json'
+  if gutter_cfg.exists() and d in json.loads(gutter_cfg.read_text()):
+   recipe=json.loads(gutter_cfg.read_text())[d];assert recipe['master_sha256']==h(path.read_bytes())
+   groups=[[b for b in bounds if y*hh/3<(b[1]+b[3])*.5<(y+1)*hh/3] for y in range(3)]
+   assert all(len(g)==4 for g in groups)
+   gaps=[(max(b[3] for b in groups[i]),min(b[1] for b in groups[i+1])) for i in (0,1)]
+   assert all(hi-lo>=4 for lo,hi in gaps)
+   ys=[0]+[(lo+hi)//2 for lo,hi in gaps]+[hh];audit_overrides['true_horizontal_gutters']={'recipe':recipe,'open_intervals':gaps,'cuts':ys}
   rows=[]
   for y in range(3):
    group=sorted([b for b in bounds if y*hh/3<(b[1]+b[3])*.5<(y+1)*hh/3])
    assert len(group)==4,(d,'not exactly four subjects in row',y,len(group))
    xs=[0]+[(a[2]+b[0])//2 for a,b in zip(group,group[1:])]+[w]
    assert all(b[0]-a[2]>=4 for a,b in zip(group,group[1:])),(d,'neighbouring subjects collide',y)
-   rows.extend([(xs[x],round(y*hh/3),xs[x+1],round((y+1)*hh/3)) for x in range(4)])
+   rows.extend([(xs[x],ys[y],xs[x+1],ys[y+1]) for x in range(4)])
   for i,box in enumerate(rows):
    crop,bounds,secondary=bbox_art(im.crop(box)); margins=(bounds[0],bounds[1],box[2]-box[0]-bounds[2],box[3]-box[1]-bounds[3])
    if min(margins)<2 or secondary>.18:raise ValueError(f'{folder}/{d} slot {i+1} needs visual inspection: margins {margins}, secondary {secondary}')
@@ -59,6 +74,7 @@ def main(folder, only=None):
   ds=[round(100*(a^b).sum()/(a|b).sum(),1) for a,b in zip(masks,masks[1:]+masks[:1])]
   manifest['directions'][d]={'master':f'masters/{d}.png','master_sha256':h(path.read_bytes()),'master_px':[w,hh],'uniform_scale':round(scale,8),'atlas_sha256':h(pathout.read_bytes()),'frames':frames,'cyclic_silhouette_delta48_pct':ds}
   if cleanup_info: manifest['directions'][d]['alpha_cleanup']=cleanup_info
+  manifest['directions'][d].update(audit_overrides)
  expected=12*len(selected)
  assert len(seen)==expected and len(small)==expected
  manifest['loop_ms']=sum(manifest['timings_ms']);manifest['technical_count']={'unique128':len(seen),'unique48':len(small),'headings':len(selected)}
