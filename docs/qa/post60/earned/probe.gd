@@ -446,6 +446,12 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 				owned_dirs.append(pending_dir)
 				pending_ending_checkpoint=pending_dir.path_join(SaveStore.MAIN)
 				if not must(DirAccess.copy_absolute(dir.path_join(SaveStore.MAIN),pending_ending_checkpoint)==OK,"freeze unread save bytes"):return {}
+				if "--keep-unread78" in OS.get_cmdline_user_args():
+					var out_dir := "user://qa_earned78_unread"
+					if not must(not DirAccess.dir_exists_absolute(out_dir) and DirAccess.make_dir_absolute(out_dir)==OK,"refuse existing QA unread fixture"):return {}
+					var out_path := out_dir.path_join(SaveStore.MAIN)
+					if not must(DirAccess.copy_absolute(pending_ending_checkpoint,out_path)==OK and FileAccess.get_sha256(out_path)==FileAccess.get_sha256(pending_ending_checkpoint),"preserve earned pre-ack bytes for a separate OS process"):return {}
+					print("EARNED_UNREAD claimed=78 sha256=",FileAccess.get_sha256(out_path))
 			if not must(is_instance_valid(app.screen.home_button),"actual continue to yard available"):return {}
 			app.screen.home_button.pressed.emit()
 			await frames()
