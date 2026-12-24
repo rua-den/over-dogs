@@ -65,5 +65,6 @@ Các tài nguyên kế thừa được chép nguyên byte trừ khi từng dòng
 | bg/map-1.webp, bg/map-2.webp | prototypes/p0a5-04/art/generated-yard/ngo-tre.webp, bo-muong.webp | od-ground-ngo-tre, od-ground-bo-muong; nền bản đồ, không ghi duyệt sản xuất |
 | audio/battle.ogg | prototypes/p0a5-04/presentation/audio/battle.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
 | bg/ground-ngo-tre.webp, ground-bo-muong.webp, ground-ben-nuoc.webp, ground-dau-lang.webp | prototypes/p0a5-04/art/generated-yard/<cùng tên, không có "ground-"> | od-ground-*, nền trận; không ghi duyệt sản xuất |
-| gear/icon/leather-vest.svg, rain-coat.svg | SVG viết tay trong repo | Icon cũ để dự phòng; Áo mưa ưu tiên WebP mới. |
+| gear/icon/leather-vest.svg, rain-coat.svg | SVG viết tay trong repo | Icon cũ để dự phòng; Áo mưa và Áo da ưu tiên WebP mới. |
 | gear/icon/rain-coat.webp, gear/{vang-battle,milo}/rain-coat.png | [Áo mưa v001](../../art/source/rain-coat-v001/README.md), dẫn xuất pixel từ ImageGen có prompt/hash | 2 cún × 8 pose Idle, chưa có lớp Run/Bite, chỉ playtest kín. |
+| gear/icon/leather-vest.webp, gear/{vang-battle,milo}/leather-vest.png | [Áo da v001](../../art/source/leather-vest-v001/README.md), dẫn xuất pixel từ ImageGen có prompt/hash | 2 cún × 8 pose Idle, chưa có lớp Run/Bite, chỉ playtest kín. |

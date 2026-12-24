@@ -6,6 +6,7 @@ Mỗi phiên bản một dòng. Dùng ID ổn định dạng `od-<nhóm>-<tên>`
 
 | ID | Phiên bản | Mốc | Trạng thái | Nguồn và quyền dùng | Tệp và cỡ thật | Mẫu phụ thuộc | Duyệt | QA |
 |---|---|---|---|---|---|---|---|---|
+| od-item-leather-vest | v001 | Godot PC pre-Gate A | Ứng viên playtest kín | Dẫn xuất pixel từ ImageGen, giữ prompt/hash | [Icon & lớp Idle Vàng/Milo](../art/source/leather-vest-v001/README.md) | 2 cún × 8 pose | Chưa duyệt thương mại | Equip/cởi/reload 28/28; chưa Run/Bite hoặc viewport máy thật |
 | od-item-rain-coat | v001 | Godot PC pre-Gate A | Ứng viên playtest kín | Dẫn xuất pixel từ ImageGen, giữ prompt/hash | [Icon & lớp Idle Vàng/Milo](../art/source/rain-coat-v001/README.md) | 2 cún × 8 pose | Chưa duyệt thương mại | Godot equip/cởi/reload PASS 28/28; chưa Run/Bite hoặc viewport máy thật |
 | od-foe-coc-tia | v001 | Godot PC pre-Gate A | Ứng viên playtest kín | ImageGen từ mô tả, [sổ quyền](RIGHTS_LEDGER.md) | [8 pose + nguồn](../art/source/coc-tia-v01/README.md), PNG 256×512 | Không tái tô atlas Cóc bùn | Chờ duyệt mỹ thuật/phát hành | [Linux native màn 19/20](../art/source/coc-tia-v01/proof/stages-19-20-linux.txt); chưa cap viewport máy thật |
 | od-concept-foes-six-zones | v001 | Sau 60, kế hoạch | Chỉ concept | ImageGen từ chữ; chưa rõ quyền thương mại | [6 quái / master 1536×1024, prompt, hash](https://github.com/rua-den/over-dogs/tree/51fa08e7f9e80f63a63a26ec6c75af26cfd797ae/art/source/foe-concepts-regions-v01) | Roadmap sáu vùng | Chưa duyệt sản xuất | Chưa là atlas động, không thay đổi trò chơi |

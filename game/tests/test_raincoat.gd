@@ -4,7 +4,10 @@ const DogView = preload("res://ui/screens/dog_view.gd")
 var app: Control
 var checked := 0
 var failed := 0
-var dir := "user://test_raincoat_%s" % Time.get_ticks_usec()
+var dir := "user://test_worn_item_%s" % Time.get_ticks_usec()
+
+func item_id() -> String: return "rain-coat"
+func item_set() -> String: return "chay"
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -42,14 +45,14 @@ func click_item(key: String) -> void:
 func actual_icon() -> bool:
 	for n: Node in app.screen.find_children("*", "TextureRect", true, false):
 		var tex := (n as TextureRect).texture
-		if tex and tex.resource_path == "res://assets/gear/icon/rain-coat.webp":
+		if tex and tex.resource_path == "res://assets/gear/icon/%s.webp" % item_id():
 			return true
 	return false
 
 func profile_has_wear(art: String) -> bool:
 	for n: Node in app.screen.find_children("*","Control",true,false):
 		if n.get_script() == DogView and n.art == art and n.layer_count()==1:
-			if n.gear.get("vest",{}).get("item","") == "rain-coat":
+			if n.gear.get("vest",{}).get("item","") == item_id():
 				return true
 	return false
 
@@ -60,34 +63,34 @@ func run() -> void:
 	p.state.name="Rain fit"
 	p.state.dogs["vang"]=Player._new_dog(1)
 	p.state.dogs["milo"]=Player._new_dog(1)
-	p.state.bag["rain-coat:1"]=1
+	p.state.bag[item_id()+":1"]=1
 	ck(app.save_now()==OK,"seed isolated fixture")
-	ck(GameData.item("rain-coat").slot=="vest" and GameData.item("rain-coat").set=="chay","stable slot/set")
+	ck(GameData.item(item_id()).slot=="vest" and GameData.item(item_id()).set==item_set(),"stable slot/set")
 	for id: String in ["vang","milo"]:
 		var art: String = GameData.dog(id).art
-		var sheet: Texture2D = load("res://assets/gear/%s/rain-coat.png" % art)
+		var sheet: Texture2D = load("res://assets/gear/%s/%s.png" % [art,item_id()])
 		var body: Texture2D = load("res://assets/sprites/%s_idle.png" % art)
 		ck(sheet != null and sheet.get_size()==body.get_size(),id+" aligned native atlas dimensions")
 		await go_bag(id)
 		ck(actual_icon(),id+" actual inventory webp selected ahead of SVG")
-		await click_item("rain-coat:1")
-		ck(app.player.state.dogs[id].gear.get("vest",{}).get("item")=="rain-coat",id+" equipped")
-		ck(not app.player.state.bag.has("rain-coat:1"),id+" inventory decremented")
+		await click_item(item_id()+":1")
+		ck(app.player.state.dogs[id].gear.get("vest",{}).get("item")==item_id(),id+" equipped")
+		ck(not app.player.state.bag.has(item_id()+":1"),id+" inventory decremented")
 		app.go("dog", {"dog":id})
 		await frames()
 		ck(profile_has_wear(art),id+" profile fitted layer loaded")
 		await open_game()
-		ck(app.player.state.dogs[id].gear.get("vest",{}).get("item")=="rain-coat",id+" real save/reopen equipped")
+		ck(app.player.state.dogs[id].gear.get("vest",{}).get("item")==item_id(),id+" real save/reopen equipped")
 		await go_bag(id)
-		await click_item("rain-coat:1:worn")
+		await click_item(item_id()+":1:worn")
 		ck(not app.player.state.dogs[id].gear.has("vest"),id+" removed")
-		ck(app.player.state.bag.get("rain-coat:1",0)==1,id+" returned once")
+		ck(app.player.state.bag.get(item_id()+":1",0)==1,id+" returned once")
 		await open_game()
-		ck(not app.player.state.dogs[id].gear.has("vest") and app.player.state.bag.get("rain-coat:1",0)==1,id+" removal persisted")
+		ck(not app.player.state.dogs[id].gear.has("vest") and app.player.state.bag.get(item_id()+":1",0)==1,id+" removal persisted")
 	# Finish scene-owned timers before closing the test UI.
 	await create_timer(1.2).timeout
 	app.free()
 	app=null
 	await frames()
-	print("%s rain-coat: %d checks, %d failures (native menu signals/resources, headless)" % ["PASS" if failed==0 else "FAIL", checked, failed])
+	print("%s %s: %d checks, %d failures (native menu signals/resources, headless)" % ["PASS" if failed==0 else "FAIL", item_id(), checked, failed])
 	quit(0 if failed==0 else 1)
