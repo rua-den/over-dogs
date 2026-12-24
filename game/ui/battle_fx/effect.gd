@@ -213,6 +213,13 @@ func _draw() -> void:
 			draw_arc(from, s * (0.4 + 1.8 * t), 0, TAU, 36, Color(0.65, 1.0, 0.7, 0.7 * (1.0 - t)), 3.0, true)
 		"sweep":
 			draw_arc(to, s * (0.3 + 1.1 * t), 0, TAU, 36, Color(1.0, 0.3, 0.15, fade), 7.0 * (1.0 - t) + 1.0, true)
+		"cable_arc":
+			var wire := PackedVector2Array([from])
+			for mark: int in range(1, 8):
+				wire.append(from.lerp(to, mark / 8.0) + Vector2(0, (.11 if mark % 2 else -.11)*s))
+			wire.append(to)
+			draw_polyline(wire, Color(.10,.25,.38,.80*fade), maxf(3.0,s*.09), true)
+			draw_polyline(wire, Color(.70,.95,1.0,fade), maxf(1.0,s*.04), true)
 		"net_wake":
 			var fin := from.lerp(to, t)
 			for trail: int in 3:

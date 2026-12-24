@@ -37,6 +37,11 @@ const EN := {
 	"Đèn: Bướm Đèn ưu tiên đường ngắn qua ô sáng hoặc ô kề đèn.": "Lamps: Lamp moths favor shortest paths through lit tiles or tiles adjacent to a lamp.",
 	"Khi chưa đánh được, chọn đường ngắn qua ô sáng hoặc ô kề đèn.": "When unable to attack, favors shortest paths through lit tiles or tiles adjacent to lamps.",
 	"Vỏ sắt cản đòn thường. Chiêu đánh đủ; có thể đi vòng.": "Iron shell reduces basic attacks. Skills deal full damage; you can go around it.",
+
+	"Giữ hai cọc. Dùng lối sáng để dụ Bướm Đèn sang đường khác.": "Hold two posts. Use lit routes to lure Lamp moths onto another path.",
+	"Dàn tuyến đầu ra hai biên, tránh ba ô giữa dây. Đặt cún đỡ đòn ở sườn.": "Spread the front line to both edges, avoiding the three cable tiles in the middle. Place your tank on the flank.",
+	"Dây cáp: hai cột đánh dấu đoạn phóng điện. Dây không chạm hai mép bàn.": "Cable: two poles mark the energized stretch. The cable does not reach the board edges.",
+	"Căng dây một lượt, sau đó đánh đúng đoạn giữa hai cột, kể cả khi cún đã rời đi.": "Takes a turn to tension the cable, then strikes the same stretch between the poles, even if pups have moved away.",
 	"Bến phà": "Ferry Landing",
 	"Ruộng nổi": "Floating Fields",
 	"Kênh sau bão": "Afterstorm Canal",

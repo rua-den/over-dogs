@@ -35,3 +35,7 @@ Reproduction (isolated XDG directories, exact candidate checkout):
 godot --headless --path game --import
 godot --headless --path game --script /absolute/qa-checkout/docs/qa/post60/zu/ui-audit/probe64.gd
 ```
+
+## Corrected independent same-SHA retake · 799/799 PASS
+
+No runtime changes; exact same 8f4d5fb. [Raw retake](native64-shaped.log) SHA-256 `14c42b3a002785c8870a415086bc24530648a9737028b9cdff3febe07db06af2`, 120 observations. Replaced invalid raw result-title assertion with Node.tr and Label.get_total_character_count; added 18 shaped daily heading checks. Actual native EN titles VICTORY (7) and DEFEAT (6) at **all three widths**, and Today's rewards (15), Away chest (10), Take the pack to battle (23) all match shaped counts. Thus the original six raw-key assertions were false positives; result/daily EN headings are **not a proven defect**. Original native64.log retained unchanged, previous harness version preserved by Git. No code fix needed for these labels. Test status for this scope: technical UI geometry/numerics/localized shaping PASS; screenshot/readability/physical device still unverified.

@@ -6,6 +6,8 @@ const Sfx := preload("res://ui/battle_fx/sfx.gd")
 const SOURCE := "user://qa_earned60/save.json"
 const SOURCE63 := "user://qa_earned63/save.json"
 const LAYOUTS := [[22,16,18,25,29], [20,16,18,26,28], [16,18,15,25,29]]
+const ALTERNATE_LAYOUTS := [[17,16,18,22,27],[15,19,17,25,29],[18,16,20,28,26],[22,20,24,27,17],[15,17,19,25,29],[24,20,22,25,29],[25,26,27,28,29]]
+const EDGE_LAYOUTS := [[15,17,19,26,28],[15,17,19,20,24],[19,17,15,29,25]]
 const SPEEDS := [1,2,4]
 var app: Control
 var owned_dirs: Array[String] = []
@@ -33,7 +35,7 @@ func moth_steps(battle: DogBattle) -> Array:
 	return out
 
 
-func play(n: int, slot: int, source: String, replay: bool = false) -> Dictionary:
+func play(n: int, slot: int, source: String, replay: bool = false, replacement: Array = []) -> Dictionary:
 	var dir := "user://qa_zr_%d_%d_%d" % [Time.get_ticks_usec(), n, slot]
 	if not must(DirAccess.make_dir_absolute(dir)==OK, "new test directory"): return {}
 	owned_dirs.append(dir)
@@ -59,6 +61,21 @@ func play(n: int, slot: int, source: String, replay: bool = false) -> Dictionary
 		app.screen.primary_button.pressed.emit()
 		await frames()
 	if not must(app.player.unseen_epilogues().is_empty(), "old ending acknowledged through UI"): return {}
+	if not replacement.is_empty():
+		if not must(replacement.size()==2 and replacement[0] in app.player.state.team and app.player.state.dogs.has(replacement[1]) and replacement[1] not in app.player.state.team,"real owned substitute"): return {}
+		var expected_team: Array = app.player.state.team.duplicate()
+		expected_team[expected_team.find(replacement[0])] = replacement[1]
+		var before_team: Dictionary = app.player.state.duplicate(true)
+		app.go("team")
+		await frames()
+		app.screen.dog_buttons[replacement[0]].pressed.emit()
+		app.screen.dog_buttons[replacement[1]].pressed.emit()
+		if not must(not app.screen.primary_button.disabled,"can save legal alternate squad"): return {}
+		app.screen.primary_button.pressed.emit()
+		await frames()
+		if not must(app.player.state.team == expected_team,"actual saved roster substitution"): return {}
+		for key: String in ["dogs","bag","rice","stone","shards","slots","coins","treats"]:
+			if not must(app.player.state[key]==before_team[key],"team selection never spends "+key): return {}
 	var team: Array = app.player.team_for_stage(n)
 	if not must(team.size()==5 and team.has("vang"), "five earned dogs incl Vàng"): return {}
 	if not must(team.all(func(id: String) -> bool: return app.player.state.dogs.has(id)), "no borrowed dogs"): return {}
@@ -74,7 +91,7 @@ func play(n: int, slot: int, source: String, replay: bool = false) -> Dictionary
 	b.finish_loading()
 	b.set_process(false)
 	var cells: Array[int] = []
-	cells.assign(LAYOUTS[slot])
+	cells.assign((LAYOUTS+ALTERNATE_LAYOUTS+EDGE_LAYOUTS)[slot])
 	for i in cells.size():
 		if b.formation[i] != cells[i]:
 			b.tap_cell(b.formation[i])
@@ -97,7 +114,7 @@ func play(n: int, slot: int, source: String, replay: bool = false) -> Dictionary
 		lamp_comparison = {"changed_moth_trace":lit_moves!=dark_moves,"lit_steps":lit_moves,"dark_steps":dark_moves,"dark_outcome":dark_result.outcome,"dark_ticks":dark_result.ticks}
 	b.start_button.pressed.emit()
 	b.skip_intro()
-	b.set_speed(SPEEDS[slot])
+	b.set_speed(SPEEDS[slot%SPEEDS.size()])
 	for i in 16000:
 		if b.mode == Screen.Mode.RESULT: break
 		b._process(.125)
@@ -136,7 +153,7 @@ func play(n: int, slot: int, source: String, replay: bool = false) -> Dictionary
 	var loaded: Dictionary = SaveStore.new(dir).load_state()
 	if not must(loaded.player == p, "disk recovery of earned result"): return {}
 	var levels: Array = team.map(func(id: String) -> int: return p.dogs[id].level)
-	print(("Z-R " if n<=63 else "Z-U "), JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"lamp_moves":lamps,"warning_events":special,"lamp_comparison":lamp_comparison,"save_version":loaded.version,"replay":replay,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
+	print(("Z-R " if n<=63 else "Z-U "), JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot%SPEEDS.size()],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"lamp_moves":lamps,"warning_events":special,"substitution":replacement,"lamp_comparison":lamp_comparison,"save_version":loaded.version,"replay":replay,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
 	app.free()
 	app=null
 	return {"won":won,"path":dir.path_join(SaveStore.MAIN),"ticks":result.ticks,"left":result.units_left,"pushes":pushes}
@@ -148,11 +165,19 @@ func _run() -> void:
 	var last_stage := 61
 	var keep63 := false
 	var check_replay := false
+	var try_alternates := false
+	var rear65 := false
+	var alternative_squad66 := false
+	var edge_neighbors66 := false
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--end="): last_stage = int(arg.get_slice("=",1))
 		if arg == "--from63": first_stage = 64; last_stage = maxi(last_stage,64)
 		if arg == "--keep-earned63": keep63 = true
 		if arg == "--check-replay64": check_replay = true
+		if arg == "--try-alternates": try_alternates = true
+		if arg == "--extra-rear65": rear65 = true
+		if arg == "--test-owned-squads66": alternative_squad66 = true
+		if arg == "--edge-neighbors66": edge_neighbors66 = true
 	var original := SOURCE if first_stage==61 else SOURCE63
 	var source := original
 	if must(last_stage >= first_stage and last_stage <= 66 and GameData.stage_count()>=last_stage, "bounded sample endpoint") and must(FileAccess.file_exists(source), "missing isolated earned fixture"):
@@ -165,7 +190,31 @@ func _run() -> void:
 				if failed: break
 				# Predetermined order, no favorable stats/loot shopping between stages.
 				if result.won and next_source.is_empty(): next_source = result.path; winning_slot=j
-			if failed or not must(not next_source.is_empty(), "all pre-declared formations lose stage %d" % n): break
+			if not failed and n==65 and rear65:
+				# Separate rear-rank formation to see whether the lamp changes paths before cọc.
+				var result := await play(n,LAYOUTS.size()+ALTERNATE_LAYOUTS.size()-1,source)
+				if not failed and result.won and next_source.is_empty():
+					next_source=result.path
+					winning_slot=LAYOUTS.size()+ALTERNATE_LAYOUTS.size()-1
+			if not failed and next_source.is_empty() and try_alternates:
+				for j in range(LAYOUTS.size(),LAYOUTS.size()+ALTERNATE_LAYOUTS.size()):
+					var result := await play(n,j,source)
+					if failed: break
+					if result.won: next_source = result.path; winning_slot=j; break
+			if edge_neighbors66 and n==66 and not failed:
+				for j in range(LAYOUTS.size()+ALTERNATE_LAYOUTS.size(),LAYOUTS.size()+ALTERNATE_LAYOUTS.size()+EDGE_LAYOUTS.size()):
+					var result := await play(n,j,source)
+					if failed: break
+					if result.won and next_source.is_empty(): next_source=result.path; winning_slot=j
+			if alternative_squad66 and n==66 and not failed:
+				# Optional: try existing lower-level reserves; not used to amend the earned source.
+				for replacement: Array in [["lap","xu"],["muc","bong"]]:
+					for j in [0,LAYOUTS.size()+4]:
+						var result := await play(n,j,source,false,replacement)
+						if failed: break
+						if result.won and next_source.is_empty(): next_source=result.path; winning_slot=j
+					if failed: break
+			if failed or not must(not next_source.is_empty(), "all tested pre-declared formations lose stage %d" % n): break
 			source=next_source
 			if check_replay and n==64:
 				var rerun := await play(n,winning_slot,source,true)

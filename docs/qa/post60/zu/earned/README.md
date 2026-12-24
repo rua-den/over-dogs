@@ -27,6 +27,33 @@ Tất cả bản sao giữ 5 cún cấp 22, không đổi đồ/mảnh/cún/slot
 
 **Cơ chế đèn có tác dụng chứ không chỉ vẽ:** mô hình A/B tắt đúng `light_cells`, giữ nguyên mọi đầu vào khác. Ở thế đầu, Bướm Đèn actor7 ở tick40 đi ô 1→0 có đèn, so với 1→6 khi tắt; tổng trận 109 so với 128 tick. Hai thế còn lại không đổi hành vi khi tắt đèn; ở thế thua bướm đã vào tầm nên không di chuyển. Đây là phép so trên mô hình, chưa chứng minh người thật đọc được dấu đèn hay chủ động chọn đúng thế; cần audit hiển thị độc lập.
 
+## Kiểm tiếp 65–66: 23 trận, có thất bại thật
+
+[Log thô](stages64-66.log) chạy gameplay exact `43111d1cfca2b04edb9931575835b39a9120e2cf` (game tree `7ebb0ad8cb02ec2d8e69970863e0b40e099ce538`) chồng vào bản đã tích hợp bản đồ/reward/sửa vẽ 64 `b017e3b88fd2a1299098a5cd1bc55deb6549af00`. Các file đổi chồng ghép đều đọc trực tiếp từ các commit. Đây là ứng viên ghép cục bộ, không phải bằng chứng CI/main.
+
+- 64 ba cách xếp như bảng trên và một replay; thắng 3 / thua 1, gồm replay đúng 414 cơm + 3 đá.
+- 65 bốn cách xếp (ba cách ban đầu và hàng sau 25–29) đều đạt mục tiêu giữ cọc trong 138, 138, 110, 188 tick. Mỗi thắng +1400 cơm +10 đá. Hàng sau có một bước bướm vào vùng sáng, nhưng phép A/B cho cùng đường đi; ba thế trước bướm đã trong tầm đánh, không đi bước nào. Không diễn giải đó là đã chứng minh đèn thay đổi đường ở mọi trận. Hiệu lực đã đo trên 64.
+- 66 bản chốt tune 625; thử cùng đội kiếm được thật, không thêm cơm hay trang bị và không tăng cấp. **4/11 thế đội gốc thắng, 7 thua**. Thử thêm hai đội sở hữu vốn có (thay Lạp Xưởng bằng Xù cấp19 hoặc Mực bằng Bông cấp17) từ sân→đội→Lưu đội, hai thế mỗi đội; 4 lượt đều thua. Không dùng cún mượn, không thay trực tiếp save. Không khẳng định đội yếu bất kỳ thắng được.
+- Mọi thắng66: +1420 cơm +10 đá, mốc66; mọi thua66: +0/+0, mốc65. Không đổi túi/mảnh/xu/bánh/cấp. Tất cả trạng thái v5 được đọc lại, source v5 thắng63 không đổi. So kết quả UI với mô hình tất định, không lệch bàn, không đi vào ô tường.
+
+| Thế đội gốc 66, thứ tự Vàng/Mực/Milo/Bắp/Lạp | Kết quả | Tick | Cún sống | Báo / strike dây |
+|---|---|---:|---:|---:|
+| 22,16,18,25,29 | thua | 128 | 0 | 3/3 |
+| 20,16,18,26,28 | thua | 108 | 0 | 3/3 |
+| 16,18,15,25,29 | thua | 125 | 0 | 3/3 |
+| 17,16,18,22,27 | thua | 125 | 0 | 3/3 |
+| 15,19,17,25,29 | thua | 187 | 0 | 5/4 |
+| 18,16,20,28,26 | thua | 118 | 0 | 3/3 |
+| 22,20,24,27,17 | thua | 152 | 0 | 4/4 |
+| **15,17,19,25,29** | thắng | 151 | 4 | 4/3 |
+| **15,17,19,26,28** | thắng | 192 | 3 | 5/5 |
+| **15,17,19,20,24** | thắng | 142 | 3 | 4/3 |
+| **19,17,15,29,25** | thắng | 148 | 4 | 4/3 |
+
+Các lượt đổi đội thấp cấp thua lần lượt ở 216/179 tick (Xù) và 148/89 (Bông). Strike là số sự kiện giải dây, không phải số con bị trúng. Một báo cuối chưa strike là bình thường nếu trận kết thúc trước lượt kế của trùm.
+
+Bản thử trước tune650 có thế dàn rìa đầu tiên thắng ở 216 tick, còn 2/5 cún; bảy thế trước đều thua. So sánh thay đúng hệ số 66 sang 625 (giữ riêng cơ chế/tọa độ) cho thế đó 151 tick và 4/5 còn sống. Bản chốt hiển thị hướng dẫn dàn hai biên và tránh ba ô giữa. Bốn thế dàn biên thắng cho thấy không buộc tìm đúng một chuỗi tọa độ duy nhất. **Giữ tune625, không giảm toàn cục**; đo người chơi và chỉ chỉnh màn nào gây kẹt. Chưa kết luận tỉ lệ thắng tổng quát từ các thử nghiệm đặc trưng này.
+
 ## Tái hiện
 
 Dùng checkout sạch BASE60, BASE63, CAND; QA runner trong checkout có tài liệu này. Godot 4.8 stable Linux và **một bộ XDG mới, riêng**, không dùng save người chơi.
@@ -41,6 +68,6 @@ godot --headless --path "$CAND/game" --import
 godot --headless --path "$CAND/game" --script "$QA/docs/qa/post60/earned/probe.gd" -- --from63 --end=64 --check-replay64
 ~~~
 
-Cờ freeze không cho ghi đè fixture. Đổi endpoint thành 66 chỉ khi có màn thật. Mỗi ba thế ban đầu xuất phát từ cùng source. Vòng replay dùng bản sao save thắng, không nối phần thưởng replay vào chuyến đi kế tiếp. Đối chiếu từng trận UI với bộ luật tất định, không dàn dựng kết quả. Không gọi API nhận thưởng trực tiếp.
+Cờ freeze không cho ghi đè fixture. Đổi endpoint thành 66 chỉ khi có màn thật; để tái hiện toàn bộ bảng 23 trận dùng `--from63 --end=66 --check-replay64 --try-alternates --extra-rear65 --edge-neighbors66 --test-owned-squads66`. Mỗi ba thế ban đầu xuất phát từ cùng source. Vòng replay dùng bản sao save thắng, không nối phần thưởng replay vào chuyến đi kế tiếp. Đối chiếu từng trận UI với bộ luật tất định, không dàn dựng kết quả. Không gọi API nhận thưởng trực tiếp.
 
 Nhịp chiến dịch 1–60 vẫn chưa đạt mục tiêu (~25 ngày ở 20 trận/ngày). [24 seed lịch sử](../../../step4/earned-campaign/full60/README.md) và [lần chạy canonical mới](../../earned/pacing-main-60.log) đều cho trung vị ngày 5 ở 20 trận/ngày, không softlock trong mô phỏng. Không dùng 25 ngày làm cổng bắt chờ khi thêm vùng. Nhịp chơi thật, cảm nhận dấu hiệu, FPS thiết bị và quyền công bố còn độc lập.

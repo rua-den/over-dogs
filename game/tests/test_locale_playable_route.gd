@@ -68,13 +68,19 @@ func _run() -> void:
 		check(b.result_panel.reason_label.text == "The pack defeated every monster.","English real result")
 		check(b.result_panel.seconds_label.text.begins_with("Bamboo Lane · ") and b.result_panel.seconds_label.text.ends_with(" sec"),"English result date and stage")
 		check(b.result_panel.rows[0].text.begins_with("damage "),"English contribution row")
-		check(b.result_panel.title_label.get_total_character_count() == "VICTORY".length(), "English title actually shaped")
+		check(b.result_panel.title_label.tr(b.result_panel.title_label.text) == "VICTORY"
+			and b.result_panel.title_label.get_total_character_count() == "VICTORY".length(), "English title actually shaped")
+		check(b.result_panel.replay_button.tr(b.result_panel.replay_button.text) == "Replay" and
+			b.result_panel.formation_button.tr(b.result_panel.formation_button.text) == "Change formation"
+			and b.result_panel.list_button.tr(b.result_panel.list_button.text) == "Leave", "native result CTA resolved English")
 		check(main.player.state.claimed == 1 and main.player.state.name == "Cún của tôi","progress/id/name preserved")
 		b.result_panel.list_button.pressed.emit()
 		await frames()
 		check(main.screen_name == "reward","native result transitions to reward (dynamic reward lane not covered)")
 	main.go("map",{"stage":2})
 	await frames()
+	check(main.screen.title_label.tr(main.screen.title_label.text) == "Map"
+		and main.screen.title_label.get_total_character_count() == 3,"English Map header actually shaped")
 	check(main.screen.route_status.text == "Chapter 1 · 1/10 cleared","English chapter status")
 	check(main.screen.fight_button.text == "Fight stage 2","English stage button")
 	var map_labels := labels_under(main.screen._info)
@@ -85,6 +91,24 @@ func _run() -> void:
 	# Fixture only unlocks previous stages to inspect real side menus. Not a playtest of those stages.
 	for n in range(2,31):
 		check(main.player.claim_stage(n).ok, "fixture to side mode %d" % n)
+	# Actual loss with weak prior-receipt fixture, not a forged ResultPanel.
+	main.open_stage(30)
+	await frames()
+	var losing: Screen = main.battle
+	losing.finish_loading()
+	losing.set_process(false)
+	losing.start_button.pressed.emit()
+	losing.skip_intro()
+	losing.set_speed(4)
+	for tick in 8000:
+		if losing.mode == Screen.Mode.RESULT: break
+		losing._process(0.125)
+	check(losing.mode == Screen.Mode.RESULT and losing.sim.outcome == "lost", "actual stage30 weak party loses")
+	if losing.mode == Screen.Mode.RESULT:
+		check(losing.result_panel.title_label.tr(losing.result_panel.title_label.text) == "DEFEAT"
+			and losing.result_panel.title_label.get_total_character_count() == 6
+			and losing.result_panel.replay_button.tr(losing.result_panel.replay_button.text) == "Replay",
+			"English actual defeat title/CTA translated and shaped")
 	main.go("tower")
 	await frames()
 	check(main.screen_name == "tower" and main.screen._floor_status.text == "Floor 1 · Fast monsters","English Tower detail")
@@ -106,7 +130,9 @@ func _run() -> void:
 	main.screen.language_buttons.vi.pressed.emit()
 	main.go("map")
 	await frames()
-	check(main.screen.route_status.text.begins_with("Chương"), "VI same route after toggle")
+	check(main.screen.title_label.tr(main.screen.title_label.text) == "Bản đồ" and
+		main.screen.title_label.get_total_character_count() == "Bản đồ".length() and
+		main.screen.route_status.text.begins_with("Chương"), "VI same route/title after toggle")
 	check(main.player.state == before, "language change does not mutate progress or resources")
 	for node: Node in root.find_children("*","AudioStreamPlayer",true,false):
 		(node as AudioStreamPlayer).stop()

@@ -78,6 +78,7 @@ var _ally_alive := 0
 var _foe_alive := 0
 var _current_mask: int = 0
 var _light_mask: int = 0
+var _cable_span: Array[int] = []
 var _hot_mask: int = 0
 var _scale_foes: int = 1000
 var _called_pack := false
@@ -292,6 +293,7 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 	_conceal_mask = LateTerrain.cell_mask(stage_data.get("conceal_cells", []))
 	_scare_rule = stage_data.get("scare", {})
 	_current_mask = LateTerrain.cell_mask(stage_data.get("current_cells", []))
+	_cable_span = LateTerrain.cable_span(stage_data)
 	for cell: int in stage_data.get("light_cells", []):
 		_light_mask |= _within[cell * _MAX_RANGE + 1]
 	for cell: int in stage_data.get("hot_cells", []):
@@ -362,6 +364,7 @@ func _build_foe(source: Dictionary, cell: int) -> DogUnit:
 	u.speed = int(source["speed"])
 	u.range = LateTerrain.effective_range(int(source["range"]), int(stage.get("range_penalty", 0)))
 	u.cell = cell
+	u.cable_caster = stage.has("cable_charge_actor") and u.roster_id == stage.cable_charge_actor
 	u.net_caster = stage.has("net_charge_actor") and u.roster_id == stage.net_charge_actor
 	u.summoner = stage.has("summon") and u.roster_id == stage.summon.actor
 	_add(u, _foes)
@@ -508,6 +511,9 @@ func _turn(u: DogUnit) -> void:
 
 
 func _foe_turn(u: DogUnit) -> void:
+	if u.cable_caster and (u.cable_armed or u.acts % 4 == 1):
+		_cable_turn(u)
+		return
 	if u.net_caster and (u.net_column >= 0 or u.acts % 4 == 1):
 		_net_charge_turn(u)
 		return
@@ -534,7 +540,7 @@ func _foe_turn(u: DogUnit) -> void:
 	if t == null:
 		_advance(u)
 		return
-	var boss := u.pattern == "boss" and not u.net_caster
+	var boss := u.pattern == "boss" and not u.net_caster and not u.cable_caster
 	if boss and not u.windup and u.acts % 3 == 0:
 		u.windup = true
 		_ev_kind = "windup"
@@ -589,6 +595,23 @@ func _net_charge_turn(u: DogUnit) -> void:
 				_move(u, cell, "move")
 				if record_events: _fx.back()["source"] = "net_surge"
 				break
+
+
+## One warning turn, next actor turn resolves this authored span even if it is empty.
+## No teleport, pull or retarget; the two outer columns remain safe from this cable.
+func _cable_turn(u: DogUnit) -> void:
+	if not u.cable_armed:
+		u.cable_armed = true
+		_ev_kind = "cable_warn"
+		_effect(u.id, "cable_armed", 0, 0, 1)
+		return
+	u.cable_armed = false
+	_ev_kind = "cable_strike"
+	_effect(u.id, "cable_armed", 0, 1, 0)
+	for ally in _allies:
+		if ally.hp > 0 and ally.cell in _cable_span:
+			if _ev_target < 0: _ev_target = ally.id
+			_hit(u, ally, FOE_SPECIAL_PM, false)
 
 
 ## Chỉ kiểm mục tiêu trực tiếp. Vùng đánh lan đã định vẫn trúng trong bụi.
@@ -649,6 +672,8 @@ func _advance(u: DogUnit) -> void:
 		if to_stake != -1:
 			_move(u, to_stake, "move")
 			_ev_kind = "move"
+			if record_events and u.is_foe and u.roster_id == "buom-den" and _light_mask & (1 << to_stake):
+				_fx.back()["source"] = "lamp"
 			return
 	var enemies := _allies if u.is_foe else _foes
 	var next := -1

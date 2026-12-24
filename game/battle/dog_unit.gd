@@ -27,6 +27,8 @@ var windup: bool = false
 ## Z-R: the column is locked for an entire actor turn; -1 means no threatened column.
 var net_column := -1
 var net_caster := false
+var cable_caster := false
+var cable_armed := false
 var stake: int = -1
 ## Số lần bị lùi thanh từ lượt gần nhất của nó.
 var cuts: int = 0

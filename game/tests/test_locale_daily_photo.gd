@@ -48,7 +48,14 @@ func _run() -> void:
 		await frames()
 		check(page.title_label.get_total_character_count() == "Today's rewards".length(),"title shaped in English")
 		var labels: Array[String] = []
-		for label: Label in page.find_children("*","Label",true,false): labels.append(label.text)
+		var visible_headings: Array[String] = []
+		for label: Label in page.find_children("*","Label",true,false):
+			labels.append(label.text)
+			var localized := String(label.tr(label.text))
+			if label.get_total_character_count() == localized.length():
+				visible_headings.append(localized)
+		check("Today's rewards" in visible_headings and "Away chest" in visible_headings
+			and (("Take the pack to battle" in visible_headings) == (variant != "day1")), "English daily headings truly shaped")
 		check(labels.any(func(t: String)->bool: return t.contains("rice ·") and t.contains("shards for Vàng 100%")),"dynamic chest + exact user name")
 		check(page.chest_button.text == ("Chest opened" if variant=="paid" else "Open chest"),"chest CTA English")
 		if variant=="day1":
@@ -75,6 +82,16 @@ func _run() -> void:
 	caption=photo._stage.get_children().back()
 	check(caption.text=="Vàng 100%'s pack" and photo.pose==1,"pose remains functional")
 	OdLocale.change("vi")
+	var vi_daily := DailyPage.new()
+	main._host.add_child(vi_daily)
+	vi_daily.setup(main, {"ledger": Ledger.open_day({}, "2026-12-25", 2, "2026-12-25", false)})
+	await frames()
+	var vi_headings: Array[String] = []
+	for node: Label in vi_daily.find_children("*", "Label", true, false):
+		if node.get_total_character_count() == node.text.length() and node.tr(node.text) == node.text:
+			vi_headings.append(node.text)
+	check("Quà hôm nay" in vi_headings and "Rương vắng nhà" in vi_headings and "Dẫn đàn ra trận" in vi_headings, "VI daily headings unchanged")
+	vi_daily.free()
 	main.go("photo")
 	await frames()
 	caption=main.screen._stage.get_children().back()

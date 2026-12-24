@@ -27,6 +27,7 @@
     {"id": "co-suong", "name": "Cò Sương", "art": "crow", "tag": "crow", "hp": 100, "power": 18, "speed": 96, "range": 4, "pattern": "far", "art_note": "Tạm dùng atlas quạ. Mổ con xa nhất trong tầm."},
     {"id": "luon-mang-luoi", "name": "Lươn Mang Lưới", "art": "coc-tia", "tag": "boss", "hp": 390, "power": 25, "speed": 95, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Cóc Tía; vây V, vệt lưới và cột lướt là dấu trận riêng, không phải sprite hoàn thiện."},
     {"id": "buom-den", "name": "Bướm Đèn", "art": "crow", "tag": "crow", "hp": 101, "power": 18, "speed": 102, "range": 3, "pattern": "weak", "art_note": "Tạm dùng atlas quạ; ưu tiên lối sáng khi chưa thể tấn công."},
-    {"id": "cua-sat", "name": "Cua Sắt", "art": "kiln-crab", "tag": "shell", "hp": 178, "power": 20, "speed": 90, "range": 1, "pattern": "near", "shell": true, "art_note": "Tạm dùng atlas Cua Gốm, chưa có sprite giáp sắt."}
+    {"id": "cua-sat", "name": "Cua Sắt", "art": "kiln-crab", "tag": "shell", "hp": 178, "power": 20, "speed": 90, "range": 1, "pattern": "near", "shell": true, "art_note": "Tạm dùng atlas Cua Gốm, chưa có sprite giáp sắt."},
+    {"id": "nhen-cap", "name": "Nhện Cáp", "art": "coc-tia", "tag": "boss", "hp": 415, "power": 27, "speed": 96, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Cóc Tía. Cột và dây cáp là dấu trận; chưa có tranh Nhện Cáp."}
   ]
 }

@@ -297,6 +297,13 @@ func flash_net_column(col: int, ms: float) -> void:
 	_overlay.queue_redraw()
 
 
+func flash_cable_span(ms: float) -> void:
+	if ms <= 0.0: return
+	for cell: int in LateTerrain.cable_span(sim.stage):
+		_sweep_left[cell] = maxf(_sweep_left.get(cell, 0.0), ms)
+	_overlay.queue_redraw()
+
+
 ## Hợp các vùng quét sắp chạm và vùng đang lấy đà của từng trùm sống.
 ## Dự đoán dùng quy tắc mục tiêu của trận trên trạng thái đang hiện.
 func danger_cells() -> Array[int]:
@@ -304,6 +311,9 @@ func danger_cells() -> Array[int]:
 	for cell: int in _sweep_left:
 		mask |= 1 << cell
 	for boss: UnitToken in tokens:
+		if boss.shown_hp > 0 and boss.shown_cable_armed:
+			for cell: int in LateTerrain.cable_span(sim.stage):
+				mask |= 1 << cell
 		if boss.shown_hp > 0 and boss.shown_net_column >= 0:
 			for row_index: int in ROWS:
 				mask |= 1 << (row_index * COLS + boss.shown_net_column)
@@ -384,8 +394,8 @@ func mismatch() -> String:
 	for token: UnitToken in tokens:
 		var unit := token.unit
 		var shown := [token.shown_hp, token.shown_shield, token.shown_gauge, token.shown_cell, token.shown_mark,
-				token.shown_focus, token.shown_windup, token.shown_net_column]
-		var real := [unit.hp, unit.shield, unit.gauge, unit.cell, unit.mark_turns, unit.focus, unit.windup, unit.net_column]
+				token.shown_focus, token.shown_windup, token.shown_net_column, token.shown_cable_armed]
+		var real := [unit.hp, unit.shield, unit.gauge, unit.cell, unit.mark_turns, unit.focus, unit.windup, unit.net_column, unit.cable_armed]
 		if unit.hp <= 0:
 			if token.shown_hp != 0:
 				return "%s: đã gục nhưng hiện %d máu" % [unit.name, token.shown_hp]
@@ -480,6 +490,13 @@ func _draw_terrain_marks() -> void:
 		_terrain_marks.draw_circle(at, radius * .77, Color("#fff0bb"))
 		for axis: Vector2 in [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT]:
 			_terrain_marks.draw_line(at + axis * radius, at + axis * radius * 1.45, Color("#fff0bb"), 1.25, true)
+	# A pair of paired-line pole badges with a cap, separate from the sun/lamp glyph.
+	for cell: int in sim.stage.get("cable_poles", []):
+		var at := cell_position(cell) + Vector2(.50,.18) * cell_px
+		var r := clampf(cell_px * .10, 4.0, 8.0)
+		_terrain_marks.draw_rect(Rect2(at - Vector2(r,r), Vector2(r*2,r*2)), Color("#233346"))
+		_terrain_marks.draw_line(at + Vector2(0,-r*.7), at + Vector2(0,r*.7), Color("#d8efff"), 2.0, true)
+		_terrain_marks.draw_line(at + Vector2(-r*.65,-r*.35), at + Vector2(r*.65,-r*.35), Color("#d8efff"), 2.0, true)
 
 
 func _draw_overlay() -> void:

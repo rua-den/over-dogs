@@ -1,0 +1,5 @@
+b017e3b88fd2a1299098a5cd1bc55deb6549af00
+8aabc4f24c7450acf65f16920444215c6c9730a3
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS exact 64 decoder opens actual claim64, refuses short-build 66 load/save/archive/erase; main and backup byte-exact

@@ -114,6 +114,16 @@ func inspect_daily(lang: String) -> void:
 	var t := texts(s)
 	note("daily first-open claimed=%d ledger=%s labels='%s'" % [app.player.state.claimed,app.player.daily_status(),t])
 	ck(Player.group(2600) in t and Player.group(1300) in t, "daily cap: 2600 chest + 1300 quest prior to first claim; text="+t)
+	for pair: Array in [["Quà hôm nay","Today's rewards"],["Rương vắng nhà","Away chest"],["Dẫn đàn ra trận","Take the pack to battle"]]:
+		var expected: String = pair[1] if lang == "en" else pair[0]
+		var found: Label
+		for l: Node in s.find_children("*","Label",true,false):
+			if l.text == pair[0] or l.text == pair[1]:
+				found = l as Label
+				break
+		ck(found != null and String(found.tr(found.text)) == expected and found.get_total_character_count() == expected.length(),"daily heading actual shaping: "+expected)
+		if found != null:
+			note("daily heading raw='%s' translated='%s' shaped=%d expected=%d" % [found.text,found.tr(found.text),found.get_total_character_count(),expected.length()])
 	visible_geometry(s.chest_button,app._host,"daily chest CTA",true)
 	visible_geometry(s.quest_button,app._host,"daily quest CTA",true)
 
@@ -186,7 +196,10 @@ func battle_route(lang: String, expected: String) -> void:
 		visible_geometry(p.reason_label,app._host,"C5/C6 reason")
 	for line: Label in p.rows:
 		visible_geometry(line,app._host,"C5/C6 contribution")
-	ck(("VICTORY" if lang=="en" else "THẮNG") in result_text if expected=="won" else ("DEFEAT" if lang=="en" else "THUA") in result_text,"C5/C6 localized result")
+	var expected_title := ("VICTORY" if lang=="en" else "THẮNG") if expected=="won" else ("DEFEAT" if lang=="en" else "THUA")
+	var actual_title := String(p.title_label.tr(p.title_label.text))
+	ck(actual_title == expected_title and p.title_label.get_total_character_count() == expected_title.length(),"C5/C6 actual localized title shaping")
+	note("C5/C6 title raw='%s' translated='%s' shaped=%d expected=%d" % [p.title_label.text,actual_title,p.title_label.get_total_character_count(),expected_title.length()])
 	if expected == "won":
 		ck(app.player.state.rice == start_rice+1380 and app.player.state.stone == start_stone+10,"C5 actual reward matches preview")
 		p.list_button.pressed.emit()

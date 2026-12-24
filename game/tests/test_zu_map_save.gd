@@ -139,6 +139,7 @@ func win_stage(n: int) -> bool:
 	var won: bool = battle.sim != null and battle.mode == BattleScreen.Mode.RESULT and battle.sim.outcome == "won"
 	ck(won and app.player.state.claimed == n, "actual win and durable receipt %d" % n)
 	if won:
+		ck(battle.board.mismatch() == "", "native board matches actual simulation at %d" % n)
 		print("Urban seam actual stage=", n, " outcome=", battle.sim.outcome, " ticks=", battle.sim.tick,
 			" board=", battle.board.mismatch(), " save=", ProjectSettings.globalize_path(app.save_directory.path_join(SaveStore.MAIN)))
 		battle.result_panel.list_button.pressed.emit()
@@ -250,6 +251,56 @@ func route_urban(legacy: String) -> void:
 	await frames()
 	ck("414 cơm + 3 đá" in screen_text(app.screen), "VI replay preview matches")
 	OdLocale.change(code)
+	# Adjacent authored content gets genuine sequential receipts, never placeholders.
+	# A #64-only build ends here; new #65/#66 are exercised as soon as authored.
+	for n: int in range(65, mini(66, GameData.stage_count()) + 1):
+		if not await route_later(n, path):
+			return
+
+
+func route_later(n: int, path: String) -> bool:
+	var initial := OdLocale.language
+	await mount(path)
+	ck(app.player.state.claimed == n - 1 and app.max_open_stage() == n, "native unlock exactly stage%d" % n)
+	var before: Dictionary = app.player.state.duplicate(true)
+	var title: String = "Ga trên cao" if n == 65 else "Trạm bơm"
+	var translated: String = "Elevated station" if n == 65 else "Pump station"
+	for code: String in ["vi", "en"]:
+		OdLocale.change(code)
+		app.go("map")
+		await frames()
+		var map: Control = app.screen
+		var labels := screen_text(map)
+		var expected := title if code == "vi" else translated
+		var tip := ("Giữ hai cọc." if code == "vi" else "Hold two posts.") if n == 65 else (
+			"Dàn tuyến đầu ra hai biên" if code == "vi" else "Spread the front line to both edges")
+		ck(map.selected == n and expected in labels and tip in labels and
+			("%s cơm" if code == "vi" else "%s rice") % Player.group(100 + 20 * n) in labels
+			and ("10 đá" if code == "vi" else "10 stones") in labels, "stage%d title/tip/payout matches %s" % [n, code])
+		ck(not map.stage_buttons.has(n + 1) or map.stage_buttons[n + 1].disabled,
+			"stage%d cannot expose locked successor" % n)
+		app.open_stage(n + 1)
+		ck(app.battle == null and app.screen == map and not app.player.claim_stage(n + 1).ok,
+			"stage%d direct skip blocked" % n)
+	OdLocale.change(initial)
+	if not await win_stage(n):
+		return false
+	var saved: Dictionary = SaveStore.new(path).load_state()
+	ck(saved.version == 5 and saved.player.claimed == n and saved.player.rice == before.rice + 100 + 20 * n
+		and saved.player.stone == before.stone + 10 and saved.player.bag == before.bag
+		and saved.player.shards == before.shards and saved.player.dogs == before.dogs,
+		"actual 65/66 v5 receipt exact, no item/shards/dog")
+	await mount(path)
+	ck(app.player.state.claimed == n and app.max_open_stage() == mini(n + 1, GameData.stage_count()), "reload stage%d exact authored cap" % n)
+	var copy := Player.new(app.player.state.duplicate(true), func() -> String: return test_day)
+	var replay := copy.replay_reward(n)
+	OdLocale.change("en")
+	app.go("map", {"stage": n})
+	await frames()
+	ck(replay.ok and replay.reward.stone == 3 and replay.reward.rice == (100 + 20 * n) * 3 / 10
+		and "%d rice + 3 stones" % replay.reward.rice in screen_text(app.screen), "stage%d EN exact replay preview" % n)
+	OdLocale.change(initial)
+	return true
 
 
 func _run() -> void:

@@ -63,6 +63,19 @@ static func check_stage(stage: Dictionary) -> String:
 			if not _integer(cell, 0, CELLS - 1) or marked & (1 << int(cell)) or cell in obstacles:
 				return "lamp cells must be unique and unblocked"
 			marked |= 1 << int(cell)
+	if stage.has("cable_poles") or stage.has("cable_charge_actor"):
+		var poles: Variant = stage.get("cable_poles")
+		var who: Variant = stage.get("cable_charge_actor")
+		if not poles is Array or poles.size() != 2 or not who is String or who.is_empty() or not stage.get("foes") is Array:
+			return "invalid cable span"
+		if not _integer(poles[0], 6, 21) or not _integer(poles[1], 8, 23) or int(poles[0]) % COLS != 1 or int(poles[1]) != int(poles[0]) + 2:
+			return "cable needs fixed ordered interior poles on one row"
+		var found := 0
+		for foe: Variant in stage.foes:
+			if foe is Dictionary and foe.get("id", foe.get("foe", "")) == who:
+				found += 1
+		if found != 1 or stage.has("net_charge_actor"):
+			return "cable charge actor must occur once and use only one charge behavior"
 	if stage.has("net_charge_actor"):
 		var who: Variant = stage.net_charge_actor
 		if not who is String or who.is_empty() or not stage.get("foes") is Array:
@@ -95,6 +108,15 @@ static func check_stage(stage: Dictionary) -> String:
 		if count != 1:
 			return "scare actor must occur exactly once among foes"
 	return ""
+
+
+## Only use after stage validation. Poles are inclusive nonblocking terrain markers.
+static func cable_span(stage: Dictionary) -> Array[int]:
+	var cells: Array[int] = []
+	if stage.has("cable_poles"):
+		for n: int in range(int(stage.cable_poles[0]), int(stage.cable_poles[1]) + 1):
+			cells.append(n)
+	return cells
 
 
 static func effective_range(base: int, penalty: int) -> int:

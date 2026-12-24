@@ -89,6 +89,17 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 		var at := board.centre(token.shown_cell)
 		var amount := int(effect.amount)
 		match String(effect.kind):
+			"cable_armed":
+				token.shown_cable_armed = int(effect.to) == 1
+				if token.shown_cable_armed:
+					board.spawn("warn", start, start, length)
+					sound = "windup"
+				else:
+					arrive = sweep * .45
+					strong = true
+					board.flash_cable_span(arrive)
+					var poles: Array = board.sim.stage.cable_poles
+					board.spawn("cable_arc",board.centre(int(poles[0])),board.centre(int(poles[1])),sweep)
 			"net_column":
 				token.shown_net_column = int(effect.to)
 				var column := maxi(int(effect.to), int(effect.from))
