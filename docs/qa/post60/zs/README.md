@@ -1,4 +1,6 @@
-# Z-S Không gian sâu · gói 76
+# Z-S Không gian sâu · 76–78
+
+**Gói 77–78 trên nhánh tích hợp:** [combat và cân bằng](combat-77-78/README.md) · [bằng chứng qua 77](continuation/77-checkpoint.md) · [40 lượt UI thật đến kết truyện](continuation/earned-75-to-78.log) · [sổ region/asset](planning/README.md). Đội kiếm thật từ save mới, qua 75 trước khi thử 13 thế mỗi màn 76,77,78; replay78 là lượt thứ 40. Không có màn 79. Chi tiết dưới đây lưu lịch sử gói 76.
 
 **Native pilot 76**. Base main `bdbc95b20b0ad25f99ecb850dbddb93d26a34e65` (75/75 màn), stage76 runtime freeze `b687668bc9d0c5266779986ba2603bae5b4aacae`; combined code/locale/native test/evidence local git `51f14f21bfc891c958eab90c88b81e5caf66ec68`, tree `de09f3651c164ee7c7b449291102e5ae124b6fc4`. Gói đẩy có thêm hồ sơ và provenance, không thay gameplay sau freeze. [Plan](PLAN.md), [earned](earned/README.md), [nguồn tạm](../../../../game/assets/SOURCES.md).
 
@@ -12,4 +14,4 @@
 - OC `gpt-6.2-astra` Ultra: [Linux Godot 4.8 exact combined full suite 76/76](qc76/full-suite76.log), detached local freeze `51f14f2`, all prior 74 test files plus split and map. Map standalone151 assertions vs suite150 due separate setup, both pass; no source edits after engine/map freeze except evidence and asset-provenance docs.
 
 ## Còn tiếp
-77 Cổng bụi sao + 78 Tổ mẹ/ending sẽ có freeze/QA riêng. Không có màn79. Vô tận chưa có code trong gói này. Cân bằng ngày chơi/retention, 8 hướng×12 frame art, 20 giống chó art, quyền thương mại và thiết bị Windows/điện thoại vẫn chưa xác minh.
+Freeze gói 77 là `d1d9a9b`; freeze gameplay 78 là `19d4adb`. Không có màn79. Vô tận chưa có code trong gói này. Cân bằng ngày chơi/retention, 8 hướng×12 frame art, 20 giống chó art, quyền thương mại và thiết bị Windows/điện thoại vẫn chưa xác minh.

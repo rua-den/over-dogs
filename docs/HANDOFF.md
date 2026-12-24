@@ -28,17 +28,19 @@
 - Chương11 mở sau thắng72. 73 Bệ phóng dạy Bọ Từ báo một lượt trước khi kéo các cún còn nằm trong bán kính Manhattan quanh cọc neo12; mỗi cún đúng một ô hợp lệ về phía cọc, dùng snapshot trống ban đầu và thứ tự gần-ID, không đẩy chuỗi/chồng quân/đuổi theo cún đã rời vùng. 74 Vành đai vệ tinh giữ hai cọc 20 giây với lực kéo; 75 Trạm chắn Kén Nhật Thực dùng cùng cọc bán kính3 và hai dải che theo luật cũ cần áp sát; còn đường bên. Sứa Quỹ Đạo đánh xa thường, không giả vật lý 0g. Hình cũ dùng tạm.
 - 73–75 lần đầu1.560/1.580/1.600 cơm+10 đá, replay468/474/480+3 còn quota, không thêm shard/cún/đồ. V5 giữ backup, decoder72/73 từ chối save mới. [Biên bản](qa/post60/zo/README.md), [kế hoạch](qa/post60/zo/PLAN.md), [earned](qa/post60/zo/earned/README.md).
 
-## Mẫu Không gian sâu · Z-S (đang mở từng slice)
+## Mẫu Không gian sâu · Z-S 76–78
 
 - Chương12 mở sau thắng75: 76 Vườn bào tử có Bào Tử Sao báo trước các ô11/13 một lượt, sinh tối đa một Bào Tử Con đúng ô trống; lượt tách chỉ một lần, không sinh chồng hoặc khi đã gục. Bọ Vỏ Trăng dùng vỏ cũ, hình tạm. Thưởng lần đầu1620 cơm+10 đá, replay486+3 còn quota; không thêm cún/đồ/mảnh. Save v5 và backup; old75 từ chối save mới. [Biên bản](qa/post60/zs/README.md), [plan 76–78](qa/post60/zs/PLAN.md), [earned](qa/post60/zs/earned/README.md).
 
+- Gói 77 Cổng bụi sao giữ 2/3 cọc; 78 Tổ mẹ kết thúc chiến dịch. Khi Mẫu Sào Tinh xuống ≤50% HP, đến lượt của trùm mới hạ giáp gương/báo tách; lượt sau thả 0–2 con, rồi đánh thường. Không có màn79 hay Vô tận. [Combat & regression 1–76](qa/post60/zs/combat-77-78/README.md), [Cổng A / đường tới 77](qa/post60/zs/continuation/77-checkpoint.md), [40 trận thực qua giao diện 75→78](qa/post60/zs/continuation/earned-75-to-78.log), [quái + art còn thiếu theo vùng](qa/post60/zs/planning/README.md). Save v5 giữ nguyên. Phần thưởng 77/78: 1640/1660 cơm +10 đá; replay còn lượt: 492/498 +3, không mảnh. Đây là nhánh tích hợp, không phải lịch phát hành APK/web.
+
 ## Đã có
 
-- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 76 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
+- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 78 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu v5 cho tiến trình thắng 61, đọc v1/v2/v3/v4, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 76 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
+- Trên baseline riêng `902e8d4` đủ 76 màn, 76 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 
@@ -79,4 +81,4 @@
 2. Đo lại độ mượt khi màn hình mở khóa.
 3. Tìm loại tài khoản và ngày tạo tranh để điền sổ quyền.
 4. Chạy Cổng A với 10–15 người theo phiếu.
-5. Mẫu Đồng nước 61–63 là gói chức năng của vùng sau 60. Đô thị 64–66 hoàn tất gói kỹ thuật; Z-N 67–69 hoàn tất kỹ thuật; Z-W 70–72 hoàn tất mẫu Mạng tiếp sức thế giới; Z-O 73–75 phòng tuyến quỹ đạo hoàn tất mẫu; Z-S 76 mẫu Không gian sâu đã tích hợp; tiếp theo 77 Cổng bụi sao và 78 Tổ mẹ/đoạn kết thật, rồi xem xét mode riêng Vô tận; chưa mở các màn chưa kiểm. Tách việc cân nhịp 25 ngày và đánh giá người chơi thật khỏi mở rộng kỹ thuật.
+5. Mẫu Đồng nước 61–63 là gói chức năng của vùng sau 60. Đô thị 64–66 hoàn tất gói kỹ thuật; Z-N 67–69 hoàn tất kỹ thuật; Z-W 70–72 hoàn tất mẫu Mạng tiếp sức thế giới; Z-O 73–75 phòng tuyến quỹ đạo hoàn tất mẫu; Z-S 76–78 có tuyến đến đoạn kết Trái Đất an toàn trên nhánh tích hợp; chưa làm chế độ Vô tận. Tiếp tục QA trên thiết bị và sản xuất art, không mở màn 79 giả. Tách việc cân nhịp 25 ngày và đánh giá người chơi thật khỏi mở rộng kỹ thuật.
