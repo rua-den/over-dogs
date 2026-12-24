@@ -68,6 +68,7 @@ func _run() -> void:
 	await _saving()
 	await _newer()
 	await _back_everywhere()
+	await _rapid_map_back()
 	await _keys_and_release()
 	await _replay_rebuilds()
 	await _wide()
@@ -148,6 +149,36 @@ func _back_everywhere() -> void:
 	_main.go("dogs")
 	await _frames()
 	_check(_main.toast_text() == "" and not _main.toast.visible, "chuyển màn thì hết thông báo")
+
+
+## Hai sự kiện nhập có thể tới trong cùng một khung: bấm Bản đồ rồi Esc.
+## Dùng input của Viewport như khi người chơi thật, không gọi go("map"/"home").
+func _rapid_map_back() -> void:
+	_main.go("home")
+	await _frames()
+	var target: Button = _main.screen.map_button
+	var point := target.get_global_rect().get_center()
+	for down: bool in [true, false]:
+		var mouse := InputEventMouseButton.new()
+		mouse.button_index = MOUSE_BUTTON_LEFT
+		mouse.position = point
+		mouse.global_position = point
+		mouse.pressed = down
+		root.push_input(mouse, true)
+	_check(_main.screen_name == "map", "chuột bấm Bản đồ thật")
+	if _main.screen_name != "map":
+		return
+	var key := InputEventKey.new()
+	key.keycode = KEY_ESCAPE
+	key.physical_keycode = KEY_ESCAPE
+	key.pressed = true
+	root.push_input(key, true)
+	_check(_main.screen_name == "home", "Esc ngay sau khi bấm Bản đồ: về sân")
+	key.pressed = false
+	root.push_input(key, true)
+	await _frames()
+	_check(_main.screen_name == "home" and _main.screen.map_button != null,
+			"sân vẫn sử dụng được sau callback cũ")
 
 
 func _keys_and_release() -> void:

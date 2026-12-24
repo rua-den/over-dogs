@@ -117,6 +117,7 @@ func _run() -> void:
 	await _stories()
 	await _feeding()
 	await _may()
+	await _may_without_restarting()
 	await _map_rewards()
 	await _hint()
 	_main.free()
@@ -270,6 +271,39 @@ func _may() -> void:
 	await _open()
 	_check(_main.player.state.dogs.has("may"), "ngày chơi thứ 7: Mây về")
 	_check("Bạn mới: Mây" in _texts(), "có chuyện của Mây")
+	_date = "2026-01-01"
+
+
+## Giao ngày mới khi app vẫn mở: Mây phải có trong trạng thái, sân và bản lưu.
+func _may_without_restarting() -> void:
+	for destination: String in ["home", "map"]:
+		_date = "2026-01-01"
+		await _fresh(5)
+		for day: int in range(2, 7):
+			_date = "2026-01-%02d" % day
+			await _open()
+		_check(_main.player.state.played == 6 and not _main.player.state.dogs.has("may"),
+				"vẫn ngày 6 trước khi qua " + destination)
+		_date = "2026-01-07"
+		_main.go(destination, {"stage": 6} if destination == "map" else {})
+		await _frames()
+		_check(_main.player.state.dogs.has("may"), "đổi ngày ở " + destination + ": Mây về")
+		_check(_saved().played == 7 and _saved().dogs.has("may"),
+				"đổi ngày ở " + destination + ": lưu ngay ngày mới và Mây")
+		if destination == "map":
+			_main.go("home")
+			await _frames()
+		_check(_main.screen.dogs.any(func(d: Button) -> bool: return d.dog_id == "may"),
+				"đổi ngày ở " + destination + ": Mây xuất hiện trong sân")
+		_check("Đàn Vàng · %d cún" % _main.player.state.dogs.size() in _texts(),
+				"đổi ngày ở " + destination + ": số cún trên sân cập nhật")
+		var revision: int = _main.store.last_revision
+		_main.go("map", {"stage": 6})
+		await _frames()
+		_main.go("home")
+		await _frames()
+		_check(_main.player.state.played == 7 and _main.store.last_revision == revision,
+				"cùng ngày: không đếm hoặc ghi lại thừa")
 	_date = "2026-01-01"
 
 

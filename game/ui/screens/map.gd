@@ -179,6 +179,9 @@ func _draw_trail() -> void:
 
 
 func _scroll_to_current() -> void:
+	# Có thể đã bấm Esc sau khi mở bản đồ, trước lần gọi deferred này.
+	if not is_inside_tree():
+		return
 	await get_tree().process_frame
 	if not is_inside_tree() or stage_buttons.is_empty():
 		return

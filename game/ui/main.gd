@@ -290,6 +290,13 @@ func _clear_screen() -> void:
 
 func go(name: String, args: Dictionary = {}) -> void:
 	_clear_screen()
+	# App có thể vẫn mở qua ngày mới. Cập nhật đàn trước khi dựng sân/bản đồ;
+	# không đợi người chơi mở rương hay đánh lại mới lưu ngày chơi mới.
+	if name in ["home", "map"]:
+		var previous_day: String = player.state.day
+		player.refresh_day()
+		if player.state.day != previous_day and player.state.claimed > 0:
+			save_now()
 	screen_name = name
 	play_log.event("screen", {"name": name})
 	screen = SCREENS[name].new()
