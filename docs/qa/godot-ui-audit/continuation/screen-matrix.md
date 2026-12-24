@@ -66,3 +66,5 @@
 
 ## Thay đổi trên ứng viên 78
 W6 có trùm hai pha Mẫu Sào Tinh trong Tổ mẹ, không phải Kẻ Nuốt Sao của concept; W7 có kết chiến dịch trở về sân, không mở Vô tận. Vì vậy hai dòng W6/W7 chuyển **absent → partial** trên ứng viên 78; phân loại mới **23 native, 15 partial, 14 absent** (52 tổng). Xem [probe native](finale_route.gd) và [kết quả headless](finale-route-headless.log).
+
+[Phân loại từng dòng trong 15 partial và 14 absent; hai lỗi trên tuyến đã hỗ trợ và bằng chứng sửa](disposition-78.md).

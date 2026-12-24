@@ -1,0 +1,13 @@
+Real local WebKitGTK X11 render; actual DOM clicks through the candidate-78 audit and P4/W7 on the unmodified on-disk single board. NOT the game renderer or phone.
+{'width': 320, 'height': 568, 'frames': 52, 'links': 5, 'jumps': 2, 'returns': 2, 'overflow': 0, 'engine': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15'}
+RC=0 dims=320 568
+{'width': 390, 'height': 844, 'frames': 52, 'links': 5, 'jumps': 2, 'returns': 2, 'overflow': 0, 'engine': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15'}
+RC=0 dims=390 844
+{'width': 1280, 'height': 720, 'frames': 52, 'links': 5, 'jumps': 2, 'returns': 2, 'overflow': 0, 'engine': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15'}
+RC=0 dims=1280 720
+Playwright Chromium run NOT_RUN: system binary missing, official browser download returned HTTP 403. No Chromium pass inferred from WebKit.
+PASS inventory: 12 dogs x 12 items, 64 fitted Idle cells
+PASS static audit index: registered links/anchor IDs, bindings, portraits, fitted PNGs and inventory icons. No screenshot claim.
+PASS 52 unique canonical IDs; 23 native + 15 partial + 14 absent
+PASS all 29: 2 supported-route bugs fixed / 11 roadmap / 8 superseded / 8 design or rights
+PASS evidence links, five current-proof board links, P4/W7 design-frame IDs (static, not game/UI rendering)

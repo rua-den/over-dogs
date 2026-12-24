@@ -69,6 +69,7 @@ function overview(){return `<h1>Toàn bộ game trên một canvas</h1><p>${S.le
  <h2>Nên xem trước</h2><ul>${[['H','Game khác gì người ta'],['DO','Đứng, chạy, 4 hướng'],['T','Dùng gì, khi nào'],['L','8 lỗ hổng của core loop'],['W1','Đích đến: vũ trụ'],['D3','Mắt xích đang gãy'],['M','Tranh nào vẽ trước']].map(a=>`<li><button class="go" data-go="${a[0]}"><span>${byId.get(a[0]).name}</span><small>${a[1]}</small></button></li>`).join('')}</ul>
  <h2>Di chuyển</h2><p>Kéo để di chuyển, Ctrl + lăn chuột để phóng to, phím 0 để xem tất cả, Esc để bỏ chọn.</p><p>Số liệu trên màn là dữ liệu mẫu, chưa cân bằng.</p>`;}
 const nativeCards={
+ P4:['NATIVE-CANDIDATE-078','Tủ đồ: chọn đúng cún'], W7:['NATIVE-CANDIDATE-078','Kết 78 và về sân'],
  C1:['NATIVE-MAP-060','Map 60'], C2:['NATIVE-MAP-060','Map 60'], C3:['NATIVE-BATTLE-060','Battle 60'],
  C4:['NATIVE-BATTLE-060','Battle 60'], C5:['NATIVE-EPILOGUE-060','Epilogue 60'], C6:['NATIVE-BATTLE-060','Battle 60'],
  E1:['NATIVE-TOWER-030','Tháp 30'], E2:['NATIVE-WEEKLY-001','Trùm tuần'],

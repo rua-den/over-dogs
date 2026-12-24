@@ -244,5 +244,5 @@ const NATIVE_AUDIT = {
     }
   ],
   "captures": {},
-  "run8": null
+  "run8": "../../art/source/vang-run8-v1/review.html"
 };

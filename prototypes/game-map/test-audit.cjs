@@ -40,7 +40,7 @@ const path=require('node:path'),{mkdirSync}=require('node:fs'),{pathToFileURL}=r
     await page.keyboard.press('Escape');
    }
    // New native rows: direct links, status, responsive bounds, and bidirectional frame navigation.
-   const nativeCards=[['NATIVE-MAP-060','C1'],['NATIVE-BATTLE-060','C4'],['NATIVE-TOWER-030','E1'],
+   const nativeCards=[['NATIVE-CANDIDATE-078','P4'],['NATIVE-CANDIDATE-078','W7'],['NATIVE-MAP-060','C1'],['NATIVE-BATTLE-060','C4'],['NATIVE-TOWER-030','E1'],
       ['NATIVE-WEEKLY-001','E2'],['NATIVE-DAILY-001','B3'],['NATIVE-EPILOGUE-060','C5'],['NATIVE-GEAR-BAP','D5'],['NATIVE-LOCALE-001','G1'],['NATIVE-SHOP-001','F1']];
    for(const [id,frame] of nativeCards){
     await page.goto('about:blank'); await page.goto(file+'#'+id);
@@ -58,7 +58,7 @@ const path=require('node:path'),{mkdirSync}=require('node:fs'),{pathToFileURL}=r
     await page.keyboard.press('Escape');
     assert(!(await dlg.evaluate(n=>n.open)));
    }
-   console.log('PASS HTML native rows '+width+'x'+height+': 9 audit IDs, 9 bidirectional frame jumps, 9 modal bound/status checks; no screenshot claim.');
+   console.log('PASS HTML native rows '+width+'x'+height+': '+new Set(nativeCards.map(([id])=>id)).size+' audit IDs, '+nativeCards.length+' bidirectional frame jumps and modal bound/status checks; no screenshot claim.');
    assert.deepEqual(errors,[]);await page.close();
    console.log('PASS HTML '+width+'x'+height+': 52 frames, '+inventory.dogs*inventory.items+' cells, '+inventory.fitted+' actual fitted PNG links, frame D5, issue links and keyboard close.');
   }
