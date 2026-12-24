@@ -5,6 +5,8 @@ const SLOT_NAMES := {"collar": "Vòng cổ", "vest": "Áo", "band": "Khăn", "pa
 const SLOT_GAINS := {"collar": "lực", "vest": "máu", "band": "máu, lực", "paws": "tốc"}
 const TIER_NAMES: Array[String] = ["", "Thường", "Tốt", "Quý"]
 
+## Keep navigation origin independent from the pup being dressed. Empty = yard.
+var return_dog: String = ""
 var dog_id: String = ""
 var slot: String = "collar"
 var dog_buttons: Dictionary = {}
@@ -14,13 +16,14 @@ var item_buttons: Dictionary = {}
 
 
 func back() -> void:
-	if args.has("dog"):
-		app.go("dog", {"dog": dog_id})
+	if return_dog != "":
+		app.go("dog", {"dog": return_dog})
 	else:
 		app.go("home")
 
 
 func build() -> void:
+	return_dog = args.get("return_dog", args.get("dog", ""))
 	dog_id = args.get("dog", player.state.team[0])
 	slot = args.get("slot", "collar")
 	frame(OdLocale.text("Túi đồ"))
@@ -133,25 +136,24 @@ func _item_row(item: String, tier: int, count: int, wearing: bool) -> void:
 
 
 func _show(id: String, key: String) -> void:
-	var next := {"dog": id, "slot": key}
-	app.go("bag", next)
+	app.go("bag", {"dog": id, "slot": key, "return_dog": return_dog})
 
 
 func _upgrade(key: String) -> void:
 	if app.done(player.slot_up(key), "equip"):
-		app.go("bag", {"dog": dog_id, "slot": slot})
+		_show(dog_id, slot)
 
 
 func _wear(item: String, tier: int) -> void:
 	if app.done(player.equip(dog_id, slot, item, tier), "equip"):
-		app.go("bag", {"dog": dog_id, "slot": slot})
+		_show(dog_id, slot)
 
 
 func _best() -> void:
 	if wear_best(player, dog_id) > 0:
 		app.save_now()
 		app.play("equip")
-		app.go("bag", {"dog": dog_id, "slot": slot})
+		_show(dog_id, slot)
 	else:
 		app.show_toast("Đang mặc bộ tốt nhất rồi.")
 
