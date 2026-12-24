@@ -1,0 +1,14 @@
+Windows preset --export-pack only (no EXE executed), checked on Linux Godot 4.8
+91a5542477381cd4399ae4c246fbc11f0aba29d4cbb93c62007b49629c6a4759  overdogs-native-run.pck
+[  39% ] savepack | Storing File: res://assets/gear/vang-battle/run/blue-band.png.import
+[  39% ] savepack | Storing File: res://assets/gear/vang-battle/run/cloth-band.png.import
+[  40% ] savepack | Storing File: res://assets/gear/vang-battle/run/field-vest.png.import
+[  40% ] savepack | Storing File: res://assets/gear/vang-battle/run/guard-band.png.import
+[  41% ] savepack | Storing File: res://assets/gear/vang-battle/run/leather-paws.png.import
+[  41% ] savepack | Storing File: res://assets/gear/vang-battle/run/manifest.json
+[  42% ] savepack | Storing File: res://assets/gear/vang-battle/run/red-collar.png.import
+[  42% ] savepack | Storing File: res://assets/gear/vang-battle/run/reed-collar.png.import
+[  43% ] savepack | Storing File: res://assets/gear/vang-battle/run/runner-paws.png.import
+[  43% ] savepack | Storing File: res://assets/gear/vang-battle/run/soft-paws.png.import
+[  44% ] savepack | Storing File: res://assets/gear/vang-battle/run/tin-collar.png.import
+[  72% ] savepack | Storing File: res://assets/sprites/vang-battle_run.json
