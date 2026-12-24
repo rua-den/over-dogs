@@ -1,10 +1,11 @@
 extends "res://ui/screens/screen.gd"
-## Đường ngoằn ngoèo 10 màn mỗi chương trên nền sân, thẻ màn đang chọn, nút đánh.
+## Chỉ hiện đường đi đã có trong dữ liệu, không vẽ chỗ giữ sẵn cho màn chưa làm.
 
 const PER_CHAPTER := 10
 const NODE := 58.0
 const BOSS := 96.0
 const STEP := 80.0
+const TEMP_MAP := preload("res://assets/bg/map-2.webp")
 ## Vị trí ngang (0..1) của từng màn, đi từ dưới lên.
 const SWAY: Array[float] = [0.12, 0.44, 0.76, 0.92, 0.62, 0.28, 0.06, 0.34, 0.68, 0.48]
 
@@ -15,25 +16,48 @@ var chapter_buttons: Array[Button] = []
 var fight_button: Button
 var trail_scroll: ScrollContainer
 var head_marker: TextureRect
+var chapter_scroll: ScrollContainer
+var route_status: Label
 
 var _trail: Control
 var _field: TextureRect
 var _info: VBoxContainer
+var _routes: Dictionary = {}
+var _chapters: Dictionary = {}
 
 
 func build() -> void:
 	frame("Bản đồ", false)
 	var next: int = mini(player.state.claimed + 1, GameData.stage_count())
 	selected = clampi(int(args.get("stage", next)), 1, next)
-	@warning_ignore("integer_division")
-	chapter = (selected - 1) / PER_CHAPTER + 1
-	var tabs := row(body)
+	chapter = int(GameData.stage(selected).chapter)
+	for stage: Dictionary in GameData.data().campaign.stages:
+		var ids: Array = _routes.get_or_add(int(stage.chapter), [])
+		ids.append(int(stage.id))
 	for entry: Dictionary in GameData.data().campaign.chapters:
-		var tab := button(entry.name, _pick_chapter.bind(int(entry.id)), 56, 52)
+		_chapters[int(entry.id)] = entry
+
+	var tabs: HBoxContainer
+	if _routes.size() > 2:
+		# Sáu tên chương không thể nằm cùng một hàng ở 320 px. Giữ tên đầy đủ
+		# và để cuộn ngang bằng cảm ứng hoặc thanh cuộn trên máy tính.
+		chapter_scroll = ScrollContainer.new()
+		chapter_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		chapter_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+		body.add_child(chapter_scroll)
+		tabs = row(chapter_scroll)
+	else:
+		tabs = row(body)
+	for id: int in _routes:
+		var name_text: String = _chapters.get(id, {}).get("name", "Chương %d" % id)
+		var tab := button(name_text, _pick_chapter.bind(id), 56, 52)
+		tab.set_meta("chapter_id", id)
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tab.disabled = (int(entry.id) - 1) * PER_CHAPTER > player.state.claimed
+		tab.disabled = int(_routes[id].front()) > next
 		tabs.add_child(tab)
 		chapter_buttons.append(tab)
+	route_status = wrapped("", 14, UiTheme.MUTED, true)
+	body.add_child(route_status)
 
 	var window := Control.new()
 	window.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -53,7 +77,7 @@ func build() -> void:
 	trail_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	window.add_child(trail_scroll)
 	_trail = Control.new()
-	_trail.custom_minimum_size = Vector2(0, STEP * PER_CHAPTER + 64.0)
+	_trail.custom_minimum_size = Vector2(0, STEP + 64.0)
 	_trail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_trail.mouse_filter = Control.MOUSE_FILTER_PASS
 	_trail.draw.connect(_draw_trail)
@@ -66,25 +90,37 @@ func build() -> void:
 
 
 func _pick_chapter(value: int) -> void:
+	var ids: Array = _routes.get(value, [])
+	var next := mini(player.state.claimed + 1, GameData.stage_count())
+	if ids.is_empty() or int(ids.front()) > next:
+		return
 	chapter = value
-	var next: int = mini(player.state.claimed + 1, GameData.stage_count())
-	selected = clampi(next, (value - 1) * PER_CHAPTER + 1, value * PER_CHAPTER)
+	selected = ids.front()
+	for n: int in ids:
+		if n <= next:
+			selected = n
 	_show_chapter()
 
 
 func _show_chapter() -> void:
-	for i: int in chapter_buttons.size():
-		UiTheme.set_gold(chapter_buttons[i], i + 1 == chapter)
-	_field.texture = load("res://assets/bg/map-%d.webp" % chapter)
+	for tab: Button in chapter_buttons:
+		UiTheme.set_gold(tab, int(tab.get_meta("chapter_id")) == chapter)
+	var meta: Dictionary = _chapters.get(chapter, {})
+	var path := String(meta.get("map_art", "res://assets/bg/map-%d.webp" % chapter))
+	var background := load(path) as Texture2D if ResourceLoader.exists(path, "Texture2D") else null
+	_field.texture = background if background != null else TEMP_MAP
+	var ids: Array = _routes[chapter]
+	var cleared := ids.filter(func(n: int) -> bool: return n <= player.state.claimed).size()
+	route_status.text = "Chương %d · Đã qua %d/%d màn" % [chapter, cleared, ids.size()]
+	if background == null or meta.get("art_temporary", false) == true:
+		route_status.text += " · Nền tạm"
 	for node: Node in _trail.get_children():
 		_trail.remove_child(node)
 		node.queue_free()
 	stage_buttons.clear()
 	head_marker = null
-	for i: int in PER_CHAPTER:
-		var n := (chapter - 1) * PER_CHAPTER + i + 1
-		if GameData.stage(n).is_empty():
-			break
+	_trail.custom_minimum_size.y = STEP * ids.size() + 64.0
+	for n: int in ids:
 		stage_buttons[n] = _node(n)
 	if stage_buttons.has(player.state.claimed + 1):
 		head_marker = TextureRect.new()
@@ -102,7 +138,7 @@ func _show_chapter() -> void:
 
 
 func _boss(n: int) -> bool:
-	return n % 5 == 0
+	return GameData.stage(n).get("boss", n % 5 == 0) == true
 
 
 ## Quái đầu đàn của màn trùm (con đầu danh sách).
@@ -148,7 +184,7 @@ func _style(node: Button, n: int) -> void:
 ## Tâm của màn thứ index trong chương.
 func _spot(index: int) -> Vector2:
 	var span := _trail.size.x - BOSS - 16.0
-	return Vector2(8.0 + BOSS / 2.0 + span * SWAY[index], STEP * (PER_CHAPTER - 1 - index) + BOSS / 2.0 + 30.0)
+	return Vector2(8.0 + BOSS / 2.0 + span * SWAY[index % SWAY.size()], STEP * (stage_buttons.size() - 1 - index) + BOSS / 2.0 + 30.0)
 
 
 func _place() -> void:
@@ -165,15 +201,15 @@ func _place() -> void:
 
 ## Đường mòn cong qua các màn.
 func _draw_trail() -> void:
-	var count := stage_buttons.size()
-	for i: int in count - 1:
+	var ids := stage_buttons.keys()
+	for i: int in range(ids.size() - 1):
 		var a := _spot(i)
 		var b := _spot(i + 1)
 		var curve := Curve2D.new()
 		curve.add_point(a, Vector2.ZERO, Vector2(0, -STEP * 0.6))
 		curve.add_point(b, Vector2(0, STEP * 0.6), Vector2.ZERO)
 		var points := curve.tessellate()
-		var done: bool = (chapter - 1) * PER_CHAPTER + i + 1 <= player.state.claimed
+		var done: bool = int(ids[i]) <= player.state.claimed
 		_trail.draw_polyline(points, Color("#5b3b1e"), 18.0, true)
 		_trail.draw_polyline(points, Color("#e9c98a") if done else Color("#a98f66"), 12.0, true)
 
@@ -185,11 +221,18 @@ func _scroll_to_current() -> void:
 	await get_tree().process_frame
 	if not is_inside_tree() or stage_buttons.is_empty():
 		return
+	if chapter_scroll != null:
+		for tab: Button in chapter_buttons:
+			if int(tab.get_meta("chapter_id")) == chapter:
+				chapter_scroll.ensure_control_visible(tab)
+				break
 	var target: Button = stage_buttons.get(selected, stage_buttons.values()[0])
 	trail_scroll.scroll_vertical = int(target.position.y + target.size.y / 2.0 - trail_scroll.size.y / 2.0)
 
 
 func _pick(n: int) -> void:
+	if not stage_buttons.has(n) or stage_buttons[n].disabled:
+		return
 	selected = n
 	_show_info()
 
@@ -201,7 +244,7 @@ func _show_info() -> void:
 		_info.remove_child(node)
 		node.queue_free()
 	var stage := GameData.stage(selected)
-	var goal := "Giữ cọc" if stage.goal == "hold" else "Đuổi hết quái"
+	var goal: String = {"hold": "Giữ cọc", "survive": "Sống sót"}.get(stage.goal, "Đuổi hết quái")
 	_info.add_child(wrapped("Màn %d · %s" % [selected, stage.name], 18, UiTheme.INK, true))
 	_info.add_child(wrapped("%s. %s" % [goal, stage.tip], 14, UiTheme.MUTED))
 

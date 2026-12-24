@@ -46,7 +46,9 @@ func _campaign() -> void:
 	_check(p.squad_for_stage(1).size() == 5, "đội mượn ra trận được")
 	_refused(p, "order", func() -> Dictionary: return p.claim_stage(2), "nhảy màn")
 	_refused(p, "unknown", func() -> Dictionary: return p.claim_stage(0), "màn 0")
-	_refused(p, "unknown", func() -> Dictionary: return p.claim_stage(21), "màn 21")
+	_refused(p, "unknown", func() -> Dictionary: return p.claim_stage(GameData.stage_count() + 1), "màn kế sau danh mục")
+	if GameData.stage_count() >= 21:
+		_refused(p, "order", func() -> Dictionary: return p.claim_stage(21), "chưa qua màn 20")
 	var got := p.claim_stage(1)
 	_check(got.ok and got.reward.rice == 120 and got.reward.stone == 10 and got.reward.item == "tin-collar" \
 			and got.reward.tier == 1 and got.reward.dog == "muc", "thưởng màn 1: %s" % got)

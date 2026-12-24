@@ -92,7 +92,7 @@ func _migration() -> void:
 	var junk: Dictionary = Player.sanitize({"rice": -5, "stone": "x", "dogs": {"vang": 3, "rong": {}},
 		"team": [1, "rong"], "bag": {"kiem:1": 2, "tin-collar:9": 1}, "claimed": 99, "days": [4]})
 	_check(junk.rice == 0 and junk.stone == 0 and junk.dogs.keys() == ["vang"] and junk.team == ["vang"] \
-			and junk.bag == {} and junk.claimed == 20 and junk.days == [], "lọc rác: %s" % junk)
+			and junk.bag == {} and junk.claimed == GameData.stage_count() and junk.days == [], "lọc rác: %s" % junk)
 
 
 func _ledger() -> void:
