@@ -76,6 +76,7 @@ var _allies: Array[DogUnit] = []
 var _foes: Array[DogUnit] = []
 var _ally_alive := 0
 var _foe_alive := 0
+var _current_mask: int = 0
 var _hot_mask: int = 0
 var _scale_foes: int = 1000
 var _called_pack := false
@@ -228,7 +229,7 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 		if used.has(int(f["cell"])):
 			return "Hai con trùng một ô."
 		used[int(f["cell"])] = true
-		if not ["near", "weak", "boss"].has(f.get("pattern", "near")):
+		if not ["near", "weak", "boss", "far"].has(f.get("pattern", "near")):
 			return "pattern không hợp lệ."
 	if stage_data.has("blocked_cells"):
 		var walls: Variant = stage_data.blocked_cells
@@ -289,6 +290,7 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 	stage = stage_data
 	_conceal_mask = LateTerrain.cell_mask(stage_data.get("conceal_cells", []))
 	_scare_rule = stage_data.get("scare", {})
+	_current_mask = LateTerrain.cell_mask(stage_data.get("current_cells", []))
 	for cell: int in stage_data.get("hot_cells", []):
 		_hot_mask |= 1 << cell
 	if stage_data.get("mode") == "weekly":
@@ -491,6 +493,12 @@ func _turn(u: DogUnit) -> void:
 	# Gạch nóng tính sau lượt thật, trên ô kết lượt. Không có lượt phụ và không nhân với tốc độ UI.
 	if _hot_mask & (1 << u.cell) and (_hold or (_ally_alive > 0 and _foe_alive > 0)):
 		_kiln_heat(u)
+	if _current_mask & (1 << u.cell) and u.hp > 0 and _ally_alive > 0 and _foe_alive > 0:
+		# One cell per actor turn; never chain through the next arrow, displace another unit or walk off board.
+		var next := u.cell - COLS
+		if next >= 0 and _grid[next] == -1 and not (u.is_foe and u.roster_id == "bo-beo" and u.cell in STAKE_CELLS):
+			_move(u, next, "push")
+			if record_events: _fx.back()["source"] = "current"
 	if record_events:
 		events.append({"tick": tick, "actor": u.id, "kind": _ev_kind, "skill": _ev_skill, "target": _ev_target, "effects": _fx})
 
@@ -569,6 +577,8 @@ func _pick(u: DogUnit) -> DogUnit:
 		if d > u.range or not _can_see(u, v):
 			continue
 		var score := v.hp * 64 + d if weak else d * 16777216 + v.hp
+		if u.pattern == "far":
+			score = -d * 16777216 + v.hp # Farthest in range, then weakest; equal -> stable unit ordering.
 		if best == null or score < best_score:
 			best = v
 			best_score = score

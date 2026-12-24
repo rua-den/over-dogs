@@ -20,7 +20,7 @@
 | 21–30 | Sân lò gốm: ốc bươu, ô nóng, Cua Gốm nứt vỏ. | Bản Godot Bước 4 có 10 màn native 21–30; [biên bản kỹ thuật](qa/step4/chapter3/README.md). Sân lò gốm HTML là tham chiếu riêng. |
 | 31–40 | Kho thóc: dơi, bao thóc chắn đường, Vua Chuột gọi đàn. | Bản Godot có 10 màn native 31–40; [biên bản kỹ thuật](qa/step4/chapter4/README.md). Nền tạm. |
 | 41–50 | Ruộng ngô: châu chấu, rắn nước, bụi che tầm nhìn; Bù Nhìn Rơm dọa lùi. | Godot đủ 10 màn native; [biên bản](qa/step4/chapter5/README.md). Hình/nền tạm. |
-| 51–60 | Giếng cổ: cua đồng, tầm nhìn ngắn; Thuồng Luồng. Vệt sáng sau chiến thắng báo hiệu hiểm họa từ ngoài hành tinh. | Godot đủ 10 màn native; [biên bản](qa/step4/chapter6/README.md). [Vệt sáng hiện một lần sau thắng60](qa/step4/epilogue/README.md). Không có alien hoặc màn 61 giả. |
+| 51–60 | Giếng cổ: cua đồng, tầm nhìn ngắn; Thuồng Luồng. Vệt sáng sau chiến thắng báo hiệu hiểm họa từ ngoài hành tinh. | Godot đủ 10 màn native; [biên bản](qa/step4/chapter6/README.md). [Vệt sáng hiện một lần sau thắng60](qa/step4/epilogue/README.md). Không có alien hoặc màn 61 giả trong baseline 60. |
 
 <a id="goi-buoc-4"></a>
 ## Gói Bước 4: tích hợp từng chương
@@ -43,11 +43,11 @@ Mỗi gói: lưu fixture cũ trước khi mở; dùng map → xếp đội → t
 | Nhiệm vụ ngày | Bộ đếm theo ngày của game; không nhận lại khi reload/lùi giờ. Cùng rương vắng nhà, mục tiêu theo thiết kế là 3 lần thưởng màn hiện tại, không trả đủ hai lần. Chốt phân bổ trước khi đổi nguồn thu, tách số liệu mô phỏng khỏi giữ người thật. |
 | Tiếng Anh | Giữ tiếng Việt, fallback và ID lưu; dịch nhãn của luồng đã chơi được. Kiểm mở game → map → trận → kết quả, chuyển ngôn ngữ và reload, chữ không tràn. |
 
-**Tình trạng kỹ thuật 24/12:** 60 màn native và mode Tháp 30 tầng, tuần, ngày, đổi quà, vệt sáng cuối và Việt/Anh tuyến chính đã có trong bản kiểm cuối. [Biên bản](HANDOFF.md) phân biệt phần code PASS với human/rights/FPS chưa đo. Không có stage61 hay vùng vũ trụ chơi được; phần dưới vẫn là roadmap.
+**Tình trạng kỹ thuật 24/12:** 60 màn native và mode Tháp 30 tầng, tuần, ngày, đổi quà, vệt sáng cuối và Việt/Anh tuyến chính đã có trong bản kiểm cuối. [Biên bản](HANDOFF.md) phân biệt phần code PASS với human/rights/FPS chưa đo. **Cập nhật:** Đồng nước đã có mẫu native 61 Bến phà; [biên bản](qa/post60/stage61/README.md). Chưa có màn 62–63 hoặc vùng vũ trụ trong đợt tích hợp 61.
 
 ## Bản đồ dài hạn sau 60: mỗi vùng dạy một điều
 
-Tên sau đây dùng cho thảo luận và thử tranh, **không phải ID save**. Mỗi tuyến minh họa gồm hai địa điểm thường và một điểm trùm. Chỉ chốt số màn, quà và giá trị chỉ số sau màn mẫu. Mục tiêu trận vẫn là hạ hết, giữ cọc hoặc sống sót; vị trí đội được chọn *trước* trận tự động.
+Mã vùng Z-R/Z-U… dùng cho thảo luận và thử tranh, **không phải ID save**. Màn 61 Bến phà là mẫu đã có; các màn khác trong bảng chưa có cho đến khi biên bản tích hợp ghi rõ. Mỗi tuyến minh họa gồm hai địa điểm thường và một điểm trùm. Chỉ chốt số màn, quà và giá trị chỉ số sau màn mẫu. Mục tiêu trận vẫn là hạ hết, giữ cọc hoặc sống sót; vị trí đội được chọn *trước* trận tự động.
 
 | Mã review · tuyến đề xuất | Quái thường: hình dáng / hành vi | Trùm: tín hiệu → cách xếp đội | Điều kiện mở & cảnh cần vẽ |
 |---|---|---|---|

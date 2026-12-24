@@ -43,6 +43,15 @@ static func check_stage(stage: Dictionary) -> String:
 			if not _integer(cell, 0, CELLS - 1) or visited.has(int(cell)):
 				return "conceal_cells must contain unique board cells"
 			visited[int(cell)] = true
+	if stage.has("current_cells"):
+		var cells: Variant = stage.current_cells
+		if not cells is Array or cells.is_empty() or cells.size() > CELLS - COLS:
+			return "invalid river current cells"
+		var marked := 0
+		for cell: Variant in cells:
+			if not _integer(cell, COLS, CELLS - 1) or marked & (1 << int(cell)):
+				return "river current points off board or shares a cell"
+			marked |= 1 << int(cell)
 	if stage.has("range_penalty") and not _integer(stage.range_penalty, 0, 1):
 		return "range_penalty must be 0 or 1"
 	if stage.has("scare"):

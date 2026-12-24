@@ -10,7 +10,7 @@ const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
 const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
-const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc"}
+const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
 const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc"}
 const COLS := 5
@@ -474,6 +474,14 @@ func _draw_overlay() -> void:
 		for k: int in 3:
 			var point := rect.position + Vector2((0.19 + k * 0.22) * cell_px, rect.size.y * 0.83)
 			_overlay.draw_line(point, point + Vector2(0.095, -0.14) * cell_px, Color("#ffd39b"), 2.0)
+	# Arrow near the lower edge remains readable underneath a dog/foe; dark outline works in grayscale.
+	for cell: int in sim.stage.get("current_cells", []):
+		var rect := Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-2)
+		_overlay.draw_rect(rect, Color(0.08, 0.42, 0.59, 0.24))
+		var p := rect.position + Vector2(.24,.80) * cell_px
+		var points := PackedVector2Array([p+Vector2(-.11,.07)*cell_px, p+Vector2(0,-.08)*cell_px, p+Vector2(.11,.07)*cell_px])
+		_overlay.draw_polyline(points, Color("#193b45"), 5.0, true)
+		_overlay.draw_polyline(points, Color("#d7f6f1"), 2.0, true)
 	# Bụi ngô là nền có gạch chéo, không giấu quân/HP và không chỉ phân biệt bằng màu.
 	for cell: int in sim.stage.get("conceal_cells", []):
 		var bush := Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-2)

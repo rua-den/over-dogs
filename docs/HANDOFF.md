@@ -2,11 +2,17 @@
 
 **Bước 4 có bản kỹ thuật đủ 60 màn, 12 cún và các mode chính** từ đợt phát triển 24/12/2026 (chủ dự án cho code 14:47 ICT). Chưa nghiệm thu phát hành, nghệ thuật/thiết bị/người chơi thật. Bản PC 20 màn tại `14be91d` vẫn là mốc để thử với người lạ, **chưa có kết quả Cổng A**. [Quyết định và phạm vi](PLAN.md).
 
+## Mẫu sau màn 60 · Đồng nước
+
+- Màn 61 Bến phà (chương 7) là màn Godot native, mở sau khi thắng 60 và ghi được đoạn kết. Dòng nước đẩy một ô trống lên cuối lượt; Bọ bèo bám cọc, Cò Sương mổ mục tiêu xa. Hình/nền là tạm dùng từ tài nguyên hiện có. Không thêm đồ, cún hay bậc trang bị.
+- Đọc/ghi tiếp save v4; thắng 61 mới nâng v5, giữ backup v4. Không mở lại save v5 bằng build cũ chỉ biết 60 màn. [Biên bản mở khóa, kiểm độc lập và log](qa/post60/stage61/README.md), [thử từ save kiếm thật](qa/post60/earned/README.md).
+- Chủ dự án đã cho không chặn việc code vì Cổng A; vẫn chưa có kết quả người thật, thiết bị hoặc quyền phát hành. Không phải hoàn tất roadmap vũ trụ.
+
 ## Đã có
 
-- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 60 màn (mốc 20 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
+- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 61 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
-- Bản lưu v4, đọc v1/v2/v3, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
+- Bản lưu v5 cho tiến trình thắng 61, đọc v1/v2/v3/v4, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
 - 55 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
@@ -25,7 +31,7 @@
 
 - Chương 5 (41–50): [biên bản](qa/step4/chapter5/README.md), bụi ngô che mục tiêu, đòn lùi thật, thua46/đổi thế/thắng, Bông cứu một lần.
 
-- Chương 6 (51–60): [biên bản](qa/step4/chapter6/README.md), giảm tầm khi tối (không vô hiệu cắn), cứu Xù, trùm cuối, replay60 không màn61. [Hai tuyến save mới→60 và ma trận 24 seed](qa/step4/earned-campaign/full60/README.md) xác nhận đường tiến độ không kẹt với chiến lược thử, nhưng nhanh hơn mục tiêu khoảng 25 ngày; chưa gọi cân bằng người thật.
+- Chương 6 (51–60): [biên bản](qa/step4/chapter6/README.md), giảm tầm khi tối (không vô hiệu cắn), cứu Xù, trùm cuối, replay60 không trả thưởng lần đầu lần nữa. [Hai tuyến save mới→60 và ma trận 24 seed](qa/step4/earned-campaign/full60/README.md) xác nhận đường tiến độ không kẹt với chiến lược thử, nhưng nhanh hơn mục tiêu khoảng 25 ngày; chưa gọi cân bằng người thật.
 
 - Nhiệm vụ ngày mở từ ngày chơi thứ hai: rương 2 phần + hoàn thành 1 trận chiến dịch được 1 phần + 1 xu, tổng 3 phần cơm/đá theo luật; [biên bản và save v4](qa/step4/daily/README.md). Ngày đầu giữ rương cũ; trận tháp/tuần không tính nhiệm vụ.
 
@@ -49,4 +55,4 @@
 2. Đo lại độ mượt khi màn hình mở khóa.
 3. Tìm loại tài khoản và ngày tạo tranh để điền sổ quyền.
 4. Chạy Cổng A với 10–15 người theo phiếu.
-5. Song song với các việc trên: triển khai lần lượt [21–30, 31–40, 41–50, 51–60](ROADMAP_SPACE_2026-12-24.md#goi-buoc-4); chỉ đưa từng chương vào game khi mở màn thật và regression save/trận đạt. Khoanh rõ tranh tạm; không đợi sinh tranh. Không phát hành công khai khi chưa xác minh quyền.
+5. Mẫu Đồng nước: hoàn thành các màn đã định tiếp theo với dữ liệu, trận thật, lưu/đọc và regression; không nhân rộng vùng mới nếu chưa chứng minh mẫu. Tách việc cân nhịp 25 ngày và đánh giá người chơi thật khỏi mở rộng kỹ thuật.

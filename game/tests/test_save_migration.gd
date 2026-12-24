@@ -61,7 +61,7 @@ func _migration() -> void:
 		var state := store.load_state()
 		var label := "v1 %s" % [cases[i][0]]
 		_check(store.last_load_status == "ok" and store.last_revision == 7, label + ": đọc được")
-		_check(state.version == SaveStore.VERSION and state.formation == [15, 17, 19, 21, 23] and state.speed == 4 \
+		_check(state.version == SaveStore.CORE_VERSION and state.formation == [15, 17, 19, 21, 23] and state.speed == 4 \
 				and state.battles == 12 and state.cleared == cases[i][0], label + ": giữ khóa cũ %s" % state)
 		_check(state.player.claimed == cases[i][1], "%s: tới màn %d" % [label, state.player.claimed])
 		_check(state.player.dogs.size() == 1 + mini(cases[i][1], 4), label + ": cún đã về")
@@ -69,7 +69,7 @@ func _migration() -> void:
 		_check(store.save_state(state) == OK, label + ": ghi bản hiện tại")
 		_check(SaveStore.new(dir).load_state() == state, label + ": đọc lại giống, không thưởng thêm")
 		_check(FileAccess.get_file_as_string(dir.path_join(SaveStore.BACKUP)) == text, label + ": bản v1 còn ở dự phòng")
-		_check(JSON.parse_string(FileAccess.get_file_as_string(dir.path_join(SaveStore.MAIN))).version == SaveStore.VERSION, "vỏ bản hiện tại")
+		_check(JSON.parse_string(FileAccess.get_file_as_string(dir.path_join(SaveStore.MAIN))).version == SaveStore.CORE_VERSION, "vỏ bản hiện tại")
 	var player := Player.new(Player.default_state())
 	player.import_legacy(["ngo-tre", "san-phoi-giu-co"])
 	var once := player.state.duplicate(true)

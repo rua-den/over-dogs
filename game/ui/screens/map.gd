@@ -30,7 +30,7 @@ var _chapters: Dictionary = {}
 
 func build() -> void:
 	frame("Bản đồ", false)
-	var next: int = mini(player.state.claimed + 1, GameData.stage_count())
+	var next: int = app.max_open_stage()
 	selected = clampi(int(args.get("stage", next)), 1, next)
 	chapter = int(GameData.stage(selected).chapter)
 	for stage: Dictionary in GameData.data().campaign.stages:
@@ -51,7 +51,7 @@ func build() -> void:
 	else:
 		tabs = row(body)
 	for id: int in _routes:
-		var name_text: String = _chapters.get(id, {}).get("name", OdLocale.text("Chương %d", id))
+		var name_text: String = OdLocale.text(_chapters[id].name) if _chapters.has(id) else OdLocale.text("Chương %d", id)
 		var tab := button(name_text, _pick_chapter.bind(id), 56, 52)
 		tab.set_meta("chapter_id", id)
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -102,7 +102,7 @@ func build() -> void:
 
 func _pick_chapter(value: int) -> void:
 	var ids: Array = _routes.get(value, [])
-	var next := mini(player.state.claimed + 1, GameData.stage_count())
+	var next: int = app.max_open_stage()
 	if ids.is_empty() or int(ids.front()) > next:
 		return
 	chapter = value
@@ -125,6 +125,8 @@ func _show_chapter() -> void:
 	route_status.text = OdLocale.text("Chương %d · Đã qua %d/%d màn", [chapter, cleared, ids.size()])
 	if background == null or meta.get("art_temporary", false) == true:
 		route_status.text += OdLocale.text(" · Nền tạm")
+	if player.frontier_story_pending():
+		route_status.text += "\n" + OdLocale.text(Player.REASONS.epilogue_pending)
 	for node: Node in _trail.get_children():
 		_trail.remove_child(node)
 		node.queue_free()
@@ -133,7 +135,7 @@ func _show_chapter() -> void:
 	_trail.custom_minimum_size.y = STEP * ids.size() + 64.0
 	for n: int in ids:
 		stage_buttons[n] = _node(n)
-	if stage_buttons.has(player.state.claimed + 1):
+	if app.max_open_stage() > player.state.claimed and stage_buttons.has(player.state.claimed + 1):
 		head_marker = TextureRect.new()
 		var head := AtlasTexture.new()
 		head.atlas = load("res://assets/sprites/vang-battle_idle.png")
@@ -160,11 +162,11 @@ func _node(n: int) -> Button:
 	var node: Button
 	if _boss(n):
 		var face := DogView.make(GameData.foe(GameData.stage(n).foes[0].foe).art, 76, {}, "down")
-		var words := UiTheme.label((OdLocale.text("Trùm ") if n % PER_CHAPTER == 0 else "") + label, 13, UiTheme.INK, true)
+		var words := UiTheme.label((OdLocale.text("Trùm ") if n % PER_CHAPTER == 0 or n > Player.CORE_STAGE_COUNT else "") + label, 13, UiTheme.INK, true)
 		node = tile(_pick.bind(n), Vector2(side, side), [face, words])
 	else:
 		node = button(label, _pick.bind(n), side, side)
-	node.disabled = n > player.state.claimed + 1
+	node.disabled = n > app.max_open_stage()
 	node.size = Vector2(side, side)
 	_trail.add_child(node)
 	return node
@@ -173,7 +175,7 @@ func _node(n: int) -> Button:
 func _style(node: Button, n: int) -> void:
 	var done: bool = n <= player.state.claimed
 	var fill := UiTheme.PANEL_HI
-	if n > player.state.claimed + 1:
+	if n > app.max_open_stage():
 		fill = Color("#1b3a30")
 	elif not done:
 		fill = UiTheme.GOLD
@@ -285,7 +287,11 @@ func _reward_text(n: int) -> String:
 		var left: int = int(eco.replay.per_day) - int(record.get("replays", 0))
 		if left <= 0:
 			return "Hôm nay hết lượt thưởng. Đánh cho vui vẫn được."
-		return OdLocale.text("Thưởng đánh lại: %s cơm (còn %d lượt)", [Player.group(Progression._mul(rice, eco.replay.reward_pm)), left])
+		var replay_rice := Player.group(Progression._mul(rice, eco.replay.reward_pm))
+		if n > Player.CORE_STAGE_COUNT:
+			var replay_stone := Progression._mul(eco.stage_reward.stone, eco.replay.reward_pm)
+			return OdLocale.text("Thưởng đánh lại: %s cơm + %d đá (còn %d lượt)", [replay_rice, replay_stone, left])
+		return OdLocale.text("Thưởng đánh lại: %s cơm (còn %d lượt)", [replay_rice, left])
 	var parts: Array[String] = [OdLocale.text("%s cơm", Player.group(rice)), OdLocale.text("%d đá", eco.stage_reward.stone)]
 	# Thưởng thêm của trùm và mảnh theo chuyện, đúng như Player.claim_stage.
 	if n % int(eco.stage_reward.boss_every) == 0:

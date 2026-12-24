@@ -73,6 +73,9 @@ func run() -> void:
 	# At the actual deployed end, the CTA must still replay the last stage.
 	# Claim remaining test stages once; never equate stage20 to an expanded campaign end.
 	for n: int in range(21, GameData.stage_count() + 1):
+		if n == Player.CORE_STAGE_COUNT + 1:
+			for epilogue: Dictionary in main.player.unseen_epilogues():
+				main.player.see("epilogue:" + epilogue.id)
 		check(main.player.claim_stage(n).ok, "finish fixture stage %d" % n)
 	for dims: Vector2i in [Vector2i(320,568),Vector2i(360,640),Vector2i(412,915),Vector2i(1100,700),Vector2i(640,360)]:
 		root.size = dims

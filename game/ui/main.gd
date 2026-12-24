@@ -383,9 +383,15 @@ func open_bench() -> void:
 	bench.closed.connect(go.bind("settings"))
 
 
+## Không mở đường mới chỉ từ mốc đoạn kết còn ở bộ nhớ chưa lưu.
+func max_open_stage() -> int:
+	var next := player.max_open_stage()
+	return mini(next, Player.CORE_STAGE_COUNT) if unsaved != "" and player.state.claimed <= Player.CORE_STAGE_COUNT else next
+
+
 ## Vào trận màn n (đã mở khóa).
 func open_stage(n: int) -> void:
-	if n < 1 or n > mini(player.state.claimed + 1, GameData.stage_count()):
+	if n < 1 or n > max_open_stage():
 		return
 	_pending.clear()
 	_tower_pending.clear()
@@ -670,8 +676,10 @@ func close_popup() -> void:
 func save_now() -> Error:
 	var error := store.save_state(state)
 	if error == OK:
+		state.version = SaveStore.version_for_progress(int(player.state.claimed))
 		_set_unsaved("")
 	elif error == ERR_UNAVAILABLE:
+		_set_unsaved("conflict")
 		show_toast("Bản lưu thuộc phiên bản mới hơn, lần này không ghi đè.")
 	elif error == ERR_ALREADY_IN_USE:
 		_set_unsaved("conflict")

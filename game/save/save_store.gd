@@ -13,7 +13,10 @@ extends RefCounted
 ## đoạn liền từ màn đầu; "cleared" cũ giữ nguyên cho giao diện hiện tại.
 ## 3: thêm mốc Tháp, trùm tuần và ví xu/bánh. Bản 1/2 vẫn đọc được; v2 cũ không được ghi
 ## đè bản v3 (nếu không sẽ xóa mất tiến trình Tháp).
-const VERSION := 4
+## 4: thêm sổ nhiệm vụ ngày.
+## 5: đã nhận thưởng lần đầu sau màn 60. Tệp đến màn 60 vẫn ghi v4 để bản cũ đọc được.
+const CORE_VERSION := 4
+const VERSION := 5
 const MAIN := "save.json"
 const BACKUP := "save.bak.json"
 const TEMP := "save.tmp.json"
@@ -53,7 +56,7 @@ func _init(directory: String = "user://save") -> void:
 
 static func default_state() -> Dictionary:
 	return {
-		"version": VERSION,
+		"version": CORE_VERSION,
 		"formation": DEFAULT_FORMATION.duplicate(),
 		"speed": 1,
 		"cleared": [] as Array[String],
@@ -296,6 +299,13 @@ func _read(file_name: String) -> Dictionary:
 	var state: Variant = _parse(body)
 	if not state is Dictionary:
 		return {"kind": Kind.BAD}
+	if state.get("player") is Dictionary:
+		var claimed: Variant = state.player.get("claimed")
+		# Cùng schema, nhưng build cũ hơn có ít màn hơn: không cắt bớt tiến trình.
+		if version >= VERSION and _is_whole(claimed) and float(claimed) > GameData.stage_count():
+			return {"kind": Kind.NEWER}
+		if version < VERSION and _is_number(claimed) and float(claimed) > Player.CORE_STAGE_COUNT:
+			state.player.claimed = Player.CORE_STAGE_COUNT
 	if version < 3 and state.get("player") is Dictionary:
 		# Các khóa này chưa tồn tại trong định dạng cũ. Không nhập dữ liệu ngoài schema.
 		for key: String in ["tower_cleared", "coins", "treats", "weekly_last_paid"]:
@@ -322,12 +332,18 @@ static func _checksum(version: int, revision: int, body: String) -> String:
 	return ("%d\n%d\n%s" % [version, revision, body]).sha256_text()
 
 
+static func version_for_progress(claimed: int) -> int:
+	return VERSION if claimed > Player.CORE_STAGE_COUNT else CORE_VERSION
+
+
 static func _encode(state: Dictionary, revision: int) -> String:
-	var body := JSON.stringify(_sanitize(state))
+	var clean := _sanitize(state)
+	var version: int = clean.version
+	var body := JSON.stringify(clean)
 	return JSON.stringify({
-		"version": VERSION,
+		"version": version,
 		"revision": revision,
-		"checksum": _checksum(VERSION, revision, body),
+		"checksum": _checksum(version, revision, body),
 		"body": body,
 	})
 
@@ -371,5 +387,6 @@ static func _sanitize(raw: Dictionary) -> Dictionary:
 	var player: Variant = raw.get("player")
 	if player is Dictionary:
 		state.player = Player.sanitize(player)
+	state.version = version_for_progress(int(state.player.claimed))
 
 	return state

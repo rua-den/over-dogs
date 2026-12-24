@@ -6,6 +6,8 @@ extends RefCounted
 const Challenges := preload("res://meta/challenges.gd")
 const Daily := preload("res://meta/daily_quests.gd")
 const ShopExchange := preload("res://meta/exchange.gd")
+## Kết thúc hành trình Xóm nhỏ cũ; cũng là giới hạn bản lưu v4.
+const CORE_STAGE_COUNT := 60
 const TEAM_SIZE := 5
 const CAP := 1_000_000_000
 const DAY_HISTORY := 60
@@ -35,6 +37,7 @@ const REASONS := {
 	"team": "Đội hình chưa hợp lệ.",
 	"claimed": "Phần thưởng này đã nhận.",
 	"order": "Cần qua màn trước.",
+	"epilogue_pending": "Đọc đoạn kết màn 60 để mở Đồng nước.",
 	"not_cleared": "Chưa qua màn này.",
 	"cap": "Hôm nay đã hết lượt nhận thưởng.",
 	"clock": "Giờ máy không hợp lệ.",
@@ -410,6 +413,20 @@ func unseen_epilogues() -> Array[Dictionary]:
 	return out
 
 
+## Ghi nhận kết thúc chặng cũ trước khi mở bất kỳ nội dung sau màn 60.
+func frontier_story_pending() -> bool:
+	if GameData.stage_count() <= CORE_STAGE_COUNT or state.claimed != CORE_STAGE_COUNT:
+		return false
+	var meta: Dictionary = GameData.stage(CORE_STAGE_COUNT).get("first_clear_epilogue", {})
+	var id := str(meta.get("id", ""))
+	return id.is_empty() or not state.seen.has("epilogue:" + id)
+
+
+func max_open_stage() -> int:
+	var next := mini(int(state.claimed) + 1, GameData.stage_count())
+	return mini(next, CORE_STAGE_COUNT) if frontier_story_pending() else next
+
+
 func see(flag: String) -> void:
 	if not state.seen.has(flag):
 		state.seen.append(flag)
@@ -496,6 +513,8 @@ func claim_stage(n: int) -> Dictionary:
 		return _no("claimed")
 	if n != state.claimed + 1:
 		return _no("order")
+	if n > max_open_stage():
+		return _no("epilogue_pending")
 	var eco := GameData.economy()
 	var rule: Dictionary = eco.stage_reward
 	var reward := {"rice": _stage_rice(n), "stone": int(rule.stone), "shards": {}, "item": "", "tier": 0, "dog": ""}

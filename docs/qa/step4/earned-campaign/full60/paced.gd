@@ -12,6 +12,7 @@ var last_chest_day := -1
 var failed := false
 var current_volume := 0.0
 var fights := 0
+var checkpoint_day := ""
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -23,7 +24,7 @@ func mount_app() -> void:
 	if app != null: app.free()
 	app = preload("res://ui/main.tscn").instantiate()
 	app.save_directory = dir
-	app.today = func() -> String: return Time.get_date_string_from_unix_time(1798848000 + int(fights / 20) * 86400)
+	app.today = func() -> String: return checkpoint_day if not checkpoint_day.is_empty() else Time.get_date_string_from_unix_time(1798848000 + int(fights / 20) * 86400)
 	app.playtest_enabled = false
 	root.add_child(app)
 	await frames()
@@ -123,9 +124,22 @@ func _run() -> void:
 			failed=true;break
 		if n in [10,20,30,40,50,60]:
 			var before: Dictionary = app.player.state.duplicate(true)
+			# Reload at the same virtual instant; fight 80 ends at a day boundary.
+			checkpoint_day = before.day
 			await mount_app()
+			checkpoint_day = ""
 			if before != app.player.state: failed=true;break
 			print("CHECKPOINT ", n, " fights=",fights," day=",int((fights-1)/20)+1, " chests=",daily_count)
+	# For downstream migration tests only. Never overwrite a previous fixture or use the normal player save.
+	if "--keep-earned60" in OS.get_cmdline_user_args() and not failed:
+		var output := "user://qa_earned60"
+		var target := output.path_join(SaveStore.MAIN)
+		if app.player.state.claimed != 60 or FileAccess.file_exists(target) or DirAccess.make_dir_recursive_absolute(output) != OK:
+			failed = true
+		elif DirAccess.copy_absolute(dir.path_join(SaveStore.MAIN), target) != OK:
+			failed = true
+		else:
+			print("EARNED_FIXTURE claimed=60 sha256=", FileAccess.get_sha256(target), " path=", target)
 	print("PACED result=",app.player.state.claimed,"/",to_stage," real_fights=",fights," simulated_days=",int((fights-1)/20)+1," chests=",daily_count)
 	for node: Node in root.find_children("*","AudioStreamPlayer",true,false):
 		(node as AudioStreamPlayer).stop()

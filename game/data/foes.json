@@ -22,6 +22,8 @@
     {"id": "bu-nhin-rom", "name": "Bù Nhìn Rơm", "art": "root-guardian", "tag": "boss", "hp": 340, "power": 25, "speed": 92, "range": 2, "pattern": "near", "art_note": "Tạm dùng atlas Hộ Vệ; dọa lùi thay quét ngang"},
     {"id": "cua-dong", "name": "Cua đồng", "art": "kiln-crab", "tag": "shell", "hp": 150, "power": 18, "speed": 94, "range": 1, "pattern": "near", "shell": true, "art_note": "Tạm dùng atlas Cua Gốm; chưa có tranh cua đồng"},
     {"id": "cua-da", "name": "Cua Đá Cổ", "art": "kiln-crab", "tag": "shell", "hp": 290, "power": 24, "speed": 95, "range": 1, "pattern": "near", "shell": true, "art_note": "Trùm nhỏ; tạm dùng atlas Cua Gốm"},
-    {"id": "thuong-luong", "name": "Thuồng Luồng", "art": "coc-tia", "tag": "boss", "hp": 390, "power": 27, "speed": 93, "range": 3, "pattern": "boss", "art_note": "Tạm dùng atlas Cóc Tía; chung đánh quét có báo trước theo ruleset hiện tại, chưa có tranh Thuồng Luồng"}
+    {"id": "thuong-luong", "name": "Thuồng Luồng", "art": "coc-tia", "tag": "boss", "hp": 390, "power": 27, "speed": 93, "range": 3, "pattern": "boss", "art_note": "Tạm dùng atlas Cóc Tía; chung đánh quét có báo trước theo ruleset hiện tại, chưa có tranh Thuồng Luồng"},
+    {"id": "bo-beo", "name": "Bọ bèo", "art": "beetle", "tag": "shell", "hp": 142, "power": 17, "speed": 94, "range": 1, "pattern": "near", "art_note": "Tạm dùng atlas Bọ sừng. Bọ bèo bám chắc khi đứng trực tiếp trên cọc."},
+    {"id": "co-suong", "name": "Cò Sương", "art": "crow", "tag": "crow", "hp": 100, "power": 18, "speed": 96, "range": 4, "pattern": "far", "art_note": "Tạm dùng atlas quạ. Mổ con xa nhất trong tầm."}
   ]
 }

@@ -7,7 +7,7 @@ const DOG_IDS: Array[String] = ["vang", "muc", "tuyet", "milo", "lap", "xoay", "
 const ROLES: Array[String] = ["do", "can", "sua", "ho"]
 const RANKS: Array[String] = ["quen", "kheo", "doc"]
 const TAGS: Array[String] = ["rat", "toad", "crow", "wisp", "shell", "boss"]
-const PATTERNS: Array[String] = ["near", "weak", "boss"]
+const PATTERNS: Array[String] = ["near", "weak", "boss", "far"]
 const GOALS: Array[String] = ["eliminate", "hold"]
 const SLOTS: Array[String] = ["collar", "vest", "band", "paws"]
 const SKILL_KINDS: Array[String] = [
@@ -215,12 +215,17 @@ static func _check_gear(holder: Dictionary, errors: Array[String]) -> Array:
 
 static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[String]) -> void:
 	var number := 0
+	var chapter_ids := []
+	for chapter: Dictionary in _entries(holder, "chapters", ["id", "name"], errors):
+		chapter_ids.append(chapter.id)
+		if not chapter.id is int or chapter.id != chapter_ids.size():
+			errors.append("chapters: mã chương phải liên tục từ 1")
 	for entry: Dictionary in _entries(holder, "stages", ["id", "chapter", "name", "goal", "foes", "tune_pm", "tip"], errors):
 		number += 1
 		var label := "màn %s" % entry.id
 		if not entry.id is int or entry.id != number:
 			errors.append("%s: mã màn phải liên tục từ 1" % label)
-		_number(entry.chapter, 1, 6, label + ".chapter", errors)
+		_one_of(entry.chapter, chapter_ids, label + ".chapter", errors)
 		_number(entry.tune_pm, 100, 5000, label + ".tune_pm", errors)
 		_one_of(entry.goal, GOALS, label + ".goal", errors)
 		if not entry.foes is Array or entry.foes.size() < 4 or entry.foes.size() > 6:
@@ -313,5 +318,9 @@ static func _check_economy(eco: Dictionary, dog_ids: Array, item_ids: Array, err
 	for arrival: Dictionary in eco.arrivals:
 		_one_of(arrival.get("dog"), dog_ids, "arrivals", errors)
 		_number(arrival.get("stage"), 1, 60, "arrivals.stage", errors)
+	if not eco.drop_tier_last_stage is Array or eco.drop_tier_last_stage.is_empty() or not eco.drop_tier_last_stage.back() is int:
+		errors.append("drops: thiếu giới hạn bậc đồ")
+	elif eco.drops.size() > int(eco.drop_tier_last_stage.back()):
+		errors.append("drops: màn rơi đồ vượt bậc đã có")
 	for id: Variant in eco.drops:
 		_one_of(id, item_ids, "drops", errors)

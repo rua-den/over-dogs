@@ -103,7 +103,8 @@ func _run() -> void:
 		check((sweeps > 0 and windups >= sweeps) == (n == 60),"boss telegraph and actual sweep only at60")
 		if n == 60:
 			check(b.stage.first_clear_epilogue.id == "vet-sang-sau-gieng-co" and not b.stage.first_clear_epilogue.text.is_empty(),"ending metadata propagated to battle (reward display separate lane)")
-			check(GameData.stage_count() == 60 and GameData.stage(61).is_empty() and not main.player.claim_stage(61).ok,"no fabricated stage61")
+			var next: Dictionary = main.player.claim_stage(61)
+			check(not next.ok and next.reason == ("unknown" if GameData.stage(61).is_empty() else "epilogue_pending"),"no stage61 reward before reading the stage60 ending")
 		print("WELL n=",n," ticks=",b.sim.tick," windups=",windups," sweeps=",sweeps," item=",reward.item)
 		b.result_panel.list_button.pressed.emit()
 		await frames()
@@ -111,7 +112,8 @@ func _run() -> void:
 	# Cùng đội đã qua 60, tính lại ba lần ở tốc độ xem khác nhau; thưởng chỉ là replay.
 	main.go("home")
 	await frames()
-	check(main.player.state.claimed == 60 and main.screen.primary_button.text == "Chơi lại màn 60","campaign end can return to yard and replay60")
+	var yard_cta := "Chơi lại màn 60" if GameData.stage(61).is_empty() else "Đọc đoạn kết"
+	check(main.player.state.claimed == 60 and main.screen.primary_button.text == yard_cta,"yard CTA preserves either the campaign end or the unread frontier gate")
 	var clip: Array = []
 	for speed: int in [1,2,4] if main.player.state.claimed == 60 else []:
 		main.open_stage(60)

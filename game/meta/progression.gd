@@ -156,7 +156,7 @@ static func stage_for_battle(n: int) -> Dictionary:
 			entry.pattern = "boss"
 		foes.append(entry)
 	var encounter := {"id": n, "name": stage.name, "goal": stage.goal, "foes": foes}
-	for key: String in ["hot_cells", "blocked_cells", "conceal_cells"]:
+	for key: String in ["hot_cells", "blocked_cells", "conceal_cells", "current_cells"]:
 		if stage.has(key):
 			encounter[key] = stage[key].duplicate()
 	if stage.has("summon"):

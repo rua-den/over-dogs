@@ -124,10 +124,13 @@ func _build_bottom() -> void:
 		team_button = _nav(nav, OdLocale.text("Đội"), func() -> void: app.go("team"))
 	map_button = _nav(nav, OdLocale.text("Bản đồ"), func() -> void: app.go("map"))
 
-	var next: int = mini(player.state.claimed + 1, GameData.stage_count())
+	var next: int = app.max_open_stage()
 	var all_done: bool = player.state.claimed >= GameData.stage_count()
-	primary_button = button(OdLocale.text("Chơi lại màn %d" if all_done else "Đi tiếp: Màn %d", next),
-			func() -> void: app.open_stage(next))
+	if player.frontier_story_pending():
+		primary_button = button(OdLocale.text("Đọc đoạn kết"), func() -> void: app.go("reward", {"epilogue_only": true}))
+	else:
+		primary_button = button(OdLocale.text("Chơi lại màn %d" if all_done or next <= player.state.claimed else "Đi tiếp: Màn %d", next),
+				func() -> void: app.open_stage(next))
 	UiTheme.set_gold(primary_button, true)
 	primary_button.add_theme_font_size_override("font_size", 19)
 	if app.unlocked("tower"):

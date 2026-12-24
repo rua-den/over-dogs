@@ -6,6 +6,7 @@ extends RefCounted
 ## Finishing one regular campaign battle that day (a loss counts) earns the other
 ## stage reward and one coin. Replay income remains untouched. No catching up.
 
+## Thu nhập nhiệm vụ ngày đứng tại chặng gốc dù vẫn tính trận thường sau màn 60.
 const MAX_STAGE := 60
 const QUEST_COINS := 1
 
@@ -41,7 +42,7 @@ static func finish_battle(ledger: Dictionary, started_day: String, today: String
 	if battle.outcome not in ["won", "lost", "draw"]:
 		return ledger.duplicate(true)
 	var stage_id: Variant = battle.stage.get("id")
-	if typeof(stage_id) != TYPE_INT or int(stage_id) < 1 or int(stage_id) > MAX_STAGE:
+	if typeof(stage_id) != TYPE_INT or int(stage_id) < 1 or int(stage_id) > GameData.stage_count():
 		return ledger.duplicate(true)
 	# Only a regular encounter, not tower, weekly, practice or a compact test
 	# fixture carrying a campaign-looking integer. Accept its actual win OR loss.
@@ -58,7 +59,7 @@ static func finish_battle(ledger: Dictionary, started_day: String, today: String
 static func claim(ledger: Dictionary, today: String, kind: String, cleared: int) -> Dictionary:
 	var result := {"ok": false, "ledger": ledger.duplicate(true), "rice": 0, "stone": 0,
 		"shards": 0, "coins": 0}
-	if not _valid(ledger) or today != ledger.day or cleared < 0 or cleared > MAX_STAGE:
+	if not _valid(ledger) or today != ledger.day or cleared < 0 or cleared > GameData.stage_count():
 		return result
 	if kind != "chest" and kind != "quest":
 		return result
@@ -67,7 +68,7 @@ static func claim(ledger: Dictionary, today: String, kind: String, cleared: int)
 	var next: Dictionary = result.ledger
 	var n := int(next.basis)
 	if n == 0:
-		n = maxi(1, cleared)
+		n = clampi(cleared, 1, MAX_STAGE)
 		next.basis = n
 	next[kind] = true
 	var eco := GameData.economy()
