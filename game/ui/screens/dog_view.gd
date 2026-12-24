@@ -5,8 +5,12 @@ const SpriteDb := preload("res://ui/sprite_db.gd")
 const SLOT_ORDER: Array[String] = ["vest", "paws", "band", "collar"]
 const ROWS := {"down": 0, "left": 1, "right": 2, "up": 3}
 const LEGACY_VANG_BODY_SHA := "7a289e147e1007d434aa2dc47d52a3daa3d700364d8de8ac89ef6b7c085f2384"
-const LEGACY_VANG_ITEMS := ["red-collar","reed-collar","tin-collar","field-vest","cloth-band","blue-band",
+const LEGACY_GOLDEN_BODY_SHA := "817b32fae2bf30ff210c697fc8a6bb49f73cc0727b9cf89aa21b6f3fb259c3d2"
+const LEGACY_RUN_ITEMS := ["red-collar","reed-collar","tin-collar","field-vest","cloth-band","blue-band",
 	"guard-band","soft-paws","leather-paws","runner-paws"]
+
+## Retain only the small matching clip; do not reparse the entire roster on every Bag click.
+static var _golden_source: Dictionary = {}
 
 var art: String = ""
 ## {slot: {item, tier}}; mỗi động tác chỉ dùng lớp đã được khớp riêng.
@@ -61,20 +65,28 @@ func setup(art_id: String, worn: Dictionary = {}) -> void:
 	queue_redraw()
 
 
-## Scope deliberate: only exact current 4-way juvenile Vàng Run is approved.
-## Match imported author metadata and actual body resources, not the old idle atlas size.
-## FileAccess on raw imported image paths does not work in an exported PCK.
+## Only body/layer registrations verified for these two original 4×4 atlases.
+## Native clock and pivot come from SpriteDb, not from the archival HTML gallery.
+## Source hashes are checked in the import tests; use shipped metadata (not raw
+## texture FileAccess) for the same fail-closed contract in an exported PCK.
 static func matches_run_manifest(manifest: Dictionary, source: Dictionary, clip: Dictionary) -> bool:
-	if manifest.get("art") != "vang-battle" or manifest.get("scope") != "legacy-4-directions-only" or manifest.get("action") != "run":
+	var art_id: String = manifest.get("art", "")
+	var golden := art_id == "golden-retriever"
+	if (not golden and art_id != "vang-battle") or manifest.get("scope") != "legacy-4-directions-only" or manifest.get("action") != "run":
 		return false
 	if clip.is_empty() or not manifest.get("items") is Dictionary:
 		return false
+	var hash_id := LEGACY_GOLDEN_BODY_SHA if golden else LEGACY_VANG_BODY_SHA
+	var expected_texture := "res://assets/sprites/golden-retriever_run.webp" if golden else "res://assets/sprites/vang-battle_run.png"
 	var texture: Texture2D = clip.get("texture")
-	if texture == null or texture.resource_path != "res://assets/sprites/vang-battle_run.png" or manifest.get("bodyFile") != texture.resource_path:
+	if texture == null or texture.resource_path != expected_texture or manifest.get("bodyFile") != expected_texture:
 		return false
-	if manifest.get("frameDefinitions") != "res://assets/sprites/vang-battle_run.json":
+	if source.get("asset", {}).get("sha256", "") != hash_id or manifest.get("bodySHA256", "") != hash_id:
 		return false
-	if source.get("asset", {}).get("sha256", "") != LEGACY_VANG_BODY_SHA or manifest.get("bodySHA256", "") != LEGACY_VANG_BODY_SHA:
+	if golden:
+		if source.get("id") != "yard-run" or source.get("action") != "run" or source.get("asset", {}).get("file") != "../run/golden-retriever.webp":
+			return false
+	elif manifest.get("frameDefinitions") != "res://assets/sprites/vang-battle_run.json":
 		return false
 	if manifest.get("directions", []) != ["down", "left", "right", "up"] or clip.get("rows") != manifest.directions or source.get("directions") != manifest.directions:
 		return false
@@ -83,48 +95,75 @@ static func matches_run_manifest(manifest: Dictionary, source: Dictionary, clip:
 	if int(source.get("framesPerDirection", 0)) != 4 or clip.get("ms", []).size() != 4 or texture.get_size() != Vector2(512, 512):
 		return false
 	var pivot: Array = manifest.get("pivot", [])
+	var expected_pivot := Vector2(64, 114) if golden else Vector2(64, 119)
 	var origin: Array = manifest.get("origin", [])
 	if pivot.size() != 2 or origin.size() != 2:
 		return false
-	if Vector2(pivot[0], pivot[1]) != Vector2(64, 119) or clip.get("pivot") != Vector2(64, 119) or Vector2(origin[0], origin[1]) != Vector2.ZERO:
+	if Vector2(pivot[0], pivot[1]) != expected_pivot or clip.get("pivot") != expected_pivot or Vector2(origin[0], origin[1]) != Vector2.ZERO:
 		return false
 	var registered: Array = manifest.get("frames", [])
-	if registered.size() != 16 or registered != source.get("frames", []):
+	var original: Array = source.get("frames", [])
+	if registered.size() != 16 or original.size() != 16 or (not golden and registered != original):
 		return false
-	var durations := [90, 95, 80, 95]
+	var durations := [95,95,95,95] if golden else [90,95,80,95]
 	for row: int in 4:
 		for col: int in 4:
-			var frame: Dictionary = registered[row*4+col]
+			var f: int = row*4+col
+			if not registered[f] is Dictionary or not original[f] is Dictionary:
+				return false
+			var frame: Dictionary = registered[f]
 			var rect: Array = frame.get("rect", [])
 			var frame_pivot: Array = frame.get("pivot", [])
 			if rect.size() != 4 or frame_pivot.size() != 2:
 				return false
-			if frame.get("direction") != manifest.directions[row] or int(frame.get("index", -1)) != col or Rect2(rect[0], rect[1], rect[2], rect[3]) != Rect2(col*128,row*128,128,128):
+			if frame.get("direction") != manifest.directions[row] or int(frame.get("index", -1)) != col or Rect2(rect[0],rect[1],rect[2],rect[3]) != Rect2(col*128,row*128,128,128):
 				return false
-			if float(frame.get("ms", 0)) != float(durations[col]) or float(clip.ms[col]) != float(durations[col]) or Vector2(frame_pivot[0],frame_pivot[1]) != Vector2(64,119):
+			# Golden's archival data has different timing and no per-frame pivot;
+			# it identifies the original image cell, not the native playback settings.
+			if golden and (original[f].get("rect") != rect or original[f].get("direction") != manifest.directions[row] or original[f].get("index") != col):
+				return false
+			if float(frame.get("ms", 0)) != float(durations[col]) or float(clip.ms[col]) != float(durations[col]) or Vector2(frame_pivot[0],frame_pivot[1]) != expected_pivot:
 				return false
 	return true
 
 
+static func _run_source(art_id: String) -> Dictionary:
+	if art_id == "vang-battle":
+		var source := load("res://assets/sprites/vang-battle_run.json") as JSON
+		if source != null and source.data is Dictionary:
+			return source.data
+	elif art_id == "golden-retriever":
+		if not _golden_source.is_empty():
+			return _golden_source
+		var roster := load("res://assets/sprites/roster-manifest.json") as JSON
+		if roster != null and roster.data is Dictionary:
+			for dog: Dictionary in roster.data.get("roster", []):
+				if dog.get("id") == art_id:
+					for clip: Dictionary in dog.get("clips", []):
+						if clip.get("id") == "yard-run":
+							_golden_source = clip
+							return _golden_source
+	return {}
+
+
 func _load_run_layers() -> void:
-	if art != "vang-battle":
+	if art not in ["vang-battle", "golden-retriever"]:
 		return
-	var directory := "res://assets/gear/vang-battle/run/"
+	var directory := "res://assets/gear/%s/run/" % art
 	if not ResourceLoader.exists(directory + "manifest.json"):
 		return
 	var metadata := load(directory + "manifest.json") as JSON
-	var source := load("res://assets/sprites/vang-battle_run.json") as JSON
 	var clip: Dictionary = SpriteDb.get_art(art).get("run", {})
-	if metadata == null or source == null or not metadata.data is Dictionary or not source.data is Dictionary:
+	if metadata == null or not metadata.data is Dictionary:
 		return
 	var manifest: Dictionary = metadata.data
-	if not matches_run_manifest(manifest, source.data, clip):
+	if manifest.get("art") != art or not matches_run_manifest(manifest, _run_source(art), clip):
 		return
 	for slot: String in SLOT_ORDER:
 		if not gear.has(slot):
 			continue
 		var item: String = gear[slot].item
-		if item not in LEGACY_VANG_ITEMS:
+		if item not in LEGACY_RUN_ITEMS:
 			continue
 		var entry: Dictionary = manifest.items.get(item, {})
 		if entry.get("slot") != slot or entry.get("file") != item + ".png":

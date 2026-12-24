@@ -1,6 +1,6 @@
 # Native Bắp / Golden Run gear v001 (private playtest)
 
-**Asset reuse PASS; live equipment rendering not implemented or tested in this slice.** Baseline `f097f26f77650cf5997679e91dc18b87fa04978f`. Ten already authored transparent PNGs, 4 directions × 4 frames, copied byte-for-byte. The original art source and legacy archive stay intact. No generation, redraw, mirror, body changes, gameplay timing changes, or public export.
+**Asset reuse PASS at source intake; subsequent [native Yard Run runtime evidence](runtime-evidence/README.md) PASS for Bắp only.** Baseline `f097f26f77650cf5997679e91dc18b87fa04978f`. Ten already authored transparent PNGs, 4 directions × 4 frames, copied byte-for-byte. The original art source and legacy archive stay intact. No generation, redraw, mirror, body changes, gameplay timing changes, or public export.
 
 ## Registration proof
 
