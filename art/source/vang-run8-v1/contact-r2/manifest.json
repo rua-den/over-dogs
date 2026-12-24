@@ -1,0 +1,540 @@
+{
+  "origin_git": "669436c7e135edbc3d7be685cc3f37c74bd89a72",
+  "status": "PRIVATE_GAIT_TRIAL",
+  "runtime_changed": false,
+  "direction_order": [
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne",
+    "e",
+    "se"
+  ],
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    119
+  ],
+  "timing_ms": [
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30
+  ],
+  "loop_ms": 360,
+  "source_skill": [
+    "od-dog-design",
+    "od-animation",
+    "od-asset-qa"
+  ],
+  "authorship": "New S,N,NW: ImageGen source PNG as returned, 2 original poses each. SE: reuses predecessor trial; all other positions exactly frozen. Only alpha cleanup, crops, a single uniform registration scale for each source pair, ground-pivot placement and nearest atlas packing. No mirroring or interpolation.",
+  "publication_rights": "not established; internal review only",
+  "directions": {
+    "s": {
+      "raw_png": "s.png",
+      "raw_sha256": "1564611d8f0045d307ba14f92fc03976af7be30b82d5e7969dd7bea6f6d0b814",
+      "reference_png": "../masters/s.png",
+      "reference_sha256": "2f12ef2b15f1d16ba23d09712e489f90b09ba04f4d2d77fc8f6c0f92cb88ee26",
+      "raw_bounds": [
+        [
+          281,
+          122,
+          645,
+          769
+        ],
+        [
+          1132,
+          122,
+          1495,
+          769
+        ]
+      ],
+      "uniform_scale": 0.12982998,
+      "newly_authored": 2,
+      "atlas_sha256": "65d8a4cf1425becb406801ee7b0e30718a1b5a92237b02e85ff567e426876593",
+      "baseline_atlas_sha256": "4da1b12462b23813f336ed95875a55336abf30119665af6cead7d3a9086c7b78",
+      "changed_frames_1based": [
+        3,
+        4
+      ],
+      "old_cyclic_silhouette_delta48_pct": [
+        10.3,
+        11.0,
+        8.1,
+        11.3,
+        12.6,
+        15.5,
+        10.7,
+        5.8,
+        16.7,
+        12.8,
+        28.4,
+        26.4
+      ],
+      "new_cyclic_silhouette_delta48_pct": [
+        10.3,
+        6.8,
+        11.3,
+        11.2,
+        12.6,
+        15.5,
+        10.7,
+        5.8,
+        16.7,
+        12.8,
+        28.4,
+        26.4
+      ],
+      "fore_hind_contact_proxy_y_not_identity": {
+        "3": [
+          [
+            118,
+            118
+          ],
+          [
+            118,
+            111
+          ]
+        ],
+        "4": [
+          [
+            118,
+            118
+          ],
+          [
+            112,
+            118
+          ]
+        ]
+      },
+      "red_collar_proxy_old_new128": {
+        "3": [
+          [
+            63.7,
+            78.0
+          ],
+          [
+            63.5,
+            79.5
+          ]
+        ],
+        "4": [
+          [
+            64.2,
+            78.1
+          ],
+          [
+            63.6,
+            79.4
+          ]
+        ]
+      }
+    },
+    "sw": {
+      "newly_authored": 0,
+      "atlas_sha256": "311d41e156433d5256f74aaabc09a00595c983d82a3a5e713809ba9e8db5c792",
+      "baseline_atlas_sha256": "311d41e156433d5256f74aaabc09a00595c983d82a3a5e713809ba9e8db5c792",
+      "changed_frames_1based": [],
+      "old_cyclic_silhouette_delta48_pct": [
+        17.0,
+        15.1,
+        7.9,
+        6.6,
+        9.8,
+        9.4,
+        11.7,
+        21.2,
+        12.8,
+        16.1,
+        32.1,
+        20.8
+      ],
+      "new_cyclic_silhouette_delta48_pct": [
+        17.0,
+        15.1,
+        7.9,
+        6.6,
+        9.8,
+        9.4,
+        11.7,
+        21.2,
+        12.8,
+        16.1,
+        32.1,
+        20.8
+      ],
+      "fore_hind_contact_proxy_y_not_identity": {},
+      "red_collar_proxy_old_new128": {}
+    },
+    "w": {
+      "newly_authored": 0,
+      "atlas_sha256": "81874446ca47ef622edf8a2eb2d5472782b0a2654f479ccf71af7e982c9c3592",
+      "baseline_atlas_sha256": "81874446ca47ef622edf8a2eb2d5472782b0a2654f479ccf71af7e982c9c3592",
+      "changed_frames_1based": [],
+      "old_cyclic_silhouette_delta48_pct": [
+        20.2,
+        19.4,
+        15.3,
+        17.1,
+        8.6,
+        21.6,
+        15.6,
+        20.8,
+        30.4,
+        31.1,
+        34.0,
+        21.0
+      ],
+      "new_cyclic_silhouette_delta48_pct": [
+        20.2,
+        19.4,
+        15.3,
+        17.1,
+        8.6,
+        21.6,
+        15.6,
+        20.8,
+        30.4,
+        31.1,
+        34.0,
+        21.0
+      ],
+      "fore_hind_contact_proxy_y_not_identity": {},
+      "red_collar_proxy_old_new128": {}
+    },
+    "nw": {
+      "raw_png": "nw.png",
+      "raw_sha256": "a13b625e188a5708b5ff10353a9169f6e2c80a983f6474b730fcc7f3cecc6adb",
+      "reference_png": "../masters/nw.png",
+      "reference_sha256": "4b9a6b04fce8d26e390d632054bbf51faded0d4378fafb81726d604508c81fd7",
+      "raw_bounds": [
+        [
+          230,
+          168,
+          675,
+          679
+        ],
+        [
+          1102,
+          170,
+          1562,
+          703
+        ]
+      ],
+      "uniform_scale": 0.17241379,
+      "newly_authored": 2,
+      "atlas_sha256": "497e4199ae4fbac73ba93863606ddc189b7d6cb3d94b4fab928350d831412d70",
+      "baseline_atlas_sha256": "52c5135dcae90a2f962d29f6bfa5623361bfa5fdab51d8d36a06097764ee4f00",
+      "changed_frames_1based": [
+        11,
+        12
+      ],
+      "old_cyclic_silhouette_delta48_pct": [
+        28.9,
+        26.0,
+        16.7,
+        9.2,
+        12.5,
+        15.8,
+        10.2,
+        29.5,
+        11.8,
+        27.9,
+        38.7,
+        18.4
+      ],
+      "new_cyclic_silhouette_delta48_pct": [
+        28.9,
+        26.0,
+        16.7,
+        9.2,
+        12.5,
+        15.8,
+        10.2,
+        29.5,
+        11.8,
+        11.9,
+        28.7,
+        20.2
+      ],
+      "fore_hind_contact_proxy_y_not_identity": {},
+      "red_collar_proxy_old_new128": {
+        "11": [
+          [
+            54.9,
+            73.5
+          ],
+          [
+            56.0,
+            66.9
+          ]
+        ],
+        "12": [
+          [
+            54.4,
+            62.2
+          ],
+          [
+            52.7,
+            60.9
+          ]
+        ]
+      }
+    },
+    "n": {
+      "raw_png": "n.png",
+      "raw_sha256": "dbcdeef029da1a204a4800464340a0f104631a4c95afb187e8852e2744a609b0",
+      "reference_png": "../masters/n.png",
+      "reference_sha256": "70cce4afa4add5a3ef8620c32ba4fd1f2e418879aa77f23a0fb945e513e0499b",
+      "raw_bounds": [
+        [
+          273,
+          112,
+          615,
+          744
+        ],
+        [
+          1159,
+          112,
+          1502,
+          744
+        ]
+      ],
+      "uniform_scale": 0.13765823,
+      "newly_authored": 2,
+      "atlas_sha256": "5f645f161567cf5e68f67b04031ad0c2b41a188f5be04bb09d7375cd3626d9c7",
+      "baseline_atlas_sha256": "b55426b29a9d2e349042422860dfefadf999452f4095f5faec83bbb84ffc03fa",
+      "changed_frames_1based": [
+        8,
+        9
+      ],
+      "old_cyclic_silhouette_delta48_pct": [
+        19.3,
+        20.6,
+        6.9,
+        10.5,
+        6.4,
+        17.6,
+        19.0,
+        23.3,
+        17.7,
+        16.6,
+        29.8,
+        20.9
+      ],
+      "new_cyclic_silhouette_delta48_pct": [
+        19.3,
+        20.6,
+        6.9,
+        10.5,
+        6.4,
+        17.6,
+        12.1,
+        15.1,
+        12.2,
+        16.6,
+        29.8,
+        20.9
+      ],
+      "fore_hind_contact_proxy_y_not_identity": {
+        "8": [
+          [
+            115,
+            115
+          ],
+          [
+            110,
+            115
+          ]
+        ],
+        "9": [
+          [
+            118,
+            118
+          ],
+          [
+            118,
+            112
+          ]
+        ]
+      },
+      "red_collar_proxy_old_new128": {
+        "8": [
+          [
+            64.7,
+            71.9
+          ],
+          [
+            64.0,
+            67.7
+          ]
+        ],
+        "9": [
+          [
+            64.2,
+            62.6
+          ],
+          [
+            64.1,
+            70.4
+          ]
+        ]
+      }
+    },
+    "ne": {
+      "newly_authored": 0,
+      "atlas_sha256": "8afda1cfe486c2a8a798d59630133de8c24c7dcc4aa2dba8f24907d0b67eb36e",
+      "baseline_atlas_sha256": "8afda1cfe486c2a8a798d59630133de8c24c7dcc4aa2dba8f24907d0b67eb36e",
+      "changed_frames_1based": [],
+      "old_cyclic_silhouette_delta48_pct": [
+        23.7,
+        26.3,
+        20.5,
+        7.6,
+        21.1,
+        20.9,
+        20.6,
+        41.5,
+        21.3,
+        28.1,
+        38.4,
+        10.2
+      ],
+      "new_cyclic_silhouette_delta48_pct": [
+        23.7,
+        26.3,
+        20.5,
+        7.6,
+        21.1,
+        20.9,
+        20.6,
+        41.5,
+        21.3,
+        28.1,
+        38.4,
+        10.2
+      ],
+      "fore_hind_contact_proxy_y_not_identity": {},
+      "red_collar_proxy_old_new128": {}
+    },
+    "e": {
+      "newly_authored": 0,
+      "atlas_sha256": "da5a7636960286770730a10981127a0fa952e5a1f70154d045bda971cd1c0188",
+      "baseline_atlas_sha256": "da5a7636960286770730a10981127a0fa952e5a1f70154d045bda971cd1c0188",
+      "changed_frames_1based": [],
+      "old_cyclic_silhouette_delta48_pct": [
+        17.5,
+        25.8,
+        22.8,
+        14.8,
+        11.0,
+        18.7,
+        18.0,
+        22.2,
+        26.8,
+        30.5,
+        35.7,
+        23.5
+      ],
+      "new_cyclic_silhouette_delta48_pct": [
+        17.5,
+        25.8,
+        22.8,
+        14.8,
+        11.0,
+        18.7,
+        18.0,
+        22.2,
+        26.8,
+        30.5,
+        35.7,
+        23.5
+      ],
+      "fore_hind_contact_proxy_y_not_identity": {},
+      "red_collar_proxy_old_new128": {}
+    },
+    "se": {
+      "raw_png": "../masters/se03.png",
+      "raw_sha256": "68020e87b9f57723503619de863834320671037a0f6cc3ff041a345a76d78932",
+      "existing_patch": "../build_se03_trial.py",
+      "newly_authored": 0,
+      "atlas_sha256": "13525298a504e8a1c23cc54c47fa7dc7e3aa3fd2fd250a2b3bd518a673fb7066",
+      "baseline_atlas_sha256": "fcc4542827bb3a8d71d789aebabdcdc12db294794b7b7c5b237449f6028fb2a8",
+      "changed_frames_1based": [
+        11,
+        12
+      ],
+      "old_cyclic_silhouette_delta48_pct": [
+        11.9,
+        14.1,
+        7.4,
+        7.5,
+        12.0,
+        6.6,
+        14.4,
+        8.7,
+        24.4,
+        9.0,
+        43.9,
+        24.0
+      ],
+      "new_cyclic_silhouette_delta48_pct": [
+        11.9,
+        14.1,
+        7.4,
+        7.5,
+        12.0,
+        6.6,
+        14.4,
+        8.7,
+        24.4,
+        21.3,
+        31.9,
+        23.3
+      ],
+      "fore_hind_contact_proxy_y_not_identity": {},
+      "red_collar_proxy_old_new128": {
+        "11": [
+          [
+            73.0,
+            85.7
+          ],
+          [
+            75.6,
+            83.5
+          ]
+        ],
+        "12": [
+          [
+            74.7,
+            72.5
+          ],
+          [
+            75.4,
+            73.6
+          ]
+        ]
+      }
+    }
+  },
+  "coverage": {
+    "frames128_unique": 96,
+    "frames48_unique": 96,
+    "fresh_drawn_positions": 6,
+    "reused_SE03_positions": 2,
+    "unchanged_positions": 88
+  }
+}
