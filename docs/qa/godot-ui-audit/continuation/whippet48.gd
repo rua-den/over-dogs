@@ -38,9 +38,16 @@ func take(name:String) -> void:
 	print("REAL ",name," ",pic.get_size())
 
 func run() -> void:
-	var a:=OS.get_cmdline_user_args();project_dir=a[0];capture_dir=a[1];yard=texture(a[2])
+	var a:=OS.get_cmdline_user_args()
+	if a.size()!=3 and (a.size()!=5 or a[3]!="--pack-boards"):
+		printerr("Usage: PACK PIXEL_DIR YARD [--pack-boards EXPECTED_BREED_ID]");quit(2);return
+	project_dir=a[0];capture_dir=a[1];yard=texture(a[2])
+	var boards_only:=a.size()==5
+	var expected_id:String=a[4] if boards_only else "whippet"
 	var manifest:Dictionary = JSON.parse_string(FileAccess.get_file_as_string(project_dir.path_join("manifest.json")))
-	assert(manifest.id=="whippet" and int(manifest.pivot[0])==64 and int(manifest.pivot[1])==116 and int(manifest.cell[0])==128 and int(manifest.cell[1])==128)
+	if manifest.get("id","")!=expected_id:
+		printerr("Manifest ID mismatch: expected "+expected_id);quit(2);return
+	assert( int(manifest.pivot[0])==64 and int(manifest.pivot[1])==116 and int(manifest.cell[0])==128 and int(manifest.cell[1])==128)
 	for s:String in CODES:
 		var p:=project_dir.path_join("atlas").path_join(s+".png")
 		var t:=texture(p);assert(t.get_size()==Vector2(1536,128));atlas.append(t)
@@ -50,6 +57,8 @@ func run() -> void:
 	await take("masked-dark-48")
 	world_terrain=true;await take("masked-yard-48")
 	shown=false;await take("blank-yard");world_terrain=false;await take("blank-dark")
+	if boards_only:
+		print("Native isolated 48px, 96 positions x 2 backgrounds, ",expected_id,", real neutral/yard pair plus two empty controls; no movement/live registration.");quit(0);return
 	shown=true;live=true
 	for i:int in 12:
 		frame=i;await take("live%02d"%(i+1))
