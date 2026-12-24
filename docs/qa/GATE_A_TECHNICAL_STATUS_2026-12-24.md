@@ -2,6 +2,8 @@
 
 **Phạm vi:** Godot 4.8 PC 20 màn, trước Cổng A. Tách rõ phần đã tích hợp, ứng viên và việc chưa có kết quả. Tài liệu này không thay [PLAN](../PLAN.md), [HANDOFF](../HANDOFF.md), [phiếu chơi thử](../PLAYTEST_A.md) hay quy trình phát hành. Không lấy số PASS mã nguồn làm tỷ lệ hoàn thành toàn game.
 
+> **Cập nhật phạm vi, 24/12 14:47 ICT:** các kết luận “chưa mở Bước 4” bên dưới là lịch sử tại các SHA đã ghi. [Quyết định mới](../PLAN.md) cho phát triển Bước 4 trong khi chờ người thử; không cấp PASS Cổng A hay quyền công bố.
+
 ## 1. Mốc Git và kết quả thực
 
 | Mốc main đã xác minh | Thay đổi | Minh chứng kỹ thuật |

@@ -38,14 +38,14 @@ Phần này thay các đoạn cũ bên dưới khi hai bên khác nhau. Đoạn 
 | 1 · Khung Godot trên máy thật (đang làm: đã có khung và APK, **chưa thử trên điện thoại**, xem [phiếu Android](ANDROID_CHECK.md)) | Chuyển phần tính trận sang GDScript, cùng đội hình ra đúng từng đòn như bản web. Thử trên Android rẻ (có cả chip Mali): ×4 trong 10 phút, tắt mở 20 lần, thử plugin mua hàng. Đạt khi 95% khung hình ≤33 ms và không mất bản lưu |
 | 2 · Số liệu và máy cân bằng | Cún, đồ, màn, giá nằm trong tệp dữ liệu. Máy cân bằng chạy trên đúng luật trận của game. Bản lưu có phiên bản, bản dự phòng, sổ mua hàng riêng |
 | 3 · Bản 20 màn | Chương 1 và 2, 6 cún, tập tính, 2 bộ đồ, 3 món ăn, chụp ảnh. Sau đó cho người lạ chơi thử |
-| 4 · Đủ 60 màn, 12 cún | Thêm tháp, trùm tuần, nhiệm vụ, tiếng Anh. Sau đó thử kín trên Google Play |
+| 4 · Đủ 60 màn, 12 cún (được triển khai; chưa nghiệm thu) | Thêm tháp, trùm tuần, nhiệm vụ, tiếng Anh. Sau đó thử kín trên Google Play |
 | 5 · Ra mắt nhỏ | Đo người chơi quay lại trước khi làm thêm |
 | 6 · Mở bán | Chỉ sau khi Bước 5 đạt |
-
-**Tình trạng 24/12/2026:** Bước 1 còn thiếu phép thử trên điện thoại thật (hoãn, làm bản PC trước). Bước 2 xong phần máy: 12 cún nằm trong khoảng cho phép, không ai kẹt quá 2 ngày trong mô phỏng, xem [BALANCE](BALANCE.md) cho các chỗ còn lệch. Bước 3 chơi được đủ 20 màn trên PC, động tác đánh, trúng đòn, ngã làm bằng code; đã có [atlas riêng cho Cóc Tía](../art/source/coc-tia-v01/README.md), kiểm import/màn 19–20 trên Linux; chưa duyệt hình trong viewport và chưa đo độ mượt mới. **Cổng A cần 10–15 người lạ chơi thử, chưa làm. Chưa qua cổng này thì chưa làm Bước 4.**
 | 7 · Mở rộng | Vùng đồng quê, tài khoản, bày trận quái, sàn diễn |
 
-[Đường đi sau màn 60: quái từng vùng, phòng tuyến quỹ đạo và kết truyện](ROADMAP_SPACE_2026-12-24.md) là đề xuất triển khai; không mở Bước 4 trước Cổng A.
+**Tình trạng 24/12/2026:** Bước 1 còn thiếu phép thử trên điện thoại thật (hoãn, làm bản PC trước). Bước 2 xong phần máy: 12 cún nằm trong khoảng cho phép, không ai kẹt quá 2 ngày trong mô phỏng, xem [BALANCE](BALANCE.md) cho các chỗ còn lệch. Bước 3 chơi được đủ 20 màn trên PC, động tác đánh, trúng đòn, ngã làm bằng code; đã có [atlas riêng cho Cóc Tía](../art/source/coc-tia-v01/README.md), kiểm import/màn 19–20 trên Linux; chưa duyệt hình trong viewport và chưa đo độ mượt mới. **Quyết định của chủ dự án, 24/12/2026 14:47 ICT:** bắt đầu phát triển Bước 4 mà không đợi Cổng A; không đánh dấu Cổng A đạt. Chưa đo trên 10–15 người chơi lạ. Phép thử và ngưỡng trong [phiếu A](PLAYTEST_A.md) giữ nguyên. Quyết định này không cấp quyền phát hành công khai hay thay phép đo máy thật.
+
+[Đường đi sau màn 60: quái từng vùng, phòng tuyến quỹ đạo và kết truyện](ROADMAP_SPACE_2026-12-24.md) là đề xuất sau 60 màn. Phát triển bản Godot theo [từng gói Bước 4](ROADMAP_SPACE_2026-12-24.md#goi-buoc-4), ưu tiên gameplay trên Linux; thiếu tranh mới không chặn code.
 
 ## Điều chỉnh đã chốt · Các cún không đánh đồng loại
 

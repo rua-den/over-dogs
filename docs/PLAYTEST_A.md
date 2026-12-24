@@ -1,6 +1,6 @@
 # Chơi thử Cổng A (PC)
 
-Cần 10–15 người lạ. Chưa qua cổng này thì chưa làm Bước 4 ([kế hoạch](PLAN.md)).
+Cần 10–15 người lạ để đo Cổng A. Theo [quyết định 24/12](PLAN.md), đội được phát triển Bước 4 trong khi đợi; không có kết quả người thật thì Cổng A vẫn **chưa đo**, không phải đạt hay trượt. Dùng bản PC 20 màn làm baseline, ghi đúng SHA; không gộp kết quả giữa bản này và bản dài hơn.
 
 **Quyền riêng.** Quyền dùng tranh chưa chốt ([sổ quyền](RIGHTS_LEDGER.md)). Chỉ chia sẻ riêng cho người chơi thử, không đăng công khai.
 

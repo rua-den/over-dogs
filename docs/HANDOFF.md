@@ -1,6 +1,6 @@
 # Bàn giao • 24/12/2026
 
-Dừng ở **trước Cổng A**: bản 20 màn trên PC đã sẵn sàng cho người lạ chơi thử. Chưa qua cổng thì chưa làm Bước 4 ([kế hoạch](PLAN.md)).
+**Bước 4 được phép phát triển** từ 24/12/2026 14:47 ICT. Bản PC 20 màn tại `14be91d` vẫn là mốc để thử với người lạ, **chưa có kết quả Cổng A**. [Quyết định và phạm vi](PLAN.md).
 
 ## Đã có
 
@@ -31,4 +31,4 @@ Dừng ở **trước Cổng A**: bản 20 màn trên PC đã sẵn sàng cho ng
 2. Đo lại độ mượt khi màn hình mở khóa.
 3. Tìm loại tài khoản và ngày tạo tranh để điền sổ quyền.
 4. Chạy Cổng A với 10–15 người theo phiếu.
-5. Đạt thì mới sang Bước 4. Chưa đạt thì sửa theo ghi chép rồi thử lại.
+5. Song song với các việc trên: triển khai lần lượt [21–30, 31–40, 41–50, 51–60](ROADMAP_SPACE_2026-12-24.md#goi-buoc-4); chỉ đưa từng chương vào game khi mở màn thật và regression save/trận đạt. Khoanh rõ tranh tạm; không đợi sinh tranh. Không phát hành công khai khi chưa xác minh quyền.

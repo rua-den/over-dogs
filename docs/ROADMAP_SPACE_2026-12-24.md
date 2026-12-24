@@ -6,9 +6,9 @@
 
 | Mốc | Được làm | Bằng chứng trước khi đổi mốc |
 |---|---|---|
-| Ngay bây giờ: Bước 3 / trước Cổng A | Chốt bản PC 1–20. Sửa lỗi từng màn, đồ, cún; chuẩn bị tranh và kế hoạch dài hạn trong kho art. Không thêm ID màn sản xuất, rơi đồ, mở khóa giống hay đổi bản lưu vì tài liệu này. | QC chạy từ checkout sạch, ghi đúng SHA, test dữ liệu và một lượt mở game thật. Đo lại hiệu năng có hiển thị ×4; hiện chưa có phép đo mới. Đánh giá nghe và chơi thật tách khỏi test tự động. |
+| Baseline Bước 3 / mẫu cho Cổng A | Chốt bản PC 1–20. Sửa lỗi từng màn, đồ, cún; chuẩn bị tranh và kế hoạch dài hạn trong kho art. Không thêm ID màn sản xuất, rơi đồ, mở khóa giống hay đổi bản lưu vì tài liệu này. | QC chạy từ checkout sạch, ghi đúng SHA, test dữ liệu và một lượt mở game thật. Đo lại hiệu năng có hiển thị ×4; hiện chưa có phép đo mới. Đánh giá nghe và chơi thật tách khỏi test tự động. |
 | Cổng A: bản **riêng** | 10–15 người lạ chơi theo [phiếu A](PLAYTEST_A.md). Không thu tên hay âm thanh; không công bố bản mới khi quyền tranh chưa rõ. | ≥60% tự chơi thêm; ≥40% tự quay lại hôm sau; ≥50% kể được tập tính một cún. Chưa đạt: sửa theo quan sát rồi thử lại. Hai lượt sửa vẫn <30% quay lại: xem lại thiết kế thay vì tăng số màn. |
-| Bước 4 sau A | Theo 6 chương hiện có, chốt 60 màn và đội hình 12 cún; thử kín, tháp đèn, trùm tuần, nhiệm vụ, tiếng Anh theo PLAN. Không đánh dấu đã hoàn tất vì có concept. | Cho chạy một chương mỗi lượt, từ màn cũ tới boss, thua/đổi đội/retry/thắng, nhận lần đầu, reload, quay về; không nhân quà. Duy trì save cũ số 1–20. Đo máy thật riêng theo [phiếu Android](ANDROID_CHECK.md). |
+| Bước 4 · được phát triển từ 24/12 14:47 ICT | Theo 6 chương hiện có, chốt 60 màn và đội hình 12 cún; thử kín, tháp đèn, trùm tuần, nhiệm vụ, tiếng Anh theo PLAN. Không đánh dấu đã hoàn tất vì có concept. | Cho chạy một chương mỗi lượt, từ màn cũ tới boss, thua/đổi đội/retry/thắng, nhận lần đầu, reload, quay về; không nhân quà. Duy trì save cũ số 1–20. Đo máy thật riêng theo [phiếu Android](ANDROID_CHECK.md). |
 | Bước 5–7 | Ra mắt nhỏ, quan sát giữ người rồi mới quyết định mở bán/mở rộng. Bản đồ thế giới và bộ quái vũ trụ dưới đây là **đề xuất sau màn 60**, không phải lời hứa về số màn, nền tảng hay ngày phát hành. | Đã kiểm quyền phân phối; mỗi vùng mới phải có một màn mẫu có người chơi và số liệu trước khi nhân rộng. Kinh tế sau 60 chưa mô phỏng. |
 
 ## Giữ nguyên 60 màn gốc
@@ -16,11 +16,32 @@
 | Màn | Nơi, đối thủ và quyết định trong trận | Tình trạng |
 |---|---|---|
 | 1–10 | Xóm nhỏ: chuột, bọ, quạ; học hàng chắn, giữ cọc. Hộ Vệ Đa Cổ báo hàng sắp quét. | Có trên PC, giữ nguyên. |
-| 11–20 | Bờ mương: cóc và đốm lửa ma; tránh dồn đàn vào nước chậm. Cóc Tía gọi mưa. | Có trên PC; tranh Cóc Tía là ưu tiên hiện tại. |
-| 21–30 | Sân lò gốm: ốc bươu, ô nóng, Cua Gốm nứt vỏ. | Sau A. Sân lò gốm HTML là tham chiếu, không phải 10 màn Godot đã làm. |
-| 31–40 | Kho thóc: dơi, bao thóc chắn đường, Vua Chuột gọi đàn. | Sau A. |
-| 41–50 | Ruộng ngô: châu chấu, rắn nước, bụi che tầm nhìn; Bù Nhìn Rơm dọa lùi. | Sau A. |
-| 51–60 | Giếng cổ: cua đồng, tầm nhìn ngắn; Thuồng Luồng. Vệt sáng sau chiến thắng báo hiệu hiểm họa từ ngoài hành tinh. | Sau A. Không đưa alien vào chương 1 hay dùng stage ID 1–60 cho nội dung khác. |
+| 11–20 | Bờ mương: cóc và đốm lửa ma; tránh dồn đàn vào nước chậm. Cóc Tía gọi mưa. | Có trên PC; atlas Cóc Tía đã có trong baseline `14be91d`. |
+| 21–30 | Sân lò gốm: ốc bươu, ô nóng, Cua Gốm nứt vỏ. | Gói phát triển; chưa có trong baseline `14be91d`. Sân lò gốm HTML là tham chiếu, không phải 10 màn Godot đã làm. |
+| 31–40 | Kho thóc: dơi, bao thóc chắn đường, Vua Chuột gọi đàn. | Gói phát triển; chưa có trong baseline `14be91d`. |
+| 41–50 | Ruộng ngô: châu chấu, rắn nước, bụi che tầm nhìn; Bù Nhìn Rơm dọa lùi. | Gói phát triển; chưa có trong baseline `14be91d`. |
+| 51–60 | Giếng cổ: cua đồng, tầm nhìn ngắn; Thuồng Luồng. Vệt sáng sau chiến thắng báo hiệu hiểm họa từ ngoài hành tinh. | Gói phát triển; chưa có trong baseline `14be91d`. Không đưa alien vào chương 1 hay dùng stage ID 1–60 cho nội dung khác. |
+
+<a id="goi-buoc-4"></a>
+## Gói Bước 4: tích hợp từng chương
+
+Chủ dự án cho triển khai trong khi đợi người thật; **không** thay Cổng A bằng bộ test. Baseline: `14be91d`, mở được 1–20. Bảng là danh sách phải làm, không phải biên nhận hoàn thành. Giữ mã và dữ liệu màn cũ. Tranh thay tạm bằng tài nguyên sẵn có phải ghi rõ ở biên bản; không chờ sinh tranh, không đưa lên site công khai.
+
+| Gói | Mốc hành vi để đưa vào game |
+|---|---|
+| 21–30 | Save đã thắng 20 thấy 21; save ở 19 chưa thấy 21 mở. Ô nóng gây sát thương thật, có dấu nhận biết; ốc bươu, trùm nhỏ 25; vỏ Cua Gốm ở 30 có trạng thái vỡ, sát thương sau vỡ khác trước. Cua Gốm đã xuất hiện ở 15: không đổi trận cũ. |
+| 31–40 | Mở sau 30; dơi + bao thóc cản đường. Không đặt cún/quái vào ô chặn, không khóa đường đi đến mục tiêu. Trùm nhỏ 35; Vua Chuột gọi đàn trong trận 40; cứu Xoáy một lần sau thắng 40. |
+| 41–50 | Mở sau 40; châu chấu và rắn nước; thử mục tiêu có/bị bụi ngô che. Trùm nhỏ 45; Bông sau thắng 47; Bù Nhìn Rơm ở 50 làm cún lùi trong biên bàn. |
+| 51–60 | Mở sau 50; cua đồng; trời tối giảm tầm 1 nhưng không vô hiệu đòn cận chiến. Xù sau thắng 52; trùm nhỏ 55; Thuồng Luồng ở 60; chiến thắng hiện vệt sáng báo hiệu chương sau, vẫn quay về sân được, không mở màn 61 giả. |
+
+Mỗi gói: lưu fixture cũ trước khi mở; dùng map → xếp đội → trận → kết quả → sân/map; thua, retry, thắng, tắt mở lại. So mô phỏng ×1/×2/×4, kiểm cơ chế trùm có tác dụng và giới hạn trên bàn. Không tính phần thưởng lần đầu hai lần; replay theo luật cũ. Bám [kinh tế và lịch nhận cún](GAME_DESIGN.md): đồ cố định bậc Tốt 21–40, Quý 41–60. Không dùng đội giả tạo để khẳng định độ khó đã cân. OC ghi SHA, lệnh, bằng chứng và giới hạn rồi tích hợp gói đạt ngay.
+
+| Chế độ / hệ thống | Phụ thuộc và cách nhận |
+|---|---|
+| Tháp đèn | Mở sau thắng 20, 30 tầng, mỗi 5 tầng đổi luật, không giới hạn lượt. Tầng 30 nhận Tuyết một lần. Chơi tháp không tăng màn chính; thử thua, quay về, reload, nhận/tái nhận. |
+| Trùm tuần | Mở sau thắng 30; chuẩn hóa sức mạnh, cho mượn cún thiếu **trong mode này**. Không ghi cún mượn vào đàn; kiểm tuần mới, tính thưởng một lần theo quy tắc mode và không sửa sức mạnh gốc. |
+| Nhiệm vụ ngày | Bộ đếm theo ngày của game; không nhận lại khi reload/lùi giờ. Cùng rương vắng nhà, mục tiêu theo thiết kế là 3 lần thưởng màn hiện tại, không trả đủ hai lần. Chốt phân bổ trước khi đổi nguồn thu, tách số liệu mô phỏng khỏi giữ người thật. |
+| Tiếng Anh | Giữ tiếng Việt, fallback và ID lưu; dịch nhãn của luồng đã chơi được. Kiểm mở game → map → trận → kết quả, chuyển ngôn ngữ và reload, chữ không tràn. |
 
 ## Bản đồ dài hạn sau 60: mỗi vùng dạy một điều
 
