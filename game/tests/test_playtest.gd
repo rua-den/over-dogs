@@ -158,6 +158,9 @@ func _new_player() -> void:
 	_main.go("settings")
 	await _frames()
 	var name: String = _main.player.state.name
+	var other_window := SaveStore.new(SAVE_DIR)
+	var stale := other_window.load_state()
+	_check(stale.player.name == name and not name.is_empty(), "cửa sổ khác đang giữ bản người cũ")
 	await _press("Người chơi mới")
 	await _press("Thôi")
 	_check(_main.player.state.name == name, "bấm Thôi thì giữ")
@@ -169,6 +172,9 @@ func _new_player() -> void:
 			"người mới bắt đầu từ đầu")
 	var kept := SaveStore.new(SAVE_DIR + "/player-1").load_state()
 	_check(kept.player.name == name and kept.player.claimed == 4, "bản cũ còn trong player-1")
+	_check(other_window.save_state(stale) == ERR_ALREADY_IN_USE, "cửa sổ cũ không khôi phục tiến độ sau đổi người")
+	_check(SaveStore.new(SAVE_DIR).load_state().player.name == "", "lượt mới vẫn trống trên đĩa")
+	_check(SaveStore.new(SAVE_DIR + "/player-1").load_state() == kept, "bản cất riêng không đổi")
 	_check(",new_player," in _log(), "nhật ký ghi đổi người")
 	_main.screen.name_edit.text = "Qx"
 	await _press("Đón về")

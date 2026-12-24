@@ -21,6 +21,7 @@ func _init() -> void:
 	_blocked()
 	_stop_points()
 	_revision()
+	_erased_by_another_window()
 	_invalid_fields()
 	_remove_tree(_root)
 	if _failures == 0:
@@ -243,6 +244,19 @@ func _blocked() -> void:
 	envelope.checksum = 5
 	_write(dir.path_join(Store.MAIN), JSON.stringify(envelope))
 	_check(Store.new(dir).load_state().battles == 1, "checksum là số: dùng dự phòng")
+
+
+func _erased_by_another_window() -> void:
+	var dir := _two_saves()
+	var store := Store.new(dir)
+	var stale := store.load_state()
+	_check(stale.battles == 2, "xóa từ cửa sổ khác: đã đọc tiến độ cũ")
+	_check(Store.new(dir).erase() == OK, "xóa từ cửa sổ khác: đã xóa")
+	_check(store.save_state(stale) == ERR_ALREADY_IN_USE, "xóa từ cửa sổ khác: từ chối ghi dữ liệu cũ")
+	_check(DirAccess.get_files_at(dir).is_empty(), "xóa từ cửa sổ khác: thư mục vẫn trống")
+	_check(store.load_state() == Store.default_state(), "xóa từ cửa sổ khác: tải lại được mặc định")
+	_check(store.save_state(_state(3)) == OK, "xóa từ cửa sổ khác: tải lại xong thì lưu được")
+	_expect(dir, "ok", 3, "xóa từ cửa sổ khác: chỉ có tiến độ mới")
 
 
 func _invalid_fields() -> void:

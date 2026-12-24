@@ -114,6 +114,9 @@ func save_state(state: Dictionary) -> Error:
 	for slot: Dictionary in [main, temp, backup]:
 		if slot.kind == Kind.GOOD and (latest.is_empty() or int(slot.revision) > int(latest.revision)):
 			latest = slot
+	# Cửa sổ khác có thể đã xóa hoặc cất bản lưu khi đổi người chơi.
+	if latest.is_empty() and last_revision > 0:
+		return ERR_ALREADY_IN_USE
 	if _loaded and not latest.is_empty() and not _known.has(latest.checksum):
 		return ERR_ALREADY_IN_USE
 
