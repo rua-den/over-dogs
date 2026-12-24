@@ -27,9 +27,13 @@ func build() -> void:
 	selected = clampi(int(args.get("floor", highest + 1)), 1, mini(Challenges.FLOORS, highest + 1))
 	body.add_child(wrapped(OdLocale.text("Đã qua %d/%d tầng · Không giới hạn lượt", [highest, Challenges.FLOORS]), 16, UiTheme.INK, true))
 	body.add_child(wrapped(OdLocale.text("Xu %s · Bánh thưởng %s", [Player.group(player.state.coins), Player.group(player.state.treats)]), 15, UiTheme.GOLD, true))
-	body.add_child(button("Đổi quà",func() -> void: app.go("shop",{"from":"tower"})))
+	var shop_button := button("Đổi quà",func() -> void: app.go("shop",{"from":"tower"}))
+	UiTheme.decorate(shop_button, "chest", 24)
+	body.add_child(shop_button)
 	if app.unlocked("weekly"):
-		body.add_child(button("Đến trùm tuần", func() -> void: app.go("weekly"), 96, 52))
+		var weekly_button := button("Đến trùm tuần", func() -> void: app.go("weekly"), 96, 52)
+		UiTheme.decorate(weekly_button, "flag", 24)
+		body.add_child(weekly_button)
 	body.add_child(wrapped("Dùng đội đã nuôi. Không dùng bữa ăn chiến dịch, không tốn cơm khi thua. Quà lần đầu mỗi tầng.", 14, UiTheme.MUTED))
 	_detail = card(body, UiTheme.GOLD)
 	_floor_status = wrapped("", 17, UiTheme.INK, true)
@@ -40,11 +44,19 @@ func build() -> void:
 	grid.add_theme_constant_override("v_separation", 6)
 	body.add_child(grid)
 	for n: int in range(1, Challenges.FLOORS + 1):
-		var text := "✓ %d" % n if n <= highest else OdLocale.text("Tầng %d", n)
-		var node := button(text, _select.bind(n), 56, 50)
+		var node := button(str(n), _select.bind(n), 56, 52)
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		node.add_theme_font_size_override("font_size", 15)
 		node.disabled = Challenges.tower_stage(player.state.claimed, highest, n).is_empty()
+		if n <= highest:
+			UiTheme.decorate(node, "check", 24)
+		elif node.disabled:
+			UiTheme.decorate(node, "lock", 24)
+		var semantic := OdLocale.text("Tầng %d", n)
+		if n <= highest:
+			semantic += " · " + OdLocale.text("Đã nhận quà tầng này; đánh lại miễn phí.")
+		node.accessibility_name = semantic
+		node.tooltip_text = semantic
 		grid.add_child(node)
 		floor_buttons[n] = node
 	primary("", func() -> void: app.open_tower(selected))

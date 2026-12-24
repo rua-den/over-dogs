@@ -85,7 +85,8 @@ func frame(title: String, scroll: bool = true, with_back: bool = true) -> void:
 	bar.add_theme_constant_override("separation", 8)
 	column.add_child(bar)
 	if with_back:
-		back_button = button("Lùi", back, 76)
+		back_button = button("Lùi", back, 56)
+		UiTheme.icon_only(back_button, "back", "Lùi")
 		bar.add_child(back_button)
 
 

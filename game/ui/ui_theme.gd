@@ -37,6 +37,26 @@ static func decorate(node: Button, key: String, width: int = 22) -> void:
 	node.add_theme_constant_override("icon_max_width", width)
 
 
+## Icon-first action: keep a meaningful text alternative without occupying button space.
+## Pass a translation key (or already localized label). Never replace the callback.
+static func icon_only(node: Button, key: String, localized_semantic_name: String, size: int = 28) -> void:
+	var label := OdLocale.text(localized_semantic_name)
+	var path := "res://ui/icons/%s.svg" % key
+	var texture: Texture2D = icon(key) if ResourceLoader.exists(path) else null
+	node.tooltip_text = label
+	node.accessibility_name = label
+	node.custom_minimum_size = node.custom_minimum_size.max(Vector2(52, 52))
+	if texture == null:
+		# Keep the semantic action readable if imported art is temporarily missing.
+		node.text = label
+		return
+	node.icon = texture
+	node.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	node.expand_icon = true
+	node.add_theme_constant_override("icon_max_width", size)
+	node.text = ""
+
+
 static func make() -> Theme:
 	var theme := Theme.new()
 	theme.default_font = REGULAR

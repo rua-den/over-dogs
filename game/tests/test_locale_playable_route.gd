@@ -58,8 +58,18 @@ func _run() -> void:
 		b.tap_cell(b.formation[0])
 		check(b.board.card.visible, "unit card opens")
 		check(b.start_button.get_minimum_size().x > 0, "translated button shaped")
+		for pair: Array in [[b.back_button, "Back"], [b.team_button, "Team"], [b.reset_button, "Reset formation"]]:
+			var icon_button: Button = pair[0]
+			check(icon_button.text.is_empty() and icon_button.icon != null and icon_button.accessibility_name == pair[1]
+				and icon_button.tooltip_text == pair[1] and icon_button.icon_alignment == HORIZONTAL_ALIGNMENT_CENTER
+				and icon_button.custom_minimum_size.x >= 52 and icon_button.custom_minimum_size.y >= 52, "icon-first " + String(pair[1]))
 		b.start_button.pressed.emit()
 		b.skip_intro()
+		check(b.pause_button.text.is_empty() and b.pause_button.accessibility_name == "Pause" and b.pause_button.icon != null, "pause icon semantics")
+		b.pause_button.pressed.emit()
+		check(b.paused and b.pause_button.accessibility_name == "Resume" and b.pause_button.tooltip_text == "Resume" and b.pause_button.icon != null, "play icon semantics")
+		b.pause_button.pressed.emit()
+		check(not b.paused and b.pause_button.accessibility_name == "Pause", "resume restores pause")
 		b.set_speed(4)
 		for tick in 8000:
 			if b.mode == Screen.Mode.RESULT: break
@@ -71,8 +81,8 @@ func _run() -> void:
 		check(b.result_panel.title_label.tr(b.result_panel.title_label.text) == "VICTORY"
 			and b.result_panel.title_label.get_total_character_count() == "VICTORY".length(), "English title actually shaped")
 		check(b.result_panel.replay_button.tr(b.result_panel.replay_button.text) == "Replay" and
-			b.result_panel.formation_button.tr(b.result_panel.formation_button.text) == "Change formation"
-			and b.result_panel.list_button.tr(b.result_panel.list_button.text) == "Leave", "native result CTA resolved English")
+			b.result_panel.formation_button.accessibility_name == "Change formation" and b.result_panel.formation_button.text.is_empty()
+			and b.result_panel.list_button.accessibility_name == "Leave" and b.result_panel.list_button.text.is_empty(), "native result CTA resolved English")
 		check(main.player.state.claimed == 1 and main.player.state.name == "Cún của tôi","progress/id/name preserved")
 		b.result_panel.list_button.pressed.emit()
 		await frames()
@@ -83,6 +93,7 @@ func _run() -> void:
 		and main.screen.title_label.get_total_character_count() == 3,"English Map header actually shaped")
 	check(main.screen.route_status.text == "Chapter 1 · 1/10 cleared","English chapter status")
 	check(main.screen.fight_button.text == "Fight stage 2","English stage button")
+	check(main.screen.back_button.text.is_empty() and main.screen.back_button.icon != null and main.screen.back_button.accessibility_name == "Back" and main.screen.back_button.tooltip_text == "Back", "common footer Back icon")
 	var map_labels := labels_under(main.screen._info)
 	check(map_labels.has("Stage 2 · Back Garden"),"localized real map stage")
 	check(map_labels.any(func(t: String) -> bool: return t.begins_with("Reward: ") and t.contains("rice")),"localized reward preview")

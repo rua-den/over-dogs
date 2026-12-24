@@ -66,7 +66,7 @@ func _playtest() -> void:
 	box.add_child(log_button)
 	if OS.has_feature("web_playtest"):
 		var download := button("Tải log CSV", _download_log)
-		UiTheme.decorate(download, "bag")
+		UiTheme.decorate(download, "download", 24)
 		box.add_child(download)
 	clear_log_button = button("Xóa nhật ký", func() -> void:
 		app.play_log.clear()
@@ -97,9 +97,14 @@ func _ask_new_player_again() -> void:
 
 
 func _refresh() -> void:
+	# The tooltip is not auto-translated when the current screen switches locale.
+	if back_button != null:
+		UiTheme.icon_only(back_button, "back", "Lùi")
 	sound_button.text = OdLocale.text("Âm thanh: %s", OdLocale.text("Bật" if player.state.sound else "Tắt"))
+	UiTheme.decorate(sound_button, "volume" if player.state.sound else "mute", 24)
 	if log_button != null:
 		log_button.text = OdLocale.text("Ghi nhật ký: %s", OdLocale.text("Bật" if app.play_log.enabled() else "Tắt"))
+		UiTheme.decorate(log_button, "log" if app.play_log.enabled() else "log_off", 24)
 	for value: int in speed_buttons:
 		UiTheme.set_gold(speed_buttons[value], value == int(app.state.speed))
 	for code: String in language_buttons:

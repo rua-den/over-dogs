@@ -31,6 +31,8 @@ func build() -> void:
 			badge.position = Vector2(5, 5)
 			node.add_child(badge)
 		fit_card_name(name, node)
+		node.accessibility_name = name.text + " · " + info.text + OdLocale.text(" · Trong đàn") + (" · " + OdLocale.text("Đội") if id in player.state.team else "")
+		node.tooltip_text = node.accessibility_name
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(node)
 		dog_buttons[id] = node

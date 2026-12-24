@@ -61,6 +61,8 @@ var playtest_directory: String = ""
 var play_log: PlayLog
 ## Số lần đổi chỗ trước khi bấm bắt đầu.
 var _moves: int = 0
+## Giữ số lần đổi chỗ của lượt đang đánh cho dòng kết quả, kể cả khi chuẩn bị lượt sau.
+var _attempt_moves: int = 0
 var _quest_started_day := ""
 var _quit_logged: bool = false
 ## "" đã lưu; "failed" ghi lỗi, thử lại được; "conflict" cửa sổ khác đã ghi.
@@ -413,11 +415,18 @@ func open_stage(n: int) -> void:
 			_leave_battle(n))
 	battle.formation_changed.connect(_on_formation)
 	_moves = 0
-	battle.formation_changed.connect(func(_cells: Array[int]) -> void: _moves += 1)
+	_attempt_moves = 0
+	var last_cells := battle.formation.duplicate()
+	battle.formation_changed.connect(func(cells: Array[int]) -> void:
+		# Xếp lại khi đang ở đội hình mặc định không phải một lần đổi chỗ.
+		if cells != last_cells:
+			_moves += 1
+			last_cells.assign(cells))
 	battle.fight_started.connect(func() -> void:
 		_quest_started_day = str(today.call())
-		play_log.event("stage_start", _fight_detail(n))
-		_moves = 0)
+		_attempt_moves = _moves
+		_moves = 0
+		play_log.event("stage_start", _fight_detail(n)))
 	battle.speed_changed.connect(func(value: int) -> void: state.speed = value)
 	battle.fight_finished.connect(_on_fight_finished.bind(n))
 
@@ -605,7 +614,7 @@ func _apply_hint(found: Dictionary) -> void:
 
 
 func _fight_detail(n: int) -> Dictionary:
-	return {"stage": n, "speed": battle.speed, "team": player.team_for_stage(n), "moves": _moves}
+	return {"stage": n, "speed": battle.speed, "team": player.team_for_stage(n), "moves": _attempt_moves}
 
 
 ## Người kế tiếp chơi từ đầu; bản lưu đang có được cất vào thư mục đánh số.

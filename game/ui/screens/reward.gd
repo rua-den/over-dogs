@@ -90,6 +90,7 @@ func _show_unsaved() -> void:
 	body.add_child(wrapped(OdLocale.text("Chưa lưu được. Phần thưởng đang được giữ, chưa vào kho. Đừng đóng game."),
 			16, UiTheme.INK, false, true))
 	home_button = button(OdLocale.text("Về sân"), func() -> void: app.go("home"), 88)
+	UiTheme.icon_only(home_button, "home", "Về sân")
 	bar.add_child(home_button)
 	primary(OdLocale.text("Tải lại" if app.unsaved == "conflict" else "Thử lại"), app.retry_save)
 
@@ -127,6 +128,7 @@ func _show_story(dog: String) -> void:
 	for line: String in STORIES.get(dog, ["Một bạn mới tìm tới sân."]):
 		box.add_child(wrapped(OdLocale.text(line), 16, UiTheme.INK, false, true))
 	skip_button = button(OdLocale.text("Bỏ qua"), _skip, 96)
+	UiTheme.icon_only(skip_button, "skip", "Bỏ qua")
 	bar.add_child(skip_button)
 	primary(OdLocale.text("Đón %s về đàn", GameData.dog(dog).name), _next_story.bind(dog))
 
@@ -278,9 +280,11 @@ func _show_rewards() -> void:
 	body.add_child(wrapped(OdLocale.text("Kế tiếp: ") + YardDisplay.goal(player, goal) + ".", 14, UiTheme.MUTED, false, true))
 
 	home_button = button(OdLocale.text("Về sân"), _continue_from_reward.bind("home", {}), 88)
+	UiTheme.icon_only(home_button, "home", "Về sân")
 	bar.add_child(home_button)
 	if app.unlocked("level") and goal.dog != "" and goal.missing == 0:
 		level_button = button(OdLocale.text("Lên cấp"), _continue_from_reward.bind("dog", {"dog": goal.dog}), 88)
+		UiTheme.decorate(level_button, "star", 24)
 		bar.add_child(level_button)
 	var next: int = mini(player.state.claimed + 1, GameData.stage_count())
 	if replay_only:

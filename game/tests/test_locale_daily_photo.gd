@@ -57,12 +57,20 @@ func _run() -> void:
 		check("Today's rewards" in visible_headings and "Away chest" in visible_headings
 			and (("Take the pack to battle" in visible_headings) == (variant != "day1")), "English daily headings truly shaped")
 		check(labels.any(func(t: String)->bool: return t.contains("rice ·") and t.contains("shards for Vàng 100%")),"dynamic chest + exact user name")
-		check(page.chest_button.text == ("Chest opened" if variant=="paid" else "Open chest"),"chest CTA English")
+		if variant=="paid":
+			check(page.chest_button.text.is_empty() and page.chest_button.icon != null and page.chest_button.disabled
+				and page.chest_button.accessibility_name == "Chest opened" and page.chest_button.tooltip_text == "Chest opened", "paid chest check icon and English meaning")
+		else:
+			check(page.chest_button.text == "Open chest" and not page.chest_button.disabled, "active chest CTA English")
 		if variant=="day1":
 			check(page.quest_button==null,"day one still no quest")
 		else:
 			var expected := {"fresh":"Go to map","ready":"Claim quest reward","paid":"Quest reward claimed"}
-			check(page.quest_button.text == expected[variant],"quest CTA English " + variant)
+			if variant=="paid":
+				check(page.quest_button.text.is_empty() and page.quest_button.icon != null and page.quest_button.accessibility_name == expected[variant]
+					and page.quest_button.tooltip_text == expected[variant], "paid quest check icon and English meaning")
+			else:
+				check(page.quest_button.text == expected[variant], "active quest CTA English " + variant)
 			check(page.quest_button.disabled == (variant=="paid"),"same claim state")
 			check(page.quest_hint.text == {"fresh":"Finish one normal campaign battle. Wins or losses both count.","ready":"One battle completed. Collect the pack's reward!","paid":"Today's reward claimed."}[variant],"quest hint "+variant)
 			var view: Rect2 = page.get_viewport_rect()

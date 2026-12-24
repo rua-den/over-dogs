@@ -29,6 +29,8 @@ func build() -> void:
 	chest_button = button(OdLocale.text("Đã mở rương" if ledger.chest else "Mở rương"),
 		func() -> void: claim_requested.emit("chest"),56,56)
 	UiTheme.decorate(chest_button, "check" if ledger.chest else "chest")
+	if ledger.chest:
+		UiTheme.icon_only(chest_button, "check", "Đã mở rương")
 	chest_button.disabled = ledger.chest
 	chest.add_child(chest_button)
 	if ledger.split:
@@ -43,10 +45,14 @@ func build() -> void:
 			("Nhận quà nhiệm vụ" if ledger.finished else "Tới bản đồ")),func() -> void:
 				if ledger.finished: claim_requested.emit("quest")
 				else: fight_requested.emit(),56,56)
-		UiTheme.decorate(quest_button, "check" if ledger.quest else "flag")
+		UiTheme.decorate(quest_button, "check" if ledger.quest else ("chest" if ledger.finished else "map"))
+		if ledger.quest:
+			UiTheme.icon_only(quest_button, "check", "Đã nhận nhiệm vụ")
 		quest_button.disabled = ledger.quest
 		quest.add_child(quest_button)
-	body.add_child(button("Đổi quà",func() -> void: app.go("shop",{"from":"daily"})))
+	var shop_button := button("Đổi quà",func() -> void: app.go("shop",{"from":"daily"}))
+	UiTheme.decorate(shop_button, "chest", 24)
+	body.add_child(shop_button)
 	var feedback: String = args.get("feedback","")
 	if feedback != "":
 		_show_feedback(feedback)

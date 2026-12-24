@@ -74,7 +74,7 @@ func _texts(node: Node = null) -> String:
 
 func _button(text: String) -> Button:
 	for child: Node in _main.find_children("*", "Button", true, false):
-		if child.is_visible_in_tree() and child.text.begins_with(text):
+		if child.is_visible_in_tree() and (child.text.begins_with(text) or child.accessibility_name == text or child.tooltip_text == text):
 			return child
 	return null
 

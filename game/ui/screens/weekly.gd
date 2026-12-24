@@ -87,6 +87,7 @@ func _refresh() -> void:
 		var entry: Button=dog_buttons[id]
 		# Canonical roster names, never change source data or normalized records.
 		entry.text=("%d. " % (index+1) if index>=0 else "+ ") + str(GameData.dog(id).name) + OdLocale.text(" · Trong đàn" if owned else " · Mượn")
+		UiTheme.decorate(entry, "home" if owned else "loan", 24)
 		entry.accessibility_name=entry.text
 		entry.tooltip_text=entry.text
 		UiTheme.set_gold(entry,index>=0)

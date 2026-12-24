@@ -72,6 +72,7 @@ func _show_menu() -> void:
 		duration_buttons[minutes] = node
 		column.add_child(node)
 	close_button = UiTheme.button("Lùi", func() -> void: closed.emit())
+	UiTheme.icon_only(close_button, "back", "Lùi")
 	column.add_child(close_button)
 
 

@@ -20,8 +20,28 @@ func build() -> void:
 		var guests: Array[String] = []
 		for id: String in player.team_for_stage(_stage()):
 			if not player.state.dogs.has(id):
-				guests.append(player.dog_name(id))
-		body.add_child(wrapped(OdLocale.text("Thiếu %d cún · Mượn tự động", guests.size()) + "  " + ", ".join(guests), 14, UiTheme.GOLD))
+				guests.append(id)
+		body.add_child(wrapped(OdLocale.text("Thiếu %d cún · Mượn tự động", guests.size()), 14, UiTheme.GOLD))
+		var loans := row(body, 4)
+		loans.alignment = BoxContainer.ALIGNMENT_CENTER
+		for id: String in guests:
+			var guest := VBoxContainer.new()
+			guest.alignment = BoxContainer.ALIGNMENT_CENTER
+			guest.name = "Loan_" + id
+			guest.tooltip_text = player.dog_name(id) + OdLocale.text(" · Mượn")
+			guest.accessibility_name = guest.tooltip_text
+			loans.add_child(guest)
+			guest.add_child(portrait(GameData.dog(id).art, 40))
+			var badge := TextureRect.new()
+			badge.name = "LoanBadge"
+			badge.texture = UiTheme.icon("loan")
+			badge.custom_minimum_size = Vector2(18, 18)
+			badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			guest.add_child(badge)
+			var guest_name := UiTheme.label(player.dog_name(id), 13, UiTheme.MUTED)
+			guest_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			guest.add_child(guest_name)
 	elif player.state.dogs.size() > Player.TEAM_SIZE:
 		body.add_child(wrapped(OdLocale.text("Chạm để bỏ hoặc thêm. Cần đủ %d cún.", _need()), 14, UiTheme.MUTED))
 	_grid = GridContainer.new()
@@ -70,10 +90,21 @@ func _refresh() -> void:
 		var name := UiTheme.label("", 14, UiTheme.INK, true)
 		name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		name.text = player.dog_name(id)
-		var role := UiTheme.label(("✓ " if at >= 0 else "") + OdLocale.text(Texts.ROLES[GameData.dog(id).role]), 13,
+		var role := UiTheme.label(OdLocale.text(Texts.ROLES[GameData.dog(id).role]), 13,
 				UiTheme.GOLD if at >= 0 else UiTheme.MUTED, at >= 0)
 		var node := tile(toggle.bind(id), Vector2(108, 142), [portrait(GameData.dog(id).art, 68), name, role], at >= 0)
 		fit_card_name(name, node)
+		node.accessibility_name = name.text + " · " + role.text + OdLocale.text(" · Trong đàn") + (" · " + OdLocale.text("Đội") if at >= 0 else "")
+		node.tooltip_text = node.accessibility_name
+		if at >= 0:
+			var badge := TextureRect.new()
+			badge.texture = UiTheme.icon("check")
+			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			badge.size = Vector2(20, 20)
+			badge.position = Vector2(5, 5)
+			node.add_child(badge)
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_grid.add_child(node)
 		dog_buttons[id] = node

@@ -27,6 +27,7 @@ func build() -> void:
 		box.add_child(wrapped("Tuyết đợi dưới ngọn đèn trên đỉnh tháp. Cả đàn tìm được đường về cùng bạn mới.", 16, UiTheme.HP, true, true))
 	body.add_child(wrapped("Đã nhận quà một lần. Tháp không đổi tiến trình chiến dịch.", 14, UiTheme.MUTED, false, true))
 	home_button = button("Về sân", _continue.bind("home"), 86)
+	UiTheme.icon_only(home_button, "home", "Về sân")
 	bar.add_child(home_button)
 	primary("Về tháp" if player.state.tower_cleared >= 30 else "Tầng kế", _continue.bind("tower"))
 

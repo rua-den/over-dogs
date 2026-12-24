@@ -151,7 +151,7 @@ func _run() -> void:
 					ck(app.screen.title_label.text == USER_NAME + " · Village dog" and includes(app.screen,"Wearing 1 items"), "actual profile title/worn status English")
 					ck(includes(app.screen,"Tank · range 1") and includes(app.screen,"HP"), "profile skill/stat labels English")
 				"bag":
-					ck(includes(app.screen,"Wearing: Tin Collar") and app.screen.tab_buttons.collar.text == "Collar", "actual inventory names and gear slot English")
+					ck(includes(app.screen,"Wearing: Tin Collar") and app.screen.tab_buttons.collar.text.is_empty() and app.screen.tab_buttons.collar.tooltip_text == "Collar" and app.screen.tab_buttons.collar.icon != null and app.screen.tab_buttons.collar.accessibility_name == "Collar", "actual inventory names and gear slot English")
 					ck(name_label(app.screen) != null and name_label(app.screen).get_total_character_count() == USER_NAME.length(), "inventory raw user name")
 				"team":
 					ck(app.screen.primary_button.text == "Save team" and includes(app.screen,"Team synergy"), "team dynamic UI English")
