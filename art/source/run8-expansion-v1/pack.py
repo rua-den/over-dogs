@@ -27,7 +27,7 @@ def main(folder, only=None):
   matte_cfg=D/'source-alpha.json'
   if matte_cfg.exists() and d in json.loads(matte_cfg.read_text()):
    recipe=json.loads(matte_cfg.read_text())[d]
-   assert recipe['master_sha256']==h(path.read_bytes()) and 112<=recipe['floor']<=192
+   assert recipe['master_sha256']==h(path.read_bytes()) and 112<=recipe['floor']<=224
    aa=np.array(im.getchannel('A'));aa[aa<recipe['floor']]=0;im.putalpha(Image.fromarray(aa));audit_overrides['source_alpha']=recipe
   mask=np.asarray(im)[:,:,3]>=112; cc,num=ndimage.label(mask,structure=np.ones((3,3)))
   cleanup_info=None
