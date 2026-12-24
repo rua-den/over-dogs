@@ -1,0 +1,7 @@
+# Finale, one-time stage-60 epilogue
+
+Sol 6.2 Ultra candidate `be84ff7acc418c569c92c3e68b66778d4c357b33`, exact combined with all side-mode/v4 code `298f2c4b074c0e032414b3691fe4f53d9dc83527`, tree `4ca84937917b6caf4a88998878494603ff944e91`. Only docs added after freeze.
+
+- Independent native [v2 earned59](epifinal-native.log) 24/24; [v4 side state](epifinal-v4-side-native.log) 26/26, earned actually by [stage40→59 real battle path](epi-v4-59-progression.log) 434/434. Boss60 real win, clue visible in 390×844 actual control layout (18,206; 324×75). Force close before reading, reopen clue (18,378; 324×75). Acknowledge then reopen, normal yard; replay 390 rice only, no second clue/first-clear rewards. Tower30, weekly1002, daily chest+quest paid, 586 coins/10 treats unchanged. A clue, not a new stage or cutscene.
+- Developer native31/31 in both ordinary and earned59 source, exact combined test repeated. [First full attempt](epilogue-combined-isolated-suite.log) 48/49 due existing no-stall guard measuring longest frame126ms under simultaneous workloads. [Targeted serial](review-fixes-serial.log)102/102 and [unchanged full serial isolated suite](epilogue-combined-serial-suite.log) **49/49**. Neither test threshold nor production code changed. This is headless CPU timing, not graphical FPS. Run `GODOT=/usr/local/bin/godot bash game/tests/run_all.sh` on Godot4.8 with separate XDG directories.
+- No human Gate A, native Windows, physical device FPS, graphic capture or new rights.

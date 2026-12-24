@@ -12,6 +12,21 @@ const STORIES := {
 	"dau": ["Một cái mũi đánh hơi dọc bờ đầm.", "Đậu tìm ra lối về, nhưng lối nào cũng dẫn tới đàn mình."],
 }
 
+
+## Vệt sáng nhỏ vẽ ngay bằng UI, không phải clip hoặc bản đồ vũ trụ đã làm.
+class Beacon extends Control:
+	func _ready() -> void:
+		resized.connect(queue_redraw)
+
+	func _draw() -> void:
+		var centre := size * 0.5
+		draw_circle(centre, 17, Color(0.94, 0.78, 0.33, 0.1))
+		draw_circle(centre, 11, Color(0.94, 0.78, 0.33, 0.2))
+		var star := PackedVector2Array([centre + Vector2(0, -16), centre + Vector2(4, -4),
+			centre + Vector2(15, 0), centre + Vector2(4, 4), centre + Vector2(0, 16),
+			centre + Vector2(-4, 4), centre + Vector2(-15, 0), centre + Vector2(-4, -4)])
+		draw_colored_polygon(star, Color("#f8df98"))
+
 var results: Array = []
 var level_button: Button
 var home_button: Button
@@ -29,10 +44,12 @@ var _reveal: Tween
 ## [nhãn, mẫu chữ, số]
 var _counts: Array = []
 var _rows: Array[Control] = []
+var _epilogues: Array[Dictionary] = []
+var _presented_epilogues: Array[Dictionary] = []
 
 
 func back() -> void:
-	app.go("home")
+	_continue_from_reward("home")
 
 
 func build() -> void:
@@ -40,6 +57,7 @@ func build() -> void:
 	if app.unsaved != "":
 		_show_unsaved()
 		return
+	_epilogues = player.unseen_epilogues()
 	for dog: String in args.get("stories", []):
 		arrivals.append(dog)
 	for entry: Dictionary in results:
@@ -52,10 +70,12 @@ func build() -> void:
 		for dog: String in player.unseen_stories():
 			if not arrivals.has(dog):
 				arrivals.append(dog)
-	if arrivals.is_empty():
-		_show_rewards()
-	else:
+	if not arrivals.is_empty():
 		_show_story(arrivals[0])
+	elif args.get("epilogue_only", false) or (results.is_empty() and not _epilogues.is_empty()):
+		_show_epilogues_only()
+	else:
+		_show_rewards()
 
 
 ## Chưa ghi được thì không bày phần thưởng như đã nhận.
@@ -64,7 +84,7 @@ func _show_unsaved() -> void:
 		_stage = entry.stage
 	frame("Phần thưởng", false, false)
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
-	body.add_child(wrapped("Thắng màn %d!" % _stage, 34, UiTheme.GOLD, true, true))
+	body.add_child(wrapped("Chuyện tiếp theo" if results.is_empty() else "Thắng màn %d!" % _stage, 30, UiTheme.GOLD, true, true))
 	body.add_child(wrapped("Chưa lưu được. Phần thưởng đang được giữ, chưa vào kho. Đừng đóng game.",
 			16, UiTheme.INK, false, true))
 	home_button = button("Về sân", func() -> void: app.go("home"), 88)
@@ -145,9 +165,49 @@ func _skip() -> void:
 
 func _finish_stories() -> void:
 	if args.has("stories"):
-		app.go("home")
+		if not _epilogues.is_empty():
+			_show_epilogues_only()
+		else:
+			app.go("home")
 	else:
 		_show_rewards()
+
+
+func _append_epilogues(parent: Control) -> void:
+	_presented_epilogues.clear()
+	for epilogue: Dictionary in _epilogues:
+		var section := card(parent, UiTheme.GOLD)
+		var beacon := Beacon.new()
+		beacon.custom_minimum_size = Vector2(0, 38)
+		beacon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		section.add_child(beacon)
+		section.add_child(wrapped("Chuyện tiếp theo", 17, UiTheme.GOLD, true, true))
+		section.add_child(wrapped(epilogue.text, 16, UiTheme.INK, false, true))
+		_presented_epilogues.append(epilogue)
+
+
+## Đóng ngay sau khi thắng trước khi đọc? Lần mở tới chỉ hiện chuyện, không phát thưởng lại.
+func _show_epilogues_only() -> void:
+	_clear()
+	if app.unsaved != "":
+		_show_unsaved()
+		return
+	frame("Chuyện tiếp theo", true, false)
+	body.alignment = BoxContainer.ALIGNMENT_CENTER
+	_append_epilogues(body)
+	if _presented_epilogues.is_empty():
+		body.add_child(wrapped("Đã đọc chuyện.", 16, UiTheme.MUTED, false, true))
+	primary("Về sân", _continue_from_reward.bind("home", {}))
+
+
+func _continue_from_reward(destination: String, parameters: Dictionary = {}) -> void:
+	if not _presented_epilogues.is_empty():
+		for epilogue: Dictionary in _presented_epilogues:
+			player.see("epilogue:" + epilogue.id)
+		if app.save_now() != OK:
+			app.go("reward", args)
+			return
+	app.go(destination, parameters)
 
 
 func _show_rewards() -> void:
@@ -175,6 +235,7 @@ func _show_rewards() -> void:
 		if got.get("item", "") != "":
 			items.append(got)
 	body.add_child(wrapped("Thắng màn %d!" % _stage, 34, UiTheme.GOLD, true, true))
+	_append_epilogues(body)
 	var box := card(body, UiTheme.GOLD)
 	if rice > 0:
 		_count_line(box, rice, " cơm", 24)
@@ -199,16 +260,16 @@ func _show_rewards() -> void:
 	var goal := player.next_goal()
 	body.add_child(wrapped("Kế tiếp: " + goal.text + ".", 14, UiTheme.MUTED, false, true))
 
-	home_button = button("Về sân", func() -> void: app.go("home"), 88)
+	home_button = button("Về sân", _continue_from_reward.bind("home", {}), 88)
 	bar.add_child(home_button)
 	if app.unlocked("level") and goal.dog != "" and goal.missing == 0:
-		level_button = button("Lên cấp", func() -> void: app.go("dog", {"dog": goal.dog}), 88)
+		level_button = button("Lên cấp", _continue_from_reward.bind("dog", {"dog": goal.dog}), 88)
 		bar.add_child(level_button)
 	var next: int = mini(player.state.claimed + 1, GameData.stage_count())
 	if replay_only:
-		primary("Bản đồ", func() -> void: app.go("map", {"stage": _stage}))
+		primary("Bản đồ", _continue_from_reward.bind("map", {"stage": _stage}))
 	else:
-		primary("Đi tiếp", func() -> void: app.go("map", {"stage": next}))
+		primary("Đi tiếp", _continue_from_reward.bind("map", {"stage": next}))
 	_animate(dancers)
 
 

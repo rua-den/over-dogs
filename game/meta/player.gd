@@ -389,6 +389,22 @@ func unseen_stories() -> Array[String]:
 	return out
 
 
+## Chuyện kết chỉ hiện nếu màn thật có metadata và đã qua lần đầu.
+## Mốc claimed/seen đã nằm trong bản lưu; không có thưởng hoặc stage ID ngoài dữ liệu.
+func unseen_epilogues() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for stage: Dictionary in GameData.data().campaign.stages:
+		if int(stage.id) > state.claimed:
+			break
+		var meta: Variant = stage.get("first_clear_epilogue")
+		if not meta is Dictionary or not meta.get("id") is String or not meta.get("text") is String:
+			continue
+		if meta.id.is_empty() or meta.text.is_empty() or state.seen.has("epilogue:" + meta.id):
+			continue
+		out.append({"id": meta.id, "text": meta.text, "stage": stage.id})
+	return out
+
+
 func see(flag: String) -> void:
 	if not state.seen.has(flag):
 		state.seen.append(flag)

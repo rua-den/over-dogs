@@ -156,6 +156,8 @@ func start() -> void:
 		go("intro")
 	elif not stories.is_empty():
 		go("reward", {"stories": stories})
+	elif not player.unseen_epilogues().is_empty():
+		go("reward", {"epilogue_only": true})
 	else:
 		go("home")
 	if store.last_load_status == "blocked":
