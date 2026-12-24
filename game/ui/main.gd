@@ -16,6 +16,7 @@ const SCREENS := {
 	"map": preload("res://ui/screens/map.gd"),
 	"tower": preload("res://ui/screens/tower.gd"),
 	"tower_reward": preload("res://ui/screens/tower_reward.gd"),
+	"weekly": preload("res://ui/screens/weekly.gd"),
 	"dogs": preload("res://ui/screens/dogs.gd"),
 	"dog": preload("res://ui/screens/dog.gd"),
 	"bag": preload("res://ui/screens/bag.gd"),
@@ -35,6 +36,8 @@ const NOTICES := {
 var save_directory: String = "user://save"
 ## Ngày theo máy; kiểm tra thay được.
 var today: Callable = func() -> String: return Time.get_date_string_from_system()
+## Mốc tuần tính UTC, tách khỏi ngày địa phương và có thể tiêm đồng hồ khi test.
+var week_clock: Callable = func() -> int: return int(Time.get_unix_time_from_system())
 var store: SaveStore
 ## Chỉ dùng cho kiểm tra: tệp bị khóa ngay từ lần đọc đầu.
 var blocked_at_start: String = ""
@@ -69,6 +72,8 @@ var _toast_left: float = 0.0
 ## Thưởng chờ hiện sau khi rời trận.
 var _pending: Array[Dictionary] = []
 var _tower_pending: Dictionary = {}
+var _weekly_result: Dictionary = {}
+var _weekly_ids: Array[String] = []
 var _music: AudioStreamPlayer
 var _sound: AudioStreamPlayer
 var _track: String = ""
@@ -250,6 +255,8 @@ func unlocked(feature: String) -> bool:
 			return p.claimed >= 5
 		"tower":
 			return p.claimed >= Challenges.TOWER_GATE
+		"weekly":
+			return p.claimed >= Challenges.WEEKLY_GATE
 		"gear":
 			return not p.bag.is_empty() or p.dogs.values().any(func(d: Dictionary) -> bool: return not d.gear.is_empty())
 		"sets":
@@ -297,6 +304,11 @@ func _clear_screen() -> void:
 func go(name: String, args: Dictionary = {}) -> void:
 	if name in ["tower", "tower_reward"] and not unlocked("tower"):
 		return
+	if name == "weekly":
+		if not unlocked("weekly"):
+			return
+		args = args.duplicate(true)
+		args.week = current_week()
 	_clear_screen()
 	# App có thể vẫn mở qua ngày mới. Cập nhật đàn trước khi dựng sân/bản đồ;
 	# không đợi người chơi mở rương hay đánh lại mới lưu ngày chơi mới.
@@ -310,6 +322,8 @@ func go(name: String, args: Dictionary = {}) -> void:
 	screen = SCREENS[name].new()
 	_host.add_child(screen)
 	screen.setup(self, args)
+	if name == "weekly":
+		screen.fight_requested.connect(open_weekly)
 	music("map" if name == "map" else "yard")
 
 
@@ -393,6 +407,59 @@ func _leave_tower(floor_n: int) -> void:
 		var receipt := _tower_pending
 		_tower_pending = {}
 		go("tower_reward", {"floor": floor_n, "receipt": receipt})
+
+
+func current_week() -> int:
+	var value: Variant = week_clock.call() if week_clock.is_valid() else null
+	if not (value is int or value is float) or not is_finite(value):
+		return -1
+	return Challenges.week_index(int(value))
+
+
+## Chọn đúng tuần đang chơi và dùng nguyên bộ thông số đã được chuẩn hóa.
+func open_weekly(week: int, ids: Array[String]) -> void:
+	if not unlocked("weekly"):
+		return
+	if unsaved != "":
+		show_toast("Lưu hoặc tải lại bản lưu trước khi đánh trùm tuần.")
+		return
+	var current := current_week()
+	if week != current:
+		go("weekly", {"selected": ids})
+		show_toast("Tuần chơi đã đổi, hãy chọn lại trận.")
+		return
+	var source_stage := Challenges.weekly_stage(player.state.claimed, current)
+	var squad := Challenges.weekly_squad(ids)
+	if source_stage.is_empty() or squad.is_empty():
+		return
+	_pending.clear()
+	_tower_pending.clear()
+	_weekly_result = {}
+	_weekly_ids.assign(ids)
+	_show_battle(source_stage, squad, int(source_stage.foe_pm))
+	battle.left.connect(_leave_weekly)
+	battle.fight_started.connect(func() -> void: play_log.event("weekly_start", {"week": current}))
+	battle.fight_finished.connect(_on_weekly_finished.bind(current))
+	# Không đổi đội, vật phẩm, tốc độ, bữa ăn hoặc số trận của tuyến chính.
+
+
+func _on_weekly_finished(result: Dictionary, started_week: int) -> void:
+	play_log.event("weekly_win" if result.outcome == "won" else "weekly_loss", {"week": started_week})
+	var receipt := player.claim_weekly(current_week(), battle.sim) if result.outcome == "won" else {}
+	var entry := {"outcome": result.outcome, "week": started_week, "receipt": receipt}
+	if receipt.get("first_clear", false):
+		_weekly_result = entry
+		save_now()
+	elif not _weekly_result.get("receipt", {}).get("first_clear", false):
+		_weekly_result = entry
+
+
+func _leave_weekly() -> void:
+	var args := {"selected": _weekly_ids.duplicate()}
+	if not _weekly_result.is_empty():
+		args.result = _weekly_result
+	_weekly_result = {}
+	go("weekly", args)
 
 
 ## Đội ít hơn 5 con thì chỉ ghi đè các ô đang dùng.
@@ -482,6 +549,8 @@ func new_player() -> void:
 		return
 	_pending.clear()
 	_tower_pending.clear()
+	_weekly_result.clear()
+	_weekly_ids.clear()
 	_losses = 0
 	play_log.event("new_player")
 	_load()

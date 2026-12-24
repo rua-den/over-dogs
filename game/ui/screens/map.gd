@@ -19,6 +19,7 @@ var head_marker: TextureRect
 var chapter_scroll: ScrollContainer
 var route_status: Label
 var tower_button: Button
+var weekly_button: Button
 
 var _trail: Control
 var _field: TextureRect
@@ -63,6 +64,9 @@ func build() -> void:
 		links.add_child(route_status)
 		tower_button = button("Tháp đèn", func() -> void: app.go("tower"), 94, 52)
 		links.add_child(tower_button)
+		if app.unlocked("weekly"):
+			weekly_button = button("Trùm tuần", func() -> void: app.go("weekly"), 96, 52)
+			links.add_child(weekly_button)
 	else:
 		body.add_child(route_status)
 

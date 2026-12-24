@@ -8,7 +8,7 @@
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu v3, đọc v1/v2, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 43 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
+- 45 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 
@@ -21,7 +21,7 @@
 
 - Chương 4 (31–40): [biên bản](qa/step4/chapter4/README.md), đường bị chắn và quái gọi thêm thật, 3 tốc độ, lưu 30→40 và cứu Xoáy đúng một lần. [Save mới→40](qa/step4/earned-campaign/README.md) là một lượt tự động có thua và nâng cấp hợp lệ, không phải người chơi thật.
 
-- Tháp đèn đủ 30 tầng, mở khi qua20, Tuyết ở tầng30; thử native 30 trận và mở lại save, [biên bản](qa/step4/tower/README.md). Trùm tuần có engine/receipt test, chưa có luồng menu ở mốc này.
+- Tháp đèn đủ 30 tầng, mở khi qua20, Tuyết ở tầng30; thử native 30 trận và mở lại save, [biên bản](qa/step4/tower/README.md). Trùm tuần có [luồng menu native, mượn cún và thưởng tuần](qa/step4/weekly/README.md), mở sau30.
 
 - Chương 5 (41–50): [biên bản](qa/step4/chapter5/README.md), bụi ngô che mục tiêu, đòn lùi thật, thua46/đổi thế/thắng, Bông cứu một lần.
 

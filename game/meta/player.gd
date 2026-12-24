@@ -433,6 +433,21 @@ func claim_tower(battle: DogBattle) -> Dictionary:
 	return receipt
 
 
+## Trùm tuần dùng mốc lịch hiện tại do host cấp, cùng biên nhận chiến đấu
+## đã kiểm tra đội chuẩn. Không sửa đàn, slot, bữa ăn hoặc tiến trình chiến dịch.
+func claim_weekly(current_week: int, battle: DogBattle) -> Dictionary:
+	var receipt := Challenges.weekly_receipt(state.claimed, state.weekly_last_paid, current_week, battle)
+	if not receipt.ok or not receipt.first_clear:
+		return receipt
+	state.weekly_last_paid = receipt.last_paid
+	for key: String in ["coins", "treats"]:
+		var previous: int = state[key]
+		_add(key, int(receipt[key]))
+		receipt[key] = int(state[key]) - previous
+	acted.emit("weekly_reward", {"week": receipt.last_paid, "treats": receipt.treats, "coins": receipt.coins})
+	return receipt
+
+
 ## Cún mới vào ngang cấp con thứ năm (chưa đủ năm thì ngang con thấp nhất).
 func _join_level() -> int:
 	var levels: Array = state.dogs.values().map(func(d: Dictionary) -> int: return d.level)
