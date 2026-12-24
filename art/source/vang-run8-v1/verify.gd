@@ -53,5 +53,15 @@ func _verify() -> void:
             fail("did not observe complete 12-frame playback loop: " + str(d) + " " + str(visited)); return
         print("PASS Godot direction ",d,": 12 unique decoded poses, atlas regions and complete live playback loop")
     print("PASS ",data.facing_order.size(),"/8 candidate direction(s); static art and orientation require visual review")
+    if data.facing_order.size()==8:
+        var scene = load("res://preview.tscn").instantiate()
+        root.add_child(scene)
+        var vectors=[Vector2.RIGHT,Vector2(1,1),Vector2.DOWN,Vector2(-1,1),Vector2.LEFT,Vector2(-1,-1),Vector2.UP,Vector2(1,-1)]
+        var names=["e","se","s","sw","w","nw","n","ne"]
+        if scene.dogs.size()!=9: fail("native preview missing sprite"); return
+        for i in 8:
+            if scene.heading_of(vectors[i])!=names[i]: fail("native preview heading mismatch"); return
+        print("PASS actual private F5 scene instantiated, 8 compass mappings + 9 sprite instances")
+        scene.queue_free()
     dog.queue_free(); quit(0)
 

@@ -1,6 +1,11 @@
 config_version=5
 [application]
 config/name="Over Dogs - Private Vang Run Art Probe"
+run/main_scene="res://preview.tscn"
+[display]
+window/size/viewport_width=740
+window/size/viewport_height=425
+window/stretch/mode="canvas_items"
 [rendering]
 renderer/rendering_method="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false

@@ -8,7 +8,12 @@
   "format": "row-major masters 4x3; single-row horizontal atlas; 12 authored cells; 360ms loop",
   "facing_order": [
     "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
     "ne",
+    "e",
     "se"
   ],
   "directions": {
@@ -300,6 +305,1158 @@
         }
       ]
     },
+    "sw": {
+      "art_decision": "CANDIDATE_QC_PENDING",
+      "review_note": "Approaching left: both eyes, front shoulder and two forepaws, trace body overlap and tail fringe at 48px.",
+      "source": "masters/sw.png",
+      "source_sha256": "bc4689ded1e2740520313b746e253f6f48d276e783daaf4b4e46fa0e696d73c3",
+      "source_px": [
+        1448,
+        1086
+      ],
+      "atlas": "atlas/sw.png",
+      "atlas_sha256": "311d41e156433d5256f74aaabc09a00595c983d82a3a5e713809ba9e8db5c792",
+      "pixel_scale": 0.379233,
+      "frame_px": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "loop_ms": 360,
+      "frames": [
+        {
+          "index": 0,
+          "source_slot": 0,
+          "source_local_bounds": [
+            65,
+            73,
+            301,
+            290
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            20,
+            34,
+            109,
+            116
+          ],
+          "sha256_rgba": "dce690c8f3f9d774b880c77edb35a98f0c5a8fce9dd4808119d9f19a7e1d7bb8",
+          "actual48_sha256_rgba": "08c35aec96ccd25a3b9cff558674610a25703e67af01a0ebdec912d2f584eebe",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 1,
+          "source_slot": 1,
+          "source_local_bounds": [
+            64,
+            73,
+            291,
+            305
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            21,
+            30,
+            107,
+            118
+          ],
+          "sha256_rgba": "ccca1865390bb44a43d6eb9ecc557106b8e8365b9ad1e160ed8dfc4cc74710ea",
+          "actual48_sha256_rgba": "063e363fb5cc8918abb512708657a9d67afee908907ad17b05e953ad27966ea1",
+          "duration_ms": 30,
+          "lift_px": 1
+        },
+        {
+          "index": 2,
+          "source_slot": 2,
+          "source_local_bounds": [
+            62,
+            79,
+            291,
+            305
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            21,
+            33,
+            108,
+            119
+          ],
+          "sha256_rgba": "1ad18e3edde99f814400a3ed0843250c0fdcf53f4ef1ad8ae7d159fed1cc8656",
+          "actual48_sha256_rgba": "3ec26a96374247798d56abc0d93200a1674da09f36532845403fd47f4759f475",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 3,
+          "source_slot": 3,
+          "source_local_bounds": [
+            61,
+            82,
+            288,
+            305
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            21,
+            34,
+            107,
+            119
+          ],
+          "sha256_rgba": "7d80951db558402cb6e04f9f020a50833978e13fd553f1006de0346c02edc015",
+          "actual48_sha256_rgba": "bd6326b8568ad601c5e6076492e3bb108dcb55a73ab90b6587333eda15a32e1c",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 4,
+          "source_slot": 4,
+          "source_local_bounds": [
+            65,
+            69,
+            290,
+            288
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            22,
+            35,
+            107,
+            118
+          ],
+          "sha256_rgba": "3d399411cfedd4f6060968f5e63b5db1b383378f9b459fc79032a17a74f2f9f2",
+          "actual48_sha256_rgba": "412224af358e2694c5937db04e9519b379a3e8c527de9837d720ec0c929a5220",
+          "duration_ms": 30,
+          "lift_px": 1
+        },
+        {
+          "index": 5,
+          "source_slot": 5,
+          "source_local_bounds": [
+            66,
+            69,
+            290,
+            288
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            22,
+            32,
+            107,
+            115
+          ],
+          "sha256_rgba": "5d721f0cc0624d83f91145f0217e4b0233ad1a24fb851ca7bcdc8ab50cb2ca8e",
+          "actual48_sha256_rgba": "822a5005d156f4ea033ddee305aa6f13ff72838d0331facce95e16b3a57994de",
+          "duration_ms": 30,
+          "lift_px": 4
+        },
+        {
+          "index": 6,
+          "source_slot": 6,
+          "source_local_bounds": [
+            65,
+            69,
+            292,
+            292
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            21,
+            29,
+            107,
+            114
+          ],
+          "sha256_rgba": "329d75a20a08dec5f4caa8cc8d37af6baf88ee794ba3a7c7f0206043e7abaac5",
+          "actual48_sha256_rgba": "0e5b2e0a59cb426da14937654a1412636dbb0a33673cc8ac2c7abe30411ddf56",
+          "duration_ms": 30,
+          "lift_px": 5
+        },
+        {
+          "index": 7,
+          "source_slot": 7,
+          "source_local_bounds": [
+            66,
+            69,
+            293,
+            293
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            21,
+            31,
+            107,
+            116
+          ],
+          "sha256_rgba": "8497a2f1ddd81a7acc1cf27465e67eebb72ede338992d61ba87c01040b809928",
+          "actual48_sha256_rgba": "b7a0d81138a0be2a4aaa69589bcf3a0bfde85abfcec3a07d3a18c0d89d5f45f2",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 8,
+          "source_slot": 8,
+          "source_local_bounds": [
+            67,
+            62,
+            302,
+            282
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            20,
+            36,
+            109,
+            119
+          ],
+          "sha256_rgba": "60f0143528d440b418353ee134e531c554fbbba4608a578c2194f1b5ed8032a7",
+          "actual48_sha256_rgba": "bd86d0bf165c7db59a2e8140a0ebd515c822405532d262f8a91fbd24bb6b94fb",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 9,
+          "source_slot": 9,
+          "source_local_bounds": [
+            70,
+            50,
+            296,
+            264
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            21,
+            38,
+            107,
+            119
+          ],
+          "sha256_rgba": "430f7627cf1aabd6637e11fac46de0306a51b4b10419976297de93b3955691ee",
+          "actual48_sha256_rgba": "579b26fdba535be770635b20a9b67df0c1648a67b782493875e99f0184a6d162",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 10,
+          "source_slot": 10,
+          "source_local_bounds": [
+            67,
+            42,
+            288,
+            252
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            22,
+            36,
+            106,
+            116
+          ],
+          "sha256_rgba": "5456638ef1f6acb390a82c6af48f68ac4e0565cc2a620655c66d4ab934102384",
+          "actual48_sha256_rgba": "0f6cb3650fdc5936812bc3e6a97b37d7eb9d100f5ceae37e5a539d3e212d3691",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 11,
+          "source_slot": 11,
+          "source_local_bounds": [
+            69,
+            48,
+            288,
+            280
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            23,
+            25,
+            106,
+            113
+          ],
+          "sha256_rgba": "b8f796ef3789cea48f9bdb5235b1ad1d779a4c9fbcbf41250422261b71484cb6",
+          "actual48_sha256_rgba": "9213871927bc735b25ead67d1da189b629a1e507541bafb04da627c1645699bc",
+          "duration_ms": 30,
+          "lift_px": 6
+        }
+      ]
+    },
+    "w": {
+      "art_decision": "CANDIDATE_QC_PENDING",
+      "review_note": "True left profile with only near eye, grounded forepaws and back-leg recovery. Independently authored, not direction-flipped.",
+      "source": "masters/w.png",
+      "source_sha256": "9a4a1ddbf96284a0b799a3444ef614d874a424b42bf06d9f7082db33489fef9a",
+      "source_px": [
+        1448,
+        1086
+      ],
+      "atlas": "atlas/w.png",
+      "atlas_sha256": "81874446ca47ef622edf8a2eb2d5472782b0a2654f479ccf71af7e982c9c3592",
+      "pixel_scale": 0.362676,
+      "frame_px": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "loop_ms": 360,
+      "frames": [
+        {
+          "index": 0,
+          "source_slot": 0,
+          "source_local_bounds": [
+            44,
+            78,
+            324,
+            285
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            13,
+            41,
+            115,
+            116
+          ],
+          "sha256_rgba": "040ade8f85f6ae3f6aa8fd29b96b0a5e0bb95a0eac412bd36820505fb0b8b782",
+          "actual48_sha256_rgba": "9e792f73b37fe89d54d2daeb29e7674ddfa96bb59837d355a986cd36676fd850",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 1,
+          "source_slot": 1,
+          "source_local_bounds": [
+            48,
+            81,
+            307,
+            294
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            17,
+            41,
+            111,
+            118
+          ],
+          "sha256_rgba": "4781bd8062c296935a16313b009a5339c7d144e89a537b1f013b044b52154be8",
+          "actual48_sha256_rgba": "d7d48ece45b7179daae5139b81b35eadb4a3fc3410ef3643ec1fcce20d0716d2",
+          "duration_ms": 30,
+          "lift_px": 1
+        },
+        {
+          "index": 2,
+          "source_slot": 2,
+          "source_local_bounds": [
+            52,
+            78,
+            312,
+            296
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            17,
+            40,
+            111,
+            119
+          ],
+          "sha256_rgba": "55b1b62b2d57c5b9458b7da34437ac94467b86b5956b178c25c1d82541c60fde",
+          "actual48_sha256_rgba": "c02d3d70ea683ec11e9f6312aeda8a8dc9ca61050f73cf05e86f37fbef2470bd",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 3,
+          "source_slot": 3,
+          "source_local_bounds": [
+            50,
+            85,
+            307,
+            296
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            18,
+            42,
+            111,
+            119
+          ],
+          "sha256_rgba": "b54d21eecb0f7776f529c1d0351ed33152cdcc0d8da545fd87f7ba8db466609e",
+          "actual48_sha256_rgba": "867d3238e50c36f0b0616ee826cd1c4909d2409c452129002d4d3a892c882f6b",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 4,
+          "source_slot": 4,
+          "source_local_bounds": [
+            49,
+            63,
+            304,
+            279
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            18,
+            40,
+            110,
+            118
+          ],
+          "sha256_rgba": "19306486be03cfb4bfa8d9902f27e8478d88a20e273c5856bb8d077b86a00c96",
+          "actual48_sha256_rgba": "b947fe61fc4bb3a4feac8aad026274d512f34bd6a003539f481ed3f66320c1c1",
+          "duration_ms": 30,
+          "lift_px": 1
+        },
+        {
+          "index": 5,
+          "source_slot": 5,
+          "source_local_bounds": [
+            49,
+            62,
+            304,
+            271
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            18,
+            39,
+            110,
+            115
+          ],
+          "sha256_rgba": "a5ec5f389862720a1d1ac377b96ef5cdb03ec990ac0dc9d0550b1a11a0c74f73",
+          "actual48_sha256_rgba": "a79851e86b2557e6a82c12f3c70ace04a18f0e06799fb86ba2193b7f0c020daf",
+          "duration_ms": 30,
+          "lift_px": 4
+        },
+        {
+          "index": 6,
+          "source_slot": 6,
+          "source_local_bounds": [
+            43,
+            65,
+            298,
+            281
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            18,
+            36,
+            110,
+            114
+          ],
+          "sha256_rgba": "99b82349d7fc28f437680d4231818bec0a085ce30c5d1f8e788c134ad239c9ee",
+          "actual48_sha256_rgba": "5a71d3c4c3c704c99333cd227bddd271710fd090b4463bf7e7e30b4d1a65ac9d",
+          "duration_ms": 30,
+          "lift_px": 5
+        },
+        {
+          "index": 7,
+          "source_slot": 7,
+          "source_local_bounds": [
+            41,
+            65,
+            291,
+            281
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            19,
+            38,
+            110,
+            116
+          ],
+          "sha256_rgba": "ba27df05b8823d72218d3ad4d8a275540561b03d23b411379ee6cce86b72e8bd",
+          "actual48_sha256_rgba": "20ffb613c20cd32cd71759ac256adde238ab1af1388cfc46f50e000a34604d6c",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 8,
+          "source_slot": 8,
+          "source_local_bounds": [
+            44,
+            51,
+            304,
+            274
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            17,
+            38,
+            111,
+            119
+          ],
+          "sha256_rgba": "c72ae61d5cab4537b2843cae349ef98f39d46890bdc20392bbc0e88a77405228",
+          "actual48_sha256_rgba": "aa95d966fc5985bc80ee4021831507913bd0909f36f434ba7020118c511f1a67",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 9,
+          "source_slot": 9,
+          "source_local_bounds": [
+            43,
+            49,
+            314,
+            251
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            15,
+            46,
+            113,
+            119
+          ],
+          "sha256_rgba": "b4285617dba65e8e9cd18f6bb3feee2a20266b6f9a4216eb5e31565b02ff4b9b",
+          "actual48_sha256_rgba": "4c1de287c41a897c120255317dd61c6782e8b01e1e99aade060113ace7ed5758",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 10,
+          "source_slot": 10,
+          "source_local_bounds": [
+            43,
+            47,
+            302,
+            251
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            17,
+            42,
+            111,
+            116
+          ],
+          "sha256_rgba": "fe2d84928e43509263c211372e8f724bb0eff0622acf53d2594d611ac9262fb3",
+          "actual48_sha256_rgba": "cc6712a26453bf90cd477f9b1a47c27ae989a7c1a40a6365e4fb36123eb8a8f6",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 11,
+          "source_slot": 11,
+          "source_local_bounds": [
+            41,
+            50,
+            325,
+            259
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            13,
+            37,
+            116,
+            113
+          ],
+          "sha256_rgba": "617cca725e5ba633d7b59e8532526bf13db57864da1bc68bb6f8665f0e8953b0",
+          "actual48_sha256_rgba": "d6d0aca05a05465d2256a8038dc2e49b608d95e369b3e2f5cecb6a8ea1a4aa80",
+          "duration_ms": 30,
+          "lift_px": 6
+        }
+      ]
+    },
+    "nw": {
+      "art_decision": "CANDIDATE_QC_PENDING",
+      "review_note": "True rear-left: no far eye, chest points away, near forepaw and white tail resolve at opposing ends.",
+      "source": "masters/nw.png",
+      "source_sha256": "4b9a6b04fce8d26e390d632054bbf51faded0d4378fafb81726d604508c81fd7",
+      "source_px": [
+        1448,
+        1086
+      ],
+      "atlas": "atlas/nw.png",
+      "atlas_sha256": "52c5135dcae90a2f962d29f6bfa5623361bfa5fdab51d8d36a06097764ee4f00",
+      "pixel_scale": 0.381818,
+      "frame_px": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "loop_ms": 360,
+      "frames": [
+        {
+          "index": 0,
+          "source_slot": 0,
+          "source_local_bounds": [
+            86,
+            56,
+            307,
+            298
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            22,
+            24,
+            106,
+            116
+          ],
+          "sha256_rgba": "5954927080c10f58b9f28d032ecf04351033df4adfa64217ee7edf18f5124d18",
+          "actual48_sha256_rgba": "4136b6cc48f2c6efcf54d5043e6c7fa70cb5547c6915df974724d9b4bef95beb",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 1,
+          "source_slot": 1,
+          "source_local_bounds": [
+            85,
+            59,
+            286,
+            293
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            26,
+            29,
+            103,
+            118
+          ],
+          "sha256_rgba": "ad838e05190b944be07f4c18f4c012ce9f0dcce72600aacf79fb3fda0f941f0c",
+          "actual48_sha256_rgba": "e1ef2b36013b964a5adfbbc63be337b11085e2e3c66e8ff9798af1b86a304112",
+          "duration_ms": 30,
+          "lift_px": 1
+        },
+        {
+          "index": 2,
+          "source_slot": 2,
+          "source_local_bounds": [
+            83,
+            65,
+            279,
+            287
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            27,
+            34,
+            102,
+            119
+          ],
+          "sha256_rgba": "7528ba4b8d1e7f99d50d4c39f03cf248f337dc74006b551000ed89551d048681",
+          "actual48_sha256_rgba": "6cefa0ca148182d8ede59b0f61702336e6fda3cd10c859c374f16fa81696d9c4",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 3,
+          "source_slot": 3,
+          "source_local_bounds": [
+            80,
+            70,
+            274,
+            284
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            27,
+            37,
+            101,
+            119
+          ],
+          "sha256_rgba": "93470bd97c1ba6267078ba759cdd61b83c6fcb6335c534a77df8c78fee88b738",
+          "actual48_sha256_rgba": "95dea0e62e21d1a0d68de1da7d98047a2a4485fd3f0a8a2615b5d8af9cb4b4da",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 4,
+          "source_slot": 4,
+          "source_local_bounds": [
+            83,
+            68,
+            280,
+            281
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            27,
+            37,
+            102,
+            118
+          ],
+          "sha256_rgba": "c159f5c5deb44be71cc57190f2d2c56b75ea43c2a611bd3847522bc6128eafd6",
+          "actual48_sha256_rgba": "40ad27d42b60b5970f0149e636a001c01df225318de0136c5518eed9045f0a62",
+          "duration_ms": 30,
+          "lift_px": 1
+        },
+        {
+          "index": 5,
+          "source_slot": 5,
+          "source_local_bounds": [
+            83,
+            68,
+            279,
+            278
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            27,
+            35,
+            102,
+            115
+          ],
+          "sha256_rgba": "68f098a55e318f659ffa9fcc2b422d8b89b4ec56299a8406e64276658cf1c919",
+          "actual48_sha256_rgba": "8fc7f6d554bced74f6196cf0ce4367d4f6caae548623ac4d2d41de2397d18018",
+          "duration_ms": 30,
+          "lift_px": 4
+        },
+        {
+          "index": 6,
+          "source_slot": 6,
+          "source_local_bounds": [
+            80,
+            69,
+            276,
+            287
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            27,
+            31,
+            102,
+            114
+          ],
+          "sha256_rgba": "5c39d144deba86a13745b9c9be99903f89947b7c7039af21fcd7af75fd22bd61",
+          "actual48_sha256_rgba": "de6666fe287fdbfd7f697ee78c3344934b2abd4c28abf01eafefaed9842b3b96",
+          "duration_ms": 30,
+          "lift_px": 5
+        },
+        {
+          "index": 7,
+          "source_slot": 7,
+          "source_local_bounds": [
+            79,
+            71,
+            274,
+            289
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            27,
+            33,
+            101,
+            116
+          ],
+          "sha256_rgba": "8279d7c84ba9665d31ef78dffe6bfd0291702681efd7c6450665a9989cf60bcf",
+          "actual48_sha256_rgba": "d3599bd8996106138c9a25cf80ec599488b0723fdfe908f9770f50363912fe3a",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 8,
+          "source_slot": 8,
+          "source_local_bounds": [
+            82,
+            68,
+            287,
+            310
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            25,
+            27,
+            103,
+            119
+          ],
+          "sha256_rgba": "eeff253119559bd9d918ada3a7d6e4dbd8767e829a85952797563113efd23240",
+          "actual48_sha256_rgba": "991c518038af03181262637f0189404e0565c8313442c6bc843c0aa814802c04",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 9,
+          "source_slot": 9,
+          "source_local_bounds": [
+            83,
+            65,
+            279,
+            303
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            27,
+            28,
+            102,
+            119
+          ],
+          "sha256_rgba": "0651822e1b4a43a6f448fe692f1d1167effdeac8c1239dbb87156810dd997b8f",
+          "actual48_sha256_rgba": "d5a8217a0eb8add5d3710310032933bd4371c55607db6ba13e58cbd2088ff4e2",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 10,
+          "source_slot": 10,
+          "source_local_bounds": [
+            81,
+            63,
+            270,
+            274
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            28,
+            35,
+            100,
+            116
+          ],
+          "sha256_rgba": "73f99b3e31e8a420ba25cbd4ff7a127b3d85e74eb0695815565433e8461985b0",
+          "actual48_sha256_rgba": "bf77f8fc8a49ab619fcd40cc434e321a8af5f200babb8c9e574cb0b4765e115f",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 11,
+          "source_slot": 11,
+          "source_local_bounds": [
+            70,
+            63,
+            281,
+            299
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            24,
+            23,
+            105,
+            113
+          ],
+          "sha256_rgba": "e03d488f850f6d1f66eaa48599ec4cb00a85a610dbcff830c52e246a61bb6bf4",
+          "actual48_sha256_rgba": "07f9cfa7ae5aaf9efa615795177b51a00b605a6772028e742b1a3e3204a31031",
+          "duration_ms": 30,
+          "lift_px": 6
+        }
+      ]
+    },
+    "n": {
+      "art_decision": "CANDIDATE_QC_PENDING",
+      "review_note": "True rear: no muzzle or eyes, back of head and paw pads; compare scale to shipped rear.",
+      "source": "masters/n.png",
+      "source_sha256": "70cce4afa4add5a3ef8620c32ba4fd1f2e418879aa77f23a0fb945e513e0499b",
+      "source_px": [
+        1448,
+        1086
+      ],
+      "atlas": "atlas/n.png",
+      "atlas_sha256": "b55426b29a9d2e349042422860dfefadf999452f4095f5faec83bbb84ffc03fa",
+      "pixel_scale": 0.323077,
+      "frame_px": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "loop_ms": 360,
+      "frames": [
+        {
+          "index": 0,
+          "source_slot": 0,
+          "source_local_bounds": [
+            129,
+            35,
+            283,
+            314
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            39,
+            26,
+            89,
+            116
+          ],
+          "sha256_rgba": "926dddd4b1a9e4f34de2a481dbee47b88b6bd135230b2d206d2f211b48043c8d",
+          "actual48_sha256_rgba": "7956d3221f2243ccf06409e39d9f8affaa34ca5a9b2de456ba0298b054a79c1d",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 1,
+          "source_slot": 1,
+          "source_local_bounds": [
+            116,
+            38,
+            253,
+            314
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            42,
+            29,
+            86,
+            118
+          ],
+          "sha256_rgba": "7ecc97a5cb08dfb1d4121343a3089c556aed0680fc8a861fbddb929dad3dbe21",
+          "actual48_sha256_rgba": "8a9d7a06442ba9597b3b6e27e64df139a43be9b79d9e3129ee19546714450209",
+          "duration_ms": 30,
+          "lift_px": 1
+        },
+        {
+          "index": 2,
+          "source_slot": 2,
+          "source_local_bounds": [
+            105,
+            41,
+            242,
+            299
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            42,
+            36,
+            86,
+            119
+          ],
+          "sha256_rgba": "7800c1feb87d53214b6e2ad7df921e9b3323ee094a4eda5c3b4ec8a624953df8",
+          "actual48_sha256_rgba": "e082ca1d3fe4f55132528d25a7b956c4e21b24a11449ae58c1e02ceb2ed64f83",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 3,
+          "source_slot": 3,
+          "source_local_bounds": [
+            94,
+            48,
+            232,
+            304
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            42,
+            36,
+            87,
+            119
+          ],
+          "sha256_rgba": "5573378aad565fa492941aee8c3cbd271b91261ebf06080f3e4965a755559e2b",
+          "actual48_sha256_rgba": "ae8ecef40a11702345c20f2b0f7cc49b0ad67e319ee20a448141f0ac9ecb02de",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 4,
+          "source_slot": 4,
+          "source_local_bounds": [
+            132,
+            36,
+            270,
+            293
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            42,
+            35,
+            87,
+            118
+          ],
+          "sha256_rgba": "93aeb62b20df7d28a65c0a1faa872d9ad17eb547ba328f4e3abd5af8e7372be6",
+          "actual48_sha256_rgba": "f07471ebba00e69201181f2b98987fe9f0887f66b778b982536ea0f2fc29c373",
+          "duration_ms": 30,
+          "lift_px": 1
+        },
+        {
+          "index": 5,
+          "source_slot": 5,
+          "source_local_bounds": [
+            117,
+            36,
+            255,
+            285
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            42,
+            35,
+            87,
+            115
+          ],
+          "sha256_rgba": "2de6e28a606e7f99c705c467c1316da1e962a2a476178c4a1412d5629ed5a240",
+          "actual48_sha256_rgba": "ce220f81815add0e9cbf3a49c9c2e389c350c15b198ee443d8e0d1c60d29d1f7",
+          "duration_ms": 30,
+          "lift_px": 4
+        },
+        {
+          "index": 6,
+          "source_slot": 6,
+          "source_local_bounds": [
+            106,
+            33,
+            244,
+            295
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            42,
+            29,
+            87,
+            114
+          ],
+          "sha256_rgba": "ae0ed12072eef6811e464037b5df12d9079056b89d3aec75aa922a2299afbf6d",
+          "actual48_sha256_rgba": "1da9928ab1c205654a43f5d5365fbf6e698109fad6752b0aa0d6d18e74d3bec7",
+          "duration_ms": 30,
+          "lift_px": 5
+        },
+        {
+          "index": 7,
+          "source_slot": 7,
+          "source_local_bounds": [
+            96,
+            37,
+            232,
+            290
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            42,
+            34,
+            86,
+            116
+          ],
+          "sha256_rgba": "ca4e7f3babdab99b24cd232f12e637f5ab4c2cc61a724563e28a3ef28c8823f2",
+          "actual48_sha256_rgba": "ca54bdd58ceee0e8a3ca042f635a8661f7b2f459bca424c9317e8a69c3280979",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 8,
+          "source_slot": 8,
+          "source_local_bounds": [
+            132,
+            16,
+            270,
+            313
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            42,
+            23,
+            87,
+            119
+          ],
+          "sha256_rgba": "d308181d0e88a27bc041bebbafe0963605ee0e26d1062c0ab4bfa1cc4d5d04d8",
+          "actual48_sha256_rgba": "1439c77b81a89f03023d74799aa7478f6a772b2e3fc77be73f8d3c1740d822d0",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 9,
+          "source_slot": 9,
+          "source_local_bounds": [
+            116,
+            15,
+            255,
+            288
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            42,
+            31,
+            87,
+            119
+          ],
+          "sha256_rgba": "dcf50508e995a70c689471c716448375b2306e7c9dd24ba494411a3df0c9f8d3",
+          "actual48_sha256_rgba": "16f41df016b5bca428609bd0bb774439127c60805c73a76eb7ddeca39434759f",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 10,
+          "source_slot": 10,
+          "source_local_bounds": [
+            104,
+            12,
+            242,
+            260
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            42,
+            36,
+            87,
+            116
+          ],
+          "sha256_rgba": "aa428419f197fb05e1a619f8ebd5a1c90452a35faa313f670838d7f8139eb1c7",
+          "actual48_sha256_rgba": "148158b2e8190eb3dbe22bfa9f8575b3807cb1a6f498ba0dcd653e27e821f153",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 11,
+          "source_slot": 11,
+          "source_local_bounds": [
+            91,
+            17,
+            235,
+            297
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            41,
+            23,
+            88,
+            113
+          ],
+          "sha256_rgba": "a7c74478751682695457d88348592e8a860cec37e9443c55786fa6be32720da8",
+          "actual48_sha256_rgba": "0c14bbeca4bda05b22ebfff6ae12fcda2164a2bbaf3316042a5eaf50b79474dd",
+          "duration_ms": 30,
+          "lift_px": 6
+        }
+      ]
+    },
     "ne": {
       "art_decision": "FACING_READABLE_QC_PENDING",
       "review_note": "Rump, back, and forepaw distinguish the away/right diagonal. Evaluate foot travel independently in the yard.",
@@ -583,6 +1740,294 @@
           ],
           "sha256_rgba": "f6421dcbe93701b59829385e47bc3d3b1502ef0d3c05867899246559aeef94a5",
           "actual48_sha256_rgba": "b0d9eb5cdcae10c4260a33ca384e2a02499f7c854b87a02104cc3588d66a7b92",
+          "duration_ms": 30,
+          "lift_px": 6
+        }
+      ]
+    },
+    "e": {
+      "art_decision": "CANDIDATE_QC_PENDING",
+      "review_note": "True right profile, long extension, paws gather then push. Compare widest contact pose to original baseline.",
+      "source": "masters/e.png",
+      "source_sha256": "c7e60db85a29c3ff09d219d780f283cc28afb83f218533b5aa8cdbcbf18d1a52",
+      "source_px": [
+        1448,
+        1086
+      ],
+      "atlas": "atlas/e.png",
+      "atlas_sha256": "da5a7636960286770730a10981127a0fa952e5a1f70154d045bda971cd1c0188",
+      "pixel_scale": 0.388679,
+      "frame_px": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "loop_ms": 360,
+      "frames": [
+        {
+          "index": 0,
+          "source_slot": 0,
+          "source_local_bounds": [
+            55,
+            94,
+            316,
+            293
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            14,
+            39,
+            115,
+            116
+          ],
+          "sha256_rgba": "dba9b3fe16788b8e681080a1c2a1cd14968a33f8a72bd90ae2b6b4424e79f611",
+          "actual48_sha256_rgba": "74a4ae9a2bf46cd16da63f400fad59b4674ed7aa3eeda9983de74d9b83c8d273",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 1,
+          "source_slot": 1,
+          "source_local_bounds": [
+            50,
+            94,
+            312,
+            291
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            13,
+            41,
+            115,
+            118
+          ],
+          "sha256_rgba": "91338b91d6a1ca9983b572697a97deba9668fc11092b05c3f9d7d48c253378ec",
+          "actual48_sha256_rgba": "0153ba40055a55ac6c06b6b14b07fef1ce450ef7c781ea26b82db70bf2555384",
+          "duration_ms": 30,
+          "lift_px": 1
+        },
+        {
+          "index": 2,
+          "source_slot": 2,
+          "source_local_bounds": [
+            68,
+            94,
+            307,
+            296
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            18,
+            40,
+            111,
+            119
+          ],
+          "sha256_rgba": "eeb6623c4eff8af93c78d2bc500b3c908dd371c78633ccaf37324a05801b4bf6",
+          "actual48_sha256_rgba": "4c193a72ce948ac12d697dd13d2c17d0c44fd76d76a9959c701f594a03b2ca5e",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 3,
+          "source_slot": 3,
+          "source_local_bounds": [
+            70,
+            94,
+            306,
+            296
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            18,
+            40,
+            110,
+            119
+          ],
+          "sha256_rgba": "3473d09b2df81d596ea51f870fa702bd934cb57d3ad359c8e30fa7f2a1a7b95d",
+          "actual48_sha256_rgba": "f86fd99863c96136ba9d415bfb469ec0fe700f89fb678075cada085428fb3d41",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 4,
+          "source_slot": 4,
+          "source_local_bounds": [
+            76,
+            69,
+            311,
+            276
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            19,
+            38,
+            110,
+            118
+          ],
+          "sha256_rgba": "2eac5252f005cc24eb5d390f0efc17f682ab2cded39215cb537a61105efa62da",
+          "actual48_sha256_rgba": "ec024ce8d27fcb4b9a20eabfc5d90dcc840815d810220b1caeaa3c60d2e6e79d",
+          "duration_ms": 30,
+          "lift_px": 1
+        },
+        {
+          "index": 5,
+          "source_slot": 5,
+          "source_local_bounds": [
+            72,
+            69,
+            312,
+            266
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            18,
+            38,
+            111,
+            115
+          ],
+          "sha256_rgba": "edd9b55b4201476daecdb3a27a013cb0ba363806ca51b5421104b8395eb42364",
+          "actual48_sha256_rgba": "665da9d79f3c29a30b2124b98592a9c6cb487e8ff4ce099826c4892ee487e280",
+          "duration_ms": 30,
+          "lift_px": 4
+        },
+        {
+          "index": 6,
+          "source_slot": 6,
+          "source_local_bounds": [
+            71,
+            67,
+            311,
+            274
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            18,
+            34,
+            111,
+            114
+          ],
+          "sha256_rgba": "16c3d70ec04e5344d1084291944c260a856b748c803afc2aa59620a789428176",
+          "actual48_sha256_rgba": "c30347681553afd10992201bcdcc5b8871ff37ce8875b6f5860da6d5eee86a99",
+          "duration_ms": 30,
+          "lift_px": 5
+        },
+        {
+          "index": 7,
+          "source_slot": 7,
+          "source_local_bounds": [
+            68,
+            71,
+            311,
+            275
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            17,
+            37,
+            111,
+            116
+          ],
+          "sha256_rgba": "d6987805c8ed3f2e4e392b77465744ccc74411a8bd245a39915366904f52cd80",
+          "actual48_sha256_rgba": "682ed913256e7acc66cb53659b4cd3e3f384214b9094b1411e05f108a3cf38b7",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 8,
+          "source_slot": 8,
+          "source_local_bounds": [
+            70,
+            59,
+            318,
+            271
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            16,
+            37,
+            112,
+            119
+          ],
+          "sha256_rgba": "2c82ddfdacefa5dd788111116660d9a68aabc4aab7cd90c54659e2b54f1dc835",
+          "actual48_sha256_rgba": "4b397e5036ba0fccdfa64b042f268c783cb6bf53269327e93895e44641ecb46b",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 9,
+          "source_slot": 9,
+          "source_local_bounds": [
+            56,
+            50,
+            318,
+            249
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            13,
+            42,
+            115,
+            119
+          ],
+          "sha256_rgba": "3c3ab166b78267c267c07200299449d3503974cd17d2241a91d415bf952efe8c",
+          "actual48_sha256_rgba": "199774a0d71aa912bce3a4997e55096bd760bb76d9fd3ff117e2534a80f34db5",
+          "duration_ms": 30,
+          "lift_px": 0
+        },
+        {
+          "index": 10,
+          "source_slot": 10,
+          "source_local_bounds": [
+            66,
+            47,
+            315,
+            244
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            16,
+            39,
+            113,
+            116
+          ],
+          "sha256_rgba": "792fff0e8d16fb544e0c4425eabfa068ba245326b8e2e6e523ee8afc4689620a",
+          "actual48_sha256_rgba": "0fb00b2ec8986c2f367d16346b27a96ff6c39cbecd7fc365e1b68772e8ed4e9c",
+          "duration_ms": 30,
+          "lift_px": 3
+        },
+        {
+          "index": 11,
+          "source_slot": 11,
+          "source_local_bounds": [
+            50,
+            54,
+            315,
+            250
+          ],
+          "secondary_ratio": 0,
+          "near_cell_edges": [],
+          "alpha_bounds": [
+            13,
+            37,
+            116,
+            113
+          ],
+          "sha256_rgba": "380c86c922e566c60eccd36590d1516e8e36159f2097d4d4820e9a2873913427",
+          "actual48_sha256_rgba": "12a371c58c1b96927b3c122d5cf1ee1b4bbebba4312f2dc70b3312d911c65d83",
           "duration_ms": 30,
           "lift_px": 6
         }
