@@ -87,9 +87,9 @@ func build() -> void:
 		bowl_button = _item("bowl", "Bát cơm", show_meals)
 		_refresh_meal()
 	if app.unlocked("chest"):
-		chest_button = _item("chest", "Rương", open_chest)
-		var record := player.refresh_day()
-		chest_button.ready_bounce = not record.is_empty() and not record.daily
+		chest_button = _item("chest", "Quà ngày" if player.state.played >= 2 else "Rương", open_chest)
+		var ledger := player.daily_status()
+		chest_button.ready_bounce = not ledger.is_empty() and (not ledger.chest or (ledger.finished and not ledger.quest))
 	if app.unlocked("photo"):
 		photo_button = _item("photo", "Ảnh đàn", func() -> void: app.go("photo"))
 	resized.connect(_layout)
@@ -262,6 +262,9 @@ func _eat(id: String) -> void:
 
 
 func open_chest() -> void:
+	if player.state.played >= 2:
+		app.go("daily")
+		return
 	var got := player.claim_daily()
 	if not got.ok:
 		app.show_toast("Rương hôm nay đã mở. Mai quay lại nhé." if got.reason == "claimed" else Player.REASONS[got.reason])

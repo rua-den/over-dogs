@@ -6,9 +6,9 @@
 
 - Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 60 màn (mốc 20 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
-- Bản lưu v3, đọc v1/v2, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
+- Bản lưu v4, đọc v1/v2/v3, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 45 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
+- 48 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 
@@ -26,6 +26,8 @@
 - Chương 5 (41–50): [biên bản](qa/step4/chapter5/README.md), bụi ngô che mục tiêu, đòn lùi thật, thua46/đổi thế/thắng, Bông cứu một lần.
 
 - Chương 6 (51–60): [biên bản](qa/step4/chapter6/README.md), giảm tầm khi tối (không vô hiệu cắn), cứu Xù, trùm cuối, replay60 không màn61. [Hai tuyến save mới→60 và ma trận 24 seed](qa/step4/earned-campaign/full60/README.md) xác nhận đường tiến độ không kẹt với chiến lược thử, nhưng nhanh hơn mục tiêu khoảng 25 ngày; chưa gọi cân bằng người thật.
+
+- Nhiệm vụ ngày mở từ ngày chơi thứ hai: rương 2 phần + hoàn thành 1 trận chiến dịch được 1 phần + 1 xu, tổng 3 phần cơm/đá theo luật; [biên bản và save v4](qa/step4/daily/README.md). Ngày đầu giữ rương cũ; trận tháp/tuần không tính nhiệm vụ.
 
 ## Chưa làm hoặc chưa biết
 

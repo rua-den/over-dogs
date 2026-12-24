@@ -115,7 +115,7 @@ func _test_first_floor() -> void:
 	var path := _dir.path_join("first")
 	var old := _write_v2(path, _fixture(20, true), true)
 	await _mount(path)
-	_check(_app.state.version == 3 and _app.store.last_revision == 7 and _app.store.last_load_status == "ok", "đọc đúng v2, đưa về v3")
+	_check(_app.state.version == SaveStore.VERSION and _app.store.last_revision == 7 and _app.store.last_load_status == "ok", "đọc đúng v2, đưa về bản hiện tại")
 	_check(_app.player.state.tower_cleared == 0 and _app.player.state.coins == 0 and _app.player.state.treats == 0,
 		"v2 không có quyền nhập khóa Tháp ngoài schema")
 	_check(FileAccess.get_file_as_string(path.path_join(SaveStore.MAIN)) == old, "đọc v2 không đổi byte")
@@ -142,7 +142,7 @@ func _test_first_floor() -> void:
 		"tầng 1 cộng đúng một lần")
 	_check(_campaign(_app.state) == before, "campaign, cơm/đá/mảnh, bữa ăn, nhật ký ngày, formation/speed không đổi")
 	_check(FileAccess.get_file_as_string(path.path_join(SaveStore.BACKUP)) == old, "bản v2 gốc còn nguyên trong dự phòng")
-	_check(JSON.parse_string(FileAccess.get_file_as_string(path.path_join(SaveStore.MAIN))).version == 3, "vỏ lưu mới là v3")
+	_check(JSON.parse_string(FileAccess.get_file_as_string(path.path_join(SaveStore.MAIN))).version == SaveStore.VERSION, "vỏ lưu mới đúng phiên bản hiện tại")
 	battle.result_panel.list_button.pressed.emit()
 	await _frames()
 	_check(_app.screen_name == "tower_reward" and _app.screen.args.receipt.coins == 5, "trang thưởng riêng dùng biên nhận")

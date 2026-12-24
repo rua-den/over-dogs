@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WEEKLY [1000, 1000, 2] native receipt Thắng trùm! +2 bánh thưởng. paid watermark 1000
+WEEKLY [1000, 1000, 0] native receipt Thắng trận tập. Không cộng bánh lần nữa. paid watermark 1000
+WEEKLY [1001, 1002, 0] native receipt Thắng trận, nhưng không nhận thưởng. Đây là kết quả của tuần trước. paid watermark 1000
+WEEKLY [1002, 1002, 2] native receipt Thắng trùm! +2 bánh thưởng. paid watermark 1002
+WEEKLY [1001, 1001, 0] native receipt Thắng trận, nhưng không nhận thưởng. paid watermark 1002
+WEEKLY_NATIVE 91 checks 0 failed
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

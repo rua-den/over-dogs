@@ -11,6 +11,7 @@ const Challenges := preload("res://meta/challenges.gd")
 const HINT_SLICE := 6000
 const STRIP := 56
 const SCREENS := {
+	"daily": preload("res://ui/screens/daily.gd"),
 	"intro": preload("res://ui/screens/intro.gd"),
 	"home": preload("res://ui/screens/home.gd"),
 	"map": preload("res://ui/screens/map.gd"),
@@ -58,6 +59,7 @@ var playtest_directory: String = ""
 var play_log: PlayLog
 ## Số lần đổi chỗ trước khi bấm bắt đầu.
 var _moves: int = 0
+var _quest_started_day := ""
 var _quit_logged: bool = false
 ## "" đã lưu; "failed" ghi lỗi, thử lại được; "conflict" cửa sổ khác đã ghi.
 var unsaved: String = ""
@@ -309,6 +311,10 @@ func go(name: String, args: Dictionary = {}) -> void:
 			return
 		args = args.duplicate(true)
 		args.week = current_week()
+	if name == "daily":
+		if not unlocked("chest") or player.state.played < 2:
+			return
+		args = {"ledger": player.daily_status(), "feedback": args.get("feedback","")}
 	_clear_screen()
 	# App có thể vẫn mở qua ngày mới. Cập nhật đàn trước khi dựng sân/bản đồ;
 	# không đợi người chơi mở rương hay đánh lại mới lưu ngày chơi mới.
@@ -324,7 +330,23 @@ func go(name: String, args: Dictionary = {}) -> void:
 	screen.setup(self, args)
 	if name == "weekly":
 		screen.fight_requested.connect(open_weekly)
+	if name == "daily":
+		screen.claim_requested.connect(_claim_daily_from_panel.bind(String(args.ledger.get("day",""))))
+		screen.fight_requested.connect(go.bind("map"))
 	music("map" if name == "map" else "yard")
+
+
+func _claim_daily_from_panel(kind: String, displayed_day: String) -> void:
+	var got := player.claim_daily(kind, displayed_day)
+	if not got.ok:
+		go("daily", {"feedback": Player.REASONS.get(got.reason, "Chưa nhận được quà.")})
+		return
+	var status := save_now()
+	var r: Dictionary = got.reward
+	var msg := "Đã nhận %s cơm · %s đá" % [Player.group(r.rice),Player.group(r.stone)]
+	if int(r.coins) > 0: msg += " · %d xu" % int(r.coins)
+	if not r.shards.is_empty(): msg += " · %d mảnh %s" % [r.shards[player.state.focus], player.dog_name(player.state.focus)]
+	go("daily", {"feedback": msg if status==OK else "Quà đang giữ trong bộ nhớ. Bấm Thử lại để lưu."})
 
 
 func open_bench() -> void:
@@ -349,6 +371,7 @@ func open_stage(n: int) -> void:
 	_moves = 0
 	battle.formation_changed.connect(func(_cells: Array[int]) -> void: _moves += 1)
 	battle.fight_started.connect(func() -> void:
+		_quest_started_day = str(today.call())
 		play_log.event("stage_start", _fight_detail(n))
 		_moves = 0)
 	battle.speed_changed.connect(func(value: int) -> void: state.speed = value)
@@ -473,6 +496,7 @@ func _on_formation(cells: Array[int]) -> void:
 
 
 func _on_fight_finished(result: Dictionary, n: int) -> void:
+	player.note_daily_fight(_quest_started_day, battle.sim)
 	state.battles = int(state.battles) + 1
 	play_log.event("win" if result.outcome == "won" else "loss", _fight_detail(n))
 	player.meal_fought()

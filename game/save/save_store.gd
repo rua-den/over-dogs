@@ -13,7 +13,7 @@ extends RefCounted
 ## đoạn liền từ màn đầu; "cleared" cũ giữ nguyên cho giao diện hiện tại.
 ## 3: thêm mốc Tháp, trùm tuần và ví xu/bánh. Bản 1/2 vẫn đọc được; v2 cũ không được ghi
 ## đè bản v3 (nếu không sẽ xóa mất tiến trình Tháp).
-const VERSION := 3
+const VERSION := 4
 const MAIN := "save.json"
 const BACKUP := "save.bak.json"
 const TEMP := "save.tmp.json"
@@ -300,6 +300,13 @@ func _read(file_name: String) -> Dictionary:
 		# Các khóa này chưa tồn tại trong định dạng cũ. Không nhập dữ liệu ngoài schema.
 		for key: String in ["tower_cleared", "coins", "treats", "weekly_last_paid"]:
 			state.player.erase(key)
+	if version == 3 and state.get("player") is Dictionary and Player._int(state.player.get("claimed"), 0, GameData.stage_count(), 0) < 20:
+		state.player.erase("coins") # No pre-Tower source in v3.
+	if version < 4 and state.get("player") is Dictionary and state.player.get("days") is Array:
+		# Older clients only stored daily=true/false for the entire income.
+		for row: Variant in state.player.days:
+			if row is Dictionary:
+				row.erase("quest_split")
 	var clean := _sanitize(state)
 	if version == 1:
 		Player.new(clean.player).import_legacy(clean.cleared)

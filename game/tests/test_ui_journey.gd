@@ -179,8 +179,9 @@ func _journey() -> void:
 	_date = "2026-12-25"
 	_main.go("home")
 	await _frames()
-	await _press(_screen().chest_button, "Rương ngày hai")
-	await _press(_popup_button("Nhận"), "Nhận")
+	await _press(_screen().chest_button, "Quà ngày hai")
+	_check(_main.screen_name == "daily", "ngày hai mở cả rương lẫn nhiệm vụ")
+	await _press(_screen().chest_button, "Mở rương")
 	_check(_main.player.state.shards.get("vang", 0) == 16, "16 mảnh sau hai ngày")
 	_main.go("dog", {"dog": "vang"})
 	await _frames()

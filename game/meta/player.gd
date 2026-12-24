@@ -4,6 +4,7 @@ extends RefCounted
 ## Mỗi hành động trả {ok, reason}; thất bại thì không đổi gì.
 
 const Challenges := preload("res://meta/challenges.gd")
+const Daily := preload("res://meta/daily_quests.gd")
 const TEAM_SIZE := 5
 const CAP := 1_000_000_000
 const DAY_HISTORY := 60
@@ -36,6 +37,7 @@ const REASONS := {
 	"not_cleared": "Chưa qua màn này.",
 	"cap": "Hôm nay đã hết lượt nhận thưởng.",
 	"clock": "Giờ máy không hợp lệ.",
+	"quest_pending": "Chơi hết một trận ở bản đồ thường trước nhé.",
 }
 
 ## Người chơi vừa làm một việc (chỉ mã và số), cho nhật ký chơi thử.
@@ -93,8 +95,9 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 	# Tháp không thể mở trước màn 20; tiền và bánh không dùng làm phần thưởng chiến dịch.
 	if out.claimed >= Challenges.TOWER_GATE:
 		out.tower_cleared = _int(raw.get("tower_cleared"), 0, Challenges.FLOORS, 0)
-		out.coins = _int(raw.get("coins"), 0, CAP, 0)
 		out.treats = _int(raw.get("treats"), 0, CAP, 0)
+	if out.claimed >= 2: # Từ v4 nhiệm vụ ngày cũng cho xu, trước khi mở Tháp.
+		out.coins = _int(raw.get("coins"), 0, CAP, 0)
 	# Dành chỗ cho mốc trùm tuần trong v3, kể cả khi màn đó chưa có đường vào.
 	var week: Variant = raw.get("weekly_last_paid")
 	if out.claimed >= Challenges.WEEKLY_GATE and (week is int or week is float) \
@@ -145,10 +148,16 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 	if raw.get("days") is Array:
 		for entry: Variant in raw.days:
 			if entry is Dictionary and _is_day(entry.get("day")):
-				out.days.append({
-					"day": entry.day, "daily": entry.get("daily") == true,
-					"replays": _int(entry.get("replays"), 0, CAP, 0),
-				})
+				var record := {"day": entry.day, "daily": entry.get("daily") == true,
+						"replays": _int(entry.get("replays"), 0, CAP, 0)}
+				if entry.has("quest_split"):
+					var q: Variant = entry.quest_split
+					if q is Dictionary and Daily._valid(q) and q.day == entry.day:
+						record.quest_split = {"day": entry.day, "basis": int(q.basis),
+								"split": q.split, "chest": q.chest, "quest": q.quest, "finished": q.finished}
+					else:
+						record.daily = true # Malformed v4 receipt must not reopen a paid chest.
+				out.days.append(record)
 		out.days = out.days.slice(maxi(0, out.days.size() - DAY_HISTORY))
 	if raw.get("name") is String:
 		out.name = String(raw.name).strip_edges().left(NAME_LIMIT)
@@ -532,24 +541,54 @@ func refresh_day() -> Dictionary:
 	return record
 
 
-## Rương vắng nhà và nhiệm vụ ngày: đá, mảnh, cộng 3 lần thưởng màn cao nhất đã qua.
-func claim_daily() -> Dictionary:
-	var record := refresh_day()
+## The active day was accepted by refresh_day(). Its pre-v4 rule locks the day
+## of a rollback, then permits normal earnings on the next genuinely unused day.
+func _daily_for(record: Dictionary) -> Dictionary:
 	if record.is_empty():
+		return {}
+	return Daily.open_day(record.get("quest_split", {}), record.day, state.played, record.day, record.daily)
+
+
+func daily_status() -> Dictionary:
+	return _daily_for(refresh_day())
+
+
+## Only called from a campaign FightScreen after its native simulation ends.
+func note_daily_fight(started_day: String, battle: DogBattle) -> void:
+	var record := refresh_day()
+	var ledger := _daily_for(record)
+	if ledger.is_empty() or not ledger.split or ledger.finished:
+		return
+	var next := Daily.finish_battle(ledger, started_day, record.day, battle)
+	if next != ledger:
+		record.quest_split = next
+
+
+## Old public API retained. Only the v4 split changes: on day 2+ an unplayed
+## quest leaves one stage share unclaimed. There is never a fourth share.
+func claim_daily(kind: String = "chest", displayed_day: String = "") -> Dictionary:
+	var record := refresh_day()
+	var ledger := _daily_for(record)
+	if ledger.is_empty() or (displayed_day != "" and displayed_day != record.day):
 		return _no("clock")
-	if record.daily:
+	if kind not in ["chest", "quest"]:
+		return _no("unknown")
+	if ledger[kind] or (kind == "quest" and not ledger.split):
 		return _no("claimed")
-	var eco := GameData.economy()
-	var times: int = eco.daily.chest_stage_rewards
-	var reward := {
-		"rice": times * _stage_rice(maxi(1, state.claimed)),
-		"stone": int(eco.daily.stone) + times * int(eco.stage_reward.stone),
-		"shards": {},
-	}
-	record.daily = true
-	_add("rice", reward.rice)
-	_add("stone", reward.stone)
-	_give_shards(state.focus, eco.daily.shards, reward)
+	var got := Daily.claim(ledger, record.day, kind, state.claimed)
+	if not got.ok:
+		return _no("quest_pending")
+	var reward := {"rice": got.rice, "stone": got.stone, "shards": {}, "coins": got.coins}
+	record.quest_split = got.ledger
+	# Retain the legacy "entire day paid" bit, not "opened the chest". This
+	# also preserves refresh_day()'s fail-closed rollback on a partial ledger.
+	record.daily = got.ledger.chest and (not got.ledger.split or got.ledger.quest)
+	_add("rice", got.rice)
+	_add("stone", got.stone)
+	if got.coins > 0:
+		_add("coins", got.coins)
+	if got.shards > 0:
+		_give_shards(state.focus, got.shards, reward)
 	return _yes({"reward": reward})
 
 

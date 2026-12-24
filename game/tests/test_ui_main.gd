@@ -85,12 +85,7 @@ func _saving() -> void:
 	_wipe()
 	await _open()
 	_progress(3)
-	for what: int in [Node.NOTIFICATION_APPLICATION_PAUSED, Node.NOTIFICATION_WM_CLOSE_REQUEST]:
-		_main.player.state.rice += 7
-		var want: int = _main.player.state.rice
-		_check(_saved().player.rice != want, "chưa lưu trước thông báo %d" % what)
-		_main.notification(what)
-		_check(_saved().player.rice == want, "lưu khi nhận thông báo %d" % what)
+	_check_flush(Node.NOTIFICATION_APPLICATION_PAUSED)
 	# Đang đánh mà bị tạm dừng: trận dừng lại và vẫn lưu.
 	_main.open_stage(4)
 	await _frames()
@@ -98,6 +93,20 @@ func _saving() -> void:
 	_main.battle.start()
 	_main.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	_check(_main.battle.paused, "tạm dừng app thì dừng trận")
+	# The real close handler asks the entire SceneTree to quit after the audio
+	# drain. Assert the real disk write, then dispose this closing app *before*
+	# any awaited frame. Otherwise a busy runner exits the whole suite unmarked.
+	_check_flush(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	_main.free()
+	_main = null
+
+
+func _check_flush(what: int) -> void:
+	_main.player.state.rice += 7
+	var want: int = _main.player.state.rice
+	_check(_saved().player.rice != want, "chưa lưu trước thông báo %d" % what)
+	_main.notification(what)
+	_check(_saved().player.rice == want, "lưu khi nhận thông báo %d" % what)
 
 
 func _newer() -> void:
