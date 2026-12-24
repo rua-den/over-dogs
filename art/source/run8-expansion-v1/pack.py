@@ -10,13 +10,15 @@ from pack import bbox_art  # Vàng source alpha/component contract, NOT a body t
 def h(x):return hashlib.sha256(x).hexdigest()
 def emit(p,d):p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n')
 def mask48(f):return np.array(f.getchannel('A'))>0
-def main(folder):
+def main(folder, only=None):
  D=R/folder; C=json.loads((R/'catalog.json').read_text()); direction=C['direction_order']; assert folder in dict(C['new_art_queue']) and not folder in C['existing_ids']
  assert len(dict(C['new_art_queue']))==20 and not(set(dict(C['new_art_queue']))&set(C['existing_ids']))
+ selected=direction if only is None else [only]
+ assert all(d in direction for d in selected)
  (D/'atlas').mkdir(exist_ok=True)
- mini=Image.new('RGBA',(48*12,48*8)); seen=set();small=set(); cells={}
+ mini=Image.new('RGBA',(48*12,48*len(selected))); seen=set();small=set(); cells={}
  manifest={'id':folder,'scope':'Source candidate, not integrated','direction_order':direction,'timings_ms':[32,30,32,30,32,32,32,30,32,30,32,32], 'pivot':[64,116],'cell':[128,128],'atlas_rect_rule':'[128*i,0,128,128] i=0..11','origin':'Independent built-in ImageGen masters with exact prompts, identity from master E. Derived data: alpha cleanup, uniform scale per original sheet, pivot registration and nearest sampling only. No copied/mirrored/synthesized poses.','gear':'bare; no equipped layers fitted, no slot enabled','layers':['bare body'],'rights':'Source publication authorized for the project; commercial clearance not established','directions':{}}
- for row,d in enumerate(direction):
+ for row,d in enumerate(selected):
   path=D/'masters'/(d+'.png'); im=Image.open(path).convert('RGBA'); w,hh=im.size; crops=[]; boxes=[]
   # Some independently painted limbs cross a mathematical 1/4-width line
   # despite intact transparent space between neighbours. Find the real gutters;
@@ -47,8 +49,12 @@ def main(folder):
   pathout=D/'atlas'/f'{d}.png';strip.save(pathout,optimize=True)
   ds=[round(100*(a^b).sum()/(a|b).sum(),1) for a,b in zip(masks,masks[1:]+masks[:1])]
   manifest['directions'][d]={'master':f'masters/{d}.png','master_sha256':h(path.read_bytes()),'master_px':[w,hh],'uniform_scale':round(scale,8),'atlas_sha256':h(pathout.read_bytes()),'frames':frames,'cyclic_silhouette_delta48_pct':ds}
- assert len(seen)==96 and len(small)==96
- manifest['loop_ms']=sum(manifest['timings_ms']);manifest['technical_count']={'unique128':len(seen),'unique48':len(small),'headings':len(direction)}
- mini.save(D/'review48.png',optimize=True);emit(D/'manifest.json',manifest)
- print(folder, 'PASS 96 unique 128px + 96 unique 48px; all 96 off source-cell borders; real masters. Visual/gear acceptance separate.')
-if __name__=='__main__':main(sys.argv[1])
+ expected=12*len(selected)
+ assert len(seen)==expected and len(small)==expected
+ manifest['loop_ms']=sum(manifest['timings_ms']);manifest['technical_count']={'unique128':len(seen),'unique48':len(small),'headings':len(selected)}
+ if only:
+  manifest['scope']='INCOMPLETE single heading only. Does not count toward completed Run packs.'
+  manifest['direction_order']=selected
+ mini.save(D/('review48.png' if not only else only+'-only48.png'),optimize=True);emit(D/('manifest.json' if not only else only+'-only.json'),manifest)
+ print(folder, len(selected),'directions,',expected,'unique at 128 and 48px; intact original source. Visual/gear acceptance separate.')
+if __name__=='__main__':main(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else None)
