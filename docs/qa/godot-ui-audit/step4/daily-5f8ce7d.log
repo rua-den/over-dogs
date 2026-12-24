@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: Không ghi được bản lưu: Can't open file
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:656)
+         [1] _claim_daily_from_panel (res://ui/main.gd:344)
+         [2] <anonymous lambda> (res://ui/screens/daily.gd:42)
+         [3] press (/tmp/od660qc/daily-native.gd:27)
+         [4] run (/tmp/od660qc/daily-native.gd:77)
+         [5] press (/tmp/od660qc/daily-native.gd:29)
+         [6] settle (/tmp/od660qc/daily-native.gd:16)
+DAY_ROUTE oldv3 higher-progress actual → side battle excluded → chest1400 → campaign replay → quest700+10+1→ failed-save/retry/reload checks=32 fail=0
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

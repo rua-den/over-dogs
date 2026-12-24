@@ -25,9 +25,9 @@ const path=require('node:path'),{mkdirSync}=require('node:fs'),{pathToFileURL}=r
    assert.equal(drawn,inventory.fitted);
    await page.locator('#UX-001 summary').click();
    if(capture)await page.screenshot({path:path.join(capture,'audit-HTML-'+width+'.png')});
-   await page.locator('[data-audit-frame="D5"]').click();assert(!(await dlg.evaluate(n=>n.open)));
+   await page.locator('#UX-001 [data-audit-frame="D5"]').click();assert(!(await dlg.evaluate(n=>n.open)));
    assert.equal(await page.locator('#layers [aria-current=true]').getAttribute('data-go'),'D5');
-   await page.locator('#inspect [data-audit-issue]').click();
+   await page.locator('#inspect [data-audit-issue="UX-001"]').click();
    assert(await page.locator('#UX-001').evaluate(n=>n.open));
    await page.keyboard.press('Escape');assert(!(await dlg.evaluate(n=>n.open)));
    // Exercise issue permalinks, including shader-free first load, not just modal buttons.
@@ -39,6 +39,26 @@ const path=require('node:path'),{mkdirSync}=require('node:fs'),{pathToFileURL}=r
     assert(await dlg.evaluate(n=>n.open));assert(await page.locator('#'+id).evaluate(n=>n.open));
     await page.keyboard.press('Escape');
    }
+   // New native rows: direct links, status, responsive bounds, and bidirectional frame navigation.
+   const nativeCards=[['NATIVE-MAP-060','C1'],['NATIVE-BATTLE-060','C4'],['NATIVE-TOWER-030','E1'],
+      ['NATIVE-WEEKLY-001','E2'],['NATIVE-DAILY-001','B3'],['NATIVE-EPILOGUE-060','C5'],['NATIVE-GEAR-BAP','D5'],['NATIVE-LOCALE-001','G1'],['NATIVE-SHOP-001','F1']];
+   for(const [id,frame] of nativeCards){
+    await page.goto('about:blank'); await page.goto(file+'#'+id);
+    assert(await dlg.evaluate(n=>n.open));
+    assert(await page.locator('#'+id).evaluate(n=>n.open));
+    const horizontal=await dlg.evaluate(n=>n.scrollWidth<=n.clientWidth+2);
+    assert(horizontal,'dialog overflow '+id+' width '+width);
+    assert(await page.locator('#'+id+' .audit-chip').count()===1);
+    await page.locator('#'+id+' [data-audit-frame="'+frame+'"]').click();
+    assert(!(await dlg.evaluate(n=>n.open)));
+    assert.equal(await page.locator('#layers [aria-current=true]').getAttribute('data-go'),frame);
+    await page.locator('#inspect [data-audit-issue="'+id+'"]').click();
+    assert(await dlg.evaluate(n=>n.open));
+    assert(await page.locator('#'+id).evaluate(n=>n.open));
+    await page.keyboard.press('Escape');
+    assert(!(await dlg.evaluate(n=>n.open)));
+   }
+   console.log('PASS HTML native rows '+width+'x'+height+': 9 audit IDs, 9 bidirectional frame jumps, 9 modal bound/status checks; no screenshot claim.');
    assert.deepEqual(errors,[]);await page.close();
    console.log('PASS HTML '+width+'x'+height+': 52 frames, '+inventory.dogs*inventory.items+' cells, '+inventory.fitted+' actual fitted PNG links, frame D5, issue links and keyboard close.');
   }

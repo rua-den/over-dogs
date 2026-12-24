@@ -9,3 +9,9 @@
 .audit-content caption{text-align:left;color:#53645a;font-size:12px;margin:8px 0}.audit-content li{margin:4px 0}.audit-content img{image-rendering:pixelated;object-fit:contain}
 #auditDogHeading{display:flex;align-items:center;gap:10px;margin-top:6px}.audit-badge{color:#774b15}.audit-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.audit-pair label{min-width:0}.audit-pair img,.audit-pair input{display:block;max-width:100%}.audit-pair img[hidden]{display:none}
 @media(max-width:450px){.audit-content{padding:4px 10px 12px}#nativeAudit{width:98vw}.audit-content table{font-size:12px}.audit-content th,.audit-content td{padding:4px}}
+.audit-baseline,.audit-open {overflow-wrap:anywhere}
+.audit-baseline{border-left:3px solid #8b9f91;padding:8px 12px;background:#f0f4ed;border-radius:5px}
+.audit-chip{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700;border:1px solid}
+.audit-chip.integrated{color:#245641;background:#e4f0e7;border-color:#9ab5a2}
+.audit-chip.candidate{color:#78511c;background:#faf0d8;border-color:#d8bb78}
+.audit-open{color:#67471f;background:#fbf3e5;border-radius:5px;padding:8px}

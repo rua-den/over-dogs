@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id), dlg=$('nativeAudit'), data=NATIVE_AUDIT
 const create=(tag,txt)=>{const n=document.createElement(tag); if(txt!==undefined)n.textContent=txt; return n;};
 const link=(txt,path)=>{const a=create('a',txt);a.href=path;return a;};
 const add=(id,txt)=>$(id).append(document.createTextNode(txt));
-const issues=['UX-001','UX-002','UX-003','UX-004','UX-005','UX-BATTLE-018','ART-001'];
+const issues=[...dlg.querySelectorAll('details[id]')].map(d=>d.id);
 function openIssue(id){if(!issues.includes(id))return; if(!dlg.open)dlg.showModal();const issue=$(id);issue.open=true;issue.scrollIntoView({block:'start'});}
 $('inspect').addEventListener('click',e=>{const b=e.target.closest('[data-audit-issue]');if(b)openIssue(b.dataset.auditIssue);});
 $('openAudit').addEventListener('click',()=>dlg.showModal());
@@ -21,7 +21,7 @@ function draw(){const d=data.dogs.find(x=>x.id===$('auditDog').value), rows=$('a
  a.append(item.icon?link(item.icon.endsWith('.svg')?'SVG tạm':'Icon',item.icon):'Thiếu icon');
  if(d.layers[item.id])b.append(link('Mở PNG',d.layers[item.id]));else {b.textContent='Thiếu';b.className='audit-badge';}tr.append(a,b);rows.append(tr);});}
 $('auditDog').onchange=draw;draw();
-for(const [label,script] of [['Đặt tên / cho ăn / vào trận đầu','intro'],['Sân / bát cơm / mở rương','home'],['Bản đồ / hai chương','map'],['Danh sách đàn','dogs'],['Hồ sơ / lên cấp / bốn ô đồ','dog'],['Túi / mặc / cởi / thiếu tranh','bag'],['Xếp đội / chưa đủ cún','team'],['Đón cún / nhận thưởng','reward'],['Ảnh của đàn / lưu ảnh','photo'],['Cài đặt / xác nhận xóa','settings'],['Trận / sắp ô / đang đánh / kết quả','battle'],['Đo khung hình (debug)','bench']]){
+for(const [label,script] of [['Đặt tên / cho ăn / vào trận đầu','intro'],['Sân / bát cơm / mở rương','home'],['Bản đồ / sáu chương','map'],['Tháp đèn / chọn tầng','tower'],['Tháp / thưởng riêng','tower_reward'],['Danh sách đàn','dogs'],['Hồ sơ / lên cấp / bốn ô đồ','dog'],['Túi / mặc / cởi / thiếu tranh','bag'],['Xếp đội / chưa đủ cún','team'],['Đón cún / nhận thưởng','reward'],['Ảnh của đàn / lưu ảnh','photo'],['Cài đặt / xác nhận xóa','settings'],['Trận / sắp ô / đang đánh / kết quả','battle'],['Đo khung hình (debug)','bench']]){
  const path=['battle','bench'].includes(script)?'../../game/ui/'+script+'_screen.gd':'../../game/ui/screens/'+script+'.gd';
  const li=create('li');li.append(link(label,path),' · chưa duyệt PNG');$('auditStates').append(li);}
 const run=data.run8;$('artRun8').append(run?link('Vàng Run 8 hướng',run):'Vàng Run 8 hướng: chờ gói art');
