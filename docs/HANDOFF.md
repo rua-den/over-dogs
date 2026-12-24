@@ -15,16 +15,16 @@
 
 ## Mẫu Liên vùng Việt Nam · Z-N
 
-- Chương 9 mở sau thắng 66; 67 Đèo mây dạy luật gió: Bọ Kèn Gió báo trước hàng3 hướng phải, lượt kế mới đẩy ngang từng cún còn đứng trong hàng nếu ô đích trống từ đầu. Không đẩy chuỗi, ra ngoài bàn hay đuổi mục tiêu rời hàng. Cua San Hô giáp vỏ, tranh/nền dùng tạm nguồn cũ.
-- Màn 67 lần đầu 1.440 cơm+10 đá, replay432+3 còn quota, v5 giữ save/backup; build 66 từ chối tiến trình mới. [Biên bản](qa/post60/zn/README.md), [kế hoạch](qa/post60/zn/PLAN.md), [save kiếm thật](qa/post60/zn/earned/README.md).
+- Chương 9 mở sau thắng 66; 67 Đèo mây dạy luật gió: Bọ Kèn Gió báo trước hàng3 hướng phải, lượt kế mới đẩy ngang từng cún còn đứng trong hàng nếu ô đích trống từ đầu. Không đẩy chuỗi, ra ngoài bàn hay đuổi mục tiêu rời hàng. Cua San Hô giáp vỏ; 68 Đầm phá giữ hai cọc 20 giây với gió luân phiên hàng2 phải/hàng3 trái; 69 Hải đăng Cá Đuối Mùa Gió đánh và đẩy ở hàng3 phải/hàng4 trái đã báo trước. Tranh/nền dùng tạm nguồn cũ.
+- 67–69 lần đầu 1.440/1.460/1.480 cơm+10 đá, replay432/438/444+3 còn quota, v5 giữ save/backup; build66/67 từ chối tiến trình mới. [Biên bản](qa/post60/zn/README.md), [kế hoạch](qa/post60/zn/PLAN.md), [save kiếm thật](qa/post60/zn/earned/README.md).
 
 ## Đã có
 
-- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 67 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
+- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 69 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu v5 cho tiến trình thắng 61, đọc v1/v2/v3/v4, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 64 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
+- 66 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 
@@ -65,4 +65,4 @@
 2. Đo lại độ mượt khi màn hình mở khóa.
 3. Tìm loại tài khoản và ngày tạo tranh để điền sổ quyền.
 4. Chạy Cổng A với 10–15 người theo phiếu.
-5. Mẫu Đồng nước 61–63 là gói chức năng của vùng sau 60. Đô thị 64–66 hoàn tất gói kỹ thuật; mẫu Z-N (đèo mây/đầm phá/hải đăng) chỉ mở theo từng slice đã thử, không nhảy thẳng tới vũ trụ; không tự tuyên bố các vùng quốc gia/thế giới/vũ trụ đã chơi được. Tách việc cân nhịp 25 ngày và đánh giá người chơi thật khỏi mở rộng kỹ thuật.
+5. Mẫu Đồng nước 61–63 là gói chức năng của vùng sau 60. Đô thị 64–66 hoàn tất gói kỹ thuật; Z-N 67–69 hoàn tất kỹ thuật; kế tiếp Z-W Mạng tiếp sức thế giới (cảng trung chuyển/trạm băng/đài tín hiệu), chỉ mở theo từng slice đã thử, không nhảy thẳng tới vũ trụ; không tự tuyên bố các vùng quốc gia/thế giới/vũ trụ đã chơi được. Tách việc cân nhịp 25 ngày và đánh giá người chơi thật khỏi mở rộng kỹ thuật.

@@ -49,7 +49,7 @@ func audit_wind(lang:String, win:bool) -> void:
 	visible_geometry(b._text_label,app._host,"C3 wind rule tip")
 	ck(("Wind" in b._text_label.text or "wind" in b._text_label.text) if lang=="en" else "Gió" in b._text_label.text,"C3 actual localized setup tip")
 	ck(board.sim.stage.gust_pattern==[{"row":3,"direction":1}],"C3 exact row + direction")
-	var fit_r:=clampf(cell*.11,4.,8.)
+	var fit_r:=clampf(cell*.11,4.,8.) if GameData.stage_count()==67 else maxf(2.5,minf(cell*.09,(cell*.5-24.)/1.2))
 	var left:=.5*cell-1.2*fit_r
 	var right:=.5*cell+1.2*fit_r
 	var y1:=.18*cell-fit_r;var y2:=.18*cell+fit_r

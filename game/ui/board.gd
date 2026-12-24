@@ -12,7 +12,7 @@ const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
 const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc", 8: "san-phoi", 9: "ground-dau-lang"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
-const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc"}
+const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc", 68: "ground-ben-nuoc", 69: "ground-ben-nuoc"}
 const COLS := 5
 const ROWS := 6
 const PLAYER_FIRST_CELL := 15
@@ -528,7 +528,7 @@ func _draw_terrain_marks() -> void:
 		var dir := int(pattern[index].direction)
 		for cell: int in LateTerrain.gust_cells(sim.stage,index):
 			var at := cell_position(cell) + Vector2(.50,.18) * cell_px
-			var r := clampf(cell_px * .11,4.0,8.0)
+			var r := maxf(2.5, minf(cell_px*.09, (cell_px*.5-24.0)/1.2))
 			_terrain_marks.draw_rect(Rect2(at - Vector2(r*1.2,r), Vector2(r*2.4,r*2)), Color("#233346"))
 			_terrain_marks.draw_line(at-Vector2(r*.8,0),at+Vector2(r*.8,0),Color("#d8efff"),2.0,true)
 			var head := at+Vector2(r*.8*dir,0)

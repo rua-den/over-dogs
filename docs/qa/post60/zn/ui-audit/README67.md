@@ -24,3 +24,7 @@ Reproduce exact candidate after clean import with separate XDG:
 godot --headless --path game --import
 godot --headless --path game --script /absolute/qa-checkout/docs/qa/post60/zn/ui-audit/probe67.gd
 ```
+
+## Same mechanics regression on 69-stage candidate
+
+Exact e83110c5d0e5ad3f66d6ddc199ef872ee4014d2c, tree e71e3119429ef6206a9fc97dd25bca341e2210c9: [retake](native67-final69.log), SHA256 4c588831477f1643286c22d2dde4e78260998f6907c5cf65ee502ac7af78fbaf. **666/666 PASS**, 66 observations, all six sizes/language combinations, actual warning tick11 → shown release tick21, win96/loss67 with exact reward and loss route. Updated probe only to inspect the actual narrower capped arrow formula in full Z-N candidate; original probe/log preserved by Git. No Stage67 recurrence of map-CTA clipping found on this exact candidate (stage68/69 issue separate).

@@ -381,6 +381,14 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 		var wave := sin(PI * k)
 		var dir: Vector2 = _act.dir
 		match _act.style:
+			"gust_charge":
+				# Temporary reused art still has a distinctive mechanical tell:
+				# beetle inflates, boss leans toward the already marked direction.
+				if unit.pattern == "boss":
+					turn = dir.x * .18 * wave
+					stretch = Vector2(1.0+.08*wave,1.0-.04*wave)
+				else:
+					stretch = Vector2(1.0+.12*wave,1.0+.17*wave)
 			"shove":
 				# Đỡ đòn: rụt ngắn rồi ủi cả người.
 				var p := _strike(k, 0.10, 0.30)

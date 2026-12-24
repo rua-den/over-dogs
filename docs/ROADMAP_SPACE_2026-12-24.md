@@ -43,11 +43,11 @@ Mỗi gói: lưu fixture cũ trước khi mở; dùng map → xếp đội → t
 | Nhiệm vụ ngày | Bộ đếm theo ngày của game; không nhận lại khi reload/lùi giờ. Cùng rương vắng nhà, mục tiêu theo thiết kế là 3 lần thưởng màn hiện tại, không trả đủ hai lần. Chốt phân bổ trước khi đổi nguồn thu, tách số liệu mô phỏng khỏi giữ người thật. |
 | Tiếng Anh | Giữ tiếng Việt, fallback và ID lưu; dịch nhãn của luồng đã chơi được. Kiểm mở game → map → trận → kết quả, chuyển ngôn ngữ và reload, chữ không tràn. |
 
-**Tình trạng kỹ thuật 24/12:** 60 màn native và mode Tháp 30 tầng, tuần, ngày, đổi quà, vệt sáng cuối và Việt/Anh tuyến chính đã có trong bản kiểm cuối. [Biên bản](HANDOFF.md) phân biệt phần code PASS với human/rights/FPS chưa đo. **Cập nhật:** Đồng nước có mẫu native 61 Bến phà, 62 Ruộng nổi, 63 Kênh sau bão; [biên bản stage61](qa/post60/stage61/README.md), [biên bản 61–63](qa/post60/zr/README.md). Mẫu Z-U 64 Chợ sớm, 65 Ga trên cao, 66 Trạm bơm đã có native, [biên bản](qa/post60/zu/README.md); đã có mẫu Z-N 67 Đèo mây, [biên bản](qa/post60/zn/README.md). Chưa có 68–69 hay vùng vũ trụ.
+**Tình trạng kỹ thuật 24/12:** 60 màn native và mode Tháp 30 tầng, tuần, ngày, đổi quà, vệt sáng cuối và Việt/Anh tuyến chính đã có trong bản kiểm cuối. [Biên bản](HANDOFF.md) phân biệt phần code PASS với human/rights/FPS chưa đo. **Cập nhật:** Đồng nước có mẫu native 61 Bến phà, 62 Ruộng nổi, 63 Kênh sau bão; [biên bản stage61](qa/post60/stage61/README.md), [biên bản 61–63](qa/post60/zr/README.md). Mẫu Z-U 64 Chợ sớm, 65 Ga trên cao, 66 Trạm bơm đã có native, [biên bản](qa/post60/zu/README.md); mẫu Z-N 67 Đèo mây, 68 Đầm phá, 69 Hải đăng đã có native, [biên bản](qa/post60/zn/README.md). Chưa có 70 hay vùng vũ trụ.
 
 ## Bản đồ dài hạn sau 60: mỗi vùng dạy một điều
 
-Mã vùng Z-R/Z-U… dùng cho thảo luận và thử tranh, **không phải ID save**. 61–63 là mẫu native Z-R; 64–66 là mẫu native Z-U; 67 là mẫu đầu Z-N; các vùng khác trong bảng chưa có cho đến khi biên bản tích hợp ghi rõ. Mỗi tuyến minh họa gồm hai địa điểm thường và một điểm trùm. Chỉ chốt số màn, quà và giá trị chỉ số sau màn mẫu. Mục tiêu trận vẫn là hạ hết, giữ cọc hoặc sống sót; vị trí đội được chọn *trước* trận tự động.
+Mã vùng Z-R/Z-U… dùng cho thảo luận và thử tranh, **không phải ID save**. 61–63 là mẫu native Z-R; 64–66 là mẫu native Z-U; 67–69 là mẫu native Z-N; các vùng khác trong bảng chưa có cho đến khi biên bản tích hợp ghi rõ. Mỗi tuyến minh họa gồm hai địa điểm thường và một điểm trùm. Chỉ chốt số màn, quà và giá trị chỉ số sau màn mẫu. Mục tiêu trận vẫn là hạ hết, giữ cọc hoặc sống sót; vị trí đội được chọn *trước* trận tự động.
 
 | Mã review · tuyến đề xuất | Quái thường: hình dáng / hành vi | Trùm: tín hiệu → cách xếp đội | Điều kiện mở & cảnh cần vẽ |
 |---|---|---|---|

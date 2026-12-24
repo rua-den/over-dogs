@@ -6,6 +6,7 @@ const Sfx := preload("res://ui/battle_fx/sfx.gd")
 const SOURCE := "user://qa_earned60/save.json"
 const SOURCE63 := "user://qa_earned63/save.json"
 const SOURCE66 := "user://qa_earned66/save.json"
+const SOURCE69 := "user://qa_earned69/save.json"
 const LAYOUTS := [[22,16,18,25,29], [20,16,18,26,28], [16,18,15,25,29]]
 const ALTERNATE_LAYOUTS := [[17,16,18,22,27],[15,19,17,25,29],[18,16,20,28,26],[22,20,24,27,17],[15,17,19,25,29],[24,20,22,25,29],[25,26,27,28,29]]
 const EDGE_LAYOUTS := [[15,17,19,26,28],[15,17,19,20,24],[19,17,15,29,25]]
@@ -101,6 +102,9 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 	var before: Dictionary = app.player.state.duplicate(true)
 	var model := DogBattle.create(b.stage, b.formation, b.squad, b.foe_pm)
 	if not must(model != null, "create parity simulation"): return {}
+	var starting_cells := {}
+	for unit: DogUnit in model.units:
+		starting_cells[unit.id] = unit.cell
 	var golden := model.run()
 	var lamp_comparison := {}
 	var gust_comparison := {}
@@ -139,6 +143,7 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 	var special: Dictionary = {}
 	var gust_releases: Array = []
 	var pending_gust: Dictionary = {}
+	var occupied: Dictionary = starting_cells.duplicate(true)
 	for e: Dictionary in b.sim.events:
 		for fx: Dictionary in e.effects:
 			if fx.get("source") == "current": pushes += 1
@@ -153,15 +158,24 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 			if not must(pending_gust.has(e.actor) and pending_gust[e.actor].index==effect.from and pending_gust[e.actor].tick<e.tick and effect.to==-1,"gust releases previously signaled row"): return {}
 			var pattern: Dictionary = b.stage.gust_pattern[int(effect.from)]
 			var moved: Array = []
+			var hit: Array = []
 			for fx: Dictionary in e.effects:
 				if n in [67,68] and not must(fx.kind not in ["damage","faint"],"regular gust does not inflict direct damage"): return {}
+				if fx.kind=="damage" and int(fx.amount)>0:
+					if not must(occupied.has(fx.unit) and floori(float(occupied[fx.unit])/5)==int(pattern.row),"gust strike damage only on warned row"): return {}
+					hit.append([fx.unit,occupied[fx.unit],fx.amount])
 				if fx.get("source")=="gust":
+					if not must(occupied.has(fx.unit) and occupied[fx.unit]==fx.from and not occupied.values().has(fx.to),"gust snapshot destination originally unoccupied"): return {}
 					if not must(floori(float(fx.from)/5)==int(pattern.row) and floori(float(fx.to)/5)==int(pattern.row) and fx.to-fx.from==pattern.direction,"gust moves exactly one cell in warned direction"): return {}
 					moved.append([fx.unit,fx.from,fx.to])
-			gust_releases.append({"warn_tick":pending_gust[e.actor].tick,"release_tick":e.tick,"row":pattern.row,"direction":pattern.direction,"moves":moved})
+			gust_releases.append({"warn_tick":pending_gust[e.actor].tick,"release_tick":e.tick,"row":pattern.row,"direction":pattern.direction,"moves":moved,"hits":hit})
 			pending_gust.erase(e.actor)
 		if "warn" in String(e.kind) or "cable" in String(e.kind) or "gust" in String(e.kind):
 			special[e.kind] = special.get(e.kind,0)+1
+		# Reconstruct pre-action occupancy for the next warning/release proof.
+		for fx: Dictionary in e.effects:
+			if fx.kind in ["move","push"]: occupied[fx.unit] = fx.to
+			if fx.kind=="faint": occupied.erase(fx.unit)
 	var result := b.sim.result()
 	var won: bool = result.outcome == "won"
 	var p: Dictionary = app.player.state
@@ -197,6 +211,7 @@ func _run() -> void:
 	var last_stage := 61
 	var keep63 := false
 	var keep66 := false
+	var keep69 := false
 	var check_replay_stage := 0
 	var all_zn_layouts := false
 	var try_alternates := false
@@ -208,6 +223,7 @@ func _run() -> void:
 		if arg == "--from63": first_stage = 64; last_stage = maxi(last_stage,64)
 		if arg == "--from66": first_stage = 67; last_stage = maxi(last_stage,67)
 		if arg == "--keep-earned66": keep66 = true
+		if arg == "--keep-earned69": keep69 = true
 		if arg == "--keep-earned63": keep63 = true
 		if arg == "--check-replay64": check_replay_stage = 64
 		if arg == "--check-replay67": check_replay_stage = 67
@@ -269,6 +285,9 @@ func _run() -> void:
 		if not failed and keep66:
 			if must(last_stage==66, "keep66 only for exact stage66") and must(not FileAccess.file_exists(SOURCE66), "refuse overwrite earned fixture") and must(DirAccess.make_dir_recursive_absolute(SOURCE66.get_base_dir())==OK, "fixture output directory") and must(DirAccess.copy_absolute(source,SOURCE66)==OK, "freeze actual stage66 win"):
 				print("EARNED_FIXTURE claimed=66 sha256=",FileAccess.get_sha256(SOURCE66))
+		if not failed and keep69:
+			if must(last_stage==69, "keep69 only for exact stage69") and must(not FileAccess.file_exists(SOURCE69), "refuse overwrite earned fixture") and must(DirAccess.make_dir_recursive_absolute(SOURCE69.get_base_dir())==OK, "fixture output directory") and must(DirAccess.copy_absolute(source,SOURCE69)==OK, "freeze actual stage69 win"):
+				print("EARNED_FIXTURE claimed=69 sha256=",FileAccess.get_sha256(SOURCE69))
 	if is_instance_valid(app): app.free()
 	Sfx.volume=old_volume
 	for dir: String in owned_dirs:

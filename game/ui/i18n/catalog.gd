@@ -39,6 +39,9 @@ const EN := {
 	"Vỏ san hô cản đòn thường. Chiêu đánh đủ.": "The coral shell reduces basic attacks. Skills deal full damage.",
 	"Phồng bụng báo trước hàng và hướng gió. Đẩy mỗi cún một ô trống ở lượt kế.": "Puffs up to warn of the wind row and direction. Pushes each pup one empty tile on its next turn.",
 	"Nghiêng cánh báo hàng và hướng gió. Lượt kế đánh rồi đẩy cún còn đứng trong hàng đó.": "Tilts its fins to warn of the wind row and direction. On its next turn, it strikes and pushes pups still in that row.",
+
+	"Dàn đội giữ hai cọc. Gió đổi giữa hàng cọc và hàng ngay sau, xem mũi tên trước mỗi đợt.": "Split up to hold two posts. Wind alternates between their row and the row behind; watch arrows.",
+	"Dàn cún theo nhiều hàng, giữ cún sủa ở hàng sau. Tránh dồn đội vào hai hàng gió; theo dấu mũi tên.": "Spread out by row; keep barking pups back. Don't crowd the two wind rows; watch arrows.",
 	"Chợ sớm": "Early market",
 	"Ga trên cao": "Elevated station",
 	"Trạm bơm": "Pump station",

@@ -7,8 +7,8 @@
 | Màn · mục tiêu | Hành vi đã thống nhất với Dev1 · người chơi cần làm gì | Thưởng lần đầu |
 |---|---|---|
 | 67 Đèo mây · eliminate | Bọ Kèn Gió báo hàng 3 hướng phải (east), lượt **chính nó** kế tiếp mới thổi đẩy ngang một ô. Cua San Hô có vỏ theo kháng/chiêu hiện hữu, chắn nhưng còn đường sườn. Dạy đọc mũi tên, bảo vệ cún đánh xa. | 1.440 cơm +10 đá |
-| 68 Đầm phá · hold | Dùng cùng gió, giữ 2/3 cọc đủ 20 giây. Mẫu luân phiên hàng3 phải / hàng4 trái (row index 0–5), không thêm luật riêng; xem cọc, vùng báo và ô trống trước khi xếp. | 1.460 cơm +10 đá |
-| 69 Hải đăng · trùm Cá Đuối Mùa Gió | Cùng mẫu hai hàng/hướng luân phiên có giới hạn, boss gây damage cho quân địch sống thực tại hàng báo rồi đẩy ngang cho quân sống hợp lệ. Không đổi vùng báo sau target đi; tách tuyến cún giữ kèo và áp sát, không dồn cùng hàng. Đích mẫu, chưa mở 70. | 1.480 cơm +10 đá |
+| 68 Đầm phá · hold | Dùng cùng gió, giữ 2/3 cọc đủ 20 giây. Mẫu luân phiên hàng2 phải / hàng3 trái (row index 0–5), không thêm luật riêng; xem cọc, vùng báo và ô trống trước khi xếp. | 1.460 cơm +10 đá |
+| 69 Hải đăng · trùm Cá Đuối Mùa Gió | Mẫu luân phiên hàng3 phải / hàng4 trái có giới hạn, boss gây damage cho quân địch sống thực tại hàng báo rồi đẩy ngang cho quân sống hợp lệ. Không đổi vùng báo sau target đi; tách tuyến cún giữ kèo và áp sát, không dồn cùng hàng. Đích mẫu, chưa mở 70. | 1.480 cơm +10 đá |
 
 Hợp đồng dữ liệu chapter9 Liên vùng Việt Nam: gust_actor ID, gust_pattern mảng {row:int 0–5,direction:int ±1}. gust_index -1→pattern-index (gust_warn) → -1 (gust_release), push source gust. Chỉ gust lúc lượt actor báo kế tiếp; 67/68 chỉ push không damage; 69 damage boss chỉ quân đối địch sống trong hàng báo, không ép mục tiêu vào vùng. Push dùng snapshot chiếm chỗ **trước đợt**, chỉ ô kề ngang trống ngay trong snapshot, không blocker, trong bàn 5×6; không chain/đổi hướng/retarget, không wrap, không đẩy kép. Bị chặn/đứng mép theo hướng gió thì đứng nguyên; quân rời hàng không bị tác động; quân mới vào hàng chịu đúng luật; hàng trống = miss. Không phát event sau terminal/gục actor. Setup: “Gió: mũi tên báo hàng và hướng đẩy trước một lượt của quái.”
 
@@ -24,6 +24,7 @@ Reuse nguyên byte, không gen; không gọi là mỹ thuật Z-N hoàn chỉnh.
 | Nền 68/69 | game/assets/bg/ground-ben-nuoc.webp | prototypes/p0a5-04/art/generated-yard/ben-nuoc.webp · 27f368c9fb109a60ef18f928cb87029aefd7f3c2a0ea3a5815676fa96469b319 |
 | Cua San Hô | game/assets/sprites/kiln-crab_idle.png | prototypes/p0a5-04/art/battle-idle-v1/kiln-crab.png · bba71a4106d2d332dc93e62aa05e8a48017874fe3545722aff05ae7b6766f9ba |
 | Bọ Kèn Gió | game/assets/sprites/beetle_idle.png | prototypes/p0a5-04/art/battle-idle-v1/beetle.png · 59946f317f16df6ab3dfcbac4cb1a22b19ffba663d53dd33c8da50e9c05d03e6 |
+| Cò Sương (kế thừa Z-R) | game/assets/sprites/crow_idle.png | prototypes/p0a5-04/art/battle-idle-v1/crow.png · 4636907a38a0dfc92f2a50e3a9a933c0ea904a648695aa407fd338eaa778aa85 |
 | Cá Đuối Mùa Gió | game/assets/sprites/coc-tia_idle.png | [Cóc Tía v01](../../../../art/source/coc-tia-v01/README.md) · 445ebf93b87754be5e30df7fb70f82acf45f727bb4fb91a7af10d92a1145cc6e |
 
 [SOURCES](../../../../game/assets/SOURCES.md) và [RIGHTS_LEDGER](../../../RIGHTS_LEDGER.md) giữ nguồn quyền; update alias/temporary theo byte thực sau tích hợp. Không đổi public web, không art/audio mới. Sau này thay alias bằng pack art có nguồn/master/PNG alpha/metadata và duyệt; không giữ phát triển gameplay vì quota.

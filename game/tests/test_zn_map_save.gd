@@ -179,8 +179,8 @@ func check_unlocked_regions() -> void:
 			ck(regional != null and not regional.disabled and regional.text == ("Liên vùng Việt Nam" if code == "vi" else "Vietnam regions")
 				and regional.size.y >= 44 and map.selected == 67 and expected in map.route_status.text
 				and (("Nền tạm" if code == "vi" else "Temporary art") in map.route_status.text), "%s %s chapter9 count and temp art truthful" % [code, dims])
-			ck(map.stage_buttons.size() == nodes.size() and map.stage_buttons[67].size.y >= 44 and map.fight_button.size.y >= 44,
-				"%s %s complete actual buttons and touch heights" % [code, dims])
+			ck(map.stage_buttons.size() == nodes.size() and map.stage_buttons[67].size.is_equal_approx(Vector2(58, 58)) and map.fight_button.size.y >= 44,
+				"%s %s complete actual buttons, ordinary 67 marker and touch heights" % [code, dims])
 			var map_rect: Rect2 = map.get_global_rect().grow(1.0)
 			var tab_rect: Rect2 = regional.get_global_rect()
 			ck(map.chapter_scroll != null and map.chapter_scroll.get_global_rect().grow(1.0).encloses(tab_rect)
@@ -272,8 +272,16 @@ func route_later(n: int, path: String) -> bool:
 	var translated: String = "Lagoon" if n == 68 else "Lighthouse"
 	for code: String in ["vi", "en"]:
 		OdLocale.change(code)
-		app.go("map")
-		await frames()
+		for dims: Vector2i in [Vector2i(320, 568), Vector2i(390, 844), Vector2i(1280, 720)]:
+			root.size = dims
+			app.go("map")
+			await frames()
+			var page: Control = app.screen
+			var host: Rect2 = app._host.get_global_rect()
+			var cta: Rect2 = page.fight_button.get_global_rect()
+			ck(host.grow(1.0).encloses(cta) and cta.size.y >= 44.0,
+				"native stage%d %s %s full fight CTA within host (cta=%s host=%s)" % [n, code, dims, cta, host])
+			print("MAP CTA stage=", n, " locale=", code, " viewport=", dims, " cta=", cta, " host=", host)
 		var map: Control = app.screen
 		var labels := screen_text(map)
 		var expected := title if code == "vi" else translated
@@ -306,6 +314,10 @@ func route_later(n: int, path: String) -> bool:
 	await frames()
 	ck(replay.ok and replay.reward.stone == 3 and replay.reward.rice == (100 + 20 * n) * 3 / 10
 		and "%d rice + 3 stones" % replay.reward.rice in screen_text(app.screen), "stage%d EN exact replay preview" % n)
+	OdLocale.change("vi")
+	app.go("map", {"stage": n})
+	await frames()
+	ck("%d cơm + 3 đá" % replay.reward.rice in screen_text(app.screen), "stage%d VI exact replay preview" % n)
 	OdLocale.change(initial)
 	return true
 

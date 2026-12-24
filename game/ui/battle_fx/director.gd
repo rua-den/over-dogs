@@ -93,6 +93,8 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 				token.shown_gust_index = int(effect.to)
 				board.refresh_gust_markers()
 				if token.shown_gust_index >= 0:
+					var direction := int(board.sim.stage.gust_pattern[token.shown_gust_index].direction)
+					token.act("gust_charge",length,Vector2(direction,0))
 					board.spawn("warn",start,start,length)
 					sound = "windup"
 				else:

@@ -1,0 +1,444 @@
+Exact independent native QA stages67–69 — e83110c5d0e5ad3f66d6ddc199ef872ee4014d2c/treee71e3119429ef6206a9fc97dd25bca341e2210c9
+Godot Linux 4.8 headless; 17/17 run groups, 548 native UI assertions, 33 actual native battle UI runs. Synthetic QA saves genuinely earned through native combat; not human Gate A, CI, physical device or FPS validation.
+
+=== finale831-daily.log ===
+MAP 9/67 preview=Thưởng: 1.440 cơm, 10 đá action=Đánh màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+NEW_DAY PREVIEW Quà hôm nay | Cơm 13.836 · Đá 102 | Rương vắng nhà | 2.600 cơm · 60 đá · 8 mảnh Mực | Dẫn đàn ra trận | Chơi hết 1 trận ở bản đồ thường. Thắng hoặc thua đều tính. | 1.300 cơm · 10 đá · 1 xu | 
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 10 lượt) action=Đánh lại màn 67
+DAYCAP from=[67, 13836, 102] to=[67, 18168, 175] ledger={ "day": "2026-12-26", "basis": 60, "split": true, "chest": true, "quest": true, "finished": true }
+ZN_QC checks=35 actual battles=2 fail=0
+
+=== finale831-earned67.log ===
+MAP 9/68 preview=Thưởng: 1.460 cơm, 10 đá action=Đánh màn 68
+PLAY stage=68 speed=4 form=[20, 25, 23, 19, 27] ticks=157 hash=ed81b0b6219eb5ea45049c91397f0d3ce00132774762c12d5a8202c22a03029e reward={ "stage": 68, "first": true, "reward": { "rice": 1460, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/69 preview=Thưởng: 1.480 cơm, 10 đá action=Đánh màn 69
+PLAY stage=69 speed=4 form=[25, 20, 21, 24, 23] ticks=115 hash=84c019b7b7d0e4717e76065379f4aab937268cc3b6fcfc643546adfdd95e68ac reward={  } checked=lost
+RETRY_WIN stage=69 form=[15, 17, 19, 25, 29] ticks=196 reward={ "stage": 69, "first": true, "reward": { "rice": 1480, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" }
+ZN_QC checks=43 actual battles=4 fail=0
+
+=== finale831-four.log ===
+MAP 9/67 preview=Thưởng: 1.440 cơm, 10 đá action=Đánh màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 6 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/68 preview=Thưởng: 1.460 cơm, 10 đá action=Đánh màn 68
+PLAY stage=68 speed=4 form=[20, 25, 23, 19, 27] ticks=157 hash=ed81b0b6219eb5ea45049c91397f0d3ce00132774762c12d5a8202c22a03029e reward={ "stage": 68, "first": true, "reward": { "rice": 1460, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/69 preview=Thưởng: 1.480 cơm, 10 đá action=Đánh màn 69
+PLAY stage=69 speed=4 form=[20, 25, 23, 19, 27] ticks=217 hash=c95937bdcc02798de029f2b4feb5b792bfeb5d03d0b891f5d807d84f70d30e0d reward={ "stage": 69, "first": true, "reward": { "rice": 1480, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+ZN_QC checks=58 actual battles=4 fail=0
+
+=== finale831-loss.log ===
+MAP 9/67 preview=Thưởng: 1.440 cơm, 10 đá action=Đánh màn 67
+PLAY stage=67 speed=4 form=[22, 28, 17, 18, 23] ticks=145 hash=7905c9be1ef681b3cec4c65d15e818df476710dcd23763182f8f6191acd03570 reward={  } checked=lost
+RETRY_WIN stage=67 form=[25, 20, 21, 24, 23] ticks=109 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" }
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 6 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=4 form=[25, 20, 21, 24, 23] ticks=109 hash=7783d35ae6b5ff780b0c42ee8e1fc09bb4e452c849660c40e29ba666cda4d2af reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+ZN_QC checks=39 actual battles=4 fail=0
+
+=== finale831-map69.log ===
+MAP69 vi (320, 568) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=6 face=true words=["Trùm 69"]
+MAP69 vi (390, 844) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=6 face=true words=["Trùm 69"]
+MAP69 vi (1280, 720) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.00002, 96.0) locked=true shown=(58.0, 58.0) title_chars=6 face=true words=["Trùm 69"]
+MAP69 en (320, 568) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=3 face=true words=["Boss 69"]
+MAP69 en (390, 844) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=3 face=true words=["Boss 69"]
+MAP69 en (1280, 720) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.00002, 96.0) locked=true shown=(58.0, 58.0) title_chars=3 face=true words=["Boss 69"]
+MAP69 checks=36 fail=0
+
+=== finale831-matrix.log ===
+NATIVE_MATRIX vi (320, 568) current=67 hit=(58.0, 58.0) reward=Thưởng: 1.440 cơm, 10 đá text=Bản đồ | Cơm 12.396 · Đá 92 | Chương 9 · Đã qua 0/3 màn · Nền tạm | Trùm 69 | Màn 67 · Đèo mây | Đuổi hết quái. Bọ Kèn Gió báo hàng sẽ thổi sang phải. Chừa ô trống hoặc dàn cún sang hàng khác. | ×2 | ×1 | ×1 | Thưởng: 1.440 cơm, 10 đá | 
+NATIVE_MATRIX vi (390, 844) current=67 hit=(58.0, 58.0) reward=Thưởng: 1.440 cơm, 10 đá text=Bản đồ | Cơm 12.396 · Đá 92 | Chương 9 · Đã qua 0/3 màn · Nền tạm | Trùm 69 | Màn 67 · Đèo mây | Đuổi hết quái. Bọ Kèn Gió báo hàng sẽ thổi sang phải. Chừa ô trống hoặc dàn cún sang hàng khác. | ×2 | ×1 | ×1 | Thưởng: 1.440 cơm, 10 đá | 
+NATIVE_MATRIX vi (1280, 720) current=67 hit=(58.0, 58.0) reward=Thưởng: 1.440 cơm, 10 đá text=Bản đồ | Cơm 12.396 · Đá 92 | Chương 9 · Đã qua 0/3 màn · Nền tạm | Trùm 69 | Màn 67 · Đèo mây | Đuổi hết quái. Bọ Kèn Gió báo hàng sẽ thổi sang phải. Chừa ô trống hoặc dàn cún sang hàng khác. | ×2 | ×1 | ×1 | Thưởng: 1.440 cơm, 10 đá | 
+NATIVE_MATRIX en (320, 568) current=67 hit=(58.0, 58.0) reward=Reward: 1.440 rice, 10 stones text=Bản đồ | Rice 12.396 · Stones 92 | Chapter 9 · 0/3 cleared · Temporary art | Boss 69 | Stage 67 · Cloud Pass | Defeat all monsters. The Gust beetle warns which row will be pushed right. Leave an empty tile or spread pups across other rows. | ×2 | ×1 | ×1 | Reward: 1.440 rice, 10 stones | 
+NATIVE_MATRIX en (390, 844) current=67 hit=(58.0, 58.0) reward=Reward: 1.440 rice, 10 stones text=Bản đồ | Rice 12.396 · Stones 92 | Chapter 9 · 0/3 cleared · Temporary art | Boss 69 | Stage 67 · Cloud Pass | Defeat all monsters. The Gust beetle warns which row will be pushed right. Leave an empty tile or spread pups across other rows. | ×2 | ×1 | ×1 | Reward: 1.440 rice, 10 stones | 
+NATIVE_MATRIX en (1280, 720) current=67 hit=(58.0, 58.0) reward=Reward: 1.440 rice, 10 stones text=Bản đồ | Rice 12.396 · Stones 92 | Chapter 9 · 0/3 cleared · Temporary art | Boss 69 | Stage 67 · Cloud Pass | Defeat all monsters. The Gust beetle warns which row will be pushed right. Leave an empty tile or spread pups across other rows. | ×2 | ×1 | ×1 | Reward: 1.440 rice, 10 stones | 
+ZN_QC checks=74 actual battles=0 fail=0
+
+=== finale831-old66.log ===
+OLDER actual v5 reads newer refuses write/erase/archive [2, 2, 2] unchanged=true
+
+=== finale831-old67.log ===
+OLDER actual v5 reads newer refuses write/erase/archive [2, 2, 2] unchanged=true
+
+=== finale831-one.log ===
+MAP 9/67 preview=Thưởng: 1.440 cơm, 10 đá action=Đánh màn 67
+PLAY stage=67 speed=1 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 6 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=1 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/68 preview=Thưởng: 1.460 cơm, 10 đá action=Đánh màn 68
+PLAY stage=68 speed=1 form=[20, 25, 23, 19, 27] ticks=157 hash=ed81b0b6219eb5ea45049c91397f0d3ce00132774762c12d5a8202c22a03029e reward={ "stage": 68, "first": true, "reward": { "rice": 1460, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/69 preview=Thưởng: 1.480 cơm, 10 đá action=Đánh màn 69
+PLAY stage=69 speed=1 form=[20, 25, 23, 19, 27] ticks=217 hash=c95937bdcc02798de029f2b4feb5b792bfeb5d03d0b891f5d807d84f70d30e0d reward={ "stage": 69, "first": true, "reward": { "rice": 1480, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+ZN_QC checks=58 actual battles=4 fail=0
+
+=== finale831-parity.log ===
+PASS OLD66 real battles 198 24131ticks a035e748038babafd933ef4178c7be2463c71ee6740c3a303c0229694b8204a2
+
+=== finale831-parity67.log ===
+PASS OLD67 real battles 201 24453ticks 5befae1f18ca851f47dadbcb71762ad6ae4a9489102ce69bfd9948871393fccd
+
+=== finale831-replaycap.log ===
+MAP 9/67 preview=Thưởng: 1.440 cơm, 10 đá action=Đánh màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 6 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 5 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 4 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 3 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 2 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 1 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/67 preview=Hôm nay hết lượt thưởng. Đánh cho vui vẫn được. action=Đánh lại màn 67
+ZN_QC checks=101 actual battles=8 fail=0
+
+=== finale831-seam.log ===
+MAP 8/66 preview=Thưởng: 1.420 cơm, 10 đá action=Đánh màn 66
+PLAY stage=66 speed=4 form=[20, 25, 23, 19, 27] ticks=216 hash=716ab2683defbdcb7b228743a0135e3d8d9c84867a31ce057773612c0c71801a reward={ "stage": 66, "first": true, "reward": { "rice": 1420, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng: 1.440 cơm, 10 đá action=Đánh màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 6 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+ZN_QC checks=46 actual battles=3 fail=0
+
+=== finale831-terrain.log ===
+GUST_AB stage=67 form=[24, 17, 22, 26, 29] tick=21 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }, { "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=67 form=[24, 17, 22, 26, 29] tick=18 protected=[{ "unit": 6, "kind": "damage", "amount": 95, "from": 906, "to": 811 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 112, "from": 906, "to": 794 }]
+WIND_FORM stage=67 form=[24, 17, 22, 26, 29] outcome=won ticks=91 hold=[0, 0] hash=968146535d46946397c5ae12f768b7c3b28260f7c576936e88f74d24e79da365 tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=1
+GUST_AB stage=67 form=[16, 18, 17, 26, 28] tick=21 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[16, 18, 17, 26, 28] tick=16 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[16, 18, 17, 26, 28] outcome=won ticks=109 hold=[0, 0] hash=021362e8a4f046182bf8ced70336ce30c1c40c847789e320a787eb32520a7003 tells=3 releases=3 pushed=3 damage=0 no_push=0 empty=0 vacated=0
+SHELL_AB stage=67 form=[17, 16, 18, 22, 27] tick=15 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 906, "to": 834 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 906, "to": 822 }]
+WIND_FORM stage=67 form=[17, 16, 18, 22, 27] outcome=won ticks=96 hold=[0, 0] hash=0b0b24b62d66da13ecc8e5cfba30d38548e7bb1bee7d8f046c318281ba1d3dc7 tells=1 releases=1 pushed=0 damage=0 no_push=1 empty=1 vacated=0
+GUST_AB stage=67 form=[15, 19, 17, 25, 29] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }]
+SHELL_AB stage=67 form=[15, 19, 17, 25, 29] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[15, 19, 17, 25, 29] outcome=won ticks=112 hold=[0, 0] hash=79a2ca0970e4c29637f0b7afb362f79e0e622132201caaa5aabc5e53ecb8b9db tells=3 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=67 form=[15, 16, 17, 18, 19] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 3, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[15, 16, 17, 18, 19] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[15, 16, 17, 18, 19] outcome=won ticks=138 hold=[0, 0] hash=05f25a66d56e91076ff5256ee131e0455b65d6d5a752802c58952645bea16a3c tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=67 form=[25, 20, 21, 24, 23] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[25, 20, 21, 24, 23] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[25, 20, 21, 24, 23] outcome=won ticks=109 hold=[0, 0] hash=7783d35ae6b5ff780b0c42ee8e1fc09bb4e452c849660c40e29ba666cda4d2af tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=2
+GUST_AB stage=67 form=[20, 25, 23, 19, 27] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }, { "unit": 4, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }] reversed=[{ "unit": 3, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }, { "unit": 4, "kind": "push", "amount": 0, "from": 17, "to": 16, "source": "gust" }]
+SHELL_AB stage=67 form=[20, 25, 23, 19, 27] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[20, 25, 23, 19, 27] outcome=won ticks=128 hold=[0, 0] hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 tells=3 releases=3 pushed=2 damage=0 no_push=2 empty=0 vacated=2
+GUST_AB stage=67 form=[21, 26, 29, 15, 22] tick=21 actual=[{ "unit": 3, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }, { "unit": 4, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 17, "to": 16, "source": "gust" }]
+SHELL_AB stage=67 form=[21, 26, 29, 15, 22] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[21, 26, 29, 15, 22] outcome=won ticks=112 hold=[0, 0] hash=7260f1cd251c10f189242a3feea142c727a6fdc9228ca54242aa1204db1b894a tells=3 releases=3 pushed=3 damage=0 no_push=1 empty=0 vacated=1
+GUST_AB stage=67 form=[23, 28, 25, 15, 19] tick=21 actual=[{ "unit": 3, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[23, 28, 25, 15, 19] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[23, 28, 25, 15, 19] outcome=won ticks=109 hold=[0, 0] hash=feed60ba05662711cae2bd018e464f3530b9288b199f3672b35dec282fe46bf2 tells=3 releases=3 pushed=3 damage=0 no_push=0 empty=0 vacated=2
+GUST_AB stage=67 form=[22, 19, 20, 25, 16] tick=21 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }]
+SHELL_AB stage=67 form=[22, 19, 20, 25, 16] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[22, 19, 20, 25, 16] outcome=won ticks=100 hold=[0, 0] hash=b37f14aebf1166a80b73ade64e16929f41ae3981f48139ec78b6246a3ef54f26 tells=3 releases=2 pushed=1 damage=0 no_push=1 empty=1 vacated=2
+GUST_AB stage=67 form=[15, 22, 19, 17, 23] tick=62 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }, { "unit": 3, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }, { "unit": 3, "kind": "push", "amount": 0, "from": 17, "to": 16, "source": "gust" }]
+SHELL_AB stage=67 form=[15, 22, 19, 17, 23] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 906, "to": 834 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 906, "to": 822 }]
+WIND_FORM stage=67 form=[15, 22, 19, 17, 23] outcome=won ticks=128 hold=[0, 0] hash=b0495c36d7c437cc12dff872ed6cdfc0a06b552637c36d6a7018cf59bbef20c7 tells=2 releases=2 pushed=2 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=67 form=[20, 23, 22, 26, 28] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[20, 23, 22, 26, 28] tick=16 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[20, 23, 22, 26, 28] outcome=won ticks=91 hold=[0, 0] hash=2aa804df3729355ba327e39144e3c8ca01aa91688d56bb12d9ca4d769b59dfe9 tells=2 releases=2 pushed=1 damage=0 no_push=1 empty=1 vacated=2
+GUST_AB stage=67 form=[20, 17, 27, 22, 18] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[20, 17, 27, 22, 18] tick=10 protected=[{ "unit": 6, "kind": "damage", "amount": 56, "from": 906, "to": 850 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 66, "from": 906, "to": 840 }]
+WIND_FORM stage=67 form=[20, 17, 27, 22, 18] outcome=won ticks=127 hold=[0, 0] hash=2db49fd7f4ff8e812e6868c2253ca966608734bd2ba5e1763ddc1068955b00a9 tells=1 releases=1 pushed=1 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=67 form=[24, 19, 20, 22, 15] tick=21 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[24, 19, 20, 22, 15] tick=10 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 906, "to": 834 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 906, "to": 822 }]
+WIND_FORM stage=67 form=[24, 19, 20, 22, 15] outcome=won ticks=118 hold=[0, 0] hash=290a4ba3b137200f2ce7f70f89c9237534b626f971ebee5071640599fb7d31f4 tells=2 releases=2 pushed=1 damage=0 no_push=1 empty=1 vacated=0
+GUST_AB stage=67 form=[20, 18, 28, 29, 15] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }, { "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[20, 18, 28, 29, 15] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[20, 18, 28, 29, 15] outcome=won ticks=120 hold=[0, 0] hash=8cd1aa0820024bc8608ee5b466cc8b8579f9c8c625b8be840a3338d06facdea1 tells=2 releases=2 pushed=2 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=67 form=[15, 21, 23, 18, 26] tick=21 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 3, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[15, 21, 23, 18, 26] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[15, 21, 23, 18, 26] outcome=won ticks=95 hold=[0, 0] hash=365d88cbc50777b4bc889355c7585dea6cd18243c9b91e45a227002ef93e9209 tells=3 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=2
+GUST_AB stage=67 form=[21, 18, 26, 20, 17] tick=21 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }] reversed=[]
+SHELL_AB stage=67 form=[21, 18, 26, 20, 17] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[21, 18, 26, 20, 17] outcome=won ticks=100 hold=[0, 0] hash=c8c51f8c9f680075d7d3189baa467083ae0c7b6cdb94818337cd1d8a7cae5850 tells=3 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=67 form=[21, 15, 16, 28, 20] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }, { "unit": 1, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 17, "to": 16, "source": "gust" }]
+SHELL_AB stage=67 form=[21, 15, 16, 28, 20] tick=10 protected=[{ "unit": 5, "kind": "damage", "amount": 72, "from": 906, "to": 834 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 84, "from": 906, "to": 822 }]
+WIND_FORM stage=67 form=[21, 15, 16, 28, 20] outcome=won ticks=109 hold=[0, 0] hash=edc951296896c91d9efbc556f080870a935c03d56e80420ef757f5c2885e7fdd tells=3 releases=3 pushed=3 damage=0 no_push=1 empty=0 vacated=1
+GUST_AB stage=67 form=[25, 20, 18, 24, 27] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }, { "unit": 4, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 17, "to": 16, "source": "gust" }]
+SHELL_AB stage=67 form=[25, 20, 18, 24, 27] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[25, 20, 18, 24, 27] outcome=won ticks=118 hold=[0, 0] hash=051f302fe811dd58afebabd39a43021228081150f3c82716a6110f475ba5e76e tells=3 releases=3 pushed=3 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=67 form=[19, 22, 29, 28, 25] tick=21 actual=[] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }]
+SHELL_AB stage=67 form=[19, 22, 29, 28, 25] tick=9 protected=[{ "unit": 6, "kind": "damage", "amount": 95, "from": 906, "to": 811 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 112, "from": 906, "to": 794 }]
+WIND_FORM stage=67 form=[19, 22, 29, 28, 25] outcome=won ticks=102 hold=[0, 0] hash=6870ba7b35b832a3f88a53a3f717a836cbe953bd771435f4484d2beeb06a550a tells=2 releases=2 pushed=2 damage=0 no_push=1 empty=0 vacated=1
+GUST_AB stage=67 form=[23, 18, 21, 28, 17] tick=21 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }]
+SHELL_AB stage=67 form=[23, 18, 21, 28, 17] tick=15 protected=[{ "unit": 5, "kind": "damage", "amount": 72, "from": 906, "to": 834 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 84, "from": 906, "to": 822 }]
+WIND_FORM stage=67 form=[23, 18, 21, 28, 17] outcome=won ticks=91 hold=[0, 0] hash=23824763d390c01fb0107da2994ceefd65690acb07b528543662708389a6d951 tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=1
+GUST_AB stage=67 form=[29, 17, 28, 19, 25] tick=21 actual=[] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[29, 17, 28, 19, 25] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[29, 17, 28, 19, 25] outcome=won ticks=96 hold=[0, 0] hash=d6bf5486049894bb974ce5fe7456f06555bd2ac8f2b16900c1a6c2688cd981ef tells=2 releases=2 pushed=0 damage=0 no_push=2 empty=0 vacated=0
+GUST_AB stage=67 form=[24, 22, 29, 16, 28] tick=21 actual=[{ "unit": 3, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[24, 22, 29, 16, 28] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[24, 22, 29, 16, 28] outcome=won ticks=95 hold=[0, 0] hash=4107ba86d3932a49ded1500a79cfa2dff5696905d0b528de3cf01c05be7f7b62 tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=1
+GUST_AB stage=67 form=[18, 29, 25, 17, 16] tick=21 actual=[{ "unit": 3, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }]
+SHELL_AB stage=67 form=[18, 29, 25, 17, 16] tick=10 protected=[{ "unit": 5, "kind": "damage", "amount": 56, "from": 906, "to": 850 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 66, "from": 906, "to": 840 }]
+WIND_FORM stage=67 form=[18, 29, 25, 17, 16] outcome=won ticks=96 hold=[0, 0] hash=866f0c1e68d1318dac58bab6ca08040b54dfb97365acc23239c0ddeb62d70f55 tells=3 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=1
+GUST_AB stage=67 form=[16, 19, 23, 27, 21] tick=21 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }, { "unit": 4, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=67 form=[16, 19, 23, 27, 21] tick=10 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 906, "to": 834 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 906, "to": 822 }]
+WIND_FORM stage=67 form=[16, 19, 23, 27, 21] outcome=won ticks=120 hold=[0, 0] hash=8723696e96bee8fadb493a9eb253db57fd3164324c1a4dae86a342bcebb42970 tells=3 releases=2 pushed=1 damage=0 no_push=1 empty=0 vacated=1
+GUST_AB stage=67 form=[29, 27, 16, 25, 17] tick=21 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 17, "to": 16, "source": "gust" }]
+SHELL_AB stage=67 form=[29, 27, 16, 25, 17] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[29, 27, 16, 25, 17] outcome=won ticks=163 hold=[0, 0] hash=7016340574bc5e39536fe05d1808a46accacfb06e09a3eb0f5ab5f87c364987f tells=3 releases=3 pushed=1 damage=0 no_push=2 empty=2 vacated=0
+GUST_AB stage=67 form=[22, 28, 17, 18, 23] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }, { "unit": 3, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[22, 28, 17, 18, 23] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[22, 28, 17, 18, 23] outcome=lost ticks=145 hold=[0, 0] hash=7905c9be1ef681b3cec4c65d15e818df476710dcd23763182f8f6191acd03570 tells=3 releases=3 pushed=2 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=67 form=[16, 24, 22, 20, 15] tick=21 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }]
+SHELL_AB stage=67 form=[16, 24, 22, 20, 15] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[16, 24, 22, 20, 15] outcome=won ticks=109 hold=[0, 0] hash=241850ea414edb1102b31ec28b5aeb80619e4deb90e849358163b1224c6b7952 tells=2 releases=2 pushed=1 damage=0 no_push=1 empty=1 vacated=1
+GUST_AB stage=67 form=[15, 24, 18, 20, 23] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[15, 24, 18, 20, 23] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[15, 24, 18, 20, 23] outcome=won ticks=145 hold=[0, 0] hash=fac957477a1bb9418e3f7fddbd20fdb306832fcb28f34ffaa05c097030f192b7 tells=4 releases=3 pushed=2 damage=0 no_push=1 empty=1 vacated=0
+GUST_AB stage=67 form=[18, 28, 23, 17, 21] tick=21 actual=[{ "unit": 3, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }]
+SHELL_AB stage=67 form=[18, 28, 23, 17, 21] tick=18 protected=[{ "unit": 6, "kind": "damage", "amount": 95, "from": 906, "to": 811 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 112, "from": 906, "to": 794 }]
+WIND_FORM stage=67 form=[18, 28, 23, 17, 21] outcome=won ticks=104 hold=[0, 0] hash=c4b99f339067fdb68f3fb22837903ab4dc5507f809758e9fc324de94c45a513f tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=67 form=[22, 27, 16, 20, 18] tick=21 actual=[] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=67 form=[22, 27, 16, 20, 18] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[22, 27, 16, 20, 18] outcome=won ticks=100 hold=[0, 0] hash=2cfa4b60d930afe60ac21ccab92f095cd50e7a3702709f2dd0030249e6e0903a tells=3 releases=2 pushed=1 damage=0 no_push=1 empty=0 vacated=1
+GUST_AB stage=67 form=[27, 15, 20, 16, 17] tick=21 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }] reversed=[]
+SHELL_AB stage=67 form=[27, 15, 20, 16, 17] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[27, 15, 20, 16, 17] outcome=won ticks=104 hold=[0, 0] hash=35a921084617b59c7e2a2ffc82d2a599d2b22b3d9904a04dbe1b89bcdf547476 tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=67 form=[20, 21, 28, 17, 23] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 3, "kind": "push", "amount": 0, "from": 17, "to": 16, "source": "gust" }]
+SHELL_AB stage=67 form=[20, 21, 28, 17, 23] tick=18 protected=[{ "unit": 5, "kind": "damage", "amount": 95, "from": 906, "to": 811 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 112, "from": 906, "to": 794 }]
+WIND_FORM stage=67 form=[20, 21, 28, 17, 23] outcome=won ticks=105 hold=[0, 0] hash=78ceade5e48f8be4a7a3bc665ac1f222e11a5f96059102d9df31e5bff95199c9 tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=1
+GUST_AB stage=67 form=[22, 24, 21, 23, 19] tick=21 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }]
+SHELL_AB stage=67 form=[22, 24, 21, 23, 19] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[22, 24, 21, 23, 19] outcome=won ticks=127 hold=[0, 0] hash=bd350fd6d14eb494134c68941adedb451a93936415a3db2f67d387bb680ba42a tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=1
+GUST_AB stage=67 form=[19, 15, 25, 21, 20] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }]
+SHELL_AB stage=67 form=[19, 15, 25, 21, 20] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 906, "to": 852 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 906, "to": 842 }]
+WIND_FORM stage=67 form=[19, 15, 25, 21, 20] outcome=won ticks=91 hold=[0, 0] hash=8dd78a5e9583948dd5675ae0537a34af352ba110edd300dcff41f3f82297ed93 tells=2 releases=2 pushed=1 damage=0 no_push=1 empty=1 vacated=0
+GUST_AB stage=67 form=[17, 21, 18, 28, 25] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[]
+SHELL_AB stage=67 form=[17, 21, 18, 28, 25] tick=15 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 906, "to": 834 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 906, "to": 822 }]
+WIND_FORM stage=67 form=[17, 21, 18, 28, 25] outcome=won ticks=91 hold=[0, 0] hash=d3ba328b44729d2bf46ebb774fd4786d3217d99dd2ab4870f110a2cc4ce68ea4 tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=0
+WIND_TOTAL 67 checks=32118 fail=0 wins=35 losses=1 moves=770 tells=87 releases=79 pushes=64 damagefx=0 empty=9 no_push=22 safe=225 edge=29 snapshot_occupied=37 vacated=24 terminal_armed=8 reversed_divergence=35 shell_ab=36 patterns={ 0: 87 }
+
+=== finale831-terrain68.log ===
+GUST_AB stage=68 form=[24, 17, 22, 26, 29] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 12, "to": 13, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 12, "to": 11, "source": "gust" }]
+SHELL_AB stage=68 form=[24, 17, 22, 26, 29] tick=16 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[24, 17, 22, 26, 29] outcome=won ticks=178 hold=[20000, 10800] hash=a85cbf59310595796513d770f7886363c833c06d2ef774011893437ed4409a2d tells=5 releases=4 pushed=3 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=68 form=[16, 18, 17, 26, 28] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[16, 18, 17, 26, 28] tick=16 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[16, 18, 17, 26, 28] outcome=won ticks=229 hold=[20000, 7200] hash=d48bb97430415d5f7c42178430d4b5280ad03196af9d8b8580c709bb5957d37b tells=4 releases=4 pushed=4 damage=0 no_push=0 empty=0 vacated=0
+SHELL_AB stage=68 form=[17, 16, 18, 22, 27] tick=15 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 939, "to": 867 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 939, "to": 855 }]
+WIND_FORM stage=68 form=[17, 16, 18, 22, 27] outcome=won ticks=175 hold=[20000, 7800] hash=cdfecf7e548f3dd3d371c05f08453bad2c7c1fe7aff9f95723ac081ffde57885 tells=2 releases=1 pushed=0 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=68 form=[15, 19, 17, 25, 29] tick=62 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }]
+SHELL_AB stage=68 form=[15, 19, 17, 25, 29] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[15, 19, 17, 25, 29] outcome=won ticks=139 hold=[20000, 3300] hash=ae878c602fd505e9e5db954f2e2816dd0bc8f260fbce5e55d09993f8f10c5300 tells=4 releases=3 pushed=2 damage=0 no_push=1 empty=1 vacated=0
+GUST_AB stage=68 form=[15, 16, 17, 18, 19] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[]
+SHELL_AB stage=68 form=[15, 16, 17, 18, 19] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[15, 16, 17, 18, 19] outcome=won ticks=178 hold=[20000, 9000] hash=4b95eeeacc6b1a4eb972dfb1aa03445c779148810394e01a8290b6b18dfc966a tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=68 form=[25, 20, 21, 24, 23] tick=21 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[]
+SHELL_AB stage=68 form=[25, 20, 21, 24, 23] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[25, 20, 21, 24, 23] outcome=won ticks=188 hold=[20000, 12900] hash=dbc45be13724d3264c2535d66db1c97ed80c1f4c32cf37ae45577d5de0e87312 tells=2 releases=2 pushed=1 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=68 form=[20, 25, 23, 19, 27] tick=21 actual=[] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[20, 25, 23, 19, 27] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[20, 25, 23, 19, 27] outcome=won ticks=157 hold=[20000, 2400] hash=ed81b0b6219eb5ea45049c91397f0d3ce00132774762c12d5a8202c22a03029e tells=3 releases=3 pushed=3 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=68 form=[21, 26, 29, 15, 22] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[]
+SHELL_AB stage=68 form=[21, 26, 29, 15, 22] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[21, 26, 29, 15, 22] outcome=won ticks=193 hold=[20000, 2700] hash=acbe1378b75415cdf4df29ac430f47f1762cbd26fbc3593d80fc494bbf1d95ed tells=3 releases=3 pushed=3 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=68 form=[23, 28, 25, 15, 19] tick=21 actual=[] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[23, 28, 25, 15, 19] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[23, 28, 25, 15, 19] outcome=won ticks=202 hold=[20000, 300] hash=8c96f972e6a69610fd3a76f2388342dcc87ae810353511e4b33ba208e2d123f1 tells=4 releases=3 pushed=1 damage=0 no_push=2 empty=1 vacated=1
+GUST_AB stage=68 form=[22, 19, 20, 25, 16] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 12, "to": 13, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 12, "to": 11, "source": "gust" }]
+SHELL_AB stage=68 form=[22, 19, 20, 25, 16] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[22, 19, 20, 25, 16] outcome=won ticks=139 hold=[20000, 7800] hash=6b0bb94e79156dd0a14f3c25d508022469981b56905ca10a2cf1b015cda0bc18 tells=4 releases=3 pushed=3 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=68 form=[15, 22, 19, 17, 23] tick=62 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }, { "unit": 3, "kind": "push", "amount": 0, "from": 17, "to": 16, "source": "gust" }] reversed=[{ "unit": 3, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }]
+SHELL_AB stage=68 form=[15, 22, 19, 17, 23] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 939, "to": 867 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 939, "to": 855 }]
+WIND_FORM stage=68 form=[15, 22, 19, 17, 23] outcome=won ticks=154 hold=[20000, 0] hash=f9d5b884094f2c1f3839f4cab28cea61260841fbbf375c7841b7556483809346 tells=2 releases=2 pushed=2 damage=0 no_push=1 empty=1 vacated=0
+GUST_AB stage=68 form=[20, 23, 22, 26, 28] tick=21 actual=[] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[20, 23, 22, 26, 28] tick=16 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[20, 23, 22, 26, 28] outcome=won ticks=190 hold=[20000, 2400] hash=17fdbedff26857e83b9ae7bc06fc375eb15f5b3fc07cce65cbdd19ed46c0a3a5 tells=3 releases=3 pushed=2 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=68 form=[20, 17, 27, 22, 18] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 12, "to": 13, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 12, "to": 11, "source": "gust" }]
+SHELL_AB stage=68 form=[20, 17, 27, 22, 18] tick=10 protected=[{ "unit": 6, "kind": "damage", "amount": 56, "from": 939, "to": 883 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 66, "from": 939, "to": 873 }]
+WIND_FORM stage=68 form=[20, 17, 27, 22, 18] outcome=won ticks=157 hold=[20000, 2400] hash=9777db0cf26f2b67b0a43d7a85ca470a0b6bacc2ce879f7dc0abdc05936a081e tells=2 releases=2 pushed=1 damage=0 no_push=1 empty=1 vacated=1
+GUST_AB stage=68 form=[24, 19, 20, 22, 15] tick=62 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }] reversed=[]
+SHELL_AB stage=68 form=[24, 19, 20, 22, 15] tick=10 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 939, "to": 867 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 939, "to": 855 }]
+WIND_FORM stage=68 form=[24, 19, 20, 22, 15] outcome=won ticks=154 hold=[20000, 0] hash=8c40e1ca9b08286c71c056fc8360fe5c95c3550dbfbc0d5e9957d4e8ce12cd76 tells=2 releases=2 pushed=1 damage=0 no_push=1 empty=1 vacated=0
+GUST_AB stage=68 form=[20, 18, 28, 29, 15] tick=21 actual=[] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[20, 18, 28, 29, 15] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[20, 18, 28, 29, 15] outcome=won ticks=211 hold=[20000, 2700] hash=833f5b786616d5b495c44822ded2085c1d2f532c94bfcda42c48d7731cdb1d29 tells=4 releases=4 pushed=3 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=68 form=[15, 21, 23, 18, 26] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[]
+SHELL_AB stage=68 form=[15, 21, 23, 18, 26] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[15, 21, 23, 18, 26] outcome=won ticks=148 hold=[20000, 4200] hash=864b0cba48b9d1c77656c88d49fe5955536eb0a595260a51462403add07a0c18 tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=68 form=[21, 18, 26, 20, 17] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[21, 18, 26, 20, 17] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[21, 18, 26, 20, 17] outcome=won ticks=175 hold=[20000, 2700] hash=0482eec29d3d49fcedcd88fa501ffae6408f39da90e64d868c5a007526e108cb tells=3 releases=3 pushed=1 damage=0 no_push=2 empty=1 vacated=0
+GUST_AB stage=68 form=[21, 15, 16, 28, 20] tick=21 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[]
+SHELL_AB stage=68 form=[21, 15, 16, 28, 20] tick=10 protected=[{ "unit": 5, "kind": "damage", "amount": 72, "from": 939, "to": 867 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 84, "from": 939, "to": 855 }]
+WIND_FORM stage=68 form=[21, 15, 16, 28, 20] outcome=won ticks=168 hold=[20000, 2100] hash=75c1bc0108e5ea7463894c172e358391199a2c0dc26bf485af8e84193cad52e1 tells=2 releases=2 pushed=1 damage=0 no_push=1 empty=0 vacated=1
+GUST_AB stage=68 form=[25, 20, 18, 24, 27] tick=21 actual=[] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[25, 20, 18, 24, 27] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[25, 20, 18, 24, 27] outcome=won ticks=162 hold=[20000, 2100] hash=831ff25de8c32ac5af1db37bf42a52f3c05995a4f1748934fba262f2bc73cace tells=4 releases=4 pushed=2 damage=0 no_push=2 empty=1 vacated=0
+GUST_AB stage=68 form=[19, 22, 29, 28, 25] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 12, "to": 13, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 12, "to": 11, "source": "gust" }]
+SHELL_AB stage=68 form=[19, 22, 29, 28, 25] tick=9 protected=[{ "unit": 6, "kind": "damage", "amount": 95, "from": 939, "to": 844 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 112, "from": 939, "to": 827 }]
+WIND_FORM stage=68 form=[19, 22, 29, 28, 25] outcome=won ticks=182 hold=[20000, 6300] hash=710fec11e726db36c8e5413d1af9b502f2a4397086bf4ea4264c6b70051178e6 tells=3 releases=3 pushed=3 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=68 form=[23, 18, 21, 28, 17] tick=21 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[23, 18, 21, 28, 17] tick=16 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[23, 18, 21, 28, 17] outcome=won ticks=132 hold=[20000, 2700] hash=b39fe7655d64ba18617327ce3f81c985f36315f74627a70ff94ccf3f55e87279 tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=68 form=[29, 17, 28, 19, 25] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 12, "to": 13, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 12, "to": 11, "source": "gust" }]
+SHELL_AB stage=68 form=[29, 17, 28, 19, 25] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[29, 17, 28, 19, 25] outcome=won ticks=218 hold=[20000, 300] hash=e38fa25324cd074cebef097c2a433081aadbe76e15ff631c14b921320375bb4a tells=4 releases=4 pushed=5 damage=0 no_push=0 empty=0 vacated=1
+GUST_AB stage=68 form=[24, 22, 29, 16, 28] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 12, "to": 13, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 12, "to": 11, "source": "gust" }]
+SHELL_AB stage=68 form=[24, 22, 29, 16, 28] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[24, 22, 29, 16, 28] outcome=won ticks=184 hold=[20000, 2700] hash=d61d091a1d43b67d0644d498106b146f9c85a2ad3ec877910104a506a46c3b84 tells=3 releases=3 pushed=4 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=68 form=[18, 29, 25, 17, 16] tick=21 actual=[] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[18, 29, 25, 17, 16] tick=10 protected=[{ "unit": 5, "kind": "damage", "amount": 56, "from": 939, "to": 883 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 66, "from": 939, "to": 873 }]
+WIND_FORM stage=68 form=[18, 29, 25, 17, 16] outcome=won ticks=166 hold=[20000, 3600] hash=c78f010aac83ad2a378062539e17c1dfb1980b63c4f453b335940b2c20bf0db8 tells=2 releases=2 pushed=2 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=68 form=[16, 19, 23, 27, 21] tick=21 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[16, 19, 23, 27, 21] tick=10 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 939, "to": 867 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 939, "to": 855 }]
+WIND_FORM stage=68 form=[16, 19, 23, 27, 21] outcome=won ticks=130 hold=[20000, 2400] hash=992c771e9f332c97b1c10aa2315c4027e465b42820a8c3eb6c5cbca6d44985f5 tells=2 releases=1 pushed=1 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=68 form=[29, 27, 16, 25, 17] tick=21 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[]
+SHELL_AB stage=68 form=[29, 27, 16, 25, 17] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[29, 27, 16, 25, 17] outcome=won ticks=148 hold=[20000, 4500] hash=cb15f6bf9fac758a0c058a1dc7999457c67afe45e445af3c8a31b42ea171dbae tells=2 releases=2 pushed=1 damage=0 no_push=1 empty=1 vacated=0
+GUST_AB stage=68 form=[22, 28, 17, 18, 23] tick=21 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 12, "to": 13, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 12, "to": 11, "source": "gust" }]
+SHELL_AB stage=68 form=[22, 28, 17, 18, 23] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[22, 28, 17, 18, 23] outcome=won ticks=178 hold=[20000, 6600] hash=ddd3ecbe6503a84dcf6d04c1b5268f02580ebfa15e9c21c05fb62884c418a614 tells=3 releases=3 pushed=3 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=68 form=[16, 24, 22, 20, 15] tick=21 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 12, "to": 13, "source": "gust" }] reversed=[]
+SHELL_AB stage=68 form=[16, 24, 22, 20, 15] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[16, 24, 22, 20, 15] outcome=won ticks=157 hold=[20000, 4500] hash=e17f2932a549daa179352c8cb723b74a5bf1e331bae6587674df85611e3751cf tells=4 releases=4 pushed=4 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=68 form=[15, 24, 18, 20, 23] tick=21 actual=[] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[15, 24, 18, 20, 23] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[15, 24, 18, 20, 23] outcome=won ticks=170 hold=[20000, 2100] hash=4ec23760827253c72e6bfcdffe05c8d9c6578d0b2d2408cc14f7d530453ee18f tells=3 releases=3 pushed=2 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=68 form=[18, 28, 23, 17, 21] tick=21 actual=[] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[18, 28, 23, 17, 21] tick=18 protected=[{ "unit": 6, "kind": "damage", "amount": 95, "from": 939, "to": 844 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 112, "from": 939, "to": 827 }]
+WIND_FORM stage=68 form=[18, 28, 23, 17, 21] outcome=won ticks=139 hold=[20000, 2400] hash=06756db4a22ccd62dd10678783345bcfb7a310f433a9f5707eeaf9e9560a10a0 tells=2 releases=2 pushed=2 damage=0 no_push=1 empty=0 vacated=0
+GUST_AB stage=68 form=[22, 27, 16, 20, 18] tick=21 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[]
+SHELL_AB stage=68 form=[22, 27, 16, 20, 18] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[22, 27, 16, 20, 18] outcome=won ticks=166 hold=[20000, 8400] hash=2290a5e01d0bf88f09d05c0aa300626aeccbd6e89c5f91c7c7f0df2e9245841c tells=2 releases=2 pushed=3 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=68 form=[27, 15, 20, 16, 17] tick=62 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }] reversed=[{ "unit": 3, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }]
+SHELL_AB stage=68 form=[27, 15, 20, 16, 17] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[27, 15, 20, 16, 17] outcome=won ticks=240 hold=[20000, 0] hash=da8fb97c4e15f31421a3dd58b69ba433815cda6d64ee9cd8f9239da8df1047d3 tells=4 releases=4 pushed=2 damage=0 no_push=2 empty=1 vacated=0
+GUST_AB stage=68 form=[20, 21, 28, 17, 23] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[]
+SHELL_AB stage=68 form=[20, 21, 28, 17, 23] tick=18 protected=[{ "unit": 5, "kind": "damage", "amount": 95, "from": 939, "to": 844 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 112, "from": 939, "to": 827 }]
+WIND_FORM stage=68 form=[20, 21, 28, 17, 23] outcome=won ticks=139 hold=[20000, 2400] hash=16f7ef26cfefcb4f5b421280262213edf07f252f7a27b2d6ce6c9029c24a202f tells=1 releases=1 pushed=1 damage=0 no_push=0 empty=0 vacated=0
+GUST_AB stage=68 form=[22, 24, 21, 23, 19] tick=21 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[]
+SHELL_AB stage=68 form=[22, 24, 21, 23, 19] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[22, 24, 21, 23, 19] outcome=won ticks=146 hold=[20000, 4500] hash=78de6ced065672c790319ed9e2632de0cd8b3e6ba19be53daaa316a8bbe1aab4 tells=2 releases=2 pushed=1 damage=0 no_push=1 empty=1 vacated=1
+GUST_AB stage=68 form=[19, 15, 25, 21, 20] tick=62 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }, { "unit": 1, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }]
+SHELL_AB stage=68 form=[19, 15, 25, 21, 20] tick=8 protected=[{ "unit": 5, "kind": "damage", "amount": 54, "from": 939, "to": 885 }] shell_disabled=[{ "unit": 5, "kind": "damage", "amount": 64, "from": 939, "to": 875 }]
+WIND_FORM stage=68 form=[19, 15, 25, 21, 20] outcome=won ticks=170 hold=[20000, 3600] hash=8ee06117a9055896729d5513c2c3c6d252e7f59c2ba004a660485e24d226ad95 tells=3 releases=2 pushed=1 damage=0 no_push=1 empty=1 vacated=0
+GUST_AB stage=68 form=[17, 21, 18, 28, 25] tick=21 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 11, "to": 12, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 13, "to": 12, "source": "gust" }]
+SHELL_AB stage=68 form=[17, 21, 18, 28, 25] tick=15 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 939, "to": 867 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 939, "to": 855 }]
+WIND_FORM stage=68 form=[17, 21, 18, 28, 25] outcome=won ticks=178 hold=[20000, 13200] hash=f51304a454346e554b67b5bf0ef11593f4971787759a17c3b8cce7c6c2d8e36e tells=2 releases=2 pushed=2 damage=0 no_push=0 empty=0 vacated=0
+WIND_TOTAL 68 checks=67368 fail=0 wins=36 losses=0 moves=808 tells=101 releases=94 pushes=76 damagefx=0 empty=11 no_push=26 safe=288 edge=12 snapshot_occupied=37 vacated=5 terminal_armed=7 reversed_divergence=35 shell_ab=36 patterns={ 0: 56, 1: 45 }
+
+=== finale831-terrain69.log ===
+GUST_AB stage=69 form=[24, 17, 22, 26, 29] tick=22 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }, { "unit": 4, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }]
+SHELL_AB stage=69 form=[24, 17, 22, 26, 29] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[24, 17, 22, 26, 29] outcome=lost ticks=94 hold=[0, 0] hash=18ef54b5fc979577da2b75bec84b9ef10f2d3f8659465d2c3527dd9c51e859f1 tells=2 releases=2 pushed=2 damage=3 no_push=0 empty=0 vacated=1
+GUST_AB stage=69 form=[16, 18, 17, 26, 28] tick=22 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }, { "unit": 1, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }, { "unit": 1, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=69 form=[16, 18, 17, 26, 28] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[16, 18, 17, 26, 28] outcome=lost ticks=243 hold=[0, 0] hash=c8a56cab59c7175a0c82d86d8bba6ba8e33632fcf639c8601adac85ce114a406 tells=6 releases=6 pushed=3 damage=3 no_push=4 empty=4 vacated=1
+GUST_AB stage=69 form=[17, 16, 18, 22, 27] tick=22 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }, { "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }, { "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=69 form=[17, 16, 18, 22, 27] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 72, "from": 855, "to": 783 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 84, "from": 855, "to": 771 }]
+WIND_FORM stage=69 form=[17, 16, 18, 22, 27] outcome=lost ticks=126 hold=[0, 0] hash=66d6f22652217f334f730235aa817ba1e073ffc41a2d1443844ffd553b803271 tells=3 releases=3 pushed=2 damage=3 no_push=2 empty=1 vacated=0
+GUST_AB stage=69 form=[15, 19, 17, 25, 29] tick=22 actual=[] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 19, "to": 18, "source": "gust" }]
+SHELL_AB stage=69 form=[15, 19, 17, 25, 29] tick=15 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 855, "to": 783 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 855, "to": 771 }]
+WIND_FORM stage=69 form=[15, 19, 17, 25, 29] outcome=lost ticks=125 hold=[0, 0] hash=7ce0b38fafa9198adb59b3aa74797b9f1c7f389bc582843ee87ad24b21fcb6f7 tells=3 releases=3 pushed=1 damage=1 no_push=2 empty=1 vacated=0
+GUST_AB stage=69 form=[15, 16, 17, 18, 19] tick=22 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[15, 16, 17, 18, 19] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[15, 16, 17, 18, 19] outcome=lost ticks=115 hold=[0, 0] hash=b6deed39aa5fce600cf7b6a84172a38db37999e3aad269e7307b227f14a46b54 tells=3 releases=3 pushed=1 damage=3 no_push=2 empty=2 vacated=0
+GUST_AB stage=69 form=[25, 20, 21, 24, 23] tick=22 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[25, 20, 21, 24, 23] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[25, 20, 21, 24, 23] outcome=lost ticks=115 hold=[0, 0] hash=84c019b7b7d0e4717e76065379f4aab937268cc3b6fcfc643546adfdd95e68ac tells=3 releases=3 pushed=2 damage=2 no_push=1 empty=1 vacated=1
+GUST_AB stage=69 form=[20, 25, 23, 19, 27] tick=22 actual=[] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=69 form=[20, 25, 23, 19, 27] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[20, 25, 23, 19, 27] outcome=won ticks=217 hold=[0, 0] hash=c95937bdcc02798de029f2b4feb5b792bfeb5d03d0b891f5d807d84f70d30e0d tells=5 releases=5 pushed=0 damage=3 no_push=5 empty=2 vacated=1
+GUST_AB stage=69 form=[21, 26, 29, 15, 22] tick=106 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[]
+SHELL_AB stage=69 form=[21, 26, 29, 15, 22] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[21, 26, 29, 15, 22] outcome=lost ticks=115 hold=[0, 0] hash=7d1807d57c9799e6ed2a3584a1b9362e8e6d5656c9e21b1050503fd042f70d96 tells=3 releases=3 pushed=1 damage=5 no_push=2 empty=1 vacated=1
+GUST_AB stage=69 form=[23, 28, 25, 15, 19] tick=22 actual=[] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=69 form=[23, 28, 25, 15, 19] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[23, 28, 25, 15, 19] outcome=lost ticks=146 hold=[0, 0] hash=078bee7ea5945eb0d5dac365aedd721468a40781150d9dfbc5cc36d9437bb015 tells=4 releases=3 pushed=1 damage=4 no_push=2 empty=1 vacated=0
+GUST_AB stage=69 form=[22, 19, 20, 25, 16] tick=22 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 4, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[22, 19, 20, 25, 16] tick=10 protected=[{ "unit": 6, "kind": "damage", "amount": 56, "from": 855, "to": 799 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 66, "from": 855, "to": 789 }]
+WIND_FORM stage=69 form=[22, 19, 20, 25, 16] outcome=lost ticks=136 hold=[0, 0] hash=b76a0e09e0edf7520d51dd0ea66fb64cb86880c0001125b1504f8075789683ae tells=3 releases=3 pushed=2 damage=1 no_push=1 empty=1 vacated=3
+GUST_AB stage=69 form=[15, 22, 19, 17, 23] tick=22 actual=[{ "unit": 3, "kind": "push", "amount": 0, "from": 17, "to": 18, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[15, 22, 19, 17, 23] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[15, 22, 19, 17, 23] outcome=lost ticks=214 hold=[0, 0] hash=5bd187cd9908fded4fa2f9df067b455d15157fcf2716009f140f312683b5e5b3 tells=5 releases=5 pushed=1 damage=2 no_push=4 empty=4 vacated=0
+GUST_AB stage=69 form=[20, 23, 22, 26, 28] tick=22 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[]
+SHELL_AB stage=69 form=[20, 23, 22, 26, 28] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[20, 23, 22, 26, 28] outcome=lost ticks=174 hold=[0, 0] hash=875a72e3ef3ff17a171d74901a5e7bf0e8b25a2e63365510ec11f64a5b2bcfa5 tells=4 releases=4 pushed=2 damage=4 no_push=2 empty=2 vacated=0
+GUST_AB stage=69 form=[20, 17, 27, 22, 18] tick=22 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[20, 17, 27, 22, 18] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[20, 17, 27, 22, 18] outcome=lost ticks=125 hold=[0, 0] hash=0c86414e7f031c8c648de7b88fe73ab33d5a6ace1dce1c66ef672b53dc5c0212 tells=3 releases=3 pushed=2 damage=3 no_push=1 empty=1 vacated=1
+GUST_AB stage=69 form=[24, 19, 20, 22, 15] tick=22 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=69 form=[24, 19, 20, 22, 15] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[24, 19, 20, 22, 15] outcome=won ticks=199 hold=[0, 0] hash=102f198d3320db69af3fc67b1778be354760e71de6d0455b264ee2e75924fe7b tells=4 releases=4 pushed=1 damage=3 no_push=3 empty=2 vacated=0
+GUST_AB stage=69 form=[20, 18, 28, 29, 15] tick=22 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[]
+SHELL_AB stage=69 form=[20, 18, 28, 29, 15] tick=10 protected=[{ "unit": 7, "kind": "damage", "amount": 72, "from": 855, "to": 783 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 84, "from": 855, "to": 771 }]
+WIND_FORM stage=69 form=[20, 18, 28, 29, 15] outcome=lost ticks=109 hold=[0, 0] hash=97ba6a509b74919f1102940bf5cab7431003f99e0b267b9832e51435bf5ee5ec tells=3 releases=3 pushed=2 damage=4 no_push=1 empty=1 vacated=1
+GUST_AB stage=69 form=[15, 21, 23, 18, 26] tick=22 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[15, 21, 23, 18, 26] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[15, 21, 23, 18, 26] outcome=lost ticks=105 hold=[0, 0] hash=a36be5da825005fff23deda4fa8fbb281756c019f027090bae73b2a6923b619f tells=3 releases=2 pushed=1 damage=2 no_push=1 empty=1 vacated=0
+GUST_AB stage=69 form=[21, 18, 26, 20, 17] tick=22 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[21, 18, 26, 20, 17] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[21, 18, 26, 20, 17] outcome=lost ticks=158 hold=[0, 0] hash=921e640ada87a2373aacb9db079736a3daafb1d7ad4ce1a6915c42d4d9f964e9 tells=4 releases=4 pushed=3 damage=5 no_push=1 empty=1 vacated=1
+SHELL_AB stage=69 form=[21, 15, 16, 28, 20] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 855, "to": 783 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 855, "to": 771 }]
+WIND_FORM stage=69 form=[21, 15, 16, 28, 20] outcome=lost ticks=126 hold=[0, 0] hash=f095a7f9133d6578b3e50bfe8c50b36a6416d81ca1edc9b927b1933e1ad1e080 tells=3 releases=3 pushed=0 damage=3 no_push=3 empty=2 vacated=0
+GUST_AB stage=69 form=[25, 20, 18, 24, 27] tick=22 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=69 form=[25, 20, 18, 24, 27] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 72, "from": 855, "to": 783 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 84, "from": 855, "to": 771 }]
+WIND_FORM stage=69 form=[25, 20, 18, 24, 27] outcome=lost ticks=158 hold=[0, 0] hash=d4618f6d1d9495b2c7bef4ba88c41c67cbe08e1ed45d479ff95df7da3f9cc91c tells=4 releases=4 pushed=5 damage=5 no_push=0 empty=0 vacated=0
+GUST_AB stage=69 form=[19, 22, 29, 28, 25] tick=22 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[]
+SHELL_AB stage=69 form=[19, 22, 29, 28, 25] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[19, 22, 29, 28, 25] outcome=lost ticks=132 hold=[0, 0] hash=e737cd65288bce5731ed625c02dd656b18e722ad15fdb0a2734ccda298087fcd tells=3 releases=3 pushed=2 damage=3 no_push=1 empty=1 vacated=0
+GUST_AB stage=69 form=[23, 18, 21, 28, 17] tick=22 actual=[] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[23, 18, 21, 28, 17] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[23, 18, 21, 28, 17] outcome=lost ticks=115 hold=[0, 0] hash=ca1fd63cc1179aff20ee225cfe58180ad36c782bf3b6a091e9d03f118016c70b tells=3 releases=3 pushed=1 damage=5 no_push=2 empty=1 vacated=1
+GUST_AB stage=69 form=[29, 17, 28, 19, 25] tick=22 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=69 form=[29, 17, 28, 19, 25] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[29, 17, 28, 19, 25] outcome=lost ticks=123 hold=[0, 0] hash=dccda1cded3d76743b7ce9e407b4d6a0f039db114857cc5751e17eb9a84de6cd tells=3 releases=3 pushed=1 damage=3 no_push=2 empty=1 vacated=0
+GUST_AB stage=69 form=[24, 22, 29, 16, 28] tick=64 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 21, "to": 20, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 21, "to": 22, "source": "gust" }]
+SHELL_AB stage=69 form=[24, 22, 29, 16, 28] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[24, 22, 29, 16, 28] outcome=lost ticks=120 hold=[0, 0] hash=f1fd3b5daf1764e6a3ebbff18b125de0cc31591ebaa2badc3738a5407192033f tells=3 releases=3 pushed=1 damage=4 no_push=2 empty=1 vacated=0
+SHELL_AB stage=69 form=[18, 29, 25, 17, 16] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[18, 29, 25, 17, 16] outcome=lost ticks=74 hold=[0, 0] hash=337605b61c2c6ba9e444e971b9f4f1764f04b62d5aad170a6112cfd824487f7a tells=2 releases=2 pushed=0 damage=4 no_push=2 empty=1 vacated=0
+GUST_AB stage=69 form=[16, 19, 23, 27, 21] tick=22 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }, { "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }, { "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=69 form=[16, 19, 23, 27, 21] tick=9 protected=[{ "unit": 6, "kind": "damage", "amount": 95, "from": 855, "to": 760 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 112, "from": 855, "to": 743 }]
+WIND_FORM stage=69 form=[16, 19, 23, 27, 21] outcome=lost ticks=134 hold=[0, 0] hash=eab65b49ae9d6da23a53ef1dbe1d5758e5461a9931bdbc89cee52ca56b09cda6 tells=3 releases=3 pushed=2 damage=3 no_push=2 empty=1 vacated=0
+GUST_AB stage=69 form=[29, 27, 16, 25, 17] tick=22 actual=[] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[29, 27, 16, 25, 17] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 855, "to": 783 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 855, "to": 771 }]
+WIND_FORM stage=69 form=[29, 27, 16, 25, 17] outcome=lost ticks=105 hold=[0, 0] hash=350af3edb331d4587d05fa4027a837aaf679093b986eb3d1c5cd82c616e2b645 tells=3 releases=2 pushed=0 damage=3 no_push=2 empty=1 vacated=1
+GUST_AB stage=69 form=[22, 28, 17, 18, 23] tick=22 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[22, 28, 17, 18, 23] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[22, 28, 17, 18, 23] outcome=lost ticks=94 hold=[0, 0] hash=590392ae71bd65bb8bb91674cf832df90b981ad4877e00d31d681dcbc23a108c tells=2 releases=2 pushed=1 damage=2 no_push=1 empty=1 vacated=0
+SHELL_AB stage=69 form=[16, 24, 22, 20, 15] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[16, 24, 22, 20, 15] outcome=lost ticks=127 hold=[0, 0] hash=238f8f69f0739fae13c6c21962c1e3a1bb8c213dbf77c79ed5dedbd4a3cc4fc8 tells=3 releases=3 pushed=0 damage=4 no_push=3 empty=2 vacated=0
+GUST_AB stage=69 form=[15, 24, 18, 20, 23] tick=22 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=69 form=[15, 24, 18, 20, 23] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 72, "from": 855, "to": 783 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 84, "from": 855, "to": 771 }]
+WIND_FORM stage=69 form=[15, 24, 18, 20, 23] outcome=lost ticks=154 hold=[0, 0] hash=3e8af3051ccc7252ab9e74fc0daf0506ddd11b370dea1622390e4a810b614ad1 tells=4 releases=4 pushed=1 damage=2 no_push=3 empty=2 vacated=1
+GUST_AB stage=69 form=[18, 28, 23, 17, 21] tick=22 actual=[{ "unit": 0, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[]
+SHELL_AB stage=69 form=[18, 28, 23, 17, 21] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[18, 28, 23, 17, 21] outcome=won ticks=235 hold=[0, 0] hash=f091b6318bac13f49f2aade31041a7f66efcf4ac7acad00704828cb8c9c97cb5 tells=5 releases=5 pushed=1 damage=2 no_push=4 empty=4 vacated=0
+GUST_AB stage=69 form=[22, 27, 16, 20, 18] tick=22 actual=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[22, 27, 16, 20, 18] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 72, "from": 855, "to": 783 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 84, "from": 855, "to": 771 }]
+WIND_FORM stage=69 form=[22, 27, 16, 20, 18] outcome=lost ticks=136 hold=[0, 0] hash=c4ad9d2bb1fcabc0569c11dd3f2109b3d6bb955ef817ce1b46a88376403b3228 tells=3 releases=3 pushed=3 damage=2 no_push=0 empty=0 vacated=1
+GUST_AB stage=69 form=[27, 15, 20, 16, 17] tick=64 actual=[] reversed=[{ "unit": 0, "kind": "push", "amount": 0, "from": 23, "to": 24, "source": "gust" }]
+SHELL_AB stage=69 form=[27, 15, 20, 16, 17] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[27, 15, 20, 16, 17] outcome=lost ticks=98 hold=[0, 0] hash=a607e7678432a517d87b93d13f4bdf56002b5b173f3ece6a193cacee14f146ac tells=3 releases=2 pushed=0 damage=3 no_push=2 empty=0 vacated=0
+GUST_AB stage=69 form=[20, 21, 28, 17, 23] tick=22 actual=[] reversed=[{ "unit": 1, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[20, 21, 28, 17, 23] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[20, 21, 28, 17, 23] outcome=lost ticks=174 hold=[0, 0] hash=629a8c8afb63b191871e573d46a517d9760c9c77e053293258a1d183a35f6f6f tells=4 releases=4 pushed=0 damage=3 no_push=4 empty=3 vacated=1
+GUST_AB stage=69 form=[22, 24, 21, 23, 19] tick=22 actual=[] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 16, "to": 15, "source": "gust" }]
+SHELL_AB stage=69 form=[22, 24, 21, 23, 19] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[22, 24, 21, 23, 19] outcome=lost ticks=115 hold=[0, 0] hash=5e35f7d8dfc6cc67018fb9b211bfac6cca455cd44a3e6b31c9715ffa05b0d7ec tells=3 releases=3 pushed=1 damage=4 no_push=2 empty=1 vacated=0
+GUST_AB stage=69 form=[19, 15, 25, 21, 20] tick=22 actual=[{ "unit": 4, "kind": "push", "amount": 0, "from": 15, "to": 16, "source": "gust" }] reversed=[]
+SHELL_AB stage=69 form=[19, 15, 25, 21, 20] tick=8 protected=[{ "unit": 6, "kind": "damage", "amount": 54, "from": 855, "to": 801 }] shell_disabled=[{ "unit": 6, "kind": "damage", "amount": 64, "from": 855, "to": 791 }]
+WIND_FORM stage=69 form=[19, 15, 25, 21, 20] outcome=lost ticks=167 hold=[0, 0] hash=fc044d22c199d80941af0168cc270cd189f9dd8fdb51c0da4c72a127209ff449 tells=4 releases=4 pushed=3 damage=3 no_push=2 empty=2 vacated=0
+GUST_AB stage=69 form=[17, 21, 18, 28, 25] tick=22 actual=[{ "unit": 1, "kind": "push", "amount": 0, "from": 16, "to": 17, "source": "gust" }, { "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 19, "source": "gust" }] reversed=[{ "unit": 2, "kind": "push", "amount": 0, "from": 18, "to": 17, "source": "gust" }]
+SHELL_AB stage=69 form=[17, 21, 18, 28, 25] tick=8 protected=[{ "unit": 7, "kind": "damage", "amount": 72, "from": 855, "to": 783 }] shell_disabled=[{ "unit": 7, "kind": "damage", "amount": 84, "from": 855, "to": 771 }]
+WIND_FORM stage=69 form=[17, 21, 18, 28, 25] outcome=lost ticks=134 hold=[0, 0] hash=cfa4f38ef7cf0e049a40b4a42a9667579296782e9b7d426a016b3fbb3cb92e0a tells=3 releases=3 pushed=2 damage=4 no_push=2 empty=1 vacated=0
+WIND_TOTAL 69 checks=36027 fail=0 wins=3 losses=33 moves=766 tells=122 releases=118 pushes=51 damagefx=113 empty=51 no_push=73 safe=244 edge=18 snapshot_occupied=47 vacated=16 terminal_armed=4 reversed_divergence=33 shell_ab=36 patterns={ 0: 73, 1: 49 }
+
+=== finale831-two.log ===
+MAP 9/67 preview=Reward: 1.440 rice, 10 stones action=Fight stage 67
+PLAY stage=67 speed=2 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/67 preview=Replay reward: 432 rice + 3 stones (6 left) action=Replay stage 67
+PLAY stage=67 speed=2 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/68 preview=Reward: 1.460 rice, 10 stones action=Fight stage 68
+PLAY stage=68 speed=2 form=[20, 25, 23, 19, 27] ticks=157 hash=ed81b0b6219eb5ea45049c91397f0d3ce00132774762c12d5a8202c22a03029e reward={ "stage": 68, "first": true, "reward": { "rice": 1460, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/69 preview=Reward: 1.480 rice, 10 stones action=Fight stage 69
+PLAY stage=69 speed=2 form=[20, 25, 23, 19, 27] ticks=217 hash=c95937bdcc02798de029f2b4feb5b792bfeb5d03d0b891f5d807d84f70d30e0d reward={ "stage": 69, "first": true, "reward": { "rice": 1480, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+ZN_QC checks=58 actual battles=4 fail=0

@@ -18,6 +18,7 @@ const SKILLS := {
 	"zoom": ["Chạy cuồng", "Dựng khiên cho bạn gần rồi vụt sang cánh kia."],
 }
 const FOES := {
+	"ca-duoi-mua-gio": "Nghiêng cánh báo hàng và hướng gió. Lượt kế đánh rồi đẩy cún còn đứng trong hàng đó.",
 	"cua-san-ho": "Vỏ san hô cản đòn thường. Chiêu đánh đủ.",
 	"bo-ken-gio": "Phồng bụng báo trước hàng và hướng gió. Đẩy mỗi cún một ô trống ở lượt kế.",
 	"nhen-cap": "Căng dây một lượt, sau đó đánh đúng đoạn giữa hai cột, kể cả khi cún đã rời đi.",
