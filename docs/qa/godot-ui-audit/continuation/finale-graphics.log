@@ -1,0 +1,54 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+OBS 320x568-vi map 77 replay=false boss=Trùm 78 info=Màn 77 · Cổng bụi sao | Giữ cọc. Giữ hai cọc. Bào Tử Sao có thể tách tối đa hai con ở ô báo trước; chặn đường tiếp viện. | ×1 | ×2 | ×1 | Thưởng: 1.640 cơm, 10 đá
+OBS 320x568-vi stage 77 native win formation=[16, 18, 15, 25, 29] tick=155 warning_seen=true
+OBS 320x568-vi map 78 replay=false boss=Trùm 78 info=Màn 78 · Tổ mẹ | Đuổi hết quái. Đánh từ hai sườn qua pha giáp. Khi nửa máu, nhìn ô hình thoi báo đợt tách cuối. | ×1 | ×2 | ×1 | Thưởng: 1.660 cơm, 10 đá
+OBS 320x568-vi stage 78 native win formation=[16, 18, 15, 25, 29] tick=131 warning_seen=true
+OBS 320x568-vi finale restored=false CTA=[P: (8.0, 576.0), S: (344.0, 56.0)] text=Lối vào Tổ mẹ đã khép. Trái Đất an toàn. Đàn cún trở về sân nhà, nơi bát cơm còn đợi dưới hiên.
+OBS 320x568-vi finale restored=true CTA=[P: (8.0, 576.0), S: (344.0, 56.0)] text=Lối vào Tổ mẹ đã khép. Trái Đất an toàn. Đàn cún trở về sân nhà, nơi bát cơm còn đợi dưới hiên.
+OBS 320x568-vi map 78 replay=true boss=Trùm ✓ 78 info=Màn 78 · Tổ mẹ | Đuổi hết quái. Đánh từ hai sườn qua pha giáp. Khi nửa máu, nhìn ô hình thoi báo đợt tách cuối. | ×1 | ×2 | ×1 | Thưởng đánh lại: 498 cơm + 3 đá (còn 10 lượt)
+OBS 320x568-vi map 78 replay=false boss=Trùm 78 info=Màn 78 · Tổ mẹ | Đuổi hết quái. Đánh từ hai sườn qua pha giáp. Khi nửa máu, nhìn ô hình thoi báo đợt tách cuối. | ×1 | ×2 | ×1 | Thưởng: 1.660 cơm, 10 đá
+OBS 320x568-en map 77 replay=false boss=Boss 78 info=Stage 77 · Stardust gate | Hold posts. Hold two posts. Star spore can spawn up to two buds on marked tiles; block reinforcements. | ×1 | ×2 | ×1 | Reward: 1.640 rice, 10 stones
+OBS 320x568-en stage 77 native win formation=[16, 18, 15, 25, 29] tick=155 warning_seen=true
+OBS 320x568-en map 78 replay=false boss=Boss 78 info=Stage 78 · Mother nest | Defeat all monsters. Attack both flanks through the armor phase. At half health, watch diamonds marking the final split. | ×1 | ×2 | ×1 | Reward: 1.660 rice, 10 stones
+OBS 320x568-en stage 78 native win formation=[16, 18, 15, 25, 29] tick=131 warning_seen=true
+OBS 320x568-en finale restored=false CTA=[P: (8.0, 576.0), S: (344.0, 56.0)] text=The entrance to Mother Nest has closed. Earth is safe. The dogs return home, where their rice bowls wait on the porch.
+OBS 320x568-en finale restored=true CTA=[P: (8.0, 576.0), S: (344.0, 56.0)] text=The entrance to Mother Nest has closed. Earth is safe. The dogs return home, where their rice bowls wait on the porch.
+OBS 320x568-en map 78 replay=true boss=Boss ✓ 78 info=Stage 78 · Mother nest | Defeat all monsters. Attack both flanks through the armor phase. At half health, watch diamonds marking the final split. | ×1 | ×2 | ×1 | Replay reward: 498 rice + 3 stones (10 left)
+OBS 320x568-en map 78 replay=false boss=Boss 78 info=Stage 78 · Mother nest | Defeat all monsters. Attack both flanks through the armor phase. At half health, watch diamonds marking the final split. | ×1 | ×2 | ×1 | Reward: 1.660 rice, 10 stones
+OBS 390x844-vi map 77 replay=false boss=Trùm 78 info=Màn 77 · Cổng bụi sao | Giữ cọc. Giữ hai cọc. Bào Tử Sao có thể tách tối đa hai con ở ô báo trước; chặn đường tiếp viện. | ×1 | ×2 | ×1 | Thưởng: 1.640 cơm, 10 đá
+OBS 390x844-vi stage 77 native win formation=[16, 18, 15, 25, 29] tick=155 warning_seen=true
+OBS 390x844-vi map 78 replay=false boss=Trùm 78 info=Màn 78 · Tổ mẹ | Đuổi hết quái. Đánh từ hai sườn qua pha giáp. Khi nửa máu, nhìn ô hình thoi báo đợt tách cuối. | ×1 | ×2 | ×1 | Thưởng: 1.660 cơm, 10 đá
+OBS 390x844-vi stage 78 native win formation=[16, 18, 15, 25, 29] tick=131 warning_seen=true
+OBS 390x844-vi finale restored=false CTA=[P: (8.0, 715.0), S: (344.0, 56.0)] text=Lối vào Tổ mẹ đã khép. Trái Đất an toàn. Đàn cún trở về sân nhà, nơi bát cơm còn đợi dưới hiên.
+OBS 390x844-vi finale restored=true CTA=[P: (8.0, 715.0), S: (344.0, 56.0)] text=Lối vào Tổ mẹ đã khép. Trái Đất an toàn. Đàn cún trở về sân nhà, nơi bát cơm còn đợi dưới hiên.
+OBS 390x844-vi map 78 replay=true boss=Trùm ✓ 78 info=Màn 78 · Tổ mẹ | Đuổi hết quái. Đánh từ hai sườn qua pha giáp. Khi nửa máu, nhìn ô hình thoi báo đợt tách cuối. | ×1 | ×2 | ×1 | Thưởng đánh lại: 498 cơm + 3 đá (còn 10 lượt)
+OBS 390x844-vi map 78 replay=false boss=Trùm 78 info=Màn 78 · Tổ mẹ | Đuổi hết quái. Đánh từ hai sườn qua pha giáp. Khi nửa máu, nhìn ô hình thoi báo đợt tách cuối. | ×1 | ×2 | ×1 | Thưởng: 1.660 cơm, 10 đá
+OBS 390x844-en map 77 replay=false boss=Boss 78 info=Stage 77 · Stardust gate | Hold posts. Hold two posts. Star spore can spawn up to two buds on marked tiles; block reinforcements. | ×1 | ×2 | ×1 | Reward: 1.640 rice, 10 stones
+OBS 390x844-en stage 77 native win formation=[16, 18, 15, 25, 29] tick=155 warning_seen=true
+OBS 390x844-en map 78 replay=false boss=Boss 78 info=Stage 78 · Mother nest | Defeat all monsters. Attack both flanks through the armor phase. At half health, watch diamonds marking the final split. | ×1 | ×2 | ×1 | Reward: 1.660 rice, 10 stones
+OBS 390x844-en stage 78 native win formation=[16, 18, 15, 25, 29] tick=131 warning_seen=true
+OBS 390x844-en finale restored=false CTA=[P: (8.0, 715.0), S: (344.0, 56.0)] text=The entrance to Mother Nest has closed. Earth is safe. The dogs return home, where their rice bowls wait on the porch.
+OBS 390x844-en finale restored=true CTA=[P: (8.0, 715.0), S: (344.0, 56.0)] text=The entrance to Mother Nest has closed. Earth is safe. The dogs return home, where their rice bowls wait on the porch.
+OBS 390x844-en map 78 replay=true boss=Boss ✓ 78 info=Stage 78 · Mother nest | Defeat all monsters. Attack both flanks through the armor phase. At half health, watch diamonds marking the final split. | ×1 | ×2 | ×1 | Replay reward: 498 rice + 3 stones (10 left)
+OBS 390x844-en map 78 replay=false boss=Boss 78 info=Stage 78 · Mother nest | Defeat all monsters. Attack both flanks through the armor phase. At half health, watch diamonds marking the final split. | ×1 | ×2 | ×1 | Reward: 1.660 rice, 10 stones
+OBS 1280x720-vi map 77 replay=false boss=Trùm 78 info=Màn 77 · Cổng bụi sao | Giữ cọc. Giữ hai cọc. Bào Tử Sao có thể tách tối đa hai con ở ô báo trước; chặn đường tiếp viện. | ×1 | ×2 | ×1 | Thưởng: 1.640 cơm, 10 đá
+OBS 1280x720-vi stage 77 native win formation=[16, 18, 15, 25, 29] tick=155 warning_seen=true
+OBS 1280x720-vi map 78 replay=false boss=Trùm 78 info=Màn 78 · Tổ mẹ | Đuổi hết quái. Đánh từ hai sườn qua pha giáp. Khi nửa máu, nhìn ô hình thoi báo đợt tách cuối. | ×1 | ×2 | ×1 | Thưởng: 1.660 cơm, 10 đá
+OBS 1280x720-vi stage 78 native win formation=[16, 18, 15, 25, 29] tick=131 warning_seen=true
+OBS 1280x720-vi finale restored=false CTA=[P: (396.0, 576.0), S: (345.0, 56.0)] text=Lối vào Tổ mẹ đã khép. Trái Đất an toàn. Đàn cún trở về sân nhà, nơi bát cơm còn đợi dưới hiên.
+OBS 1280x720-vi finale restored=true CTA=[P: (396.0, 576.0), S: (345.0, 56.0)] text=Lối vào Tổ mẹ đã khép. Trái Đất an toàn. Đàn cún trở về sân nhà, nơi bát cơm còn đợi dưới hiên.
+OBS 1280x720-vi map 78 replay=true boss=Trùm ✓ 78 info=Màn 78 · Tổ mẹ | Đuổi hết quái. Đánh từ hai sườn qua pha giáp. Khi nửa máu, nhìn ô hình thoi báo đợt tách cuối. | ×1 | ×2 | ×1 | Thưởng đánh lại: 498 cơm + 3 đá (còn 10 lượt)
+OBS 1280x720-vi map 78 replay=false boss=Trùm 78 info=Màn 78 · Tổ mẹ | Đuổi hết quái. Đánh từ hai sườn qua pha giáp. Khi nửa máu, nhìn ô hình thoi báo đợt tách cuối. | ×1 | ×2 | ×1 | Thưởng: 1.660 cơm, 10 đá
+OBS 1280x720-en map 77 replay=false boss=Boss 78 info=Stage 77 · Stardust gate | Hold posts. Hold two posts. Star spore can spawn up to two buds on marked tiles; block reinforcements. | ×1 | ×2 | ×1 | Reward: 1.640 rice, 10 stones
+OBS 1280x720-en stage 77 native win formation=[16, 18, 15, 25, 29] tick=155 warning_seen=true
+OBS 1280x720-en map 78 replay=false boss=Boss 78 info=Stage 78 · Mother nest | Defeat all monsters. Attack both flanks through the armor phase. At half health, watch diamonds marking the final split. | ×1 | ×2 | ×1 | Reward: 1.660 rice, 10 stones
+OBS 1280x720-en stage 78 native win formation=[16, 18, 15, 25, 29] tick=131 warning_seen=true
+OBS 1280x720-en finale restored=false CTA=[P: (396.0, 576.0), S: (345.0, 56.0)] text=The entrance to Mother Nest has closed. Earth is safe. The dogs return home, where their rice bowls wait on the porch.
+OBS 1280x720-en finale restored=true CTA=[P: (396.0, 576.0), S: (345.0, 56.0)] text=The entrance to Mother Nest has closed. Earth is safe. The dogs return home, where their rice bowls wait on the porch.
+OBS 1280x720-en map 78 replay=true boss=Boss ✓ 78 info=Stage 78 · Mother nest | Defeat all monsters. Attack both flanks through the armor phase. At half health, watch diamonds marking the final split. | ×1 | ×2 | ×1 | Replay reward: 498 rice + 3 stones (10 left)
+OBS 1280x720-en map 78 replay=false boss=Boss 78 info=Stage 78 · Mother nest | Defeat all monsters. Attack both flanks through the armor phase. At half health, watch diamonds marking the final split. | ×1 | ×2 | ×1 | Reward: 1.660 rice, 10 stones
+PASS 77/78 native finale route: 720/720 checks; viewport PNG=91 (X11)
