@@ -1,0 +1,48 @@
+name: QA76 debug APK delivery (one-off)
+on:
+  push:
+    branches:
+      - downloads/qa76-902e8d4
+    paths:
+      - downloads/qa76/READY.txt
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'rua-den/over-dogs' && github.ref == 'refs/heads/downloads/qa76-902e8d4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Reconstruct and verify owner-approved exact debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          source=https://raw.githubusercontent.com/rua-den/over-dogs/${GITHUB_SHA}/downloads/qa76
+          file=OverDogs-QA76-902e8d4-arm64-debug.apk
+          expected=bce59981ba8f8d8001165b6f9a15aa6ccbd2fa0f7253543b0e8cee352065adfb
+          for part in 00 01 02 03 04; do
+            curl --fail --silent --show-error --location --retry 3 "${source}/part-${part}.bin" --output "part-${part}.bin"
+          done
+          cat part-{00,01,02,03,04}.bin > "$file"
+          test "$(wc -c < "$file")" -eq 42059459
+          printf '%s  %s\n' "$expected" "$file" > "$file.sha256"
+          sha256sum --check "$file.sha256"
+          curl --fail --silent --show-error --location --retry 3 "$source/RELEASE-NOTES.md" --output RELEASE-NOTES.md
+      - name: Publish only validated binary as non-production prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: rua-den/over-dogs
+        run: |
+          set -euo pipefail
+          tag=qa76-902e8d4
+          file=OverDogs-QA76-902e8d4-arm64-debug.apk
+          if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1 || gh api "repos/$GH_REPO/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "Refusing to overwrite existing tag or release" >&2
+            exit 1
+          fi
+          gh release create "$tag" "$file" "$file.sha256" --repo "$GH_REPO" --target 902e8d4459525d061f22b6c29ea81cbb021f1992 --title "OverDogs QA76 Android debug (TEST ONLY)" --notes-file RELEASE-NOTES.md --prerelease --draft --latest=false
+          mkdir verification
+          gh release download "$tag" --repo "$GH_REPO" --pattern "$file" --dir verification
+          cmp "$file" "verification/$file"
+          gh release edit "$tag" --repo "$GH_REPO" --draft=false --prerelease --latest=false
