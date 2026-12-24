@@ -3,6 +3,7 @@ extends VBoxContainer
 ## cách xem, không đổi kết quả.
 
 signal left
+signal choose_team
 signal formation_changed(formation: Array[int])
 signal speed_changed(speed: int)
 signal fight_finished(result: Dictionary)
@@ -45,6 +46,7 @@ var result_panel: ResultPanel
 var board: Board
 var back_button: Button
 var start_button: Button
+var team_button: Button
 var reset_button: Button
 var pause_button: Button
 var speed_buttons: Dictionary = {}
@@ -125,6 +127,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 
 	board = Board.new()
 	board.cell_tapped.connect(tap_cell)
+	board.cell_dropped.connect(_drop_cell)
 	board.skipped.connect(skip_intro)
 	add_child(board)
 
@@ -136,9 +139,15 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	add_child(_text_label)
 
 	_setup_bar = _bar()
-	reset_button = UiTheme.button("Xếp lại", func() -> void: reset_formation(), Vector2(110, 54))
+	team_button = UiTheme.button("Đội", choose_team.emit, Vector2(76, 54))
+	UiTheme.decorate(team_button, "team")
+	team_button.visible = stage.get("mode", "") not in ["tower", "weekly"]
+	_setup_bar.add_child(team_button)
+	reset_button = UiTheme.button("Xếp lại", reset_formation, Vector2(76, 54))
+	reset_button.add_theme_font_size_override("font_size", 13)
 	_setup_bar.add_child(reset_button)
 	start_button = UiTheme.button("Bắt đầu", func() -> void: start(), Vector2(0, 54))
+	UiTheme.decorate(start_button, "sword")
 	start_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiTheme.set_gold(start_button, true)
 	_setup_bar.add_child(start_button)
@@ -278,7 +287,10 @@ func _refresh_setup() -> void:
 	elif stage.goal == "hold":
 		_text_label.text = "Giữ 2/3 cọc đủ 20 giây để thắng, tối đa 90 giây. Chạm cún hoặc quái để xem."
 	else:
-		_text_label.text = "Chạm cún hoặc quái để xem. Chạm cún rồi chạm ô để đổi chỗ."
+		_text_label.text = OdLocale.text("Kéo để xếp đội · Chạm để xem chiêu")
+		var loans := squad.filter(func(u: Dictionary) -> bool: return u.get("loaned", false)).size()
+		if loans:
+			_text_label.text += "\n" + OdLocale.text("Thiếu %d cún · Mượn tự động", loans)
 
 	# Luật của các mode riêng có trong dữ liệu, không đánh đổi hướng dẫn chiến dịch.
 	if _selected < 0 and stage.get("mode", "") in ["tower", "weekly"]:
@@ -296,8 +308,18 @@ func _show_unit_card(id: int) -> void:
 		board.show_card("%s · %s" % [OdLocale.text(unit.name), reach], OdLocale.text(detail), false)
 	else:
 		var skill: Array = Texts.SKILLS.get(unit.skill, ["", ""])
-		board.show_card("%s · %s · %s" % [unit.name, OdLocale.text(Texts.ROLES.get(unit.role, "")), reach],
-				"%s: %s" % [OdLocale.text(skill[0]), OdLocale.text(skill[1])], true)
+		var loan := OdLocale.text(" · Mượn") if squad[id].get("loaned", false) else ""
+		var stats := "%s %d   %s %d   %s %d   %s" % [OdLocale.text("Máu"), unit.max_hp,
+			OdLocale.text("Lực"), roundi(unit.power_m / 1000.0), OdLocale.text("Tốc"), unit.speed, reach]
+		board.show_card("%s%s · %s" % [unit.name, loan, OdLocale.text(Texts.ROLES.get(unit.role, ""))],
+				"%s\n%s · %s\n%s" % [stats, OdLocale.text(skill[0]), DogBattle.skill_preview(squad[id]), OdLocale.text(skill[1])], true)
+
+
+func _drop_cell(from: int, to: int) -> void:
+	if mode != Mode.SETUP or not formation.has(from):
+		return
+	_selected = formation.find(from)
+	tap_cell(to)
 
 
 ## Chỉ khi xếp đội: chọn cún rồi chọn ô đích để dời hoặc đổi chỗ.

@@ -2,6 +2,15 @@ extends Control
 ## Bàn 5 x 6, ô vuông tính từ vùng còn trống. Phát lại sự kiện; không sửa trận.
 
 signal cell_tapped(cell: int)
+signal cell_dropped(from: int, to: int)
+
+# Một con trỏ điều khiển cả cử chỉ, kể cả khi đi qua ô khác.
+const NO_POINTER := -2
+var _pointer := NO_POINTER
+var _down := Vector2.ZERO
+var _source := -1
+var _drag: UnitToken
+var _target := -1
 ## Chạm vào bàn lúc đang đánh (để bỏ qua màn chào).
 signal skipped
 
@@ -74,6 +83,8 @@ func _init() -> void:
 	for cell: int in COLS * ROWS:
 		var node := Button.new()
 		node.flat = true
+		# Bàn nhận cả cử chỉ. Giữ nút để kích hoạt ô bằng mã.
+		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		node.focus_mode = Control.FOCUS_NONE
 		for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
 			node.add_theme_stylebox_override(state, StyleBoxEmpty.new())
@@ -109,10 +120,85 @@ func _init() -> void:
 func _on_input(event: InputEvent) -> void:
 	if fighting and event is InputEventMouseButton and event.pressed:
 		skipped.emit()
+	if fighting or event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_pointer_action(-1, event.position, event.pressed, event.canceled)
+	elif event is InputEventScreenTouch:
+		_pointer_action(event.index, event.position, event.pressed, event.canceled)
+	elif event is InputEventMouseMotion and _pointer == -1:
+		_move_pointer(event.position)
+	elif event is InputEventScreenDrag and _pointer == event.index:
+		_move_pointer(event.position)
+
+
+func _cell_at(at: Vector2) -> int:
+	if cell_px <= 0:
+		return -1
+	var grid := ((at - origin) / cell_px).floor()
+	if grid.x < 0 or grid.x >= COLS or grid.y < 0 or grid.y >= ROWS:
+		return -1
+	return int(grid.y) * COLS + int(grid.x)
+
+
+func _pointer_action(index: int, at: Vector2, pressed: bool, canceled: bool) -> void:
+	if pressed and not canceled and _pointer == NO_POINTER:
+		_source = _cell_at(at)
+		if _source >= 0:
+			_pointer = index
+			_down = at
+	elif index == _pointer and (not pressed or canceled):
+		var from := _source
+		var to := _cell_at(at)
+		var dragged := _drag != null
+		_cancel_drag()
+		if canceled:
+			return
+		if dragged:
+			if to >= PLAYER_FIRST_CELL and to != from and to not in sim.stage.get("blocked_cells", []):
+				cell_dropped.emit(from, to)
+		elif from == to:
+			cell_tapped.emit(from)
+
+
+func _move_pointer(at: Vector2) -> void:
+	if _drag == null:
+		if _source < PLAYER_FIRST_CELL or at.distance_to(_down) < 7.0:
+			return
+		for token: UnitToken in tokens:
+			if token.shown_cell == _source and not token.unit.is_foe:
+				_drag = token
+				_drag.z_index = 1
+				_drag.selected = true
+				_drag.queue_redraw()
+				break
+	if _drag != null:
+		_drag.position = at - Vector2(0.5, 0.65) * cell_px
+		_target = _cell_at(at)
+		_overlay.queue_redraw()
+
+
+func _cancel_drag() -> void:
+	if _drag != null:
+		_drag.position = cell_position(_source)
+		_drag.z_index = 0
+		_drag.selected = _drag.unit.id == selected_id
+		_drag.queue_redraw()
+		_drag = null
+		_overlay.queue_redraw()
+	_pointer = NO_POINTER
+	_source = -1
+	_target = -1
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_cancel_drag()
 
 
 ## Dựng quân mới cho một trận (hoặc bản xem trước khi xếp đội).
 func show_sim(source: DogBattle, in_fight: bool) -> void:
+	_cancel_drag()
 	sim = source
 	fighting = in_fight
 	_split_display_finished = false
@@ -458,6 +544,7 @@ func mismatch() -> String:
 
 
 func _layout() -> void:
+	_cancel_drag()
 	var old_origin := origin
 	var old_cell := cell_px
 	cell_px = floorf(minf(size.x / COLS, (size.y - BANNER_STRIP) / ROWS))
@@ -676,7 +763,11 @@ func _draw_overlay() -> void:
 		for k: int in 4:
 			var point := bush.position + Vector2((0.12 + k * 0.21) * cell_px, bush.size.y * 0.88)
 			_overlay.draw_line(point, point + Vector2(0.09, -0.13) * cell_px, Color("#d8e6ff") if eclipse else Color("#d3eab0"), 2.0)
-	if not fighting and selected_id >= 0:
+	if _target >= PLAYER_FIRST_CELL and _target not in sim.stage.get("blocked_cells", []):
+		var landing := Rect2(cell_position(_target), Vector2.ONE * cell_px).grow(-3)
+		_overlay.draw_rect(landing, Color(UiTheme.GOLD, 0.33))
+		_overlay.draw_rect(landing, UiTheme.GOLD, false, 3.0)
+	if not fighting and (selected_id >= 0 or _drag != null):
 		for cell: int in range(PLAYER_FIRST_CELL, COLS * ROWS):
 			_overlay.draw_rect(Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-3), Color(UiTheme.GOLD, 0.7), false, 1.5)
 	var alarm := 0.5 + 0.5 * sin(_pulse * 0.014)

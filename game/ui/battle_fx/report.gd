@@ -73,3 +73,18 @@ static func contribution(stat: Dictionary, set4: String) -> String:
 		"chay":
 			parts.append(OdLocale.text("Chạy Đồng +%d%% thanh đầu", stat.set_value / 10))
 	return " · ".join(parts)
+
+
+## One full gauge is worth one basic attack. Count only effective support.
+## Ties keep formation order. Do not award an MVP in an idle battle.
+static func mvp(sim: DogBattle, stats: Array) -> int:
+	var best := -1
+	var highest := 0
+	for stat: Dictionary in stats:
+		var actor := sim.units[int(stat.unit)]
+		var tempo := Fx.mul(actor.power_m, int(stat.gauge_given) + int(stat.gauge_cut))
+		var value := (int(stat.damage) + int(stat.healed) + int(stat.shielded)) * Fx.ONE + tempo
+		if value > highest:
+			highest = value
+			best = actor.id
+	return best

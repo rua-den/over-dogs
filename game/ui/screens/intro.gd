@@ -6,6 +6,8 @@ var step: int = 0
 var language_buttons: Dictionary = {}
 var prompt_label: Label
 
+var _chosen := "vang"
+var _choices: Dictionary = {}
 var _pup: Control
 var _box: VBoxContainer
 
@@ -28,7 +30,8 @@ func build() -> void:
 	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	logo.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_BEGIN
 	column.add_child(logo)
-	_pup = DogView.make("vang-battle", 190, {}, "down")
+	_chosen = player.starter_id()
+	_pup = DogView.make(GameData.dog(_chosen).art, 144, {}, "down")
 	_pup.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_child(_pup)
 	# Available even on the very first launch; this preference never edits the save.
@@ -56,10 +59,20 @@ func _clear_box() -> void:
 
 
 func _show_name() -> void:
-	prompt_label = wrapped("Một cún con đứng trước cổng.", 17, UiTheme.INK, true, true)
+	prompt_label = wrapped("1/3 · Chọn cún đầu đàn", 17, UiTheme.INK, true, true)
 	_box.add_child(prompt_label)
+	var choices := row(_box, 5)
+	for id: String in Player.STARTERS:
+		var dog := GameData.dog(id)
+		var option := button(dog.name, _select.bind(id), 56, 58)
+		option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		option.icon = load("res://assets/portraits/%s.webp" % dog.art)
+		option.add_theme_constant_override("icon_max_width", 32)
+		choices.add_child(option)
+		_choices[id] = option
+		UiTheme.set_gold(option, id == _chosen)
 	name_edit = LineEdit.new()
-	name_edit.text = "Vàng"
+	name_edit.text = GameData.dog(_chosen).name
 	name_edit.max_length = Player.NAME_LIMIT
 	name_edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_edit.custom_minimum_size = Vector2(0, BUTTON_H)
@@ -72,11 +85,27 @@ func _show_name() -> void:
 	_box.add_child(primary_button)
 
 
+func _select(id: String) -> void:
+	if name_edit.text == GameData.dog(_chosen).name:
+		name_edit.text = GameData.dog(id).name
+	_chosen = id
+	for key: String in _choices:
+		UiTheme.set_gold(_choices[key], key == id)
+	var column := _pup.get_parent()
+	var index := _pup.get_index()
+	_pup.queue_free()
+	_pup = DogView.make(GameData.dog(id).art, 144, {}, "down")
+	_pup.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	column.add_child(_pup)
+	column.move_child(_pup, index)
+
+
 func _named() -> void:
 	if step != 0:
 		return
 	var text := name_edit.text.strip_edges()
-	player.set_dog_name(text if text != "" else "Vàng")
+	player.adopt(_chosen)
+	player.set_dog_name(text if text != "" else GameData.dog(_chosen).name)
 	app.save_now()
 	_show_hungry()
 
@@ -84,9 +113,10 @@ func _named() -> void:
 func _show_hungry() -> void:
 	step = 1
 	_clear_box()
-	prompt_label = wrapped(OdLocale.text("%s đói rồi.", player.dog_name("vang")), 17, UiTheme.INK, true, true)
+	prompt_label = wrapped(OdLocale.text("%s đói rồi.", player.dog_name(player.starter_id())), 17, UiTheme.INK, true, true)
 	_box.add_child(prompt_label)
-	primary_button = button("Cho ăn", _fed)
+	primary_button = button("2/3 · Cho ăn", _fed)
+	UiTheme.decorate(primary_button, "rice", 32)
 	UiTheme.set_gold(primary_button, true)
 	_box.add_child(primary_button)
 
@@ -99,15 +129,17 @@ func _fed() -> void:
 	var hop := create_tween()
 	hop.tween_property(_pup, "scale", Vector2(1.08, 0.92), 0.12)
 	hop.tween_property(_pup, "scale", Vector2.ONE, 0.18)
-	_pup.pivot_offset = Vector2(95, 190)
+	_pup.pivot_offset = Vector2(72, 144)
 
 
 func _show_rats() -> void:
 	step = 2
 	_clear_box()
-	prompt_label = wrapped(OdLocale.text("Lũ chuột kéo tới ngõ! Bốn bạn hàng xóm sang giúp %s.", player.dog_name("vang")), 17, UiTheme.INK, true, true)
+	prompt_label = wrapped(OdLocale.text("Lũ chuột kéo tới ngõ! Bốn bạn hàng xóm sang giúp %s.", player.dog_name(player.starter_id())), 17, UiTheme.INK, true, true)
 	_box.add_child(prompt_label)
-	primary_button = button("Ra đuổi chuột", func() -> void: app.open_stage(1))
+	_box.add_child(wrapped("Kéo cún để đổi chỗ. Chạm cún để xem chiêu. Bấm Bắt đầu để cả đàn tự đánh.", 15, UiTheme.MUTED, false, true))
+	primary_button = button("3/3 · Xếp đội", func() -> void: app.open_stage(1))
+	UiTheme.decorate(primary_button, "sword")
 	UiTheme.set_gold(primary_button, true)
 	_box.add_child(primary_button)
 
@@ -123,6 +155,6 @@ func _set_language(code: String) -> void:
 	_refresh_language_buttons()
 	# Don't rebuild the name edit or lose an in-progress name.
 	if step == 1:
-		prompt_label.text = OdLocale.text("%s đói rồi.", player.dog_name("vang"))
+		prompt_label.text = OdLocale.text("%s đói rồi.", player.dog_name(player.starter_id()))
 	elif step == 2:
-		prompt_label.text = OdLocale.text("Lũ chuột kéo tới ngõ! Bốn bạn hàng xóm sang giúp %s.", player.dog_name("vang"))
+		prompt_label.text = OdLocale.text("Lũ chuột kéo tới ngõ! Bốn bạn hàng xóm sang giúp %s.", player.dog_name(player.starter_id()))

@@ -10,7 +10,7 @@ extends RefCounted
 
 @warning_ignore_start("integer_division")
 
-const RULES_VERSION := "dogs-3-granary"
+const RULES_VERSION := "dogs-4-assist"
 const TICK_MS := 300
 const COLS := 5
 const ROWS := 6
@@ -99,6 +99,29 @@ var _fx: Array = []
 var _ev_kind := ""
 var _ev_skill := ""
 var _ev_target := -1
+
+
+## Repeat-cast values before armor, target caps, counters and temporary effects.
+static func skill_preview(unit: Dictionary) -> String:
+	var skill: Dictionary = unit.get("skill", {})
+	var kind: String = skill.get("kind", "")
+	if not SKILL_KEYS.has(kind):
+		return ""
+	var values: Dictionary = SKILL_KEYS[kind].duplicate()
+	values.merge(skill, true)
+	var parts: Array[String] = []
+	var tier := int(unit.skill_pm)
+	for key: String in ["hit_pm", "heal_pm", "shield_pm"]:
+		if values.has(key):
+			var points := Fx.points(Fx.mul(Fx.mul(unit.power_m, values[key]), tier))
+			var fmt: String = {"hit_pm":"Đòn %d", "heal_pm":"Hồi %d", "shield_pm":"Khiên %d"}[key]
+			parts.append(OdLocale.text(fmt, points))
+	if values.has("cut"):
+		parts.append("−%d%% ATB" % (mini(1000, Fx.mul(values.cut, tier) if kind == "trick" else int(values.cut)) / 10))
+	if values.has("gauge"):
+		parts.append("+%d%% ATB" % (Fx.mul(values.gauge, tier) / 10))
+	parts.append(OdLocale.text("%d lượt", skill.every))
+	return " · ".join(parts)
 
 
 static func create(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle:
@@ -497,6 +520,8 @@ func _turn(u: DogUnit) -> void:
 		if u.focus >= 0:
 			_set_focus(u, -1)
 	else:
+		var before_cell := u.cell
+		var before_foes := _foe_alive
 		u.charge += 1
 		var used := false
 		if u.kind != Kind.NONE and u.charge >= (u.every if u.skill_used else u.first):
@@ -516,6 +541,15 @@ func _turn(u: DogUnit) -> void:
 				_basic_attack(u, t, Fx.ONE)
 			else:
 				_advance(u)
+		# After a knockout, take one step toward the nearest reachable fight.
+		# Never chain attacks, abandon a stake or double-move after a leap.
+		var clear_sight := _conceal_mask == 0 and int(stage.get("range_penalty", 0)) == 0
+		if clear_sight and not _hold and _foe_alive > 0 and _foe_alive < before_foes and u.cell == before_cell and _pick(u) == null:
+			var action := _ev_kind
+			_advance(u)
+			_ev_kind = action
+			if record_events and u.cell != before_cell:
+				_fx.back()["source"] = "assist"
 	# Gạch nóng tính sau lượt thật, trên ô kết lượt. Không có lượt phụ và không nhân với tốc độ UI.
 	if _hot_mask & (1 << u.cell) and (_hold or (_ally_alive > 0 and _foe_alive > 0)):
 		_kiln_heat(u)

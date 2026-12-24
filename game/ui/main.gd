@@ -72,6 +72,7 @@ var _losses: int = 0
 var _hint_shown: bool = false
 
 var _host: Control
+var _toast_tween: Tween
 var _toast_left: float = 0.0
 ## Thưởng chờ hiện sau khi rời trận.
 var _pending: Array[Dictionary] = []
@@ -200,6 +201,7 @@ func _show_toast_on(text: String) -> void:
 		slot.visible = text != ""
 
 
+
 func _set_unsaved(kind: String) -> void:
 	unsaved = kind
 	save_button.visible = kind != ""
@@ -221,7 +223,14 @@ func retry_save() -> void:
 
 func show_toast(text: String) -> void:
 	_show_toast_on(OdLocale.text(text))
-	_toast_left = 3.0
+	_toast_left = 4.5
+	if _toast_tween != null and _toast_tween.is_valid():
+		_toast_tween.kill()
+	var banner: Label = screen.toast_label if screen != null and screen.toast_label != null else toast
+	_toast_tween = banner.create_tween().set_parallel()
+	_toast_tween.tween_property(banner, "offset_top", 58.0, 0.22).from(34.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_toast_tween.tween_property(banner, "modulate:a", 1.0, 0.14).from(0.25)
+	_toast_tween.tween_property(banner, "modulate:a", 0.0, 0.28).set_delay(4.2)
 
 
 func toast_text() -> String:
@@ -256,7 +265,7 @@ func unlocked(feature: String) -> bool:
 		"meals":
 			return p.claimed >= 3
 		"team":
-			return p.claimed >= 4
+			return not p.dogs.is_empty()
 		"photo":
 			return p.claimed >= 5
 		"tower":
@@ -397,6 +406,11 @@ func open_stage(n: int) -> void:
 	_tower_pending.clear()
 	_show_battle(Progression.stage_for_battle(n), player.squad_for_stage(n), Progression.foe_pm(n))
 	battle.left.connect(_leave_battle.bind(n))
+	battle.choose_team.connect(func() -> void:
+		if _pending.is_empty():
+			go("team", {"stage": n})
+		else:
+			_leave_battle(n))
 	battle.formation_changed.connect(_on_formation)
 	_moves = 0
 	battle.formation_changed.connect(func(_cells: Array[int]) -> void: _moves += 1)

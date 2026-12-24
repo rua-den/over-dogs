@@ -14,7 +14,7 @@ var new_player_button: Button
 func build() -> void:
 	frame("Cài đặt")
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
-	var pup := DogView.make("vang-battle", 104, player.state.dogs.vang.gear, "down")
+	var pup := DogView.make(GameData.dog(player.starter_id()).art, 104, player.state.dogs[player.starter_id()].gear, "down")
 	pup.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	body.add_child(pup)
 	var language := card(body)

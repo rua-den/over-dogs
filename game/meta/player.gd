@@ -61,6 +61,26 @@ func _init(player_state: Dictionary, today: Callable = Callable()) -> void:
 	_today = today
 
 
+const STARTERS := ["vang", "bap", "milo"]
+
+
+func starter_id() -> String:
+	return state.get("starter", "vang")
+
+
+func adopt(id: String) -> void:
+	if id not in STARTERS or state.name != "" or state.claimed != 0 or state.dogs.size() != 1:
+		return
+	state.starter = id
+	state.focus = id
+	state.team = [id]
+	state.dogs = {id: _new_dog(1)}
+
+
+func arrival_id(id: String) -> String:
+	return "vang" if id == starter_id() else id
+
+
 static func default_state() -> Dictionary:
 	var dog: String = GameData.economy().start_dog
 	return {
@@ -68,6 +88,7 @@ static func default_state() -> Dictionary:
 		"stone": 0,
 		"shards": {},
 		"focus": dog,
+		"starter": dog,
 		"dogs": {dog: _new_dog(1)},
 		"team": [dog],
 		"slots": {"collar": 1, "vest": 1, "band": 1, "paws": 1},
@@ -113,6 +134,11 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 		out.weekly_last_paid = int(week)
 	var shards := _dict(raw.get("shards"))
 	var dogs := _dict(raw.get("dogs"))
+	var first: Variant = raw.get("starter")
+	if first in STARTERS and dogs.get(first) is Dictionary:
+		out.starter = first
+		out.focus = first
+		out.dogs.clear()
 	for id: String in GameData.DOG_IDS:
 		var count := _int(shards.get(id), 0, CAP, 0)
 		if count > 0:
@@ -214,7 +240,7 @@ static func _is_day(value: Variant) -> bool:
 
 ## Tên hiện trong game; chỉ con cún đầu đàn đặt được tên, lưu trên máy.
 func dog_name(dog_id: String) -> String:
-	if dog_id == GameData.economy().start_dog and state.name != "":
+	if dog_id == starter_id() and state.name != "":
 		return state.name
 	return GameData.dog(dog_id).name
 
@@ -368,31 +394,29 @@ func set_focus(dog_id: String) -> Dictionary:
 ## Đội ra trận ở màn n: đội của mình, thiếu thì mượn cún khách cho đủ 5.
 func team_for_stage(n: int) -> Array:
 	var team: Array = state.team.duplicate()
-	if n <= GameData.stage_count():
-		for id: String in GameData.economy().guests:
-			if team.size() < TEAM_SIZE and not state.dogs.has(id):
-				team.append(id)
-	# Trùm nhỏ đầu tiên, chưa qua: Mây sang giúp, thay con cuối đội (không thay Vàng).
-	if lends_may(n):
-		var out := team.size() - 1 if team.size() >= TEAM_SIZE else team.size()
-		if out < team.size() and team[out] == GameData.economy().start_dog:
-			out -= 1
-		if out == team.size():
-			team.append(MAY_ID)
-		else:
-			team[out] = MAY_ID
+	if state.dogs.size() >= TEAM_SIZE or n > GameData.stage_count():
+		return team
+	# Dành ô cuối cho Mây nếu còn thiếu. Không bao giờ thay cún đã chọn.
+	var may_guest := lends_may(n)
+	var limit := TEAM_SIZE - int(may_guest)
+	for guest: String in GameData.economy().guests:
+		var id := arrival_id(guest)
+		if team.size() < limit and not state.dogs.has(id) and not team.has(id):
+			team.append(id)
+	if may_guest:
+		team.append(MAY_ID)
 	return team
 
 
 func lends_may(n: int) -> bool:
-	return n == MAY_LOAN_STAGE and state.claimed < n and not state.dogs.has(MAY_ID)
+	return n == MAY_LOAN_STAGE and state.claimed < n and state.dogs.size() < TEAM_SIZE and not state.dogs.has(MAY_ID)
 
 
 ## Cún mới về mà chuyện cứu chưa được xem.
 func unseen_stories() -> Array[String]:
 	var out: Array[String] = []
 	for id: String in state.dogs:
-		if id != GameData.economy().start_dog and not state.seen.has("story:" + id):
+		if id != starter_id() and not state.seen.has("story:" + id):
 			out.append(id)
 	return out
 
@@ -440,8 +464,7 @@ func squad_for_stage(n: int) -> Array[Dictionary]:
 		var build: Dictionary = state.dogs[id] if state.dogs.has(id) else _new_dog(_join_level())
 		var unit := Progression.build_unit(id, build, state.slots, team)
 		unit.name = dog_name(id)
-		if id == MAY_ID and lends_may(n):
-			unit.name += " (mượn)"
+		unit.loaned = not state.dogs.has(id)
 		_apply_meal(unit)
 		squad.append(unit)
 	return squad
@@ -533,11 +556,12 @@ func claim_stage(n: int) -> Dictionary:
 				reward.tier += 1
 		_give_item(reward.item, reward.tier)
 	for arrival: Dictionary in eco.arrivals:
-		if arrival.stage == n and not state.dogs.has(arrival.dog):
-			state.dogs[arrival.dog] = _new_dog(_join_level())
+		var recruit := arrival_id(arrival.dog)
+		if arrival.stage == n and not state.dogs.has(recruit):
+			state.dogs[recruit] = _new_dog(_join_level())
 			if state.team.size() < TEAM_SIZE:
-				state.team.append(arrival.dog)
-			reward.dog = arrival.dog
+				state.team.append(recruit)
+			reward.dog = recruit
 	return _yes({"reward": reward})
 
 

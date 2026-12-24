@@ -108,7 +108,7 @@ func _records() -> void:
 	await _open()
 	_main.screen.name_edit.text = NAME
 	await _press("Đón về")
-	await _press("Cho ăn")
+	await _press("2/3 · Cho ăn")
 	await _fight(1)
 	_main.go("home")
 	await _frames()
@@ -207,7 +207,7 @@ func _unwritable() -> void:
 	DirAccess.make_dir_recursive_absolute(LOG_DIR + "/log.csv")
 	await _open()
 	await _press("Đón về")
-	await _press("Cho ăn")
+	await _press("2/3 · Cho ăn")
 	await _fight(1)
 	_check(_main.battle.result_panel != null, "không ghi được nhật ký vẫn đánh xong trận")
 

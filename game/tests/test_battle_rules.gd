@@ -74,6 +74,7 @@ func _init() -> void:
 	_focus()
 	_boss()
 	_move()
+	_assist()
 	_hold()
 	_timeout()
 	_dies_before_turn()
@@ -239,6 +240,36 @@ func _move() -> void:
 	var c := battle([[27, dog("a")]], [foe(2), foe(14, {"pattern": "weak", "hp": 5})])
 	act(c, 2)
 	eq(c.units[2].cell != 14, true, "quái weak đi tìm con yếu")
+
+
+func _assist() -> void:
+	var b := battle([[15, dog("a")], [18, dog("b")]], [foe(10, {"hp": 50}), foe(13), foe(4)])
+	var e := act(b, 0)
+	eq(e.kind, "attack", "vẫn hiển thị đòn kết liễu")
+	eq(e.effects.back().source, "assist", "ghi lại bước hỗ trợ")
+	eq(b.units[0].cell, 10, "đi một ô tới quái gần bạn")
+	eq(b.units[3].hp, 1000, "không tấn công hai lần")
+	var nearby := battle([[15, dog("a", "", {"range": 2})]], [foe(10, {"hp": 50}), foe(11)])
+	act(nearby, 0)
+	eq(nearby.units[0].cell, 15, "có quái trong tầm thì đứng lại")
+	var stake := battle([[15, dog("a")]], [foe(10, {"hp": 50}), foe(0)], "hold")
+	act(stake, 0)
+	eq(stake.units[0].cell, 15, "không bỏ cọc để hỗ trợ")
+	var scaled := battle([[15, dog("xu", "trick", {"skill_pm": 1200}, {"cut": 500})]], [foe(10)])
+	scaled.units[1].gauge = 800
+	charged(scaled, 0)
+	eq(scaled.units[1].gauge, 201, "lùi thanh theo bậc chiêu")
+	var report := preload("res://ui/battle_fx/report.gd")
+	eq(report.mvp(b, b.result().stats), 0, "MVP đòn kết liễu")
+	b.units[1].stat_healed = 75
+	eq(report.mvp(b, b.result().stats), 1, "MVP tính cả hồi máu")
+	var build := {"level":1, "star":1, "gear":{}}
+	var slots := {"collar":1, "paws":1, "band":1, "vest":1}
+	var plain := Progression.build_unit("may", build, slots, ["may"])
+	build.gear.paws = {"item":"runner-paws", "tier":3}
+	var fast := Progression.build_unit("may", build, slots, ["may"])
+	eq(fast.skill.gauge > plain.skill.gauge, true, "Mây thêm thanh nhờ trang bị tăng tốc")
+	eq(DogBattle.skill_preview(fast) != DogBattle.skill_preview(plain), true, "mô tả phản ánh đồ")
 
 
 func _hold() -> void:

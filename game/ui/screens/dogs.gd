@@ -5,6 +5,7 @@ var dog_buttons: Dictionary = {}
 
 
 func build() -> void:
+	DogView.yard_backdrop(self)
 	frame(OdLocale.text("Đàn chó"))
 	var grid := GridContainer.new()
 	grid.columns = 3
@@ -20,6 +21,15 @@ func build() -> void:
 				13, UiTheme.MUTED)
 		var node := tile(func() -> void: app.go("dog", {"dog": id}), Vector2(108, 154),
 				[portrait(GameData.dog(id).art, 76), name, info], id in player.state.team)
+		if id in player.state.team:
+			var badge := TextureRect.new()
+			badge.texture = UiTheme.icon("check")
+			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			badge.size = Vector2(20, 20)
+			badge.position = Vector2(5, 5)
+			node.add_child(badge)
 		fit_card_name(name, node)
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(node)

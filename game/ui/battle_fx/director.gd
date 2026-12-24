@@ -167,6 +167,10 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 				var style: String = {"dig": "burrow", "leap": "arc", "zoom": "zoom"}.get(skill, "walk")
 				var goal := board.centre(to)
 				token.shown_cell = to
+				if effect.get("source", "") == "assist":
+					# Keep the strike origin and facing until contact, then run.
+					token.move_to(board.cell_position(to), 260.0 / speed, "walk", arrive)
+					continue
 				if skill == "guard":
 					# _rescue đã cho Vàng chạy.
 					continue
@@ -308,7 +312,7 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 			board.spawn("snore", start, start, length)
 
 	if skill != "":
-		sound = "skill"
+		sound = "bark" if skill in ["guard", "bark", "herd"] else "skill"
 	var beat: float = RESCUE_BEAT_MS[speed] if skill == "guard" else BEAT_MS[speed]
 	var basic := kind == "attack" or kind == "sweep"
 	return {"beat": beat if skill != "" or kind == "sweep" else 0.0, "skill": skill, "sound": sound,

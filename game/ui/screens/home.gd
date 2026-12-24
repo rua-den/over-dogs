@@ -55,13 +55,15 @@ func build() -> void:
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
 	words.add_theme_constant_override("separation", 0)
 	strip.add_child(words)
-	var pack := UiTheme.label(OdLocale.text("Đàn %s · %d cún", [player.dog_name("vang"), player.state.dogs.size()]), 15, UiTheme.INK, true)
+	var pack := UiTheme.label(OdLocale.text("Đàn %s · %d cún", [player.dog_name(player.starter_id()), player.state.dogs.size()]), 15, UiTheme.INK, true)
 	pack.clip_text = true
 	pack.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	words.add_child(pack)
-	money_label = UiTheme.label("", 14, UiTheme.GOLD, true)
-	words.add_child(money_label)
-	refresh_money()
+	build_resource_strip(words)
+	var help := button("?", _guide.bind(0), 52, 52)
+	help.add_theme_font_size_override("font_size", 24)
+	help.tooltip_text = OdLocale.text("Hướng dẫn")
+	strip.add_child(help)
 	settings_button = GearButton.new()
 	settings_button.pressed.connect(func() -> void: app.go("settings"))
 	strip.add_child(settings_button)
@@ -91,10 +93,58 @@ func build() -> void:
 		chest_button = _item("chest", OdLocale.text("Quà ngày" if player.state.played >= 2 else "Rương"), open_chest)
 		var ledger := player.daily_status()
 		chest_button.ready_bounce = not ledger.is_empty() and (not ledger.chest or (ledger.finished and not ledger.quest))
+		if not ledger.is_empty() and ledger.chest:
+			if ledger.split and not ledger.quest:
+				chest_button.kind = "quest"
+				chest_button.caption(OdLocale.text("Nhiệm vụ"))
+			elif ledger.split:
+				chest_button.kind = "clock"
+				_update_clock()
+				var timer := Timer.new()
+				timer.wait_time = 1.0
+				timer.timeout.connect(_update_clock)
+				add_child(timer)
+				timer.start()
+			else:
+				chest_button.hide()
 	if app.unlocked("photo"):
 		photo_button = _item("photo", OdLocale.text("Ảnh đàn"), func() -> void: app.go("photo"))
 	resized.connect(_layout)
 	_layout.call_deferred()
+
+
+func _guide(index: int) -> void:
+	var steps := [
+		["paw", "Đàn chó", "Chạm chân cún, chọn một bạn rồi chạm tên chiêu để xem sức mạnh."],
+		["bag", "Đồ", "Chọn cún và ô đồ. Xem chỉ số thay đổi trước khi mặc."],
+		["team", "Đội", "Chọn đủ 5 cún. Nếu đàn còn ít, hàng xóm sẽ tự sang giúp."],
+		["map", "Bản đồ", "Chọn màn sáng trên đường mòn. Xem quái và mục tiêu trước khi đánh."],
+		["sword", "Xếp đội", "Kéo cún đỡ đòn lên trước, cún đánh xa ra sau. Thanh vàng đầy thì cún tự hành động."],
+		["rice", "Bát cơm", "Thắng trận để lấy cơm nâng cấp. Sau màn 3, chạm bát cơm ở sân để chọn bữa tăng sức."]
+	]
+	var step: Array = steps[index]
+	var pic := TextureRect.new()
+	pic.texture = UiTheme.icon(step[0])
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.custom_minimum_size = Vector2(0, 54)
+	var actions := []
+	if index + 1 < steps.size():
+		actions.append(["Tiếp", _guide.bind(index + 1), true])
+	if index > 0:
+		actions.append(["Lùi", _guide.bind(index - 1)])
+	actions.append(["Đóng", func() -> void: pass, index == steps.size() - 1])
+	app.popup("%d/%d · %s" % [index + 1, steps.size(), OdLocale.text(step[1])],
+			[pic, wrapped(OdLocale.text(step[2]), 17, UiTheme.INK, false, true)], actions)
+
+
+func _update_clock() -> void:
+	if player.state.day != str(app.today.call()) and app.overlay == null:
+		app.go("home")
+		return
+	var now := Time.get_time_dict_from_system()
+	var left := 86400 - int(now.hour) * 3600 - int(now.minute) * 60 - int(now.second)
+	@warning_ignore("integer_division")
+	chest_button.caption("%02d:%02d:%02d" % [left / 3600, left / 60 % 60, left % 60])
 
 
 func _item(kind: String, text: String, action: Callable) -> Button:
@@ -124,6 +174,11 @@ func _build_bottom() -> void:
 		team_button = _nav(nav, OdLocale.text("Đội"), func() -> void: app.go("team"))
 	map_button = _nav(nav, OdLocale.text("Bản đồ"), func() -> void: app.go("map"))
 
+	for pair: Array in [[dogs_button, "paw"], [bag_button, "bag"], [team_button, "team"], [map_button, "map"]]:
+		if pair[0] != null:
+			UiTheme.decorate(pair[0], pair[1], 22)
+			pair[0].vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+			pair[0].icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var next: int = app.max_open_stage()
 	var all_done: bool = player.state.claimed >= GameData.stage_count()
 	if player.frontier_story_pending():
@@ -131,6 +186,7 @@ func _build_bottom() -> void:
 	else:
 		primary_button = button(OdLocale.text("Chơi lại màn %d" if all_done or next <= player.state.claimed else "Đi tiếp: Màn %d", next),
 				func() -> void: app.open_stage(next))
+	UiTheme.decorate(primary_button, "sword")
 	UiTheme.set_gold(primary_button, true)
 	primary_button.add_theme_font_size_override("font_size", 19)
 	if app.unlocked("tower"):
@@ -166,7 +222,7 @@ func _nav(parent: Control, text: String, action: Callable) -> Button:
 func yard_rect() -> Rect2:
 	var top := maxf(150.0, size.y * 0.24)
 	for node: Button in [bowl_button, chest_button, photo_button]:
-		if node != null:
+		if node != null and node.visible:
 			top = maxf(top, node.position.y + node.size.y - 14.0)
 	var bottom := _bottom.global_position.y - global_position.y - 4.0
 	return Rect2(14, top, size.x - 28, maxf(bottom - top, YardDog.SIDE))
@@ -276,7 +332,7 @@ func open_chest() -> void:
 	app.save_now()
 	refresh_money()
 	chest_button.ready_bounce = false
-	chest_button.queue_redraw()
+	chest_button.hide()
 	if app.unsaved != "":
 		app.popup("Chưa lưu được", [wrapped(OdLocale.text("Quà trong rương đang được giữ, chưa vào kho."), 16, UiTheme.INK, false, true)],
 				[["Đóng", func() -> void: app.go("home"), true]])

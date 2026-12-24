@@ -55,7 +55,7 @@ func run() -> void:
 					break
 			await frames(8)
 			check(chose and main.player.state.meal.id == "comnam", "real meal button accepted")
-			check(main.toast_text() != "" and home.yard_rect().end.y < before.end.y, "toast visibly moves controls")
+			check(main.toast_text() != "" and home.toast_label.visible and home.yard_rect().end.y == before.end.y, "floating toast leaves controls stable")
 			audit(home,"after meal toast")
 			var shrink: float = before.end.y - home.yard_rect().end.y
 			# Start trick in wider yard, shrink it during movement; preserve action and bounds.

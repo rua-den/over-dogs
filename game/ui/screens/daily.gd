@@ -28,6 +28,7 @@ func build() -> void:
 		eco.daily.shards, player.dog_name(player.state.focus)]),15,UiTheme.INK))
 	chest_button = button(OdLocale.text("Đã mở rương" if ledger.chest else "Mở rương"),
 		func() -> void: claim_requested.emit("chest"),56,56)
+	UiTheme.decorate(chest_button, "check" if ledger.chest else "chest")
 	chest_button.disabled = ledger.chest
 	chest.add_child(chest_button)
 	if ledger.split:
@@ -42,6 +43,7 @@ func build() -> void:
 			("Nhận quà nhiệm vụ" if ledger.finished else "Tới bản đồ")),func() -> void:
 				if ledger.finished: claim_requested.emit("quest")
 				else: fight_requested.emit(),56,56)
+		UiTheme.decorate(quest_button, "check" if ledger.quest else "flag")
 		quest_button.disabled = ledger.quest
 		quest.add_child(quest_button)
 	body.add_child(button("Đổi quà",func() -> void: app.go("shop",{"from":"daily"})))

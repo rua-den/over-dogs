@@ -17,38 +17,47 @@ func back() -> void:
 
 
 func build() -> void:
-	dog_id = args.get("dog", "vang")
+	DogView.yard_backdrop(self)
+	dog_id = args.get("dog", player.starter_id())
 	if not player.state.dogs.has(dog_id):
 		dog_id = player.state.team[0]
 	var data := GameData.dog(dog_id)
 	var dog: Dictionary = player.state.dogs[dog_id]
 	frame("%s · %s" % [player.dog_name(dog_id), OdLocale.text(data.breed)])
 
-	var head := pinned_row(10)
+	var head := pinned_row(6)
+	head.alignment = BoxContainer.ALIGNMENT_CENTER
+	if app.unlocked("gear"):
+		_slot_column(head, dog, ["collar", "band"])
 	view = _big_view(data.art, dog)
+	view.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(view)
-	var about := VBoxContainer.new()
-	about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	about.alignment = BoxContainer.ALIGNMENT_CENTER
-	head.add_child(about)
-	about.add_child(wrapped(OdLocale.text("%s · tầm %d", [OdLocale.text(Texts.ROLES[data.role]), data.range]), 15, UiTheme.GOLD, true))
+	if app.unlocked("gear"):
+		_slot_column(head, dog, ["vest", "paws"])
+	if args.get("changed", false) and view is DogView:
+		view.celebrate()
+
+	var status_row := row(body, 4)
+	status_row.add_child(wrapped(OdLocale.text("%s · tầm %d", [OdLocale.text(Texts.ROLES[data.role]), data.range]), 14, UiTheme.GOLD, true))
 	var count: int = dog.gear.size()
 	var fitted: int = view.layer_count() if view is DogView else 0
 	var text := OdLocale.text("Chưa mặc đồ") if count == 0 else OdLocale.text("Đang mặc %d món", count)
 	if fitted < count:
 		text += OdLocale.text(" · %d món chưa có hình", count - fitted)
 	var status := wrapped(text, 13, UiTheme.MUTED)
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	status.name = "ProfileGearStatus"
-	about.add_child(status)
-	var skill: Array = Texts.SKILLS[data.skill.kind]
-	var skill_box := card(body)
-	skill_box.add_child(wrapped("%s: %s" % [OdLocale.text(skill[0]), OdLocale.text(skill[1])], 14))
+	status.visible = app.unlocked("gear") or count > 0
+	status_row.add_child(status)
 
 	_build_level(dog)
-	if app.unlocked("stars"):
-		_build_stars(dog)
+	_build_skill(data, dog)
+	if max_button != null:
+		body.add_child(max_button)
 	if app.unlocked("gear"):
 		_build_gear(dog)
+	if app.unlocked("stars"):
+		_build_stars(dog)
 
 	var cost := Progression.level_cost(dog.level)
 	if not app.unlocked("level") or dog.level >= GameData.economy().growth.max_level:
@@ -58,12 +67,45 @@ func build() -> void:
 	else:
 		primary(OdLocale.text("Thiếu %s cơm", Player.group(cost - player.state.rice)), func() -> void: pass).disabled = true
 
+	if app.unlocked("level") and dog.level < GameData.economy().growth.max_level:
+		UiTheme.decorate(primary_button, "rice", 26)
+
+
+func _build_skill(data: Dictionary, dog: Dictionary) -> void:
+	var skill: Array = Texts.SKILLS[data.skill.kind]
+	var box := card(body, UiTheme.GOLD)
+	var details := button(OdLocale.text(skill[0]) + "   ›", _skill_steps.bind(data, dog), 56, 56)
+	details.name = "SkillDetails"
+	UiTheme.decorate(details, {"do":"shield", "can":"sword", "sua":"bolt", "ho":"heart"}[data.role], 28)
+	box.add_child(details)
+	var now := Progression.build_unit(dog_id, dog, player.state.slots, player.state.team)
+	var preview := wrapped(DogBattle.skill_preview(now), 14, UiTheme.GOLD, true, true)
+	preview.name = "SkillPreview"
+	box.add_child(preview)
+	box.add_child(wrapped(OdLocale.text(skill[1]), 14, UiTheme.MUTED))
+
+
+func _skill_steps(data: Dictionary, dog: Dictionary) -> void:
+	var skill: Array = Texts.SKILLS[data.skill.kind]
+	var content: Array = [wrapped(OdLocale.text(skill[1]), 15, UiTheme.INK, false, true)]
+	var levels := [1]
+	levels.append_array(GameData.economy().skill_tier_levels)
+	for level: int in levels:
+		var trial := dog.duplicate()
+		trial.level = level
+		var unit := Progression.build_unit(dog_id, trial, player.state.slots, player.state.team)
+		var reached: bool = dog.level >= level
+		var title := "%s  %s  ·  ×%.2f" % ["✓" if reached else "○", OdLocale.text("Cấp %d", level), unit.skill_pm / 1000.0]
+		content.append(wrapped(title, 15, UiTheme.GOLD if reached else UiTheme.MUTED, true, true))
+		content.append(wrapped(DogBattle.skill_preview(unit), 14, UiTheme.INK, false, true))
+	app.popup(OdLocale.text(skill[0]), content, [["Đóng", func() -> void: pass, true]])
+
 
 ## Không mượn lớp đồ của cún khác. Dáng đứng thật khi mặc, chân dung riêng khi để trống.
 func _big_view(art: String, dog: Dictionary) -> Control:
 	if not dog.gear.is_empty():
-		return DogView.make(art, 96, dog.gear, "right")
-	return portrait(art, 96)
+		return DogView.make(art, 140, dog.gear, "right")
+	return portrait(art, 140)
 
 
 func _build_level(dog: Dictionary) -> void:
@@ -73,21 +115,28 @@ func _build_level(dog: Dictionary) -> void:
 	var after := dog.duplicate()
 	after.level = mini(int(dog.level) + 1, GameData.economy().growth.max_level)
 	var next := Progression.stats(dog_id, after, slots, player.state.team)
-	box.add_child(wrapped(OdLocale.text("Cấp %d", dog.level), 17, UiTheme.INK, true))
+	var title := row(box)
+	title.add_child(wrapped(OdLocale.text("Cấp %d", dog.level), 16, UiTheme.INK, true))
+	if app.unlocked("stars"):
+		title.add_child(UiTheme.label(stars(dog.star), 16, UiTheme.GOLD, true))
+	var grid := row(box, 4)
+	grid.alignment = BoxContainer.ALIGNMENT_CENTER
 	var power := Fx.points(now.power_m)
-	_stat(box, "hp", "Máu", Player.group(now.hp) + _gain(next.hp - now.hp))
-	_stat(box, "power", "Lực", Player.group(power) + _gain(Fx.points(next.power_m) - power))
-	_stat(box, "speed", "Tốc", str(now.speed))
-	box.add_child(wrapped(OdLocale.text("Mỗi cấp thêm máu và lực."), 13, UiTheme.MUTED))
+	_stat(grid, "hp", "Máu", Player.group(now.hp) + _gain(next.hp - now.hp))
+	_stat(grid, "power", "Lực", Player.group(power) + _gain(Fx.points(next.power_m) - power))
+	_stat(grid, "speed", "Tốc", str(now.speed))
 	var reach := player.max_affordable_level(dog_id)
 	if reach > int(dog.level) + 1:
 		max_button = button(OdLocale.text("Nâng tối đa: lên cấp %d", reach), _level_up.bind(reach))
-		box.add_child(max_button)
 
 
 ## SVG gốc theo lưới 24px, có nhãn chữ để không lệ thuộc màu/hình.
 func _stat(box: Control, id: String, label: String, value: String) -> void:
-	var line := row(box, 8)
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_child(column)
+	var line := row(column, 4)
+	line.alignment = BoxContainer.ALIGNMENT_CENTER
 	var icon := TextureRect.new()
 	icon.name = "Stat_" + id
 	icon.texture = load("res://ui/icons/stats/%s.svg" % id)
@@ -96,7 +145,8 @@ func _stat(box: Control, id: String, label: String, value: String) -> void:
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_child(icon)
-	line.add_child(wrapped("%s  %s" % [OdLocale.text(label), value], 15))
+	line.add_child(UiTheme.label(OdLocale.text(label), 13, UiTheme.MUTED))
+	column.add_child(wrapped(value, 15, UiTheme.INK, true, true))
 
 
 func _gain(value: int) -> String:
@@ -125,25 +175,33 @@ func _build_stars(dog: Dictionary) -> void:
 	line.add_child(focus_button)
 
 
+func _slot_column(head: Control, dog: Dictionary, keys: Array) -> void:
+	var column := VBoxContainer.new()
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	head.add_child(column)
+	for slot: String in keys:
+		var worn: Dictionary = dog.gear.get(slot, {})
+		var caption := UiTheme.label(OdLocale.text(SLOT_NAMES[slot]), 12, UiTheme.MUTED)
+		var node := tile(func() -> void: app.go("bag", {"dog": dog_id, "slot": slot}), Vector2(64, 66),
+				[gear_icon(worn.get("item", ""), 38), caption], not worn.is_empty())
+		node.accessibility_name = caption.text
+		column.add_child(node)
+		slot_buttons[slot] = node
+
+
 func _build_gear(dog: Dictionary) -> void:
 	var box := card(body)
-	var line := row(box, 6)
-	for slot: String in GameData.SLOTS:
-		var worn: Dictionary = dog.gear.get(slot, {})
-		var caption := UiTheme.label(OdLocale.text(SLOT_NAMES[slot]), 13, UiTheme.MUTED)
-		var node := tile(func() -> void: app.go("bag", {"dog": dog_id, "slot": slot}), Vector2(72, 76),
-				[gear_icon(worn.get("item", ""), 46), caption])
-		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		line.add_child(node)
-		slot_buttons[slot] = node
+	wear_button = button(OdLocale.text("Mặc nhanh"), func() -> void: wear_best())
+	UiTheme.decorate(wear_button, "gear", 24)
+	box.add_child(wear_button)
 	if app.unlocked("sets"):
 		var counts := Progression.set_counts(dog.gear)
 		for entry: Dictionary in GameData.gear().sets:
 			var count: int = counts.get(entry.id, 0)
+			if count == 0:
+				continue
 			box.add_child(wrapped("%s %d/4 · %s" % [OdLocale.text(entry.name), count, set_text(entry, count)], 13,
 					UiTheme.GOLD if count >= 2 else UiTheme.MUTED, count >= 2))
-	wear_button = button(OdLocale.text("Mặc nhanh"), func() -> void: wear_best())
-	box.add_child(wear_button)
 
 
 static func set_text(entry: Dictionary, count: int) -> String:
@@ -159,7 +217,7 @@ func wear_best() -> void:
 	if changed > 0:
 		app.save_now()
 		app.play("equip")
-		app.go("dog", {"dog": dog_id})
+		app.go("dog", {"dog": dog_id, "changed": true})
 	else:
 		app.show_toast("Đang mặc bộ tốt nhất rồi.")
 

@@ -24,10 +24,24 @@ var running: bool = false:
 var animate: bool = true
 var frame_offset: int = 0
 
+var _dress_time := 1.0
 var _ms: float = 0.0
 var _frame: int = -1
 var _layers: Array[Texture2D] = []
 var _run_layers: Array[Texture2D] = []
+
+
+# D1/D2: the same yard behind the roster and the full-size dog. Keep the
+# backdrop dark so labels stay readable above bright roof and stone tiles.
+static func yard_backdrop(parent: Control) -> void:
+	var picture := TextureRect.new()
+	picture.texture = preload("res://assets/bg/san-nha.png")
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	picture.modulate = Color(0.31, 0.36, 0.32, 0.82)
+	parent.add_child(picture)
 
 
 static func make(art_id: String, side: float, worn: Dictionary = {}, face: String = "right") -> Control:
@@ -236,6 +250,34 @@ func _draw() -> void:
 	var plan := _draw_plan()
 	if plan.is_empty():
 		return
+	if _dress_time < 1.0:
+		var hop := maxf(0.0, sin(PI * _dress_time / 0.78))
+		plan.target = Rect2(plan.target.position - Vector2.DOWN * roundf(hop * size.x * 0.08), plan.target.size)
 	draw_texture_rect_region(plan.body, plan.target, plan.region)
 	for layer: Texture2D in plan.layers:
 		draw_texture_rect_region(layer, plan.target, plan.region)
+	if _dress_time < 1.0:
+		_glints(_dress_time)
+
+
+# Native clothing stays attached to the body throughout the hop.
+func celebrate() -> void:
+	var tween := create_tween()
+	tween.tween_method(_dress_frame, 0.0, 1.0, 0.52)
+
+
+func _dress_frame(t: float) -> void:
+	_dress_time = t
+	queue_redraw()
+
+
+func _glints(t: float) -> void:
+	for i: int in 6:
+		var angle := -PI * (0.08 + 0.84 * i / 5.0)
+		var point := size * Vector2(0.5, 0.60) + Vector2.from_angle(angle) * size.x * (0.25 + 0.24 * t)
+		var radius := sin(PI * t) * (4.0 + i % 3)
+		var dx := Vector2.RIGHT * radius
+		var dy := Vector2.DOWN * radius
+		var tint := Color("#ffe57f") if i % 2 else Color("#fff7dc")
+		draw_line(point - dx, point + dx, tint, 2.0)
+		draw_line(point - dy, point + dy, tint, 2.0)

@@ -72,6 +72,32 @@ func _expected(battle: BattleScreen, formation: Array[int]) -> Dictionary:
 	return DogBattle.create(battle.stage, formation, battle.squad, battle.foe_pm).run()
 
 
+func _drag_test(battle: BattleScreen, touch: bool, dst: int) -> void:
+	var before := battle.formation.duplicate()
+	var board := battle.board
+	var start := board.global_position + board.centre(before[0])
+	var end := board.global_position + board.centre(dst)
+	var down: InputEvent = InputEventScreenTouch.new() if touch else InputEventMouseButton.new()
+	if not touch:
+		down.button_index = MOUSE_BUTTON_LEFT
+	down.position = start
+	down.pressed = true
+	root.push_input(down, true)
+	var move: InputEvent = InputEventScreenDrag.new() if touch else InputEventMouseMotion.new()
+	move.position = end
+	root.push_input(move, true)
+	_check(board.tokens[0].selected and board.tokens[0].position != board.cell_position(before[0]), "cún đi theo tay kéo")
+	var up: InputEvent = down.duplicate()
+	up.pressed = false
+	up.position = end
+	root.push_input(up, true)
+	if dst < 15:
+		_check(before == battle.formation, "không thả sang sân địch")
+	else:
+		_check(battle.formation[0] == dst and (not before.has(dst) or battle.formation[before.find(dst)] == before[0]), "thả đổi chỗ")
+	_check(not board.tokens[0].selected, "thả xong tắt vòng chọn")
+
+
 func _run() -> void:
 	root.size = Vector2i(360, 640)
 	_host = Control.new()
@@ -87,6 +113,11 @@ func _run() -> void:
 		for speed: int in [1, 2, 4]:
 			var battle: BattleScreen = await _open(n)
 			_check_targets("xếp đội")
+			if n == 1 and speed == 1:
+				_drag_test(battle, false, 16)
+				_drag_test(battle, true, 17)
+				_drag_test(battle, true, 3)
+				battle.reset_formation()
 			var before: Array[int] = battle.formation.duplicate()
 			battle.board.cell_buttons[before[0]].pressed.emit()
 			battle.board.cell_buttons[before[1]].pressed.emit()

@@ -86,7 +86,7 @@ func _run() -> void:
 	var map_labels := labels_under(main.screen._info)
 	check(map_labels.has("Stage 2 · Back Garden"),"localized real map stage")
 	check(map_labels.any(func(t: String) -> bool: return t.begins_with("Reward: ") and t.contains("rice")),"localized reward preview")
-	var money: String = main.screen.money_label.text
+	var money: String = main.screen.money_label.tooltip_text
 	check(money.begins_with("Rice ") and money.contains("Stones "),"English top resources")
 	# Fixture only unlocks previous stages to inspect real side menus. Not a playtest of those stages.
 	for n in range(2,31):

@@ -1,6 +1,10 @@
 extends RefCounted
 ## Exact VI source messages, reviewed EN display only; IDs and proper dog names remain unchanged.
 const EN := {
+	"%d lượt": "%d turns",
+	"Khiên %d": "Shield %d",
+	"Hồi %d": "Heal %d",
+	"Đòn %d": "Hit %d",
 	"Cài đặt": "Settings",
 	"Ngôn ngữ": "Language",
 	"Tiếng Việt": "Tiếng Việt",
@@ -19,6 +23,8 @@ const EN := {
 	"Đàn chó": "Dogs",
 	"Đồ": "Gear",
 	"Đội": "Team",
+	"Kéo để xếp đội · Chạm để xem chiêu": "Drag to move · Tap to see skills",
+	"Thiếu %d cún · Mượn tự động": "Short by %d · Auto-loan",
 	"Bản đồ": "Map",
 	"Chơi lại màn %d": "Replay stage %d",
 	"Đi tiếp: Màn %d": "Next: Stage %d",

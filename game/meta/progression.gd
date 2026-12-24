@@ -136,6 +136,10 @@ static func build_unit(dog_id: String, build: Dictionary, slot_levels: Dictionar
 		"skill_pm": dog.tier_pm[skill_tier(build.level) - 1],
 		"start_gauge": 500 if out.set4 == "chay" else 0,
 	})
+	# Gauge skills benefit from equipment speed; leave base cadence unchanged.
+	for key: String in ["gauge", "cut"]:
+		if out.skill.kind in ["howl", "trick"] and out.skill.has(key):
+			out.skill[key] = _div(int(out.skill[key]) * int(out.speed), int(dog.speed))
 	return out
 
 

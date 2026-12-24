@@ -11,6 +11,8 @@ var args: Dictionary = {}
 var player: Player
 var title_label: Label
 var money_label: Label
+var _stone: Label
+var _gem: TextureRect
 var body: VBoxContainer
 var bar: HBoxContainer
 var back_button: Button
@@ -63,9 +65,7 @@ func frame(title: String, scroll: bool = true, with_back: bool = true) -> void:
 	title_label.clip_text = true
 	title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	head.add_child(title_label)
-	money_label = UiTheme.label("", 14, UiTheme.GOLD, true)
-	head.add_child(money_label)
-	refresh_money()
+	build_resource_strip(head)
 
 	body = VBoxContainer.new()
 	body.add_theme_constant_override("separation", 8)
@@ -98,19 +98,46 @@ func pinned_row(gap: int = 8) -> HBoxContainer:
 	return head
 
 
-func toast_slot(parent: Control) -> void:
+func toast_slot(_parent: Control) -> void:
 	toast_label = wrapped("", 14, UiTheme.GOLD_INK, true, true)
 	toast_label.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.GOLD))
 	toast_label.visible = false
-	parent.add_child(toast_label)
+	add_child(toast_label)
+	toast_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE, Control.PRESET_MODE_MINSIZE, 12)
+	toast_label.offset_top = 58
+	toast_label.z_index = 180
+	toast_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func build_resource_strip(parent: Control) -> void:
+	var strip := row(parent, 3)
+	strip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for key: String in ["rice", "stone"]:
+		var pic := TextureRect.new()
+		pic.texture = UiTheme.icon(key)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.custom_minimum_size = Vector2(21, 21)
+		strip.add_child(pic)
+		var amount := UiTheme.label("", 14, UiTheme.GOLD, true)
+		strip.add_child(amount)
+		if key == "rice":
+			money_label = amount
+		else:
+			_stone = amount
+			_gem = pic
+	refresh_money()
 
 
 func refresh_money() -> void:
 	if money_label == null:
 		return
 	# Số trong bộ nhớ chưa chắc đã vào kho.
-	money_label.text = "Chưa lưu được" if app.unsaved != "" \
-			else OdLocale.text("Cơm %s · Đá %s", [Player.group(player.state.rice), Player.group(player.state.stone)])
+	money_label.text = OdLocale.text("Chưa lưu được") if app.unsaved != "" else Player.group(player.state.rice)
+	money_label.tooltip_text = OdLocale.text("Cơm %s · Đá %s", [Player.group(player.state.rice), Player.group(player.state.stone)])
+	_stone.text = Player.group(player.state.stone)
+	_stone.visible = app.unsaved == ""
+	_gem.visible = _stone.visible
 
 
 func button(text: String, action: Callable, width: float = 56, height: float = BUTTON_H) -> Button:

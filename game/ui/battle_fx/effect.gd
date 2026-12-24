@@ -84,6 +84,9 @@ func _draw() -> void:
 				draw_arc(at - (to - from).normalized() * i * s * 0.14, s * (0.24 - i * 0.04), aim - 0.9, aim + 0.9, 12,
 						Color(1.0, 0.95, 0.7), 2.5, true)
 		"bubble":
+			for i: int in 3:
+				var angle := t * 1.4 + TAU * i / 3
+				draw_arc(to, s * (0.37 + 0.21 * t), angle, angle + 0.8, 14, Color(0.42, 0.9, 1.0, fade), 2.0, true)
 			var r := s * (0.30 + 0.22 * minf(1.0, t * 3.0))
 			draw_circle(to, r, Color(0.45, 0.8, 1.0, 0.10 * fade))
 			draw_arc(to, r, 0, TAU, 32, Color(0.8, 0.96, 1.0, fade), 3.0, true)
@@ -132,6 +135,8 @@ func _draw() -> void:
 				var at := to + Vector2(side * s * 0.40, -s * 0.12 - t * s * 0.25 - side * s * 0.05)
 				_heart(at, s * 0.06, Color(1.0, 0.35, 0.55, fade))
 		"bite":
+			if t > 0.35:
+				_burst((t - 0.35) / 0.65, (to - from).angle(), Color("#ff855d"))
 			var gap := s * 0.16 * (1.0 - minf(1.0, t * 2.5))
 			for half: float in [-1.0, 1.0]:
 				var base := to + Vector2(0, half * (gap + s * 0.11))
@@ -161,9 +166,7 @@ func _draw() -> void:
 			draw_polyline(points, Color(0.15, 0.08, 0, fade), 9.0, true)
 			draw_polyline(points, Color(1, 0.9, 0.4, fade), 5.0, true)
 		"impact":
-			for i: int in 8:
-				var d := Vector2.from_angle(TAU * i / 8.0)
-				draw_line(to + d * s * (0.15 + 0.3 * t), to + d * s * (0.35 + 0.3 * t), Color(1, 1, 0.85, fade), 4.0)
+			_burst(t, (to - from).angle(), Color("#ffac3b"))
 		"bark_ring":
 			var dir := (to - from).angle()
 			for i: int in 3:
@@ -340,3 +343,18 @@ func _mound(at: Vector2, r: float, alpha: float) -> void:
 	draw_colored_polygon(points, Color(0.42, 0.25, 0.1, alpha))
 	points.append(points[0])
 	draw_polyline(points, Color(0.2, 0.11, 0.03, alpha), 2.0, true)
+
+
+## A short directional flash stays local to the contact cell.
+func _burst(t: float, direction: float, tint: Color) -> void:
+	var travel := 1.0 - (1.0 - t) * (1.0 - t)
+	var alpha := 1.0 - t
+	draw_circle(to, s * 0.31 * alpha, Color(1, 0.98, 0.78, alpha))
+	draw_arc(to, s * (0.14 + travel * 0.31), direction - 1.8, direction + 1.8, 18, Color(tint, alpha), 3.0, true)
+	for i: int in 7:
+		var ray := Vector2.from_angle(direction + TAU * i / 7.0)
+		var base := to + ray * s * (0.12 + travel * 0.32)
+		var side := ray.orthogonal() * s * (0.048 * alpha + 0.005)
+		var tip := base + ray * s * (0.12 if i % 2 else 0.26)
+		draw_colored_polygon(PackedVector2Array([base - side, tip, base + side]), Color(tint, alpha))
+		draw_line(base, tip, Color(1.0, 1.0, 0.84, alpha), 1.5, true)

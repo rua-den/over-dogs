@@ -82,7 +82,7 @@ func build() -> void:
 	_field.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_field.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_field.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_field.modulate = Color(0.55, 0.6, 0.55)
+	_field.modulate = Color(0.91, 0.94, 0.88)
 	_field.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	window.add_child(_field)
 	trail_scroll = ScrollContainer.new()
@@ -100,6 +100,7 @@ func build() -> void:
 
 	_info = card(body, UiTheme.GOLD)
 	fight_button = primary("", func() -> void: app.open_stage(selected))
+	UiTheme.decorate(fight_button, "sword")
 	_show_chapter()
 
 
@@ -140,10 +141,9 @@ func _show_chapter() -> void:
 		stage_buttons[n] = _node(n)
 	if app.max_open_stage() > player.state.claimed and stage_buttons.has(player.state.claimed + 1):
 		head_marker = TextureRect.new()
-		var head := AtlasTexture.new()
-		head.atlas = load("res://assets/sprites/vang-battle_idle.png")
-		head.region = Rect2(28, 10, 72, 66)
-		head_marker.texture = head
+		var lead: String = GameData.dog(player.state.team[0]).art
+		head_marker.texture = load("res://assets/portraits/%s.webp" % lead)
+		head_marker.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		head_marker.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		head_marker.size = Vector2(48, 44)
 		head_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -172,6 +172,13 @@ func _node(n: int) -> Button:
 	else:
 		node = button(label, _pick.bind(n), side, side)
 	node.disabled = n > app.max_open_stage()
+	if not _boss(n):
+		node.add_theme_font_size_override("font_size", 17)
+		if node.disabled:
+			UiTheme.decorate(node, "lock", 16)
+		elif done:
+			node.text = str(n)
+			UiTheme.decorate(node, "check", 16)
 	node.size = Vector2(side, side)
 	_trail.add_child(node)
 	return node
@@ -190,6 +197,9 @@ func _style(node: Button, n: int) -> void:
 	var style := UiTheme.box(fill, border, 4 if n == selected else 3)
 	style.set_corner_radius_all(int(node.size.x / 2.0))
 	style.set_content_margin_all(2)
+	style.shadow_color = Color("#34220da0")
+	style.shadow_offset = Vector2(0, 4)
+	style.shadow_size = 3
 	for state: String in ["normal", "hover", "pressed", "disabled"]:
 		node.add_theme_stylebox_override(state, style)
 	var ink := UiTheme.GOLD_INK if fill == UiTheme.GOLD else UiTheme.INK
@@ -226,10 +236,19 @@ func _draw_trail() -> void:
 		var curve := Curve2D.new()
 		curve.add_point(a, Vector2.ZERO, Vector2(0, -STEP * 0.6))
 		curve.add_point(b, Vector2(0, STEP * 0.6), Vector2.ZERO)
-		var points := curve.tessellate()
+		var points := curve.get_baked_points()
 		var done: bool = int(ids[i]) <= player.state.claimed
-		_trail.draw_polyline(points, Color("#5b3b1e"), 18.0, true)
-		_trail.draw_polyline(points, Color("#e9c98a") if done else Color("#a98f66"), 12.0, true)
+		_trail.draw_polyline(points, Color("#482919aa"), 19.0, true)
+		_trail.draw_polyline(points, Color("#ffda89") if done else Color("#ede0bb"), 14.0, true)
+		var length := curve.get_baked_length()
+		for step: int in range(30, int(length) - 25, 17):
+			var dot := curve.sample_baked(step)
+			_trail.draw_circle(dot, 3.0, Color("#956335") if done else Color("#b1a07f"))
+	if stage_buttons.has(selected):
+		var focus: Button = stage_buttons[selected]
+		var center := focus.position + focus.size / 2
+		_trail.draw_circle(center, focus.size.x * 0.5 + 10, Color("#ffca4c55"))
+		_trail.draw_arc(center, focus.size.x * 0.5 + 6, 0, TAU, 48, UiTheme.GOLD, 3.0, true)
 
 
 func _scroll_to_current() -> void:
@@ -252,6 +271,7 @@ func _pick(n: int) -> void:
 	if not stage_buttons.has(n) or stage_buttons[n].disabled:
 		return
 	selected = n
+	_trail.queue_redraw()
 	_show_info()
 
 
@@ -325,6 +345,6 @@ func _reward_text(n: int) -> String:
 	if n <= eco.drops.size():
 		parts.append(OdLocale.text(GameData.item(eco.drops[n - 1]).name).to_lower())
 	for arrival: Dictionary in eco.arrivals:
-		if arrival.stage == n and not player.state.dogs.has(arrival.dog):
-			parts.append(OdLocale.text("%s về đàn", GameData.dog(arrival.dog).name))
+		if arrival.stage == n and not player.state.dogs.has(player.arrival_id(arrival.dog)):
+			parts.append(OdLocale.text("%s về đàn", GameData.dog(player.arrival_id(arrival.dog)).name))
 	return OdLocale.text("Thưởng: ") + ", ".join(parts)

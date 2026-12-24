@@ -73,7 +73,7 @@ func _arrange() -> void:
 	_views.sort_custom(func(a: Control, b: Control) -> bool: return a.position.y < b.position.y)
 	for view: Control in _views:
 		_stage.move_child(view, -1)
-	var caption := UiTheme.label(OdLocale.text("Đàn %s", player.dog_name("vang")), 16, UiTheme.GOLD_INK, true)
+	var caption := UiTheme.label(OdLocale.text("Đàn %s", player.dog_name(player.starter_id())), 16, UiTheme.GOLD_INK, true)
 	caption.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.GOLD))
 	caption.position = Vector2(8, 8)
 	_stage.add_child(caption)

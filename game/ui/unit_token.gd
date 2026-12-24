@@ -311,7 +311,7 @@ func _draw() -> void:
 		alpha = 1.0 - clampf((_fall - TROT_MS + 250.0) / 250.0, 0.0, 1.0)
 	var burrow := _burrow()
 	if burrow < 1.0:
-		if _fall < 0.0 and not _home:
+		if _fall < 0.0 and not _home and (show_bars or unit.is_foe or selected):
 			_draw_base(feet, team, alpha)
 		_draw_sprite(feet, alpha, burrow)
 		if _fall < 0.0 and not _home:

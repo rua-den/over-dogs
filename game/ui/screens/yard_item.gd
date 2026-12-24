@@ -28,6 +28,8 @@ func setup(item_kind: String, text: String) -> void:
 
 
 func caption(text: String) -> void:
+	tooltip_text = text
+	_label.visible = kind in ["quest", "clock"] or (kind == "bowl" and text.contains("×"))
 	_label.text = text
 	_label.reset_size()
 	_label.position = Vector2((SIDE.x - _label.size.x) / 2.0, SIDE.y - _label.size.y + 6.0)
@@ -45,6 +47,12 @@ func _draw() -> void:
 	var centre := Vector2(SIDE.x / 2.0, 30.0 + lift)
 	var dark := Color("#3a2500")
 	match kind:
+		"bowl", "quest", "clock":
+			draw_circle(centre + Vector2(0, 3), 25, Color("#50261a"))
+			draw_circle(centre, 25, UiTheme.GOLD)
+			draw_circle(centre, 22, UiTheme.BG)
+			var icon_key := "rice" if kind == "bowl" else ("clock" if kind == "clock" else "flag")
+			draw_texture_rect(UiTheme.icon(icon_key), Rect2(centre - Vector2(21, 21), Vector2(42, 42)), false)
 		"chest":
 			draw_circle(Vector2(SIDE.x / 2.0, 46), 16, Color(0, 0, 0, 0.18))
 			var body := Rect2(centre + Vector2(-19, -4), Vector2(38, 20))

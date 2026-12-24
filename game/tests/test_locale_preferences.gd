@@ -46,7 +46,7 @@ func _run() -> void:
 	check(intro.name_edit.text == "MiloCún","name not translated or erased")
 	check(OdLocale.text("Đón về") == "Adopt","real TranslationServer message")
 	# Render path: Label keeps source text but shaping and char-count use the translation.
-	check(intro.prompt_label.get_total_character_count() == "A puppy stands at the gate.".length(),"translation reaches intro Label shaping")
+	check(intro.prompt_label.get_total_character_count() == "1/3 · Pick your first pup".length(),"translation reaches intro Label shaping")
 	var view_rect: Rect2 = main.get_viewport_rect()
 	print("INTRO locale viewport ",view_rect," VI ",intro.language_buttons.vi.get_global_rect()," EN ",intro.language_buttons.en.get_global_rect())
 	check(view_rect.encloses(intro.language_buttons.vi.get_global_rect()) and view_rect.encloses(intro.language_buttons.en.get_global_rect()),"320px intro toggle visible")

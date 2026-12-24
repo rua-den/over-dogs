@@ -6,22 +6,36 @@ var dog_buttons: Dictionary = {}
 
 var _grid: GridContainer
 var _bonus: VBoxContainer
-var _habits: VBoxContainer
+var _detail: VBoxContainer
+var _focus: String
 
 
 func build() -> void:
 	frame(OdLocale.text("Đội ra trận"))
 	picked = player.state.team.duplicate()
-	body.add_child(wrapped(OdLocale.text("Chạm để bỏ hoặc thêm. Cần đủ %d cún.", _need()), 14, UiTheme.MUTED))
+	_focus = picked[0]
+	_detail = card(pinned_row(), UiTheme.GOLD)
+	_detail.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if _need() < Player.TEAM_SIZE:
+		var guests: Array[String] = []
+		for id: String in player.team_for_stage(_stage()):
+			if not player.state.dogs.has(id):
+				guests.append(player.dog_name(id))
+		body.add_child(wrapped(OdLocale.text("Thiếu %d cún · Mượn tự động", guests.size()) + "  " + ", ".join(guests), 14, UiTheme.GOLD))
+	elif player.state.dogs.size() > Player.TEAM_SIZE:
+		body.add_child(wrapped(OdLocale.text("Chạm để bỏ hoặc thêm. Cần đủ %d cún.", _need()), 14, UiTheme.MUTED))
 	_grid = GridContainer.new()
 	_grid.columns = 3
 	_grid.add_theme_constant_override("h_separation", 8)
 	_grid.add_theme_constant_override("v_separation", 8)
 	body.add_child(_grid)
 	_bonus = card(body)
-	_habits = card(body)
-	primary(OdLocale.text("Lưu đội"), _save)
+	UiTheme.decorate(primary(OdLocale.text("Lưu đội"), _save), "check")
 	_refresh()
+
+
+func _stage() -> int:
+	return args.get("stage", mini(GameData.stage_count(), player.state.claimed + 1))
 
 
 func _need() -> int:
@@ -29,6 +43,10 @@ func _need() -> int:
 
 
 func toggle(id: String) -> void:
+	_focus = id
+	if player.state.dogs.size() <= Player.TEAM_SIZE:
+		_show_detail()
+		return
 	var at := picked.find(id)
 	if at >= 0:
 		picked[at] = ""
@@ -37,6 +55,7 @@ func toggle(id: String) -> void:
 	elif picked.size() < _need():
 		picked.append(id)
 	else:
+		_show_detail()
 		app.show_toast("Đội đủ rồi. Bỏ một cún trước.")
 		return
 	_refresh()
@@ -63,8 +82,9 @@ func _refresh() -> void:
 		node.queue_free()
 	var chosen := picked.filter(func(id: String) -> bool: return id != "")
 	_bonus.add_child(wrapped(OdLocale.text("Phối hợp đội"), 16, UiTheme.INK, true))
-	var now := Progression.synergy(chosen)
-	var before := Progression.synergy(player.state.team)
+	var current := player.team_for_stage(_stage())
+	var now := Progression.synergy(current if picked == player.state.team else chosen)
+	var before := Progression.synergy(current)
 	for stat: String in ["hp", "power"]:
 		var label: String = "máu" if stat == "hp" else "lực"
 		@warning_ignore("integer_division")
@@ -80,21 +100,45 @@ func _refresh() -> void:
 			text += OdLocale.text("   ▼ mất %d%%", -change)
 			color = UiTheme.HP_LOW
 		_bonus.add_child(wrapped(text, 15, color))
-	for node: Node in _habits.get_children():
-		_habits.remove_child(node)
-		node.queue_free()
-	_habits.add_child(wrapped(OdLocale.text("Cả đội sẽ làm gì"), 16, UiTheme.INK, true))
-	for id: String in chosen:
-		var data := GameData.dog(id)
-		var line := row(_habits)
-		line.add_child(portrait(data.art, 44))
-		var skill: Array = Texts.SKILLS[data.skill.kind]
-		line.add_child(wrapped("%s · %s" % [player.dog_name(id), OdLocale.text(skill[1])], 13))
+	_show_detail()
 	primary_button.disabled = chosen.size() != _need()
 	primary_button.text = OdLocale.text("Lưu đội") if chosen.size() == _need() else OdLocale.text("Còn thiếu %d", _need() - chosen.size())
+
+
+func _show_detail() -> void:
+	for child: Node in _detail.get_children():
+		_detail.remove_child(child)
+		child.queue_free()
+	var chosen := picked.filter(func(id: String) -> bool: return id != "")
+	var unit := Progression.build_unit(_focus, player.state.dogs[_focus], player.state.slots, chosen)
+	if picked == player.state.team and picked.has(_focus):
+		unit = player.squad_for_stage(_stage())[picked.find(_focus)]
+	var skill: Array = Texts.SKILLS[unit.skill.kind]
+	var title := row(_detail)
+	title.add_child(portrait(unit.art, 44))
+	title.add_child(wrapped("%s · %s\n%s" % [player.dog_name(_focus), OdLocale.text(skill[0]), DogBattle.skill_preview(unit)], 14, UiTheme.GOLD, true))
+	var stats := row(_detail, 5)
+	var values := {"heart": unit.hp, "sword": roundi(unit.power_m / 1000.0), "bolt": unit.speed}
+	for key: String in values:
+		var icon := TextureRect.new()
+		icon.texture = UiTheme.icon(key)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.custom_minimum_size = Vector2(20, 20)
+		stats.add_child(icon)
+		stats.add_child(UiTheme.label(str(values[key]), 14, UiTheme.INK, true))
+	stats.add_child(UiTheme.label(OdLocale.text("tầm %d", unit.range), 14, UiTheme.MUTED))
+	_detail.add_child(wrapped(OdLocale.text(skill[1]), 13))
+
+
+func back() -> void:
+	if args.has("stage"):
+		app.open_stage(_stage())
+	else:
+		super.back()
 
 
 func _save() -> void:
 	if app.done(player.set_team(picked), "equip"):
 		app.show_toast("Đã lưu đội.")
-		app.go("home")
+		back()

@@ -1,6 +1,20 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"Chạm chân cún, chọn một bạn rồi chạm tên chiêu để xem sức mạnh.": "Tap the paw, pick a pup, then tap the skill to see its power.",
+	"Chọn cún và ô đồ. Xem chỉ số thay đổi trước khi mặc.": "Pick a pup and a gear slot. Compare stats before equipping.",
+	"Chọn đủ 5 cún. Nếu đàn còn ít, hàng xóm sẽ tự sang giúp.": "Choose five pups. Neighbors fill empty slots if you have fewer than five.",
+	"Chọn màn sáng trên đường mòn. Xem quái và mục tiêu trước khi đánh.": "Pick a glowing stage. Check enemies and the objective before battle.",
+	"Kéo cún đỡ đòn lên trước, cún đánh xa ra sau. Thanh vàng đầy thì cún tự hành động.": "Drag tanks forward and ranged pups back. A full gold bar triggers an action.",
+	"Thắng trận để lấy cơm nâng cấp. Sau màn 3, chạm bát cơm ở sân để chọn bữa tăng sức.": "Win rice to level up. After stage 3, tap the bowl in the yard for a meal bonus.",
+	"Hướng dẫn": "How to play",
+	"Tiếp": "Next",
+	"Nhiệm vụ": "Quest",
+	"Xếp đội": "Formation",
+	"1/3 · Chọn cún đầu đàn": "1/3 · Pick your first pup",
+	"2/3 · Cho ăn": "2/3 · Feed",
+	"3/3 · Xếp đội": "3/3 · Line up",
+	"Kéo cún để đổi chỗ. Chạm cún để xem chiêu. Bấm Bắt đầu để cả đàn tự đánh.": "Drag to swap. Tap a pup to see skills. Press Start for auto battle.",
 	"Quà ngày": "Daily",
 	"Chó cỏ": "Village dog",
 	"Chuyện tiếp theo": "What comes next",

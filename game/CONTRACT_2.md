@@ -34,7 +34,7 @@ Số gốc: [GAME_DESIGN](../docs/GAME_DESIGN.md). Tệp này chốt chỗ mà t
 
 ## Trận • `battle/dog_battle.gd` (`class_name DogBattle extends RefCounted`), `battle/dog_unit.gd` (`DogUnit`)
 
-- `static func create(stage: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle`, `step()`, `run()`, `result()`. `RULES_VERSION := "dogs-3-granary"`.
+- `static func create(stage: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle`, `step()`, `run()`, `result()`. `RULES_VERSION := "dogs-4-assist"`.
 - Bàn 5×6, nhịp 300 ms, thanh 1000, tối đa 300 nhịp (90 giây), không thắng thì `lost` (lý do `timeout`). Giữ cọc: 90 giây, 20 giây cộng dồn, như bản web.
 - Trạng thái đọc được giống `BattleSim`: `units, events, tick, outcome, reason, hold_ms, stakes, stage`.
 - Mỗi sự kiện: `{tick, actor, kind, skill, target, effects: [{unit, kind, amount, from, to}]}`. `kind` của hiệu ứng: `damage, blocked, heal, shield, gauge, push, move, mark, focus, faint`. Không có câu chữ trong `battle/`.
@@ -45,7 +45,7 @@ Số gốc: [GAME_DESIGN](../docs/GAME_DESIGN.md). Tệp này chốt chỗ mà t
 1. Cộng thanh cho mọi con còn sống, rồi xét theo mã từ nhỏ tới lớn. Đầy thanh: trừ 1000, đếm lượt, xóa bộ đếm lùi thanh của nó, dấu trên người nó giảm 1.
 2. Mục tiêu: gần nhất, rồi ít máu nhất, rồi mã nhỏ. `weak`: ít máu nhất trong tầm. Quái đang bị một cún kéo chú ý (`focus`) thì đánh con đó nếu trong tầm. Lần kéo sau thay lần trước, hết sau lượt kế của quái dù có đánh được hay không.
 3. Mỗi cún đếm số lượt từ lần tung chiêu trước (`charge`). Đủ `every` lượt mà chiêu dùng được thì dùng và đếm lại từ 0. Không dùng được thì đánh thường, chiêu **giữ lại**, không dồn thành hai lần. Lần đầu có thể sớm hơn nếu có `first`.
-4. Không có ai trong tầm thì đi một ô theo đường ngắn nhất.
+4. Không có ai trong tầm thì đi một ô theo đường ngắn nhất. Trong trận tiêu diệt có tầm nhìn rõ (không có ô ẩn hay giảm tầm), cún vừa hạ quái mà hết mục tiêu trong tầm và chưa di chuyển sẽ bước ngay một ô tới mục tiêu gần nhất có đường đi. Không thêm lượt đánh.
 5. Quái: cứ lượt 1, 4, 7... đánh 130%. Trùm: lượt 3, 6, 9... lấy đà, lượt kế quét mục tiêu 100% và các ô kề 55%.
 
 ### Sát thương, đúng thứ tự
@@ -72,7 +72,7 @@ Lần lùi thứ k lên một quái kể từ lượt gần nhất của nó ch�
 - `howl` Mây: bạn trong 2 ô +550 thanh × bậc chiêu, quái trong tầm quay sang Mây, rồi đánh thường. Lần đầu ở lượt 2 (`first: 2`), sau đó 3 lượt một lần.
 - `nap` Bánh Bao: hồi 1400 lực cho bạn trong 2 ô và mình, không đánh.
 - `zoom` Bông: khiên 1250 lực cho bạn trong 2 ô và mình, vụt sang cột đối xứng nếu trống, rồi đánh thường nếu còn trong tầm.
-- Bậc chiêu nhân vào sát thương, hồi, khiên của chiêu. Không nhân vào mức lùi thanh, trừ Xù.
+- Bậc chiêu nhân vào sát thương, hồi, khiên của chiêu. Mức cho thanh của Mây và mức lùi thanh của Xù nhân với tỉ lệ tốc hiện tại trên tốc gốc, làm tròn rồi nhân bậc chiêu.
 - Hồi máu và khiên coi là không dùng được nếu không ai được gì: hồi máu cần một bạn dưới 85% máu, khiên cần một bạn có khiên nhỏ hơn khiên mới.
 
 ## Bản lưu và tiến trình • `meta/player.gd` (`class_name Player`), `save/`

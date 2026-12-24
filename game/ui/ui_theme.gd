@@ -28,6 +28,15 @@ static func box(color: Color, border: Color = Color.TRANSPARENT, width: int = 0)
 	return style
 
 
+static func icon(key: String) -> Texture2D:
+	return load("res://ui/icons/%s.svg" % key)
+
+
+static func decorate(node: Button, key: String, width: int = 22) -> void:
+	node.icon = icon(key)
+	node.add_theme_constant_override("icon_max_width", width)
+
+
 static func make() -> Theme:
 	var theme := Theme.new()
 	theme.default_font = REGULAR
@@ -46,6 +55,16 @@ static func make() -> Theme:
 	theme.set_stylebox("normal", "LineEdit", box(Color("#10251e"), GOLD, 2))
 	theme.set_stylebox("focus", "LineEdit", StyleBoxEmpty.new())
 	theme.set_color("font_color", "LineEdit", INK)
+	for kind: String in ["HScrollBar", "VScrollBar"]:
+		for state: String in ["scroll", "scroll_focus", "grabber", "grabber_highlight", "grabber_pressed"]:
+			var track := state.begins_with("scroll")
+			var style := box(Color("#112e27") if track else (Color("#76b69e") if state == "grabber" else GOLD))
+			style.set_corner_radius_all(4)
+			style.set_content_margin_all(4)
+			theme.set_stylebox(state, kind, style)
+		for part: String in ["increment", "decrement"]:
+			for suffix: String in ["", "_highlight", "_pressed"]:
+				theme.set_icon(part + suffix, kind, PlaceholderTexture2D.new())
 	return theme
 
 

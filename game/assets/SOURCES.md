@@ -96,3 +96,8 @@ Z-O 73 Bệ phóng (pilot nội bộ): nền map/trận `bg/san-phoi.webp` dùng
 Z-O 74–75: nền `bg/san-lo-gom.webp`/ `bg/san-phoi.webp` tạm; boss Kén Nhật Thực atlas Hộ Vệ Đa Cổ (`root-guardian`), Sứa Quỹ Đạo và Bọ Từ/Cua San Hô các atlas cũ. Vòng/mũi tên từ trường và nền gạch xanh vùng che là native code geometry, không art hoặc audio mới, quyền giữ nguyên.
 
 Z-S 76 Vườn bào tử (pilot nội bộ): `bg/san-lo-gom.webp` tạm cho map/nền; Bào Tử Sao và Bào Tử Con dùng atlas `wisp`, Bọ Vỏ Trăng atlas `beetle`, Sứa Quỹ Đạo hình cũ. Diamond rỗng/đã báo, spawn cue là hình học/hiệu ứng native, không phải art mới. [Bảng nguồn/hash](../../docs/qa/post60/zs/PLAN.md). Không thay đổi quyền; không sinh audio/art mới.
+
+## Giao diện và âm thanh trận đấu · 25/12/2026
+
+- Bát cơm từ `prototypes/p0a5-04/art/rice-bowl-v001.svg`. Các nét chân, bản đồ, đồng hồ, cờ, túi, dấu chọn và cài đặt từ `art/source/ui/v001/svg`, đổi màu cho nền xanh. Các biểu tượng chỉ số và trạng thái còn lại dùng hình học SVG trong `ui/icons`.
+- `audio/bark.ogg` là tiếng cún tạo bằng Sound cho OverDogs, cắt khoảng lặng, xuất mono 32 kHz. Dùng cho kỹ năng sủa, lùa đàn và che bạn. Không kèm dữ liệu tiếp tục tạo âm thanh.

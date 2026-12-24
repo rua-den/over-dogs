@@ -116,6 +116,7 @@ func _run() -> void:
 	await _chest()
 	await _stories()
 	await _feeding()
+	await _starter_routes()
 	await _may()
 	await _may_without_restarting()
 	await _map_rewards()
@@ -246,18 +247,61 @@ func _feeding() -> void:
 	await _open()
 	await _press("Đón về")
 	await _open()
-	_check(_main.screen_name == "intro" and _button("Cho ăn") != null, "mở lại: còn phải cho ăn")
-	await _press("Cho ăn")
+	_check(_main.screen_name == "intro" and _main.screen.step == 1 and _main.screen.primary_button.is_visible_in_tree(), "mở lại: còn phải cho ăn")
+	_main.screen.primary_button.pressed.emit()
+	await _frames()
 	await _open()
-	_check(_button("Ra đuổi chuột") != null, "mở lại: còn phải ra trận")
+	_check(_main.screen_name == "intro" and _main.screen.step == 2 and _main.screen.primary_button.is_visible_in_tree(), "mở lại: còn phải ra trận")
+
+
+func _starter_routes() -> void:
+	for id: String in Player.STARTERS:
+		_main.free()
+		_main = null
+		_wipe()
+		await _open()
+		_main.screen._choices[id].pressed.emit()
+		_main.screen.primary_button.pressed.emit()
+		await _open()
+		_check(_main.player.starter_id() == id and _main.player.state.team == [id], "starter saved " + id)
+		_check(_main.player.dog_name(id) == GameData.dog(id).name, "starter name " + id)
+		for stage: int in range(1, 5):
+			var receipt: Dictionary = _main.player.claim_stage(stage)
+			_check(receipt.ok and receipt.reward.has("dog") and receipt.reward.dog != id, "distinct arrival " + id)
+		_main.save_now()
+		await _open()
+		_check(_main.player.state.dogs.size() == 5 and _main.player.state.team[0] == id, "five after reload " + id)
+		_main.go("home")
+		for index: int in 6:
+			_main.screen._guide(index)
+			await _frames()
+			_check(_main.overlay.visible and _main.overlay.z_index > 0, "guide step %d" % index)
+		_main.close_popup()
 
 
 func _may() -> void:
 	await _fresh(4)
 	var squad: Array[Dictionary] = _main.player.squad_for_stage(5)
-	_check(squad.size() == 5 and squad.any(func(u: Dictionary) -> bool: return u.id == "may") \
-			and squad[0].id == "vang", "màn 5 được mượn Mây, Vàng vẫn ở lại")
-	_check(not _main.player.state.dogs.has("may"), "mượn thì chưa về đàn")
+	_check(squad.size() == 5 and not squad.any(func(u: Dictionary) -> bool: return u.loaned)
+			and _main.player.team_for_stage(5) == _main.player.state.team, "đủ 5 cún, không thay cún bằng Mây")
+	_main.open_stage(5)
+	await _frames()
+	_main.battle.team_button.pressed.emit()
+	await _frames()
+	_check(_main.screen_name == "team" and _main.screen._detail.visible, "xem chỉ số đội tại màn đang chọn")
+	_main.screen.primary_button.pressed.emit()
+	await _frames()
+	_check(_main.screen_name == "battle" and _main.battle.stage.id == 5, "lưu đội xong về đúng màn")
+	var short_pack := Player.new(_main.player.state.duplicate(true))
+	short_pack.state.dogs.erase(short_pack.state.team.pop_back())
+	_check(short_pack.team_for_stage(5) == short_pack.state.team + ["may"] and not short_pack.state.dogs.has("may"),
+			"Mây chỉ lấp chỗ trống")
+	for starter: String in Player.STARTERS:
+		var fresh := Player.new(Player.default_state())
+		fresh.adopt(starter)
+		var guests := fresh.squad_for_stage(1)
+		_check(guests.size() == 5 and guests[0].id == starter and not guests[0].loaned
+				and guests.slice(1).all(func(u: Dictionary) -> bool: return u.loaned and u.id != starter), "đội đầu " + starter)
 	_main.player.claim_stage(5)
 	_check(not _main.player.squad_for_stage(5).any(func(u: Dictionary) -> bool: return u.id == "may"), "qua rồi thì trả")
 	_main.save_now()

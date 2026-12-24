@@ -150,8 +150,8 @@ func _journey() -> void:
 	_main.go("home")
 	await _frames()
 	_check(_screen().dogs_button != null and _screen().bag_button != null, "sau màn 1: đàn chó, đồ")
-	_check(_screen().team_button == null and _screen().bowl_button == null and _screen().chest_button == null \
-			and _screen().photo_button == null, "chưa mở đội, cơm, rương, ảnh")
+	_check(_screen().team_button != null and _screen().bowl_button == null and _screen().chest_button == null \
+			and _screen().photo_button == null, "đã mở đội, chưa mở cơm, rương, ảnh")
 	await _level_team()
 	_check(_main.player.state.dogs.vang.level == 2, "đã lên cấp")
 
