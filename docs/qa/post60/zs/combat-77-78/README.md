@@ -23,3 +23,12 @@ Dùng đúng đội Vàng/Mực/Milo/Bắp/Lạp Xưởng cấp 22 trong bản l
 Từ cấu hình chính xác trước/sau, [parity.gd](parity.gd) chạy màn 1–76 × 3 thế cố định, ghép dấu cho **toàn bộ sự kiện, kết quả, đồng hồ cọc, HP/ô/ATB/lần hành động của từng quân**. Cùng 228 trận và **28.460 tick**, tệp kết quả hai lần khớp byte-for-byte. [parity.log](parity.log). Riêng Cổng A 1–20: `2d82b68e1eb6f61cf8dfb6332b88136311342a7bc7bc7b39d8b679fd44ca2d37`. Riêng 76: `2fb4a34df8a90636e7aea56e0ffc4f0c504978259bca81e5bdbe6262d3951880`. `test_balance_stages.gd` vẫn PASS; 16/17/18/19 giữ 15/15/16/11 nước thắng trong 60 nước chọn sẵn.
 
 Chạy từ root repo với XDG riêng cho QA, tuyệt đối không mở thư mục save thường. Nhập game trước bằng `godot --headless --path game --import`. Ví dụ: `godot --headless --path game --script res://tests/test_zs_broodmother78.gd`; với script ở ngoài `game/`, truyền đường dẫn tuyệt đối.
+
+## Kiểm lại không dùng 13 thế đã cân
+
+Sau khi khóa runtime ở `19d4adb60ed686ce047daf5358e40778c9788fed`, [heldout.gd](heldout.gd) chọn 64 thế năm cún khác nhau bằng seed 24122026–24122089, loại cả 13 thế đã dùng và không chỉnh lại hệ số. Seed chỉ chọn **pos**; không có RNG trong trận. Cùng bản sao earned75, với mỗi màn/thế chạy hai lần so trọn chuỗi sự kiện, đồng hồ và kết quả, rồi chạy một lần tắt toàn bộ cấu hình tách để đối chứng; tổng 384 trận native.
+
+- 77: **33 thắng/31 thua**; 64 cảnh báo và giải quyết, 11 trận nở 1 con, 53 trận nở 2. Tắt cả cơ chế tách (thay luôn nhịp lượt) đổi kết quả 15/64 trận.
+- 78: **22 thắng/42 thua**; 47 lần vào pha 2, 44 đợt thả, đủ cả 22 trận thắng trải qua pha 2 và có quân nở thật. Tắt tách nhưng để giáp gương đổi sườn như cũ đổi kết quả 8/64 trận. Không quy toàn bộ chênh lệch cho riêng sát thương con non.
+
+[Raw kết quả và digests](heldout.log). **256/256 kiểm**, bản lưu nguồn không đổi. Trên chính SHA này chạy lại test native 77 **4.657/4.657**, 78 **221/221**, map/save **228/228**. Gói bằng chứng sau đó chỉ thêm tài liệu, không đổi game.
