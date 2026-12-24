@@ -42,6 +42,9 @@ const EN := {
 	"Giảm 35% sát thương từ sườn đang che. Sườn kia và cùng cột không chịu giảm bởi phiến.": "Takes 35% less damage from the covered flank. The other flank and same column are unaffected.",
 	"Đứng xa đánh cún yếu trong tầm.": "Attacks vulnerable pups from range.",
 	"Đổi sườn giáp sau một lượt báo trước. Tách đội đánh từ hai sườn hoặc cùng cột.": "Switches its protected flank after a warning turn. Attack from both flanks or the same column.",
+
+	"Giữ hai cọc. Bọ Gương đổi sườn che; tách cún ở hai cánh để đánh khi một sườn mở.": "Hold two posts. Mirror beetle switches guards; split the pack to hit its open flank.",
+	"Cự Giáp Cực Quang đổi sườn sau ba chấm báo trước. Tấn công từ hai phía hoặc cùng cột.": "Aurora armor giant switches guard after three warning dots. Hit from both flanks or the same column.",
 	"Đèo mây": "Cloud Pass",
 	"Đầm phá": "Lagoon",
 	"Hải đăng": "Lighthouse",

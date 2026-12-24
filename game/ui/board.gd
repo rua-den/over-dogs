@@ -12,7 +12,7 @@ const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
 const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc", 8: "san-phoi", 9: "ground-dau-lang", 10: "ground-ben-nuoc"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
-const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc", 68: "ground-ben-nuoc", 69: "ground-ben-nuoc"}
+const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc", 68: "ground-ben-nuoc", 69: "ground-ben-nuoc", 71: "san-lo-gom", 72: "san-phoi"}
 const COLS := 5
 const ROWS := 6
 const PLAYER_FIRST_CELL := 15

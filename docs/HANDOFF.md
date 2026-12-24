@@ -20,16 +20,16 @@
 
 ## Mẫu Mạng tiếp sức thế giới · Z-W
 
-- Chương 10 mở sau thắng69; màn70 Cảng trung chuyển dạy Bọ Gương che một sườn, giảm35% damage từ cột phía che; ba chấm báo sườn kế, lượt sau mới đổi; bên hở/cùng cột không giảm. Sứa Đèn đánh xa thường, không có kỹ năng đánh dấu cột riêng; hình dùng tạm nguồn cũ.
-- Mốc70 là màn thường, giữ thưởng theo cadence cũ: 1.500 cơm+10 đá, 10 mảnh cún focus +15 Vàng (nếu focus Vàng thì tổng25 Vàng), replay450/3 không mảnh. UI hiển thị đúng và nút vào trận không bị cắt với cả hai focus. Save v5, decoder69 từ chối progress70. [Biên bản](qa/post60/zw/README.md), [plan](qa/post60/zw/PLAN.md), [earned](qa/post60/zw/earned/README.md).
+- Chương 10 mở sau thắng69; màn70 Cảng trung chuyển dạy Bọ Gương che một sườn, giảm35% damage từ cột phía che; ba chấm báo sườn kế, lượt sau mới đổi; bên hở/cùng cột không giảm. 71 Trạm băng giữ hai cọc 20 giây; 72 Đài tín hiệu trùm Cự Giáp Cực Quang đổi sườn gương cùng luật. Sứa Đèn đánh xa thường, không có kỹ năng đánh dấu cột riêng; hình dùng tạm nguồn cũ.
+- Mốc70 là màn thường, giữ thưởng theo cadence cũ: 1.500 cơm+10 đá, 10 mảnh cún focus +15 Vàng (nếu focus Vàng thì tổng25 Vàng), replay450/3 không mảnh. UI hiển thị đúng và nút vào trận không bị cắt với cả hai focus. 71/72 lần đầu 1.520/1.540 cơm+10 đá, replay456/462+3, không mảnh mới. Save v5, decoder69/70 từ chối progress mới. [Biên bản](qa/post60/zw/README.md), [plan](qa/post60/zw/PLAN.md), [earned](qa/post60/zw/earned/README.md).
 
 ## Đã có
 
-- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 70 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
+- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 72 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu v5 cho tiến trình thắng 61, đọc v1/v2/v3/v4, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 68 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
+- 70 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 
@@ -70,4 +70,4 @@
 2. Đo lại độ mượt khi màn hình mở khóa.
 3. Tìm loại tài khoản và ngày tạo tranh để điền sổ quyền.
 4. Chạy Cổng A với 10–15 người theo phiếu.
-5. Mẫu Đồng nước 61–63 là gói chức năng của vùng sau 60. Đô thị 64–66 hoàn tất gói kỹ thuật; Z-N 67–69 hoàn tất kỹ thuật; kế tiếp Z-W Mạng tiếp sức thế giới (cảng trung chuyển/trạm băng/đài tín hiệu), chỉ mở theo từng slice đã thử, không nhảy thẳng tới vũ trụ; không tự tuyên bố các vùng quốc gia/thế giới/vũ trụ đã chơi được. Tách việc cân nhịp 25 ngày và đánh giá người chơi thật khỏi mở rộng kỹ thuật.
+5. Mẫu Đồng nước 61–63 là gói chức năng của vùng sau 60. Đô thị 64–66 hoàn tất gói kỹ thuật; Z-N 67–69 hoàn tất kỹ thuật; Z-W 70–72 hoàn tất mẫu Mạng tiếp sức thế giới; kế tiếp Z-O phòng tuyến quỹ đạo (bệ phóng/vành đai vệ tinh/trạm chắn), chỉ mở theo từng slice đã thử, không nhảy thẳng tới vũ trụ; không tự tuyên bố các vùng quốc gia/thế giới/vũ trụ đã chơi được. Tách việc cân nhịp 25 ngày và đánh giá người chơi thật khỏi mở rộng kỹ thuật.

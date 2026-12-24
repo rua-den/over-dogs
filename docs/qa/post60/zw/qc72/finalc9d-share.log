@@ -1,0 +1,486 @@
+Exact independent native QA stages70–72 — c9dbcab935a35892868e61a7a290e996263e4178/tree790549c7273e22cbf69aba8666b58d03cf47acda
+Godot Linux 4.8.stable headless; 19/19 run groups, 1159 native UI assertions, 37 actual UI battles. QA synthetic saved progress earned through actual native fights. Not human/physical/FPS/CI evidence. Exact old70 main tree tested 79a755f / 95a6c91.
+
+=== finalc9d-daily.log ===
+WORLD_CTA vi (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (320, 568) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (390, 844) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (1280, 720) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA en (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (320, 568) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (390, 844) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (1280, 720) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+MAP 10/70 preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng action=Đánh màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 1500, "stone": 10, "shards": { "muc": 10, "vang": 15 }, "item": "", "tier": 0, "dog": "" }
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 5 lượt) action=Đánh lại màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+NEW_DAY PREVIEW Quà hôm nay | Cơm 19.158 · Đá 138 | Rương vắng nhà | 2.600 cơm · 60 đá · 8 mảnh Mực | Dẫn đàn ra trận | Chơi hết 1 trận ở bản đồ thường. Thắng hoặc thua đều tính. | 1.300 cơm · 10 đá · 1 xu | 
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 10 lượt) action=Đánh lại màn 70
+DAYCAP from=[70, 19158, 138] to=[70, 23508, 211] ledger={ "day": "2026-12-26", "basis": 60, "split": true, "chest": true, "quest": true, "finished": true }
+WORLD_QC checks=117 actual battles=3 fail=0
+
+=== finalc9d-earned70.log ===
+MAP 10/71 preview=Thưởng: 1.520 cơm, 10 đá action=Đánh màn 71
+WORLD_PLAY stage=71 speed=4 form=[25, 20, 21, 24, 23] tick=186 hash=3e00e86369efd5b79cfa8ec6fcb453457ad7752579d0a72153cc51b6c8adcfeb focus=muc receipt={ "rice": 1520, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+WORLD_EARNED71 1eb7dc91cee6be296eacbd42307e4a608fb3f6a5f547088b78b8a49f6d804486
+MAP 10/72 preview=Thưởng: 1.540 cơm, 10 đá action=Đánh màn 72
+WORLD_LOSS stage=72 form=[25, 20, 21, 24, 23] tick=139 hash=b78c579cca2897a332943535846d9630c08d9feccf55a03cb14a0d390c82a465
+MAP 10/72 preview=Thưởng: 1.540 cơm, 10 đá action=Đánh màn 72
+WORLD_PLAY stage=72 speed=4 form=[27, 20, 24, 29, 26] tick=145 hash=93023721e800339f030e745e248788d7483df3c5f8b8286ea835d962c2ec894c focus=muc receipt={ "rice": 1540, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+MAP 10/71 preview=Thưởng đánh lại: 456 cơm + 3 đá (còn 4 lượt) action=Đánh lại màn 71
+WORLD_PLAY stage=71 speed=4 form=[26, 15, 19, 25, 23] tick=136 hash=624032ae8ab8c023c19dc7e0af9b0852ca29de36cdea4615610b33e9a2caaed2 focus=muc receipt={ "rice": 456, "stone": 3 }
+MAP 10/72 preview=Thưởng đánh lại: 462 cơm + 3 đá (còn 3 lượt) action=Đánh lại màn 72
+WORLD_PLAY stage=72 speed=4 form=[26, 15, 19, 25, 23] tick=199 hash=08ad42bdb57949afa733286dfddf25b480e7c92a36cd97f66cc9fb22000e1490 focus=muc receipt={ "rice": 462, "stone": 3 }
+WORLD_QC checks=74 actual battles=6 fail=0
+
+=== finalc9d-four.log ===
+WORLD_CTA vi (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (320, 568) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (390, 844) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (1280, 720) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA en (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (320, 568) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (390, 844) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (1280, 720) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+MAP 10/70 preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng action=Đánh màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 1500, "stone": 10, "shards": { "muc": 10, "vang": 15 }, "item": "", "tier": 0, "dog": "" }
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 5 lượt) action=Đánh lại màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+MAP 10/71 preview=Thưởng: 1.520 cơm, 10 đá action=Đánh màn 71
+WORLD_PLAY stage=71 speed=4 form=[25, 20, 21, 24, 23] tick=186 hash=3e00e86369efd5b79cfa8ec6fcb453457ad7752579d0a72153cc51b6c8adcfeb focus=muc receipt={ "rice": 1520, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+MAP 10/72 preview=Thưởng: 1.540 cơm, 10 đá action=Đánh màn 72
+WORLD_PLAY stage=72 speed=4 form=[27, 20, 24, 29, 26] tick=145 hash=93023721e800339f030e745e248788d7483df3c5f8b8286ea835d962c2ec894c focus=muc receipt={ "rice": 1540, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+WORLD_QC checks=130 actual battles=4 fail=0
+
+=== finalc9d-loss.log ===
+WORLD_CTA vi (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (320, 568) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (390, 844) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (1280, 720) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA en (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (320, 568) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (390, 844) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (1280, 720) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+MAP 10/70 preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng action=Đánh màn 70
+WORLD_LOSS stage=70 form=[15, 17, 19, 25, 29] tick=128 hash=e98067ecfae65b23aafec9622b72698cbb69f8fda031310b3c4fce620e9a8e0b
+MAP 10/70 preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng action=Đánh màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 1500, "stone": 10, "shards": { "muc": 10, "vang": 15 }, "item": "", "tier": 0, "dog": "" }
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 5 lượt) action=Đánh lại màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+WORLD_QC checks=112 actual battles=4 fail=0
+
+=== finalc9d-map72-earned71.log ===
+CTA 72 vi (320, 568) host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP72 vi (320, 568) cleared=71 selected=72 71=(58.0, 58.0) 72=(96.0, 96.0) locked=false shown=(96.0, 96.0) title_chars=6 face=true words=["Trùm 72"]
+CTA 72 vi (390, 844) host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP72 vi (390, 844) cleared=71 selected=72 71=(58.0, 58.0) 72=(96.0, 96.0) locked=false shown=(96.0, 96.0) title_chars=6 face=true words=["Trùm 72"]
+CTA 72 vi (1280, 720) host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom-margin=8.0
+MAP72 vi (1280, 720) cleared=71 selected=72 71=(58.0, 58.0) 72=(96.00002, 96.0) locked=false shown=(96.0, 96.0) title_chars=6 face=true words=["Trùm 72"]
+CTA 72 en (320, 568) host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP72 en (320, 568) cleared=71 selected=72 71=(58.0, 58.0) 72=(96.0, 96.0) locked=false shown=(96.0, 96.0) title_chars=3 face=true words=["Boss 72"]
+CTA 72 en (390, 844) host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP72 en (390, 844) cleared=71 selected=72 71=(58.0, 58.0) 72=(96.0, 96.0) locked=false shown=(96.0, 96.0) title_chars=3 face=true words=["Boss 72"]
+CTA 72 en (1280, 720) host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom-margin=8.0
+MAP72 en (1280, 720) cleared=71 selected=72 71=(58.0, 58.0) 72=(96.00002, 96.0) locked=false shown=(96.0, 96.0) title_chars=3 face=true words=["Boss 72"]
+MAP72 checks=42 fail=0
+
+=== finalc9d-map72.log ===
+CTA 71 vi (320, 568) host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP72 vi (320, 568) cleared=70 selected=71 71=(58.0, 58.0) 72=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=6 face=true words=["Trùm 72"]
+CTA 71 vi (390, 844) host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP72 vi (390, 844) cleared=70 selected=71 71=(58.0, 58.0) 72=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=6 face=true words=["Trùm 72"]
+CTA 71 vi (1280, 720) host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom-margin=8.0
+MAP72 vi (1280, 720) cleared=70 selected=71 71=(58.0, 58.0) 72=(96.00002, 96.0) locked=true shown=(58.0, 58.0) title_chars=6 face=true words=["Trùm 72"]
+CTA 71 en (320, 568) host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP72 en (320, 568) cleared=70 selected=71 71=(58.0, 58.0) 72=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=3 face=true words=["Boss 72"]
+CTA 71 en (390, 844) host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP72 en (390, 844) cleared=70 selected=71 71=(58.0, 58.0) 72=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=3 face=true words=["Boss 72"]
+CTA 71 en (1280, 720) host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom-margin=8.0
+MAP72 en (1280, 720) cleared=70 selected=71 71=(58.0, 58.0) 72=(96.00002, 96.0) locked=true shown=(58.0, 58.0) title_chars=3 face=true words=["Boss 72"]
+MAP72 checks=42 fail=0
+
+=== finalc9d-mirror.log ===
+MIRROR_AB stage=70 form=[24, 17, 22, 26, 29] tick=79 actor=0 actual_hp_shield=95 reversed=62 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 33244, "from": 94984, "to": 61740 }]
+MIRROR_FORM stage=70 form=[24, 17, 22, 26, 29] outcome=lost tick=177 hash=4310e48d4752e16fa14a936b2409af6b59456e5db52065d256475a5ca1833db9 warnings=2 rotate=2 guarded=0 exposed=1 same_col=11 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=70 form=[16, 18, 17, 26, 28] tick=16 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[16, 18, 17, 26, 28] outcome=lost tick=138 hash=ce4efe8b19529f9475247f41b85e91fdf3329d9a63659383a87101d4f0771b2f warnings=1 rotate=1 guarded=7 exposed=3 same_col=5 ordinary=0 hold=[0, 0]
+MIRROR_AB stage=70 form=[17, 16, 18, 22, 27] tick=15 actor=2 actual_hp_shield=72 reversed=47 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25107, "from": 71733, "to": 46626 }]
+MIRROR_FORM stage=70 form=[17, 16, 18, 22, 27] outcome=won tick=136 hash=6beeb3177f7c2585f0db7a17bec4c5d4f3c7bbcd4c415de15145a399dfe57341 warnings=1 rotate=1 guarded=3 exposed=4 same_col=7 ordinary=1 hold=[0, 0]
+MIRROR_AB stage=70 form=[15, 19, 17, 25, 29] tick=37 actor=4 actual_hp_shield=36 reversed=56 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19603, "from": 56008, "to": 36405 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[15, 19, 17, 25, 29] outcome=won tick=95 hash=4a8c93258fa8012ffb466f4009b1d2015f5845e90cd05ba93c6f5376f745de7a warnings=2 rotate=1 guarded=1 exposed=0 same_col=11 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[15, 16, 17, 18, 19] tick=8 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=70 form=[15, 16, 17, 18, 19] outcome=lost tick=138 hash=eb4cca1f319e60fabef7028462c755196eb962b66febff37656829fe251ba573 warnings=1 rotate=1 guarded=5 exposed=5 same_col=5 ordinary=1 hold=[0, 0]
+MIRROR_AB stage=70 form=[25, 20, 21, 24, 23] tick=19 actor=4 actual_hp_shield=56 reversed=36 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19603, "from": 56008, "to": 36405 }]
+MIRROR_FORM stage=70 form=[25, 20, 21, 24, 23] outcome=won tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 warnings=4 rotate=4 guarded=10 exposed=9 same_col=0 ordinary=8 hold=[0, 0]
+MIRROR_AB stage=70 form=[20, 25, 23, 19, 27] tick=22 actor=2 actual_hp_shield=142 reversed=92 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }]
+MIRROR_FORM stage=70 form=[20, 25, 23, 19, 27] outcome=won tick=148 hash=49387885ba7581e6451f2dfaf0113491b934ad940899d24272f795852d690560 warnings=2 rotate=2 guarded=4 exposed=5 same_col=7 ordinary=3 hold=[0, 0]
+MIRROR_AB stage=70 form=[15, 17, 19, 25, 29] tick=72 actor=3 actual_hp_shield=77 reversed=50 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 26889, "from": 76825, "to": 49936 }]
+MIRROR_FORM stage=70 form=[15, 17, 19, 25, 29] outcome=lost tick=128 hash=e98067ecfae65b23aafec9622b72698cbb69f8fda031310b3c4fce620e9a8e0b warnings=2 rotate=2 guarded=2 exposed=1 same_col=10 ordinary=3 hold=[0, 0]
+MIRROR_AB stage=70 form=[25, 26, 27, 28, 29] tick=16 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=70 form=[25, 26, 27, 28, 29] outcome=won tick=144 hash=d9e7961c92fb27db9db8a46faf0c2505c0024afac570e13a394beb46e2bd587a warnings=2 rotate=2 guarded=7 exposed=4 same_col=4 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=70 form=[26, 20, 23, 21, 29] tick=8 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[26, 20, 23, 21, 29] outcome=won tick=128 hash=87fa84322f873a8a8f60b17d2a0b1bb7e8ede5d46355d1fd53475b6efebee46c warnings=2 rotate=2 guarded=9 exposed=5 same_col=1 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[15, 22, 18, 23, 25] tick=8 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=70 form=[15, 22, 18, 23, 25] outcome=won tick=144 hash=e0937d1a066d712808097dc16d166a938ea010ee4f03dca63834f9e418c60d54 warnings=1 rotate=1 guarded=5 exposed=5 same_col=5 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[18, 15, 27, 20, 21] tick=18 actor=0 actual_hp_shield=95 reversed=62 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 33244, "from": 94984, "to": 61740 }]
+MIRROR_FORM stage=70 form=[18, 15, 27, 20, 21] outcome=won tick=104 hash=f1e5a103bc24c403ada61214953b183d7bff5f5feab9baa0e7446eea755b9e86 warnings=1 rotate=1 guarded=0 exposed=4 same_col=7 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[17, 26, 29, 23, 15] tick=8 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=70 form=[17, 26, 29, 23, 15] outcome=won tick=122 hash=923a32b8e8b8d03f7a19e5aee955914a398509b401dea0327cef1bfdd0d6aeea warnings=2 rotate=2 guarded=7 exposed=7 same_col=2 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[17, 15, 26, 23, 28] tick=8 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=70 form=[17, 15, 26, 23, 28] outcome=won tick=100 hash=f822237a51e9b2a397a5c666d30b1298898c52e71486a0f72802a40a6a2bfae3 warnings=3 rotate=2 guarded=0 exposed=7 same_col=6 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=70 form=[27, 20, 18, 26, 15] tick=15 actor=2 actual_hp_shield=72 reversed=47 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25107, "from": 71733, "to": 46626 }]
+MIRROR_FORM stage=70 form=[27, 20, 18, 26, 15] outcome=won tick=127 hash=1d79d1bf39b1d05ad2b91d9298a5898cd78ef5f623ca1539fd2eafe6e6d05f24 warnings=2 rotate=2 guarded=3 exposed=5 same_col=6 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=70 form=[17, 24, 23, 25, 29] tick=22 actor=2 actual_hp_shield=142 reversed=92 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }]
+MIRROR_FORM stage=70 form=[17, 24, 23, 25, 29] outcome=lost tick=132 hash=00f92d6045d1e764ea3397ae9a3f67a39be235f472b66d4796db1f4cd1ce58fe warnings=3 rotate=3 guarded=3 exposed=2 same_col=6 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=70 form=[21, 26, 27, 19, 28] tick=64 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[21, 26, 27, 19, 28] outcome=won tick=127 hash=9348fe14c5cbb69a7235e2673f89c7fae1dc51ee516cfe5c9df89e8be689f586 warnings=3 rotate=3 guarded=3 exposed=6 same_col=6 ordinary=5 hold=[0, 0]
+MIRROR_AB stage=70 form=[29, 18, 24, 20, 17] tick=19 actor=1 actual_hp_shield=72 reversed=47 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25091, "from": 71690, "to": 46599 }]
+MIRROR_FORM stage=70 form=[29, 18, 24, 20, 17] outcome=lost tick=187 hash=25375e03cc086d96c172f8e05aa2276015e821603f8f8d9c6a63df25eba28c6f warnings=3 rotate=3 guarded=8 exposed=5 same_col=4 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=70 form=[20, 26, 18, 16, 17] tick=8 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[20, 26, 18, 16, 17] outcome=won tick=144 hash=7891b0b5c09f6aa792a54cadf4888135af5472d8c555f1045b45e8865b07d8b1 warnings=2 rotate=1 guarded=7 exposed=6 same_col=4 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[15, 16, 27, 22, 25] tick=66 actor=2 actual_hp_shield=72 reversed=47 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25107, "from": 71733, "to": 46626 }]
+MIRROR_FORM stage=70 form=[15, 16, 27, 22, 25] outcome=won tick=102 hash=dfffa7fea9c2f513feca3cfc72cd285d04de5a298d494b84328975eadfae3fcb warnings=2 rotate=2 guarded=0 exposed=5 same_col=10 ordinary=3 hold=[0, 0]
+MIRROR_AB stage=70 form=[25, 27, 26, 29, 19] tick=64 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[25, 27, 26, 29, 19] outcome=won tick=128 hash=e0bad59e253895bf3332c5c972fcd9cf33bef45c1c563cf83e6c40181de6d988 warnings=2 rotate=2 guarded=3 exposed=3 same_col=8 ordinary=3 hold=[0, 0]
+MIRROR_AB stage=70 form=[23, 21, 16, 26, 29] tick=15 actor=2 actual_hp_shield=47 reversed=72 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25107, "from": 71733, "to": 46626 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[23, 21, 16, 26, 29] outcome=won tick=136 hash=c5d8cb9106882782222c6fb28a8ea11f8d1357204eb980c170c60a9229feca71 warnings=3 rotate=3 guarded=11 exposed=5 same_col=1 ordinary=5 hold=[0, 0]
+MIRROR_AB stage=70 form=[27, 26, 18, 16, 28] tick=8 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[27, 26, 18, 16, 28] outcome=lost tick=142 hash=17a06e30b13607ea53d893354bf23930ee67167f282202f607ccaae19bf70f57 warnings=2 rotate=2 guarded=6 exposed=2 same_col=5 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=70 form=[29, 17, 28, 22, 26] tick=29 actor=2 actual_hp_shield=92 reversed=142 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[29, 17, 28, 22, 26] outcome=won tick=148 hash=ad4ac57e5d5d8ecae3431212edf997fd26f7b4405378e3b80d07cba1321b0a42 warnings=1 rotate=1 guarded=3 exposed=0 same_col=12 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[29, 23, 28, 22, 26] tick=28 actor=1 actual_hp_shield=79 reversed=121 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[29, 23, 28, 22, 26] outcome=won tick=128 hash=bb43e7db43c53a28281d0b03dd9faa5fec76feeba5b5ad3a3bba37b5f15d53ec warnings=3 rotate=2 guarded=3 exposed=1 same_col=12 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=70 form=[22, 28, 19, 17, 23] tick=19 actor=4 actual_hp_shield=56 reversed=36 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19603, "from": 56008, "to": 36405 }]
+MIRROR_FORM stage=70 form=[22, 28, 19, 17, 23] outcome=won tick=136 hash=499a0e59adc882658cbf5cfab70c637242a2d9f3f60252408691a91e948f3980 warnings=3 rotate=3 guarded=2 exposed=1 same_col=12 ordinary=5 hold=[0, 0]
+MIRROR_AB stage=70 form=[18, 28, 27, 17, 19] tick=18 actor=0 actual_hp_shield=95 reversed=62 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 33244, "from": 94984, "to": 61740 }]
+MIRROR_FORM stage=70 form=[18, 28, 27, 17, 19] outcome=won tick=145 hash=8d5776521e90e3fb1f1b6111ee813e96e225b136ea6259b4a972cd9c5dab48db warnings=4 rotate=3 guarded=2 exposed=4 same_col=7 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=70 form=[15, 27, 22, 29, 20] tick=64 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[15, 27, 22, 29, 20] outcome=won tick=96 hash=4a23963f4ecbd29720151d9cb4a8c5901f84b622355096abac818a9badda75d0 warnings=2 rotate=1 guarded=2 exposed=1 same_col=8 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[29, 22, 15, 20, 26] tick=80 actor=3 actual_hp_shield=50 reversed=77 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 26889, "from": 76825, "to": 49936 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[29, 22, 15, 20, 26] outcome=won tick=136 hash=e1a4eec7341f0711bcdad9fa256058eb38bdeefe09046094378c782c1883c434 warnings=3 rotate=3 guarded=5 exposed=3 same_col=7 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=70 form=[24, 17, 22, 27, 28] tick=28 actor=4 actual_hp_shield=36 reversed=56 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19603, "from": 56008, "to": 36405 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[24, 17, 22, 27, 28] outcome=won tick=144 hash=e237f1f28ffac778949f895df385190858cd4c30bbb5a322e4e7064dc947ab83 warnings=1 rotate=1 guarded=2 exposed=0 same_col=13 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[24, 23, 17, 19, 25] tick=28 actor=1 actual_hp_shield=79 reversed=121 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[24, 23, 17, 19, 25] outcome=won tick=152 hash=9386b3a1810531f57af26922896c2691e87b67ff5fd7832ccdab6489447dd4b2 warnings=1 rotate=1 guarded=7 exposed=0 same_col=7 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[22, 21, 17, 18, 28] tick=8 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=70 form=[22, 21, 17, 18, 28] outcome=won tick=136 hash=bfafd9962e75632a73713ca435efd74fd37d593aabdf4363a97c16e50e5d56a2 warnings=1 rotate=1 guarded=3 exposed=3 same_col=8 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[22, 28, 21, 16, 25] tick=8 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[22, 28, 21, 16, 25] outcome=won tick=145 hash=235d44fb326abb2a7a8790e7635cf2892b870c69175e68f7d0baf7f9e1a217b3 warnings=2 rotate=2 guarded=7 exposed=2 same_col=4 ordinary=3 hold=[0, 0]
+MIRROR_AB stage=70 form=[21, 27, 22, 15, 29] tick=44 actor=0 actual_hp_shield=95 reversed=62 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 33244, "from": 94984, "to": 61740 }]
+MIRROR_FORM stage=70 form=[21, 27, 22, 15, 29] outcome=won tick=145 hash=e92e37017044861a596d96f81ad274420dadd13b7398015fa4e2c099c984f81e warnings=1 rotate=1 guarded=3 exposed=1 same_col=8 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[17, 15, 28, 25, 21] tick=29 actor=2 actual_hp_shield=92 reversed=142 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[17, 15, 28, 25, 21] outcome=won tick=184 hash=d9a1d8439ba69c71fc56881eb57b893d2564d2612a1fd3e3831310e90dc081b0 warnings=2 rotate=2 guarded=9 exposed=1 same_col=5 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=70 form=[24, 28, 27, 29, 21] tick=32 actor=3 actual_hp_shield=50 reversed=77 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 26889, "from": 76825, "to": 49936 }] reversed_guard=[]
+MIRROR_FORM stage=70 form=[24, 28, 27, 29, 21] outcome=won tick=136 hash=6ca01fa5d7cd78fb450916a0e3845fa80a23c6ef8f12dea168a12ee76186e004 warnings=1 rotate=1 guarded=6 exposed=2 same_col=5 ordinary=1 hold=[0, 0]
+MIRROR_AB stage=70 form=[17, 27, 18, 20, 21] tick=15 actor=2 actual_hp_shield=72 reversed=47 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25107, "from": 71733, "to": 46626 }]
+MIRROR_FORM stage=70 form=[17, 27, 18, 20, 21] outcome=lost tick=117 hash=bb8f8ef9537d11d9c520af3e8b136e40da48ad3aebe413a55a7d6adc0f8d7b44 warnings=2 rotate=2 guarded=2 exposed=2 same_col=7 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[22, 23, 15, 20, 18] tick=10 actor=4 actual_hp_shield=56 reversed=36 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19603, "from": 56008, "to": 36405 }]
+MIRROR_FORM stage=70 form=[22, 23, 15, 20, 18] outcome=won tick=136 hash=73c3e6189e12f44d5cd790fc451a782917d6be11e43559a52a998d7947bcc7e9 warnings=3 rotate=2 guarded=8 exposed=2 same_col=5 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=70 form=[28, 25, 20, 18, 23] tick=8 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=70 form=[28, 25, 20, 18, 23] outcome=won tick=181 hash=654b4acbf5b15a8513533a8f683936c4d8a3a770ea40255b7be60c3d3890e2cb warnings=2 rotate=1 guarded=5 exposed=4 same_col=6 ordinary=2 hold=[0, 0]
+MIRROR_AB stage=70 form=[26, 18, 23, 17, 29] tick=19 actor=1 actual_hp_shield=72 reversed=47 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25091, "from": 71690, "to": 46599 }]
+MIRROR_FORM stage=70 form=[26, 18, 23, 17, 29] outcome=lost tick=148 hash=df8f35dcb513d03debf582a11117eb5c8605ffa95a4e7cba971ef1bb2a842035 warnings=3 rotate=3 guarded=7 exposed=1 same_col=7 ordinary=5 hold=[0, 0]
+MIRROR_TOTAL 70 checks=45295 fail=0 wins=31 losses=9 warns=83 rotations=75 sides={ 1: 49, -1: 26 } guarded=180 exposed=127 same_col=264 ordinary_caster=126 jelly_attacks=758 moves=934 causal_ab=40 actual_guarded=17 reversed_guarded=23 terminal_pending=8
+
+=== finalc9d-mirror71.log ===
+MIRROR_AB stage=71 form=[24, 17, 22, 26, 29] tick=29 actor=2 actual_hp_shield=92 reversed=142 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[24, 17, 22, 26, 29] outcome=won tick=184 hash=29b617282db4f83a803602d1a49eb69a1f12436fa9177eb64b58d5a1988231df warnings=2 rotate=2 guarded=3 exposed=1 same_col=9 ordinary=2 hold=[20000, 7200]
+MIRROR_AB stage=71 form=[16, 18, 17, 26, 28] tick=16 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=71 form=[16, 18, 17, 26, 28] outcome=won tick=218 hash=16007fb80497499ca10c9b71b1f3eca2d1100c02ca392d94a6c8fb0a6bb3f00c warnings=1 rotate=1 guarded=3 exposed=6 same_col=4 ordinary=0 hold=[20000, 19500]
+MIRROR_AB stage=71 form=[17, 16, 18, 22, 27] tick=15 actor=2 actual_hp_shield=47 reversed=72 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25107, "from": 71733, "to": 46626 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[17, 16, 18, 22, 27] outcome=won tick=210 hash=e0c39a39c505dd484a9747bb93bd1d06ad290cf98f116800808cfc6fb49a7a3e warnings=1 rotate=1 guarded=4 exposed=3 same_col=8 ordinary=1 hold=[20000, 7800]
+MIRROR_AB stage=71 form=[15, 19, 17, 25, 29] tick=72 actor=3 actual_hp_shield=77 reversed=50 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 26889, "from": 76825, "to": 49936 }]
+MIRROR_FORM stage=71 form=[15, 19, 17, 25, 29] outcome=won tick=238 hash=e7bc627d910fa53c156c151f8ff45da2a91907224f6db54b5991fc9ca1adc22b warnings=3 rotate=3 guarded=4 exposed=5 same_col=7 ordinary=3 hold=[20000, 0]
+MIRROR_AB stage=71 form=[15, 16, 17, 18, 19] tick=8 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[15, 16, 17, 18, 19] outcome=won tick=234 hash=64d4c600e918467cc0030bdb434fd5fc7c7f37fc6fe594ffc988d99b204856ee warnings=1 rotate=1 guarded=7 exposed=4 same_col=5 ordinary=2 hold=[20000, 15600]
+MIRROR_AB stage=71 form=[25, 20, 21, 24, 23] tick=66 actor=2 actual_hp_shield=142 reversed=92 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }]
+MIRROR_FORM stage=71 form=[25, 20, 21, 24, 23] outcome=won tick=186 hash=3e00e86369efd5b79cfa8ec6fcb453457ad7752579d0a72153cc51b6c8adcfeb warnings=3 rotate=2 guarded=0 exposed=7 same_col=3 ordinary=4 hold=[20000, 4200]
+MIRROR_AB stage=71 form=[20, 25, 23, 19, 27] tick=64 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=71 form=[20, 25, 23, 19, 27] outcome=lost tick=168 hash=c7393b9247f5896f7ccfb1e77d878e6aef7ff31594e558cadc648d0e5eebbe52 warnings=3 rotate=3 guarded=7 exposed=5 same_col=5 ordinary=5 hold=[0, 20000]
+MIRROR_AB stage=71 form=[15, 17, 19, 25, 29] tick=88 actor=3 actual_hp_shield=77 reversed=50 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 26889, "from": 76825, "to": 49936 }]
+MIRROR_FORM stage=71 form=[15, 17, 19, 25, 29] outcome=won tick=146 hash=8e7e5c5e0ab4efbe807f0034767949c638818e206f8868b5434e369bd7a219d3 warnings=3 rotate=3 guarded=4 exposed=3 same_col=9 ordinary=5 hold=[20000, 2700]
+MIRROR_AB stage=71 form=[25, 26, 27, 28, 29] tick=16 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[25, 26, 27, 28, 29] outcome=won tick=202 hash=775d6f92d07805082a0c27eb63afc0ee51601cd898de5df31e92aa9597067a56 warnings=1 rotate=1 guarded=5 exposed=4 same_col=5 ordinary=2 hold=[20000, 9300]
+MIRROR_AB stage=71 form=[26, 20, 23, 21, 29] tick=8 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=71 form=[26, 20, 23, 21, 29] outcome=won tick=210 hash=d0229885cd84bedaf8f9018825269331b4805289da38dc990edc6add01a21645 warnings=2 rotate=1 guarded=3 exposed=7 same_col=3 ordinary=2 hold=[20000, 18900]
+MIRROR_AB stage=71 form=[15, 22, 18, 23, 25] tick=8 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[15, 22, 18, 23, 25] outcome=won tick=194 hash=a2860d3d95acfce7691e9e72643a16aae073e023806f1b3da63bdccb38ae6ea6 warnings=1 rotate=1 guarded=5 exposed=5 same_col=5 ordinary=2 hold=[20000, 7200]
+MIRROR_AB stage=71 form=[18, 15, 27, 20, 21] tick=18 actor=0 actual_hp_shield=62 reversed=95 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 33244, "from": 94984, "to": 61740 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[18, 15, 27, 20, 21] outcome=won tick=132 hash=4731d129d3505d8b9f23c1b10e57e8c8b8bee7b39af1dcf02c3bf5a0866936ba warnings=1 rotate=1 guarded=3 exposed=3 same_col=5 ordinary=1 hold=[20000, 2400]
+MIRROR_AB stage=71 form=[17, 26, 29, 23, 15] tick=8 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[17, 26, 29, 23, 15] outcome=won tick=153 hash=c0578be75361b0b40a3ca42a2440f586c7e468cb6bd261141a3068b7e1cb835a warnings=2 rotate=1 guarded=6 exposed=7 same_col=3 ordinary=2 hold=[20000, 0]
+MIRROR_AB stage=71 form=[17, 15, 26, 23, 28] tick=8 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[17, 15, 26, 23, 28] outcome=won tick=197 hash=8752dfc9ccc0b4b4c168f21e02c1ed41e1017bbb4f268af24166dcfc994ee8da warnings=1 rotate=1 guarded=5 exposed=4 same_col=5 ordinary=1 hold=[20000, 18300]
+MIRROR_AB stage=71 form=[27, 20, 18, 26, 15] tick=15 actor=2 actual_hp_shield=47 reversed=72 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25107, "from": 71733, "to": 46626 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[27, 20, 18, 26, 15] outcome=won tick=220 hash=49878190f09116d8b2e46380240fa02259414867b88f6de10fa94f28f3323176 warnings=2 rotate=2 guarded=3 exposed=2 same_col=7 ordinary=4 hold=[20000, 16800]
+MIRROR_AB stage=71 form=[17, 24, 23, 25, 29] tick=22 actor=2 actual_hp_shield=92 reversed=142 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[17, 24, 23, 25, 29] outcome=won tick=229 hash=480fe02c775ecbbd55b80c028c838f89653660cd9481effe0d9bae1ecf647ef0 warnings=2 rotate=2 guarded=1 exposed=2 same_col=8 ordinary=2 hold=[20000, 7800]
+MIRROR_AB stage=71 form=[21, 26, 27, 19, 28] tick=37 actor=1 actual_hp_shield=79 reversed=121 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[21, 26, 27, 19, 28] outcome=lost tick=193 hash=00e9e82e0905092bc871a7620cf706d6d249fff5527b9c4b833d389bf10d067e warnings=1 rotate=1 guarded=4 exposed=1 same_col=7 ordinary=2 hold=[0, 20000]
+MIRROR_AB stage=71 form=[29, 18, 24, 20, 17] tick=64 actor=1 actual_hp_shield=72 reversed=47 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25091, "from": 71690, "to": 46599 }]
+MIRROR_FORM stage=71 form=[29, 18, 24, 20, 17] outcome=won tick=210 hash=4efab2bf5840724f7766baaafde4ce0cc6ca86aeb551be24e066ef61899c1101 warnings=4 rotate=3 guarded=5 exposed=3 same_col=7 ordinary=6 hold=[20000, 4800]
+MIRROR_AB stage=71 form=[20, 26, 18, 16, 17] tick=8 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=71 form=[20, 26, 18, 16, 17] outcome=lost tick=107 hash=7834f5ffb6654cf94a56ddead80156416ae66e438e41397fa4480aac9612629a warnings=3 rotate=2 guarded=5 exposed=6 same_col=4 ordinary=4 hold=[0, 20000]
+MIRROR_AB stage=71 form=[15, 16, 27, 22, 25] tick=37 actor=2 actual_hp_shield=142 reversed=92 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }]
+MIRROR_FORM stage=71 form=[15, 16, 27, 22, 25] outcome=won tick=148 hash=b30b63e3dca6189f5091c96ee591a32a2c17539a2522981ddc22725aae5e52de warnings=2 rotate=2 guarded=0 exposed=5 same_col=10 ordinary=3 hold=[20000, 2700]
+MIRROR_AB stage=71 form=[25, 27, 26, 29, 19] tick=29 actor=2 actual_hp_shield=92 reversed=142 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[25, 27, 26, 29, 19] outcome=lost tick=113 hash=bb62b39c6a3ead032809d3702ecd159dc246867cd78ec98e168687acaf874ff1 warnings=2 rotate=2 guarded=2 exposed=0 same_col=10 ordinary=4 hold=[0, 20000]
+MIRROR_AB stage=71 form=[23, 21, 16, 26, 29] tick=15 actor=2 actual_hp_shield=72 reversed=47 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25107, "from": 71733, "to": 46626 }]
+MIRROR_FORM stage=71 form=[23, 21, 16, 26, 29] outcome=won tick=178 hash=a8aebc12fb6e5cd8e45d25b60a32d215e4cd8965a9b8b21aebef257a447c22f5 warnings=2 rotate=1 guarded=2 exposed=2 same_col=9 ordinary=2 hold=[20000, 12000]
+MIRROR_AB stage=71 form=[27, 26, 18, 16, 28] tick=8 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=71 form=[27, 26, 18, 16, 28] outcome=lost tick=138 hash=dd0be46df7555842d05251ac628350a9d572ad4cea578fdb6ff3640c57a575c2 warnings=2 rotate=2 guarded=4 exposed=7 same_col=4 ordinary=2 hold=[0, 20000]
+MIRROR_AB stage=71 form=[29, 17, 28, 22, 26] tick=28 actor=4 actual_hp_shield=36 reversed=56 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19603, "from": 56008, "to": 36405 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[29, 17, 28, 22, 26] outcome=won tick=154 hash=31cbd99c83f142d8f2866f2d976f4348a62ae70ff6513ec47841505377f77aa3 warnings=1 rotate=1 guarded=2 exposed=3 same_col=9 ordinary=1 hold=[20000, 5100]
+MIRROR_AB stage=71 form=[29, 23, 28, 22, 26] tick=28 actor=1 actual_hp_shield=121 reversed=79 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }]
+MIRROR_FORM stage=71 form=[29, 23, 28, 22, 26] outcome=won tick=166 hash=88c6b463c10e4dedceb095650ffac00dd54b9d650e1fc7bbb830bf847c1b69e4 warnings=2 rotate=1 guarded=2 exposed=4 same_col=9 ordinary=2 hold=[20000, 5400]
+MIRROR_AB stage=71 form=[22, 28, 19, 17, 23] tick=44 actor=0 actual_hp_shield=62 reversed=95 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 33244, "from": 94984, "to": 61740 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[22, 28, 19, 17, 23] outcome=won tick=175 hash=a281ba53ec601fe2a3a31bf226d047ebbf8ef8ababfa0ae988595ea35f6a6784 warnings=3 rotate=2 guarded=2 exposed=0 same_col=12 ordinary=4 hold=[20000, 0]
+MIRROR_AB stage=71 form=[18, 28, 27, 17, 19] tick=18 actor=0 actual_hp_shield=62 reversed=95 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 33244, "from": 94984, "to": 61740 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[18, 28, 27, 17, 19] outcome=won tick=211 hash=06a15caca560f33eeba87a8cf81d83af912ec9bd30e4f6bf6f0bea06c0d1e1f1 warnings=2 rotate=1 guarded=6 exposed=1 same_col=9 ordinary=2 hold=[20000, 3900]
+MIRROR_AB stage=71 form=[15, 27, 22, 29, 20] tick=55 actor=1 actual_hp_shield=47 reversed=72 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25091, "from": 71690, "to": 46599 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[15, 27, 22, 29, 20] outcome=won tick=184 hash=de3b9a9f3086a7b85a787d31f6ab6e2144d39c6844b99f16f18fd250bafe374d warnings=3 rotate=2 guarded=2 exposed=7 same_col=4 ordinary=4 hold=[20000, 2100]
+MIRROR_AB stage=71 form=[29, 22, 15, 20, 26] tick=64 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[29, 22, 15, 20, 26] outcome=won tick=184 hash=b02b5659d68d81f6a6d27f4428f5481de4b2bda8c1c573e9212be8e221dbef50 warnings=3 rotate=3 guarded=3 exposed=6 same_col=6 ordinary=4 hold=[20000, 7500]
+MIRROR_AB stage=71 form=[24, 17, 22, 27, 28] tick=28 actor=4 actual_hp_shield=56 reversed=36 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19603, "from": 56008, "to": 36405 }]
+MIRROR_FORM stage=71 form=[24, 17, 22, 27, 28] outcome=won tick=154 hash=599386eceb76d823303e28ed1f353eed85c7cf38bed6002c32567f6444a01e92 warnings=1 rotate=1 guarded=3 exposed=2 same_col=10 ordinary=1 hold=[20000, 2400]
+MIRROR_AB stage=71 form=[24, 23, 17, 19, 25] tick=28 actor=1 actual_hp_shield=121 reversed=79 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }]
+MIRROR_FORM stage=71 form=[24, 23, 17, 19, 25] outcome=won tick=184 hash=63d59cbb34952ce8b670c8554663a787e5bc34987b26b14525ad66de02187dd7 warnings=2 rotate=1 guarded=0 exposed=6 same_col=6 ordinary=2 hold=[20000, 0]
+MIRROR_AB stage=71 form=[22, 21, 17, 18, 28] tick=8 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[22, 21, 17, 18, 28] outcome=won tick=210 hash=ee668781e999ba2f1ba5688c099d88577bac53f3b9e14addcbc0d0b50c8ae5d2 warnings=1 rotate=1 guarded=6 exposed=3 same_col=6 ordinary=1 hold=[20000, 13200]
+MIRROR_AB stage=71 form=[22, 28, 21, 16, 25] tick=8 actor=3 actual_hp_shield=54 reversed=35 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }]
+MIRROR_FORM stage=71 form=[22, 28, 21, 16, 25] outcome=won tick=139 hash=11b525939bb1a62b1b9f1a0464a2f27ddb6adf8ba63283bdc10daf45d49e636f warnings=1 rotate=1 guarded=4 exposed=4 same_col=5 ordinary=2 hold=[20000, 4200]
+MIRROR_AB stage=71 form=[21, 27, 22, 15, 29] tick=44 actor=0 actual_hp_shield=62 reversed=95 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 33244, "from": 94984, "to": 61740 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[21, 27, 22, 15, 29] outcome=won tick=206 hash=4677b62e4b4726e7d4daee41999427decac4e1606049f9edc5903b4e1c25d3b7 warnings=2 rotate=2 guarded=2 exposed=6 same_col=4 ordinary=4 hold=[20000, 4800]
+MIRROR_AB stage=71 form=[17, 15, 28, 25, 21] tick=29 actor=2 actual_hp_shield=142 reversed=92 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }]
+MIRROR_FORM stage=71 form=[17, 15, 28, 25, 21] outcome=won tick=153 hash=1e7825c0836ac771eaf6bafe8e89230965c925773f57b4fedb02b5f2dc530f18 warnings=2 rotate=2 guarded=1 exposed=2 same_col=8 ordinary=2 hold=[20000, 2400]
+MIRROR_AB stage=71 form=[24, 28, 27, 29, 21] tick=19 actor=4 actual_hp_shield=56 reversed=36 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19603, "from": 56008, "to": 36405 }]
+MIRROR_FORM stage=71 form=[24, 28, 27, 29, 21] outcome=won tick=168 hash=a63b5451d1a473d0636978817d26a29f4b6408418e58c3fe1864562d6540e314 warnings=4 rotate=3 guarded=8 exposed=7 same_col=2 ordinary=6 hold=[20000, 8100]
+MIRROR_AB stage=71 form=[17, 27, 18, 20, 21] tick=15 actor=2 actual_hp_shield=47 reversed=72 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25107, "from": 71733, "to": 46626 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[17, 27, 18, 20, 21] outcome=won tick=292 hash=79928e6d88effb1874d0bea1ad00d0750c073d1de3ae85859f4d96c3ea16207a warnings=2 rotate=2 guarded=4 exposed=3 same_col=6 ordinary=2 hold=[20000, 9600]
+MIRROR_AB stage=71 form=[22, 23, 15, 20, 18] tick=10 actor=4 actual_hp_shield=36 reversed=56 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19603, "from": 56008, "to": 36405 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[22, 23, 15, 20, 18] outcome=won tick=234 hash=1ed89b8c6e54d2500a1f7ee46345bc09d5347dcd50a296dedafa8c06cb96f5c1 warnings=3 rotate=3 guarded=3 exposed=6 same_col=5 ordinary=4 hold=[20000, 2400]
+MIRROR_AB stage=71 form=[28, 25, 20, 18, 23] tick=8 actor=3 actual_hp_shield=35 reversed=54 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 19046, "from": 54418, "to": 35372 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[28, 25, 20, 18, 23] outcome=won tick=157 hash=a6fa3a8550612d8420c52c55f5972ab187ba68980b4864d17ada0b5aa0803d5f warnings=2 rotate=2 guarded=5 exposed=7 same_col=4 ordinary=4 hold=[20000, 7800]
+MIRROR_AB stage=71 form=[26, 18, 23, 17, 29] tick=19 actor=1 actual_hp_shield=47 reversed=72 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 25091, "from": 71690, "to": 46599 }] reversed_guard=[]
+MIRROR_FORM stage=71 form=[26, 18, 23, 17, 29] outcome=won tick=146 hash=ddad79fd4d17932a15d6895b20f01dffc5788f028a7b36541732e9f357db0c3a warnings=1 rotate=1 guarded=4 exposed=5 same_col=5 ordinary=2 hold=[20000, 2700]
+MIRROR_TOTAL 71 checks=86308 fail=0 wins=35 losses=5 warns=80 rotations=68 sides={ -1: 47, 1: 21 } guarded=142 exposed=164 same_col=252 ordinary_caster=108 jelly_attacks=412 moves=806 causal_ab=40 actual_guarded=23 reversed_guarded=17 terminal_pending=12
+
+=== finalc9d-mirror72.log ===
+MIRROR_AB stage=72 form=[24, 17, 22, 26, 29] tick=48 actor=3 actual_hp_shield=31 reversed=20 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 10755, "from": 30730, "to": 19975 }]
+MIRROR_FORM stage=72 form=[24, 17, 22, 26, 29] outcome=lost tick=187 hash=f8e1bc2f9abb3eeca181012cbcdbb2f98be213bf3cff1fe517cdc68008a49642 warnings=4 rotate=4 guarded=13 exposed=13 same_col=0 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=72 form=[16, 18, 17, 26, 28] tick=100 actor=1 actual_hp_shield=84 reversed=55 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 29519, "from": 84341, "to": 54822 }]
+MIRROR_FORM stage=72 form=[16, 18, 17, 26, 28] outcome=lost tick=177 hash=15e63c26086a0722d5682e137d1a07cb1cfc5bd2e510ff945899ac281a06b19b warnings=4 rotate=4 guarded=5 exposed=1 same_col=13 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=72 form=[17, 16, 18, 22, 27] tick=58 actor=2 actual_hp_shield=92 reversed=142 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[17, 16, 18, 22, 27] outcome=lost tick=174 hash=8d88f7f832bc1e697a696abc9a8c200ddc650d34c40d75c73549b0a6165a541d warnings=4 rotate=4 guarded=4 exposed=1 same_col=12 ordinary=7 hold=[0, 0]
+MIRROR_AB stage=72 form=[15, 19, 17, 25, 29] tick=48 actor=3 actual_hp_shield=31 reversed=20 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 10755, "from": 30730, "to": 19975 }]
+MIRROR_FORM stage=72 form=[15, 19, 17, 25, 29] outcome=lost tick=128 hash=979c96e4f05fe8536da5642b38ff9c3a4df623fd7682802ab7ed1bd5dbebe86a warnings=3 rotate=3 guarded=0 exposed=1 same_col=0 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=72 form=[15, 16, 17, 18, 19] tick=44 actor=0 actual_hp_shield=112 reversed=73 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 39111, "from": 111746, "to": 72635 }]
+MIRROR_FORM stage=72 form=[15, 16, 17, 18, 19] outcome=lost tick=128 hash=ccb36b2e901fa96f8248727f5904195270d7ec683225cf30907c96e57fcda7e1 warnings=3 rotate=3 guarded=1 exposed=1 same_col=3 ordinary=5 hold=[0, 0]
+MIRROR_AB stage=72 form=[25, 20, 21, 24, 23] tick=55 actor=1 actual_hp_shield=121 reversed=79 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }]
+MIRROR_FORM stage=72 form=[25, 20, 21, 24, 23] outcome=lost tick=139 hash=b78c579cca2897a332943535846d9630c08d9feccf55a03cb14a0d390c82a465 warnings=3 rotate=3 guarded=6 exposed=3 same_col=1 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=72 form=[20, 25, 23, 19, 27] tick=73 actor=1 actual_hp_shield=79 reversed=121 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[20, 25, 23, 19, 27] outcome=lost tick=121 hash=527684655c03bd88044fc13ce9d607161665e13499581732c00f5acbc66d7201 warnings=3 rotate=3 guarded=2 exposed=0 same_col=2 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=72 form=[15, 17, 19, 25, 29] tick=48 actor=3 actual_hp_shield=31 reversed=20 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 10755, "from": 30730, "to": 19975 }]
+MIRROR_FORM stage=72 form=[15, 17, 19, 25, 29] outcome=won tick=184 hash=ede6feff63134a1a8d9194710ce95415fce7b149e7f9395bdb78a3ba1440601a warnings=4 rotate=4 guarded=15 exposed=14 same_col=7 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=72 form=[25, 26, 27, 28, 29] tick=109 actor=4 actual_hp_shield=43 reversed=66 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 23062, "from": 65892, "to": 42830 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[25, 26, 27, 28, 29] outcome=won tick=199 hash=4d7e3997045ace620929fcf92f8bbf4425b6a8e89b56f3b45888c1dc886aa1b9 warnings=5 rotate=4 guarded=4 exposed=1 same_col=23 ordinary=7 hold=[0, 0]
+MIRROR_AB stage=72 form=[26, 20, 23, 21, 29] tick=109 actor=1 actual_hp_shield=121 reversed=79 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }]
+MIRROR_FORM stage=72 form=[26, 20, 23, 21, 29] outcome=won tick=208 hash=1e9f38fd95b5afb4188a82642cb7d181a4007336866431f9a321eefa604dac31 warnings=5 rotate=4 guarded=10 exposed=9 same_col=9 ordinary=7 hold=[0, 0]
+MIRROR_AB stage=72 form=[15, 22, 18, 23, 25] tick=66 actor=2 actual_hp_shield=142 reversed=92 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }]
+MIRROR_FORM stage=72 form=[15, 22, 18, 23, 25] outcome=won tick=190 hash=3b5a6cf235e533f6277679c7a6d6bd74a52041f58f6558ab2a6009303ac87b54 warnings=5 rotate=4 guarded=3 exposed=9 same_col=19 ordinary=8 hold=[0, 0]
+MIRROR_AB stage=72 form=[18, 15, 27, 20, 21] tick=55 actor=1 actual_hp_shield=121 reversed=79 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }]
+MIRROR_FORM stage=72 form=[18, 15, 27, 20, 21] outcome=won tick=181 hash=09de7d809ae8e36f07d888b74ffe5c4ffd2f32a9cc7a7ace71953f8e38e62f57 warnings=4 rotate=4 guarded=12 exposed=14 same_col=9 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=72 form=[17, 26, 29, 23, 15] tick=48 actor=3 actual_hp_shield=20 reversed=31 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 10755, "from": 30730, "to": 19975 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[17, 26, 29, 23, 15] outcome=lost tick=168 hash=3e3ea86e21fd86d294e8f3329026b9974cdd23d5d48af0268ffc6f89bb5898d3 warnings=4 rotate=4 guarded=7 exposed=9 same_col=0 ordinary=5 hold=[0, 0]
+MIRROR_AB stage=72 form=[17, 15, 26, 23, 28] tick=82 actor=1 actual_hp_shield=79 reversed=121 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[17, 15, 26, 23, 28] outcome=lost tick=108 hash=88ec3a5404802bf1f95a8284e23ab51b207d6cd91ef1bbb60859d69bd7860169 warnings=3 rotate=2 guarded=3 exposed=0 same_col=0 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=72 form=[27, 20, 18, 26, 15] tick=61 actor=0 actual_hp_shield=112 reversed=73 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 39111, "from": 111746, "to": 72635 }]
+MIRROR_FORM stage=72 form=[27, 20, 18, 26, 15] outcome=lost tick=255 hash=130e0b6a79d1316c4ba35d18b494a011d40ea6d766212ad4a89716c9287e0c3b warnings=6 rotate=6 guarded=11 exposed=14 same_col=7 ordinary=11 hold=[0, 0]
+MIRROR_AB stage=72 form=[17, 24, 23, 25, 29] tick=55 actor=1 actual_hp_shield=79 reversed=121 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[17, 24, 23, 25, 29] outcome=lost tick=128 hash=278f6b46659ae1d0077c61ecddb00eca6ada993b80658cf892c07ddbe724c9cb warnings=3 rotate=3 guarded=3 exposed=6 same_col=0 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=72 form=[21, 26, 27, 19, 28] tick=114 actor=0 actual_hp_shield=88 reversed=135 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 47325, "from": 135213, "to": 87888 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[21, 26, 27, 19, 28] outcome=lost tick=158 hash=ba097e5bdd8abd39712d7302199ba0a32064539746b09394e2645bc3730cac2f warnings=4 rotate=4 guarded=1 exposed=0 same_col=5 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=72 form=[29, 18, 24, 20, 17] tick=82 actor=1 actual_hp_shield=84 reversed=55 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 29519, "from": 84341, "to": 54822 }]
+MIRROR_FORM stage=72 form=[29, 18, 24, 20, 17] outcome=lost tick=128 hash=addc6b6e97976eecadbb0f5733320a4140af0438bebd5ffa9a6ba6ca5b09047d warnings=3 rotate=3 guarded=0 exposed=1 same_col=0 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=72 form=[20, 26, 18, 16, 17] tick=48 actor=3 actual_hp_shield=31 reversed=20 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 10755, "from": 30730, "to": 19975 }]
+MIRROR_FORM stage=72 form=[20, 26, 18, 16, 17] outcome=lost tick=208 hash=33cbd952196bc2ba994a23762f8ac93c5927aba7e0af94ffd0cf4bb97e5f4451 warnings=5 rotate=5 guarded=4 exposed=3 same_col=2 ordinary=8 hold=[0, 0]
+MIRROR_AB stage=72 form=[15, 16, 27, 22, 25] tick=44 actor=0 actual_hp_shield=112 reversed=73 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 39111, "from": 111746, "to": 72635 }]
+MIRROR_FORM stage=72 form=[15, 16, 27, 22, 25] outcome=lost tick=211 hash=22068a6382abedf94d414c15d8f992fe02516fcaf5db889f5c380ef92de78316 warnings=5 rotate=5 guarded=1 exposed=3 same_col=8 ordinary=9 hold=[0, 0]
+MIRROR_AB stage=72 form=[25, 27, 26, 29, 19] tick=79 actor=0 actual_hp_shield=88 reversed=135 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 47325, "from": 135213, "to": 87888 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[25, 27, 26, 29, 19] outcome=won tick=256 hash=07dddad9a018a13929c8e8e90fa829057ee933bbe5fae93be4f6929e1aa0bc0a warnings=6 rotate=6 guarded=18 exposed=17 same_col=0 ordinary=11 hold=[0, 0]
+MIRROR_AB stage=72 form=[23, 21, 16, 26, 29] tick=48 actor=3 actual_hp_shield=31 reversed=20 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 10755, "from": 30730, "to": 19975 }]
+MIRROR_FORM stage=72 form=[23, 21, 16, 26, 29] outcome=lost tick=148 hash=3f5eae5c6309554cc211b53d5789821270a941c16aef657a5eb4b16991e7784f warnings=4 rotate=3 guarded=7 exposed=7 same_col=0 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=72 form=[27, 26, 18, 16, 28] tick=87 actor=2 actual_hp_shield=142 reversed=92 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }]
+MIRROR_FORM stage=72 form=[27, 26, 18, 16, 28] outcome=lost tick=128 hash=75f0525cc4dee9b391c3400dbc37a732bef71ef66a40bc0748277f2a281fd2f7 warnings=3 rotate=3 guarded=1 exposed=4 same_col=0 ordinary=5 hold=[0, 0]
+MIRROR_FORM stage=72 form=[29, 17, 28, 22, 26] outcome=lost tick=211 hash=14cf82e477bcfaf02a538ed197d3e32d7251d2dcb34a8e1bef8495c186c76239 warnings=5 rotate=5 guarded=0 exposed=0 same_col=28 ordinary=9 hold=[0, 0]
+MIRROR_AB stage=72 form=[29, 23, 28, 22, 26] tick=61 actor=0 actual_hp_shield=73 reversed=112 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 39111, "from": 111746, "to": 72635 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[29, 23, 28, 22, 26] outcome=lost tick=127 hash=6c663a0f17787c4924349745b5dca42c9b8602814ee1f1c5d1e36c85eb8a168e warnings=3 rotate=3 guarded=3 exposed=5 same_col=0 ordinary=5 hold=[0, 0]
+MIRROR_AB stage=72 form=[22, 28, 19, 17, 23] tick=73 actor=1 actual_hp_shield=121 reversed=79 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }]
+MIRROR_FORM stage=72 form=[22, 28, 19, 17, 23] outcome=won tick=182 hash=3a63185082232d794fb6c43584c1b51b00e130fb4d702450b2bceab8f58e218e warnings=4 rotate=4 guarded=6 exposed=4 same_col=18 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=72 form=[18, 28, 27, 17, 19] tick=82 actor=1 actual_hp_shield=79 reversed=121 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[18, 28, 27, 17, 19] outcome=lost tick=226 hash=e6bd862819669b6439ae9793f13cac538e8d811d8e96dd4ae1bcd79ed7e7cd78 warnings=5 rotate=5 guarded=11 exposed=9 same_col=2 ordinary=8 hold=[0, 0]
+MIRROR_AB stage=72 form=[15, 27, 22, 29, 20] tick=72 actor=3 actual_hp_shield=77 reversed=50 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 26889, "from": 76825, "to": 49936 }]
+MIRROR_FORM stage=72 form=[15, 27, 22, 29, 20] outcome=lost tick=215 hash=a2e28c2f9c2db9bd70b54265383a4d546c081cc5b89d0b92c03a15c3f1329e3a warnings=5 rotate=5 guarded=10 exposed=15 same_col=0 ordinary=7 hold=[0, 0]
+MIRROR_AB stage=72 form=[29, 22, 15, 20, 26] tick=61 actor=0 actual_hp_shield=112 reversed=73 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 39111, "from": 111746, "to": 72635 }]
+MIRROR_FORM stage=72 form=[29, 22, 15, 20, 26] outcome=won tick=163 hash=d3206a1c66fde653affdb9021cc1530e938f013a144850ff36ff7eed27e975f5 warnings=4 rotate=4 guarded=4 exposed=12 same_col=14 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=72 form=[24, 17, 22, 27, 28] tick=66 actor=2 actual_hp_shield=92 reversed=142 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[24, 17, 22, 27, 28] outcome=lost tick=172 hash=f65467bdc0ab915096b1a6d39ed3cde95f5376590ca912d97eefa00e6cd59a05 warnings=4 rotate=4 guarded=8 exposed=1 same_col=15 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=72 form=[24, 23, 17, 19, 25] tick=118 actor=1 actual_hp_shield=55 reversed=84 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 29519, "from": 84341, "to": 54822 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[24, 23, 17, 19, 25] outcome=lost tick=174 hash=e15d59de981b277119f6e2a18aa3034bb97502e683a067b5a0431106495bf6f8 warnings=4 rotate=4 guarded=2 exposed=2 same_col=2 ordinary=6 hold=[0, 0]
+MIRROR_FORM stage=72 form=[22, 21, 17, 18, 28] outcome=lost tick=117 hash=f4071a7c79f7530f0b8443fc00e38f9d199fb3e8283f9922cbf30cec932b3df8 warnings=3 rotate=3 guarded=0 exposed=0 same_col=0 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=72 form=[22, 28, 21, 16, 25] tick=80 actor=2 actual_hp_shield=92 reversed=142 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 49623, "from": 141779, "to": 92156 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[22, 28, 21, 16, 25] outcome=lost tick=137 hash=a61cd37a9120e0c4fa29eff379179902823adc1bebf01c2ee8fd70ec388232f1 warnings=3 rotate=3 guarded=6 exposed=0 same_col=0 ordinary=6 hold=[0, 0]
+MIRROR_AB stage=72 form=[21, 27, 22, 15, 29] tick=48 actor=3 actual_hp_shield=31 reversed=20 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 10755, "from": 30730, "to": 19975 }]
+MIRROR_FORM stage=72 form=[21, 27, 22, 15, 29] outcome=lost tick=210 hash=9d8e2f6507b3d3074e1427950ed5bfcc3f1f1d7cdb8e3a0ba42099e7e36c5ad3 warnings=5 rotate=5 guarded=11 exposed=12 same_col=2 ordinary=7 hold=[0, 0]
+MIRROR_AB stage=72 form=[17, 15, 28, 25, 21] tick=55 actor=1 actual_hp_shield=121 reversed=79 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 42508, "from": 121451, "to": 78943 }]
+MIRROR_FORM stage=72 form=[17, 15, 28, 25, 21] outcome=lost tick=148 hash=842113475117d1973b34fdeced8abae479c9fa7cc9b0e12e1f03a651238b47ab warnings=3 rotate=3 guarded=11 exposed=9 same_col=0 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=72 form=[24, 28, 27, 29, 21] tick=73 actor=1 actual_hp_shield=84 reversed=55 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 29519, "from": 84341, "to": 54822 }]
+MIRROR_FORM stage=72 form=[24, 28, 27, 29, 21] outcome=won tick=244 hash=8049ff672987f801a0afd63c0c0a7c35422fa29b1f49d9683618697a9102c91e warnings=6 rotate=5 guarded=12 exposed=9 same_col=8 ordinary=9 hold=[0, 0]
+MIRROR_AB stage=72 form=[17, 27, 18, 20, 21] tick=56 actor=3 actual_hp_shield=77 reversed=50 actual_guard=[] reversed_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 26889, "from": 76825, "to": 49936 }]
+MIRROR_FORM stage=72 form=[17, 27, 18, 20, 21] outcome=lost tick=148 hash=c808965688c81eca71519530d82a50e53002578b4dd35ec08c1f23684ac4cb56 warnings=4 rotate=3 guarded=8 exposed=7 same_col=0 ordinary=4 hold=[0, 0]
+MIRROR_AB stage=72 form=[22, 23, 15, 20, 18] tick=72 actor=3 actual_hp_shield=20 reversed=31 actual_guard=[{ "unit": 5, "kind": "mirror_guarded", "amount": 10755, "from": 30730, "to": 19975 }] reversed_guard=[]
+MIRROR_FORM stage=72 form=[22, 23, 15, 20, 18] outcome=lost tick=197 hash=8a269d5ba3a72ccbf847d0640b0d8454d2e044768541a3ee608d4d541a824fc6 warnings=4 rotate=4 guarded=14 exposed=10 same_col=4 ordinary=7 hold=[0, 0]
+MIRROR_FORM stage=72 form=[28, 25, 20, 18, 23] outcome=lost tick=127 hash=c84e1007c710836dc28d903674584a227f7d8004eff0bc80806bf86c0eb60af9 warnings=3 rotate=3 guarded=0 exposed=0 same_col=0 ordinary=6 hold=[0, 0]
+MIRROR_FORM stage=72 form=[26, 18, 23, 17, 29] outcome=lost tick=121 hash=f00d19ca3badff3154474d1137667f370f88c0a8a9504abb8f8f9c6a92264d9b warnings=3 rotate=3 guarded=0 exposed=0 same_col=0 ordinary=5 hold=[0, 0]
+MIRROR_TOTAL 72 checks=51167 fail=0 wins=9 losses=31 warns=161 rotations=154 sides={ 1: 88, -1: 66 } guarded=237 exposed=226 same_col=213 ordinary_caster=248 jelly_attacks=421 moves=803 causal_ab=36 actual_guarded=14 reversed_guarded=22 terminal_pending=7
+
+=== finalc9d-old69.log ===
+OLDER actual v5 reads newer refuses write/erase/archive [2, 2, 2] unchanged=true
+
+=== finalc9d-old70-exact.log ===
+OLDER actual v5 reads newer refuses write/erase/archive [2, 2, 2] unchanged=true
+
+=== finalc9d-old70.log ===
+OLDER actual v5 reads newer refuses write/erase/archive [2, 2, 2] unchanged=true
+
+=== finalc9d-one.log ===
+WORLD_CTA vi (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (320, 568) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (390, 844) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (1280, 720) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA en (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (320, 568) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (390, 844) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (1280, 720) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+MAP 10/70 preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng action=Đánh màn 70
+WORLD_PLAY stage=70 speed=1 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 1500, "stone": 10, "shards": { "muc": 10, "vang": 15 }, "item": "", "tier": 0, "dog": "" }
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 5 lượt) action=Đánh lại màn 70
+WORLD_PLAY stage=70 speed=1 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+MAP 10/71 preview=Thưởng: 1.520 cơm, 10 đá action=Đánh màn 71
+WORLD_PLAY stage=71 speed=1 form=[25, 20, 21, 24, 23] tick=186 hash=3e00e86369efd5b79cfa8ec6fcb453457ad7752579d0a72153cc51b6c8adcfeb focus=muc receipt={ "rice": 1520, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+MAP 10/72 preview=Thưởng: 1.540 cơm, 10 đá action=Đánh màn 72
+WORLD_PLAY stage=72 speed=1 form=[27, 20, 24, 29, 26] tick=145 hash=93023721e800339f030e745e248788d7483df3c5f8b8286ea835d962c2ec894c focus=muc receipt={ "rice": 1540, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+WORLD_QC checks=130 actual battles=4 fail=0
+
+=== finalc9d-parity.log ===
+PASS OLD69 real battles 207 25330ticks 48b05d330894832103b461446b17ba2324f86ca08ab741feb4f338dea880a732
+
+=== finalc9d-parity70.log ===
+PASS OLD70 real battles 210 25691ticks 132655e232436409855079790e36e975808e4ae400696cc9096bef5324ed3040
+
+=== finalc9d-replaycap.log ===
+WORLD_CTA vi (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (320, 568) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (390, 844) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (1280, 720) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA en (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (320, 568) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (390, 844) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (1280, 720) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+MAP 10/70 preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng action=Đánh màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 1500, "stone": 10, "shards": { "muc": 10, "vang": 15 }, "item": "", "tier": 0, "dog": "" }
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 5 lượt) action=Đánh lại màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 4 lượt) action=Đánh lại màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 3 lượt) action=Đánh lại màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 2 lượt) action=Đánh lại màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 1 lượt) action=Đánh lại màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+MAP 10/70 preview=Hôm nay hết lượt thưởng. Đánh cho vui vẫn được. action=Đánh lại màn 70
+WORLD_QC checks=163 actual battles=7 fail=0
+
+=== finalc9d-seam.log ===
+MAP 9/69 preview=Thưởng: 1.480 cơm, 10 đá action=Đánh màn 69
+WORLD_PLAY stage=69 speed=4 form=[15, 17, 19, 25, 29] tick=196 hash=7a09d7f49f90278477a2042bf630ebc1c1229c28a035ef964b3c642f46740318 focus=muc receipt={ "rice": 1480, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+WORLD_CTA vi (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (320, 568) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (390, 844) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (1280, 720) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA en (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (320, 568) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (390, 844) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (1280, 720) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+MAP 10/70 preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng action=Đánh màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 1500, "stone": 10, "shards": { "muc": 10, "vang": 15 }, "item": "", "tier": 0, "dog": "" }
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 5 lượt) action=Đánh lại màn 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+WORLD_QC checks=117 actual battles=3 fail=0
+
+=== finalc9d-two.log ===
+WORLD_CTA vi (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (320, 568) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (390, 844) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (1280, 720) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA en (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (320, 568) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (390, 844) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (1280, 720) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+MAP 10/70 preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng action=Fight stage 70
+WORLD_PLAY stage=70 speed=2 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 1500, "stone": 10, "shards": { "muc": 10, "vang": 15 }, "item": "", "tier": 0, "dog": "" }
+MAP 10/70 preview=Replay reward: 450 rice + 3 stones (5 left) action=Replay stage 70
+WORLD_PLAY stage=70 speed=2 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+MAP 10/71 preview=Reward: 1.520 rice, 10 stones action=Fight stage 71
+WORLD_PLAY stage=71 speed=2 form=[25, 20, 21, 24, 23] tick=186 hash=3e00e86369efd5b79cfa8ec6fcb453457ad7752579d0a72153cc51b6c8adcfeb focus=muc receipt={ "rice": 1520, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+MAP 10/72 preview=Reward: 1.540 rice, 10 stones action=Fight stage 72
+WORLD_PLAY stage=72 speed=2 form=[27, 20, 24, 29, 26] tick=145 hash=93023721e800339f030e745e248788d7483df3c5f8b8286ea835d962c2ec894c focus=muc receipt={ "rice": 1540, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+WORLD_QC checks=130 actual battles=4 fail=0
+
+=== finalc9d-vang.log ===
+WORLD_CTA vi (320, 568) focus=vang host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (320, 568) selected=70 focus=vang preview=Thưởng: 1.500 cơm, 10 đá, 25 mảnh QC Vàng
+WORLD_CTA vi (390, 844) focus=vang host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (390, 844) selected=70 focus=vang preview=Thưởng: 1.500 cơm, 10 đá, 25 mảnh QC Vàng
+WORLD_CTA vi (1280, 720) focus=vang host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (1280, 720) selected=70 focus=vang preview=Thưởng: 1.500 cơm, 10 đá, 25 mảnh QC Vàng
+WORLD_CTA en (320, 568) focus=vang host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (320, 568) selected=70 focus=vang preview=Reward: 1.500 rice, 10 stones, 25 shards for QC Vàng
+WORLD_CTA en (390, 844) focus=vang host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (390, 844) selected=70 focus=vang preview=Reward: 1.500 rice, 10 stones, 25 shards for QC Vàng
+WORLD_CTA en (1280, 720) focus=vang host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (1280, 720) selected=70 focus=vang preview=Reward: 1.500 rice, 10 stones, 25 shards for QC Vàng
+MAP 10/70 preview=Reward: 1.500 rice, 10 stones, 25 shards for QC Vàng action=Fight stage 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=vang receipt={ "rice": 1500, "stone": 10, "shards": { "vang": 25 }, "item": "", "tier": 0, "dog": "" }
+MAP 10/70 preview=Replay reward: 450 rice + 3 stones (5 left) action=Replay stage 70
+WORLD_PLAY stage=70 speed=4 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=vang receipt={ "rice": 450, "stone": 3 }
+WORLD_QC checks=102 actual battles=2 fail=0

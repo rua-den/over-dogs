@@ -7,6 +7,8 @@ const SOURCE := "user://qa_earned60/save.json"
 const SOURCE63 := "user://qa_earned63/save.json"
 const SOURCE66 := "user://qa_earned66/save.json"
 const SOURCE69 := "user://qa_earned69/save.json"
+const SOURCE70 := "user://qa_earned70/save.json"
+const SOURCE72 := "user://qa_earned72/save.json"
 const LAYOUTS := [[22,16,18,25,29], [20,16,18,26,28], [16,18,15,25,29]]
 const ALTERNATE_LAYOUTS := [[17,16,18,22,27],[15,19,17,25,29],[18,16,20,28,26],[22,20,24,27,17],[15,17,19,25,29],[24,20,22,25,29],[25,26,27,28,29]]
 const EDGE_LAYOUTS := [[15,17,19,26,28],[15,17,19,20,24],[19,17,15,29,25]]
@@ -278,6 +280,8 @@ func _run() -> void:
 	var keep63 := false
 	var keep66 := false
 	var keep69 := false
+	var keep70 := false
+	var keep72 := false
 	var check_replay_stage := 0
 	var all_zn_layouts := false
 	var both_focus70 := false
@@ -294,6 +298,8 @@ func _run() -> void:
 		if arg == "--from69": first_stage = 70; last_stage = maxi(last_stage,70)
 		if arg == "--keep-earned66": keep66 = true
 		if arg == "--keep-earned69": keep69 = true
+		if arg == "--keep-earned70": keep70 = true
+		if arg == "--keep-earned72": keep72 = true
 		if arg == "--keep-earned63": keep63 = true
 		if arg == "--check-replay64": check_replay_stage = 64
 		if arg == "--check-replay67": check_replay_stage = 67
@@ -355,6 +361,9 @@ func _run() -> void:
 				var vang_replay := await play(n,winning_slot,vang_win.path,true)
 				if failed or not must(vang_replay.won,"Vàng focus replay keeps zero shard award"): break
 			source=next_source
+			if n==70 and keep70:
+				if must(not FileAccess.file_exists(SOURCE70),"refuse overwrite earned70 fixture") and must(DirAccess.make_dir_recursive_absolute(SOURCE70.get_base_dir())==OK,"fixture output directory") and must(DirAccess.copy_absolute(source,SOURCE70)==OK,"freeze actual first stage70 win"):
+					print("EARNED_FIXTURE claimed=70 sha256=",FileAccess.get_sha256(SOURCE70))
 			if n==check_replay_stage or (n==70 and replay_cap70):
 				var rerun := await play(n,winning_slot,source,true)
 				if failed or not must(rerun.won,"retained winning formation must win replay"): break
@@ -372,6 +381,9 @@ func _run() -> void:
 		if not failed and keep69:
 			if must(last_stage==69, "keep69 only for exact stage69") and must(not FileAccess.file_exists(SOURCE69), "refuse overwrite earned fixture") and must(DirAccess.make_dir_recursive_absolute(SOURCE69.get_base_dir())==OK, "fixture output directory") and must(DirAccess.copy_absolute(source,SOURCE69)==OK, "freeze actual stage69 win"):
 				print("EARNED_FIXTURE claimed=69 sha256=",FileAccess.get_sha256(SOURCE69))
+		if not failed and keep72:
+			if must(last_stage==72,"keep72 only for exact stage72") and must(not FileAccess.file_exists(SOURCE72),"refuse overwrite earned fixture") and must(DirAccess.make_dir_recursive_absolute(SOURCE72.get_base_dir())==OK,"fixture output directory") and must(DirAccess.copy_absolute(source,SOURCE72)==OK,"freeze actual stage72 win"):
+				print("EARNED_FIXTURE claimed=72 sha256=",FileAccess.get_sha256(SOURCE72))
 	if is_instance_valid(app): app.free()
 	Sfx.volume=old_volume
 	for dir: String in owned_dirs:

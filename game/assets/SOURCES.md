@@ -88,3 +88,5 @@ Liên vùng 67 Đèo mây (pilot nội bộ): nền map/trận nguồn `bg/groun
 Liên vùng 68–69: dùng lại nền nước `bg/ground-ben-nuoc.webp` đã có, atlases Cua Gốm, bọ, quạ, Cá Đuối Mùa Gió dùng tạm Cóc Tía. Ký hiệu vây/điệu nghiêng và mũi tên là native presentation; không phải sprite Cá Đuối hoàn thiện. Không đổi quyền dùng/không thêm audio.
 
 Z-W 70 Cảng trung chuyển (pilot nội bộ): map/trận dùng lại `bg/ground-ben-nuoc.webp`, Bọ Gương dùng atlas Bọ sừng (`beetle`), Sứa Đèn dùng Lửa ma (`wisp`), Cua San Hô dùng Cua Gốm. Dấu ngoặc sườn hiện tại và ba chấm sườn kế, hiệu ứng phản sáng là native presentation (không phải tranh mới). [Nguồn/hash](../../docs/qa/post60/zw/PLAN.md). Không thêm audio/asset/quyền.
+
+Z-W 71–72: `bg/san-lo-gom.webp`/ `bg/san-phoi.webp` tạm cho trạm băng/đài tín hiệu; Cự Giáp Cực Quang atlas Hộ Vệ Đa Cổ (`root-guardian`), Bọ Gương bọ, Sứa Đèn lửa ma, Cua San Hô Cua Gốm. Marker giáp gương dùng cùng hình học; không art/âm thanh mới, quyền giữ nguyên.
