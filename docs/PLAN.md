@@ -45,6 +45,8 @@ Phần này thay các đoạn cũ bên dưới khi hai bên khác nhau. Đoạn 
 **Tình trạng 24/12/2026:** Bước 1 còn thiếu phép thử trên điện thoại thật (hoãn, làm bản PC trước). Bước 2 xong phần máy: 12 cún nằm trong khoảng cho phép, không ai kẹt quá 2 ngày trong mô phỏng, xem [BALANCE](BALANCE.md) cho các chỗ còn lệch. Bước 3 chơi được đủ 20 màn trên PC, động tác đánh, trúng đòn, ngã làm bằng code; còn thiếu tranh riêng cho Cóc Tía và số đo độ mượt mới. **Cổng A cần 10–15 người lạ chơi thử, chưa làm. Chưa qua cổng này thì chưa làm Bước 4.**
 | 7 · Mở rộng | Vùng đồng quê, tài khoản, bày trận quái, sàn diễn |
 
+[Đường đi sau màn 60: quái từng vùng, phòng tuyến quỹ đạo và kết truyện](ROADMAP_SPACE_2026-12-24.md) là đề xuất triển khai; không mở Bước 4 trước Cổng A.
+
 ## Điều chỉnh đã chốt · Các cún không đánh đồng loại
 
 Người chơi lập đội **cún đồng minh**, không dùng chó làm đối thủ. Các trận Xóm nhỏ chuyển sang chống sinh vật không phải chó: từ sâu bọ, chuột, chim quấy phá tới quái đầm lầy và quái giả tưởng. Giữ bàn cờ, ATB, điều kiện thắng, tài nguyên, dữ liệu người chơi và mã stage hiện có; chỉ đổi đối thủ và cách diễn giải. Bộ chó đã chốt giữ cho đội đồng minh và thư viện. Những ví dụ bên dưới cho chó đánh chó ở bản cũ không còn là mục tiêu.
