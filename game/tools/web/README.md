@@ -1,0 +1,15 @@
+# OverDogs · Web Playtest
+
+Dùng Godot 4.8 stable với export template Web cùng phiên bản và Python 3. Chạy từ thư mục gốc của repo.
+
+```bash
+mkdir -p build/web
+godot --headless --path game --export-release "Web Playtest" "$PWD/build/web/index.html"
+python3 game/tools/web/package_web.py build/web
+```
+
+Phục vụ toàn bộ thư mục build/web qua HTTPS. Bản này dùng WebGL2, WebAssembly và DecompressionStream. Tệp engine.bin chứa WASM nén gzip, cần phục vụ dưới dạng nhị phân thô. Trình nạp giải nén khi tải. Mỗi lần đóng gói cần xuất lại từ Godot.
+
+Bản Web Playtest bật nhật ký ban đầu. Chọn Cài đặt → Tải log CSV để lấy overdogs-log.csv. Có thể tắt hoặc xóa nhật ký tại đó. Dữ liệu nằm trong trình duyệt của thiết bị đang chơi, cùng nguồn với bản lưu. Chế độ riêng tư hoặc xóa dữ liệu trang có thể làm mất nhật ký. Game không gửi log tự động.
+
+Khi kiểm tra, chọn cún, cho ăn, đổi vị trí rồi hoàn tất một trận. Kiểm tra starter, feed_intro, stage_start và win hoặc loss. Cột seconds ghi số giây từ đầu phiên. Cột detail dùng mã cún, không dùng tên tự đặt.

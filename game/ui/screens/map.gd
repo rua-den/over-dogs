@@ -21,6 +21,12 @@ var route_status: Label
 var tower_button: Button
 var weekly_button: Button
 
+# Daylight, riverside, kiln, fields, old well, city and night sky.
+const TINT := ["fff4ce", "c0f4fa", "ffca9c", "ffdf9a", "eafaaf", "8cb7d9",
+	"bcf1e8", "efb4bb", "f4deae", "accdf4", "8787ce", "605694"]
+var _air: Control
+var _elapsed := 0.0
+var _last_draw := -1.0
 var _trail: Control
 var _map_window: Control
 var _field: TextureRect
@@ -82,14 +88,20 @@ func build() -> void:
 	_field.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_field.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_field.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_field.modulate = Color(0.91, 0.94, 0.88)
 	_field.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	window.add_child(_field)
+	_air = Control.new()
+	_air.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_air.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_air.draw.connect(_draw_air)
+	window.add_child(_air)
 	trail_scroll = ScrollContainer.new()
 	trail_scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	trail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	trail_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	window.add_child(trail_scroll)
+	trail_scroll.get_v_scroll_bar().value_changed.connect(_parallax)
+	window.resized.connect(_resize_field)
 	_trail = Control.new()
 	_trail.custom_minimum_size = Vector2(0, STEP + 64.0)
 	_trail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -102,6 +114,49 @@ func build() -> void:
 	fight_button = primary("", func() -> void: app.open_stage(selected))
 	UiTheme.decorate(fight_button, "sword")
 	_show_chapter()
+
+
+func _resize_field() -> void:
+	_field.offset_top = -_map_window.size.y * 0.24
+	_field.offset_bottom = _map_window.size.y * 0.24
+
+
+func _parallax(offset: float) -> void:
+	if not is_instance_valid(_trail):
+		return
+	var span := maxf(1.0, _trail.size.y - trail_scroll.size.y)
+	_field.position.y = -_map_window.size.y * 0.48 * clampf(offset / span, 0.0, 1.0)
+
+
+func _process(delta: float) -> void:
+	_elapsed += delta
+	if _elapsed - _last_draw < 0.05 or not is_instance_valid(_air):
+		return
+	_last_draw = _elapsed
+	_air.queue_redraw()
+	if is_instance_valid(head_marker) and stage_buttons.has(player.state.claimed + 1):
+		head_marker.position.y = stage_buttons[player.state.claimed + 1].position.y - 37.0 + 3.0 * sin(_elapsed * 3.5)
+
+
+func _draw_air() -> void:
+	# Decoration stays behind the path and never receives touch events.
+	var bounds := _air.size
+	if bounds.x < 1 or bounds.y < 1:
+		return
+	for i: int in 18:
+		var phase := i * 2.39 + _elapsed * 1.4
+		var at := Vector2(fposmod(i * 91.0 + 9 * sin(phase), bounds.x),
+				fposmod(i * 61.0 - _elapsed * (5 + i % 7), bounds.y))
+		var pulse := 0.5 + 0.45 * sin(phase)
+		if chapter in [2, 6, 7]:
+			_air.draw_arc(at, 3 + pulse * 7, 0.4, 2.75, 12, Color(0.8, 1, 1, 0.6 * pulse), 1.5, true)
+		elif chapter in [1, 4, 5, 9]:
+			var leaf := Vector2.from_angle(phase * 0.6)
+			_air.draw_line(at - leaf * 3, at + leaf * 3, Color(1, 0.95, 0.44, pulse), 3.0, true)
+		else:
+			var tint := Color("#ff9c41") if chapter == 3 else Color("#d8eaff")
+			_air.draw_circle(at, 5 * pulse, Color(tint, 0.28 * pulse))
+			_air.draw_circle(at, 1.8 * pulse, Color(tint, pulse))
 
 
 func _pick_chapter(value: int) -> void:
@@ -124,6 +179,7 @@ func _show_chapter() -> void:
 	var path := String(meta.get("map_art", "res://assets/bg/map-%d.webp" % chapter))
 	var background := load(path) as Texture2D if ResourceLoader.exists(path, "Texture2D") else null
 	_field.texture = background if background != null else TEMP_MAP
+	_field.modulate = Color(TINT[(chapter - 1) % TINT.size()])
 	var ids: Array = _routes[chapter]
 	var cleared := ids.filter(func(n: int) -> bool: return n <= player.state.claimed).size()
 	route_status.text = OdLocale.text("Chương %d · Đã qua %d/%d màn", [chapter, cleared, ids.size()])
@@ -145,7 +201,7 @@ func _show_chapter() -> void:
 		head_marker.texture = load("res://assets/portraits/%s.webp" % lead)
 		head_marker.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		head_marker.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		head_marker.size = Vector2(48, 44)
+		head_marker.size = Vector2(44, 40)
 		head_marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_trail.add_child(head_marker)
 	_place()
@@ -241,9 +297,29 @@ func _draw_trail() -> void:
 		_trail.draw_polyline(points, Color("#482919aa"), 19.0, true)
 		_trail.draw_polyline(points, Color("#ffda89") if done else Color("#ede0bb"), 14.0, true)
 		var length := curve.get_baked_length()
-		for step: int in range(30, int(length) - 25, 17):
+		for step: int in range(34, int(length) - 27, 16):
 			var dot := curve.sample_baked(step)
-			_trail.draw_circle(dot, 3.0, Color("#956335") if done else Color("#b1a07f"))
+			if done:
+				var facing := (curve.sample_baked(step + 1) - dot).normalized()
+				var side := facing.orthogonal()
+				var foot := dot + side * (1.5 if step % 32 == 2 else -1.5)
+				_trail.draw_circle(foot, 2.6, Color("#854722"))
+				for toe: int in range(-1, 2):
+					_trail.draw_circle(foot + facing * (4.0 - absf(toe)) + side * toe * 2.4, 1.1, Color("#854722"))
+			else:
+				_trail.draw_circle(dot, 2.2, Color("#ad956d"))
+	for i: int in ids.size():
+		var id := int(ids[i])
+		var center := _spot(i)
+		if _boss(id):
+			for wing: float in [-1.0, 1.0]:
+				var start := center + Vector2(wing * 33, 0)
+				var end := center + Vector2(wing * 55, 0)
+				_trail.draw_colored_polygon(PackedVector2Array([start + Vector2(0, -11), end + Vector2(0, -17),
+						end - Vector2(6 * wing, 0), end + Vector2(0, 10), start + Vector2(0, 13)]), Color("#b53b26"))
+				_trail.draw_line(start, end, UiTheme.GOLD, 2.5)
+		elif GameData.stage(id).goal == "hold":
+			_trail.draw_texture_rect(UiTheme.icon("flag"), Rect2(center + Vector2(22, -26), Vector2(22, 22)), false)
 	if stage_buttons.has(selected):
 		var focus: Button = stage_buttons[selected]
 		var center := focus.position + focus.size / 2
@@ -271,6 +347,9 @@ func _pick(n: int) -> void:
 	if not stage_buttons.has(n) or stage_buttons[n].disabled:
 		return
 	selected = n
+	var picked: Button = stage_buttons[n]
+	picked.pivot_offset = picked.size / 2
+	picked.create_tween().tween_property(picked, "scale", Vector2.ONE, 0.25).from(Vector2.ONE * 0.87).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_trail.queue_redraw()
 	_show_info()
 

@@ -64,12 +64,24 @@ func _playtest() -> void:
 		app.play_log.set_enabled(not app.play_log.enabled())
 		_refresh())
 	box.add_child(log_button)
+	if OS.has_feature("web_playtest"):
+		var download := button("Tải log CSV", _download_log)
+		UiTheme.decorate(download, "bag")
+		box.add_child(download)
 	clear_log_button = button("Xóa nhật ký", func() -> void:
 		app.play_log.clear()
 		app.show_toast("Đã xóa nhật ký."))
 	box.add_child(clear_log_button)
 	new_player_button = button("Người chơi mới", _ask_new_player)
 	box.add_child(new_player_button)
+
+
+func _download_log() -> void:
+	var path: String = app.play_log.directory.path_join(app.play_log.FILE)
+	if not FileAccess.file_exists(path):
+		app.show_toast("Chưa có nhật ký.")
+		return
+	JavaScriptBridge.download_buffer(FileAccess.get_file_as_bytes(path), "overdogs-log.csv", "text/csv")
 
 
 func _ask_new_player() -> void:

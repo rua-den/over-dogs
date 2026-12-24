@@ -105,6 +105,7 @@ func _named() -> void:
 		return
 	var text := name_edit.text.strip_edges()
 	player.adopt(_chosen)
+	app.play_log.event("starter", {"id": _chosen})
 	player.set_dog_name(text if text != "" else GameData.dog(_chosen).name)
 	app.save_now()
 	_show_hungry()
@@ -124,6 +125,7 @@ func _show_hungry() -> void:
 func _fed() -> void:
 	app.play("feed")
 	player.see("fed")
+	app.play_log.event("feed_intro")
 	app.save_now()
 	_show_rats()
 	var hop := create_tween()

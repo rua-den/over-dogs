@@ -55,7 +55,7 @@ var overlay: Control
 var bench_enabled: bool = OS.is_debug_build()
 var toast: Label
 ## Công cụ cho buổi chơi thử (nhật ký, "Người chơi mới") chỉ có ở bản debug.
-var playtest_enabled: bool = OS.is_debug_build()
+var playtest_enabled: bool = OS.is_debug_build() or OS.has_feature("web_playtest")
 ## Trống thì theo chỗ lưu: user://playtest, hoặc thư mục con khi kiểm tra.
 var playtest_directory: String = ""
 var play_log: PlayLog

@@ -61,9 +61,15 @@ func _draw() -> void:
 		"dash_trail":
 			# Vệt đuôi nhọn ở chỗ xuất phát, to dần tới chỗ đang chạy.
 			var head := from.lerp(to, 1.0 - pow(1.0 - minf(1.0, t / 0.6), 3.0))
-			var side := (to - from).orthogonal().normalized() * s * 0.3
+			var side := (to - from).orthogonal().normalized() * s
 			if head.distance_to(from) > s * 0.2:
-				draw_colored_polygon(PackedVector2Array([from, head + side, head - side]), Color(1, 0.85, 0.3, 0.45 * fade))
+				var tail := from.lerp(head, clampf((t - 0.35) * 1.5, 0.0, 0.97))
+				for i: int in range(-1, 2):
+					var offset := side * i * 0.14
+					var base := tail.lerp(head, 0.22 * absf(i)) + offset
+					var tip := head + offset
+					draw_line(base, tip, Color(1, 0.6, 0.14, 0.32 * fade), s * 0.095, true)
+					draw_line(base, tip, Color(1, 0.97, 0.72, 0.9 * fade), s * 0.035, true)
 			for i: int in 4:
 				draw_circle(from + Vector2((i - 1.5) * s * 0.18, s * 0.28), s * 0.08 * (1.0 - t), Color(0.9, 0.8, 0.65, fade))
 		"zoom_trail":
@@ -84,6 +90,8 @@ func _draw() -> void:
 				draw_arc(at - (to - from).normalized() * i * s * 0.14, s * (0.24 - i * 0.04), aim - 0.9, aim + 0.9, 12,
 						Color(1.0, 0.95, 0.7), 2.5, true)
 		"bubble":
+			var shield_at := to + Vector2(s * 0.32, s * (0.19 - t * 0.22))
+			_shield_icon(shield_at, s * 0.115, Color(0.31, 0.85, 1, fade), false)
 			for i: int in 3:
 				var angle := t * 1.4 + TAU * i / 3
 				draw_arc(to, s * (0.37 + 0.21 * t), angle, angle + 0.8, 14, Color(0.42, 0.9, 1.0, fade), 2.0, true)
@@ -131,6 +139,9 @@ func _draw() -> void:
 				draw_circle(to, s * (0.6 + i * 0.35) * grow, Color(1.0, 0.82, 0.25, 0.22 * fade))
 			draw_arc(to, s * 1.3 * grow, 0, TAU, 40, Color(1.0, 0.9, 0.45, fade), 4.0, true)
 		"heart":
+			for i: int in 4:
+				var origin := to + Vector2((i - 1.5) * s * 0.2, s * (0.34 - t * 0.62 - 0.12 * (i % 2)))
+				_plus(origin, s * 0.052, Color(0.54, 1.0, 0.63, sin(PI * t)))
 			for side: float in [-1.0, 1.0]:
 				var at := to + Vector2(side * s * 0.40, -s * 0.12 - t * s * 0.25 - side * s * 0.05)
 				_heart(at, s * 0.06, Color(1.0, 0.35, 0.55, fade))
@@ -163,11 +174,15 @@ func _draw() -> void:
 			for i: int in 17:
 				var u := minf(1.0, t * 1.6) * i / 16.0
 				points.append(from.lerp(to, u) + UnitToken.arc_offset(from, to, u, s))
-			draw_polyline(points, Color(0.15, 0.08, 0, fade), 9.0, true)
-			draw_polyline(points, Color(1, 0.9, 0.4, fade), 5.0, true)
+			if t > 0:
+				draw_polyline(points, Color(0.24, 0.13, 0, 0.6 * fade), 7.0, true)
+				draw_polyline(points, Color(1, 0.9, 0.4, fade), 3.0, true)
+				_star(points[-1], s * 0.13, Color(1, 0.99, 0.81, fade))
 		"impact":
 			_burst(t, (to - from).angle(), Color("#ffac3b"))
 		"bark_ring":
+			if t > 0.46:
+				_burst((t - 0.46) / 0.54, (to - from).angle(), Color("#ffcd60"))
 			var dir := (to - from).angle()
 			for i: int in 3:
 				var k := t * 1.4 - i * 0.18
@@ -196,6 +211,10 @@ func _draw() -> void:
 		"question":
 			_label("?", Color("#ffe25c"), Color("#4a1d52"), fade, 0.0)
 		"howl_ring":
+			for i: int in 6:
+				var angle := i * TAU / 6 + t * 0.35
+				var at := from + Vector2.from_angle(angle) * s * (0.38 + 1.15 * t)
+				_star(at, s * 0.06, Color(0.79, 0.94, 1.0, fade))
 			for i: int in 3:
 				var k := t - i * 0.2
 				if k > 0.0:
