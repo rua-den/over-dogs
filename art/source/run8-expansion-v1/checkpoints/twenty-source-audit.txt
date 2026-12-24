@@ -1,0 +1,21 @@
+SOURCE whippet: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE basset-hound: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE bedlington-terrier: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE bull-terrier: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE papillon: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE komondor: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE basenji: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE shih-tzu: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE pharaoh-hound: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE borzoi: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE newfoundland: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE chow-chow: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE boxer: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE australian-cattle-dog: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE afghan-hound: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE airedale-terrier: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE great-dane: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE english-springer-spaniel: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE shar-pei: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE bergamasco: 8 masters; 96/96 distinct at 128/48; recorded native loop
+TOTAL 20/20 source packs, 1920/1920 authored positions in validated packs, 0 invalid. Gait/gear/gameplay/hardware not accepted here.
