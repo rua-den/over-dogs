@@ -92,3 +92,5 @@ Z-W 70 Cảng trung chuyển (pilot nội bộ): map/trận dùng lại `bg/grou
 Z-W 71–72: `bg/san-lo-gom.webp`/ `bg/san-phoi.webp` tạm cho trạm băng/đài tín hiệu; Cự Giáp Cực Quang atlas Hộ Vệ Đa Cổ (`root-guardian`), Bọ Gương bọ, Sứa Đèn lửa ma, Cua San Hô Cua Gốm. Marker giáp gương dùng cùng hình học; không art/âm thanh mới, quyền giữ nguyên.
 
 Z-O 73 Bệ phóng (pilot nội bộ): nền map/trận `bg/san-phoi.webp` dùng lại; Bọ Từ atlas Bọ sừng (`beetle`), Sứa Quỹ Đạo Lửa ma (`wisp`), Cua San Hô Cua Gốm. Vòng neo, mũi tên hướng vào và footprint từ trường là native geometry, không phải không trọng lực/hình mới. [Nguồn/hash](../../docs/qa/post60/zo/PLAN.md). Không thêm audio/art/quyền.
+
+Z-O 74–75: nền `bg/san-lo-gom.webp`/ `bg/san-phoi.webp` tạm; boss Kén Nhật Thực atlas Hộ Vệ Đa Cổ (`root-guardian`), Sứa Quỹ Đạo và Bọ Từ/Cua San Hô các atlas cũ. Vòng/mũi tên từ trường và nền gạch xanh vùng che là native code geometry, không art hoặc audio mới, quyền giữ nguyên.

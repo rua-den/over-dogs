@@ -1,0 +1,153 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MAGNET_AB stage=75 form=[24, 17, 22, 26, 29] tick=22 actual=[[2, 16, 17], [4, 19, 18]] other_anchor=[[2, 16, 15]]
+CONCEAL_AB stage=75 form=[24, 17, 22, 26, 29] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[24, 17, 22, 26, 29] outcome=lost tick=116 hold=[0, 0] hash=4c83c73f503f8798da66660040a9d9dd5e4da4375041145a13865f0cccf481e6 warn=3 releases=3 pulls=2 empty=0
+MAGNET_AB stage=75 form=[16, 18, 17, 26, 28] tick=22 actual=[[0, 16, 17]] other_anchor=[[0, 16, 15]]
+CONCEAL_AB stage=75 form=[16, 18, 17, 26, 28] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[16, 18, 17, 26, 28] outcome=lost tick=182 hold=[0, 0] hash=1318bd14f408421d549aa39a75000904d785d75cbe61c5dc0401f14ff4abb8d5 warn=4 releases=4 pulls=2 empty=0
+MAGNET_AB stage=75 form=[17, 16, 18, 22, 27] tick=22 actual=[[1, 16, 17], [4, 23, 22]] other_anchor=[[1, 16, 15]]
+CONCEAL_AB stage=75 form=[17, 16, 18, 22, 27] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[17, 16, 18, 22, 27] outcome=lost tick=211 hold=[0, 0] hash=0a52966b79b3a54045179076944093fdf95657483c2756241398234ca9c6ac2b warn=5 releases=5 pulls=7 empty=0
+MAGNET_AB stage=75 form=[15, 19, 17, 25, 29] tick=22 actual=[[3, 15, 16], [4, 19, 18]] other_anchor=[]
+CONCEAL_AB stage=75 form=[15, 19, 17, 25, 29] tick=10 actor=8 actual=move/-1 open=attack/2
+MAGNET_FORM stage=75 form=[15, 19, 17, 25, 29] outcome=lost tick=174 hold=[0, 0] hash=66be2e212cbfae1cea8c2171e6469cde60baa3b50f2dc1f2839f2aa5f24beab5 warn=4 releases=4 pulls=2 empty=0
+MAGNET_AB stage=75 form=[15, 16, 17, 18, 19] tick=22 actual=[[1, 16, 17]] other_anchor=[[1, 16, 15]]
+CONCEAL_AB stage=75 form=[15, 16, 17, 18, 19] tick=10 actor=4 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[15, 16, 17, 18, 19] outcome=lost tick=263 hold=[0, 0] hash=ac2287dbff8c770a761ff4f996585fa3936561fc0b10e6a39aa5d0e1af2f1717 warn=6 releases=6 pulls=2 empty=0
+MAGNET_AB stage=75 form=[25, 20, 21, 24, 23] tick=22 actual=[[2, 16, 17], [0, 21, 22]] other_anchor=[[2, 16, 15], [0, 21, 20]]
+CONCEAL_AB stage=75 form=[25, 20, 21, 24, 23] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[25, 20, 21, 24, 23] outcome=lost tick=209 hold=[0, 0] hash=b8a71151349105ee72e119a9f73df9cde9ba1aa2b2fd4d75d71f52deec5c4fea warn=5 releases=5 pulls=3 empty=0
+MAGNET_AB stage=75 form=[20, 25, 23, 19, 27] tick=22 actual=[[2, 18, 17], [0, 15, 10]] other_anchor=[[0, 15, 10], [1, 21, 20]]
+CONCEAL_AB stage=75 form=[20, 25, 23, 19, 27] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[20, 25, 23, 19, 27] outcome=lost tick=263 hold=[0, 0] hash=befe786ee51f9dea952437b6ee2d91d5f9f6ffbfd4f0034d22bf193c5d34c867 warn=6 releases=6 pulls=6 empty=0
+MAGNET_AB stage=75 form=[15, 17, 19, 25, 29] tick=22 actual=[[3, 15, 16], [4, 19, 18]] other_anchor=[]
+CONCEAL_AB stage=75 form=[15, 17, 19, 25, 29] tick=10 actor=8 actual=move/-1 open=attack/1
+MAGNET_FORM stage=75 form=[15, 17, 19, 25, 29] outcome=lost tick=232 hold=[0, 0] hash=816b6e10b4973437c58410b1bf0eea967644067165dbb9d215cf42967163db91 warn=5 releases=5 pulls=5 empty=0
+MAGNET_AB stage=75 form=[25, 26, 27, 28, 29] tick=22 actual=[[2, 17, 12], [0, 15, 10], [1, 21, 22]] other_anchor=[[0, 15, 10], [1, 21, 20], [2, 17, 12]]
+CONCEAL_AB stage=75 form=[25, 26, 27, 28, 29] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[25, 26, 27, 28, 29] outcome=lost tick=165 hold=[0, 0] hash=59cff54c3f9188200acce99d3f1036bb24529e2c50027e85592e35ae980727a3 warn=4 releases=4 pulls=4 empty=0
+MAGNET_AB stage=75 form=[21, 29, 23, 24, 18] tick=22 actual=[[0, 16, 17], [1, 23, 22]] other_anchor=[[0, 16, 15]]
+CONCEAL_AB stage=75 form=[21, 29, 23, 24, 18] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[21, 29, 23, 24, 18] outcome=lost tick=119 hold=[0, 0] hash=e7937479f24d6977566faef1babd349c840072534a5abd61f93d81b98b77a049 warn=3 releases=3 pulls=4 empty=0
+MAGNET_AB stage=75 form=[21, 18, 29, 23, 27] tick=22 actual=[[3, 17, 12], [4, 21, 22]] other_anchor=[[0, 16, 15], [3, 17, 12], [4, 21, 20]]
+CONCEAL_AB stage=75 form=[21, 18, 29, 23, 27] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[21, 18, 29, 23, 27] outcome=lost tick=144 hold=[0, 0] hash=aef34e54d3b97e21250b116da9942c1d59427c91819d715d4c96ad0497893527 warn=3 releases=3 pulls=6 empty=0
+MAGNET_AB stage=75 form=[24, 15, 25, 18, 27] tick=22 actual=[[4, 17, 12]] other_anchor=[[2, 16, 15], [4, 17, 12]]
+CONCEAL_AB stage=75 form=[24, 15, 25, 18, 27] tick=30 actor=8 actual=attack/0 open=attack/4
+MAGNET_FORM stage=75 form=[24, 15, 25, 18, 27] outcome=lost tick=129 hold=[0, 0] hash=7a5329e0529ce5e23c3992260f134a849eb3e3ecd2bf4915ee82d34d14d1e14d warn=3 releases=3 pulls=3 empty=0
+MAGNET_AB stage=75 form=[23, 28, 21, 17, 22] tick=22 actual=[[3, 17, 12]] other_anchor=[[2, 16, 15], [3, 17, 12]]
+CONCEAL_AB stage=75 form=[23, 28, 21, 17, 22] tick=8 actor=3 actual=attack/8 open=attack/6
+MAGNET_FORM stage=75 form=[23, 28, 21, 17, 22] outcome=lost tick=127 hold=[0, 0] hash=4461fac55254253a0154f87725af3933b7b422332ba3acd368209090e8b2491f warn=3 releases=3 pulls=2 empty=0
+MAGNET_AB stage=75 form=[26, 18, 25, 16, 21] tick=22 actual=[[4, 17, 12]] other_anchor=[[3, 16, 15], [4, 17, 12]]
+CONCEAL_AB stage=75 form=[26, 18, 25, 16, 21] tick=10 actor=4 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[26, 18, 25, 16, 21] outcome=lost tick=300 hold=[0, 0] hash=9b3a30e7e7273a00794068a90ace2a2fa9635ecfe1d3ee23376a270354ca5496 warn=7 releases=7 pulls=5 empty=0
+MAGNET_AB stage=75 form=[19, 22, 27, 16, 20] tick=22 actual=[[2, 18, 17]] other_anchor=[[3, 16, 15]]
+CONCEAL_AB stage=75 form=[19, 22, 27, 16, 20] tick=19 actor=4 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[19, 22, 27, 16, 20] outcome=lost tick=243 hold=[0, 0] hash=ad8094e65541afd9608ab555b144a2d84958e0450c3b709a18b6945123021d50 warn=6 releases=6 pulls=4 empty=0
+MAGNET_AB stage=75 form=[16, 20, 27, 17, 21] tick=22 actual=[[3, 17, 12], [2, 23, 22]] other_anchor=[[0, 16, 15], [3, 17, 12], [4, 21, 20]]
+CONCEAL_AB stage=75 form=[16, 20, 27, 17, 21] tick=8 actor=3 actual=attack/8 open=attack/6
+MAGNET_FORM stage=75 form=[16, 20, 27, 17, 21] outcome=lost tick=236 hold=[0, 0] hash=03f1ed32a7f2803f426cf23284a0565b53591d4ce618bb3408719ad18e45ea42 warn=5 releases=5 pulls=9 empty=0
+MAGNET_AB stage=75 form=[21, 29, 17, 25, 15] tick=22 actual=[[0, 16, 17], [1, 19, 18], [3, 21, 22]] other_anchor=[[0, 16, 15], [3, 21, 20]]
+CONCEAL_AB stage=75 form=[21, 29, 17, 25, 15] tick=8 actor=3 actual=move/-1 open=move/-1
+MAGNET_FORM stage=75 form=[21, 29, 17, 25, 15] outcome=won tick=270 hold=[0, 0] hash=f7e6efb03bb952ad5a8693240cea6dcea9d3940348dd2d1872d4bad8f5fb41e5 warn=7 releases=6 pulls=10 empty=0
+MAGNET_AB stage=75 form=[22, 18, 26, 20, 27] tick=22 actual=[[0, 17, 12], [3, 15, 10]] other_anchor=[[3, 15, 10], [0, 17, 12], [2, 21, 20]]
+CONCEAL_AB stage=75 form=[22, 18, 26, 20, 27] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[22, 18, 26, 20, 27] outcome=won tick=154 hold=[0, 0] hash=fbc8a4a91a2844f704ab4fadbfd973385b270037f3ad042bc0dfc1c6e0038195 warn=3 releases=3 pulls=4 empty=0
+MAGNET_AB stage=75 form=[20, 25, 28, 21, 29] tick=22 actual=[[3, 16, 17], [1, 21, 22]] other_anchor=[[3, 16, 15], [1, 21, 20]]
+CONCEAL_AB stage=75 form=[20, 25, 28, 21, 29] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[20, 25, 28, 21, 29] outcome=lost tick=148 hold=[0, 0] hash=d481d94a1c05b10c374e7c4e4398d4416863f38c3883bf0e9fccba2faccdf626 warn=4 releases=4 pulls=7 empty=0
+MAGNET_AB stage=75 form=[15, 18, 16, 20, 29] tick=22 actual=[[1, 18, 17], [4, 19, 14]] other_anchor=[[2, 16, 15]]
+CONCEAL_AB stage=75 form=[15, 18, 16, 20, 29] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[15, 18, 16, 20, 29] outcome=lost tick=300 hold=[0, 0] hash=8fc6036d7d6f2b570c32e2558a35b67b2fc04e5fb9c31c45587ca04c562fedb2 warn=7 releases=7 pulls=10 empty=0
+MAGNET_AB stage=75 form=[18, 28, 17, 27, 22] tick=22 actual=[[0, 18, 17], [3, 21, 22]] other_anchor=[[4, 16, 15], [3, 21, 20]]
+CONCEAL_AB stage=75 form=[18, 28, 17, 27, 22] tick=16 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[18, 28, 17, 27, 22] outcome=lost tick=168 hold=[0, 0] hash=9aae890692d8715cfb87c9263881a2399a6a052208338b288749c036aff7fc7f warn=4 releases=4 pulls=3 empty=0
+MAGNET_AB stage=75 form=[29, 24, 18, 21, 16] tick=22 actual=[[3, 17, 12], [0, 23, 22]] other_anchor=[[4, 16, 15], [3, 17, 12]]
+CONCEAL_AB stage=75 form=[29, 24, 18, 21, 16] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[29, 24, 18, 21, 16] outcome=won tick=261 hold=[0, 0] hash=867f5cdd9425e1e3af7b9bf6e7aecf9b4135793ece3a2dad6bfc463254da2d19 warn=6 releases=5 pulls=5 empty=0
+MAGNET_AB stage=75 form=[29, 25, 27, 28, 20] tick=22 actual=[[2, 17, 12], [0, 19, 14], [1, 21, 22], [4, 15, 10]] other_anchor=[[4, 15, 10], [1, 21, 20], [2, 17, 12]]
+CONCEAL_AB stage=75 form=[29, 25, 27, 28, 20] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[29, 25, 27, 28, 20] outcome=lost tick=159 hold=[0, 0] hash=eea550635ac6057c424db2c399406a970553014973f8d901f7d066fa90bbcaee warn=3 releases=3 pulls=5 empty=0
+MAGNET_AB stage=75 form=[18, 24, 19, 16, 20] tick=22 actual=[[0, 18, 17]] other_anchor=[[3, 16, 15]]
+CONCEAL_AB stage=75 form=[18, 24, 19, 16, 20] tick=19 actor=4 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[18, 24, 19, 16, 20] outcome=lost tick=194 hold=[0, 0] hash=368efa0c346e1f4f825f4748ebd5a0beb9c6472e8e5522f43880bb26e95d091b warn=5 releases=4 pulls=3 empty=0
+MAGNET_AB stage=75 form=[18, 28, 25, 24, 29] tick=22 actual=[[0, 18, 17], [2, 15, 10], [3, 19, 14]] other_anchor=[[2, 15, 10]]
+CONCEAL_AB stage=75 form=[18, 28, 25, 24, 29] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[18, 28, 25, 24, 29] outcome=won tick=211 hold=[0, 0] hash=26108f33e347d733a49f40c920b8f43a4f788c2b495bc70bda9aa15eb20251a6 warn=4 releases=4 pulls=9 empty=0
+MAGNET_AB stage=75 form=[25, 18, 27, 29, 19] tick=22 actual=[[2, 17, 12], [0, 15, 10], [3, 23, 22]] other_anchor=[[0, 15, 10], [2, 17, 12]]
+CONCEAL_AB stage=75 form=[25, 18, 27, 29, 19] tick=8 actor=3 actual=move/-1 open=move/-1
+MAGNET_FORM stage=75 form=[25, 18, 27, 29, 19] outcome=won tick=280 hold=[0, 0] hash=1eebf181c4d5fb774b5b3a35bc34e603b59f391692f4eed939ee8fde8587b481 warn=6 releases=6 pulls=5 empty=0
+MAGNET_AB stage=75 form=[29, 16, 25, 28, 17] tick=22 actual=[[1, 16, 17], [0, 19, 14]] other_anchor=[[1, 16, 15]]
+CONCEAL_AB stage=75 form=[29, 16, 25, 28, 17] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[29, 16, 25, 28, 17] outcome=lost tick=253 hold=[0, 0] hash=1c2d8574248b94c39712dd195343739abfc0f4d3d2839ce238250d6693e24aee warn=6 releases=6 pulls=5 empty=2
+MAGNET_AB stage=75 form=[24, 27, 29, 17, 16] tick=22 actual=[[3, 17, 12], [0, 19, 14], [1, 21, 22]] other_anchor=[[4, 16, 15], [1, 21, 20], [3, 17, 12]]
+CONCEAL_AB stage=75 form=[24, 27, 29, 17, 16] tick=8 actor=3 actual=attack/8 open=attack/6
+MAGNET_FORM stage=75 form=[24, 27, 29, 17, 16] outcome=won tick=181 hold=[0, 0] hash=0bd0fe19616233d68ba16c495aab471867aa8607561911e2fffc2b814b454338 warn=4 releases=4 pulls=6 empty=0
+MAGNET_AB stage=75 form=[28, 16, 23, 22, 27] tick=22 actual=[[3, 17, 12], [4, 21, 22]] other_anchor=[[1, 16, 15], [3, 17, 12], [4, 21, 20]]
+CONCEAL_AB stage=75 form=[28, 16, 23, 22, 27] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[28, 16, 23, 22, 27] outcome=won tick=208 hold=[0, 0] hash=3f1e29da7e25e97c2b893d14db79b4ed01b3a9dea612fdeb7e8ba432d847cc57 warn=5 releases=4 pulls=4 empty=0
+MAGNET_AB stage=75 form=[22, 16, 23, 28, 26] tick=22 actual=[[1, 16, 17]] other_anchor=[[1, 16, 15]]
+CONCEAL_AB stage=75 form=[22, 16, 23, 28, 26] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[22, 16, 23, 28, 26] outcome=lost tick=87 hold=[0, 0] hash=ffcd9e559775b8b2fdb3e39fcb37369f88233014754205d60351d1966f631932 warn=2 releases=2 pulls=2 empty=0
+MAGNET_AB stage=75 form=[16, 19, 27, 29, 25] tick=22 actual=[[0, 16, 17], [3, 19, 18], [4, 15, 10]] other_anchor=[[4, 15, 10]]
+CONCEAL_AB stage=75 form=[16, 19, 27, 29, 25] tick=16 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[16, 19, 27, 29, 25] outcome=lost tick=176 hold=[0, 0] hash=d134fd313e5fb6ae94c5f1c8948c5dfc04910315ecfd163f495ca57d11f9f7f0 warn=4 releases=4 pulls=5 empty=0
+MAGNET_AB stage=75 form=[20, 15, 23, 24, 26] tick=22 actual=[[0, 16, 17]] other_anchor=[[0, 16, 15]]
+CONCEAL_AB stage=75 form=[20, 15, 23, 24, 26] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[20, 15, 23, 24, 26] outcome=lost tick=300 hold=[0, 0] hash=a28022341d6f37c4c3399bf16a69b3356a01d0a9447c2b80c7d8add024a38226 warn=7 releases=7 pulls=5 empty=0
+MAGNET_AB stage=75 form=[22, 23, 21, 20, 28] tick=22 actual=[[1, 18, 17]] other_anchor=[[2, 16, 15]]
+CONCEAL_AB stage=75 form=[22, 23, 21, 20, 28] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[22, 23, 21, 20, 28] outcome=lost tick=98 hold=[0, 0] hash=b85a469f210e44c15238820081598b207a9759836614d86b6b896814af986d21 warn=3 releases=2 pulls=3 empty=0
+MAGNET_AB stage=75 form=[24, 26, 23, 20, 18] tick=22 actual=[[2, 17, 12], [1, 21, 22], [3, 15, 10]] other_anchor=[[3, 15, 10], [1, 21, 20], [2, 17, 12]]
+CONCEAL_AB stage=75 form=[24, 26, 23, 20, 18] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[24, 26, 23, 20, 18] outcome=lost tick=211 hold=[0, 0] hash=1751ee5d7d76c68123a29a22f43dfd27675c9f6e5c6ab12c891a847b72d70422 warn=5 releases=5 pulls=6 empty=2
+MAGNET_AB stage=75 form=[16, 24, 19, 27, 17] tick=22 actual=[] other_anchor=[[0, 16, 15]]
+CONCEAL_AB stage=75 form=[16, 24, 19, 27, 17] tick=10 actor=4 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[16, 24, 19, 27, 17] outcome=lost tick=139 hold=[0, 0] hash=e48dd9cdbfa5c7f574859b893c1135d2640479d9f071df07189608a1dd90562c warn=3 releases=3 pulls=0 empty=0
+MAGNET_AB stage=75 form=[26, 29, 21, 22, 23] tick=22 actual=[[3, 17, 12], [1, 19, 14]] other_anchor=[[0, 20, 15], [3, 17, 12]]
+CONCEAL_AB stage=75 form=[26, 29, 21, 22, 23] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[26, 29, 21, 22, 23] outcome=lost tick=245 hold=[0, 0] hash=e496a72f8c6256d0cb053abd0414ed48bd96e1748024df0f05d1a1bae697e356 warn=6 releases=6 pulls=5 empty=0
+MAGNET_AB stage=75 form=[23, 26, 21, 24, 20] tick=22 actual=[[0, 18, 17]] other_anchor=[[2, 16, 15]]
+CONCEAL_AB stage=75 form=[23, 26, 21, 24, 20] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[23, 26, 21, 24, 20] outcome=won tick=208 hold=[0, 0] hash=c741af53ea04cd837d104d5e4e7ca3a833b2766484887faf9765d9657291c65f warn=4 releases=4 pulls=7 empty=0
+MAGNET_AB stage=75 form=[24, 26, 18, 16, 15] tick=22 actual=[[1, 22, 17]] other_anchor=[[3, 16, 15]]
+CONCEAL_AB stage=75 form=[24, 26, 18, 16, 15] tick=10 actor=4 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[24, 26, 18, 16, 15] outcome=lost tick=227 hold=[0, 0] hash=f411ebf5f65f1962f68a548c144293717bd86010d23c1fa13499f61b7c8cfdae warn=5 releases=5 pulls=3 empty=2
+MAGNET_AB stage=75 form=[28, 19, 20, 23, 29] tick=22 actual=[[0, 22, 17], [2, 15, 10]] other_anchor=[[2, 15, 10]]
+CONCEAL_AB stage=75 form=[28, 19, 20, 23, 29] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[28, 19, 20, 23, 29] outcome=won tick=200 hold=[0, 0] hash=3d6ff9be1c9aba2942fedba533b9c5dc45c83d6a60ca3180a233d6711c853137 warn=5 releases=4 pulls=6 empty=0
+MAGNET_AB stage=75 form=[23, 22, 25, 19, 20] tick=22 actual=[[1, 17, 12], [2, 21, 22], [4, 15, 10]] other_anchor=[[4, 15, 10], [1, 17, 12], [2, 21, 20]]
+CONCEAL_AB stage=75 form=[23, 22, 25, 19, 20] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[23, 22, 25, 19, 20] outcome=won tick=240 hold=[0, 0] hash=26f9f474b8db8833daa8914bf9eda794b9497e9bff2d94ef9baf978b9ce58971 warn=5 releases=5 pulls=6 empty=0
+MAGNET_AB stage=75 form=[21, 19, 17, 28, 20] tick=22 actual=[[0, 16, 17]] other_anchor=[[0, 16, 15]]
+CONCEAL_AB stage=75 form=[21, 19, 17, 28, 20] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[21, 19, 17, 28, 20] outcome=lost tick=215 hold=[0, 0] hash=7fbee56ece0b89ad73457bbc0afb7b27ced9590e0d81c9d1f910070c61928593 warn=5 releases=5 pulls=5 empty=0
+MAGNET_AB stage=75 form=[25, 23, 22, 21, 17] tick=22 actual=[[1, 18, 17], [0, 15, 10], [2, 23, 22]] other_anchor=[[0, 15, 10]]
+CONCEAL_AB stage=75 form=[25, 23, 22, 21, 17] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[25, 23, 22, 21, 17] outcome=lost tick=122 hold=[0, 0] hash=c66f975831211a70d1d306471117afd1cd74ec18d955ddf99a024da8d5bb3389 warn=3 releases=3 pulls=4 empty=0
+MAGNET_AB stage=75 form=[19, 21, 22, 18, 23] tick=22 actual=[[1, 16, 17], [4, 21, 22]] other_anchor=[[1, 16, 15], [4, 21, 20]]
+CONCEAL_AB stage=75 form=[19, 21, 22, 18, 23] tick=10 actor=4 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[19, 21, 22, 18, 23] outcome=lost tick=179 hold=[0, 0] hash=c6dc80c64cfa599916fec020ebd6e70dd04dc705a35ef36d414051d79a17a355 warn=5 releases=4 pulls=4 empty=0
+MAGNET_AB stage=75 form=[28, 19, 25, 20, 16] tick=22 actual=[[0, 18, 17]] other_anchor=[[4, 16, 15]]
+CONCEAL_AB stage=75 form=[28, 19, 25, 20, 16] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[28, 19, 25, 20, 16] outcome=lost tick=185 hold=[0, 0] hash=09b4553f825de744c978caf118f25a8b99cf35c0d08c5536108e072c08643c20 warn=4 releases=4 pulls=5 empty=0
+MAGNET_AB stage=75 form=[25, 22, 24, 26, 17] tick=22 actual=[[1, 18, 17], [0, 15, 10]] other_anchor=[[0, 15, 10]]
+CONCEAL_AB stage=75 form=[25, 22, 24, 26, 17] tick=8 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[25, 22, 24, 26, 17] outcome=lost tick=144 hold=[0, 0] hash=d80fd0d3a2fd100654c1d121fcdb05aafe0e64a373baad1c8eab224103b5afb8 warn=4 releases=3 pulls=2 empty=1
+MAGNET_AB stage=75 form=[20, 28, 17, 16, 19] tick=22 actual=[[1, 18, 17]] other_anchor=[[3, 16, 15]]
+CONCEAL_AB stage=75 form=[20, 28, 17, 16, 19] tick=10 actor=4 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[20, 28, 17, 16, 19] outcome=lost tick=218 hold=[0, 0] hash=e4c48e50864dc4e50a95c10945c07f59fc319ba0bf328f5df8a1f02b4e28443b warn=5 releases=5 pulls=4 empty=0
+MAGNET_AB stage=75 form=[21, 19, 17, 23, 29] tick=22 actual=[[0, 16, 17], [4, 23, 22]] other_anchor=[[0, 16, 15]]
+CONCEAL_AB stage=75 form=[21, 19, 17, 23, 29] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[21, 19, 17, 23, 29] outcome=won tick=217 hold=[0, 0] hash=1ce90a5bd3ea8bc57242e72715f39cc6e43a24918f8f4aea5f0457ac1cdc046b warn=5 releases=5 pulls=5 empty=0
+MAGNET_AB stage=75 form=[16, 20, 23, 18, 22] tick=22 actual=[[0, 16, 17]] other_anchor=[[0, 16, 15]]
+CONCEAL_AB stage=75 form=[16, 20, 23, 18, 22] tick=19 actor=4 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[16, 20, 23, 18, 22] outcome=lost tick=215 hold=[0, 0] hash=4ec42bbd7acb43ff5148c8dbfd9f6ae49afa208a82af520bdc9b762f0717b73f warn=5 releases=5 pulls=3 empty=0
+MAGNET_AB stage=75 form=[15, 29, 17, 25, 22] tick=22 actual=[[4, 16, 17], [1, 19, 18]] other_anchor=[]
+CONCEAL_AB stage=75 form=[15, 29, 17, 25, 22] tick=16 actor=3 actual=move/-1 open=attack/6
+MAGNET_FORM stage=75 form=[15, 29, 17, 25, 22] outcome=lost tick=158 hold=[0, 0] hash=9948c8f857f47ba9fb27d3f8cc3ad2ebc01b14ab4c990f77ab39075d4e329dc6 warn=4 releases=4 pulls=6 empty=0
+MAGNET_AB stage=75 form=[16, 21, 19, 23, 17] tick=22 actual=[[0, 16, 17], [1, 15, 10]] other_anchor=[[1, 15, 10]]
+CONCEAL_AB stage=75 form=[16, 21, 19, 23, 17] tick=8 actor=3 actual=move/-1 open=attack/7
+MAGNET_FORM stage=75 form=[16, 21, 19, 23, 17] outcome=won tick=174 hold=[0, 0] hash=8e64d1b24e643bf683f27b75be7ad65e11b0e3059251a446f8b55a20cb4bd244 warn=4 releases=3 pulls=5 empty=0
+MAGNET_TOTAL 75 checks=72321 fail=0 wins=12 losses=38 warnings=229 releases=220 pulls=233 empty=7 no_pull=72 safe=33 anchor_immune=72 snapshot_blocks=451 reservation_blocks=48 fallback_steps=104 vacated=32 ignored_dead=456 legal_moves=1544 ordinary=391 ranged=448 causal=50 hidden_adjacent=1878 hidden_far=2159 shade_ab=50 blocked_ranged_ab=48 terminal_armed=9

@@ -12,7 +12,7 @@ const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
 const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc", 8: "san-phoi", 9: "ground-dau-lang", 10: "ground-ben-nuoc", 11: "san-phoi"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
-const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc", 68: "ground-ben-nuoc", 69: "ground-ben-nuoc", 71: "san-lo-gom", 72: "san-phoi"}
+const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc", 68: "ground-ben-nuoc", 69: "ground-ben-nuoc", 71: "san-lo-gom", 72: "san-phoi", 74: "san-lo-gom"}
 const COLS := 5
 const ROWS := 6
 const PLAYER_FIRST_CELL := 15
@@ -632,11 +632,12 @@ func _draw_overlay() -> void:
 	# Bụi ngô là nền có gạch chéo, không giấu quân/HP và không chỉ phân biệt bằng màu.
 	for cell: int in sim.stage.get("conceal_cells", []):
 		var bush := Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-2)
-		_overlay.draw_rect(bush, Color(0.18, 0.45, 0.14, 0.35))
-		_overlay.draw_rect(bush, Color("#c5e5a0"), false, 2.0)
+		var eclipse := sim.stage.has("magnet_actor")
+		_overlay.draw_rect(bush, Color(.15,.18,.38,.35) if eclipse else Color(0.18, 0.45, 0.14, 0.35))
+		_overlay.draw_rect(bush, Color("#bdd8ff") if eclipse else Color("#c5e5a0"), false, 2.0)
 		for k: int in 4:
 			var point := bush.position + Vector2((0.12 + k * 0.21) * cell_px, bush.size.y * 0.88)
-			_overlay.draw_line(point, point + Vector2(0.09, -0.13) * cell_px, Color("#d3eab0"), 2.0)
+			_overlay.draw_line(point, point + Vector2(0.09, -0.13) * cell_px, Color("#d8e6ff") if eclipse else Color("#d3eab0"), 2.0)
 	if not fighting and selected_id >= 0:
 		for cell: int in range(PLAYER_FIRST_CELL, COLS * ROWS):
 			_overlay.draw_rect(Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-3), Color(UiTheme.GOLD, 0.7), false, 1.5)

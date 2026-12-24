@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MAP 11/73 preview=Thưởng: 1.560 cơm, 10 đá action=Đánh màn 73
+PLAY stage=73 speed=4 form=[16, 18, 17, 26, 28] ticks=119 hash=a27bc33e90448647528290dbd2dfb69a58cc378b8fd8ec582758593d1ffad35d reward={  } checked=lost
+RETRY_WIN stage=73 form=[24, 17, 22, 26, 29] ticks=145 reward={ "stage": 73, "first": true, "reward": { "rice": 1560, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" }
+ORBIT_PULL stage=73 count=2
+MAP 11/73 preview=Thưởng đánh lại: 468 cơm + 3 đá (còn 2 lượt) action=Đánh lại màn 73
+PLAY stage=73 speed=4 form=[24, 17, 22, 26, 29] ticks=145 hash=b62b9355f27b1721138dd5e2f3bc4ae770a2af724d18199205b18ae9f2f23d18 reward={ "stage": 73, "first": false, "reward": { "rice": 468, "stone": 3 }, "reason": "" } checked=won
+ORBIT_PULL stage=73 count=2
+ZO_QC checks=41 actual battles=4 fail=0

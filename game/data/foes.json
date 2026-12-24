@@ -36,6 +36,7 @@
     {"id": "sua-den", "name": "Sứa Đèn", "art": "wisp", "tag": "wisp", "hp": 100, "power": 17, "speed": 102, "range": 3, "pattern": "weak", "art_note": "Tạm dùng atlas Lửa ma. Hiện đánh xa thường; chưa có chiêu đánh dấu cột riêng."},
     {"id": "cu-giap-cuc-quang", "name": "Cự Giáp Cực Quang", "art": "root-guardian", "tag": "boss", "hp": 420, "power": 26, "speed": 95, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Hộ Vệ. Xoay phiến được thể hiện bằng ngoặc và ba chấm trên sườn thực; chưa có sprite cực quang."},
     {"id": "bo-tu", "name": "Bọ Từ", "art": "beetle", "tag": "shell", "hp": 168, "power": 19, "speed": 95, "range": 2, "pattern": "near", "shell": true, "art_note": "Tạm dùng atlas Bọ sừng. Cọc neo và mũi tên là dấu từ trường thật; chưa có sprite càng từ."},
-    {"id": "sua-quy-dao", "name": "Sứa Quỹ Đạo", "art": "wisp", "tag": "wisp", "hp": 103, "power": 17, "speed": 101, "range": 3, "pattern": "weak", "art_note": "Tạm dùng atlas Lửa ma; chỉ đánh xa thường, chưa có cơ chế quỹ đạo hoặc sprite riêng."}
+    {"id": "sua-quy-dao", "name": "Sứa Quỹ Đạo", "art": "wisp", "tag": "wisp", "hp": 103, "power": 17, "speed": 101, "range": 3, "pattern": "weak", "art_note": "Tạm dùng atlas Lửa ma; chỉ đánh xa thường, chưa có cơ chế quỹ đạo hoặc sprite riêng."},
+    {"id": "ken-nhat-thuc", "name": "Kén Nhật Thực", "art": "root-guardian", "tag": "boss", "hp": 430, "power": 26, "speed": 95, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Hộ Vệ. Cọc từ trường và dải che có dấu riêng, chưa có sprite Kén Nhật Thực."}
   ]
 }

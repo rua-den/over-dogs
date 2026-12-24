@@ -183,6 +183,7 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 	var gust_comparison := {}
 	var mirror_comparison := {}
 	var magnet_comparison := {}
+	var conceal_comparison := {}
 	if b.stage.has("light_cells"):
 		# A/B with identical earned squad, formation & all other rules. No production data edits.
 		var unlit_stage := b.stage.duplicate(true)
@@ -221,6 +222,14 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 		if not must(no_magnet!=null,"paired stage without magnet is legal"): return {}
 		var normal_result := no_magnet.run()
 		magnet_comparison={"changed_event_trace":JSON.stringify(model.events).sha256_text()!=JSON.stringify(no_magnet.events).sha256_text(),"normal_outcome":normal_result.outcome,"normal_ticks":normal_result.ticks,"normal_survivors":normal_result.units_left}
+	if n>=73 and b.stage.has("conceal_cells"):
+		# Same pull rule and unchanged combat stats; only the existing visibility mask is removed.
+		var clear_stage:=b.stage.duplicate(true)
+		clear_stage.erase("conceal_cells")
+		var no_conceal:=DogBattle.create(clear_stage,b.formation,b.squad,b.foe_pm)
+		if not must(no_conceal!=null,"paired stage without conceal is legal"):return {}
+		var clear_result:=no_conceal.run()
+		conceal_comparison={"changed_event_trace":JSON.stringify(model.events).sha256_text()!=JSON.stringify(no_conceal.events).sha256_text(),"visible_outcome":clear_result.outcome,"visible_ticks":clear_result.ticks,"visible_survivors":clear_result.units_left}
 	b.start_button.pressed.emit()
 	b.skip_intro()
 	b.set_speed(SPEEDS[slot%SPEEDS.size()])
@@ -344,7 +353,7 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 	var loaded: Dictionary = SaveStore.new(dir).load_state()
 	if not must(loaded.player == p, "disk recovery of earned result"): return {}
 	var levels: Array = team.map(func(id: String) -> int: return p.dogs[id].level)
-	print(("Z-R " if n<=63 else ("Z-U " if n<=66 else ("Z-N " if n<=69 else ("Z-W " if n<=72 else "Z-O ")))), JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot%SPEEDS.size()],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"lamp_moves":lamps,"warning_events":special,"substitution":replacement,"lamp_comparison":lamp_comparison,"gust_comparison":gust_comparison,"gust_releases":gust_releases,"mirror_comparison":mirror_comparison,"mirror_rotations":mirror_rotations,"mirror_guards":mirror_guards,"magnet_comparison":magnet_comparison,"magnet_releases":magnet_releases,"save_version":loaded.version,"replay":replay,"focus":p.focus,"shards_delta":shards_delta,"preview":preview,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
+	print(("Z-R " if n<=63 else ("Z-U " if n<=66 else ("Z-N " if n<=69 else ("Z-W " if n<=72 else "Z-O ")))), JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot%SPEEDS.size()],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"lamp_moves":lamps,"warning_events":special,"substitution":replacement,"lamp_comparison":lamp_comparison,"gust_comparison":gust_comparison,"gust_releases":gust_releases,"mirror_comparison":mirror_comparison,"mirror_rotations":mirror_rotations,"mirror_guards":mirror_guards,"magnet_comparison":magnet_comparison,"magnet_releases":magnet_releases,"conceal_comparison":conceal_comparison,"save_version":loaded.version,"replay":replay,"focus":p.focus,"shards_delta":shards_delta,"preview":preview,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
 	app.free()
 	app=null
 	return {"won":won,"path":dir.path_join(SaveStore.MAIN),"ticks":result.ticks,"left":result.units_left,"pushes":pushes}

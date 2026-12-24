@@ -1,0 +1,11 @@
+83310e9529f96f24eb8a2565027db757cb0b8d4f
+01c47dbf8c1b76839716ca6bd309dbc80f85f016
+BEFORE
+4e224983cd029b30dbdd1cb76a8807a9eb1d45f796f540c583d3c6b0d195f315  [isolated QA storage]/old73/rejects/save.json
+b165e1d06155575168b827b390415f3e1fc0c8ebec8b8319872210b0349f145e  [isolated QA storage]/old73/rejects/save.bak.json
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS exact old73 opens real claim73, refuses actual same-schema 75 save/load/erase/archive, preserves main and backup bytes
+AFTER
+4e224983cd029b30dbdd1cb76a8807a9eb1d45f796f540c583d3c6b0d195f315  [isolated QA storage]/old73/rejects/save.json
+b165e1d06155575168b827b390415f3e1fc0c8ebec8b8319872210b0349f145e  [isolated QA storage]/old73/rejects/save.bak.json

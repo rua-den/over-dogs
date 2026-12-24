@@ -43,6 +43,9 @@ const EN := {
 	"Giữ hai cọc. Tách tuyến giữ cọc khỏi tuyến áp sát vùng từ trường.": "Hold two posts. Split the holding line from the pups approaching the magnetic field.",
 	"Báo cọc neo trước một lượt, sau đó kéo cún trong vùng một ô trống về cọc.": "Marks its anchor a turn ahead, then pulls pups in range one empty tile toward it.",
 	"Kéo về cọc đã báo; không kéo qua ô đang có quân hoặc vật cản.": "Pulls toward the marked anchor; never pulls through occupied or blocked tiles.",
+
+	"Kén Nhật Thực kéo về cọc đã báo; chia đội giữ hai mép. Vùng che cần áp sát mới đánh được.": "Eclipse cocoon pulls toward the marked post. Split across both edges; close in to hit concealed foes.",
+	" Vùng che: chỉ kẻ địch ở ô kề mới nhắm được quân trong vùng.": " Concealment: only adjacent enemies can target units in the covered area.",
 	"Cảng trung chuyển": "Transit Harbor",
 	"Trạm băng": "Ice Station",
 	"Đài tín hiệu": "Signal Tower",

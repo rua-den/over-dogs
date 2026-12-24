@@ -234,6 +234,8 @@ func _refresh_setup() -> void:
 		_text_label.text = "Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ."
 	elif stage.has("magnet_actor"):
 		_text_label.text = OdLocale.text("Từ trường: vòng đánh dấu cọc neo; mũi tên báo vùng sẽ bị kéo trước một lượt.")
+		if stage.has("conceal_cells"):
+			_text_label.text += OdLocale.text(" Vùng che: chỉ kẻ địch ở ô kề mới nhắm được quân trong vùng.")
 		if stage.goal == "hold":
 			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
 	elif stage.has("mirror_actor"):
