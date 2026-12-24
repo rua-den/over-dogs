@@ -10,7 +10,7 @@ const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
 const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
-const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc"}
+const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc", 8: "san-phoi"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
 const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc"}
 const COLS := 5
@@ -42,6 +42,7 @@ var card: PanelContainer
 
 var _overlay: Control
 var _units_layer: Control
+var _terrain_marks: Control
 var _fx_layer: Node2D
 var _buttons_layer: Control
 var _banner_left: float = 0.0
@@ -60,6 +61,10 @@ func _init() -> void:
 	_units_layer = Control.new()
 	_units_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_units_layer)
+	_terrain_marks = Control.new()
+	_terrain_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_terrain_marks.draw.connect(_draw_terrain_marks)
+	add_child(_terrain_marks)
 	_fx_layer = Node2D.new()
 	add_child(_fx_layer)
 	_buttons_layer = Control.new()
@@ -411,6 +416,7 @@ func _layout() -> void:
 	_place_card()
 	queue_redraw()
 	_overlay.queue_redraw()
+	_terrain_marks.queue_redraw()
 
 
 static func background_for(stage_id: int) -> Texture2D:
@@ -460,6 +466,20 @@ func _draw() -> void:
 	var scale_to := maxf(size.x / tex.x, size.y / tex.y)
 	var region := size / scale_to
 	draw_texture_rect_region(background, Rect2(Vector2.ZERO, size), Rect2(Vector2((tex.x - region.x) * 0.5, 0), region))
+
+
+## The static lamp badge sits between the faction and status icons. Draw above sprites
+## but below FX/buttons/cards; avoid the bottom 14px HP/ATB strip and selection outline.
+func _draw_terrain_marks() -> void:
+	if sim == null:
+		return
+	for cell: int in sim.stage.get("light_cells", []):
+		var at := cell_position(cell) + Vector2(.50,.18) * cell_px
+		var radius := clampf(cell_px * .067, 3.0, 6.0)
+		_terrain_marks.draw_circle(at, radius * 1.6, Color("#3c3124"))
+		_terrain_marks.draw_circle(at, radius * .77, Color("#fff0bb"))
+		for axis: Vector2 in [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT]:
+			_terrain_marks.draw_line(at + axis * radius, at + axis * radius * 1.45, Color("#fff0bb"), 1.25, true)
 
 
 func _draw_overlay() -> void:

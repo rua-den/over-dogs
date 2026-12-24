@@ -6,7 +6,8 @@
     {"id": 4, "name": "Kho thóc", "map_art": "res://assets/bg/san-phoi.webp", "art_temporary": true},
     {"id": 5, "name": "Ruộng ngô", "map_art": "res://assets/bg/ground-dau-lang.webp", "art_temporary": true},
     {"id": 6, "name": "Giếng cổ", "map_art": "res://assets/bg/ground-ben-nuoc.webp", "art_temporary": true},
-    {"id": 7, "name": "Đồng nước", "map_art": "res://assets/bg/ground-ben-nuoc.webp", "art_temporary": true}
+    {"id": 7, "name": "Đồng nước", "map_art": "res://assets/bg/ground-ben-nuoc.webp", "art_temporary": true},
+    {"id": 8, "name": "Đô thị", "map_art": "res://assets/bg/san-phoi.webp", "art_temporary": true}
   ],
   "stages": [
     {"id": 1, "chapter": 1, "name": "Ngõ tre", "goal": "eliminate", "foes": [{"foe": "chuot", "cell": 11}, {"foe": "chuot", "cell": 13}, {"foe": "chuot", "cell": 6}, {"foe": "chuot", "cell": 8}], "tune_pm": 1200, "tip": "Cún đỡ đòn đứng trước, cún sủa xa đứng sau."},
@@ -71,6 +72,7 @@
     {"id": 60, "chapter": 6, "name": "Hang Thuồng Luồng", "goal": "eliminate", "foes": [{"foe": "thuong-luong", "cell": 7}, {"foe": "cua-dong", "cell": 11}, {"foe": "cua-dong", "cell": 13}, {"foe": "lua", "cell": 0}, {"foe": "lua", "cell": 4}], "tune_pm": 780, "tip": "Thuồng Luồng báo trước vùng quét; đặt cún rải hai hàng.", "range_penalty": 1, "first_clear_epilogue": {"id": "vet-sang-sau-gieng-co", "text": "Một vệt sáng rơi ngoài chân trời. Lũ cún cùng nhìn về phía đó. Có điều gì đang đến…"}},
     {"id": 61, "chapter": 7, "name": "Bến phà", "goal": "eliminate", "foes": [{"foe": "bo-beo", "cell": 10}, {"foe": "bo-beo", "cell": 14}, {"foe": "co-suong", "cell": 6}, {"foe": "co-suong", "cell": 8}], "current_cells": [6, 8, 10, 14, 16, 18, 22], "tune_pm": 610, "tip": "Mũi tên chỉ dòng chảy. Kết lượt trên đó trôi lên một ô trống. Chọn đường khô hoặc mượn nước để áp sát Cò Sương."},
     {"id": 62, "chapter": 7, "name": "Ruộng nổi", "goal": "hold", "foes": [{"foe": "bo-beo", "cell": 10}, {"foe": "bo-beo", "cell": 14}, {"foe": "co-suong", "cell": 5}, {"foe": "co-suong", "cell": 9}], "current_cells": [5, 9, 10, 12, 14, 16, 18, 20, 24], "tune_pm": 655, "tip": "Bọ bèo bám cọc không trôi. Chia đội giữ hai cọc, chừa chỗ cho cún trôi vào."},
-    {"id": 63, "chapter": 7, "name": "Kênh sau bão", "boss": true, "goal": "eliminate", "foes": [{"foe": "luon-mang-luoi", "cell": 7}, {"foe": "bo-beo", "cell": 11}, {"foe": "bo-beo", "cell": 13}, {"foe": "co-suong", "cell": 1}, {"foe": "co-suong", "cell": 3}], "current_cells": [11, 13, 22], "net_charge_actor": "luon-mang-luoi", "tune_pm": 635, "tip": "Tách đội theo cột. Vây chữ V báo trước cột lướt. Cột đã báo không đổi kể cả khi mục tiêu di chuyển."}
+    {"id": 63, "chapter": 7, "name": "Kênh sau bão", "boss": true, "goal": "eliminate", "foes": [{"foe": "luon-mang-luoi", "cell": 7}, {"foe": "bo-beo", "cell": 11}, {"foe": "bo-beo", "cell": 13}, {"foe": "co-suong", "cell": 1}, {"foe": "co-suong", "cell": 3}], "current_cells": [11, 13, 22], "net_charge_actor": "luon-mang-luoi", "tune_pm": 635, "tip": "Tách đội theo cột. Vây chữ V báo trước cột lướt. Cột đã báo không đổi kể cả khi mục tiêu di chuyển."},
+    {"id": 64, "chapter": 8, "name": "Chợ sớm", "goal": "eliminate", "foes": [{"foe": "cua-sat", "cell": 10}, {"foe": "cua-sat", "cell": 12}, {"foe": "buom-den", "cell": 2}, {"foe": "buom-den", "cell": 7}], "blocked_cells": [11, 13], "light_cells": [0, 4, 14, 18], "tune_pm": 665, "tip": "Bướm Đèn thích lối sáng khi chưa đánh được. Cua Sắt chắn lối trái; thử áp sát từ bên phải."}
   ]
 }

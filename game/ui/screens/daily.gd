@@ -15,7 +15,8 @@ func build() -> void:
 		body.add_child(wrapped("Chưa đọc được ngày trên máy. Quay lại sau nhé.",16,UiTheme.MUTED))
 		return
 	var cleared := int(player.state.claimed)
-	var stage := int(ledger.basis) if int(ledger.basis) > 0 else maxi(1,cleared)
+	# Preview the same capped stage basis Daily.claim will actually pay.
+	var stage := int(ledger.basis) if int(ledger.basis) > 0 else clampi(cleared, 1, Daily.MAX_STAGE)
 	var eco := GameData.economy()
 	var rice := int(eco.stage_reward.rice_base)+int(eco.stage_reward.rice_per_stage)*stage
 	var chest_shares := int(eco.daily.chest_stage_rewards) - (1 if ledger.split else 0)

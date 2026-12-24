@@ -77,6 +77,7 @@ var _foes: Array[DogUnit] = []
 var _ally_alive := 0
 var _foe_alive := 0
 var _current_mask: int = 0
+var _light_mask: int = 0
 var _hot_mask: int = 0
 var _scale_foes: int = 1000
 var _called_pack := false
@@ -291,6 +292,8 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 	_conceal_mask = LateTerrain.cell_mask(stage_data.get("conceal_cells", []))
 	_scare_rule = stage_data.get("scare", {})
 	_current_mask = LateTerrain.cell_mask(stage_data.get("current_cells", []))
+	for cell: int in stage_data.get("light_cells", []):
+		_light_mask |= _within[cell * _MAX_RANGE + 1]
 	for cell: int in stage_data.get("hot_cells", []):
 		_hot_mask |= 1 << cell
 	if stage_data.get("mode") == "weekly":
@@ -668,6 +671,8 @@ func _advance(u: DogUnit) -> void:
 	if next != -1:
 		_move(u, next, "move")
 		_ev_kind = "move"
+		if record_events and u.is_foe and u.roster_id == "buom-den" and _light_mask & (1 << next):
+			_fx.back()["source"] = "lamp"
 
 
 ## Tìm đường theo chiều rộng tới ô thuộc `goal`; trả bước đầu tiên, -1 khi không có.
@@ -686,7 +691,11 @@ func _path(u: DogUnit, goal: int) -> int:
 		head += 1
 		if first != -1 and goal & (1 << cell):
 			return first
-		for k in 4:
+		# Queue lit first steps first, but keep breadth-first distances. This is a lure,
+		# not an extra walk: a lamp cannot lengthen the route or trap an attacker in a loop.
+		var prefer_light := first == -1 and u.is_foe and u.roster_id == "buom-den" and _light_mask != 0
+		for order: int in (8 if prefer_light else 4):
+			var k := order % 4
 			var p: int
 			if k == 0:
 				p = cell + forward
@@ -697,6 +706,8 @@ func _path(u: DogUnit, goal: int) -> int:
 			else:
 				p = cell - forward
 			if p < 0 or p >= CELLS or seen & (1 << p) or _grid[p] != -1:
+				continue
+			if prefer_light and bool(_light_mask & (1 << p)) != (order < 4):
 				continue
 			seen |= 1 << p
 			_queue[tail] = p

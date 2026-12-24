@@ -232,6 +232,10 @@ func _refresh_setup() -> void:
 	if _selected >= 0:
 		_show_unit_card(_selected)
 		_text_label.text = "Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ."
+	elif stage.has("light_cells"):
+		_text_label.text = OdLocale.text("Đèn: Bướm Đèn ưu tiên đường ngắn qua ô sáng hoặc ô kề đèn.")
+		if stage.goal == "hold":
+			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
 	elif stage.has("current_cells"):
 		_text_label.text = OdLocale.text("Ô mũi tên: cuối lượt trôi lên một ô nếu ô đến trống.")
 		if stage.goal == "hold":

@@ -1,0 +1,20 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MAP 8/64 preview=Thưởng: 1.380 cơm, 10 đá action=Đánh màn 64
+PLAY stage=64 speed=4 form=[25, 20, 21, 24, 23] ticks=136 hash=24c3231ead8becd3166d478556d514c8935e17ad00ebf9321db2c694d74d6056 reward={ "stage": 64, "first": true, "reward": { "rice": 1380, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 8/64 preview=Thưởng đánh lại: 414 cơm + 3 đá (còn 7 lượt) action=Đánh lại màn 64
+PLAY stage=64 speed=4 form=[25, 20, 21, 24, 23] ticks=136 hash=24c3231ead8becd3166d478556d514c8935e17ad00ebf9321db2c694d74d6056 reward={ "stage": 64, "first": false, "reward": { "rice": 414, "stone": 3 }, "reason": "" } checked=won
+MAP 8/64 preview=Thưởng đánh lại: 414 cơm + 3 đá (còn 6 lượt) action=Đánh lại màn 64
+PLAY stage=64 speed=4 form=[25, 20, 21, 24, 23] ticks=136 hash=24c3231ead8becd3166d478556d514c8935e17ad00ebf9321db2c694d74d6056 reward={ "stage": 64, "first": false, "reward": { "rice": 414, "stone": 3 }, "reason": "" } checked=won
+MAP 8/64 preview=Thưởng đánh lại: 414 cơm + 3 đá (còn 5 lượt) action=Đánh lại màn 64
+PLAY stage=64 speed=4 form=[25, 20, 21, 24, 23] ticks=136 hash=24c3231ead8becd3166d478556d514c8935e17ad00ebf9321db2c694d74d6056 reward={ "stage": 64, "first": false, "reward": { "rice": 414, "stone": 3 }, "reason": "" } checked=won
+MAP 8/64 preview=Thưởng đánh lại: 414 cơm + 3 đá (còn 4 lượt) action=Đánh lại màn 64
+PLAY stage=64 speed=4 form=[25, 20, 21, 24, 23] ticks=136 hash=24c3231ead8becd3166d478556d514c8935e17ad00ebf9321db2c694d74d6056 reward={ "stage": 64, "first": false, "reward": { "rice": 414, "stone": 3 }, "reason": "" } checked=won
+MAP 8/64 preview=Thưởng đánh lại: 414 cơm + 3 đá (còn 3 lượt) action=Đánh lại màn 64
+PLAY stage=64 speed=4 form=[25, 20, 21, 24, 23] ticks=136 hash=24c3231ead8becd3166d478556d514c8935e17ad00ebf9321db2c694d74d6056 reward={ "stage": 64, "first": false, "reward": { "rice": 414, "stone": 3 }, "reason": "" } checked=won
+MAP 8/64 preview=Thưởng đánh lại: 414 cơm + 3 đá (còn 2 lượt) action=Đánh lại màn 64
+PLAY stage=64 speed=4 form=[25, 20, 21, 24, 23] ticks=136 hash=24c3231ead8becd3166d478556d514c8935e17ad00ebf9321db2c694d74d6056 reward={ "stage": 64, "first": false, "reward": { "rice": 414, "stone": 3 }, "reason": "" } checked=won
+MAP 8/64 preview=Thưởng đánh lại: 414 cơm + 3 đá (còn 1 lượt) action=Đánh lại màn 64
+PLAY stage=64 speed=4 form=[25, 20, 21, 24, 23] ticks=136 hash=24c3231ead8becd3166d478556d514c8935e17ad00ebf9321db2c694d74d6056 reward={ "stage": 64, "first": false, "reward": { "rice": 414, "stone": 3 }, "reason": "" } checked=won
+MAP 8/64 preview=Hôm nay hết lượt thưởng. Đánh cho vui vẫn được. action=Đánh lại màn 64
+ZU_QC checks=113 actual battles=9 fail=0

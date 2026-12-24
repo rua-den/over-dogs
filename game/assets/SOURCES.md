@@ -78,3 +78,5 @@ Kho thóc (31–40, bản nội bộ): dùng lại đúng nền đang có `bg/sa
 Đồng nước (61, mẫu nội bộ): nền trận dùng lại chính xác `bg/ground-ben-nuoc.webp`; bản đồ dùng fallback đã có. Bọ bèo dùng atlas Bọ sừng (`beetle`), Cò Sương dùng atlas quạ (`crow`). Dòng chảy là ký hiệu hình học native, không phải tranh mới. Chưa có art riêng hay đổi quyền phân phối.
 
 62–63 cùng nguồn Đồng nước: 62 dùng cọc native hiện hữu, 63 Lươn Mang Lưới tạm dùng atlas Cóc Tía, vây V và dấu cột lướt là trình bày hình học native. Không sinh asset mới, không đổi quyền dùng.
+
+Đô thị 64 Chợ sớm (pilot nội bộ): nền map/trận dùng lại `bg/san-phoi.webp`. Bướm Đèn dùng atlas quạ (`crow`), Cua Sắt dùng Cua Gốm (`kiln-crab`). Ô đèn là ký hiệu tròn/tia native, lớp marker không nhận click đặt trên token nhưng dưới hiệu ứng/điều khiển. [Nguồn, hash và kế hoạch art tạm](../../docs/qa/post60/zu/PLAN.md). Không thêm ảnh mới/đổi quyền dùng.

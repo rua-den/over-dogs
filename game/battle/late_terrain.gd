@@ -52,6 +52,17 @@ static func check_stage(stage: Dictionary) -> String:
 			if not _integer(cell, COLS, CELLS - 1) or marked & (1 << int(cell)):
 				return "river current points off board or shares a cell"
 			marked |= 1 << int(cell)
+	if stage.has("light_cells"):
+		var lamps: Variant = stage.light_cells
+		var obstacles: Variant = stage.get("blocked_cells", [])
+		if not obstacles is Array: return "invalid blocked cells"
+		if not lamps is Array or lamps.is_empty() or lamps.size() > CELLS:
+			return "invalid lamp cells"
+		var marked := 0
+		for cell: Variant in lamps:
+			if not _integer(cell, 0, CELLS - 1) or marked & (1 << int(cell)) or cell in obstacles:
+				return "lamp cells must be unique and unblocked"
+			marked |= 1 << int(cell)
 	if stage.has("net_charge_actor"):
 		var who: Variant = stage.net_charge_actor
 		if not who is String or who.is_empty() or not stage.get("foes") is Array:

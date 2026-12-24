@@ -4,6 +4,7 @@ extends SceneTree
 const Screen := preload("res://ui/battle_screen.gd")
 const Sfx := preload("res://ui/battle_fx/sfx.gd")
 const SOURCE := "user://qa_earned60/save.json"
+const SOURCE63 := "user://qa_earned63/save.json"
 const LAYOUTS := [[22,16,18,25,29], [20,16,18,26,28], [16,18,15,25,29]]
 const SPEEDS := [1,2,4]
 var app: Control
@@ -23,21 +24,30 @@ func must(ok: bool, why: String) -> bool:
 		failed = true
 	return ok
 
-func play(n: int, slot: int, source: String) -> Dictionary:
+func moth_steps(battle: DogBattle) -> Array:
+	var out: Array = []
+	for e: Dictionary in battle.events:
+		if battle.units[int(e.actor)].roster_id!="buom-den": continue
+		for fx: Dictionary in e.effects:
+			if fx.kind=="move": out.append([e.tick,e.actor,fx.from,fx.to])
+	return out
+
+
+func play(n: int, slot: int, source: String, replay: bool = false) -> Dictionary:
 	var dir := "user://qa_zr_%d_%d_%d" % [Time.get_ticks_usec(), n, slot]
 	if not must(DirAccess.make_dir_absolute(dir)==OK, "new test directory"): return {}
 	owned_dirs.append(dir)
 	if not must(DirAccess.copy_absolute(source, dir.path_join(SaveStore.MAIN)) == OK, "copy earned save"): return {}
 	var untouched: Dictionary = SaveStore.new(dir).load_state()
 	var frozen_day: String = untouched.player.day
-	if not must(untouched.player.claimed == n-1, "sequential starting save"): return {}
+	if not must(untouched.player.claimed == (n if replay else n-1), "sequential starting save"): return {}
 	app = preload("res://ui/main.tscn").instantiate()
 	app.save_directory = dir
 	app.today = func() -> String: return frozen_day
 	app.playtest_enabled = false
 	root.add_child(app)
 	await frames()
-	if not must(app.store.last_load_status in ["ok","recovered"] and app.player.state.claimed == n-1, "load in product"): return {}
+	if not must(app.store.last_load_status in ["ok","recovered"] and app.player.state.claimed == (n if replay else n-1), "load in product"): return {}
 	# A returning v4 player may have unread dog stories / the old stage-60 ending.
 	# Acknowledge only through the actual screen; do not write a seen flag.
 	if app.screen_name == "reward" and not app.player.unseen_stories().is_empty():
@@ -57,6 +67,8 @@ func play(n: int, slot: int, source: String) -> Dictionary:
 	if not must(app.screen.selected == n and not app.screen.fight_button.disabled, "native map-to-stage"): return {}
 	app.screen.fight_button.pressed.emit()
 	await frames()
+	# Verify the next stage cannot be selected or directly opened before the first win.
+	if not must(app.max_open_stage()==(mini(n+1,GameData.stage_count()) if replay else n), "exact sequential unlock"): return {}
 	var b: Screen = app.battle
 	if not must(is_instance_valid(b) and b.stage.id == n, "map launched real battle"): return {}
 	b.finish_loading()
@@ -72,6 +84,17 @@ func play(n: int, slot: int, source: String) -> Dictionary:
 	var model := DogBattle.create(b.stage, b.formation, b.squad, b.foe_pm)
 	if not must(model != null, "create parity simulation"): return {}
 	var golden := model.run()
+	var lamp_comparison := {}
+	if b.stage.has("light_cells"):
+		# A/B with identical earned squad, formation & all other rules. No production data edits.
+		var unlit_stage := b.stage.duplicate(true)
+		unlit_stage.erase("light_cells")
+		var unlit := DogBattle.create(unlit_stage,b.formation,b.squad,b.foe_pm)
+		if not must(unlit!=null,"paired stage without light is legal"): return {}
+		var dark_result := unlit.run()
+		var lit_moves := moth_steps(model)
+		var dark_moves := moth_steps(unlit)
+		lamp_comparison = {"changed_moth_trace":lit_moves!=dark_moves,"lit_steps":lit_moves,"dark_steps":dark_moves,"dark_outcome":dark_result.outcome,"dark_ticks":dark_result.ticks}
 	b.start_button.pressed.emit()
 	b.skip_intro()
 	b.set_speed(SPEEDS[slot])
@@ -81,23 +104,39 @@ func play(n: int, slot: int, source: String) -> Dictionary:
 	if not must(b.mode == Screen.Mode.RESULT and b.board.mismatch().is_empty(), "complete native result and board agreement"): return {}
 	if not must(b.sim.result() == golden, "native speed parity with deterministic simulation"): return {}
 	var pushes := 0
+	var lamps := 0
+	var special: Dictionary = {}
 	for e: Dictionary in b.sim.events:
 		for fx: Dictionary in e.effects:
 			if fx.get("source") == "current": pushes += 1
+			if fx.get("source") == "lamp": lamps += 1
+			if not must(fx.kind not in ["move","push"] or int(fx.to) not in b.stage.get("blocked_cells",[]),"no move into blocked cell"): return {}
+		if "warn" in String(e.kind) or "cable" in String(e.kind):
+			special[e.kind] = special.get(e.kind,0)+1
 	var result := b.sim.result()
 	var won: bool = result.outcome == "won"
 	var p: Dictionary = app.player.state
 	var delta := [p.rice-before.rice, p.stone-before.stone]
-	if not must(delta == ([100+20*n, 10] if won else [0,0]), "exact rice/stone without grind"): return {}
+	var expected := [0,0]
+	if won:
+		if replay:
+			var old_count := 0
+			for row: Dictionary in before.days:
+				if row.day == before.day: old_count = int(row.replays)
+			if old_count < int(GameData.economy().replay.per_day):
+				expected=[Progression._mul(100+20*n,300), 3]
+		else:
+			expected=[100+20*n,10]
+	if not must(delta == expected, "exact first/replay rice/stone"): return {}
 	for key: String in ["shards","bag","dogs","team","slots","coins","treats"]:
 		if not must(p[key]==before[key], "no hidden reward/power change: "+key): return {}
-	if not must(p.claimed == (n if won else n-1), "claim or loss ordering"): return {}
+	if not must(p.claimed == (n if (won or replay) else n-1), "claim or loss ordering"): return {}
 	b.result_panel.list_button.pressed.emit()
 	await frames()
 	var loaded: Dictionary = SaveStore.new(dir).load_state()
 	if not must(loaded.player == p, "disk recovery of earned result"): return {}
 	var levels: Array = team.map(func(id: String) -> int: return p.dogs[id].level)
-	print("Z-R ", JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"save_version":loaded.version,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
+	print(("Z-R " if n<=63 else "Z-U "), JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"lamp_moves":lamps,"warning_events":special,"lamp_comparison":lamp_comparison,"save_version":loaded.version,"replay":replay,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
 	app.free()
 	app=null
 	return {"won":won,"path":dir.path_join(SaveStore.MAIN),"ticks":result.ticks,"left":result.units_left,"pushes":pushes}
@@ -105,27 +144,41 @@ func play(n: int, slot: int, source: String) -> Dictionary:
 func _run() -> void:
 	old_volume = Sfx.volume
 	Sfx.volume = 0
+	var first_stage := 61
 	var last_stage := 61
+	var keep63 := false
+	var check_replay := false
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--end="): last_stage = int(arg.get_slice("=",1))
-	var source := SOURCE
-	if must(last_stage in [61,62,63] and GameData.stage_count()>=last_stage, "bounded sample endpoint") and must(FileAccess.file_exists(source), "missing baseline fixture; run paced.gd -- --keep-earned60"):
-		var hash0 := FileAccess.get_sha256(SOURCE)
-		for n in range(61,last_stage+1):
+		if arg == "--from63": first_stage = 64; last_stage = maxi(last_stage,64)
+		if arg == "--keep-earned63": keep63 = true
+		if arg == "--check-replay64": check_replay = true
+	var original := SOURCE if first_stage==61 else SOURCE63
+	var source := original
+	if must(last_stage >= first_stage and last_stage <= 66 and GameData.stage_count()>=last_stage, "bounded sample endpoint") and must(FileAccess.file_exists(source), "missing isolated earned fixture"):
+		var hash0 := FileAccess.get_sha256(original)
+		for n in range(first_stage,last_stage+1):
 			var next_source := ""
+			var winning_slot := -1
 			for j in LAYOUTS.size():
 				var result := await play(n,j,source)
 				if failed: break
 				# Predetermined order, no favorable stats/loot shopping between stages.
-				if result.won and next_source.is_empty(): next_source = result.path
+				if result.won and next_source.is_empty(): next_source = result.path; winning_slot=j
 			if failed or not must(not next_source.is_empty(), "all pre-declared formations lose stage %d" % n): break
 			source=next_source
-		must(hash0==FileAccess.get_sha256(SOURCE),"original v4 save untouched")
+			if check_replay and n==64:
+				var rerun := await play(n,winning_slot,source,true)
+				if failed or not must(rerun.won,"retained winning formation must win replay"): break
+		must(hash0==FileAccess.get_sha256(original),"original source save untouched")
+		if not failed and keep63:
+			if must(last_stage==63, "keep63 only for exact stage63") and must(not FileAccess.file_exists(SOURCE63), "refuse overwrite earned fixture") and must(DirAccess.make_dir_recursive_absolute(SOURCE63.get_base_dir())==OK, "fixture output directory") and must(DirAccess.copy_absolute(source,SOURCE63)==OK, "freeze actual stage63 win"):
+				print("EARNED_FIXTURE claimed=63 sha256=",FileAccess.get_sha256(SOURCE63))
 	if is_instance_valid(app): app.free()
 	Sfx.volume=old_volume
 	for dir: String in owned_dirs:
 		for file: String in DirAccess.get_files_at(dir): DirAccess.remove_absolute(dir.path_join(file))
 		DirAccess.remove_absolute(dir)
-	print("Z-R ", "FAIL" if failed else "PASS", " through ", last_stage)
+	print(("Z-R " if first_stage<=63 else "Z-U "), "FAIL" if failed else "PASS", " through ", last_stage)
 	for i in 30: await process_frame
 	quit(1 if failed else 0)

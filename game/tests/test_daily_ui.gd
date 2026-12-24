@@ -56,6 +56,31 @@ func run() -> void:
 		ck(page.chest_button.disabled and page.quest_button.disabled,"no duplicate CTAs for old save")
 		await mount(D.open_day({},DAY,1,DAY,false))
 		ck(page.quest_button==null,"no day one quest")
+	# At and beyond60, actual chest/quest preview exactly matches the frozen
+	# economy basis for the same locale and current authored stages.
+	var original_language := OdLocale.language
+	for cleared: int in [60, 63, GameData.stage_count()]:
+		if cleared > GameData.stage_count():
+			continue
+		app.player.state.claimed = cleared
+		for code: String in ["vi", "en"]:
+			ck(OdLocale.change(code) == OK, "locale for reward cap")
+			var ready := fresh.duplicate(true)
+			ready.finished = true
+			await mount(ready)
+			var labels: Array[String] = []
+			for item: Node in page.find_children("*", "Label", true, false):
+				labels.append((item as Label).text)
+			var focus_name: String = app.player.dog_name(app.player.state.focus)
+			var chest := D.claim(ready, DAY, "chest", cleared)
+			var quest := D.claim(ready, DAY, "quest", cleared)
+			ck(chest.ok and quest.ok and chest.ledger.basis == 60 and quest.ledger.basis == 60,
+				"actual capped basis %d %s" % [cleared, code])
+			ck(OdLocale.text("%s cơm · %s đá · %d mảnh %s", [Player.group(chest.rice), Player.group(chest.stone),
+					chest.shards, focus_name]) in labels and
+				OdLocale.text("%s cơm · %s đá · %d xu", [Player.group(quest.rice), quest.stone, quest.coins]) in labels,
+				"visible exact chest/quest payout at %d %s" % [cleared, code])
+	OdLocale.change(original_language)
 	app.free()
 	print("PASS" if failures==0 else "FAIL"," Daily UI component: ",checks," checks, ",failures," failures")
 	quit(0 if failures==0 else 1)

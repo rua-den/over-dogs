@@ -1,0 +1,33 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FORM stage=64 [24, 17, 22, 26, 29] won tick=157 hash=0691e373f1723836548b007e98580a1cd289aaa3745e3b1824e0f138922c872a
+LIGHT_AB stage=64 form=[16, 18, 17, 26, 28] tick=89 from=2 lit→1 dark→7
+FORM stage=64 [16, 18, 17, 26, 28] won tick=160 hash=4a50fd7e102f3b0b4239665d2c7fe901e0c577bd45c4d2d5c4508bf1622fab8f
+FORM stage=64 [17, 16, 18, 22, 27] won tick=87 hash=2a9887c1e43826fc59d4b9c9b20655c3309ada7cacc40b1506b912f6557fc21b
+FORM stage=64 [15, 19, 17, 25, 29] won tick=144 hash=ceb1376521c627c363113566240edeffcb48e77bae2b597ea33a2ebb52c5bc9f
+FORM stage=64 [15, 16, 17, 18, 19] won tick=100 hash=518dd42b80ebef151299bc7295220e1a462f084cef7562eefc481ab48a990285
+FORM stage=64 [25, 20, 21, 24, 23] won tick=136 hash=24c3231ead8becd3166d478556d514c8935e17ad00ebf9321db2c694d74d6056
+LIGHT_AB stage=64 form=[17, 23, 29, 22, 15] tick=113 from=2 lit→1 dark→7
+FORM stage=64 [17, 23, 29, 22, 15] won tick=163 hash=2507a5fc12bccea800b62f307fe40b67bb1c644a277bf9935afcfd269deb7aee
+FORM stage=64 [20, 26, 18, 27, 16] won tick=109 hash=eecef4f1a48f67fa0ae6e2fba00b05f08801879a1f74da7a106adbdb7cd4286d
+FORM stage=64 [17, 27, 24, 28, 29] won tick=96 hash=4584314cbcb9f047be00216ddbfb9cbeb6c15ec79bb378b903fa87dc33297b7f
+FORM stage=64 [24, 22, 16, 17, 27] won tick=154 hash=a6782d8fdcf7b5ee2b10b72fdcf921f4a416be53b2118570c88160da13dc1dfe
+FORM stage=64 [22, 27, 24, 15, 21] won tick=102 hash=32a9bc6bcce819b50c5592ebe232bad7d8755e55b66b433c87414ee6b002c1ab
+FORM stage=64 [22, 16, 21, 27, 23] won tick=109 hash=6ca06c65a864bbc8c5fa3450d04a9c4292a7d719925e331a52a357bb01d669ea
+FORM stage=64 [28, 15, 17, 23, 16] won tick=163 hash=4be13a564f4d19e4cc910186bb6f56a0da5d077c069e224d046ba32ffee6816e
+FORM stage=64 [15, 22, 28, 16, 20] won tick=122 hash=121066fad3a46ff4651ca9973a28aefdd16655d7f863f8a934aca255d39ba140
+FORM stage=64 [24, 20, 18, 22, 28] won tick=154 hash=5303676193e7624b9324c2201c814ab7e242cc919b2d685f83be8d97cb3aae86
+FORM stage=64 [20, 21, 19, 28, 26] won tick=109 hash=dafb5b6d6b0a84d874ef731c74b56b876e17dc0b7f9305cbaadb72aa858e5af1
+FORM stage=64 [20, 15, 26, 19, 25] won tick=100 hash=7412a3d0ba53b8494028163bbedf4f3483845800dc6c5281be522e1b86c220de
+FORM stage=64 [22, 26, 29, 17, 20] won tick=131 hash=69cf8a93846287c3781cb91a1fb6cf409b2d697791ba6d1abc65e39632f05f51
+LIGHT_AB stage=64 form=[28, 23, 19, 15, 27] tick=20 from=1 lit→0 dark→6
+FORM stage=64 [28, 23, 19, 15, 27] won tick=127 hash=7c39bf53bdfd1f44633b4dfdb6aadb5eb16ab51d7d30f000a4d36af3b19b4d8c
+FORM stage=64 [18, 26, 28, 19, 22] won tick=131 hash=3d60ffc2cf6173bc474759b3861eef60191bde397d6873ebe5c057ca8664cfa2
+FORM stage=64 [22, 19, 24, 20, 28] won tick=124 hash=edc0fc80d8926ea5d7bc454ac1fe63a848b655f188e148d59ef9b69af14a5079
+FORM stage=64 [24, 25, 29, 17, 26] lost tick=138 hash=eedff61a9b497c782909db93ee6bad0be1a2b0f038d93264e86c32ea1e80dbee
+FORM stage=64 [18, 15, 28, 26, 27] won tick=120 hash=2ef4b7b60b5b37ba4651bfc49b49c84c8ef9a4e856f9472e87dc7efba2109cf5
+FORM stage=64 [28, 29, 25, 26, 15] won tick=124 hash=b3df9793137a784eebd36418a164022c66df95a56cc7c24dcf20b56dc6b9cfc0
+LIGHT_AB stage=64 form=[19, 22, 29, 16, 15] tick=89 from=2 lit→1 dark→7
+FORM stage=64 [19, 22, 29, 16, 15] lost tick=148 hash=3a515b81d3fb735f5850d6019bf5b8c482a6242c9ef52589d3e67cc338e2cb3d
+FORM stage=64 [20, 17, 27, 25, 22] won tick=100 hash=a0dbcf73a1aa9d866b86635848773d80433236be04d13605524ed03b928b73b1
+ZU TERRAIN stage=64 checks=22446 fails=0 moved=544 lamp=25 crab=60 chosen-right=65 AB divergences=4 outcomes={ "won": 24, "lost": 2 }

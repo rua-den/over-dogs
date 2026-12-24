@@ -151,7 +151,9 @@ func _show_chapter() -> void:
 
 
 func _boss(n: int) -> bool:
-	return GameData.stage(n).get("boss", n % 5 == 0) == true
+	# Legacy Xóm nhỏ used a five-stage visual rhythm. Expansion bosses are
+	# explicitly authored; never promote an ordinary fifth stage by its number.
+	return GameData.stage(n).get("boss", n <= Player.CORE_STAGE_COUNT and n % 5 == 0) == true
 
 
 ## Quái đầu đàn của màn trùm (con đầu danh sách).

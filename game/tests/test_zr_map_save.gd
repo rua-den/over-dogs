@@ -153,7 +153,9 @@ func test_authored_route() -> void:
 		await frames()
 		var map: Control = app.screen
 		var t := tab(map, 7)
-		var suffix := "%d/%d cleared" % [0, GameData.stage_count() - 60]
+		var chapter_count: int = GameData.data().campaign.stages.filter(
+			func(stage: Dictionary) -> bool: return int(stage.chapter) == 7).size()
+		var suffix := "%d/%d cleared" % [0, chapter_count]
 		ck(t != null and not t.disabled and t.text == "Floodplain" and t.size.y >= 44
 			and map.selected == 61 and "Temporary art" in map.route_status.text and suffix in map.route_status.text,
 			"%s unlocked chapter7, real map, bounded authored count" % dims)

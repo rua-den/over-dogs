@@ -8,13 +8,18 @@
 - Đọc/ghi tiếp save v4; thắng 61 mới nâng v5, giữ backup v4. Không mở lại save v5 bằng build cũ chỉ biết 60 màn; build 61 cũng từ chối save đã đi qua 63 thay vì cắt tiến độ. [Biên bản mở khóa, kiểm độc lập và log](qa/post60/stage61/README.md), [thử từ save kiếm thật](qa/post60/earned/README.md), [luật và log 62–63](qa/post60/zr/README.md).
 - Chủ dự án đã cho không chặn việc code vì Cổng A; vẫn chưa có kết quả người thật, thiết bị hoặc quyền phát hành. Không phải hoàn tất roadmap vũ trụ.
 
+## Mẫu Đô thị · Z-U
+
+- Chương 8 mở sau thắng 63; màn 64 Chợ sớm là gói dạy luật đèn: Bướm Đèn tấn công trước, nếu phải tiến thì ưu tiên bước hợp lệ sáng trên đường cùng độ dài; Cua Sắt cùng vật cản tạo lối hẹp còn sườn bên phải. Tranh/nền mượn từ tài nguyên cũ, không có art mới.
+- Kiểm replay, save v5 cũ, bản trước chỉ biết 63 từ chối tiến trình thắng64, thưởng lần đầu 1.380 cơm/10 đá và replay414/3. Sửa UI quà ngày hiển thị đúng trần60 đã có (logic không đổi). [Biên bản](qa/post60/zu/README.md), [tuyến kiếm thật](qa/post60/zu/earned/README.md), [kế hoạch 64–66](qa/post60/zu/PLAN.md).
+
 ## Đã có
 
-- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 63 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
+- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 64 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu v5 cho tiến trình thắng 61, đọc v1/v2/v3/v4, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 59 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
+- 61 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 
@@ -55,4 +60,4 @@
 2. Đo lại độ mượt khi màn hình mở khóa.
 3. Tìm loại tài khoản và ngày tạo tranh để điền sổ quyền.
 4. Chạy Cổng A với 10–15 người theo phiếu.
-5. Mẫu Đồng nước 61–63 là gói chức năng của vùng sau 60. Đánh giá pilot Z-U (đô thị, Bướm Đèn/Cua Sắt/Nhện Cáp) tiếp theo theo một mẫu có luật riêng; không tự tuyên bố các vùng quốc gia/thế giới/vũ trụ đã chơi được. Tách việc cân nhịp 25 ngày và đánh giá người chơi thật khỏi mở rộng kỹ thuật.
+5. Mẫu Đồng nước 61–63 là gói chức năng của vùng sau 60. Mở Ga trên cao (65) và Trạm bơm (66/Nhện Cáp) chỉ sau biên bản đầy đủ của từng mẫu; không tự tuyên bố các vùng quốc gia/thế giới/vũ trụ đã chơi được. Tách việc cân nhịp 25 ngày và đánh giá người chơi thật khỏi mở rộng kỹ thuật.
