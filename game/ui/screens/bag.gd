@@ -71,10 +71,7 @@ func build() -> void:
 
 ## Bản xem trước cố định giữa tiêu đề và phần chọn món: không nhận chạm, không chặn cuộn.
 func _build_worn_preview() -> void:
-	var scroll := body.get_parent() as ScrollContainer
-	var column := scroll.get_parent() as VBoxContainer
-	var head := row(column, 10)
-	column.move_child(head, scroll.get_index())
+	var head := pinned_row(10)
 	var art: String = GameData.dog(dog_id).art
 	var gear: Dictionary = player.state.dogs[dog_id].gear
 	var view := DogView.make(art, 74, gear, "right")

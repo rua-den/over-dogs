@@ -73,17 +73,17 @@ function detail(s){
   const out=[...new Map(links.filter(l=>l.from===s.id).map(l=>[l.to,l])).values()], inn=[...new Set(links.filter(l=>l.to===s.id).map(l=>l.from))];
   const item=(id,lab)=>`<li><button class="go" data-go="${id}"><span>${byId.get(id).name}</span><small>${lab||id}</small></button></li>`;
   return `<h1>${s.name}</h1><div class="stl"><i class="st ${s.status}"></i>${s.id} · ${STATUS[s.status]}</div><p>${s.why}</p>
-  <h2>Còn thiếu</h2>${s.gaps.length?`<ul>${s.gaps.map((g,i)=>`<li class="gp"><i>${i+1}</i><div><b>${g[2]==='Loop'?'Core loop':'Tranh'}: ${g[3]}</b>${g[4]}</div></li>`).join('')}</ul>`:'<p>Đủ để dựng với tranh và luật đang có.</p>'}
+  ${s.id==='D2'?'<p><button type="button" data-audit-issue="UX-002">Audit Godot · UX-002</button></p>':''}${['D5','D6','P4'].includes(s.id)?'<p><button type="button" data-audit-issue="UX-001">Audit Godot · UX-001 / ART-001</button></p>':''}<h2>Còn thiếu</h2>${s.gaps.length?`<ul>${s.gaps.map((g,i)=>`<li class="gp"><i>${i+1}</i><div><b>${g[2]==='Loop'?'Core loop':'Tranh'}: ${g[3]}</b>${g[4]}</div></li>`).join('')}</ul>`:'<p>Đủ để dựng với tranh và luật đang có.</p>'}
   <h2>Đi tới</h2><ul>${out.map(l=>item(l.to,l.label)).join('')||'<li>Không có</li>'}</ul><h2>Đến từ</h2><ul>${inn.map(i=>item(i)).join('')||'<li>Mở game lần đầu</li>'}</ul>`;
 }
-function select(id,fly){
+function select(id,fly,updateHash=true){
   sel=id?byId.get(id):null;
   document.querySelectorAll('.frame').forEach(f=>f.classList.toggle('sel',f.dataset.id===id));
   layers.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));
   const touched=sel&&sel.status;world.classList.toggle('hassel',!!touched);
   edges.querySelectorAll('.edge,.dot').forEach(e=>e.classList.toggle('on',!!touched&&(e.dataset.f===id||e.dataset.t===id)));
   inspect.innerHTML=sel?detail(sel):overview();inspect.scrollTop=0;
-  history.replaceState(null,'',id?'#'+id:location.pathname+location.search);
+  if(updateHash)history.replaceState(null,'',id?'#'+id:location.pathname+location.search);
   if(fly&&sel)fit(sel,true);
 }
 
@@ -132,12 +132,13 @@ function closePlayer(){player.hidden=true;select(trail[trail.length-1],true);$('
 $('play').onclick=openPlayer;$('pClose').onclick=closePlayer;$('pBack').onclick=()=>{if(trail.length>1){trail.pop();show(trail[trail.length-1]);}};
 $('pHost').onclick=e=>{const h=e.target.closest('[data-to]');if(h){let to=h.dataset.to;if(to==='C5'){const m=[...trail].reverse().find(i=>['C2','A2','E1','E2','P3'].includes(i));to=m==='E1'?'E3':m==='E2'?'E4':to;}else if(to==='C2'&&h.hasAttribute('data-quiet')){const m=[...trail].reverse().find(i=>['C2','E1','E2','P3'].includes(i));if(m)to=m;}trail.push(to);show(to);}};
 addEventListener('keydown',e=>{
+  if(document.getElementById('nativeAudit')?.open)return;
   if(!player.hidden){if(e.key==='Escape')closePlayer();return;}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='0')fit(null,true);else if(e.key==='+'||e.key==='=')mid(1.3);else if(e.key==='-')mid(1/1.3);else if(e.key==='Escape')select(null);
   else if(document.activeElement===canvas&&e.key.startsWith('Arrow')){const d={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];tx+=d[0];ty+=d[1];paint();}
 });
 addEventListener('resize',()=>{if(!player.hidden)scalePlayer();else if(sel)fit(sel);else fit();});
-const start=location.hash.slice(1);select(byId.has(start)?start:null);sel?fit(sel):fit();
+const start=location.hash.slice(1);select(byId.has(start)?start:null,false,!document.getElementById(start)?.matches('#nativeAudit details'));sel?fit(sel):fit();
 window.__map={links,screens:S};
 })();

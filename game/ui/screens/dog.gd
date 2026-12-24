@@ -24,16 +24,25 @@ func build() -> void:
 	var dog: Dictionary = player.state.dogs[dog_id]
 	frame("%s · %s" % [player.dog_name(dog_id), data.breed])
 
-	var top := card(body)
-	var head := row(top)
+	var head := pinned_row(10)
 	view = _big_view(data.art, dog)
 	head.add_child(view)
 	var about := VBoxContainer.new()
 	about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	about.alignment = BoxContainer.ALIGNMENT_CENTER
 	head.add_child(about)
-	var skill: Array = Texts.SKILLS[data.skill.kind]
 	about.add_child(wrapped("%s · tầm %d" % [Texts.ROLES[data.role], data.range], 15, UiTheme.GOLD, true))
-	about.add_child(wrapped("%s: %s" % [skill[0], skill[1]], 14))
+	var count: int = dog.gear.size()
+	var fitted: int = view.layer_count() if view is DogView else 0
+	var text := "Chưa mặc đồ" if count == 0 else "Đang mặc %d món" % count
+	if fitted < count:
+		text += " · %d món chưa có hình" % (count - fitted)
+	var status := wrapped(text, 13, UiTheme.MUTED)
+	status.name = "ProfileGearStatus"
+	about.add_child(status)
+	var skill: Array = Texts.SKILLS[data.skill.kind]
+	var skill_box := card(body)
+	skill_box.add_child(wrapped("%s: %s" % [skill[0], skill[1]], 14))
 
 	_build_level(dog)
 	if app.unlocked("stars"):
@@ -50,11 +59,11 @@ func build() -> void:
 		primary("Thiếu %s cơm" % Player.group(cost - player.state.rice), func() -> void: pass).disabled = true
 
 
-## Cún có lớp đồ khớp thì hiện dáng đứng đang mặc; còn lại hiện chân dung.
+## Không mượn lớp đồ của cún khác. Dáng đứng thật khi mặc, chân dung riêng khi để trống.
 func _big_view(art: String, dog: Dictionary) -> Control:
-	if DogView.has_gear_art(art) and not dog.gear.is_empty():
-		return DogView.make(art, 150, dog.gear, "right")
-	return portrait(art, 150)
+	if not dog.gear.is_empty():
+		return DogView.make(art, 96, dog.gear, "right")
+	return portrait(art, 96)
 
 
 func _build_level(dog: Dictionary) -> void:
@@ -66,13 +75,28 @@ func _build_level(dog: Dictionary) -> void:
 	var next := Progression.stats(dog_id, after, slots, player.state.team)
 	box.add_child(wrapped("Cấp %d" % dog.level, 17, UiTheme.INK, true))
 	var power := Fx.points(now.power_m)
-	box.add_child(wrapped("Máu %s%s    Lực %s%s" % [Player.group(now.hp), _gain(next.hp - now.hp), Player.group(power),
-			_gain(Fx.points(next.power_m) - power)], 15))
-	box.add_child(wrapped("Tốc %d    (mỗi cấp thêm máu và lực)" % now.speed, 14, UiTheme.MUTED))
+	_stat(box, "hp", "Máu", Player.group(now.hp) + _gain(next.hp - now.hp))
+	_stat(box, "power", "Lực", Player.group(power) + _gain(Fx.points(next.power_m) - power))
+	_stat(box, "speed", "Tốc", str(now.speed))
+	box.add_child(wrapped("Mỗi cấp thêm máu và lực.", 13, UiTheme.MUTED))
 	var reach := player.max_affordable_level(dog_id)
 	if reach > int(dog.level) + 1:
 		max_button = button("Nâng tối đa: lên cấp %d" % reach, _level_up.bind(reach))
 		box.add_child(max_button)
+
+
+## SVG gốc theo lưới 24px, có nhãn chữ để không lệ thuộc màu/hình.
+func _stat(box: Control, id: String, label: String, value: String) -> void:
+	var line := row(box, 8)
+	var icon := TextureRect.new()
+	icon.name = "Stat_" + id
+	icon.texture = load("res://ui/icons/stats/%s.svg" % id)
+	icon.custom_minimum_size = Vector2(24, 24)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(icon)
+	line.add_child(wrapped("%s  %s" % [label, value], 15))
 
 
 func _gain(value: int) -> String:

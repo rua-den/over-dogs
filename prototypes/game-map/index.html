@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../p0a5-04/ui/type.css">
 <link rel="stylesheet" href="screens.css">
 <link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="audit.css">
 </head>
 <body>
 <header class="bar">
@@ -22,6 +23,7 @@
     <button class="tool num" id="zFit" title="Xem toàn bộ (phím 0)">100%</button>
     <button class="tool" id="zIn" aria-label="Phóng to">+</button>
   </div>
+  <button class="tool" id="openAudit" aria-haspopup="dialog" aria-controls="nativeAudit">Audit Godot</button>
   <button class="tool play" id="play">▶ Bấm thử</button>
 </header>
 <main class="app">
@@ -39,11 +41,36 @@
   <div class="pbar"><button class="tool" id="pBack">← Lùi</button><span id="pName"></span><button class="tool" id="pClose">Đóng</button></div>
   <div class="pstage"><div id="pHost"></div></div>
 </div>
+<dialog id="nativeAudit" aria-labelledby="auditTitle">
+  <header><div><small>OVER DOGS / KIỂM TRA NỘI BỘ</small><h2 id="auditTitle">Soát bản Godot</h2></div><form method="dialog"><button class="tool">Đóng</button></form></header>
+  <div class="audit-content">
+    <p>Bản đồ 52 khung là <b>thiết kế</b>, không phải ảnh trong game. Bảng này tách kết quả đọc file, kiểm thử Godot và duyệt hình bằng mắt. <a href="../../docs/qa/godot-ui-audit/html-browser.log.txt">Log thử bảng HTML</a> · <a href="../../docs/qa/godot-ui-audit/regression-profile.log.txt">22 bài Godot</a>.</p>
+    <nav aria-label="Mục kiểm tra"><a href="#auditIssues">Lỗi</a><a href="#auditRoster">Cún × món</a><a href="#auditScreens">Màn / trạng thái</a><a href="#auditCompare">Ảnh trước / sau</a></nav>
+    <section id="auditIssues"><h3>Lỗi và bằng chứng</h3>
+      <details id="UX-001"><summary>UX-001 · Nặng · Túi đồ không hiện cún đang mặc</summary>
+        <p><b>Trước:</b> chỉ thấy chân dung trong thanh cuộn. <b>Sau:</b> xem cún đang mặc ngay trên danh sách; ô nào chưa có tranh theo cún ghi rõ, không mượn hình của cún khác.</p>
+        <p><b>Verdict:</b> PASS hành vi trên Godot Linux headless ở 320×568, 360×640, 412×915. Duyệt PNG thực tế: <b>chưa có</b>.</p>
+        <p><a href="../../docs/qa/godot-ui-audit/ux001-before.log.txt">Trước: 3 lỗi</a> · <a href="../../docs/qa/godot-ui-audit/ux001-after.log.txt">Sau: 585 kiểm tra</a> · <a href="../../game/tests/test_ui_wardrobe.gd">Mã kiểm thử</a> · <button type="button" data-audit-frame="D5">Xem khung D5</button></p></details>
+      <details id="UX-002"><summary>UX-002 · Nặng · Mất hình cún khi cuộn hồ sơ</summary><p><b>Trước:</b> phải cuộn ngược để nhớ đang chỉnh cún nào; chỉ số chỉ có chữ. <b>Sau:</b> giữ đúng cún ở trên khi nâng cấp, xem sao và chọn món. Máu, Lực, Tốc có biểu tượng riêng kèm nhãn chữ. Nếu chưa có lớp trên thân, báo số món còn thiếu.</p><p><b>Verdict:</b> native headless: 12 cún × 3 cỡ, 252 kiểm tra. Duyệt PNG: chưa có. <a href="../../docs/qa/godot-ui-audit/ux002-before.log.txt">Trước</a> · <a href="../../docs/qa/godot-ui-audit/ux002-after.log.txt">Sau</a> · <a href="../../game/tests/test_ui_profile.gd">Kiểm thử</a></p></details>
+      <details id="ART-001"><summary>ART-001 · Nặng · Thiếu lớp mặc theo cún</summary><p id="artOpen"></p><p>Icon trong túi không thay cho lớp áo trên người. Ma trận bên dưới chỉ kiểm file Idle. Run, clipping và duyệt đẹp còn riêng, chưa PASS.</p></details>
+    </section>
+    <section id="auditRoster"><h3>Đối chiếu cún × trang bị</h3><p id="auditCount"></p>
+      <label for="auditDog">Chọn cún Godot</label> <select id="auditDog"></select>
+      <div id="auditDogHeading"></div><table><caption>Chọn tài nguyên để mở PNG/SVG gốc, không phải ảnh chụp Godot.</caption><thead><tr><th>Món</th><th>Trong túi</th><th>Lớp mặc Idle</th></tr></thead><tbody id="auditRows"></tbody></table>
+    </section>
+    <section id="auditScreens"><h3>Màn và trạng thái</h3><p>Mở mã kiểm thử để xem phạm vi. Các hàng dưới đây không tự chuyển sang <b>duyệt hình</b> khi test headless chạy xanh.</p><ul id="auditStates"></ul>
+      <p><a href="../../game/tests/test_ui_journey.gd">Luồng + bố cục</a> · <a href="../../game/tests/tools/home_shots.gd">Công cụ chụp ngoài trận</a> · <a href="../../game/tests/tools/ui_shots.gd">Công cụ chụp trận</a></p></section>
+    <section id="auditCompare"><h3>Ảnh Godot thật / đối chiếu</h3><p>Chưa nhập ảnh chuẩn. Chọn hai PNG cùng màn, cùng chó, cùng cỡ từ hai bản Godot. Ảnh chỉ nằm trong cửa sổ này, không tải lên máy chủ.</p><div class="audit-pair"><label>Trước <input type="file" accept="image/png" data-photo="auditBefore"><img id="auditBefore" hidden alt="Ảnh Godot trước khi sửa"></label><label>Sau <input type="file" accept="image/png" data-photo="auditAfter"><img id="auditAfter" hidden alt="Ảnh Godot sau khi sửa"></label></div>
+      <p><a href="../../docs/qa/godot-ui-audit/README.md">Cách chụp cùng cảnh trên PC</a> · <a href="../../docs/visual/overdogs-visual-lock-v002.html">Bảng mỹ thuật</a> · <a href="../p0a5-04/art/generated-dogs/review.html">Mẫu đồ mặc</a> · <a href="../p0a5-04/art/roster-v003/gallery.html">Roster HTML</a> · <span id="artRun8"></span></p></section>
+  </div>
+</dialog>
 <script src="screens.js"></script>
 <script src="screens-later.js"></script>
 <script src="screens-unique.js"></script>
 <script src="boards.js"></script>
 <script src="boards-build.js"></script>
 <script src="board.js"></script>
+<script src="audit-inventory.js"></script>
+<script src="audit.js"></script>
 </body>
 </html>

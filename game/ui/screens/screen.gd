@@ -89,6 +89,15 @@ func frame(title: String, scroll: bool = true, with_back: bool = true) -> void:
 		bar.add_child(back_button)
 
 
+## Hàng cố định giữa tiêu đề và phần cuộn; dùng với frame(..., true).
+func pinned_row(gap: int = 8) -> HBoxContainer:
+	var scroll := body.get_parent() as ScrollContainer
+	var column := scroll.get_parent() as VBoxContainer
+	var head := row(column, gap)
+	column.move_child(head, scroll.get_index())
+	return head
+
+
 func toast_slot(parent: Control) -> void:
 	toast_label = wrapped("", 14, UiTheme.GOLD_INK, true, true)
 	toast_label.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.GOLD))

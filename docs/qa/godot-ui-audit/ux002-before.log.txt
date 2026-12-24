@@ -1,0 +1,222 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAIL (320, 568) vang: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (320, 568) muc: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (320, 568) tuyet: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (320, 568) milo: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (320, 568) lap: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (320, 568) xoay: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (320, 568) bap: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (320, 568) dau: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (320, 568) xu: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (320, 568) may: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (320, 568) bao: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (320, 568) bong: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+PROFILE (320, 568): checked 12 dogs
+FAIL (360, 640) vang: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (360, 640) muc: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (360, 640) tuyet: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (360, 640) milo: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (360, 640) lap: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (360, 640) xoay: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (360, 640) bap: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (360, 640) dau: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (360, 640) xu: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (360, 640) may: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (360, 640) bao: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (360, 640) bong: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+PROFILE (360, 640): checked 12 dogs
+FAIL (412, 915) vang: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (412, 915) muc: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (412, 915) tuyet: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (412, 915) milo: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (412, 915) lap: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (412, 915) xoay: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (412, 915) bap: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (412, 915) dau: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (412, 915) xu: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (412, 915) may: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (412, 915) bao: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+FAIL (412, 915) bong: profile portrait stays pinned
+FAIL visible worn item coverage
+FAIL runtime stat icon hp
+FAIL runtime stat icon power
+FAIL runtime stat icon speed
+FAIL details remain accessible
+PROFILE (412, 915): checked 12 dogs
+FAIL profile: 252 checks; 216 failures
