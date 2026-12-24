@@ -8,7 +8,7 @@ Dừng ở **trước Cổng A**: bản 20 màn trên PC đã sẵn sàng cho ng
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu có phiên bản, bản dự phòng, chống hai cửa sổ ghi đè. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 29 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. Không phải kết quả chơi thử người thật.
+- 31 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 

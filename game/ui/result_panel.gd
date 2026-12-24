@@ -58,7 +58,10 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 		var stat: Dictionary = shown.stats[i]
 		var unit := sim.units[int(stat.unit)]
 		var who := UiTheme.label(unit.name + (" (gục)" if unit.hp <= 0 else ""), 13, UiTheme.GOLD, true)
+		# Tên do chủ đàn đặt có thể dài 12 ký tự, cộng nhãn "gục".
+		# Giữ đúng tên, xuống dòng trong cột; không làm cả hộp kết quả rộng hơn màn.
 		who.custom_minimum_size = Vector2(104, 0)
+		who.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var what := UiTheme.label(Report.contribution(stat, String(squad[i].set4)), 12)
 		what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		what.size_flags_horizontal = Control.SIZE_EXPAND_FILL

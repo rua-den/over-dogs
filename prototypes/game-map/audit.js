@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id), dlg=$('nativeAudit'), data=NATIVE_AUDIT
 const create=(tag,txt)=>{const n=document.createElement(tag); if(txt!==undefined)n.textContent=txt; return n;};
 const link=(txt,path)=>{const a=create('a',txt);a.href=path;return a;};
 const add=(id,txt)=>$(id).append(document.createTextNode(txt));
-const issues=['UX-001','UX-002','UX-003','UX-004','UX-BATTLE-018','ART-001'];
+const issues=['UX-001','UX-002','UX-003','UX-004','UX-005','UX-BATTLE-018','ART-001'];
 function openIssue(id){if(!issues.includes(id))return; if(!dlg.open)dlg.showModal();const issue=$(id);issue.open=true;issue.scrollIntoView({block:'start'});}
 $('inspect').addEventListener('click',e=>{const b=e.target.closest('[data-audit-issue]');if(b)openIssue(b.dataset.auditIssue);});
 $('openAudit').addEventListener('click',()=>dlg.showModal());

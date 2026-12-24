@@ -34,7 +34,7 @@ const path=require('node:path'),{mkdirSync}=require('node:fs'),{pathToFileURL}=r
    await page.goto('about:blank');await page.goto(file+'#UX-002');
    assert(await dlg.evaluate(n=>n.open));assert(await page.locator('#UX-002').evaluate(n=>n.open));
    await page.keyboard.press('Escape');
-   for(const id of ['ART-001','UX-003','UX-004','UX-BATTLE-018']){
+   for(const id of ['ART-001','UX-003','UX-004','UX-005','UX-BATTLE-018']){
     await page.goto('about:blank');await page.goto(file+'#'+id);
     assert(await dlg.evaluate(n=>n.open));assert(await page.locator('#'+id).evaluate(n=>n.open));
     await page.keyboard.press('Escape');
