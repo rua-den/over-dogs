@@ -107,7 +107,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	head.add_child(_count_label)
 
 	_hold_box = VBoxContainer.new()
-	_hold_box.visible = stage.goal == "hold"
+	_hold_box.visible = stage.goal == "hold" or _tower_deadline()
 	_hold_box.add_theme_constant_override("separation", 0)
 	add_child(_hold_box)
 	_clock_label = UiTheme.label("", 13, UiTheme.GOLD, true)
@@ -118,6 +118,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	_ally_label = UiTheme.label("", 15, UiTheme.ALLY, true)
 	_foe_label = UiTheme.label("", 15, UiTheme.FOE, true)
 	_foe_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	clocks.visible = stage.goal == "hold"
 	for line: Label in [_ally_label, _foe_label]:
 		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		clocks.add_child(line)
@@ -239,6 +240,10 @@ func _refresh_setup() -> void:
 		_text_label.text = "Giữ 2/3 cọc đủ 20 giây để thắng, tối đa 90 giây. Chạm cún hoặc quái để xem."
 	else:
 		_text_label.text = "Chạm cún hoặc quái để xem. Chạm cún rồi chạm ô để đổi chỗ."
+
+	# Luật của các mode riêng có trong dữ liệu, không đánh đổi hướng dẫn chiến dịch.
+	if _selected < 0 and stage.get("mode", "") in ["tower", "weekly"]:
+		_text_label.text = str(stage.get("tip", _text_label.text))
 
 
 ## Thẻ nhỏ: vai, tập tính một dòng. Cún thì thẻ ở trên, quái thì thẻ ở dưới.
@@ -462,12 +467,19 @@ func _alive(foe: bool) -> int:
 	return count
 
 
+func _tower_deadline() -> bool:
+	return stage.get("mode") == "tower" and stage.get("rule") == "dusk"
+
+
 func _update_status() -> void:
 	_count_label.text = "Cún %d · Quái %d" % [_alive(false), _alive(true)]
 	if stage.goal == "hold":
 		_clock_label.text = "Trận %s / 90 giây · giữ 2/3 cọc" % UiTheme.seconds(sim.tick * DogBattle.TICK_MS)
 		_ally_label.text = "● Đàn %s / 20s" % UiTheme.seconds(sim.hold_ms[0])
 		_foe_label.text = "Quái %s / 20s ▼" % UiTheme.seconds(sim.hold_ms[1])
+	elif _tower_deadline():
+		var remaining := maxi(0, int(stage.max_ticks) - sim.tick) * DogBattle.TICK_MS
+		_clock_label.text = "Đèn tắt sau %s giây" % UiTheme.seconds(remaining)
 
 
 func _show_result() -> void:

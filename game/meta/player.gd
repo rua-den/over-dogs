@@ -3,6 +3,7 @@ extends RefCounted
 ## Chỗ duy nhất đổi tài nguyên. Làm việc trực tiếp trên state.player của bản lưu.
 ## Mỗi hành động trả {ok, reason}; thất bại thì không đổi gì.
 
+const Challenges := preload("res://meta/challenges.gd")
 const TEAM_SIZE := 5
 const CAP := 1_000_000_000
 const DAY_HISTORY := 60
@@ -62,6 +63,10 @@ static func default_state() -> Dictionary:
 		"slots": {"collar": 1, "vest": 1, "band": 1, "paws": 1},
 		"bag": {},
 		"claimed": 0,
+		"tower_cleared": 0,
+		"coins": 0,
+		"treats": 0,
+		"weekly_last_paid": -1,
 		"day": "",
 		"days": [],
 		"name": "",
@@ -85,6 +90,16 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 	for key: String in ["rice", "stone"]:
 		out[key] = _int(raw.get(key), 0, CAP, 0)
 	out.claimed = _int(raw.get("claimed"), 0, GameData.stage_count(), 0)
+	# Tháp không thể mở trước màn 20; tiền và bánh không dùng làm phần thưởng chiến dịch.
+	if out.claimed >= Challenges.TOWER_GATE:
+		out.tower_cleared = _int(raw.get("tower_cleared"), 0, Challenges.FLOORS, 0)
+		out.coins = _int(raw.get("coins"), 0, CAP, 0)
+		out.treats = _int(raw.get("treats"), 0, CAP, 0)
+	# Dành chỗ cho mốc trùm tuần trong v3, kể cả khi màn đó chưa có đường vào.
+	var week: Variant = raw.get("weekly_last_paid")
+	if out.claimed >= Challenges.WEEKLY_GATE and (week is int or week is float) \
+			and is_finite(week) and float(week) == floorf(float(week)) and week >= -1 and week <= CAP:
+		out.weekly_last_paid = int(week)
 	var shards := _dict(raw.get("shards"))
 	var dogs := _dict(raw.get("dogs"))
 	for id: String in GameData.DOG_IDS:
@@ -383,6 +398,39 @@ func squad_for_stage(n: int) -> Array[Dictionary]:
 		_apply_meal(unit)
 		squad.append(unit)
 	return squad
+
+
+## Tháp dùng đội sở hữu và sức mạnh hiện tại, không mượn cún theo chiến dịch,
+## không kích hoạt hoặc tiêu hao món ăn dành cho tuyến chính.
+func tower_squad() -> Array[Dictionary]:
+	var team: Array = state.team.duplicate()
+	var squad: Array[Dictionary] = []
+	for id: String in team:
+		var unit := Progression.build_unit(id, state.dogs[id], state.slots, team)
+		unit.name = dog_name(id)
+		squad.append(unit)
+	return squad
+
+
+## Chỉ nhận biên nhận từ trận Tháp thật, dùng mốc hiện tại nên không cộng trùng.
+func claim_tower(battle: DogBattle) -> Dictionary:
+	var receipt := Challenges.tower_receipt(state.claimed, state.tower_cleared, battle)
+	if not receipt.ok or not receipt.first_clear:
+		return receipt
+	state.tower_cleared = receipt.cleared
+	for key: String in ["coins", "treats"]:
+		var previous: int = state[key]
+		_add(key, int(receipt[key]))
+		receipt[key] = int(state[key]) - previous
+	var id: String = receipt.dog
+	if id != "" and not state.dogs.has(id):
+		state.dogs[id] = _new_dog(_join_level())
+		if state.team.size() < TEAM_SIZE:
+			state.team.append(id)
+	else:
+		receipt.dog = ""
+	acted.emit("tower_reward", {"floor": state.tower_cleared, "coins": receipt.coins, "treats": receipt.treats, "dog": receipt.dog})
+	return receipt
 
 
 ## Cún mới vào ngang cấp con thứ năm (chưa đủ năm thì ngang con thấp nhất).

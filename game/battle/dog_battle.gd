@@ -79,6 +79,9 @@ var _foe_alive := 0
 var _hot_mask: int = 0
 var _scale_foes: int = 1000
 var _called_pack := false
+## Only weekly side-mode settlements need the exact initial stats, before meals
+## or starting gauge are spent. No dependency on rewards here.
+var _challenge_start_squad: Array[Dictionary] = []
 var _hold := false
 var _max_ticks := MAX_TICKS
 ## Ô -> mã con đang đứng, -1 khi trống.
@@ -273,10 +276,16 @@ static func _build_tables() -> void:
 	_dist = dist
 
 
+func started_with_squad(expected: Array[Dictionary]) -> bool:
+	return not _challenge_start_squad.is_empty() and _challenge_start_squad == expected
+
+
 func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> void:
 	stage = stage_data
 	for cell: int in stage_data.get("hot_cells", []):
 		_hot_mask |= 1 << cell
+	if stage_data.get("mode") == "weekly":
+		_challenge_start_squad = squad.duplicate(true)
 	_hold = stage_data["goal"] == "hold"
 	_max_ticks = int(stage_data.get("max_ticks", MAX_TICKS))
 	_grid.resize(CELLS)

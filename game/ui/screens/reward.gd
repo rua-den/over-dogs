@@ -8,6 +8,7 @@ const STORIES := {
 	"lap": ["Đống đất động đậy. Cái đuôi dài ló ra trước.", "Lạp Xưởng đào nhầm sang sân mình, thấy vui nên không về."],
 	"bao": ["Một cục tròn ngáy giữa sân đình.", "Đánh thức mãi mới dậy. Bánh Bao đi theo mùi cơm."],
 	"may": ["Một tiếng hú dài từ đầu xóm, cả đàn dựng tai.", "Mây nghe đàn đáp lại, thế là tìm tới ở luôn."],
+	"tuyet": ["Một chú cún trắng đang chờ dưới ngọn đèn trên đỉnh tháp.", "Cả đàn tìm được đường về cùng Tuyết."],
 	"dau": ["Một cái mũi đánh hơi dọc bờ đầm.", "Đậu tìm ra lối về, nhưng lối nào cũng dẫn tới đàn mình."],
 }
 

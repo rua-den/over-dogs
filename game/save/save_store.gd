@@ -11,7 +11,9 @@ extends RefCounted
 ## 2: thêm "player" (xem meta/player.gd). Bản 1 đọc được và được chuyển khi đọc:
 ## ngo-tre, san-phoi-giu-co, bo-muong, ben-nuoc, dau-lang ứng với màn 1..5, chỉ tính
 ## đoạn liền từ màn đầu; "cleared" cũ giữ nguyên cho giao diện hiện tại.
-const VERSION := 2
+## 3: thêm mốc Tháp, trùm tuần và ví xu/bánh. Bản 1/2 vẫn đọc được; v2 cũ không được ghi
+## đè bản v3 (nếu không sẽ xóa mất tiến trình Tháp).
+const VERSION := 3
 const MAIN := "save.json"
 const BACKUP := "save.bak.json"
 const TEMP := "save.tmp.json"
@@ -294,6 +296,10 @@ func _read(file_name: String) -> Dictionary:
 	var state: Variant = _parse(body)
 	if not state is Dictionary:
 		return {"kind": Kind.BAD}
+	if version < 3 and state.get("player") is Dictionary:
+		# Các khóa này chưa tồn tại trong định dạng cũ. Không nhập dữ liệu ngoài schema.
+		for key: String in ["tower_cleared", "coins", "treats", "weekly_last_paid"]:
+			state.player.erase(key)
 	var clean := _sanitize(state)
 	if version == 1:
 		Player.new(clean.player).import_legacy(clean.cleared)

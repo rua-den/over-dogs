@@ -1,0 +1,82 @@
+extends "res://ui/screens/screen.gd"
+## Tháp đèn: tuyến riêng, không có màn chiến dịch hay giới hạn số lượt.
+
+const Challenges := preload("res://meta/challenges.gd")
+const RULE_NAMES := {
+	"rush": "Quái chạy nhanh",
+	"stakes": "Giữ cọc đèn",
+	"armor": "Quái có vỏ",
+	"hunt": "Quái săn cún yếu",
+	"dusk": "Đèn tắt sớm",
+	"sweep": "Hai trùm quét hàng",
+}
+
+var selected := 1
+var floor_buttons: Dictionary = {}
+var _detail: VBoxContainer
+var _floor_status: Label
+
+
+func back() -> void:
+	app.go("map")
+
+
+func build() -> void:
+	frame("Tháp đèn", true)
+	var highest: int = int(player.state.tower_cleared)
+	selected = clampi(int(args.get("floor", highest + 1)), 1, mini(Challenges.FLOORS, highest + 1))
+	body.add_child(wrapped("Đã qua %d/%d tầng · Không giới hạn lượt" % [highest, Challenges.FLOORS], 16, UiTheme.INK, true))
+	body.add_child(wrapped("Xu %s · Bánh thưởng %s" % [Player.group(player.state.coins), Player.group(player.state.treats)], 15, UiTheme.GOLD, true))
+	body.add_child(wrapped("Dùng đội đã nuôi. Không dùng bữa ăn chiến dịch, không tốn cơm khi thua. Quà lần đầu mỗi tầng.", 14, UiTheme.MUTED))
+	_detail = card(body, UiTheme.GOLD)
+	_floor_status = wrapped("", 17, UiTheme.INK, true)
+	_detail.add_child(_floor_status)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
+	body.add_child(grid)
+	for n: int in range(1, Challenges.FLOORS + 1):
+		var text := "✓ %d" % n if n <= highest else "Tầng %d" % n
+		var node := button(text, _select.bind(n), 56, 50)
+		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		node.add_theme_font_size_override("font_size", 15)
+		node.disabled = Challenges.tower_stage(player.state.claimed, highest, n).is_empty()
+		grid.add_child(node)
+		floor_buttons[n] = node
+	primary("", func() -> void: app.open_tower(selected))
+	_show_floor()
+
+
+func _select(n: int) -> void:
+	if Challenges.tower_stage(player.state.claimed, player.state.tower_cleared, n).is_empty():
+		return
+	selected = n
+	_show_floor()
+
+
+func _show_floor() -> void:
+	var stage := Challenges.tower_stage(player.state.claimed, player.state.tower_cleared, selected)
+	if stage.is_empty():
+		primary_button.disabled = true
+		return
+	for n: int in floor_buttons:
+		UiTheme.set_gold(floor_buttons[n], n == selected)
+	for node: Node in _detail.get_children():
+		if node != _floor_status:
+			_detail.remove_child(node)
+			node.queue_free()
+	_floor_status.text = "Tầng %d · %s" % [selected, RULE_NAMES.get(stage.rule, stage.rule)]
+	_detail.add_child(wrapped(String(stage.tip), 14, UiTheme.MUTED))
+	var done: bool = selected <= player.state.tower_cleared
+	var reward := "Đã nhận quà tầng này; đánh lại miễn phí."
+	if not done:
+		reward = "Thưởng lần đầu: %d xu" % (4 + selected)
+		if selected % 5 == 0:
+			reward += " + 1 bánh thưởng"
+		if selected == Challenges.FLOORS:
+			reward += " + Tuyết về đàn"
+	# Reuse is identified on screen; no promise of final tower art.
+	_detail.add_child(wrapped("Sân tháp dùng nền tạm.", 13, UiTheme.MUTED))
+	_detail.add_child(wrapped(reward, 14, UiTheme.GOLD, true))
+	primary_button.text = "Đánh lại tầng %d" % selected if done else "Đánh tầng %d" % selected

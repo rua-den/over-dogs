@@ -6,6 +6,7 @@ const BattleScreen := preload("res://ui/battle_screen.gd")
 const BenchScreen := preload("res://ui/bench_screen.gd")
 const LossHint := preload("res://meta/loss_hint.gd")
 const PlayLog := preload("res://meta/play_log.gd")
+const Challenges := preload("res://meta/challenges.gd")
 ## Mỗi khung dành tối đa chừng này cho việc tìm gợi ý.
 const HINT_SLICE := 6000
 const STRIP := 56
@@ -13,6 +14,8 @@ const SCREENS := {
 	"intro": preload("res://ui/screens/intro.gd"),
 	"home": preload("res://ui/screens/home.gd"),
 	"map": preload("res://ui/screens/map.gd"),
+	"tower": preload("res://ui/screens/tower.gd"),
+	"tower_reward": preload("res://ui/screens/tower_reward.gd"),
 	"dogs": preload("res://ui/screens/dogs.gd"),
 	"dog": preload("res://ui/screens/dog.gd"),
 	"bag": preload("res://ui/screens/bag.gd"),
@@ -65,6 +68,7 @@ var _host: Control
 var _toast_left: float = 0.0
 ## Thưởng chờ hiện sau khi rời trận.
 var _pending: Array[Dictionary] = []
+var _tower_pending: Dictionary = {}
 var _music: AudioStreamPlayer
 var _sound: AudioStreamPlayer
 var _track: String = ""
@@ -244,6 +248,8 @@ func unlocked(feature: String) -> bool:
 			return p.claimed >= 4
 		"photo":
 			return p.claimed >= 5
+		"tower":
+			return p.claimed >= Challenges.TOWER_GATE
 		"gear":
 			return not p.bag.is_empty() or p.dogs.values().any(func(d: Dictionary) -> bool: return not d.gear.is_empty())
 		"sets":
@@ -289,6 +295,8 @@ func _clear_screen() -> void:
 
 
 func go(name: String, args: Dictionary = {}) -> void:
+	if name in ["tower", "tower_reward"] and not unlocked("tower"):
+		return
 	_clear_screen()
 	# App có thể vẫn mở qua ngày mới. Cập nhật đàn trước khi dựng sân/bản đồ;
 	# không đợi người chơi mở rương hay đánh lại mới lưu ngày chơi mới.
@@ -319,10 +327,24 @@ func open_bench() -> void:
 func open_stage(n: int) -> void:
 	if n < 1 or n > mini(player.state.claimed + 1, GameData.stage_count()):
 		return
-	var squad := player.squad_for_stage(n)
+	_pending.clear()
+	_tower_pending.clear()
+	_show_battle(Progression.stage_for_battle(n), player.squad_for_stage(n), Progression.foe_pm(n))
+	battle.left.connect(_leave_battle.bind(n))
+	battle.formation_changed.connect(_on_formation)
+	_moves = 0
+	battle.formation_changed.connect(func(_cells: Array[int]) -> void: _moves += 1)
+	battle.fight_started.connect(func() -> void:
+		play_log.event("stage_start", _fight_detail(n))
+		_moves = 0)
+	battle.speed_changed.connect(func(value: int) -> void: state.speed = value)
+	battle.fight_finished.connect(_on_fight_finished.bind(n))
+
+
+## Hai mode dùng cùng bộ dựng trận, mỗi mode có đường thưởng riêng.
+func _show_battle(source_stage: Dictionary, squad: Array[Dictionary], foe_pm: int) -> void:
 	_clear_screen()
 	music("")
-	_pending.clear()
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var names := ["margin_left", "margin_top", "margin_right", "margin_bottom"]
@@ -335,16 +357,42 @@ func open_stage(n: int) -> void:
 	margin.add_child(battle)
 	var formation: Array[int] = []
 	formation.assign(state.formation)
-	battle.build(Progression.stage_for_battle(n), formation, squad, Progression.foe_pm(n), int(state.speed), self)
-	battle.left.connect(_leave_battle.bind(n))
-	battle.formation_changed.connect(_on_formation)
-	_moves = 0
-	battle.formation_changed.connect(func(_cells: Array[int]) -> void: _moves += 1)
-	battle.fight_started.connect(func() -> void:
-		play_log.event("stage_start", _fight_detail(n))
-		_moves = 0)
-	battle.speed_changed.connect(func(value: int) -> void: state.speed = value)
-	battle.fight_finished.connect(_on_fight_finished.bind(n))
+	battle.build(source_stage, formation, squad, foe_pm, int(state.speed), self)
+
+
+func open_tower(floor_n: int) -> void:
+	var source_stage := Challenges.tower_stage(player.state.claimed, player.state.tower_cleared, floor_n)
+	if source_stage.is_empty():
+		return
+	_pending.clear()
+	_tower_pending.clear()
+	_show_battle(source_stage, player.tower_squad(), int(source_stage.foe_pm))
+	battle.left.connect(_leave_tower.bind(floor_n))
+	battle.fight_started.connect(func() -> void: play_log.event("tower_start", {"floor": floor_n}))
+	battle.fight_finished.connect(_on_tower_finished.bind(floor_n))
+	# Không ghi formation/speed, meals, battles hoặc loss hint của chiến dịch.
+
+
+func _on_tower_finished(result: Dictionary, floor_n: int) -> void:
+	play_log.event("tower_win" if result.outcome == "won" else "tower_loss", {"floor": floor_n})
+	if result.outcome != "won":
+		return
+	var receipt := player.claim_tower(battle.sim)
+	if not receipt.ok:
+		show_toast("Không nhận được biên nhận Tháp.")
+		return
+	if receipt.first_clear:
+		_tower_pending = receipt
+		save_now()
+
+
+func _leave_tower(floor_n: int) -> void:
+	if _tower_pending.is_empty():
+		go("tower", {"floor": floor_n})
+	else:
+		var receipt := _tower_pending
+		_tower_pending = {}
+		go("tower_reward", {"floor": floor_n, "receipt": receipt})
 
 
 ## Đội ít hơn 5 con thì chỉ ghi đè các ô đang dùng.
@@ -433,6 +481,7 @@ func new_player() -> void:
 		show_toast("Chưa cất được bản lưu cũ, chưa đổi người chơi.")
 		return
 	_pending.clear()
+	_tower_pending.clear()
 	_losses = 0
 	play_log.event("new_player")
 	_load()

@@ -21,6 +21,7 @@ var dogs_button: Button
 var bag_button: Button
 var team_button: Button
 var map_button: Button
+var tower_button: Button
 var bowl_button: Button
 
 var _yard: Control
@@ -128,7 +129,14 @@ func _build_bottom() -> void:
 			func() -> void: app.open_stage(next))
 	UiTheme.set_gold(primary_button, true)
 	primary_button.add_theme_font_size_override("font_size", 19)
-	_bottom.add_child(primary_button)
+	if app.unlocked("tower"):
+		var actions := row(_bottom, 6)
+		primary_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		actions.add_child(primary_button)
+		tower_button = button("Tháp đèn", func() -> void: app.go("tower"), 92, 56)
+		actions.add_child(tower_button)
+	else:
+		_bottom.add_child(primary_button)
 
 
 ## Mục tiêu dẫn tới nơi làm được nó: đủ cơm thì tới cún, thiếu thì đi đánh.

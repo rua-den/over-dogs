@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+TOWER 1 rush won tick=43 firstcoins=5 on_home_save=30
+TOWER_RUN real baseline=30.0 floors won=1/1 first unbeaten=[] checks=31 fails=0
+PASS TOWER_NATIVE

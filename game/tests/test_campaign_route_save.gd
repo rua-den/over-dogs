@@ -43,6 +43,25 @@ func _old_player() -> Dictionary:
 	return state
 
 
+## Đúng vỏ/checksum và dữ liệu phiên bản 2 trước khi Tháp bổ sung khóa mới.
+func _write_v2(dir: String, state: Dictionary) -> Error:
+	var made := DirAccess.make_dir_recursive_absolute(dir)
+	if made != OK:
+		return made
+	var old := state.duplicate(true)
+	old.version = 2
+	for key: String in ["tower_cleared", "coins", "treats", "weekly_last_paid"]:
+		old.player.erase(key)
+	var body := JSON.stringify(old)
+	var file := FileAccess.open(dir.path_join(SaveStore.MAIN), FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	var ok := file.store_string(JSON.stringify({"version": 2, "revision": 1,
+		"checksum": ("2\n1\n" + body).sha256_text(), "body": body}))
+	file.close()
+	return OK if ok else ERR_CANT_CREATE
+
+
 func _mount(dir: String) -> void:
 	if _app != null:
 		_app.free()
@@ -156,13 +175,13 @@ func _run() -> void:
 	old.campaign.chapters = old.campaign.chapters.slice(0, 2)
 	GameData._data = old
 	var state := _old_player()
-	_check(SaveStore.VERSION == 2, "không tạo version mới chỉ vì thêm màn")
-	_check(SaveStore.new(_dir.path_join("before")).save_state(state) == OK, "ghi v2 đang ở màn 19")
+	_check(SaveStore.VERSION >= 2, "hỗ trợ bản v2 trước khi có Tháp")
+	_check(_write_v2(_dir.path_join("before"), state) == OK, "ghi v2 đang ở màn 19")
 	var player := Player.new(state.player)
 	_check(player.claim_stage(20).ok, "ghi v2 đã qua màn 20")
 	for id: String in player.unseen_stories():
 		player.see("story:" + id)
-	_check(SaveStore.new(_dir.path_join("after")).save_state(state) == OK, "lưu ở mốc cuối bản cũ")
+	_check(_write_v2(_dir.path_join("after"), state) == OK, "lưu ở mốc cuối bản cũ")
 	var expanded := _expanded_data(source)
 	GameData._data = expanded
 	await _test_map_states()

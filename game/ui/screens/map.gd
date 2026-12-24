@@ -18,6 +18,7 @@ var trail_scroll: ScrollContainer
 var head_marker: TextureRect
 var chapter_scroll: ScrollContainer
 var route_status: Label
+var tower_button: Button
 
 var _trail: Control
 var _field: TextureRect
@@ -57,7 +58,13 @@ func build() -> void:
 		tabs.add_child(tab)
 		chapter_buttons.append(tab)
 	route_status = wrapped("", 14, UiTheme.MUTED, true)
-	body.add_child(route_status)
+	if app.unlocked("tower"):
+		var links := row(body, 4)
+		links.add_child(route_status)
+		tower_button = button("Tháp đèn", func() -> void: app.go("tower"), 94, 52)
+		links.add_child(tower_button)
+	else:
+		body.add_child(route_status)
 
 	var window := Control.new()
 	window.size_flags_vertical = Control.SIZE_EXPAND_FILL
