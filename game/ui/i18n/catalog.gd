@@ -34,6 +34,10 @@ const EN := {
 	"Phòng tuyến quỹ đạo": "Orbital defense",
 
 	"Không gian sâu": "Deep space",
+	"Kết thúc chiến dịch": "Campaign complete",
+	"Trái Đất an toàn": "Earth is safe",
+	"Về sân nhà": "Back home",
+	"Lối vào Tổ mẹ đã khép. Trái Đất an toàn. Đàn cún trở về sân nhà, nơi bát cơm còn đợi dưới hiên.": "The entrance to Mother Nest has closed. Earth is safe. The dogs return home, where their rice bowls wait on the porch.",
 	"Vườn bào tử": "Spore garden",
 	"Cổng bụi sao": "Stardust gate",
 	"Tổ mẹ": "Mother nest",

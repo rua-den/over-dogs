@@ -1,7 +1,7 @@
 # 52 khung thiết kế ↔ giao diện Godot thật
 **Baseline:** `902e8d4459525d061f22b6c29ea81cbb021f1992`, Godot 4.8 Linux. Đây là 52 khung từ `prototypes/game-map/{screens,screens-later,screens-unique}.js`, **không phải 52 màn game**. Đếm khớp ID nguồn; cột **native** chỉ có nghĩa luồng/tác vụ tồn tại trong game, không hứa giống hình hoặc mỗi ID là một scene riêng. **Partial** chỉ rõ phần khác/thiếu. **Absent** có khung HTML nhưng không có luồng tương đương trong game trên SHA này. Không xem HTML, bộ lọc preview hay các vùng nội suy là ảnh chụp native.
 
-**Phân loại ở baseline:** 24 native, 12 partial, 16 absent. Cùng đối chiếu `game/ui/main.gd` (registry), `game/ui/screens/`, `game/ui/battle_screen.gd` và các route tests thật. Bài cũ: [ma trận screen từng route](../screen-coverage.md) và [evidence Step 4](../step4/README.md).
+**Phân loại ở baseline:** 23 native, 13 partial, 16 absent. Cùng đối chiếu `game/ui/main.gd` (registry), `game/ui/screens/`, `game/ui/battle_screen.gd` và các route tests thật. Bài cũ: [ma trận screen từng route](../screen-coverage.md) và [evidence Step 4](../step4/README.md).
 
 |ID|Tên trên thiết kế|Native ở SHA trên|Bằng chứng/điều khác với thiết kế|
 |---|---|---|---|
@@ -18,7 +18,7 @@
 |C5|Thắng|native|Result thắng → reward có thưởng thực; epilogue tùy mốc.|
 |C6|Thua|native|Result thua → đội hình/đánh lại, không phát thưởng khi thua.|
 |C7|Cún mới về đàn|native|reward hiện chuyện đón cún và có thể bỏ qua.|
-|C8|Đổi cún|native|team: thay/bỏ/chọn cún và lưu; không lưu được đội thiếu.|
+|C8|Đổi cún|partial|Có đổi/lưu đội từ sân. Không có bảng thay cún ngay trong trận đang xếp rồi quay về nguyên setup như concept.|
 |D1|Đàn cún|native|dogs: chọn chân dung đúng cá thể, kể cả tên dài.|
 |D2|Hồ sơ cún|native|dog: ảnh, chỉ số, đồ đã mặc, ô xem túi theo cún.|
 |D3|Nâng cấp|native|dog: chi cơm lên cấp và hiển thị chỉ số sau; không cần màn con riêng.|
@@ -62,4 +62,7 @@
 
 - [11 bài kiểm native trên baseline](base-routes.log): danh tính 12 cún × 12 món, mặc/cởi, hồ sơ/đàn, result, menu còn lại, locale ảnh/sân, Tháp/Tuần/đổi quà. 64/144 cặp có layer **Idle** khớp chính xác; 80 cặp chưa có. Không dùng số này để kết luận đủ Run/Bite hoặc duyệt mỹ thuật. Test dùng save riêng, có fixture để mở muộn.
 - **D5/D6, lỗi nút Quay lại:** đi từ sân, đổi ô/chọn Milo rồi lùi bị đẩy vào hồ sơ Milo thay vì sân; đi từ hồ sơ Vàng, mặc cho Milo rồi lùi cũng mất hồ sơ gốc. [Trước](wardrobe-origin-before.log): 12 lỗi trên 24 kiểm. [Sau](wardrobe-origin-after.log): cả hai đường qua được ở 320×568, 390×844, 1280×720, VI/EN. Hành động vẫn mặc trên **Milo** khi quay về đúng **Vàng**. Không đổi số liệu, save, tranh hoặc mở tính năng bị khóa.
-- Giới hạn: Godot `headless` xác thực scene, nút, state và bộ xử lý thật, **không render pixels**. Xorg dummy riêng, không TCP: [lỗi mở màn hình](xorg-display.log). Không dùng ảnh rỗng của photo headless. Điện thoại, native Windows, FPS/cảm ứng, nghe âm thanh, playtest người thật/Cổng A: **NOT RUN**. Không deploy web gia đình.
+- Giới hạn: Godot `headless` xác thực scene, nút, state và bộ xử lý thật, **không render pixels**. Lần đầu Xorg chỉ có local socket [không mở được](xorg-display.log). Đã chụp riêng 10 PNG viewport thật 320×568 bằng X11 có xác thực và Mesa llvmpipe: [biên bản native](native-receipt.md). Không dùng ảnh rỗng của photo headless. Điện thoại, native Windows, FPS/cảm ứng, nghe âm thanh, playtest người thật/Cổng A: **NOT RUN**. Không deploy web gia đình.
+
+## Thay đổi trên ứng viên 78
+W6 có trùm hai pha Mẫu Sào Tinh trong Tổ mẹ, không phải Kẻ Nuốt Sao của concept; W7 có kết chiến dịch trở về sân, không mở Vô tận. Vì vậy hai dòng W6/W7 chuyển **absent → partial** trên ứng viên 78; phân loại mới **23 native, 15 partial, 14 absent** (52 tổng). Xem [probe native](finale_route.gd) và [kết quả headless](finale-route-headless.log).

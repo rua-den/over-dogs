@@ -35,6 +35,7 @@ var skip_button: Button
 var arrivals: Array[String] = []
 var wear_buttons: Dictionary = {}
 
+const FINAL_EPILOGUE := "trai-dat-an-toan"
 const Bag := preload("res://ui/screens/bag.gd")
 const YARD := preload("res://assets/bg/san-nha.png")
 ## Giãn cách giữa hai dòng thưởng.
@@ -174,15 +175,26 @@ func _finish_stories() -> void:
 		_show_rewards()
 
 
+func _has_finale(entries: Array) -> bool:
+	for entry: Dictionary in entries:
+		if entry.get("id", "") == FINAL_EPILOGUE:
+			return true
+	return false
+
+
 func _append_epilogues(parent: Control) -> void:
 	_presented_epilogues.clear()
 	for epilogue: Dictionary in _epilogues:
 		var section := card(parent, UiTheme.GOLD)
-		var beacon := Beacon.new()
-		beacon.custom_minimum_size = Vector2(0, 38)
-		beacon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		section.add_child(beacon)
-		section.add_child(wrapped(OdLocale.text("Chuyện tiếp theo"), 17, UiTheme.GOLD, true, true))
+		if epilogue.id == FINAL_EPILOGUE:
+			# The closing scene resolves the campaign; the beacon belongs to stage 60.
+			section.add_child(wrapped(OdLocale.text("Trái Đất an toàn"), 20, UiTheme.GOLD, true, true))
+		else:
+			var beacon := Beacon.new()
+			beacon.custom_minimum_size = Vector2(0, 38)
+			beacon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			section.add_child(beacon)
+			section.add_child(wrapped(OdLocale.text("Chuyện tiếp theo"), 17, UiTheme.GOLD, true, true))
 		section.add_child(wrapped(OdLocale.text(epilogue.text), 16, UiTheme.INK, false, true))
 		_presented_epilogues.append(epilogue)
 
@@ -193,12 +205,12 @@ func _show_epilogues_only() -> void:
 	if app.unsaved != "":
 		_show_unsaved()
 		return
-	frame(OdLocale.text("Chuyện tiếp theo"), true, false)
+	frame(OdLocale.text("Kết thúc chiến dịch" if _has_finale(_epilogues) else "Chuyện tiếp theo"), true, false)
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
 	_append_epilogues(body)
 	if _presented_epilogues.is_empty():
 		body.add_child(wrapped(OdLocale.text("Đã đọc chuyện."), 16, UiTheme.MUTED, false, true))
-	primary(OdLocale.text("Về sân"), _continue_from_reward.bind("home", {}))
+	home_button = primary(OdLocale.text("Về sân nhà" if _has_finale(_presented_epilogues) else "Về sân"), _continue_from_reward.bind("home", {}))
 
 
 func _continue_from_reward(destination: String, parameters: Dictionary = {}) -> void:
@@ -258,6 +270,10 @@ func _show_rewards() -> void:
 		var view := DogView.make(GameData.dog(id).art, 66, player.state.dogs[id].gear, "down")
 		team.add_child(view)
 		dancers.append(view)
+	if _has_finale(_presented_epilogues):
+		home_button = primary(OdLocale.text("Về sân nhà"), _continue_from_reward.bind("home", {}))
+		_animate(dancers)
+		return
 	var goal := player.next_goal()
 	body.add_child(wrapped(OdLocale.text("Kế tiếp: ") + YardDisplay.goal(player, goal) + ".", 14, UiTheme.MUTED, false, true))
 
