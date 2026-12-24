@@ -1,0 +1,21 @@
+# Z-S · Save, receipts, and wardrobe QA
+
+The 78-stage catalog uses the existing v5 envelope and per-player `seen` list. Stage 60 keeps its v4 checkpoint and independent `epilogue:vet-sang-sau-gieng-co` gate before 61; stage 78 uses `epilogue:trai-dat-an-toan`. No new save version, earned item IDs, dogs, tiers, story shards, or passive-income cap changes.
+
+- **77 / 78:** first receipt 1,640 / 1,660 rice + 10 stone; replay 492 / 498 + 3 stone. Same ten-paying-replays-per-day cap. A rejected skip/replay, duplicate first clear and exhausted quota do not change inventory, ledger or balance. An ending acknowledgement is not a second payout.
+- **Historical decoders:** exact 20-stage `14be91da3a5bca70025f7a083eeb7928895603aa` (Cổng A baseline), 76-stage `902e8d4459525d061f22b6c29ea81cbb021f1992`, and 77-stage `d1d9a9be5270efd692b4bed72906fd1e8c74627d`. Use separate checkouts and never open an actual later save with an older build. The probe only opens explicitly generated test copies with its fixture marker; assertions compare both main and backup as bytes.
+- **Wardrobe:** [shared-art native regression](../../../../../game/tests/test_ui_gear_shared_art.gd) puts Bắp and Đậu on the same body art **in that test process only**. Click the actual Bag item, reopen the same save into the Yard, and check Idle/Run draw-plan layers by owned dog ID; remove and transfer through the bag. Both IDs share the atlas, not equipment. No new or duplicated artwork; headless covers the draw plan, not pixel fit or a physical device.
+
+## Reproduce without a user save
+
+Set fresh, normalized absolute `XDG_DATA_HOME`, `XDG_CONFIG_HOME`, and `XDG_CACHE_HOME` paths. Use Godot 4.8. Import each exact checkout first with `godot --headless --path /absolute/checkout/game --import`. Do not reuse an owner's or family player's profile.
+
+1. Make a fresh export directory; run [the receipt regression](../../../../../game/tests/test_space_progress_receipts.gd) with `OD_ZS_COMPAT_EXPORT` pointing to that directory. It generates 4 folders: `clear76`, `clear77`, `unread78`, and `read78`. It exercises the actual Player/SaveStore APIs, not a real battle or a human route.
+2. In separate processes, `godot --headless --path /absolute/older/game --script /absolute/current/docs/qa/post60/zs/systems/decoder_probe.gd -- /absolute/fixture 76 clear77`. Repeat with the expected catalog size, folder path and case name. Positive controls load exact known progress; a newer receipt must return `newer` and refuse save, archive and erase while leaving both files byte-identical.
+3. Copy `unread78` (including its marker) to a new test directory. Run [ending_process_probe.gd](ending_process_probe.gd) in the current 78-stage checkout against that copy with argument `ack`, then run a new Godot process with `reopen`. The first mounts the real Main scene and clicks Continue, the second opens Home without changing disk bytes or replaying the ending. This doesn't replace the independently played [native earned route](../earned/README.md).
+
+## Evidence
+
+- [Receipts and decoder matrix](save-compat-19d4adb.log): exact `19d4adb60ed686ce047daf5358e40778c9788fed`, Godot 4.8 Linux headless, **137/137** with fixture exports; 15 independent decoder cases (including compatible controls). Older builds refused write, erase, and archive of newer generated progress. No save other than the generated scratch copies was opened by the older builds.
+- [Actually earned ending across processes](earned-ending-processes-19d4adb.log): the earned stage-78 unread source was imported into scratch and kept byte-identical at its recorded SHA-256. Native process 17 restored the ending and clicked Continue; process 31 resumed directly at Home with no resource or progress changes; a third process confirmed exact acknowledged main/backup bytes. No user save, no extra payout.
+- Wardrobe checkpoint `481ed871f420530d872cf010f7a8768396955372`: 54/54, Bag/Yard Idle/Run, save remount, take-off, transfer, shared-art no-bleed. Stage-60 native regression on `d1d9a9b`: 31/31; SaveStore and v1 migration 281/281 + 63/63. Scope is automated Linux; actual device FPS, Android, Windows, human Gate A, audio listening and release acceptance are not covered.
