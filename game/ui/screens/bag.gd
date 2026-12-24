@@ -10,6 +10,7 @@ var return_dog: String = ""
 var dog_id: String = ""
 var slot: String = "collar"
 var dog_buttons: Dictionary = {}
+var _keyboard_pick := false
 var track_buttons: Dictionary = {}
 var tab_buttons: Dictionary = {}
 var item_buttons: Dictionary = {}
@@ -30,16 +31,28 @@ func build() -> void:
 	_build_worn_preview()
 
 	var people := ScrollContainer.new()
+	people.follow_focus = true
 	people.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	people.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	body.add_child(people)
 	var line := row(people, 6)
+	var ring := UiTheme.box(Color.TRANSPARENT, UiTheme.INK, 2)
+	ring.draw_center = false
+	ring.set_expand_margin_all(-3)
 	for id: String in player.state.dogs:
 		var node := tile(_show.bind(id, slot), Vector2(58, 58), [portrait(GameData.dog(id).art, 48)], id == dog_id)
+		var pup_name: String = player.dog_name(id)
+		node.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		node.accessibility_name = pup_name
+		node.tooltip_text = pup_name
+		node.focus_mode = Control.FOCUS_ALL
+		node.add_theme_stylebox_override("focus", ring)
 		line.add_child(node)
 		dog_buttons[id] = node
 		if id == dog_id:
 			people.ensure_control_visible.call_deferred(node)
+			if args.get("focus_pup", "") == id:
+				node.grab_focus.call_deferred()
 
 	var tracks := card(body)
 	tracks.add_child(wrapped(OdLocale.text("Rãnh đồ chung cả đội. Thay đồ không mất gì."), 13, UiTheme.MUTED))
@@ -69,7 +82,11 @@ func build() -> void:
 		tabs.add_child(tab)
 		tab_buttons[key] = tab
 	_build_items()
-	primary(OdLocale.text("Mặc nhanh cho %s", player.dog_name(dog_id)), _best)
+	var quick := primary(OdLocale.text("Mặc nhanh cho %s", player.dog_name(dog_id)), _best)
+	quick.focus_mode = Control.FOCUS_ALL
+	var quick_ring := ring.duplicate() as StyleBoxFlat
+	quick_ring.border_color = UiTheme.GOLD_INK
+	quick.add_theme_stylebox_override("focus", quick_ring)
 
 
 ## Bản xem trước cố định giữa tiêu đề và phần chọn món: không nhận chạm, không chặn cuộn.
@@ -135,8 +152,24 @@ func _item_row(item: String, tier: int, count: int, wearing: bool) -> void:
 	item_buttons["%s:%d%s" % [item, tier, ":worn" if wearing else ""]] = node
 
 
+## The screen receives input ahead of Main's unfocused Enter => primary shortcut.
+## Never consume a modal's shortcut or change gear when selecting a portrait.
+func _input(event: InputEvent) -> void:
+	if app == null or app.overlay != null or not event.is_action_pressed("ui_accept"):
+		return
+	var focused := get_viewport().gui_get_focus_owner() as Button
+	if focused == null or not dog_buttons.values().has(focused):
+		return
+	get_viewport().set_input_as_handled()
+	_keyboard_pick = true
+	focused.pressed.emit()
+
+
 func _show(id: String, key: String) -> void:
-	app.go("bag", {"dog": id, "slot": key, "return_dog": return_dog})
+	var next := {"dog": id, "slot": key, "return_dog": return_dog}
+	if _keyboard_pick:
+		next["focus_pup"] = id
+	app.go("bag", next)
 
 
 func _upgrade(key: String) -> void:
