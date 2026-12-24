@@ -365,6 +365,7 @@ func _build_foe(source: Dictionary, cell: int) -> DogUnit:
 	u.speed = int(source["speed"])
 	u.range = LateTerrain.effective_range(int(source["range"]), int(stage.get("range_penalty", 0)))
 	u.cell = cell
+	u.magnet_caster = stage.has("magnet_actor") and u.roster_id == stage.magnet_actor
 	if stage.has("mirror_actor") and u.roster_id == stage.mirror_actor:
 		u.mirror_side = int(stage.mirror_initial_side)
 	u.gust_caster = stage.has("gust_actor") and u.roster_id == stage.gust_actor
@@ -515,6 +516,9 @@ func _turn(u: DogUnit) -> void:
 
 
 func _foe_turn(u: DogUnit) -> void:
+	if u.magnet_caster and (u.magnet_armed or u.acts % 4 == 1):
+		if _ally_alive > 0 and _foe_alive > 0: _magnet_turn(u)
+		return
 	if u.mirror_side != 0 and (u.mirror_pending != 0 or u.acts % 4 == 1):
 		if _ally_alive > 0 and _foe_alive > 0: _mirror_turn(u)
 		return
@@ -550,7 +554,7 @@ func _foe_turn(u: DogUnit) -> void:
 	if t == null:
 		_advance(u)
 		return
-	var boss := u.pattern == "boss" and not u.net_caster and not u.cable_caster and not u.gust_caster and u.mirror_side == 0
+	var boss := u.pattern == "boss" and not u.net_caster and not u.cable_caster and not u.gust_caster and u.mirror_side == 0 and not u.magnet_caster
 	if boss and not u.windup and u.acts % 3 == 0:
 		u.windup = true
 		_ev_kind = "windup"
@@ -678,6 +682,39 @@ func _mirror_turn(u: DogUnit) -> void:
 	_ev_kind = "mirror_rotate"
 	_effect(u.id,"mirror_side",0,before,into)
 	_effect(u.id,"mirror_pending",0,into,0)
+
+
+## Fixed anchor, one warning turn then pull. Use the occupancy snapshot, closest
+## eligible dog first (stable id for ties), one reserved free destination per dog.
+func _magnet_turn(u: DogUnit) -> void:
+	if not u.magnet_armed:
+		u.magnet_armed = true
+		_ev_kind = "magnet_warn"
+		_effect(u.id,"magnet_armed",0,0,1)
+		return
+	u.magnet_armed = false
+	_ev_kind = "magnet_release"
+	_effect(u.id,"magnet_armed",0,1,0)
+	var anchor := int(stage.magnet_anchor)
+	var radius := int(stage.magnet_radius)
+	var snapshot := _grid.duplicate()
+	var victims: Array[DogUnit] = []
+	for dog in _allies:
+		var distance := LateTerrain.distance(dog.cell,anchor)
+		if dog.hp > 0 and distance > 0 and distance <= radius: victims.append(dog)
+	victims.sort_custom(func(a: DogUnit,b: DogUnit)->bool:
+		var da := LateTerrain.distance(a.cell,anchor)
+		var db := LateTerrain.distance(b.cell,anchor)
+		return a.id < b.id if da == db else da < db)
+	var reserved := {}
+	for dog: DogUnit in victims:
+		for dest: int in LateTerrain.magnet_steps(dog.cell,anchor):
+			if snapshot[dest] != -1 or reserved.has(dest) or _grid[dest] != -1: continue
+			reserved[dest] = true
+			if _ev_target < 0: _ev_target = dog.id
+			_move(dog,dest,"push")
+			if record_events: _fx.back()["source"] = "magnet"
+			break
 
 
 ## Chỉ kiểm mục tiêu trực tiếp. Vùng đánh lan đã định vẫn trúng trong bụi.

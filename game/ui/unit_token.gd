@@ -44,6 +44,7 @@ var shown_cable_armed := false
 var shown_gust_index := -1
 var shown_mirror_side := 0
 var shown_mirror_pending := 0
+var shown_magnet_armed := false
 
 # Biểu tượng trạng thái hiện trễ cùng thanh máu, chờ đòn tới nơi.
 var _icon_shield: int = 0
@@ -83,6 +84,7 @@ func setup(source: DogUnit) -> void:
 	shown_gust_index = source.gust_index
 	shown_mirror_side = source.mirror_side
 	shown_mirror_pending = source.mirror_pending
+	shown_magnet_armed = source.magnet_armed
 	_bar_hp = source.hp
 	_icon_shield = source.shield
 	_icon_mark = source.mark_turns
@@ -385,6 +387,9 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 		var wave := sin(PI * k)
 		var dir: Vector2 = _act.dir
 		match _act.style:
+			"magnet_charge":
+				# Borrowed art compresses and opens slightly while the real anchor cue is active.
+				stretch = Vector2(1.0+.16*wave,1.0-.08*wave)
 			"mirror_fold":
 				# A subtle tilt of borrowed sprite, not an authored plate animation.
 				turn = dir.x * .14 * wave

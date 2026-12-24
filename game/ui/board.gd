@@ -10,7 +10,7 @@ const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
 const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
-const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc", 8: "san-phoi", 9: "ground-dau-lang", 10: "ground-ben-nuoc"}
+const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc", 8: "san-phoi", 9: "ground-dau-lang", 10: "ground-ben-nuoc", 11: "san-phoi"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
 const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc", 68: "ground-ben-nuoc", 69: "ground-ben-nuoc", 71: "san-lo-gom", 72: "san-phoi"}
 const COLS := 5
@@ -316,6 +316,16 @@ func flash_gust_row(index: int, ms: float) -> void:
 	_overlay.queue_redraw()
 
 
+## Separate non-damaging terrain warning, not the boss damage danger_cells set.
+func magnet_warning_cells() -> Array[int]:
+	if sim == null or not sim.stage.has("magnet_actor"): return []
+	if not fighting: return LateTerrain.magnet_cells(sim.stage)
+	for token: UnitToken in tokens:
+		if token.shown_hp > 0 and token.shown_magnet_armed:
+			return LateTerrain.magnet_cells(sim.stage)
+	return []
+
+
 ## Hợp các vùng quét sắp chạm và vùng đang lấy đà của từng trùm sống.
 ## Dự đoán dùng quy tắc mục tiêu của trận trên trạng thái đang hiện.
 func danger_cells() -> Array[int]:
@@ -409,8 +419,8 @@ func mismatch() -> String:
 	for token: UnitToken in tokens:
 		var unit := token.unit
 		var shown := [token.shown_hp, token.shown_shield, token.shown_gauge, token.shown_cell, token.shown_mark,
-				token.shown_focus, token.shown_windup, token.shown_net_column, token.shown_cable_armed, token.shown_gust_index, token.shown_mirror_side, token.shown_mirror_pending]
-		var real := [unit.hp, unit.shield, unit.gauge, unit.cell, unit.mark_turns, unit.focus, unit.windup, unit.net_column, unit.cable_armed, unit.gust_index, unit.mirror_side, unit.mirror_pending]
+				token.shown_focus, token.shown_windup, token.shown_net_column, token.shown_cable_armed, token.shown_gust_index, token.shown_mirror_side, token.shown_mirror_pending, token.shown_magnet_armed]
+		var real := [unit.hp, unit.shield, unit.gauge, unit.cell, unit.mark_turns, unit.focus, unit.windup, unit.net_column, unit.cable_armed, unit.gust_index, unit.mirror_side, unit.mirror_pending, unit.magnet_armed]
 		if unit.hp <= 0:
 			if token.shown_hp != 0:
 				return "%s: đã gục nhưng hiện %d máu" % [unit.name, token.shown_hp]
@@ -481,7 +491,7 @@ func advance(ms: float, speed: int) -> void:
 		banner.visible = _banner_left > 0.0
 	_sort()
 	_overlay.queue_redraw()
-	if sim != null and (sim.stage.has("gust_pattern") or sim.stage.has("mirror_actor")):
+	if sim != null and (sim.stage.has("gust_pattern") or sim.stage.has("mirror_actor") or sim.stage.has("magnet_actor")):
 		_terrain_marks.queue_redraw()
 
 
@@ -534,6 +544,33 @@ func _draw_terrain_marks() -> void:
 			var x := at.x + token.shown_mirror_pending*half*.65
 			for dot: int in [-1,0,1]:
 				_terrain_marks.draw_circle(Vector2(x,at.y+dot*h*.64),maxf(.8,h*.18),Color("#d8efff"))
+	if sim.stage.has("magnet_actor"):
+		var anchor := int(sim.stage.magnet_anchor)
+		var at := cell_position(anchor)+Vector2(.50,.18)*cell_px
+		var r := maxf(3.0,minf(cell_px*.10,cell_px*.5-24.0))
+		_terrain_marks.draw_circle(at,r*1.08,Color("#233346"))
+		_terrain_marks.draw_arc(at,r*.72,0,TAU,16,Color("#d8efff"),2.0,true)
+		_terrain_marks.draw_circle(at,maxf(.9,r*.18),Color("#d8efff"))
+		# Only cardinal boundary cells have a single inward direction, so marker
+		# never falsely promises which diagonal fallback a dog will take.
+		var zone := magnet_warning_cells()
+		if not zone.is_empty():
+			for dir: Vector2 in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]:
+				var outer := anchor
+				for n in range(1,int(sim.stage.magnet_radius)+1):
+					@warning_ignore("integer_division")
+					var x := anchor%COLS+int(dir.x)*n
+					@warning_ignore("integer_division")
+					var y := anchor/COLS+int(dir.y)*n
+					if x>=0 and x<COLS and y>=0 and y<ROWS: outer=y*COLS+x
+				if outer==anchor: continue
+				var centre_at := cell_position(outer)+Vector2(.50,.18)*cell_px
+				var arrow := -dir
+				var head := centre_at+arrow*r*.72
+				var cross := arrow.orthogonal()*r*.57
+				_terrain_marks.draw_rect(Rect2(centre_at-Vector2(r,r),Vector2(r*2,r*2)),Color("#233346"))
+				_terrain_marks.draw_line(centre_at-arrow*r*.72,head,Color("#d8efff"),2.0,true)
+				_terrain_marks.draw_polyline(PackedVector2Array([head-arrow*r*.66+cross,head,head-arrow*r*.66-cross]),Color("#d8efff"),2.0,true)
 	var pattern: Array = sim.stage.get("gust_pattern", [])
 	if pattern.is_empty(): return
 	var marked: Array[int] = []
@@ -563,6 +600,13 @@ func _draw_overlay() -> void:
 		_overlay.draw_line(origin + Vector2(0, y * cell_px), origin + Vector2(grid.x, y * cell_px), Color(1, 0.95, 0.8, 0.28), 1.0)
 	if sim == null:
 		return
+	# Non-damaging pull footprint: thin inset outlines and corner ticks, not red damage hatch.
+	for cell: int in magnet_warning_cells():
+		var rect := Rect2(cell_position(cell),Vector2(cell_px,cell_px)).grow(-3)
+		_overlay.draw_rect(rect,Color(.12,.42,.53,.16))
+		_overlay.draw_rect(rect,Color("#b5e8ef"),false,1.5)
+		var p := rect.position+Vector2(3,rect.size.y-4)
+		_overlay.draw_line(p,p+Vector2(5,0),Color("#d8efff"),2.0,true)
 	# Bao thóc có quai và đường thắt rõ, không chỉ đánh dấu bằng màu.
 	for cell: int in sim.stage.get("blocked_cells", []):
 		var c := centre(cell)

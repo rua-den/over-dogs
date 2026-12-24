@@ -34,6 +34,8 @@
     {"id": "ca-duoi-mua-gio", "name": "Cá Đuối Mùa Gió", "art": "coc-tia", "tag": "boss", "hp": 425, "power": 26, "speed": 95, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Cóc Tía. Mũi tên và gió lệch là dấu trận thật; chưa có sprite nghiêng cánh."},
     {"id": "bo-guong", "name": "Bọ Gương", "art": "beetle", "tag": "shell", "hp": 170, "power": 19, "speed": 95, "range": 2, "pattern": "near", "shell": true, "art_note": "Tạm dùng atlas Bọ sừng. Phiến gương dùng dấu ngoặc và ba chấm báo đổi sườn trên bàn."},
     {"id": "sua-den", "name": "Sứa Đèn", "art": "wisp", "tag": "wisp", "hp": 100, "power": 17, "speed": 102, "range": 3, "pattern": "weak", "art_note": "Tạm dùng atlas Lửa ma. Hiện đánh xa thường; chưa có chiêu đánh dấu cột riêng."},
-    {"id": "cu-giap-cuc-quang", "name": "Cự Giáp Cực Quang", "art": "root-guardian", "tag": "boss", "hp": 420, "power": 26, "speed": 95, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Hộ Vệ. Xoay phiến được thể hiện bằng ngoặc và ba chấm trên sườn thực; chưa có sprite cực quang."}
+    {"id": "cu-giap-cuc-quang", "name": "Cự Giáp Cực Quang", "art": "root-guardian", "tag": "boss", "hp": 420, "power": 26, "speed": 95, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Hộ Vệ. Xoay phiến được thể hiện bằng ngoặc và ba chấm trên sườn thực; chưa có sprite cực quang."},
+    {"id": "bo-tu", "name": "Bọ Từ", "art": "beetle", "tag": "shell", "hp": 168, "power": 19, "speed": 95, "range": 2, "pattern": "near", "shell": true, "art_note": "Tạm dùng atlas Bọ sừng. Cọc neo và mũi tên là dấu từ trường thật; chưa có sprite càng từ."},
+    {"id": "sua-quy-dao", "name": "Sứa Quỹ Đạo", "art": "wisp", "tag": "wisp", "hp": 103, "power": 17, "speed": 101, "range": 3, "pattern": "weak", "art_note": "Tạm dùng atlas Lửa ma; chỉ đánh xa thường, chưa có cơ chế quỹ đạo hoặc sprite riêng."}
   ]
 }

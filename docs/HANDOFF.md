@@ -23,13 +23,18 @@
 - Chương 10 mở sau thắng69; màn70 Cảng trung chuyển dạy Bọ Gương che một sườn, giảm35% damage từ cột phía che; ba chấm báo sườn kế, lượt sau mới đổi; bên hở/cùng cột không giảm. 71 Trạm băng giữ hai cọc 20 giây; 72 Đài tín hiệu trùm Cự Giáp Cực Quang đổi sườn gương cùng luật. Sứa Đèn đánh xa thường, không có kỹ năng đánh dấu cột riêng; hình dùng tạm nguồn cũ.
 - Mốc70 là màn thường, giữ thưởng theo cadence cũ: 1.500 cơm+10 đá, 10 mảnh cún focus +15 Vàng (nếu focus Vàng thì tổng25 Vàng), replay450/3 không mảnh. UI hiển thị đúng và nút vào trận không bị cắt với cả hai focus. 71/72 lần đầu 1.520/1.540 cơm+10 đá, replay456/462+3, không mảnh mới. Save v5, decoder69/70 từ chối progress mới. [Biên bản](qa/post60/zw/README.md), [plan](qa/post60/zw/PLAN.md), [earned](qa/post60/zw/earned/README.md).
 
+## Mẫu Phòng tuyến quỹ đạo · Z-O
+
+- Chương11 mở sau thắng72. 73 Bệ phóng dạy Bọ Từ báo một lượt trước khi kéo các cún còn nằm trong bán kính Manhattan quanh cọc neo12; mỗi cún đúng một ô hợp lệ về phía cọc, dùng snapshot trống ban đầu và thứ tự gần-ID, không đẩy chuỗi/chồng quân/đuổi theo cún đã rời vùng. Sứa Quỹ Đạo đánh xa thường, không giả vật lý 0g. Hình cũ dùng tạm.
+- Màn73 first1.560 cơm+10 đá, replay468+3 còn quota, không new shard/cún/đồ. V5 giữ backup, decoder72 từ chối save73. [Biên bản](qa/post60/zo/README.md), [kế hoạch](qa/post60/zo/PLAN.md), [earned](qa/post60/zo/earned/README.md).
+
 ## Đã có
 
-- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 72 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
+- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 73 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu v5 cho tiến trình thắng 61, đọc v1/v2/v3/v4, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 70 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
+- 72 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 

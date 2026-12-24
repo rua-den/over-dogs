@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LAUNCH73 result=won ticks=100 warns=2 releases=2 real_pulls=2 disabled_ticks=98
+LAUNCH73_UI speed=1 ticks=100 result=won mismatch=
+LAUNCH73_UI speed=2 ticks=100 result=won mismatch=
+LAUNCH73_UI speed=4 ticks=100 result=won mismatch=
+PASS magnet/launch 264/264

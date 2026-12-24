@@ -213,6 +213,10 @@ func _draw() -> void:
 			draw_arc(from, s * (0.4 + 1.8 * t), 0, TAU, 36, Color(0.65, 1.0, 0.7, 0.7 * (1.0 - t)), 3.0, true)
 		"sweep":
 			draw_arc(to, s * (0.3 + 1.1 * t), 0, TAU, 36, Color(1.0, 0.3, 0.15, fade), 7.0 * (1.0 - t) + 1.0, true)
+		"magnet_wave":
+			var r := s*(1.0-t)*.8+s*.12
+			for ring: int in 2:
+				draw_arc(from,r+ring*s*.18,0,TAU,32,Color(.65,.92,1.,fade*.85),maxf(1.0,s*.045),true)
 		"mirror_flash":
 			var r := s*.26
 			var path := PackedVector2Array([from+Vector2(-r,-r),from+Vector2(-r,r),from+Vector2(r,r)])

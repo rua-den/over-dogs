@@ -63,6 +63,17 @@ static func check_stage(stage: Dictionary) -> String:
 			if not _integer(cell, 0, CELLS - 1) or marked & (1 << int(cell)) or cell in obstacles:
 				return "lamp cells must be unique and unblocked"
 			marked |= 1 << int(cell)
+	if stage.has("magnet_actor") or stage.has("magnet_anchor") or stage.has("magnet_radius"):
+		var who: Variant = stage.get("magnet_actor")
+		var anchor: Variant = stage.get("magnet_anchor")
+		var radius: Variant = stage.get("magnet_radius")
+		if not who is String or who.is_empty() or not _integer(anchor,0,CELLS-1) or not int(anchor) in [10,12,14] or not _integer(radius,2,3) or not stage.get("foes") is Array:
+			return "invalid magnet actor, anchor or radius"
+		var count := 0
+		for foe: Variant in stage.foes:
+			if foe is Dictionary and foe.get("id",foe.get("foe",""))==who: count+=1
+		if count != 1 or stage.has("mirror_actor") or stage.has("gust_actor") or stage.has("cable_charge_actor") or stage.has("net_charge_actor") or stage.has("scare") or stage.has("summon"):
+			return "magnet actor must occur once and exclusively use magnet"
 	if stage.has("mirror_actor") or stage.has("mirror_initial_side"):
 		var who: Variant = stage.get("mirror_actor")
 		var side: Variant = stage.get("mirror_initial_side")
@@ -152,6 +163,37 @@ static func gust_cells(stage: Dictionary, index: int) -> Array[int]:
 		var first := int(pattern[index].row) * COLS
 		for cell: int in range(first, first + COLS): cells.append(cell)
 	return cells
+
+
+## Manhattan footprint, excluding the fixed anchor (already on it cannot be pulled).
+static func magnet_cells(stage: Dictionary) -> Array[int]:
+	var cells: Array[int] = []
+	if stage.has("magnet_anchor"):
+		var anchor := int(stage.magnet_anchor)
+		var radius := int(stage.magnet_radius)
+		for cell: int in CELLS:
+			var d := distance(cell,anchor)
+			if d > 0 and d <= radius: cells.append(cell)
+	return cells
+
+
+## Call only with valid board positions. Strictly distance-reducing alternatives.
+## Larger delta first, horizontal on ties; never cross an edge or wrap a row.
+static func magnet_steps(cell: int, anchor: int) -> Array[int]:
+	var steps: Array[int] = []
+	if not valid_cell(cell) or not valid_cell(anchor): return steps
+	var dx := anchor % COLS - cell % COLS
+	@warning_ignore("integer_division")
+	var dy := anchor / COLS - cell / COLS
+	var horizontal := cell + signi(dx)
+	var vertical := cell + COLS * signi(dy)
+	if absi(dx) >= absi(dy):
+		if dx != 0: steps.append(horizontal)
+		if dy != 0: steps.append(vertical)
+	else:
+		if dy != 0: steps.append(vertical)
+		if dx != 0: steps.append(horizontal)
+	return steps
 
 
 static func effective_range(base: int, penalty: int) -> int:

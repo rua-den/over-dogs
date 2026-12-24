@@ -89,6 +89,16 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 		var at := board.centre(token.shown_cell)
 		var amount := int(effect.amount)
 		match String(effect.kind):
+			"magnet_armed":
+				token.shown_magnet_armed = int(effect.to)==1
+				board.refresh_gust_markers()
+				if token.shown_magnet_armed:
+					token.act("magnet_charge",length)
+					board.spawn("warn",start,start,length)
+					sound = "windup"
+				else:
+					var anchor := board.centre(int(board.sim.stage.magnet_anchor))
+					board.spawn("magnet_wave",anchor,anchor,sweep)
 			"mirror_pending":
 				token.shown_mirror_pending = int(effect.to)
 				if token.shown_mirror_pending != 0:
@@ -163,7 +173,9 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 				board.spawn("push_arrow", at, board.centre(to), length)
 				token.shown_cell = to
 				token.move_to(board.cell_position(to), length * 0.6, "push")
-				if effect.get("source") == "gust":
+				if effect.get("source") == "magnet":
+					token.face(board.cell_vector(to)-board.cell_vector(int(effect.from)))
+				elif effect.get("source") == "gust":
 					token.direction = "right" if int(effect.to) > int(effect.from) else "left"
 				else:
 					token.direction = "up" if effect.get("source") == "current" else ("down" if token.unit.is_foe else "up")

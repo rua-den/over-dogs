@@ -1,0 +1,11 @@
+fde48bac571e7cd368228d898ac49e873dffda3f
+182fa6d24d7e84bcc2d498114a70fded6f16319f
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Orbital seam actual stage=72 outcome=won ticks=68 board= save=[isolated QA storage]/old72/data/godot/app_userdata/OverDogs/test_zo_save_13/save.json
+Exported actual v5 claim72 SHA256=87ee87bd04d3828986d645d810578ee35cd6781a288cbaa5a855ed597543b625
+PASS ZO MAP SAVE 88/88 foundation72; no stage73 authored
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
