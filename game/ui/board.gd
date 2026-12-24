@@ -25,9 +25,8 @@ const BANNER_STRIP := 40.0
 const LABELS: Array[String] = ["num_damage", "num_heal", "num_shield", "num_blocked", "alert", "question", "note", "bark_text"]
 
 var background: Texture2D
-## Ô đòn lan sắp đánh, lấy đúng từ sự kiện quét, hiện tới khi đòn chạm.
-var _sweep_cells: Array[int] = []
-var _sweep_left: float = 0.0
+## Thời gian còn sáng của từng ô. Hai Hộ Vệ có thể quét vào hai vùng cùng lúc.
+var _sweep_left: Dictionary[int, float] = {}
 var _pulse: float = 0.0
 var sim: DogBattle
 var cell_px: float = 64.0
@@ -113,7 +112,7 @@ func show_sim(source: DogBattle, in_fight: bool) -> void:
 	background = background_for(int(source.stage.id))
 	queue_redraw()
 	clear_effects()
-	_sweep_left = 0.0
+	_sweep_left.clear()
 	for token: UnitToken in tokens:
 		_units_layer.remove_child(token)
 		token.queue_free()
@@ -264,16 +263,19 @@ func sweep_area(center_cell: int) -> Array[int]:
 
 
 func flash_sweep(center_cell: int, ms: float) -> void:
-	_sweep_cells = sweep_area(center_cell)
-	_sweep_left = ms
+	if ms <= 0.0:
+		return
+	for cell: int in sweep_area(center_cell):
+		_sweep_left[cell] = maxf(_sweep_left.get(cell, 0.0), ms)
 	_overlay.queue_redraw()
 
 
-## Các ô đang được cảnh báo: đòn quét sắp chạm, hoặc dự đoán khi trùm đang lấy đà
-## (cùng quy tắc chọn mục tiêu của luật, tính trên trạng thái đang hiện).
+## Hợp các vùng quét sắp chạm và vùng đang lấy đà của từng trùm sống.
+## Dự đoán dùng quy tắc mục tiêu của trận trên trạng thái đang hiện.
 func danger_cells() -> Array[int]:
-	if _sweep_left > 0.0:
-		return _sweep_cells
+	var mask := 0
+	for cell: int in _sweep_left:
+		mask |= 1 << cell
 	for boss: UnitToken in tokens:
 		if not (boss.is_boss() and boss.shown_windup and boss.shown_hp > 0):
 			continue
@@ -294,8 +296,14 @@ func danger_cells() -> Array[int]:
 				best = dog
 				best_score = score
 		if best != null:
-			return sweep_area(best.shown_cell)
-	return []
+			for cell: int in sweep_area(best.shown_cell):
+				mask |= 1 << cell
+	var cells: Array[int] = []
+	if mask:
+		for cell: int in COLS * ROWS:
+			if mask & (1 << cell):
+				cells.append(cell)
+	return cells
 
 
 ## Thắng: mỗi con ăn mừng một kiểu.
@@ -407,7 +415,10 @@ func advance(ms: float, speed: int) -> void:
 		token.advance(ms, speed)
 	for node: Node in _fx_layer.get_children():
 		node.advance(ms)
-	_sweep_left = maxf(0.0, _sweep_left - ms)
+	for cell: int in _sweep_left.keys():
+		_sweep_left[cell] -= ms
+		if _sweep_left[cell] <= 0.0:
+			_sweep_left.erase(cell)
 	_pulse += ms
 	if _banner_left > 0.0:
 		_banner_left -= ms
