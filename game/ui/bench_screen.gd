@@ -68,7 +68,7 @@ func _show_menu() -> void:
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(info)
 	for minutes: int in DURATIONS_MIN:
-		var node := UiTheme.button("Đo %d phút" % minutes, start.bind(minutes * 60.0))
+		var node := UiTheme.button(OdLocale.text("Đo %d phút", minutes), start.bind(minutes * 60.0))
 		duration_buttons[minutes] = node
 		column.add_child(node)
 	close_button = UiTheme.button("Lùi", func() -> void: closed.emit())
@@ -181,7 +181,7 @@ func _process(_delta: float) -> void:
 	var left := (_limit_usec - stats.total_usec) / 1000000
 	if left != _shown_second:
 		_shown_second = left
-		_timer_label.text = "Đang đo · còn %d:%02d" % [left / 60, left % 60]
+		_timer_label.text = OdLocale.text("Đang đo · còn %d:%02d", [left / 60, left % 60])
 
 
 func finish() -> void:
@@ -203,7 +203,7 @@ func finish() -> void:
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	scroll.add_child(text)
-	var where := UiTheme.label("Đã ghi %s" % report_path if saved else "Không ghi được tệp báo cáo.", 13, UiTheme.MUTED)
+	var where := UiTheme.label(OdLocale.text("Đã ghi %s", report_path) if saved else "Không ghi được tệp báo cáo.", 13, UiTheme.MUTED)
 	column.add_child(where)
 	close_button = UiTheme.button("Đóng", func() -> void: closed.emit())
 	column.add_child(close_button)

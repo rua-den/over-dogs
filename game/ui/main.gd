@@ -1,6 +1,7 @@
 extends Control
 ## Màn gốc: bản lưu, chuyển màn, hộp thoại, âm thanh và thưởng sau trận.
 
+const YardDisplay := preload("res://ui/i18n/yard_display.gd")
 const UiTheme := preload("res://ui/ui_theme.gd")
 const BattleScreen := preload("res://ui/battle_screen.gd")
 const BenchScreen := preload("res://ui/bench_screen.gd")
@@ -202,7 +203,7 @@ func _show_toast_on(text: String) -> void:
 func _set_unsaved(kind: String) -> void:
 	unsaved = kind
 	save_button.visible = kind != ""
-	save_button.text = "Game đang mở ở cửa sổ khác · Tải lại" if kind == "conflict" else "Chưa lưu được · Thử lại"
+	save_button.text = OdLocale.text("Game đang mở ở cửa sổ khác · Tải lại" if kind == "conflict" else "Chưa lưu được · Thử lại")
 	_host.offset_top = STRIP if kind != "" else 0
 	if screen != null and screen.money_label != null:
 		screen.refresh_money()
@@ -219,7 +220,7 @@ func retry_save() -> void:
 
 
 func show_toast(text: String) -> void:
-	_show_toast_on(text)
+	_show_toast_on(OdLocale.text(text))
 	_toast_left = 3.0
 
 
@@ -351,25 +352,25 @@ func _exchange_from_panel(offer: Dictionary, source: Control) -> void:
 	arguments.dog = source.selected
 	var result := player.exchange_reward(offer)
 	if not result.ok:
-		arguments.feedback = Player.REASONS.get(result.reason,"Chưa đổi được.")
+		arguments.feedback = OdLocale.text(Player.REASONS.get(result.reason,"Chưa đổi được."))
 	else:
 		var status := save_now()
-		arguments.feedback = ("Đã đổi %d đá rèn" % offer.gain if offer.kind=="stone" else
-				"Đã đổi 1 mảnh %s" % player.dog_name(offer.dog)) if status==OK else "Quà đang giữ trong bộ nhớ. Bấm Thử lại để lưu."
+		arguments.feedback = (OdLocale.text("Đã đổi %d đá rèn",offer.gain) if offer.kind=="stone" else
+				OdLocale.text("Đã đổi 1 mảnh %s",player.dog_name(offer.dog))) if status==OK else OdLocale.text("Quà đang giữ trong bộ nhớ. Bấm Thử lại để lưu.")
 	go("shop", arguments)
 
 
 func _claim_daily_from_panel(kind: String, displayed_day: String) -> void:
 	var got := player.claim_daily(kind, displayed_day)
 	if not got.ok:
-		go("daily", {"feedback": Player.REASONS.get(got.reason, "Chưa nhận được quà.")})
+		go("daily", {"feedback": OdLocale.text(Player.REASONS.get(got.reason, "Chưa nhận được quà."))})
 		return
 	var status := save_now()
 	var r: Dictionary = got.reward
-	var msg := "Đã nhận %s cơm · %s đá" % [Player.group(r.rice),Player.group(r.stone)]
-	if int(r.coins) > 0: msg += " · %d xu" % int(r.coins)
-	if not r.shards.is_empty(): msg += " · %d mảnh %s" % [r.shards[player.state.focus], player.dog_name(player.state.focus)]
-	go("daily", {"feedback": msg if status==OK else "Quà đang giữ trong bộ nhớ. Bấm Thử lại để lưu."})
+	var msg := OdLocale.text("Đã nhận %s cơm · %s đá", [Player.group(r.rice),Player.group(r.stone)])
+	if int(r.coins) > 0: msg += OdLocale.text(" · %d xu", int(r.coins))
+	if not r.shards.is_empty(): msg += OdLocale.text(" · %d mảnh %s", [r.shards[player.state.focus], player.dog_name(player.state.focus)])
+	go("daily", {"feedback": msg if status==OK else OdLocale.text("Quà đang giữ trong bộ nhớ. Bấm Thử lại để lưu.")})
 
 
 func open_bench() -> void:
@@ -569,7 +570,7 @@ func _run_hint() -> void:
 		if hint.result.is_empty():
 			return
 		play_log.event("hint_shown", {"stage": _lost_stage, "kind": "move" if hint.result.has("cells") else "level"})
-		battle.result_panel.show_hint(hint.result.text, "Đổi giúp" if hint.result.has("cells") else "Tới chỗ nâng")
+		battle.result_panel.show_hint(YardDisplay.hint(hint.result), OdLocale.text("Đổi giúp" if hint.result.has("cells") else "Tới chỗ nâng"))
 		battle.result_panel.hint_pressed.connect(_apply_hint.bind(hint.result))
 
 
@@ -637,7 +638,7 @@ func popup(title: String, content: Array, buttons: Array) -> Control:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)
 	panel.add_child(column)
-	var head := UiTheme.label(title, 20, UiTheme.GOLD, true)
+	var head := UiTheme.label(OdLocale.text(title), 20, UiTheme.GOLD, true)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	head.custom_minimum_size = Vector2(280, 0)
@@ -646,7 +647,7 @@ func popup(title: String, content: Array, buttons: Array) -> Control:
 		column.add_child(part)
 	for entry: Array in buttons:
 		var action: Callable = entry[1]
-		var node := UiTheme.button(entry[0], func() -> void:
+		var node := UiTheme.button(OdLocale.text(entry[0]), func() -> void:
 			close_popup()
 			action.call(), Vector2(0, 56))
 		if entry.size() > 2 and entry[2]:

@@ -89,4 +89,5 @@ static func set_gold(node: Button, gold: bool) -> void:
 
 
 static func seconds(ms: int) -> String:
-	return ("%.1f" % (ms / 1000.0)).replace(".", ",")
+	var formatted := "%.1f" % (ms / 1000.0)
+	return formatted if OdLocale.language == "en" else formatted.replace(".", ",")

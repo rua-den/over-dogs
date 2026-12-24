@@ -3,6 +3,8 @@ extends "res://ui/screens/screen.gd"
 
 var name_edit: LineEdit
 var step: int = 0
+var language_buttons: Dictionary = {}
+var prompt_label: Label
 
 var _pup: Control
 var _box: VBoxContainer
@@ -29,6 +31,14 @@ func build() -> void:
 	_pup = DogView.make("vang-battle", 190, {}, "down")
 	_pup.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_child(_pup)
+	# Available even on the very first launch; this preference never edits the save.
+	var languages := row(column)
+	for code: String in ["vi", "en"]:
+		var choice := button("Tiếng Việt" if code == "vi" else "English", _set_language.bind(code), 56, 52)
+		choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		languages.add_child(choice)
+		language_buttons[code] = choice
+	_refresh_language_buttons()
 	_box = card(column, UiTheme.GOLD)
 	# Thoát giữa chừng thì làm tiếp bước còn dở.
 	if player.state.seen.has("fed"):
@@ -46,7 +56,8 @@ func _clear_box() -> void:
 
 
 func _show_name() -> void:
-	_box.add_child(wrapped("Một cún con đứng trước cổng.", 17, UiTheme.INK, true, true))
+	prompt_label = wrapped("Một cún con đứng trước cổng.", 17, UiTheme.INK, true, true)
+	_box.add_child(prompt_label)
 	name_edit = LineEdit.new()
 	name_edit.text = "Vàng"
 	name_edit.max_length = Player.NAME_LIMIT
@@ -73,7 +84,8 @@ func _named() -> void:
 func _show_hungry() -> void:
 	step = 1
 	_clear_box()
-	_box.add_child(wrapped("%s đói rồi." % player.dog_name("vang"), 17, UiTheme.INK, true, true))
+	prompt_label = wrapped(OdLocale.text("%s đói rồi.", player.dog_name("vang")), 17, UiTheme.INK, true, true)
+	_box.add_child(prompt_label)
 	primary_button = button("Cho ăn", _fed)
 	UiTheme.set_gold(primary_button, true)
 	_box.add_child(primary_button)
@@ -93,8 +105,24 @@ func _fed() -> void:
 func _show_rats() -> void:
 	step = 2
 	_clear_box()
-	_box.add_child(wrapped("Lũ chuột kéo tới ngõ! Bốn bạn hàng xóm sang giúp %s." % player.dog_name("vang"),
-			17, UiTheme.INK, true, true))
+	prompt_label = wrapped(OdLocale.text("Lũ chuột kéo tới ngõ! Bốn bạn hàng xóm sang giúp %s.", player.dog_name("vang")), 17, UiTheme.INK, true, true)
+	_box.add_child(prompt_label)
 	primary_button = button("Ra đuổi chuột", func() -> void: app.open_stage(1))
 	UiTheme.set_gold(primary_button, true)
 	_box.add_child(primary_button)
+
+func _refresh_language_buttons() -> void:
+	for code: String in language_buttons:
+		UiTheme.set_gold(language_buttons[code], code == OdLocale.language)
+
+
+func _set_language(code: String) -> void:
+	if OdLocale.change(code) != OK:
+		app.show_toast("Không lưu được ngôn ngữ.")
+		return
+	_refresh_language_buttons()
+	# Don't rebuild the name edit or lose an in-progress name.
+	if step == 1:
+		prompt_label.text = OdLocale.text("%s đói rồi.", player.dog_name("vang"))
+	elif step == 2:
+		prompt_label.text = OdLocale.text("Lũ chuột kéo tới ngõ! Bốn bạn hàng xóm sang giúp %s.", player.dog_name("vang"))

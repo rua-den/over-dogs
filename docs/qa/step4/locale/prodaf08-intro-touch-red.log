@@ -1,0 +1,53 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAIL intro 44 px target VI name Tiếng Việt actual=35.555556
+FAIL intro 44 px target VI name English actual=35.555556
+INTRO_TOUCH size=(320, 568) phase=VI name min_px=35.5555555555556 prompt=[P: (18.0, 474.0), S: (324.0, 24.0)]
+FAIL intro 44 px target EN name Tiếng Việt actual=35.555556
+FAIL intro 44 px target EN name English actual=35.555556
+INTRO_TOUCH size=(320, 568) phase=EN name min_px=35.5555555555556 prompt=[P: (18.0, 474.0), S: (324.0, 24.0)]
+FAIL intro 44 px target EN hungry Tiếng Việt actual=35.555556
+FAIL intro 44 px target EN hungry English actual=35.555556
+INTRO_TOUCH size=(320, 568) phase=EN hungry min_px=35.5555555555556 prompt=[P: (18.0, 536.0), S: (324.0, 24.0)]
+FAIL intro 44 px target EN threat Tiếng Việt actual=35.555556
+FAIL intro 44 px target EN threat English actual=35.555556
+INTRO_TOUCH size=(320, 568) phase=EN threat min_px=35.5555555555556 prompt=[P: (18.0, 509.0), S: (324.0, 51.0)]
+FAIL intro 44 px target VI threat Tiếng Việt actual=35.555556
+FAIL intro 44 px target VI threat English actual=35.555556
+INTRO_TOUCH size=(320, 568) phase=VI threat min_px=35.5555555555556 prompt=[P: (18.0, 509.0), S: (324.0, 51.0)]
+FAIL intro 44 px target VI name Tiếng Việt actual=40.000000
+FAIL intro 44 px target VI name English actual=40.000000
+INTRO_TOUCH size=(360, 640) phase=VI name min_px=40.0 prompt=[P: (18.0, 474.0), S: (324.0, 24.0)]
+FAIL intro 44 px target EN name Tiếng Việt actual=40.000000
+FAIL intro 44 px target EN name English actual=40.000000
+INTRO_TOUCH size=(360, 640) phase=EN name min_px=40.0 prompt=[P: (18.0, 474.0), S: (324.0, 24.0)]
+FAIL intro 44 px target EN hungry Tiếng Việt actual=40.000000
+FAIL intro 44 px target EN hungry English actual=40.000000
+INTRO_TOUCH size=(360, 640) phase=EN hungry min_px=40.0 prompt=[P: (18.0, 536.0), S: (324.0, 24.0)]
+FAIL intro 44 px target EN threat Tiếng Việt actual=40.000000
+FAIL intro 44 px target EN threat English actual=40.000000
+INTRO_TOUCH size=(360, 640) phase=EN threat min_px=40.0 prompt=[P: (18.0, 509.0), S: (324.0, 51.0)]
+FAIL intro 44 px target VI threat Tiếng Việt actual=40.000000
+FAIL intro 44 px target VI threat English actual=40.000000
+INTRO_TOUCH size=(360, 640) phase=VI threat min_px=40.0 prompt=[P: (18.0, 509.0), S: (324.0, 51.0)]
+FAIL intro 44 px target VI name Tiếng Việt actual=43.333333
+FAIL intro 44 px target VI name English actual=43.333333
+INTRO_TOUCH size=(390, 844) phase=VI name min_px=43.3333333333333 prompt=[P: (18.0, 613.0), S: (324.0, 24.0)]
+FAIL intro 44 px target EN name Tiếng Việt actual=43.333333
+FAIL intro 44 px target EN name English actual=43.333333
+INTRO_TOUCH size=(390, 844) phase=EN name min_px=43.3333333333333 prompt=[P: (18.0, 613.0), S: (324.0, 24.0)]
+FAIL intro 44 px target EN hungry Tiếng Việt actual=43.333333
+FAIL intro 44 px target EN hungry English actual=43.333333
+INTRO_TOUCH size=(390, 844) phase=EN hungry min_px=43.3333333333333 prompt=[P: (18.0, 675.0), S: (324.0, 24.0)]
+FAIL intro 44 px target EN threat Tiếng Việt actual=43.333333
+FAIL intro 44 px target EN threat English actual=43.333333
+INTRO_TOUCH size=(390, 844) phase=EN threat min_px=43.3333333333333 prompt=[P: (18.0, 648.0), S: (324.0, 51.0)]
+FAIL intro 44 px target VI threat Tiếng Việt actual=43.333333
+FAIL intro 44 px target VI threat English actual=43.333333
+INTRO_TOUCH size=(390, 844) phase=VI threat min_px=43.3333333333333 prompt=[P: (18.0, 648.0), S: (324.0, 51.0)]
+INTRO_TOUCH size=(1280, 720) phase=VI name min_px=45.0307827616535 prompt=[P: (406.0, 474.0), S: (325.0, 24.0)]
+INTRO_TOUCH size=(1280, 720) phase=EN name min_px=45.0307827616535 prompt=[P: (406.0, 474.0), S: (325.0, 24.0)]
+INTRO_TOUCH size=(1280, 720) phase=EN hungry min_px=45.0307827616535 prompt=[P: (406.0, 536.0), S: (325.0, 24.0)]
+INTRO_TOUCH size=(1280, 720) phase=EN threat min_px=45.0307827616535 prompt=[P: (406.0, 509.0), S: (325.0, 51.0)]
+INTRO_TOUCH size=(1280, 720) phase=VI threat min_px=45.0307827616535 prompt=[P: (406.0, 509.0), S: (325.0, 51.0)]
+INTRO_TOUCH_NATIVE checks=244 failures=30

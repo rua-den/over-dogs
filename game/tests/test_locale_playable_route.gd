@@ -1,0 +1,123 @@
+extends SceneTree
+## Native EN route and side-menu proof; no translation of gameplay data or user names.
+const Screen := preload("res://ui/battle_screen.gd")
+const Sfx := preload("res://ui/battle_fx/sfx.gd")
+var checks := 0
+var fails := 0
+
+func _initialize() -> void: call_deferred("_run")
+
+func check(ok: bool, why: String) -> void:
+	checks += 1
+	if not ok:
+		fails += 1
+		printerr("FAIL EN route: ", why)
+
+func frames() -> void:
+	for i in 6: await process_frame
+
+func labels_under(node: Node) -> Array[String]:
+	var found: Array[String] = []
+	for child: Node in node.find_children("*", "Label", true, false):
+		found.append(child.text)
+	return found
+
+func _run() -> void:
+	var old_path := OdLocale.preference_path
+	var cfg := "user://locale-route-%d.cfg" % Time.get_ticks_usec()
+	OdLocale.preference_path = cfg
+	OdLocale.load_preference()
+	var dir := "user://test_locale_route_%d" % Time.get_ticks_usec()
+	var old_volume := Sfx.volume
+	Sfx.volume = 0.0
+	var main: Control = preload("res://ui/main.tscn").instantiate()
+	main.save_directory = dir
+	main.playtest_enabled = false
+	main.bench_enabled = false
+	root.size = Vector2i(390,844)
+	root.add_child(main)
+	await frames()
+	check(main.screen_name == "intro", "native intro")
+	var intro: Control = main.screen
+	intro.name_edit.text = "Cún của tôi"
+	intro.language_buttons.en.pressed.emit()
+	intro.primary_button.pressed.emit()
+	await frames()
+	check(intro.prompt_label.text == "Cún của tôi is hungry.","English feed; preserve chosen name")
+	intro.primary_button.pressed.emit()
+	await frames()
+	check(intro.prompt_label.text.ends_with("Cún của tôi."), "English intro message")
+	intro.primary_button.pressed.emit()
+	await frames()
+	var b: Screen = main.battle
+	check(b != null and b.stage_name == "Bamboo Lane","actual English battle title")
+	if b != null:
+		b.finish_loading()
+		b.set_process(false)
+		check(b._count_label.text.begins_with("Pups "), "English dynamic battle count")
+		b.tap_cell(b.formation[0])
+		check(b.board.card.visible, "unit card opens")
+		check(b.start_button.get_minimum_size().x > 0, "translated button shaped")
+		b.start_button.pressed.emit()
+		b.skip_intro()
+		b.set_speed(4)
+		for tick in 8000:
+			if b.mode == Screen.Mode.RESULT: break
+			b._process(0.125)
+		check(b.mode == Screen.Mode.RESULT and b.sim.outcome == "won","real stage1 native battle win")
+		check(b.result_panel.reason_label.text == "The pack defeated every monster.","English real result")
+		check(b.result_panel.seconds_label.text.begins_with("Bamboo Lane · ") and b.result_panel.seconds_label.text.ends_with(" sec"),"English result date and stage")
+		check(b.result_panel.rows[0].text.begins_with("damage "),"English contribution row")
+		check(b.result_panel.title_label.get_total_character_count() == "VICTORY".length(), "English title actually shaped")
+		check(main.player.state.claimed == 1 and main.player.state.name == "Cún của tôi","progress/id/name preserved")
+		b.result_panel.list_button.pressed.emit()
+		await frames()
+		check(main.screen_name == "reward","native result transitions to reward (dynamic reward lane not covered)")
+	main.go("map",{"stage":2})
+	await frames()
+	check(main.screen.route_status.text == "Chapter 1 · 1/10 cleared","English chapter status")
+	check(main.screen.fight_button.text == "Fight stage 2","English stage button")
+	var map_labels := labels_under(main.screen._info)
+	check(map_labels.has("Stage 2 · Back Garden"),"localized real map stage")
+	check(map_labels.any(func(t: String) -> bool: return t.begins_with("Reward: ") and t.contains("rice")),"localized reward preview")
+	var money: String = main.screen.money_label.text
+	check(money.begins_with("Rice ") and money.contains("Stones "),"English top resources")
+	# Fixture only unlocks previous stages to inspect real side menus. Not a playtest of those stages.
+	for n in range(2,31):
+		check(main.player.claim_stage(n).ok, "fixture to side mode %d" % n)
+	main.go("tower")
+	await frames()
+	check(main.screen_name == "tower" and main.screen._floor_status.text == "Floor 1 · Fast monsters","English Tower detail")
+	check(main.screen.primary_button.text == "Fight floor 1","English Tower action")
+	main.go("weekly")
+	await frames()
+	check(main.screen_name == "weekly" and main.screen.count_label.text.ends_with("selected · Tap again to remove"),"English Weekly selection")
+	var loaners: Array = []
+	for id: String in main.screen.dog_buttons:
+		if not main.player.state.dogs.has(id):
+			loaners.append(main.screen.dog_buttons[id].text)
+	check(not loaners.is_empty() and loaners.all(func(t: String) -> bool: return t.ends_with(" · Loaned")),"English weekly loaner labels")
+	check(OdLocale.encounter_title(Challenges.tower_stage(30,0,1)) == "Lantern Tower · Floor 1","namespaced tower title")
+	check(OdLocale.encounter_title(Challenges.weekly_stage(30,3)).begins_with("Weekly Boss · "),"namespaced weekly title")
+	check(GameData.stage(2).name == "Vườn sau", "canonical data untouched")
+	main.go("settings")
+	await frames()
+	var before: Dictionary = main.player.state.duplicate(true)
+	main.screen.language_buttons.vi.pressed.emit()
+	main.go("map")
+	await frames()
+	check(main.screen.route_status.text.begins_with("Chương"), "VI same route after toggle")
+	check(main.player.state == before, "language change does not mutate progress or resources")
+	for node: Node in root.find_children("*","AudioStreamPlayer",true,false):
+		(node as AudioStreamPlayer).stop()
+		(node as AudioStreamPlayer).stream=null
+	main.free()
+	Sfx.volume=old_volume
+	for i in 20: await process_frame
+	for n: String in DirAccess.get_files_at(dir): DirAccess.remove_absolute(dir.path_join(n))
+	DirAccess.remove_absolute(dir)
+	DirAccess.remove_absolute(cfg)
+	OdLocale.preference_path=old_path
+	OdLocale.load_preference()
+	print("%s locale playable route %d/%d" % ["PASS" if fails==0 else "FAIL",checks-fails,checks])
+	quit(0 if fails==0 else 1)

@@ -1,6 +1,6 @@
 # Bàn giao • 24/12/2026
 
-**Bước 4 được phép phát triển** từ 24/12/2026 14:47 ICT. Bản PC 20 màn tại `14be91d` vẫn là mốc để thử với người lạ, **chưa có kết quả Cổng A**. [Quyết định và phạm vi](PLAN.md).
+**Bước 4 có bản kỹ thuật đủ 60 màn, 12 cún và các mode chính** từ đợt phát triển 24/12/2026 (chủ dự án cho code 14:47 ICT). Chưa nghiệm thu phát hành, nghệ thuật/thiết bị/người chơi thật. Bản PC 20 màn tại `14be91d` vẫn là mốc để thử với người lạ, **chưa có kết quả Cổng A**. [Quyết định và phạm vi](PLAN.md).
 
 ## Đã có
 
@@ -8,7 +8,7 @@
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu v4, đọc v1/v2/v3, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 50 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
+- 55 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 
@@ -30,6 +30,8 @@
 - Nhiệm vụ ngày mở từ ngày chơi thứ hai: rương 2 phần + hoàn thành 1 trận chiến dịch được 1 phần + 1 xu, tổng 3 phần cơm/đá theo luật; [biên bản và save v4](qa/step4/daily/README.md). Ngày đầu giữ rương cũ; trận tháp/tuần không tính nhiệm vụ.
 
 - Shop đổi phần thưởng đã dùng được: Xu đổi mảnh cún đã có hoặc đá, bánh thưởng đổi mảnh cho cún chọn; [bằng chứng](qa/step4/shop/README.md). Không tiền thật/gacha; giá thử nghiệm, mũ chưa có.
+
+- Tiếng Việt/English chọn từ intro hoặc Settings, lưu riêng tùy chọn; [native QA](qa/step4/locale/README.md) qua Intro/Home/Map/Battle/Result, hồ sơ/túi/đội, Tower/Weekly/Daily/Shop và epilogue. Đây là phạm vi đã thử, chưa chứng nhận mọi dòng thoại/glyph/pixel.
 
 ## Chưa làm hoặc chưa biết
 

@@ -46,8 +46,8 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	panel.add_child(column)
 	_column = column
 	title_label = UiTheme.label(TITLES.get(shown.outcome, ""), 34, UiTheme.GOLD, true)
-	seconds_label = UiTheme.label("%s · %s giây" % [stage_name,
-			UiTheme.seconds(int(shown.ticks) * DogBattle.TICK_MS)], 14, UiTheme.MUTED)
+	seconds_label = UiTheme.label(OdLocale.text("%s · %s giây", [stage_name,
+			UiTheme.seconds(int(shown.ticks) * DogBattle.TICK_MS)]), 14, UiTheme.MUTED)
 	reason_label = UiTheme.label(Report.reason_text(sim, start_cells), 14)
 	for line: Label in [title_label, seconds_label, reason_label]:
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -57,7 +57,7 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	for i: int in shown.stats.size():
 		var stat: Dictionary = shown.stats[i]
 		var unit := sim.units[int(stat.unit)]
-		var who := UiTheme.label(unit.name + (" (gục)" if unit.hp <= 0 else ""), 13, UiTheme.GOLD, true)
+		var who := UiTheme.label(unit.name + (OdLocale.text(" (gục)") if unit.hp <= 0 else ""), 13, UiTheme.GOLD, true)
 		# Tên do chủ đàn đặt có thể dài 12 ký tự, cộng nhãn "gục".
 		# Giữ đúng tên, xuống dòng trong cột; không làm cả hộp kết quả rộng hơn màn.
 		who.custom_minimum_size = Vector2(104, 0)

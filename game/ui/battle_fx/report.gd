@@ -38,38 +38,38 @@ static func reason_text(sim: DogBattle, _start_cells: Array[int]) -> String:
 			foes_left += 1
 	var won := sim.outcome == "won"
 	if sim.stage.goal == "hold" and sim.reason != "elimination":
-		return "Đàn giữ cọc %s giây, quái %s giây." % [UiTheme.seconds(sim.hold_ms[0]), UiTheme.seconds(sim.hold_ms[1])]
+		return OdLocale.text("Đàn giữ cọc %s giây, quái %s giây.", [UiTheme.seconds(sim.hold_ms[0]), UiTheme.seconds(sim.hold_ms[1])])
 	if won:
-		return "Đàn đã đuổi hết quái."
+		return OdLocale.text("Đàn đã đuổi hết quái.")
 	var fall := first_fall(sim)
 	var top := top_foe(sim)
 	var lines: Array[String] = []
 	if sim.reason == "timeout":
-		lines.append("Hết giờ mà còn %d quái." % foes_left)
+		lines.append(OdLocale.text("Hết giờ mà còn %d quái.", foes_left))
 	if not fall.is_empty():
-		lines.append("%s gục sớm nhất (giây %s) vì %s." % [fall.victim.name,
-				UiTheme.seconds(int(fall.tick) * DogBattle.TICK_MS), "gạch nóng" if fall.source == "kiln" else fall.killer.name])
+		lines.append(OdLocale.text("%s gục sớm nhất (giây %s) vì %s.", [fall.victim.name,
+				UiTheme.seconds(int(fall.tick) * DogBattle.TICK_MS), OdLocale.text("gạch nóng") if fall.source == "kiln" else (OdLocale.text(fall.killer.name) if fall.killer.is_foe else fall.killer.name)]))
 	if top.amount > 0:
-		lines.append("Gây đau nhất: %s (%d)." % [top.name, top.amount])
+		lines.append(OdLocale.text("Gây đau nhất: %s (%d).", [OdLocale.text(top.name), top.amount]))
 	return " ".join(lines)
 
 
 ## Một dòng đóng góp của một cún; chỉ kể số khác 0.
 static func contribution(stat: Dictionary, set4: String) -> String:
-	var parts: Array[String] = ["đánh %d" % stat.damage]
+	var parts: Array[String] = [OdLocale.text("đánh %d", stat.damage)]
 	if stat.shielded > 0:
-		parts.append("che %d" % stat.shielded)
+		parts.append(OdLocale.text("che %d", stat.shielded))
 	if stat.healed > 0:
-		parts.append("hồi %d" % stat.healed)
+		parts.append(OdLocale.text("hồi %d", stat.healed))
 	if stat.gauge_given > 0:
-		parts.append("cho thanh %d%%" % (stat.gauge_given / 10))
+		parts.append(OdLocale.text("cho thanh %d%%", stat.gauge_given / 10))
 	if stat.gauge_cut > 0:
-		parts.append("lùi quái %d%%" % (stat.gauge_cut / 10))
+		parts.append(OdLocale.text("lùi quái %d%%", stat.gauge_cut / 10))
 	match set4:
 		"canh":
-			parts.append("Canh Sân đỡ %d" % stat.set_value)
+			parts.append(OdLocale.text("Canh Sân đỡ %d", stat.set_value))
 		"san":
-			parts.append("Săn Đêm thêm %d" % stat.set_value)
+			parts.append(OdLocale.text("Săn Đêm thêm %d", stat.set_value))
 		"chay":
-			parts.append("Chạy Đồng +%d%% thanh đầu" % (stat.set_value / 10))
+			parts.append(OdLocale.text("Chạy Đồng +%d%% thanh đầu", stat.set_value / 10))
 	return " · ".join(parts)

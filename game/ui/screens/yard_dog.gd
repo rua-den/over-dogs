@@ -118,7 +118,7 @@ func react(others: Array) -> void:
 	if busy:
 		return
 	busy = true
-	say(SAY.get(dog_id, "Gâu!"))
+	say(OdLocale.text(SAY.get(dog_id, "Gâu!")))
 	_stand()
 	var home := position
 	var tween := create_tween()

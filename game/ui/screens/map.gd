@@ -51,7 +51,7 @@ func build() -> void:
 	else:
 		tabs = row(body)
 	for id: int in _routes:
-		var name_text: String = _chapters.get(id, {}).get("name", "Chương %d" % id)
+		var name_text: String = _chapters.get(id, {}).get("name", OdLocale.text("Chương %d", id))
 		var tab := button(name_text, _pick_chapter.bind(id), 56, 52)
 		tab.set_meta("chapter_id", id)
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -122,9 +122,9 @@ func _show_chapter() -> void:
 	_field.texture = background if background != null else TEMP_MAP
 	var ids: Array = _routes[chapter]
 	var cleared := ids.filter(func(n: int) -> bool: return n <= player.state.claimed).size()
-	route_status.text = "Chương %d · Đã qua %d/%d màn" % [chapter, cleared, ids.size()]
+	route_status.text = OdLocale.text("Chương %d · Đã qua %d/%d màn", [chapter, cleared, ids.size()])
 	if background == null or meta.get("art_temporary", false) == true:
-		route_status.text += " · Nền tạm"
+		route_status.text += OdLocale.text(" · Nền tạm")
 	for node: Node in _trail.get_children():
 		_trail.remove_child(node)
 		node.queue_free()
@@ -160,7 +160,7 @@ func _node(n: int) -> Button:
 	var node: Button
 	if _boss(n):
 		var face := DogView.make(GameData.foe(GameData.stage(n).foes[0].foe).art, 76, {}, "down")
-		var words := UiTheme.label(("Trùm " if n % PER_CHAPTER == 0 else "") + label, 13, UiTheme.INK, true)
+		var words := UiTheme.label((OdLocale.text("Trùm ") if n % PER_CHAPTER == 0 else "") + label, 13, UiTheme.INK, true)
 		node = tile(_pick.bind(n), Vector2(side, side), [face, words])
 	else:
 		node = button(label, _pick.bind(n), side, side)
@@ -256,8 +256,8 @@ func _show_info() -> void:
 		node.queue_free()
 	var stage := GameData.stage(selected)
 	var goal: String = {"hold": "Giữ cọc", "survive": "Sống sót"}.get(stage.goal, "Đuổi hết quái")
-	_info.add_child(wrapped("Màn %d · %s" % [selected, stage.name], 18, UiTheme.INK, true))
-	_info.add_child(wrapped("%s. %s" % [goal, stage.tip], 14, UiTheme.MUTED))
+	_info.add_child(wrapped(OdLocale.text("Màn %d · %s", [selected, OdLocale.text(stage.name)]), 18, UiTheme.INK, true))
+	_info.add_child(wrapped("%s. %s" % [OdLocale.text(goal), OdLocale.text(stage.tip)], 14, UiTheme.MUTED))
 
 	var foes := HFlowContainer.new()
 	foes.add_theme_constant_override("h_separation", 2)
@@ -274,7 +274,7 @@ func _show_info() -> void:
 	if player.lends_may(selected):
 		_info.add_child(wrapped("Mây sang giúp trận này.", 14, UiTheme.HP, true))
 	_info.add_child(wrapped(_reward_text(selected), 14, UiTheme.GOLD, true))
-	fight_button.text = "Đánh lại màn %d" % selected if selected <= player.state.claimed else "Đánh màn %d" % selected
+	fight_button.text = OdLocale.text("Đánh lại màn %d" if selected <= player.state.claimed else "Đánh màn %d", selected)
 
 
 func _reward_text(n: int) -> String:
@@ -285,16 +285,16 @@ func _reward_text(n: int) -> String:
 		var left: int = int(eco.replay.per_day) - int(record.get("replays", 0))
 		if left <= 0:
 			return "Hôm nay hết lượt thưởng. Đánh cho vui vẫn được."
-		return "Thưởng đánh lại: %s cơm (còn %d lượt)" % [Player.group(Progression._mul(rice, eco.replay.reward_pm)), left]
-	var parts: Array[String] = ["%s cơm" % Player.group(rice), "%d đá" % eco.stage_reward.stone]
+		return OdLocale.text("Thưởng đánh lại: %s cơm (còn %d lượt)", [Player.group(Progression._mul(rice, eco.replay.reward_pm)), left])
+	var parts: Array[String] = [OdLocale.text("%s cơm", Player.group(rice)), OdLocale.text("%d đá", eco.stage_reward.stone)]
 	# Thưởng thêm của trùm và mảnh theo chuyện, đúng như Player.claim_stage.
 	if n % int(eco.stage_reward.boss_every) == 0:
-		parts.append("%d mảnh %s" % [eco.stage_reward.boss_shards, player.dog_name(player.state.focus)])
+		parts.append(OdLocale.text("%d mảnh %s", [eco.stage_reward.boss_shards, player.dog_name(player.state.focus)]))
 	if n % int(eco.story_shards.every) == 0:
-		parts.append("%d mảnh %s" % [eco.story_shards.amount, player.dog_name(eco.story_shards.dog)])
+		parts.append(OdLocale.text("%d mảnh %s", [eco.story_shards.amount, player.dog_name(eco.story_shards.dog)]))
 	if n <= eco.drops.size():
-		parts.append(GameData.item(eco.drops[n - 1]).name.to_lower())
+		parts.append(OdLocale.text(GameData.item(eco.drops[n - 1]).name).to_lower())
 	for arrival: Dictionary in eco.arrivals:
 		if arrival.stage == n and not player.state.dogs.has(arrival.dog):
-			parts.append("%s về đàn" % GameData.dog(arrival.dog).name)
-	return "Thưởng: " + ", ".join(parts)
+			parts.append(OdLocale.text("%s về đàn", GameData.dog(arrival.dog).name))
+	return OdLocale.text("Thưởng: ") + ", ".join(parts)

@@ -22,23 +22,23 @@ func build() -> void:
 	var nstone := int(eco.stage_reward.stone)
 	var chest := card(body)
 	chest.add_child(wrapped("Rương vắng nhà",18,UiTheme.INK,true))
-	chest.add_child(wrapped("%s cơm · %s đá · %d mảnh %s" % [
+	chest.add_child(wrapped(OdLocale.text("%s cơm · %s đá · %d mảnh %s", [
 		Player.group(chest_shares*rice), Player.group(int(eco.daily.stone)+chest_shares*nstone),
-		eco.daily.shards, player.dog_name(player.state.focus)],15,UiTheme.INK))
-	chest_button = button("Đã mở rương" if ledger.chest else "Mở rương",
+		eco.daily.shards, player.dog_name(player.state.focus)]),15,UiTheme.INK))
+	chest_button = button(OdLocale.text("Đã mở rương" if ledger.chest else "Mở rương"),
 		func() -> void: claim_requested.emit("chest"),56,56)
 	chest_button.disabled = ledger.chest
 	chest.add_child(chest_button)
 	if ledger.split:
 		var quest := card(body)
 		quest.add_child(wrapped("Dẫn đàn ra trận",18,UiTheme.INK,true))
-		quest_hint = wrapped("Đã nhận thưởng hôm nay." if ledger.quest else
+		quest_hint = wrapped(OdLocale.text("Đã nhận thưởng hôm nay." if ledger.quest else
 			("Đã xong một trận. Nhận phần của đàn nhé!" if ledger.finished else
-			"Chơi hết 1 trận ở bản đồ thường. Thắng hoặc thua đều tính."),15,UiTheme.INK)
+			"Chơi hết 1 trận ở bản đồ thường. Thắng hoặc thua đều tính.")),15,UiTheme.INK)
 		quest.add_child(quest_hint)
-		quest.add_child(wrapped("%s cơm · %s đá · %d xu" % [Player.group(rice),nstone,Daily.QUEST_COINS],15,UiTheme.GOLD))
-		quest_button = button("Đã nhận nhiệm vụ" if ledger.quest else
-			("Nhận quà nhiệm vụ" if ledger.finished else "Tới bản đồ"),func() -> void:
+		quest.add_child(wrapped(OdLocale.text("%s cơm · %s đá · %d xu", [Player.group(rice),nstone,Daily.QUEST_COINS]),15,UiTheme.GOLD))
+		quest_button = button(OdLocale.text("Đã nhận nhiệm vụ" if ledger.quest else
+			("Nhận quà nhiệm vụ" if ledger.finished else "Tới bản đồ")),func() -> void:
 				if ledger.finished: claim_requested.emit("quest")
 				else: fight_requested.emit(),56,56)
 		quest_button.disabled = ledger.quest

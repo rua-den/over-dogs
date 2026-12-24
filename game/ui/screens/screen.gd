@@ -110,7 +110,7 @@ func refresh_money() -> void:
 		return
 	# Số trong bộ nhớ chưa chắc đã vào kho.
 	money_label.text = "Chưa lưu được" if app.unsaved != "" \
-			else "Cơm %s · Đá %s" % [Player.group(player.state.rice), Player.group(player.state.stone)]
+			else OdLocale.text("Cơm %s · Đá %s", [Player.group(player.state.rice), Player.group(player.state.stone)])
 
 
 func button(text: String, action: Callable, width: float = 56, height: float = BUTTON_H) -> Button:

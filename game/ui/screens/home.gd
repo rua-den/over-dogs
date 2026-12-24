@@ -1,6 +1,7 @@
 extends "res://ui/screens/screen.gd"
 ## Sân nhà: đàn đi lại; bát cơm, rương, máy ảnh chạm ngay trong sân.
 
+const YardDisplay := preload("res://ui/i18n/yard_display.gd")
 const YardDog := preload("res://ui/screens/yard_dog.gd")
 const YardItem := preload("res://ui/screens/yard_item.gd")
 const GearButton := preload("res://ui/screens/gear_button.gd")
@@ -54,7 +55,7 @@ func build() -> void:
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
 	words.add_theme_constant_override("separation", 0)
 	strip.add_child(words)
-	var pack := UiTheme.label("Đàn %s · %d cún" % [player.dog_name("vang"), player.state.dogs.size()], 15, UiTheme.INK, true)
+	var pack := UiTheme.label(OdLocale.text("Đàn %s · %d cún", [player.dog_name("vang"), player.state.dogs.size()]), 15, UiTheme.INK, true)
 	pack.clip_text = true
 	pack.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	words.add_child(pack)
@@ -84,14 +85,14 @@ func build() -> void:
 		dogs.append(dog)
 
 	if app.unlocked("meals"):
-		bowl_button = _item("bowl", "Bát cơm", show_meals)
+		bowl_button = _item("bowl", OdLocale.text("Bát cơm"), show_meals)
 		_refresh_meal()
 	if app.unlocked("chest"):
-		chest_button = _item("chest", "Quà ngày" if player.state.played >= 2 else "Rương", open_chest)
+		chest_button = _item("chest", OdLocale.text("Quà ngày" if player.state.played >= 2 else "Rương"), open_chest)
 		var ledger := player.daily_status()
 		chest_button.ready_bounce = not ledger.is_empty() and (not ledger.chest or (ledger.finished and not ledger.quest))
 	if app.unlocked("photo"):
-		photo_button = _item("photo", "Ảnh đàn", func() -> void: app.go("photo"))
+		photo_button = _item("photo", OdLocale.text("Ảnh đàn"), func() -> void: app.go("photo"))
 	resized.connect(_layout)
 	_layout.call_deferred()
 
@@ -106,7 +107,7 @@ func _item(kind: String, text: String, action: Callable) -> Button:
 
 func _build_bottom() -> void:
 	var goal := player.next_goal()
-	var text: String = goal.text
+	var text: String = YardDisplay.goal(player, goal)
 	text = text.left(1).to_upper() + text.substr(1)
 	if app.unlocked("level"):
 		goal_button = button("◎ " + text, _go_goal, 56, 52)
@@ -116,16 +117,16 @@ func _build_bottom() -> void:
 
 	var nav := row(_bottom, 6)
 	if app.unlocked("level"):
-		dogs_button = _nav(nav, "Đàn chó", func() -> void: app.go("dogs"))
+		dogs_button = _nav(nav, OdLocale.text("Đàn chó"), func() -> void: app.go("dogs"))
 	if app.unlocked("gear"):
-		bag_button = _nav(nav, "Đồ", func() -> void: app.go("bag"))
+		bag_button = _nav(nav, OdLocale.text("Đồ"), func() -> void: app.go("bag"))
 	if app.unlocked("team"):
-		team_button = _nav(nav, "Đội", func() -> void: app.go("team"))
-	map_button = _nav(nav, "Bản đồ", func() -> void: app.go("map"))
+		team_button = _nav(nav, OdLocale.text("Đội"), func() -> void: app.go("team"))
+	map_button = _nav(nav, OdLocale.text("Bản đồ"), func() -> void: app.go("map"))
 
 	var next: int = mini(player.state.claimed + 1, GameData.stage_count())
 	var all_done: bool = player.state.claimed >= GameData.stage_count()
-	primary_button = button("Chơi lại màn %d" % next if all_done else "Đi tiếp: Màn %d" % next,
+	primary_button = button(OdLocale.text("Chơi lại màn %d" if all_done else "Đi tiếp: Màn %d", next),
 			func() -> void: app.open_stage(next))
 	UiTheme.set_gold(primary_button, true)
 	primary_button.add_theme_font_size_override("font_size", 19)
@@ -133,7 +134,7 @@ func _build_bottom() -> void:
 		var actions := row(_bottom, 6)
 		primary_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		actions.add_child(primary_button)
-		tower_button = button("Tháp đèn", func() -> void: app.go("tower"), 92, 56)
+		tower_button = button(OdLocale.text("Tháp đèn"), func() -> void: app.go("tower"), 92, 56)
 		actions.add_child(tower_button)
 	else:
 		_bottom.add_child(primary_button)
@@ -223,7 +224,7 @@ func _refresh_meal() -> void:
 	if bowl_button == null:
 		return
 	var meal: Dictionary = player.state.meal
-	bowl_button.caption("%s ×%d" % [Player.MEALS[meal.id].name, meal.left] if meal.left > 0 else "Bát cơm")
+	bowl_button.caption("%s ×%d" % [OdLocale.text(Player.MEALS[meal.id].name), meal.left] if meal.left > 0 else OdLocale.text("Bát cơm"))
 
 
 ## Mỗi lúc chỉ một con nói.
@@ -239,13 +240,13 @@ func _poke(dog: Button) -> void:
 
 
 func show_meals() -> void:
-	var parts: Array = [wrapped("Cả đàn ăn chung một món, dùng trong %d trận. Miễn phí." % Player.MEAL_FIGHTS,
+	var parts: Array = [wrapped(OdLocale.text("Cả đàn ăn chung một món, dùng trong %d trận. Miễn phí.", Player.MEAL_FIGHTS),
 			14, UiTheme.MUTED, false, true)]
 	var choices: Array = []
 	for id: String in Player.MEALS:
 		var meal: Dictionary = Player.MEALS[id]
 		var mark: String = "✓ " if player.state.meal.id == id else ""
-		choices.append([mark + "%s · %s" % [meal.name, meal.text], _eat.bind(id), player.state.meal.id == id])
+		choices.append([mark + "%s · %s" % [OdLocale.text(meal.name), OdLocale.text(meal.text)], _eat.bind(id), player.state.meal.id == id])
 	choices.append(["Đóng", func() -> void: pass])
 	var box: Control = app.popup("Bát cơm", parts, choices)
 	for node: Node in box.find_children("*", "Button", true, false):
@@ -255,7 +256,7 @@ func show_meals() -> void:
 
 func _eat(id: String) -> void:
 	if app.done(player.choose_meal(id), "feed"):
-		app.show_toast("Cả đàn ăn %s." % Player.MEALS[id].name.to_lower())
+		app.show_toast(OdLocale.text("Cả đàn ăn %s.", OdLocale.text(Player.MEALS[id].name).to_lower()))
 		_refresh_meal()
 		for dog: Button in dogs:
 			dog.hop()
@@ -274,12 +275,12 @@ func open_chest() -> void:
 	chest_button.ready_bounce = false
 	chest_button.queue_redraw()
 	if app.unsaved != "":
-		app.popup("Chưa lưu được", [wrapped("Quà trong rương đang được giữ, chưa vào kho.", 16, UiTheme.INK, false, true)],
+		app.popup("Chưa lưu được", [wrapped(OdLocale.text("Quà trong rương đang được giữ, chưa vào kho."), 16, UiTheme.INK, false, true)],
 				[["Đóng", func() -> void: app.go("home"), true]])
 		return
 	app.play("equip")
-	var lines: Array = [wrapped("+%s cơm" % Player.group(got.reward.rice), 18, UiTheme.INK, true, true),
-		wrapped("+%s đá rèn" % Player.group(got.reward.stone), 18, UiTheme.INK, true, true)]
+	var lines: Array = [wrapped(OdLocale.text("+%s cơm", Player.group(got.reward.rice)), 18, UiTheme.INK, true, true),
+		wrapped(OdLocale.text("+%s đá rèn", Player.group(got.reward.stone)), 18, UiTheme.INK, true, true)]
 	for id: String in got.reward.shards:
-		lines.append(wrapped("+%d mảnh %s" % [got.reward.shards[id], player.dog_name(id)], 18, UiTheme.INK, true, true))
+		lines.append(wrapped(OdLocale.text("+%d mảnh %s", [got.reward.shards[id], player.dog_name(id)]), 18, UiTheme.INK, true, true))
 	app.popup("Rương vắng nhà", lines, [["Nhận", func() -> void: app.go("home"), true]])

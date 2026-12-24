@@ -20,8 +20,8 @@ func back() -> void:
 func build() -> void:
 	_entry = "tower" if args.get("from") == "tower" and app.unlocked("tower") else "daily"
 	frame("Đổi quà")
-	wallet = wrapped("Có %s xu · %s bánh thưởng" % [Player.group(player.state.coins),
-		Player.group(player.state.treats)], 17, UiTheme.GOLD, true)
+	wallet = wrapped(OdLocale.text("Có %s xu · %s bánh thưởng", [Player.group(player.state.coins),
+		Player.group(player.state.treats)]), 17, UiTheme.GOLD, true)
 	body.add_child(wallet)
 	body.add_child(wrapped("Đổi tài nguyên cố định. Không ngẫu nhiên, không dùng tiền thật.",14,UiTheme.MUTED))
 	dog_picker = OptionButton.new()
@@ -42,8 +42,8 @@ func build() -> void:
 	dog_picker.item_selected.connect(_select)
 	details = wrapped("",15,UiTheme.INK)
 	body.add_child(details)
-	shard_button = button("%d xu → 1 mảnh cún" % Exchange.PRICE_SHARD, _exchange.bind("shard"))
-	stone_button = button("%d xu → %d đá rèn" % [Exchange.PRICE_STONE,Exchange.STONE_GAIN], _exchange.bind("stone"))
+	shard_button = button(OdLocale.text("%d xu → 1 mảnh cún",Exchange.PRICE_SHARD), _exchange.bind("shard"))
+	stone_button = button(OdLocale.text("%d xu → %d đá rèn",[Exchange.PRICE_STONE,Exchange.STONE_GAIN]), _exchange.bind("stone"))
 	treat_button = button("1 bánh thưởng → 1 mảnh cún", _exchange.bind("treat"))
 	for node: Button in [shard_button,treat_button,stone_button]:
 		node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -65,14 +65,14 @@ func _select(index: int) -> void:
 func _refresh() -> void:
 	if not selected.is_empty():
 		var star := int(player.state.dogs[selected].star)
-		details.text = "%s · Sao %d/%d · Có %d mảnh" % [player.dog_name(selected),star,
-			GameData.economy().growth.max_star,player.state.shards.get(selected,0)]
+		details.text = OdLocale.text("%s · Sao %d/%d · Có %d mảnh",[player.dog_name(selected),star,
+			GameData.economy().growth.max_star,player.state.shards.get(selected,0)])
 	for kind: String in ["shard","stone","treat"]:
 		var offer := player.exchange_quote(kind, "" if kind=="stone" else selected)
 		_offers[kind]=offer
 		var node: Button = {"shard":shard_button,"stone":stone_button,"treat":treat_button}[kind]
 		node.disabled = not offer.ok or app.unsaved!=""
-		node.tooltip_text = Player.REASONS.get(offer.reason,"") if not offer.ok else ""
+		node.tooltip_text = OdLocale.text(Player.REASONS.get(offer.reason,"")) if not offer.ok else ""
 
 
 func _exchange(kind: String) -> void:

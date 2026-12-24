@@ -81,7 +81,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	stage = source_stage
 	squad = source_squad
 	foe_pm = source_foe_pm
-	stage_name = str(stage.get("name", GameData.stage(int(stage.id) if stage.id is int else 0).get("name", "Trận")))
+	stage_name = OdLocale.encounter_title(stage, str(stage.get("name", GameData.stage(int(stage.id) if stage.id is int else 0).get("name", "Trận"))))
 	formation = source_formation.slice(0, squad.size())
 	if DogBattle.check(stage, formation, squad, foe_pm) != "":
 		formation = DEFAULT_CELLS.slice(0, squad.size())
@@ -237,13 +237,13 @@ func _refresh_setup() -> void:
 	elif stage.has("hot_cells"):
 		_text_label.text = "Giữ 2/3 cọc đủ 20 giây. Ô gạch cam đốt cả hai phe sau mỗi lượt." if stage.goal == "hold" else "Ô gạch cam: kết lượt trên đó mất 5% máu tối đa, trừ khiên trước."
 	elif stage.has("conceal_cells"):
-		_text_label.text = "Bụi ngô gạch xanh: chỉ địch kề bên mới nhắm được quân trong bụi."
+		_text_label.text = OdLocale.text("Bụi ngô gạch xanh: chỉ địch kề bên mới nhắm được quân trong bụi.")
 		if stage.goal == "hold":
-			_text_label.text += " Giữ 2/3 cọc đủ 20 giây."
+			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
 	elif int(stage.get("range_penalty", 0)) > 0:
-		_text_label.text = "Giếng tối: tầm đánh thường ngắn 1 ô (tối thiểu 1)."
+		_text_label.text = OdLocale.text("Giếng tối: tầm đánh thường ngắn 1 ô (tối thiểu 1).")
 		if stage.goal == "hold":
-			_text_label.text += " Giữ 2/3 cọc đủ 20 giây."
+			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
 	elif stage.goal == "hold":
 		_text_label.text = "Giữ 2/3 cọc đủ 20 giây để thắng, tối đa 90 giây. Chạm cún hoặc quái để xem."
 	else:
@@ -257,16 +257,16 @@ func _refresh_setup() -> void:
 ## Thẻ nhỏ: vai, tập tính một dòng. Cún thì thẻ ở trên, quái thì thẻ ở dưới.
 func _show_unit_card(id: int) -> void:
 	var unit := sim.units[id]
-	var reach := "tầm %d" % unit.range
+	var reach := OdLocale.text("tầm %d", unit.range)
 	if unit.is_foe:
 		var detail: String = Texts.FOES.get(unit.roster_id, "Quái.")
 		if unit.shell_plates > 0:
-			detail = "Giáp nung %d mảnh: mỗi chiêu gây sát thương phá một mảnh, vỡ hết mới đánh đủ lực." % unit.shell_plates
-		board.show_card("%s · %s" % [unit.name, reach], detail, false)
+			detail = OdLocale.text("Giáp nung %d mảnh: mỗi chiêu gây sát thương phá một mảnh, vỡ hết mới đánh đủ lực.", unit.shell_plates)
+		board.show_card("%s · %s" % [OdLocale.text(unit.name), reach], OdLocale.text(detail), false)
 	else:
 		var skill: Array = Texts.SKILLS.get(unit.skill, ["", ""])
-		board.show_card("%s · %s · %s" % [unit.name, Texts.ROLES.get(unit.role, ""), reach],
-				"%s: %s" % [skill[0], skill[1]], true)
+		board.show_card("%s · %s · %s" % [unit.name, OdLocale.text(Texts.ROLES.get(unit.role, "")), reach],
+				"%s: %s" % [OdLocale.text(skill[0]), OdLocale.text(skill[1])], true)
 
 
 ## Chỉ khi xếp đội: chọn cún rồi chọn ô đích để dời hoặc đổi chỗ.
@@ -341,7 +341,7 @@ func start() -> void:
 			var feet := board.centre(token.shown_cell) + Vector2(0, board.cell_px * 0.3)
 			board.spawn("impact", feet, feet, 350.0, 690.0)
 			board.spawn("run_dust", feet - Vector2(board.cell_px, 0), feet + Vector2(board.cell_px, 0), 500.0, 690.0)
-			board.show_banner("%s ra sân" % token.unit.name, BOSS_INTRO_MS)
+			board.show_banner(OdLocale.text("%s ra sân", OdLocale.text(token.unit.name) if token.unit.is_foe else token.unit.name), BOSS_INTRO_MS)
 		else:
 			token.act("snap" if token.unit.is_foe else "hop", INTRO_MS * 0.6, Vector2.ZERO,
 					INTRO_MS * (0.35 if token.unit.is_foe else 0.0))
@@ -439,7 +439,7 @@ func _play_next() -> void:
 	_hold_left = played.beat
 	if played.skill != "":
 		board.show_skill(int(event.actor), played.skill, maxf(700.0 / speed, 350.0))
-		_text_label.text = "%s: %s" % [sim.units[int(event.actor)].name, Texts.SKILLS[played.skill][1]]
+		_text_label.text = "%s: %s" % [sim.units[int(event.actor)].name, OdLocale.text(Texts.SKILLS[played.skill][1])]
 	if event.kind == "scare":
 		_text_label.text = "Bù Nhìn Rơm dọa cún lùi!"
 	if played.sound != "":
@@ -482,14 +482,14 @@ func _tower_deadline() -> bool:
 
 
 func _update_status() -> void:
-	_count_label.text = "Cún %d · Quái %d" % [_alive(false), _alive(true)]
+	_count_label.text = OdLocale.text("Cún %d · Quái %d", [_alive(false), _alive(true)])
 	if stage.goal == "hold":
-		_clock_label.text = "Trận %s / 90 giây · giữ 2/3 cọc" % UiTheme.seconds(sim.tick * DogBattle.TICK_MS)
-		_ally_label.text = "● Đàn %s / 20s" % UiTheme.seconds(sim.hold_ms[0])
-		_foe_label.text = "Quái %s / 20s ▼" % UiTheme.seconds(sim.hold_ms[1])
+		_clock_label.text = OdLocale.text("Trận %s / 90 giây · giữ 2/3 cọc", UiTheme.seconds(sim.tick * DogBattle.TICK_MS))
+		_ally_label.text = OdLocale.text("● Đàn %s / 20s", UiTheme.seconds(sim.hold_ms[0]))
+		_foe_label.text = OdLocale.text("Quái %s / 20s ▼", UiTheme.seconds(sim.hold_ms[1]))
 	elif _tower_deadline():
 		var remaining := maxi(0, int(stage.max_ticks) - sim.tick) * DogBattle.TICK_MS
-		_clock_label.text = "Đèn tắt sau %s giây" % UiTheme.seconds(remaining)
+		_clock_label.text = OdLocale.text("Đèn tắt sau %s giây", UiTheme.seconds(remaining))
 
 
 func _show_result() -> void:

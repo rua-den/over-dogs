@@ -10,9 +10,9 @@ var _habits: VBoxContainer
 
 
 func build() -> void:
-	frame("Đội ra trận")
+	frame(OdLocale.text("Đội ra trận"))
 	picked = player.state.team.duplicate()
-	body.add_child(wrapped("Chạm để bỏ hoặc thêm. Cần đủ %d cún." % _need(), 14, UiTheme.MUTED))
+	body.add_child(wrapped(OdLocale.text("Chạm để bỏ hoặc thêm. Cần đủ %d cún.", _need()), 14, UiTheme.MUTED))
 	_grid = GridContainer.new()
 	_grid.columns = 3
 	_grid.add_theme_constant_override("h_separation", 8)
@@ -20,7 +20,7 @@ func build() -> void:
 	body.add_child(_grid)
 	_bonus = card(body)
 	_habits = card(body)
-	primary("Lưu đội", _save)
+	primary(OdLocale.text("Lưu đội"), _save)
 	_refresh()
 
 
@@ -48,8 +48,10 @@ func _refresh() -> void:
 		node.queue_free()
 	for id: String in player.state.dogs:
 		var at := picked.find(id)
-		var name := UiTheme.label(player.dog_name(id), 14, UiTheme.INK, true)
-		var role := UiTheme.label(("✓ " if at >= 0 else "") + Texts.ROLES[GameData.dog(id).role], 13,
+		var name := UiTheme.label("", 14, UiTheme.INK, true)
+		name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		name.text = player.dog_name(id)
+		var role := UiTheme.label(("✓ " if at >= 0 else "") + OdLocale.text(Texts.ROLES[GameData.dog(id).role]), 13,
 				UiTheme.GOLD if at >= 0 else UiTheme.MUTED, at >= 0)
 		var node := tile(toggle.bind(id), Vector2(108, 142), [portrait(GameData.dog(id).art, 68), name, role], at >= 0)
 		fit_card_name(name, node)
@@ -60,7 +62,7 @@ func _refresh() -> void:
 		_bonus.remove_child(node)
 		node.queue_free()
 	var chosen := picked.filter(func(id: String) -> bool: return id != "")
-	_bonus.add_child(wrapped("Phối hợp đội", 16, UiTheme.INK, true))
+	_bonus.add_child(wrapped(OdLocale.text("Phối hợp đội"), 16, UiTheme.INK, true))
 	var now := Progression.synergy(chosen)
 	var before := Progression.synergy(player.state.team)
 	for stat: String in ["hp", "power"]:
@@ -69,27 +71,27 @@ func _refresh() -> void:
 		var value: int = now[stat] / 10
 		@warning_ignore("integer_division")
 		var change: int = value - int(before[stat]) / 10
-		var text := "+%d%% %s cả đội" % [value, label]
+		var text := OdLocale.text("+%d%% %s cả đội", [value, OdLocale.text(label)])
 		var color := UiTheme.INK
 		if change > 0:
-			text += "   ▲ được thêm %d%%" % change
+			text += OdLocale.text("   ▲ được thêm %d%%", change)
 			color = UiTheme.HP
 		elif change < 0:
-			text += "   ▼ mất %d%%" % -change
+			text += OdLocale.text("   ▼ mất %d%%", -change)
 			color = UiTheme.HP_LOW
 		_bonus.add_child(wrapped(text, 15, color))
 	for node: Node in _habits.get_children():
 		_habits.remove_child(node)
 		node.queue_free()
-	_habits.add_child(wrapped("Cả đội sẽ làm gì", 16, UiTheme.INK, true))
+	_habits.add_child(wrapped(OdLocale.text("Cả đội sẽ làm gì"), 16, UiTheme.INK, true))
 	for id: String in chosen:
 		var data := GameData.dog(id)
 		var line := row(_habits)
 		line.add_child(portrait(data.art, 44))
 		var skill: Array = Texts.SKILLS[data.skill.kind]
-		line.add_child(wrapped("%s · %s" % [player.dog_name(id), skill[1]], 13))
+		line.add_child(wrapped("%s · %s" % [player.dog_name(id), OdLocale.text(skill[1])], 13))
 	primary_button.disabled = chosen.size() != _need()
-	primary_button.text = "Lưu đội" if chosen.size() == _need() else "Còn thiếu %d" % (_need() - chosen.size())
+	primary_button.text = OdLocale.text("Lưu đội") if chosen.size() == _need() else OdLocale.text("Còn thiếu %d", _need() - chosen.size())
 
 
 func _save() -> void:

@@ -31,19 +31,22 @@ func _init(stage: Dictionary, cells: Array[int], squad: Array[Dictionary], foe_p
 			var next := cells.duplicate()
 			next[i] = cell
 			moves.append({"cost": _distance(cells[i], cell), "cells": next, "squad": squad,
-				"text": "Thử đổi chỗ: %s %s" % [squad[i].name, _way(cells[i], cell)]})
+				"text": "Thử đổi chỗ: %s %s" % [squad[i].name, _way(cells[i], cell)],
+				"display": {"kind": "move", "name": squad[i].name, "from": cells[i], "to": cell}})
 		for j: int in range(i + 1, squad.size()):
 			var next := cells.duplicate()
 			next[i] = cells[j]
 			next[j] = cells[i]
 			moves.append({"cost": 1.5, "cells": next, "squad": squad,
-				"text": "Thử đổi chỗ: %s với %s" % [squad[i].name, squad[j].name]})
+				"text": "Thử đổi chỗ: %s với %s" % [squad[i].name, squad[j].name],
+				"display": {"kind": "swap", "names": [squad[i].name, squad[j].name]}})
 	# Cách ít xáo trộn nhất được thử trước.
 	moves.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.cost < b.cost)
 	_queue = moves
 	for entry: Dictionary in levels:
 		_queue.append({"cells": cells, "squad": entry.squad, "dog": entry.dog,
-			"text": "Đổi chỗ chưa đủ. Thử nâng %s lên cấp %d" % [entry.name, entry.level]})
+			"text": "Đổi chỗ chưa đủ. Thử nâng %s lên cấp %d" % [entry.name, entry.level],
+			"display": {"kind": "level", "name": entry.name, "level": entry.level}})
 
 
 ## Tính tối đa chừng `slice` micro giây rồi trả lại khung hình.
@@ -69,7 +72,7 @@ func step(slice: int) -> void:
 		tried += 1
 		if _sim.outcome == "won":
 			var found: Dictionary = _queue[0]
-			result = {"text": found.text}
+			result = {"text": found.text, "display": found.display}
 			if found.has("dog"):
 				result.dog = found.dog
 			else:

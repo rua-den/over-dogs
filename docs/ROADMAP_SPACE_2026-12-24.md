@@ -43,6 +43,8 @@ Mỗi gói: lưu fixture cũ trước khi mở; dùng map → xếp đội → t
 | Nhiệm vụ ngày | Bộ đếm theo ngày của game; không nhận lại khi reload/lùi giờ. Cùng rương vắng nhà, mục tiêu theo thiết kế là 3 lần thưởng màn hiện tại, không trả đủ hai lần. Chốt phân bổ trước khi đổi nguồn thu, tách số liệu mô phỏng khỏi giữ người thật. |
 | Tiếng Anh | Giữ tiếng Việt, fallback và ID lưu; dịch nhãn của luồng đã chơi được. Kiểm mở game → map → trận → kết quả, chuyển ngôn ngữ và reload, chữ không tràn. |
 
+**Tình trạng kỹ thuật 24/12:** 60 màn native và mode Tháp 30 tầng, tuần, ngày, đổi quà, vệt sáng cuối và Việt/Anh tuyến chính đã có trong bản kiểm cuối. [Biên bản](HANDOFF.md) phân biệt phần code PASS với human/rights/FPS chưa đo. Không có stage61 hay vùng vũ trụ chơi được; phần dưới vẫn là roadmap.
+
 ## Bản đồ dài hạn sau 60: mỗi vùng dạy một điều
 
 Tên sau đây dùng cho thảo luận và thử tranh, **không phải ID save**. Mỗi tuyến minh họa gồm hai địa điểm thường và một điểm trùm. Chỉ chốt số màn, quà và giá trị chỉ số sau màn mẫu. Mục tiêu trận vẫn là hạ hết, giữ cọc hoặc sống sót; vị trí đội được chọn *trước* trận tự động.

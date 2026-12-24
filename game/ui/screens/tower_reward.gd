@@ -16,10 +16,10 @@ func build() -> void:
 		body.add_child(wrapped("Chưa lưu được biên nhận. Đừng đóng game.", 18, UiTheme.INK, true, true))
 		primary("Tải lại" if app.unsaved == "conflict" else "Thử lại", app.retry_save)
 		return
-	body.add_child(wrapped("Qua tầng %d!" % _floor, 28, UiTheme.GOLD, true, true))
+	body.add_child(wrapped(OdLocale.text("Qua tầng %d!", _floor), 28, UiTheme.GOLD, true, true))
 	var box := card(body, UiTheme.GOLD)
-	box.add_child(wrapped("+%s xu" % Player.group(int(receipt.get("coins", 0))), 22, UiTheme.INK, true, true))
-	box.add_child(wrapped("+%s bánh thưởng" % Player.group(int(receipt.get("treats", 0))), 18, UiTheme.INK, true, true))
+	box.add_child(wrapped(OdLocale.text("+%s xu", Player.group(int(receipt.get("coins", 0)))), 22, UiTheme.INK, true, true))
+	box.add_child(wrapped(OdLocale.text("+%s bánh thưởng", Player.group(int(receipt.get("treats", 0)))), 18, UiTheme.INK, true, true))
 	if _dog != "":
 		var portrait_row := row(box, 0)
 		portrait_row.alignment = BoxContainer.ALIGNMENT_CENTER

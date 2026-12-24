@@ -73,7 +73,7 @@ func _arrange() -> void:
 	_views.sort_custom(func(a: Control, b: Control) -> bool: return a.position.y < b.position.y)
 	for view: Control in _views:
 		_stage.move_child(view, -1)
-	var caption := UiTheme.label("Đàn %s" % player.dog_name("vang"), 16, UiTheme.GOLD_INK, true)
+	var caption := UiTheme.label(OdLocale.text("Đàn %s", player.dog_name("vang")), 16, UiTheme.GOLD_INK, true)
 	caption.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.GOLD))
 	caption.position = Vector2(8, 8)
 	_stage.add_child(caption)
@@ -135,5 +135,5 @@ func _shoot() -> void:
 		app.show_toast("Không lưu được ảnh.")
 		return
 	saved_path = path
-	path_label.text = "Đã lưu: " + ProjectSettings.globalize_path(path)
+	path_label.text = OdLocale.text("Đã lưu: ") + ProjectSettings.globalize_path(path)
 	app.show_toast("Đã lưu ảnh đàn.")

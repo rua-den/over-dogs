@@ -24,7 +24,7 @@ func build() -> void:
 		body.add_child(lock_notice)
 		return
 	var overview:=card(body)
-	overview.add_child(wrapped(config.name,18,UiTheme.INK,true))
+	overview.add_child(wrapped(OdLocale.encounter_title(config,config.name),18,UiTheme.INK,true))
 	overview.add_child(wrapped("Chọn 1–5 cún. Cấp 20 • 1 sao • không đồ, không món ăn. Đội trong sân của bạn không thay đổi.",15))
 	var paid: int=player.state.get("weekly_last_paid",-1)
 	reward_label=wrapped("Thắng lần đầu tuần: 2 bánh thưởng.",14,UiTheme.GOLD,true)
@@ -37,15 +37,15 @@ func build() -> void:
 		result_label=wrapped("",15,UiTheme.INK,true)
 		if result.get("outcome")=="won":
 			if receipt.get("ok",false) and receipt.get("first_clear",false):
-				result_label.text="Thắng trùm! +%d bánh thưởng." % int(receipt.get("treats",0))
+				result_label.text=OdLocale.text("Thắng trùm! +%d bánh thưởng.", int(receipt.get("treats",0)))
 			elif receipt.get("ok",false):
-				result_label.text="Thắng trận tập. Không cộng bánh lần nữa."
+				result_label.text=OdLocale.text("Thắng trận tập. Không cộng bánh lần nữa.")
 			else:
-				result_label.text="Thắng trận, nhưng không nhận thưởng."
+				result_label.text=OdLocale.text("Thắng trận, nhưng không nhận thưởng.")
 		else:
-			result_label.text="Chưa hạ được trùm. Đổi đội hình rồi thử lại, không mất lượt."
+			result_label.text=OdLocale.text("Chưa hạ được trùm. Đổi đội hình rồi thử lại, không mất lượt.")
 		if int(result.get("week",week))!=week:
-			result_label.text+=" Đây là kết quả của tuần trước."
+			result_label.text+=OdLocale.text(" Đây là kết quả của tuần trước.")
 		overview.add_child(result_label)
 	# Restore *this* mode's selection. For a new visit default to the normal
 	# team; removing a cún here doesn't remove it from the actual campaign.
@@ -80,13 +80,13 @@ func _toggle(id: String) -> void:
 	_refresh()
 
 func _refresh() -> void:
-	count_label.text="Đã chọn %d/5 · chọn lại để bỏ" % selected_ids.size()
+	count_label.text=OdLocale.text("Đã chọn %d/5 · chọn lại để bỏ", selected_ids.size())
 	for id: String in dog_buttons:
 		var index:=selected_ids.find(id)
 		var owned: bool=player.state.dogs.has(id)
 		var entry: Button=dog_buttons[id]
 		# Canonical roster names, never change source data or normalized records.
-		entry.text=("%d. " % (index+1) if index>=0 else "+ ") + str(GameData.dog(id).name) + (" · Trong đàn" if owned else " · Mượn")
+		entry.text=("%d. " % (index+1) if index>=0 else "+ ") + str(GameData.dog(id).name) + OdLocale.text(" · Trong đàn" if owned else " · Mượn")
 		entry.accessibility_name=entry.text
 		entry.tooltip_text=entry.text
 		UiTheme.set_gold(entry,index>=0)

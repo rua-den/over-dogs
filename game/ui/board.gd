@@ -254,7 +254,7 @@ func clear_effects() -> void:
 
 ## Chỉ một dòng tên chiêu trên màn hình: dùng lại đúng một nhãn.
 func show_skill(unit_id: int, skill: String, ms: float) -> void:
-	show_banner("%s: %s" % [tokens[unit_id].unit.name, Texts.SKILLS[skill][0]], ms)
+	show_banner("%s: %s" % [tokens[unit_id].unit.name, OdLocale.text(Texts.SKILLS[skill][0])], ms)
 
 
 func show_banner(text: String, ms: float) -> void:
@@ -523,7 +523,7 @@ func _draw_stake(index: int, stake: Dictionary) -> void:
 	var color := UiTheme.GOLD if contested else (UiTheme.ALLY if owner_id == "ally" else (UiTheme.FOE if owner_id == "foe" else Color(1, 0.96, 0.85)))
 	_overlay.draw_rect(rect, Color(color, 0.22))
 	_overlay.draw_rect(rect, color, false, 3.0)
-	var text := "Cọc " + STAKE_NAMES[index % 3]
+	var text := OdLocale.text("Cọc ") + OdLocale.text(STAKE_NAMES[index % 3])
 	var font_size := 12
 	var width := UiTheme.BOLD.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	var pos := at + Vector2((cell_px - width) * 0.5, cell_px * 0.5 + 4)

@@ -1,6 +1,7 @@
 extends "res://ui/screens/screen.gd"
 ## Sau khi thắng: chuyện cứu cún mới (bỏ qua được), rồi phần thưởng.
 
+const YardDisplay := preload("res://ui/i18n/yard_display.gd")
 const STORIES := {
 	"muc": ["Một chú chó đen trắng đang lùa vịt lạc về bờ.", "Vịt đủ rồi, Mực ngó quanh: còn thiếu một đàn."],
 	"milo": ["Có tiếng ư ử dưới gầm xe. Một chú chân ngắn kẹt ở đó.", "Kéo ra được, Milo cắn nhẹ gót cảm ơn rồi đi theo luôn."],
@@ -82,14 +83,14 @@ func build() -> void:
 func _show_unsaved() -> void:
 	for entry: Dictionary in results:
 		_stage = entry.stage
-	frame("Phần thưởng", false, false)
+	frame(OdLocale.text("Phần thưởng"), false, false)
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
-	body.add_child(wrapped("Chuyện tiếp theo" if results.is_empty() else "Thắng màn %d!" % _stage, 30, UiTheme.GOLD, true, true))
-	body.add_child(wrapped("Chưa lưu được. Phần thưởng đang được giữ, chưa vào kho. Đừng đóng game.",
+	body.add_child(wrapped(OdLocale.text("Chuyện tiếp theo") if results.is_empty() else OdLocale.text("Thắng màn %d!", _stage), 30, UiTheme.GOLD, true, true))
+	body.add_child(wrapped(OdLocale.text("Chưa lưu được. Phần thưởng đang được giữ, chưa vào kho. Đừng đóng game."),
 			16, UiTheme.INK, false, true))
-	home_button = button("Về sân", func() -> void: app.go("home"), 88)
+	home_button = button(OdLocale.text("Về sân"), func() -> void: app.go("home"), 88)
 	bar.add_child(home_button)
-	primary("Tải lại" if app.unsaved == "conflict" else "Thử lại", app.retry_save)
+	primary(OdLocale.text("Tải lại" if app.unsaved == "conflict" else "Thử lại"), app.retry_save)
 
 
 func _clear() -> void:
@@ -110,7 +111,7 @@ func _show_story(dog: String) -> void:
 	add_child(yard)
 	frame("", false, false)
 	title_label.get_parent().visible = false
-	var name := wrapped("Bạn mới: %s" % GameData.dog(dog).name, 26, UiTheme.GOLD, true, true)
+	var name := wrapped(OdLocale.text("Bạn mới: %s", GameData.dog(dog).name), 26, UiTheme.GOLD, true, true)
 	name.add_theme_color_override("font_outline_color", UiTheme.BG)
 	name.add_theme_constant_override("outline_size", 10)
 	body.add_child(name)
@@ -123,10 +124,10 @@ func _show_story(dog: String) -> void:
 	_run_in.call_deferred(field, view)
 	var box := card(body, UiTheme.GOLD)
 	for line: String in STORIES.get(dog, ["Một bạn mới tìm tới sân."]):
-		box.add_child(wrapped(line, 16, UiTheme.INK, false, true))
-	skip_button = button("Bỏ qua", _skip, 96)
+		box.add_child(wrapped(OdLocale.text(line), 16, UiTheme.INK, false, true))
+	skip_button = button(OdLocale.text("Bỏ qua"), _skip, 96)
 	bar.add_child(skip_button)
-	primary("Đón %s về đàn" % GameData.dog(dog).name, _next_story.bind(dog))
+	primary(OdLocale.text("Đón %s về đàn", GameData.dog(dog).name), _next_story.bind(dog))
 
 
 func _run_in(field: Control, view: Control) -> void:
@@ -181,8 +182,8 @@ func _append_epilogues(parent: Control) -> void:
 		beacon.custom_minimum_size = Vector2(0, 38)
 		beacon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		section.add_child(beacon)
-		section.add_child(wrapped("Chuyện tiếp theo", 17, UiTheme.GOLD, true, true))
-		section.add_child(wrapped(epilogue.text, 16, UiTheme.INK, false, true))
+		section.add_child(wrapped(OdLocale.text("Chuyện tiếp theo"), 17, UiTheme.GOLD, true, true))
+		section.add_child(wrapped(OdLocale.text(epilogue.text), 16, UiTheme.INK, false, true))
 		_presented_epilogues.append(epilogue)
 
 
@@ -192,12 +193,12 @@ func _show_epilogues_only() -> void:
 	if app.unsaved != "":
 		_show_unsaved()
 		return
-	frame("Chuyện tiếp theo", true, false)
+	frame(OdLocale.text("Chuyện tiếp theo"), true, false)
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
 	_append_epilogues(body)
 	if _presented_epilogues.is_empty():
-		body.add_child(wrapped("Đã đọc chuyện.", 16, UiTheme.MUTED, false, true))
-	primary("Về sân", _continue_from_reward.bind("home", {}))
+		body.add_child(wrapped(OdLocale.text("Đã đọc chuyện."), 16, UiTheme.MUTED, false, true))
+	primary(OdLocale.text("Về sân"), _continue_from_reward.bind("home", {}))
 
 
 func _continue_from_reward(destination: String, parameters: Dictionary = {}) -> void:
@@ -216,7 +217,7 @@ func _show_rewards() -> void:
 	_counts.clear()
 	_rows.clear()
 	wear_buttons.clear()
-	frame("Phần thưởng", true, false)
+	frame(OdLocale.text("Phần thưởng"), true, false)
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
 	var rice := 0
 	var stone := 0
@@ -234,21 +235,21 @@ func _show_rewards() -> void:
 			shards[id] = int(shards.get(id, 0)) + int(got.shards[id])
 		if got.get("item", "") != "":
 			items.append(got)
-	body.add_child(wrapped("Thắng màn %d!" % _stage, 34, UiTheme.GOLD, true, true))
+	body.add_child(wrapped(OdLocale.text("Thắng màn %d!", _stage), 34, UiTheme.GOLD, true, true))
 	_append_epilogues(body)
 	var box := card(body, UiTheme.GOLD)
 	if rice > 0:
-		_count_line(box, rice, " cơm", 24)
+		_count_line(box, rice, OdLocale.text(" cơm"), 24)
 	if stone > 0:
-		_count_line(box, stone, " đá rèn", 24)
+		_count_line(box, stone, OdLocale.text(" đá rèn"), 24)
 	for id: String in shards:
-		_count_line(box, shards[id], " mảnh " + player.dog_name(id), 18)
+		_count_line(box, shards[id], OdLocale.text(" mảnh ") + player.dog_name(id), 18)
 	for got: Dictionary in items:
 		_item_reward(box, got.item, got.tier)
 	if rice == 0 and capped:
-		box.add_child(wrapped("Hôm nay đã hết lượt thưởng đánh lại.", 15, UiTheme.MUTED, false, true))
+		box.add_child(wrapped(OdLocale.text("Hôm nay đã hết lượt thưởng đánh lại."), 15, UiTheme.MUTED, false, true))
 	for dog: String in arrivals:
-		_rows.append(wrapped("%s đã về đàn." % GameData.dog(dog).name, 16, UiTheme.HP, true, true))
+		_rows.append(wrapped(OdLocale.text("%s đã về đàn.", GameData.dog(dog).name), 16, UiTheme.HP, true, true))
 		box.add_child(_rows.back())
 	var team := row(body, 0)
 	team.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -258,18 +259,18 @@ func _show_rewards() -> void:
 		team.add_child(view)
 		dancers.append(view)
 	var goal := player.next_goal()
-	body.add_child(wrapped("Kế tiếp: " + goal.text + ".", 14, UiTheme.MUTED, false, true))
+	body.add_child(wrapped(OdLocale.text("Kế tiếp: ") + YardDisplay.goal(player, goal) + ".", 14, UiTheme.MUTED, false, true))
 
-	home_button = button("Về sân", _continue_from_reward.bind("home", {}), 88)
+	home_button = button(OdLocale.text("Về sân"), _continue_from_reward.bind("home", {}), 88)
 	bar.add_child(home_button)
 	if app.unlocked("level") and goal.dog != "" and goal.missing == 0:
-		level_button = button("Lên cấp", _continue_from_reward.bind("dog", {"dog": goal.dog}), 88)
+		level_button = button(OdLocale.text("Lên cấp"), _continue_from_reward.bind("dog", {"dog": goal.dog}), 88)
 		bar.add_child(level_button)
 	var next: int = mini(player.state.claimed + 1, GameData.stage_count())
 	if replay_only:
-		primary("Bản đồ", _continue_from_reward.bind("map", {"stage": _stage}))
+		primary(OdLocale.text("Bản đồ"), _continue_from_reward.bind("map", {"stage": _stage}))
 	else:
-		primary("Đi tiếp", _continue_from_reward.bind("map", {"stage": next}))
+		primary(OdLocale.text("Đi tiếp"), _continue_from_reward.bind("map", {"stage": next}))
 	_animate(dancers)
 
 
@@ -293,15 +294,15 @@ func _item_reward(box: Control, item: String, tier: int) -> void:
 	var about := ""
 	for entry: Dictionary in GameData.gear().sets:
 		if entry.id == data.set:
-			about = "bộ " + entry.name
-	line.add_child(UiTheme.label("%s\n%s" % [data.name, about], 16, UiTheme.INK, true))
+			about = OdLocale.text("bộ ") + OdLocale.text(entry.name)
+	line.add_child(UiTheme.label("%s\n%s" % [OdLocale.text(data.name), about], 16, UiTheme.INK, true))
 	var wearer: String = Bag.best_wearer(player, item, tier)
 	if wearer == "":
 		return
-	var node := button("Mặc luôn cho %s" % player.dog_name(wearer), func() -> void: pass)
+	var node := button(OdLocale.text("Mặc luôn cho %s", player.dog_name(wearer)), func() -> void: pass)
 	node.pressed.connect(func() -> void:
 		if app.done(player.equip(wearer, data.slot, item, tier), "equip"):
-			node.text = "Đã mặc cho %s" % player.dog_name(wearer)
+			node.text = OdLocale.text("Đã mặc cho %s", player.dog_name(wearer))
 			node.disabled = true)
 	holder.add_child(node)
 	wear_buttons[item] = node

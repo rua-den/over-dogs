@@ -3,6 +3,7 @@ extends "res://ui/screens/screen.gd"
 
 var sound_button: Button
 var speed_buttons: Dictionary = {}
+var language_buttons: Dictionary = {}
 var erase_button: Button
 var bench_button: Button
 var log_button: Button
@@ -16,6 +17,14 @@ func build() -> void:
 	var pup := DogView.make("vang-battle", 104, player.state.dogs.vang.gear, "down")
 	pup.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	body.add_child(pup)
+	var language := card(body)
+	language.add_child(wrapped("Ngôn ngữ", 15, UiTheme.INK, true))
+	var languages := row(language)
+	for code: String in ["vi", "en"]:
+		var choice := button("Tiếng Việt" if code == "vi" else "English", _set_language.bind(code))
+		choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		languages.add_child(choice)
+		language_buttons[code] = choice
 	var audio := card(body)
 	sound_button = button("", func() -> void:
 		player.state.sound = not player.state.sound
@@ -76,11 +85,21 @@ func _ask_new_player_again() -> void:
 
 
 func _refresh() -> void:
-	sound_button.text = "Âm thanh: %s" % ("Bật" if player.state.sound else "Tắt")
+	sound_button.text = OdLocale.text("Âm thanh: %s", OdLocale.text("Bật" if player.state.sound else "Tắt"))
 	if log_button != null:
-		log_button.text = "Ghi nhật ký: %s" % ("Bật" if app.play_log.enabled() else "Tắt")
+		log_button.text = OdLocale.text("Ghi nhật ký: %s", OdLocale.text("Bật" if app.play_log.enabled() else "Tắt"))
 	for value: int in speed_buttons:
 		UiTheme.set_gold(speed_buttons[value], value == int(app.state.speed))
+	for code: String in language_buttons:
+		UiTheme.set_gold(language_buttons[code], OdLocale.language == code)
+
+
+func _set_language(code: String) -> void:
+	if OdLocale.change(code) == OK:
+		_refresh()
+	else:
+		app.show_toast("Không lưu được ngôn ngữ.")
+
 
 
 func _ask() -> void:

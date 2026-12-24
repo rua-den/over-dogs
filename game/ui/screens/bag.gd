@@ -23,7 +23,7 @@ func back() -> void:
 func build() -> void:
 	dog_id = args.get("dog", player.state.team[0])
 	slot = args.get("slot", "collar")
-	frame("Túi đồ")
+	frame(OdLocale.text("Túi đồ"))
 	_build_worn_preview()
 
 	var people := ScrollContainer.new()
@@ -39,7 +39,7 @@ func build() -> void:
 			people.ensure_control_visible.call_deferred(node)
 
 	var tracks := card(body)
-	tracks.add_child(wrapped("Rãnh đồ chung cả đội. Thay đồ không mất gì.", 13, UiTheme.MUTED))
+	tracks.add_child(wrapped(OdLocale.text("Rãnh đồ chung cả đội. Thay đồ không mất gì."), 13, UiTheme.MUTED))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 6)
@@ -49,7 +49,7 @@ func build() -> void:
 		var level: int = player.state.slots[key]
 		var top: bool = level >= GameData.economy().growth.max_slot
 		var cost := Progression.slot_cost(level)
-		var node := button("%s cấp %d\n%s" % [SLOT_NAMES[key], level, "Tối đa" if top else "Nâng: %s đá" % Player.group(cost)],
+		var node := button(OdLocale.text("%s cấp %d\n%s", [OdLocale.text(SLOT_NAMES[key]), level, OdLocale.text("Tối đa") if top else OdLocale.text("Nâng: %s đá", Player.group(cost))]),
 				_upgrade.bind(key))
 		node.add_theme_font_size_override("font_size", 13)
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -59,14 +59,14 @@ func build() -> void:
 
 	var tabs := row(body, 6)
 	for key: String in GameData.SLOTS:
-		var tab := button(SLOT_NAMES[key], _show.bind(dog_id, key), 56, 52)
+		var tab := button(OdLocale.text(SLOT_NAMES[key]), _show.bind(dog_id, key), 56, 52)
 		tab.add_theme_font_size_override("font_size", 14)
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		UiTheme.set_gold(tab, key == slot)
 		tabs.add_child(tab)
 		tab_buttons[key] = tab
 	_build_items()
-	primary("Mặc nhanh cho %s" % player.dog_name(dog_id), _best)
+	primary(OdLocale.text("Mặc nhanh cho %s", player.dog_name(dog_id)), _best)
 
 
 ## Bản xem trước cố định giữa tiêu đề và phần chọn món: không nhận chạm, không chặn cuộn.
@@ -81,13 +81,16 @@ func _build_worn_preview() -> void:
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
 	head.add_child(words)
-	words.add_child(wrapped(player.dog_name(dog_id), 17, UiTheme.INK, true))
-	var status := "Chưa mặc %s" % SLOT_NAMES[slot].to_lower()
+	var dog_name := wrapped(player.dog_name(dog_id), 17, UiTheme.INK, true)
+	dog_name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	dog_name.text = player.dog_name(dog_id)
+	words.add_child(dog_name)
+	var status := OdLocale.text("Chưa mặc %s", OdLocale.text(SLOT_NAMES[slot]).to_lower())
 	if gear.has(slot):
 		var item: String = gear[slot].item
-		status = "Đang mặc: %s" % GameData.item(item).name
+		status = OdLocale.text("Đang mặc: %s", OdLocale.text(GameData.item(item).name))
 		if not DogView.has_item_art(art, item):
-			status += " · Chưa có hình cho cún này"
+			status += OdLocale.text(" · Chưa có hình cho cún này")
 	var caption := wrapped(status, 13, UiTheme.MUTED)
 	caption.name = "WornGearStatus"
 	words.add_child(caption)
@@ -105,7 +108,7 @@ func _build_items() -> void:
 			if count > 0 and not (worn.get("item") == entry.id and worn.get("tier") == tier):
 				_item_row(entry.id, tier, count, false)
 	if item_buttons.is_empty():
-		body.add_child(wrapped("Chưa có %s nào. Qua màn mới sẽ có thêm." % SLOT_NAMES[slot].to_lower(), 14,
+		body.add_child(wrapped(OdLocale.text("Chưa có %s nào. Qua màn mới sẽ có thêm.", OdLocale.text(SLOT_NAMES[slot]).to_lower()), 14,
 				UiTheme.MUTED, false, true))
 
 
@@ -117,14 +120,14 @@ func _item_row(item: String, tier: int, count: int, wearing: bool) -> void:
 	var words := VBoxContainer.new()
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(words)
-	words.add_child(wrapped("%s%s" % [data.name, " ×%d" % count if count > 1 else ""], 15, UiTheme.INK, true))
-	var about := "%s · thêm %s" % [TIER_NAMES[tier], SLOT_GAINS[data.slot]]
+	words.add_child(wrapped("%s%s" % [OdLocale.text(data.name), " ×%d" % count if count > 1 else ""], 15, UiTheme.INK, true))
+	var about := OdLocale.text("%s · thêm %s", [OdLocale.text(TIER_NAMES[tier]), OdLocale.text(SLOT_GAINS[data.slot])])
 	if app.unlocked("sets"):
 		for entry: Dictionary in GameData.gear().sets:
 			if entry.id == data.set:
-				about += " · bộ " + entry.name
+				about += OdLocale.text(" · bộ ") + OdLocale.text(entry.name)
 	words.add_child(wrapped(about, 13, UiTheme.MUTED))
-	var node := button("Cởi" if wearing else "Mặc", _wear.bind("" if wearing else item, tier), 72, 52)
+	var node := button(OdLocale.text("Cởi" if wearing else "Mặc"), _wear.bind("" if wearing else item, tier), 72, 52)
 	line.add_child(node)
 	item_buttons["%s:%d%s" % [item, tier, ":worn" if wearing else ""]] = node
 
