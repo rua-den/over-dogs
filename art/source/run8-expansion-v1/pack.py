@@ -24,6 +24,15 @@ def main(folder, only=None):
   # despite intact transparent space between neighbours. Find the real gutters;
   # never clip the limb or silently recover a sheet missing a major component.
   mask=np.asarray(im)[:,:,3]>=112; cc,num=ndimage.label(mask,structure=np.ones((3,3)))
+  cleanup_info=None
+  spec=D/'source-cleanups.json'
+  if spec.exists() and d in json.loads(spec.read_text()):
+   recipe=json.loads(spec.read_text())[d]
+   assert recipe['method']=='keep_exact_twelve_disconnected_body_components' and recipe['master_sha256']==h(path.read_bytes())
+   sz=np.bincount(cc.ravel()); sz[0]=0; rank=np.argsort(sz)[::-1]; assert len(rank)>=13 and sz[rank[11]]>=3000 and sz[rank[11]]>=25*max(1,sz[rank[12]])
+   keep=np.isin(cc,rank[:12]); alpha=np.array(im.getchannel('A')); alpha[~keep]=0; im.putalpha(Image.fromarray(alpha));mask=alpha>=112
+   cc,num=ndimage.label(mask,structure=np.ones((3,3)));assert num==12
+   cleanup_info={'method':recipe['method'],'min_body_area':int(sz[rank[11]]),'largest_rejected_disconnected_area':int(sz[rank[12]]),'original_intact':True,'note':recipe['note']}
   bounds=[(sl[1].start,sl[0].start,sl[1].stop,sl[0].stop) for sl in ndimage.find_objects(cc) if sl and sl[1].stop-sl[1].start>w*.022 and sl[0].stop-sl[0].start>hh*.035 and np.sum(mask[sl])>350]
   rows=[]
   for y in range(3):
@@ -49,6 +58,7 @@ def main(folder, only=None):
   pathout=D/'atlas'/f'{d}.png';strip.save(pathout,optimize=True)
   ds=[round(100*(a^b).sum()/(a|b).sum(),1) for a,b in zip(masks,masks[1:]+masks[:1])]
   manifest['directions'][d]={'master':f'masters/{d}.png','master_sha256':h(path.read_bytes()),'master_px':[w,hh],'uniform_scale':round(scale,8),'atlas_sha256':h(pathout.read_bytes()),'frames':frames,'cyclic_silhouette_delta48_pct':ds}
+  if cleanup_info: manifest['directions'][d]['alpha_cleanup']=cleanup_info
  expected=12*len(selected)
  assert len(seen)==expected and len(small)==expected
  manifest['loop_ms']=sum(manifest['timings_ms']);manifest['technical_count']={'unique128':len(seen),'unique48':len(small),'headings':len(selected)}
