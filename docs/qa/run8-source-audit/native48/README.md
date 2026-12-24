@@ -12,6 +12,8 @@ Phạm vi: **thân trần tại những tư thế có sẵn**. Không viết và
 
 **Mốc 12/20.** [Đối chiếu Git và GPU](twelve.log) ở `bbddfd8`: 302/302 tệp nguồn theo Git khớp; đủ 12×96 = 1.152 pose màu ở mỗi nền. 8 giống khác mới có 12 pose hướng E/giống, không được tính là đủ pack. Basenji W12→1 (69,5%) cho thấy chân từ vươn hết sang thu vào chỉ trong một nhịp; Pharaoh NW12→1 (62,6%) đáng rà thêm, chân mảnh và màu vàng nâu khó đọc trên nền sân. Chó dây Komondor có bàn chân khuất dưới lông ở nhiều nhịp; không ghi đè dáng giống chỉ để làm chỉ số đẹp.
 
+**Chốt một lần sửa Basenji W.** [R1/R2, ảnh đi nền và quyết định HOLD](basenji-w.md). R2 giảm wrap 69,5→42,6% nhưng hai nhịp trước tăng 19,2→50,4% và 40,8→54,7%; lưu phương án, không chọn mặc định. Không thay số lượng 20/20.
+
 **Lặp lại**: Godot `4.8.stable.official.6b1d9928d`, Linux X11 + Mesa/llvmpipe Compatibility, viewport 648×452 no-stretch, nearest. Trong một project review rỗng hoặc tách riêng, dùng [script renderer](../../godot-ui-audit/continuation/whippet48.gd) với `-- ABS_PACK ABS_PIXEL_DIR ABS_YARD --pack-boards ID`; trước khi chạy tạo PIXEL_DIR trống. Thiếu cờ thì mặc định vẫn vẽ 16 ảnh Whippet; ID không khớp **exit 2** ở đối chứng. Đặt mỗi pixel dir vào một thư mục mang tên giống rồi chạy `python measure.py PARENT` (Pillow và NumPy). Bốn PNG thuộc bằng chứng riêng; Git chỉ lưu script, log có SHA256 và tóm tắt.
 
 Hàng A–H = SE,N,SW,NE,W,S,E,NW, cột 1–12. Mask nền phẳng = chênh lệch kênh RGB lớn nhất so với ảnh trống >3. “High contrast” = bao nhiêu điểm thuộc mask này cũng khác ảnh sân trống ≥24 trên một kênh; **không đo khả năng nhận hình của người thật**. Chuyển silhouette = XOR/union giữa hai mask trong cùng hàng, gồm vòng 12→1. Đây là sàng lọc chỗ cần xem chứ không chứng minh gác chân đúng/sai.
