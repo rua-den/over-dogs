@@ -1,0 +1,3 @@
+Owner-authorized exact QA76 debug APK only. Source: 902e8d4459525d061f22b6c29ea81cbb021f1992
+Total bytes: 42059459
+SHA-256: bce59981ba8f8d8001165b6f9a15aa6ccbd2fa0f7253543b0e8cee352065adfb
