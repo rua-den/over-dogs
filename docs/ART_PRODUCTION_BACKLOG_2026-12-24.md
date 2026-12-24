@@ -57,7 +57,7 @@ Mỗi giống có thẻ silhouette đối chiếu cả hàng 18 gốc ở 44–6
 
 ## 5. Quái và map: chuẩn bị hình trước, đưa vào game theo Gate
 
-Cóc Tía là job boss hiện tại trước cổng A, không trùng job vùng mới. Sau A chốt trước art chương gốc 21–60 theo [roadmap](ROADMAP_SPACE_2026-12-24.md), ưu tiên Sân lò gốm (Cua Gốm), Kho thóc (Vua Chuột), Ruộng ngô (Bù Nhìn Rơm), Giếng cổ (Thuồng Luồng): so sprite cũ trước, chỉ vẽ cái thiếu. Không tự mở chơi chung 21–60 bằng tài liệu.
+Cóc Tía đã có atlas riêng ở baseline 20 màn. Từ 24/12 14:47 ICT, chủ dự án cho phát triển gameplay chương 21–60 không đợi Cổng A hoặc ImageGen; không mở bản public. Giữ nguồn art nháp riêng, dùng hình sẵn có ghi rõ là tạm. Khi quay lại lane art, chốt theo [roadmap](ROADMAP_SPACE_2026-12-24.md), ưu tiên Sân lò gốm (Cua Gốm), Kho thóc (Vua Chuột), Ruộng ngô (Bù Nhìn Rơm), Giếng cổ (Thuồng Luồng): so sprite cũ trước, chỉ vẽ cái thiếu. Không tự mở chơi chung 21–60 bằng tài liệu.
 
 | Job vùng hậu 60 | Hai quái thường + 1 boss gắn review ID | Đầu ra đầu tiên |
 |---|---|---|
