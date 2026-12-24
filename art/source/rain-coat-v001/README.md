@@ -1,0 +1,12 @@
+# Áo mưa · v001 · kiểm thử riêng / private playtest
+Native item `rain-coat`, slot `vest`, Chạy Đồng. This is an art-only addition: no balance, ID, save, body, size or pivot changes. The bag selects the new WebP ahead of its historical SVG fallback. Vàng and Milo are the only included bodies. Each gets a separate native four-direction, two-pose **Idle** layer. Running/bite equipment and the other ten native dog IDs are out of this slice.
+
+## Source and export
+The shown design is original OpenAI ImageGen artwork from `prompt.txt`; no external image inputs. The original returned RGBA PNG was 1261×1247, SHA-256 `4d2a08afd2a3f6b9f6614018db6e1310690b2e276a1d863b9e39816859c0976d`. Its container is not delivered. The editable retained master `pixels.txt` is a derivative taken only from the decoded image samples, nearest sampled at 256×252, alpha threshold 128, quantized to 21 listed RGB colours; `pixel-master.png` is a lossless reconstruction of that palette, not the original generator bytes.
+
+Run `python3 art/source/rain-coat-v001/export.py` from the repository; Python 3 and Pillow required. Icon is 128×128 lossless WebP. Main material panels: front bib, side and rear; side panel is mirrored for the opposite facing. Individual source-pose foot registration is inherited from the native idle sprite; pose-by-pose vest silhouettes provide anatomical occlusion only. All coat colour pixels come from the raincoat sheet, never a tinted dog/vest texture. `fittings.json` records the precise sockets, atlas cell and native pivot. No cutout of an existing dog has been newly distributed.
+
+## Evidence
+- [Private review](review.html): originals side by side on light/dark surfaces, native-source 74px + 44px proof for 16 poses. This is a sprite composite, **not a capture from Godot or a physical phone**.
+- Godot 4.8 Linux headless: real bag button signals, actual icon lookup, equipped native profile layers on both dogs, real SaveStore close/reopen, remove via bag, inventory restored exactly once. [Raw log](godot-linux.log); rerun `godot --headless --path game --import` then `godot --headless --path game --script res://tests/test_raincoat.gd`. Fixture seeds ownership and exactly one item in an isolated test save; it does not play the campaign to obtain it.
+- Native fitted Idle coverage at the test base goes from 60 to 62 / 144. Technical findings apply only to these two body/item pairs; human visual review and physical-device checks remain open. Overall project rights gates unchanged.

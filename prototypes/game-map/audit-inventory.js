@@ -13,6 +13,7 @@ const NATIVE_AUDIT = {
         "reed-collar": "../../game/assets/gear/vang-battle/reed-collar.png",
         "tin-collar": "../../game/assets/gear/vang-battle/tin-collar.png",
         "field-vest": "../../game/assets/gear/vang-battle/field-vest.png",
+        "rain-coat": "../../game/assets/gear/vang-battle/rain-coat.png",
         "guard-band": "../../game/assets/gear/vang-battle/guard-band.png",
         "blue-band": "../../game/assets/gear/vang-battle/blue-band.png",
         "cloth-band": "../../game/assets/gear/vang-battle/cloth-band.png",
@@ -59,6 +60,7 @@ const NATIVE_AUDIT = {
         "reed-collar": "../../game/assets/gear/milo/reed-collar.png",
         "tin-collar": "../../game/assets/gear/milo/tin-collar.png",
         "field-vest": "../../game/assets/gear/milo/field-vest.png",
+        "rain-coat": "../../game/assets/gear/milo/rain-coat.png",
         "guard-band": "../../game/assets/gear/milo/guard-band.png",
         "blue-band": "../../game/assets/gear/milo/blue-band.png",
         "cloth-band": "../../game/assets/gear/milo/cloth-band.png",
@@ -194,7 +196,7 @@ const NATIVE_AUDIT = {
       "id": "rain-coat",
       "name": "Áo mưa",
       "slot": "vest",
-      "icon": "../../game/assets/gear/icon/rain-coat.svg"
+      "icon": "../../game/assets/gear/icon/rain-coat.webp"
     },
     {
       "id": "leather-vest",

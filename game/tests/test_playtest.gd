@@ -221,5 +221,9 @@ func _icons() -> void:
 		icon.free()
 	var view: Control = load("res://ui/screens/dog_view.gd").make("vang-battle", 90,
 			{"vest": {"item": "rain-coat", "tier": 1}})
-	_check(view.layer_count() == 0, "chưa có tranh mặc thì không vẽ lớp nào")
+	_check(view.layer_count() == 1, "Vàng có tranh mặc Áo mưa")
 	view.free()
+	var missing: Control = load("res://ui/screens/dog_view.gd").make("samoyed", 90,
+			{"vest": {"item": "rain-coat", "tier": 1}})
+	_check(missing.layer_count() == 0, "Tuyết chưa có tranh mặc thì không vẽ lớp nào")
+	missing.free()
