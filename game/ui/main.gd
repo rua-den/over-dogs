@@ -12,6 +12,7 @@ const HINT_SLICE := 6000
 const STRIP := 56
 const SCREENS := {
 	"daily": preload("res://ui/screens/daily.gd"),
+	"shop": preload("res://ui/screens/shop.gd"),
 	"intro": preload("res://ui/screens/intro.gd"),
 	"home": preload("res://ui/screens/home.gd"),
 	"map": preload("res://ui/screens/map.gd"),
@@ -313,6 +314,8 @@ func go(name: String, args: Dictionary = {}) -> void:
 			return
 		args = args.duplicate(true)
 		args.week = current_week()
+	if name == "shop" and not unlocked("chest"):
+		return
 	if name == "daily":
 		if not unlocked("chest") or player.state.played < 2:
 			return
@@ -330,12 +333,30 @@ func go(name: String, args: Dictionary = {}) -> void:
 	screen = SCREENS[name].new()
 	_host.add_child(screen)
 	screen.setup(self, args)
+	if name == "shop":
+		screen.exchange_requested.connect(_exchange_from_panel.bind(screen))
 	if name == "weekly":
 		screen.fight_requested.connect(open_weekly)
 	if name == "daily":
 		screen.claim_requested.connect(_claim_daily_from_panel.bind(String(args.ledger.get("day",""))))
 		screen.fight_requested.connect(go.bind("map"))
 	music("map" if name == "map" else "yard")
+
+
+func _exchange_from_panel(offer: Dictionary, source: Control) -> void:
+	# Refuse stale duplicate input from a panel being replaced or a save error.
+	if screen_name != "shop" or not is_instance_valid(source) or screen != source or unsaved != "":
+		return
+	var arguments: Dictionary = source.args.duplicate(true)
+	arguments.dog = source.selected
+	var result := player.exchange_reward(offer)
+	if not result.ok:
+		arguments.feedback = Player.REASONS.get(result.reason,"Chưa đổi được.")
+	else:
+		var status := save_now()
+		arguments.feedback = ("Đã đổi %d đá rèn" % offer.gain if offer.kind=="stone" else
+				"Đã đổi 1 mảnh %s" % player.dog_name(offer.dog)) if status==OK else "Quà đang giữ trong bộ nhớ. Bấm Thử lại để lưu."
+	go("shop", arguments)
 
 
 func _claim_daily_from_panel(kind: String, displayed_day: String) -> void:

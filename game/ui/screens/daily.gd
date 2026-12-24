@@ -43,6 +43,7 @@ func build() -> void:
 				else: fight_requested.emit(),56,56)
 		quest_button.disabled = ledger.quest
 		quest.add_child(quest_button)
+	body.add_child(button("Đổi quà",func() -> void: app.go("shop",{"from":"daily"})))
 	var feedback: String = args.get("feedback","")
 	if feedback != "":
 		_show_feedback(feedback)

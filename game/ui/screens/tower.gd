@@ -27,6 +27,7 @@ func build() -> void:
 	selected = clampi(int(args.get("floor", highest + 1)), 1, mini(Challenges.FLOORS, highest + 1))
 	body.add_child(wrapped("Đã qua %d/%d tầng · Không giới hạn lượt" % [highest, Challenges.FLOORS], 16, UiTheme.INK, true))
 	body.add_child(wrapped("Xu %s · Bánh thưởng %s" % [Player.group(player.state.coins), Player.group(player.state.treats)], 15, UiTheme.GOLD, true))
+	body.add_child(button("Đổi quà",func() -> void: app.go("shop",{"from":"tower"})))
 	if app.unlocked("weekly"):
 		body.add_child(button("Đến trùm tuần", func() -> void: app.go("weekly"), 96, 52))
 	body.add_child(wrapped("Dùng đội đã nuôi. Không dùng bữa ăn chiến dịch, không tốn cơm khi thua. Quà lần đầu mỗi tầng.", 14, UiTheme.MUTED))

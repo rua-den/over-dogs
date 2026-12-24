@@ -5,6 +5,7 @@ extends RefCounted
 
 const Challenges := preload("res://meta/challenges.gd")
 const Daily := preload("res://meta/daily_quests.gd")
+const ShopExchange := preload("res://meta/exchange.gd")
 const TEAM_SIZE := 5
 const CAP := 1_000_000_000
 const DAY_HISTORY := 60
@@ -38,6 +39,10 @@ const REASONS := {
 	"cap": "Hôm nay đã hết lượt nhận thưởng.",
 	"clock": "Giờ máy không hợp lệ.",
 	"quest_pending": "Chơi hết một trận ở bản đồ thường trước nhé.",
+	"coins": "Chưa đủ xu.",
+	"treats": "Chưa có bánh thưởng.",
+	"locked": "Cần qua màn 2.",
+	"quote_stale": "Số dư đã đổi. Hãy chọn lại.",
 }
 
 ## Người chơi vừa làm một việc (chỉ mã và số), cho nhật ký chơi thử.
@@ -626,6 +631,25 @@ func replay_reward(n: int) -> Dictionary:
 	_add("rice", reward.rice)
 	_add("stone", reward.stone)
 	return _yes({"reward": reward})
+
+
+## Quote is checked against current funds and recipient before either side
+## changes. Failed operations never mutate state. Host saves both together.
+func exchange_quote(kind: String, id: String = "") -> Dictionary:
+	return ShopExchange.quote(state, kind, id)
+
+
+func exchange_reward(requested: Dictionary) -> Dictionary:
+	var offer := ShopExchange.verify(state, requested)
+	if not offer.ok:
+		return offer
+	state[offer.currency] -= offer.cost
+	if offer.kind == "stone":
+		state.stone += offer.gain
+	else:
+		state.shards[offer.dog] = int(state.shards.get(offer.dog, 0))+int(offer.gain)
+	acted.emit("exchange", {"kind": offer.kind, "dog": offer.dog,"cost": offer.cost,"gain":offer.gain})
+	return _yes({"offer": offer})
 
 
 ## Mục tiêu kế tiếp: {kind, dog, level, missing, text}.
