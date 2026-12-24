@@ -23,17 +23,20 @@ func back() -> void:
 func build() -> void:
 	dog_id = args.get("dog", player.state.team[0])
 	slot = args.get("slot", "collar")
-	frame("Đồ của %s" % player.dog_name(dog_id))
+	frame("Túi đồ")
+	_build_worn_preview()
 
 	var people := ScrollContainer.new()
 	people.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	people.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	people.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	body.add_child(people)
 	var line := row(people, 6)
 	for id: String in player.state.dogs:
 		var node := tile(_show.bind(id, slot), Vector2(58, 58), [portrait(GameData.dog(id).art, 48)], id == dog_id)
 		line.add_child(node)
 		dog_buttons[id] = node
+		if id == dog_id:
+			people.ensure_control_visible.call_deferred(node)
 
 	var tracks := card(body)
 	tracks.add_child(wrapped("Rãnh đồ chung cả đội. Thay đồ không mất gì.", 13, UiTheme.MUTED))
@@ -64,6 +67,33 @@ func build() -> void:
 		tab_buttons[key] = tab
 	_build_items()
 	primary("Mặc nhanh cho %s" % player.dog_name(dog_id), _best)
+
+
+## Bản xem trước cố định giữa tiêu đề và phần chọn món: không nhận chạm, không chặn cuộn.
+func _build_worn_preview() -> void:
+	var scroll := body.get_parent() as ScrollContainer
+	var column := scroll.get_parent() as VBoxContainer
+	var head := row(column, 10)
+	column.move_child(head, scroll.get_index())
+	var art: String = GameData.dog(dog_id).art
+	var gear: Dictionary = player.state.dogs[dog_id].gear
+	var view := DogView.make(art, 74, gear, "right")
+	view.name = "WornDogPreview"
+	head.add_child(view)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	head.add_child(words)
+	words.add_child(wrapped(player.dog_name(dog_id), 17, UiTheme.INK, true))
+	var status := "Chưa mặc %s" % SLOT_NAMES[slot].to_lower()
+	if gear.has(slot):
+		var item: String = gear[slot].item
+		status = "Đang mặc: %s" % GameData.item(item).name
+		if not ResourceLoader.exists("res://assets/gear/%s/%s.png" % [art, item]):
+			status += " · Chưa có hình cho cún này"
+	var caption := wrapped(status, 13, UiTheme.MUTED)
+	caption.name = "WornGearStatus"
+	words.add_child(caption)
 
 
 func _build_items() -> void:
