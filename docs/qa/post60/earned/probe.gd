@@ -37,7 +37,7 @@ func moth_steps(battle: DogBattle) -> Array:
 	return out
 
 
-func play(n: int, slot: int, source: String, replay: bool = false, replacement: Array = []) -> Dictionary:
+func play(n: int, slot: int, source: String, replay: bool = false, replacement: Array = [], focus_override: String = "") -> Dictionary:
 	var dir := "user://qa_zr_%d_%d_%d" % [Time.get_ticks_usec(), n, slot]
 	if not must(DirAccess.make_dir_absolute(dir)==OK, "new test directory"): return {}
 	owned_dirs.append(dir)
@@ -78,12 +78,35 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 		if not must(app.player.state.team == expected_team,"actual saved roster substitution"): return {}
 		for key: String in ["dogs","bag","rice","stone","shards","slots","coins","treats"]:
 			if not must(app.player.state[key]==before_team[key],"team selection never spends "+key): return {}
+	if not focus_override.is_empty() and focus_override!=app.player.state.focus:
+		if not must(app.player.state.dogs.has(focus_override),"focus is an owned dog"): return {}
+		var before_focus: Dictionary = app.player.state.duplicate(true)
+		app.go("dog",{"dog":focus_override})
+		await frames()
+		app.screen.focus_button.pressed.emit()
+		await frames()
+		before_focus.focus=focus_override
+		if not must(app.player.state==before_focus and SaveStore.new(dir).load_state().player.focus==focus_override,"native focus choice saved without spending"): return {}
 	var team: Array = app.player.team_for_stage(n)
 	if not must(team.size()==5 and team.has("vang"), "five earned dogs incl Vàng"): return {}
 	if not must(team.all(func(id: String) -> bool: return app.player.state.dogs.has(id)), "no borrowed dogs"): return {}
 	app.go("map", {"stage":n})
 	await frames()
 	if not must(app.screen.selected == n and not app.screen.fight_button.disabled, "native map-to-stage"): return {}
+	var preview: String = app.screen._reward_text(n)
+	if n==70:
+		if replay:
+			var replay_left: int = int(GameData.economy().replay.per_day) - int(app.player.refresh_day().get("replays",0))
+			if replay_left>0:
+				if not must(preview==OdLocale.text("Thưởng đánh lại: %s cơm + %d đá (còn %d lượt)",["450",3,replay_left]),"stage70 exact replay preview"): return {}
+			else:
+				if not must("450" not in preview and "hết lượt" in preview,"stage70 capped replay preview"): return {}
+		elif not must("1.500" in preview or "1,500" in preview,"stage70 exact first-clear rice preview"): return {}
+		if not replay:
+			var focus_name: String = app.player.dog_name(app.player.state.focus)
+			var vang_name: String = app.player.dog_name("vang")
+			var coalesced: bool = focus_name==vang_name and OdLocale.text("%d mảnh %s",[25,vang_name]) in preview
+			if not must(coalesced or (OdLocale.text("%d mảnh %s",[10,focus_name]) in preview and OdLocale.text("%d mảnh %s",[15,vang_name]) in preview),"stage70 preview names and shards"): return {}
 	app.screen.fight_button.pressed.emit()
 	await frames()
 	# Verify the next stage cannot be selected or directly opened before the first win.
@@ -108,6 +131,7 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 	var golden := model.run()
 	var lamp_comparison := {}
 	var gust_comparison := {}
+	var mirror_comparison := {}
 	if b.stage.has("light_cells"):
 		# A/B with identical earned squad, formation & all other rules. No production data edits.
 		var unlit_stage := b.stage.duplicate(true)
@@ -130,6 +154,15 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 		var calm_trace := JSON.stringify(no_gust.events).sha256_text()
 		var gust_trace := JSON.stringify(model.events).sha256_text()
 		gust_comparison = {"changed_event_trace":calm_trace!=gust_trace,"calm_outcome":calm_result.outcome,"calm_ticks":calm_result.ticks,"calm_survivors":calm_result.units_left}
+	if b.stage.has("mirror_actor") and b.stage.has("mirror_initial_side"):
+		# The caster uses normal turns when mirror configuration is absent.
+		var open_stage := b.stage.duplicate(true)
+		open_stage.erase("mirror_actor")
+		open_stage.erase("mirror_initial_side")
+		var no_mirror := DogBattle.create(open_stage,b.formation,b.squad,b.foe_pm)
+		if not must(no_mirror!=null,"paired stage without mirror is legal"): return {}
+		var open_result := no_mirror.run()
+		mirror_comparison={"changed_event_trace":JSON.stringify(model.events).sha256_text()!=JSON.stringify(no_mirror.events).sha256_text(),"open_outcome":open_result.outcome,"open_ticks":open_result.ticks,"open_survivors":open_result.units_left}
 	b.start_button.pressed.emit()
 	b.skip_intro()
 	b.set_speed(SPEEDS[slot%SPEEDS.size()])
@@ -144,10 +177,34 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 	var gust_releases: Array = []
 	var pending_gust: Dictionary = {}
 	var occupied: Dictionary = starting_cells.duplicate(true)
+	var mirror_target := -1
+	var mirror_side: int = int(b.stage.get("mirror_initial_side",0))
+	var mirror_pending := 0
+	var mirror_warn_tick := -1
+	var mirror_rotations: Array = []
+	var mirror_guards: Array = []
+	if mirror_side!=0:
+		for unit: DogUnit in model.units:
+			if unit.roster_id==b.stage.get("mirror_actor"): mirror_target=unit.id
 	for e: Dictionary in b.sim.events:
+		var impact_cells: Dictionary = occupied.duplicate(true)
+		if mirror_side!=0 and e.kind=="mirror_warn":
+			if not must(e.actor==mirror_target and mirror_pending==0 and e.effects.size()>=1 and e.effects[0].kind=="mirror_pending" and e.effects[0].to==-mirror_side,"mirror warns opposite without flipping early"): return {}
+			mirror_pending=-mirror_side
+			mirror_warn_tick=e.tick
+		if mirror_side!=0 and e.kind=="mirror_rotate":
+			if not must(e.actor==mirror_target and mirror_pending==-mirror_side and e.tick>mirror_warn_tick and e.effects.size()>=2 and e.effects[1].kind=="mirror_pending" and e.effects[1].from==mirror_pending and e.effects[1].to==0 and e.effects[0].kind=="mirror_side" and e.effects[0].from==mirror_side and e.effects[0].to==mirror_pending,"mirror flips only locked side after warning"): return {}
+			mirror_rotations.append([mirror_warn_tick,e.tick,mirror_side,mirror_pending])
+			mirror_side=mirror_pending
+			mirror_pending=0
 		for fx: Dictionary in e.effects:
 			if fx.get("source") == "current": pushes += 1
 			if fx.get("source") == "lamp": lamps += 1
+			if fx.kind in ["move","push"]: impact_cells[fx.unit]=fx.to
+			if fx.kind=="faint": impact_cells.erase(fx.unit)
+			if fx.kind=="mirror_guarded":
+				if not must(int(fx.unit)==mirror_target and impact_cells.has(e.actor) and impact_cells.has(fx.unit) and signi(int(impact_cells[e.actor])%5-int(impact_cells[fx.unit])%5)==mirror_side and int(fx.to)==Fx.mul(int(fx.from),650) and fx.amount==fx.from-fx.to,"guard reduces fixedpoint by35 percent only guarded world side"): return {}
+				mirror_guards.append({"tick":e.tick,"attacker":e.actor,"from_milli":fx.from,"to_milli":fx.to,"side":mirror_side,"attacker_cell":impact_cells[e.actor],"guard_cell":impact_cells[fx.unit]})
 			if not must(fx.kind not in ["move","push"] or int(fx.to) not in b.stage.get("blocked_cells",[]),"no move into blocked cell"): return {}
 		if e.kind=="gust_warn":
 			var effect: Dictionary = e.effects[0]
@@ -170,7 +227,7 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 					moved.append([fx.unit,fx.from,fx.to])
 			gust_releases.append({"warn_tick":pending_gust[e.actor].tick,"release_tick":e.tick,"row":pattern.row,"direction":pattern.direction,"moves":moved,"hits":hit})
 			pending_gust.erase(e.actor)
-		if "warn" in String(e.kind) or "cable" in String(e.kind) or "gust" in String(e.kind):
+		if "warn" in String(e.kind) or "cable" in String(e.kind) or "gust" in String(e.kind) or "mirror" in String(e.kind):
 			special[e.kind] = special.get(e.kind,0)+1
 		# Reconstruct pre-action occupancy for the next warning/release proof.
 		for fx: Dictionary in e.effects:
@@ -191,7 +248,16 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 		else:
 			expected=[100+20*n,10]
 	if not must(delta == expected, "exact first/replay rice/stone"): return {}
-	for key: String in ["shards","bag","dogs","team","slots","coins","treats"]:
+	var shards_delta: Dictionary = {}
+	var expected_shards: Dictionary = before.shards.duplicate(true)
+	if won and not replay and n==70:
+		shards_delta[before.focus] = 10
+		shards_delta["vang"] = int(shards_delta.get("vang",0)) + 15
+		for id: String in shards_delta: expected_shards[id] = int(expected_shards.get(id,0)) + int(shards_delta[id])
+	if not must(p.shards==expected_shards,"exact milestone shards and no duplicate"): return {}
+	if n==70 and won:
+		if not must(not app._pending.is_empty() and app._pending[-1].reward.get("shards",{})==shards_delta,"result receipt coalesces milestone shards"): return {}
+	for key: String in ["bag","dogs","team","slots","coins","treats","focus"]:
 		if not must(p[key]==before[key], "no hidden reward/power change: "+key): return {}
 	if not must(p.claimed == (n if (won or replay) else n-1), "claim or loss ordering"): return {}
 	b.result_panel.list_button.pressed.emit()
@@ -199,7 +265,7 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 	var loaded: Dictionary = SaveStore.new(dir).load_state()
 	if not must(loaded.player == p, "disk recovery of earned result"): return {}
 	var levels: Array = team.map(func(id: String) -> int: return p.dogs[id].level)
-	print(("Z-R " if n<=63 else ("Z-U " if n<=66 else "Z-N ")), JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot%SPEEDS.size()],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"lamp_moves":lamps,"warning_events":special,"substitution":replacement,"lamp_comparison":lamp_comparison,"gust_comparison":gust_comparison,"gust_releases":gust_releases,"save_version":loaded.version,"replay":replay,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
+	print(("Z-R " if n<=63 else ("Z-U " if n<=66 else ("Z-N " if n<=69 else "Z-W "))), JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot%SPEEDS.size()],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"lamp_moves":lamps,"warning_events":special,"substitution":replacement,"lamp_comparison":lamp_comparison,"gust_comparison":gust_comparison,"gust_releases":gust_releases,"mirror_comparison":mirror_comparison,"mirror_rotations":mirror_rotations,"mirror_guards":mirror_guards,"save_version":loaded.version,"replay":replay,"focus":p.focus,"shards_delta":shards_delta,"preview":preview,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
 	app.free()
 	app=null
 	return {"won":won,"path":dir.path_join(SaveStore.MAIN),"ticks":result.ticks,"left":result.units_left,"pushes":pushes}
@@ -214,6 +280,9 @@ func _run() -> void:
 	var keep69 := false
 	var check_replay_stage := 0
 	var all_zn_layouts := false
+	var both_focus70 := false
+	var replay_cap70 := false
+	var all_zw_layouts := false
 	var try_alternates := false
 	var rear65 := false
 	var alternative_squad66 := false
@@ -222,19 +291,24 @@ func _run() -> void:
 		if arg.begins_with("--end="): last_stage = int(arg.get_slice("=",1))
 		if arg == "--from63": first_stage = 64; last_stage = maxi(last_stage,64)
 		if arg == "--from66": first_stage = 67; last_stage = maxi(last_stage,67)
+		if arg == "--from69": first_stage = 70; last_stage = maxi(last_stage,70)
 		if arg == "--keep-earned66": keep66 = true
 		if arg == "--keep-earned69": keep69 = true
 		if arg == "--keep-earned63": keep63 = true
 		if arg == "--check-replay64": check_replay_stage = 64
 		if arg == "--check-replay67": check_replay_stage = 67
+		if arg == "--check-replay70": check_replay_stage = 70
+		if arg == "--check-both-focus70": both_focus70 = true
+		if arg == "--check-replay-cap70": replay_cap70 = true
+		if arg == "--all-zw-layouts": all_zw_layouts = true
 		if arg == "--all-zn-layouts": all_zn_layouts = true
 		if arg == "--try-alternates": try_alternates = true
 		if arg == "--extra-rear65": rear65 = true
 		if arg == "--test-owned-squads66": alternative_squad66 = true
 		if arg == "--edge-neighbors66": edge_neighbors66 = true
-	var original := SOURCE if first_stage==61 else (SOURCE63 if first_stage==64 else SOURCE66)
+	var original := SOURCE if first_stage==61 else (SOURCE63 if first_stage==64 else (SOURCE66 if first_stage==67 else SOURCE69))
 	var source := original
-	if must(last_stage >= first_stage and last_stage <= 69 and GameData.stage_count()>=last_stage, "bounded sample endpoint") and must(FileAccess.file_exists(source), "missing isolated earned fixture"):
+	if must(last_stage >= first_stage and last_stage <= 72 and GameData.stage_count()>=last_stage, "bounded sample endpoint") and must(FileAccess.file_exists(source), "missing isolated earned fixture"):
 		var hash0 := FileAccess.get_sha256(original)
 		for n in range(first_stage,last_stage+1):
 			var next_source := ""
@@ -250,12 +324,12 @@ func _run() -> void:
 				if not failed and result.won and next_source.is_empty():
 					next_source=result.path
 					winning_slot=LAYOUTS.size()+ALTERNATE_LAYOUTS.size()-1
-			if not failed and next_source.is_empty() and try_alternates and not (all_zn_layouts and n>=67):
+			if not failed and next_source.is_empty() and try_alternates and not ((all_zn_layouts and n>=67) or (all_zw_layouts and n>=70)):
 				for j in range(LAYOUTS.size(),LAYOUTS.size()+ALTERNATE_LAYOUTS.size()):
 					var result := await play(n,j,source)
 					if failed: break
 					if result.won: next_source = result.path; winning_slot=j; break
-			if all_zn_layouts and n>=67 and not failed:
+			if ((all_zn_layouts and n>=67) or (all_zw_layouts and n>=70)) and not failed:
 				for j in range(LAYOUTS.size(),LAYOUTS.size()+ALTERNATE_LAYOUTS.size()+EDGE_LAYOUTS.size()):
 					var result := await play(n,j,source)
 					if failed: break
@@ -274,10 +348,20 @@ func _run() -> void:
 						if result.won and next_source.is_empty(): next_source=result.path; winning_slot=j
 					if failed: break
 			if failed or not must(not next_source.is_empty(), "all tested pre-declared formations lose stage %d" % n): break
+			if n==70 and both_focus70:
+				# Repeat winning layout from the exact pre-win bytes, switch focus only.
+				var vang_win := await play(n,winning_slot,source,false,[],"vang")
+				if failed or not must(vang_win.won,"Vàng focus does not alter battle result"): break
+				var vang_replay := await play(n,winning_slot,vang_win.path,true)
+				if failed or not must(vang_replay.won,"Vàng focus replay keeps zero shard award"): break
 			source=next_source
-			if n==check_replay_stage:
+			if n==check_replay_stage or (n==70 and replay_cap70):
 				var rerun := await play(n,winning_slot,source,true)
 				if failed or not must(rerun.won,"retained winning formation must win replay"): break
+				if n==70 and replay_cap70:
+					for j in range(2,12):
+						rerun = await play(n,winning_slot,rerun.path,true)
+						if failed or not must(rerun.won,"same formation wins each replay even when cap reached"): break
 		must(hash0==FileAccess.get_sha256(original),"original source save untouched")
 		if not failed and keep63:
 			if must(last_stage==63, "keep63 only for exact stage63") and must(not FileAccess.file_exists(SOURCE63), "refuse overwrite earned fixture") and must(DirAccess.make_dir_recursive_absolute(SOURCE63.get_base_dir())==OK, "fixture output directory") and must(DirAccess.copy_absolute(source,SOURCE63)==OK, "freeze actual stage63 win"):
@@ -293,6 +377,6 @@ func _run() -> void:
 	for dir: String in owned_dirs:
 		for file: String in DirAccess.get_files_at(dir): DirAccess.remove_absolute(dir.path_join(file))
 		DirAccess.remove_absolute(dir)
-	print(("Z-R " if first_stage<=63 else ("Z-U " if first_stage<=66 else "Z-N ")), "FAIL" if failed else "PASS", " through ", last_stage)
+	print(("Z-R " if first_stage<=63 else ("Z-U " if first_stage<=66 else ("Z-N " if first_stage<=69 else "Z-W "))), "FAIL" if failed else "PASS", " through ", last_stage)
 	for i in 30: await process_frame
 	quit(1 if failed else 0)

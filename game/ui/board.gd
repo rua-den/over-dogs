@@ -10,7 +10,7 @@ const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
 const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
-const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc", 8: "san-phoi", 9: "ground-dau-lang"}
+const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc", 8: "san-phoi", 9: "ground-dau-lang", 10: "ground-ben-nuoc"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
 const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc", 68: "ground-ben-nuoc", 69: "ground-ben-nuoc"}
 const COLS := 5
@@ -409,8 +409,8 @@ func mismatch() -> String:
 	for token: UnitToken in tokens:
 		var unit := token.unit
 		var shown := [token.shown_hp, token.shown_shield, token.shown_gauge, token.shown_cell, token.shown_mark,
-				token.shown_focus, token.shown_windup, token.shown_net_column, token.shown_cable_armed, token.shown_gust_index]
-		var real := [unit.hp, unit.shield, unit.gauge, unit.cell, unit.mark_turns, unit.focus, unit.windup, unit.net_column, unit.cable_armed, unit.gust_index]
+				token.shown_focus, token.shown_windup, token.shown_net_column, token.shown_cable_armed, token.shown_gust_index, token.shown_mirror_side, token.shown_mirror_pending]
+		var real := [unit.hp, unit.shield, unit.gauge, unit.cell, unit.mark_turns, unit.focus, unit.windup, unit.net_column, unit.cable_armed, unit.gust_index, unit.mirror_side, unit.mirror_pending]
 		if unit.hp <= 0:
 			if token.shown_hp != 0:
 				return "%s: đã gục nhưng hiện %d máu" % [unit.name, token.shown_hp]
@@ -481,7 +481,7 @@ func advance(ms: float, speed: int) -> void:
 		banner.visible = _banner_left > 0.0
 	_sort()
 	_overlay.queue_redraw()
-	if sim != null and sim.stage.has("gust_pattern"):
+	if sim != null and (sim.stage.has("gust_pattern") or sim.stage.has("mirror_actor")):
 		_terrain_marks.queue_redraw()
 
 
@@ -515,6 +515,25 @@ func _draw_terrain_marks() -> void:
 		_terrain_marks.draw_line(at + Vector2(0,-r*.7), at + Vector2(0,r*.7), Color("#d8efff"), 2.0, true)
 		_terrain_marks.draw_line(at + Vector2(-r*.65,-r*.35), at + Vector2(r*.65,-r*.35), Color("#d8efff"), 2.0, true)
 
+	# Relative world-column marker follows the moving token; no board-wide damage zone.
+	# Solid side bracket and opposite pending three dots share a tiny dark badge
+	# in the upper middle, between the faction and right status icons.
+	for token: UnitToken in tokens:
+		if token.shown_hp <= 0 or token.shown_mirror_side == 0: continue
+		var at := token.position + Vector2(.5,.18)*cell_px
+		var half := maxf(3.0,minf(cell_px*.13,cell_px*.5-24.0))
+		var h := clampf(cell_px*.095,4.0,8.0)
+		_terrain_marks.draw_rect(Rect2(at-Vector2(half,h),Vector2(half*2,h*2)),Color("#233346"))
+		var side := token.shown_mirror_side
+		var outer := at+Vector2(side*half*.76,0)
+		var inward := Vector2(-side*maxf(2.0,half*.38),0)
+		var up := Vector2(0,-h*.72)
+		var down := -up
+		_terrain_marks.draw_polyline(PackedVector2Array([outer+up+inward,outer+up,outer+down,outer+down+inward]),Color("#fff1bb"),2.0,true)
+		if token.shown_mirror_pending != 0:
+			var x := at.x + token.shown_mirror_pending*half*.65
+			for dot: int in [-1,0,1]:
+				_terrain_marks.draw_circle(Vector2(x,at.y+dot*h*.64),maxf(.8,h*.18),Color("#d8efff"))
 	var pattern: Array = sim.stage.get("gust_pattern", [])
 	if pattern.is_empty(): return
 	var marked: Array[int] = []

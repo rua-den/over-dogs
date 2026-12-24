@@ -42,6 +42,8 @@ var shown_windup: bool = false
 var shown_net_column := -1
 var shown_cable_armed := false
 var shown_gust_index := -1
+var shown_mirror_side := 0
+var shown_mirror_pending := 0
 
 # Biểu tượng trạng thái hiện trễ cùng thanh máu, chờ đòn tới nơi.
 var _icon_shield: int = 0
@@ -79,6 +81,8 @@ func setup(source: DogUnit) -> void:
 	shown_net_column = source.net_column
 	shown_cable_armed = source.cable_armed
 	shown_gust_index = source.gust_index
+	shown_mirror_side = source.mirror_side
+	shown_mirror_pending = source.mirror_pending
 	_bar_hp = source.hp
 	_icon_shield = source.shield
 	_icon_mark = source.mark_turns
@@ -381,6 +385,10 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 		var wave := sin(PI * k)
 		var dir: Vector2 = _act.dir
 		match _act.style:
+			"mirror_fold":
+				# A subtle tilt of borrowed sprite, not an authored plate animation.
+				turn = dir.x * .14 * wave
+				stretch = Vector2(1.0-.10*wave,1.0+.08*wave)
 			"gust_charge":
 				# Temporary reused art still has a distinctive mechanical tell:
 				# beetle inflates, boss leans toward the already marked direction.

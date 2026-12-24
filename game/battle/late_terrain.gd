@@ -63,6 +63,16 @@ static func check_stage(stage: Dictionary) -> String:
 			if not _integer(cell, 0, CELLS - 1) or marked & (1 << int(cell)) or cell in obstacles:
 				return "lamp cells must be unique and unblocked"
 			marked |= 1 << int(cell)
+	if stage.has("mirror_actor") or stage.has("mirror_initial_side"):
+		var who: Variant = stage.get("mirror_actor")
+		var side: Variant = stage.get("mirror_initial_side")
+		if not who is String or who.is_empty() or not _integer(side,-1,1) or int(side)==0 or not stage.get("foes") is Array:
+			return "invalid mirror actor or initial side"
+		var count := 0
+		for foe: Variant in stage.foes:
+			if foe is Dictionary and foe.get("id",foe.get("foe",""))==who: count+=1
+		if count != 1 or stage.has("gust_actor") or stage.has("cable_charge_actor") or stage.has("net_charge_actor") or stage.has("scare") or stage.has("summon"):
+			return "mirror actor must occur once and exclusively use mirror"
 	if stage.has("gust_actor") or stage.has("gust_pattern"):
 		var who: Variant = stage.get("gust_actor")
 		var pattern: Variant = stage.get("gust_pattern")

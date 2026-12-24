@@ -32,6 +32,8 @@ var cable_armed := false
 var gust_caster := false
 var gust_index := -1
 var gust_next := 0
+var mirror_side := 0
+var mirror_pending := 0
 var stake: int = -1
 ## Số lần bị lùi thanh từ lượt gần nhất của nó.
 var cuts: int = 0

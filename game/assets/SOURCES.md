@@ -86,3 +86,5 @@ Kho thóc (31–40, bản nội bộ): dùng lại đúng nền đang có `bg/sa
 Liên vùng 67 Đèo mây (pilot nội bộ): nền map/trận nguồn `bg/ground-dau-lang.webp`; Bọ Kèn Gió dùng atlas bọ (`beetle`), Cua San Hô dùng Cua Gốm (`kiln-crab`), Cò Sương dùng quạ (`crow`). Mũi tên hướng gió, vùng báo và vệt thổi là hình học native (không phải tranh hoàn thiện). [Nguồn/hash/kế hoạch](../../docs/qa/post60/zn/PLAN.md). Không có mới audio/ảnh/quyền công bố.
 
 Liên vùng 68–69: dùng lại nền nước `bg/ground-ben-nuoc.webp` đã có, atlases Cua Gốm, bọ, quạ, Cá Đuối Mùa Gió dùng tạm Cóc Tía. Ký hiệu vây/điệu nghiêng và mũi tên là native presentation; không phải sprite Cá Đuối hoàn thiện. Không đổi quyền dùng/không thêm audio.
+
+Z-W 70 Cảng trung chuyển (pilot nội bộ): map/trận dùng lại `bg/ground-ben-nuoc.webp`, Bọ Gương dùng atlas Bọ sừng (`beetle`), Sứa Đèn dùng Lửa ma (`wisp`), Cua San Hô dùng Cua Gốm. Dấu ngoặc sườn hiện tại và ba chấm sườn kế, hiệu ứng phản sáng là native presentation (không phải tranh mới). [Nguồn/hash](../../docs/qa/post60/zw/PLAN.md). Không thêm audio/asset/quyền.

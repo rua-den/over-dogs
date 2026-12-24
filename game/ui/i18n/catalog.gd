@@ -28,6 +28,20 @@ const EN := {
 	"Đô thị": "Urban",
 
 	"Liên vùng Việt Nam": "Vietnam regions",
+
+	"Mạng tiếp sức thế giới": "World relay",
+	"Cảng trung chuyển": "Transit Harbor",
+	"Trạm băng": "Ice Station",
+	"Đài tín hiệu": "Signal Tower",
+	"Bọ Gương": "Mirror beetle",
+	"Sứa Đèn": "Lamp jelly",
+	"Cự Giáp Cực Quang": "Aurora armor giant",
+
+	"Phiến gương giảm 35% sát thương từ sườn đang che. Ba chấm báo sườn kế; đánh từ hai phía.": "Covered flank takes 35% less damage. Three dots warn next side; attack both.",
+	"Giáp gương: ngoặc liền là sườn được che; ba chấm báo sườn kế tiếp.": "Mirror armor: solid brackets mark the covered flank; three dots warn the next flank.",
+	"Giảm 35% sát thương từ sườn đang che. Sườn kia và cùng cột không chịu giảm bởi phiến.": "Takes 35% less damage from the covered flank. The other flank and same column are unaffected.",
+	"Đứng xa đánh cún yếu trong tầm.": "Attacks vulnerable pups from range.",
+	"Đổi sườn giáp sau một lượt báo trước. Tách đội đánh từ hai sườn hoặc cùng cột.": "Switches its protected flank after a warning turn. Attack from both flanks or the same column.",
 	"Đèo mây": "Cloud Pass",
 	"Đầm phá": "Lagoon",
 	"Hải đăng": "Lighthouse",

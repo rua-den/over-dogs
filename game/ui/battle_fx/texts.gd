@@ -18,6 +18,8 @@ const SKILLS := {
 	"zoom": ["Chạy cuồng", "Dựng khiên cho bạn gần rồi vụt sang cánh kia."],
 }
 const FOES := {
+	"bo-guong": "Giảm 35% sát thương từ sườn đang che. Sườn kia và cùng cột không chịu giảm bởi phiến.",
+	"sua-den": "Đứng xa đánh cún yếu trong tầm.",
 	"ca-duoi-mua-gio": "Nghiêng cánh báo hàng và hướng gió. Lượt kế đánh rồi đẩy cún còn đứng trong hàng đó.",
 	"cua-san-ho": "Vỏ san hô cản đòn thường. Chiêu đánh đủ.",
 	"bo-ken-gio": "Phồng bụng báo trước hàng và hướng gió. Đẩy mỗi cún một ô trống ở lượt kế.",

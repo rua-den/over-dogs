@@ -32,6 +32,7 @@ const CANH_BELOW_PM := 400
 const CANH_SHIELD_PM := 120
 const FOE_SPECIAL_PM := 1300
 const SWEEP_SIDE_PM := 550
+const MIRROR_GUARD_PM := 650
 
 enum Kind { NONE, GUARD, HERD, AURA, NIP, DIG, LEAP, BARK, MARK, TRICK, HOWL, NAP, ZOOM }
 const KINDS: Array[String] = ["", "guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom"]
@@ -364,6 +365,8 @@ func _build_foe(source: Dictionary, cell: int) -> DogUnit:
 	u.speed = int(source["speed"])
 	u.range = LateTerrain.effective_range(int(source["range"]), int(stage.get("range_penalty", 0)))
 	u.cell = cell
+	if stage.has("mirror_actor") and u.roster_id == stage.mirror_actor:
+		u.mirror_side = int(stage.mirror_initial_side)
 	u.gust_caster = stage.has("gust_actor") and u.roster_id == stage.gust_actor
 	u.cable_caster = stage.has("cable_charge_actor") and u.roster_id == stage.cable_charge_actor
 	u.net_caster = stage.has("net_charge_actor") and u.roster_id == stage.net_charge_actor
@@ -512,6 +515,9 @@ func _turn(u: DogUnit) -> void:
 
 
 func _foe_turn(u: DogUnit) -> void:
+	if u.mirror_side != 0 and (u.mirror_pending != 0 or u.acts % 4 == 1):
+		if _ally_alive > 0 and _foe_alive > 0: _mirror_turn(u)
+		return
 	if u.gust_caster and (u.gust_index >= 0 or u.acts % 4 == 1):
 		if _ally_alive > 0 and _foe_alive > 0: _gust_turn(u)
 		return
@@ -544,7 +550,7 @@ func _foe_turn(u: DogUnit) -> void:
 	if t == null:
 		_advance(u)
 		return
-	var boss := u.pattern == "boss" and not u.net_caster and not u.cable_caster and not u.gust_caster
+	var boss := u.pattern == "boss" and not u.net_caster and not u.cable_caster and not u.gust_caster and u.mirror_side == 0
 	if boss and not u.windup and u.acts % 3 == 0:
 		u.windup = true
 		_ev_kind = "windup"
@@ -655,6 +661,23 @@ func _gust_turn(u: DogUnit) -> void:
 		if _ev_target < 0: _ev_target = ally.id
 		_move(ally, dest, "push")
 		if record_events: _fx.back()["source"] = "gust"
+
+
+## One turn of warning, then rotate only to the locked opposing world side.
+## The old plate remains active throughout warning; no added damage or movement on either turn.
+func _mirror_turn(u: DogUnit) -> void:
+	if u.mirror_pending == 0:
+		u.mirror_pending = -u.mirror_side
+		_ev_kind = "mirror_warn"
+		_effect(u.id,"mirror_pending",0,0,u.mirror_pending)
+		return
+	var before := u.mirror_side
+	var into := u.mirror_pending
+	u.mirror_side = into
+	u.mirror_pending = 0
+	_ev_kind = "mirror_rotate"
+	_effect(u.id,"mirror_side",0,before,into)
+	_effect(u.id,"mirror_pending",0,into,0)
 
 
 ## Chỉ kiểm mục tiêu trực tiếp. Vùng đánh lan đã định vẫn trúng trong bụi.
@@ -817,6 +840,12 @@ func _hit(a: DogUnit, t: DogUnit, hit_pm: int, is_skill: bool) -> void:
 			v = Fx.mul(v, KILN_PLATE_PM)
 	elif t.shell and not is_skill:
 		v = Fx.mul(v, SHELL_PM)
+	# Direction is the actual attacker's current world column at impact, not a facing
+	# sprite or intended input. Same-column and open side receive the original formula.
+	if t.mirror_side != 0 and signi(a.cell % COLS - t.cell % COLS) == t.mirror_side:
+		var before := v
+		v = Fx.mul(v,MIRROR_GUARD_PM)
+		_effect(t.id,"mirror_guarded",before-v,before,v)
 	var plain := -1
 	if a.set_san and not a.san_mask & (1 << t.id):
 		a.san_mask |= 1 << t.id

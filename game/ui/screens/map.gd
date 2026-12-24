@@ -22,6 +22,7 @@ var tower_button: Button
 var weekly_button: Button
 
 var _trail: Control
+var _map_window: Control
 var _field: TextureRect
 var _info: VBoxContainer
 var _routes: Dictionary = {}
@@ -71,6 +72,8 @@ func build() -> void:
 		body.add_child(route_status)
 
 	var window := Control.new()
+	_map_window = window
+	resized.connect(_fit_map_window)
 	window.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	window.custom_minimum_size = Vector2(0, 170)
 	window.clip_contents = true
@@ -252,7 +255,18 @@ func _pick(n: int) -> void:
 	_show_info()
 
 
+## World chapters can have long localized hints and milestone receipts.
+## On short logical hosts, spend room on the complete fixed CTA, not on
+## a minimum-height trail. The trail remains independently scrollable.
+func _fit_map_window() -> void:
+	if not is_instance_valid(_map_window):
+		return
+	var compact: bool = chapter >= 10 and app._host.size.y <= 660.0
+	_map_window.custom_minimum_size.y = 132.0 if compact else 170.0
+
+
 func _show_info() -> void:
+	_fit_map_window()
 	for n: int in stage_buttons:
 		_style(stage_buttons[n], n)
 	for node: Node in _info.get_children():
@@ -296,10 +310,18 @@ func _reward_text(n: int) -> String:
 		return OdLocale.text("Thưởng đánh lại: %s cơm (còn %d lượt)", [replay_rice, left])
 	var parts: Array[String] = [OdLocale.text("%s cơm", Player.group(rice)), OdLocale.text("%d đá", eco.stage_reward.stone)]
 	# Thưởng thêm của trùm và mảnh theo chuyện, đúng như Player.claim_stage.
-	if n % int(eco.stage_reward.boss_every) == 0:
-		parts.append(OdLocale.text("%d mảnh %s", [eco.stage_reward.boss_shards, player.dog_name(player.state.focus)]))
-	if n % int(eco.story_shards.every) == 0:
-		parts.append(OdLocale.text("%d mảnh %s", [eco.story_shards.amount, player.dog_name(eco.story_shards.dog)]))
+	var boss_due := n % int(eco.stage_reward.boss_every) == 0
+	var story_due := n % int(eco.story_shards.every) == 0
+	# Beyond Xóm nhỏ, combine same-recipient shard grants as the actual receipt does.
+	# Keep every historical preview and reward cadence unchanged.
+	if n > Player.CORE_STAGE_COUNT and boss_due and story_due and player.state.focus == eco.story_shards.dog:
+		parts.append(OdLocale.text("%d mảnh %s", [int(eco.stage_reward.boss_shards) + int(eco.story_shards.amount),
+			player.dog_name(player.state.focus)]))
+	else:
+		if boss_due:
+			parts.append(OdLocale.text("%d mảnh %s", [eco.stage_reward.boss_shards, player.dog_name(player.state.focus)]))
+		if story_due:
+			parts.append(OdLocale.text("%d mảnh %s", [eco.story_shards.amount, player.dog_name(eco.story_shards.dog)]))
 	if n <= eco.drops.size():
 		parts.append(OdLocale.text(GameData.item(eco.drops[n - 1]).name).to_lower())
 	for arrival: Dictionary in eco.arrivals:

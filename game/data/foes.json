@@ -31,6 +31,8 @@
     {"id": "nhen-cap", "name": "Nhện Cáp", "art": "coc-tia", "tag": "boss", "hp": 415, "power": 27, "speed": 96, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Cóc Tía. Cột và dây cáp là dấu trận; chưa có tranh Nhện Cáp."},
     {"id": "cua-san-ho", "name": "Cua San Hô", "art": "kiln-crab", "tag": "shell", "hp": 170, "power": 19, "speed": 90, "range": 1, "pattern": "near", "shell": true, "art_note": "Tạm dùng atlas Cua Gốm; chưa có sprite san hô."},
     {"id": "bo-ken-gio", "name": "Bọ Kèn Gió", "art": "beetle", "tag": "shell", "hp": 145, "power": 20, "speed": 97, "range": 2, "pattern": "near", "art_note": "Tạm dùng atlas Bọ sừng. Mũi tên báo gió thực trên bàn, chưa có sprite phồng bụng."},
-    {"id": "ca-duoi-mua-gio", "name": "Cá Đuối Mùa Gió", "art": "coc-tia", "tag": "boss", "hp": 425, "power": 26, "speed": 95, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Cóc Tía. Mũi tên và gió lệch là dấu trận thật; chưa có sprite nghiêng cánh."}
+    {"id": "ca-duoi-mua-gio", "name": "Cá Đuối Mùa Gió", "art": "coc-tia", "tag": "boss", "hp": 425, "power": 26, "speed": 95, "range": 2, "pattern": "boss", "art_note": "Tạm dùng atlas Cóc Tía. Mũi tên và gió lệch là dấu trận thật; chưa có sprite nghiêng cánh."},
+    {"id": "bo-guong", "name": "Bọ Gương", "art": "beetle", "tag": "shell", "hp": 170, "power": 19, "speed": 95, "range": 2, "pattern": "near", "shell": true, "art_note": "Tạm dùng atlas Bọ sừng. Phiến gương dùng dấu ngoặc và ba chấm báo đổi sườn trên bàn."},
+    {"id": "sua-den", "name": "Sứa Đèn", "art": "wisp", "tag": "wisp", "hp": 100, "power": 17, "speed": 102, "range": 3, "pattern": "weak", "art_note": "Tạm dùng atlas Lửa ma. Hiện đánh xa thường; chưa có chiêu đánh dấu cột riêng."}
   ]
 }

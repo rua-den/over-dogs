@@ -89,6 +89,17 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 		var at := board.centre(token.shown_cell)
 		var amount := int(effect.amount)
 		match String(effect.kind):
+			"mirror_pending":
+				token.shown_mirror_pending = int(effect.to)
+				if token.shown_mirror_pending != 0:
+					token.act("mirror_fold",length,Vector2(token.shown_mirror_pending,0))
+					board.spawn("warn",start,start,length)
+					sound = "windup"
+			"mirror_side":
+				token.shown_mirror_side = int(effect.to)
+				token.act("mirror_fold",length,Vector2(token.shown_mirror_side,0))
+			"mirror_guarded":
+				board.spawn("mirror_flash",at,at,length,arrive)
 			"gust_index":
 				token.shown_gust_index = int(effect.to)
 				board.refresh_gust_markers()

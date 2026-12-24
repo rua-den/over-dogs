@@ -166,6 +166,9 @@ static func stage_for_battle(n: int) -> Dictionary:
 	for key: String in ["scare", "first_clear_epilogue"]:
 		if stage.has(key):
 			encounter[key] = stage[key].duplicate(true)
+	if stage.has("mirror_actor"):
+		encounter.mirror_actor = stage.mirror_actor
+		encounter.mirror_initial_side = stage.mirror_initial_side
 	if stage.has("gust_actor"):
 		encounter.gust_actor = stage.gust_actor
 	if stage.has("cable_charge_actor"):

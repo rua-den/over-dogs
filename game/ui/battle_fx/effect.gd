@@ -213,6 +213,11 @@ func _draw() -> void:
 			draw_arc(from, s * (0.4 + 1.8 * t), 0, TAU, 36, Color(0.65, 1.0, 0.7, 0.7 * (1.0 - t)), 3.0, true)
 		"sweep":
 			draw_arc(to, s * (0.3 + 1.1 * t), 0, TAU, 36, Color(1.0, 0.3, 0.15, fade), 7.0 * (1.0 - t) + 1.0, true)
+		"mirror_flash":
+			var r := s*.26
+			var path := PackedVector2Array([from+Vector2(-r,-r),from+Vector2(-r,r),from+Vector2(r,r)])
+			draw_polyline(path,Color(.74,.94,1.0,fade),maxf(1.0,s*.045),true)
+			draw_line(from+Vector2(-r,-r*.2),from+Vector2(r*.3,-r),Color(1.,.94,.78,fade),2.0,true)
 		"gust_wave":
 			var at := from.lerp(to,t)
 			var dir := signf(to.x-from.x)
