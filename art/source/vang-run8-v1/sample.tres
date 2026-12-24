@@ -1,0 +1,54 @@
+[gd_resource type="SpriteFrames" load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://atlas/se.png" id="A_se"]
+
+[sub_resource type="AtlasTexture" id="se_0"]
+atlas = ExtResource("A_se")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="se_1"]
+atlas = ExtResource("A_se")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="se_2"]
+atlas = ExtResource("A_se")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="se_3"]
+atlas = ExtResource("A_se")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="se_4"]
+atlas = ExtResource("A_se")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="se_5"]
+atlas = ExtResource("A_se")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="se_6"]
+atlas = ExtResource("A_se")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="se_7"]
+atlas = ExtResource("A_se")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="se_8"]
+atlas = ExtResource("A_se")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="se_9"]
+atlas = ExtResource("A_se")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="se_10"]
+atlas = ExtResource("A_se")
+region = Rect2(1280, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="se_11"]
+atlas = ExtResource("A_se")
+region = Rect2(1408, 0, 128, 128)
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("se_0")}, {"duration": 1.0, "texture": SubResource("se_1")}, {"duration": 1.0, "texture": SubResource("se_2")}, {"duration": 1.0, "texture": SubResource("se_3")}, {"duration": 1.0, "texture": SubResource("se_4")}, {"duration": 1.0, "texture": SubResource("se_5")}, {"duration": 1.0, "texture": SubResource("se_6")}, {"duration": 1.0, "texture": SubResource("se_7")}, {"duration": 1.0, "texture": SubResource("se_8")}, {"duration": 1.0, "texture": SubResource("se_9")}, {"duration": 1.0, "texture": SubResource("se_10")}, {"duration": 1.0, "texture": SubResource("se_11")}], "loop": true, "name": &"run_se", "speed": 33.3333333333333}]
