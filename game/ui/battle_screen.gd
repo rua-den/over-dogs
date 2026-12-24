@@ -160,6 +160,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 func _units_to_load() -> Array:
 	var all: Array = squad + stage.foes
 	if stage.has("summon"): all.append(stage.summon.template)
+	if stage.has("split_rule"): all.append(stage.split_rule.template)
 	return all
 
 
@@ -232,6 +233,10 @@ func _refresh_setup() -> void:
 	if _selected >= 0:
 		_show_unit_card(_selected)
 		_text_label.text = "Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ."
+	elif stage.has("split_actor"):
+		_text_label.text = OdLocale.text("Giáp gương: ngoặc che, ba chấm báo sườn. Nửa máu: bỏ giáp rồi tách ở ô hình thoi.") if LateTerrain.final_split(stage) else OdLocale.text("Bào tử: hình thoi đánh dấu ô sẽ tách; con mới chỉ xuất hiện nếu ô còn trống.")
+		if stage.goal == "hold":
+			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
 	elif stage.has("magnet_actor"):
 		_text_label.text = OdLocale.text("Từ trường: vòng đánh dấu cọc neo; mũi tên báo vùng sẽ bị kéo trước một lượt.")
 		if stage.has("conceal_cells"):
@@ -483,6 +488,7 @@ func flush() -> void:
 
 func _end_fight() -> void:
 	mode = Mode.ENDING
+	if stage.has("split_rule"): board.finish_split_display()
 	_end_left = END_DELAY_MS[speed]
 	_update_status()
 	# Nhường chỗ cho tiếng thắng, thua.

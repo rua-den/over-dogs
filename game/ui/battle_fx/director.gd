@@ -89,6 +89,19 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 		var at := board.centre(token.shown_cell)
 		var amount := int(effect.amount)
 		match String(effect.kind):
+			"split_phase":
+				token.shown_split_phase = int(effect.to)
+				board.show_banner(OdLocale.text("Pha 2: Giáp mở"),length)
+			"split_armed":
+				token.shown_split_armed = int(effect.to)==1
+				board.refresh_gust_markers()
+				if token.shown_split_armed:
+					token.act("hop",length)
+					board.spawn("warn",start,start,length)
+					sound = "windup"
+				else:
+					token.shown_split_used=true
+					token.act("hop",length)
 			"magnet_armed":
 				token.shown_magnet_armed = int(effect.to)==1
 				board.refresh_gust_markers()

@@ -242,6 +242,18 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 			if not _is_int(cell,0,14) or int(cell) in STAKE_CELLS or marked.has(int(cell)) or used.has(int(cell)):
 				return "Bao thóc không được chặn cọc, chồng quân hoặc trùng."
 			marked[int(cell)] = true
+	if stage_data.has("split_rule"):
+		var split: Dictionary = stage_data.split_rule
+		var reserve: Variant = split.get("template")
+		if not reserve is Dictionary or reserve.get("id","")!=split.foe or not reserve.get("pattern","near") in ["near","weak"]:
+			return "Nguồn bào tử con sai."
+		for limit: Array in _FOE_LIMITS:
+			if limit[0]!="cell" and not _is_int(reserve.get(limit[0]),limit[1],limit[2]):
+				return "Chỉ số bào tử con sai."
+		if LateTerrain.final_split(stage_data):
+			for foe: Dictionary in foes:
+				if foe.get("id")==stage_data.split_actor and foe.get("pattern")!="boss":
+					return "Hai pha chỉ dành cho trùm cuối."
 	if stage_data.has("summon"):
 		var rule: Variant = stage_data.summon
 		if not rule is Dictionary or not rule.get("actor") is String or not rule.get("template") is Dictionary:
@@ -365,6 +377,8 @@ func _build_foe(source: Dictionary, cell: int) -> DogUnit:
 	u.speed = int(source["speed"])
 	u.range = LateTerrain.effective_range(int(source["range"]), int(stage.get("range_penalty", 0)))
 	u.cell = cell
+	u.split_caster = stage.has("split_actor") and u.roster_id==stage.split_actor
+	if u.split_caster and LateTerrain.final_split(stage): u.split_phase=1
 	u.magnet_caster = stage.has("magnet_actor") and u.roster_id == stage.magnet_actor
 	if stage.has("mirror_actor") and u.roster_id == stage.mirror_actor:
 		u.mirror_side = int(stage.mirror_initial_side)
@@ -516,6 +530,11 @@ func _turn(u: DogUnit) -> void:
 
 
 func _foe_turn(u: DogUnit) -> void:
+	if u.split_caster and not u.split_used:
+		var rule: Dictionary = stage.split_rule
+		if u.split_armed or (u.split_phase==1 and u.hp*1000 <= u.max_hp*int(rule.trigger_hp_pm)) or (u.split_phase==0 and u.acts==int(rule.get("warn_actor_turn",-1))):
+			if _ally_alive > 0 and _foe_alive > 0: _split_turn(u)
+			return
 	if u.magnet_caster and (u.magnet_armed or u.acts % 4 == 1):
 		if _ally_alive > 0 and _foe_alive > 0: _magnet_turn(u)
 		return
@@ -554,7 +573,7 @@ func _foe_turn(u: DogUnit) -> void:
 	if t == null:
 		_advance(u)
 		return
-	var boss := u.pattern == "boss" and not u.net_caster and not u.cable_caster and not u.gust_caster and u.mirror_side == 0 and not u.magnet_caster
+	var boss := u.pattern == "boss" and not u.net_caster and not u.cable_caster and not u.gust_caster and u.mirror_side == 0 and not u.magnet_caster and not u.split_caster
 	if boss and not u.windup and u.acts % 3 == 0:
 		u.windup = true
 		_ev_kind = "windup"
@@ -715,6 +734,37 @@ func _magnet_turn(u: DogUnit) -> void:
 			_move(dog,dest,"push")
 			if record_events: _fx.back()["source"] = "magnet"
 			break
+
+
+## Fixed authored candidates; one warning turn then spawn in source order only on
+## cells free at release. Even blocked-all consumes this single attempt.
+func _split_turn(u: DogUnit) -> void:
+	if not u.split_armed:
+		_ev_kind = "split_warn"
+		if u.split_phase==1:
+			u.split_phase=2
+			_effect(u.id,"split_phase",0,1,2)
+			if u.mirror_pending!=0:
+				_effect(u.id,"mirror_pending",0,u.mirror_pending,0)
+				u.mirror_pending=0
+			if u.mirror_side!=0:
+				_effect(u.id,"mirror_side",0,u.mirror_side,0)
+				u.mirror_side=0
+		u.split_armed=true
+		_effect(u.id,"split_armed",0,0,1)
+		return
+	u.split_armed=false
+	u.split_used=true
+	_ev_kind = "split_release"
+	_effect(u.id,"split_armed",0,1,0)
+	var count := 0
+	for cell: int in stage.split_rule.candidate_cells:
+		if _grid[cell]!=-1: continue
+		var recruit := _build_foe(stage.split_rule.template,cell)
+		_foe_alive+=1
+		_effect(recruit.id,"spawn",recruit.max_hp,-1,cell)
+		count+=1
+		if count>=int(stage.split_rule.max_count): break
 
 
 ## Chỉ kiểm mục tiêu trực tiếp. Vùng đánh lan đã định vẫn trúng trong bụi.

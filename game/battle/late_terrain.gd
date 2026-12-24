@@ -33,6 +33,12 @@ static func cell_mask(cells: Array) -> int:
 	return mask
 
 
+## The sole allowed combination of mirror + split: explicitly authored final boss.
+static func final_split(stage: Dictionary) -> bool:
+	var rule: Variant = stage.get("split_rule")
+	return _integer(stage.get("id"),78,78) and stage.get("split_actor") is String and stage.get("mirror_actor")==stage.get("split_actor") and rule is Dictionary and _integer(rule.get("trigger_hp_pm"),500,500) and not rule.has("warn_actor_turn")
+
+
 static func check_stage(stage: Dictionary) -> String:
 	if stage.has("conceal_cells"):
 		var cells: Variant = stage.conceal_cells
@@ -63,6 +69,28 @@ static func check_stage(stage: Dictionary) -> String:
 			if not _integer(cell, 0, CELLS - 1) or marked & (1 << int(cell)) or cell in obstacles:
 				return "lamp cells must be unique and unblocked"
 			marked |= 1 << int(cell)
+	if stage.has("split_actor") or stage.has("split_rule"):
+		var who: Variant = stage.get("split_actor")
+		var rule: Variant = stage.get("split_rule")
+		if not who is String or who.is_empty() or not rule is Dictionary or not stage.get("foes") is Array:
+			return "invalid split actor or rule"
+		if not rule.get("foe") is String or rule.foe.is_empty() or rule.foe==who or not _integer(rule.get("max_count"),1,2):
+			return "invalid split recruit or bound"
+		var cells: Variant = rule.get("candidate_cells")
+		if not cells is Array or cells.is_empty() or cells.size()>15 or cells.size()<int(rule.max_count) or stage.foes.size()+int(rule.max_count)>15:
+			return "invalid split candidate count or unit cap"
+		var seen := {}
+		for cell: Variant in cells:
+			if not _integer(cell,0,14) or seen.has(int(cell)): return "split candidate cells must be unique on foe rows"
+			seen[int(cell)]=true
+		var count := 0
+		for foe: Variant in stage.foes:
+			if foe is Dictionary and foe.get("id",foe.get("foe",""))==who: count+=1
+		var final := final_split(stage)
+		if count != 1 or stage.has("magnet_actor") or stage.has("gust_actor") or stage.has("net_charge_actor") or stage.has("cable_charge_actor") or stage.has("scare") or stage.has("summon"):
+			return "split actor must occur once and avoid other charge rules"
+		if not final and (stage.has("mirror_actor") or rule.has("trigger_hp_pm") or not _integer(rule.get("warn_actor_turn"),1,20)):
+			return "only final same-actor boss may combine threshold split with mirror"
 	if stage.has("magnet_actor") or stage.has("magnet_anchor") or stage.has("magnet_radius"):
 		var who: Variant = stage.get("magnet_actor")
 		var anchor: Variant = stage.get("magnet_anchor")

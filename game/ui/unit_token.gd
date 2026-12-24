@@ -14,6 +14,7 @@ const POOF_MS := 450.0
 
 ## Quái dùng chung hình thì khác cỡ và sắc: [hệ số cỡ, màu nhân].
 const FOE_LOOKS := {
+	"bao-tu-con": [0.78, Color(0.8,0.94,1.0)],
 	"chuot-lau": [0.9, Color(0.8, 0.85, 1.0)],
 	"chuot-dau-dan": [1.35, Color(1.0, 0.82, 0.7)],
 	"qua-den": [1.0, Color(0.65, 0.62, 0.75)],
@@ -45,6 +46,9 @@ var shown_gust_index := -1
 var shown_mirror_side := 0
 var shown_mirror_pending := 0
 var shown_magnet_armed := false
+var shown_split_armed := false
+var shown_split_used := false
+var shown_split_phase := 0
 
 # Biểu tượng trạng thái hiện trễ cùng thanh máu, chờ đòn tới nơi.
 var _icon_shield: int = 0
@@ -85,6 +89,9 @@ func setup(source: DogUnit) -> void:
 	shown_mirror_side = source.mirror_side
 	shown_mirror_pending = source.mirror_pending
 	shown_magnet_armed = source.magnet_armed
+	shown_split_armed = source.split_armed
+	shown_split_used = source.split_used
+	shown_split_phase = source.split_phase
 	_bar_hp = source.hp
 	_icon_shield = source.shield
 	_icon_mark = source.mark_turns

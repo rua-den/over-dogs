@@ -10,7 +10,7 @@ const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
 const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
-const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc", 8: "san-phoi", 9: "ground-dau-lang", 10: "ground-ben-nuoc", 11: "san-phoi"}
+const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang", 6: "ground-ben-nuoc", 7: "ground-ben-nuoc", 8: "san-phoi", 9: "ground-dau-lang", 10: "ground-ben-nuoc", 11: "san-phoi", 12: "san-lo-gom"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
 const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc", 68: "ground-ben-nuoc", 69: "ground-ben-nuoc", 71: "san-lo-gom", 72: "san-phoi", 74: "san-lo-gom"}
 const COLS := 5
@@ -37,6 +37,7 @@ var selected_id: int = -1
 ## Con đang xem thẻ: tô các ô trong tầm của nó.
 var range_id: int = -1
 var fighting: bool = false
+var _split_display_finished := false
 var banner: Label
 var card: PanelContainer
 
@@ -114,6 +115,7 @@ func _on_input(event: InputEvent) -> void:
 func show_sim(source: DogBattle, in_fight: bool) -> void:
 	sim = source
 	fighting = in_fight
+	_split_display_finished = false
 	background = background_for(int(source.stage.id) if source.stage.id is int or source.stage.id is float else 0)
 	queue_redraw()
 	clear_effects()
@@ -326,6 +328,32 @@ func magnet_warning_cells() -> Array[int]:
 	return []
 
 
+## Authored possible recruit cells, separate from actual damage danger.
+func split_marker_cells() -> Array[int]:
+	var cells: Array[int] = []
+	if sim == null or _split_display_finished or not sim.stage.has("split_rule"): return cells
+	if not fighting:
+		cells.assign(sim.stage.split_rule.candidate_cells)
+		return cells
+	for token: UnitToken in tokens:
+		if token.unit.split_caster and token.shown_hp>0 and not token.shown_split_used and token.shown_split_phase!=1:
+			cells.assign(sim.stage.split_rule.candidate_cells)
+			break
+	return cells
+
+
+func finish_split_display() -> void:
+	_split_display_finished=true
+	_terrain_marks.queue_redraw()
+
+
+func split_warning_cells() -> Array[int]:
+	if not fighting: return split_marker_cells()
+	for token: UnitToken in tokens:
+		if token.shown_hp>0 and token.shown_split_armed: return split_marker_cells()
+	return []
+
+
 ## Hợp các vùng quét sắp chạm và vùng đang lấy đà của từng trùm sống.
 ## Dự đoán dùng quy tắc mục tiêu của trận trên trạng thái đang hiện.
 func danger_cells() -> Array[int]:
@@ -419,8 +447,8 @@ func mismatch() -> String:
 	for token: UnitToken in tokens:
 		var unit := token.unit
 		var shown := [token.shown_hp, token.shown_shield, token.shown_gauge, token.shown_cell, token.shown_mark,
-				token.shown_focus, token.shown_windup, token.shown_net_column, token.shown_cable_armed, token.shown_gust_index, token.shown_mirror_side, token.shown_mirror_pending, token.shown_magnet_armed]
-		var real := [unit.hp, unit.shield, unit.gauge, unit.cell, unit.mark_turns, unit.focus, unit.windup, unit.net_column, unit.cable_armed, unit.gust_index, unit.mirror_side, unit.mirror_pending, unit.magnet_armed]
+				token.shown_focus, token.shown_windup, token.shown_net_column, token.shown_cable_armed, token.shown_gust_index, token.shown_mirror_side, token.shown_mirror_pending, token.shown_magnet_armed, token.shown_split_armed, token.shown_split_used, token.shown_split_phase]
+		var real := [unit.hp, unit.shield, unit.gauge, unit.cell, unit.mark_turns, unit.focus, unit.windup, unit.net_column, unit.cable_armed, unit.gust_index, unit.mirror_side, unit.mirror_pending, unit.magnet_armed, unit.split_armed, unit.split_used, unit.split_phase]
 		if unit.hp <= 0:
 			if token.shown_hp != 0:
 				return "%s: đã gục nhưng hiện %d máu" % [unit.name, token.shown_hp]
@@ -491,7 +519,7 @@ func advance(ms: float, speed: int) -> void:
 		banner.visible = _banner_left > 0.0
 	_sort()
 	_overlay.queue_redraw()
-	if sim != null and (sim.stage.has("gust_pattern") or sim.stage.has("mirror_actor") or sim.stage.has("magnet_actor")):
+	if sim != null and (sim.stage.has("gust_pattern") or sim.stage.has("mirror_actor") or sim.stage.has("magnet_actor") or sim.stage.has("split_actor")):
 		_terrain_marks.queue_redraw()
 
 
@@ -571,6 +599,16 @@ func _draw_terrain_marks() -> void:
 				_terrain_marks.draw_rect(Rect2(centre_at-Vector2(r,r),Vector2(r*2,r*2)),Color("#233346"))
 				_terrain_marks.draw_line(centre_at-arrow*r*.72,head,Color("#d8efff"),2.0,true)
 				_terrain_marks.draw_polyline(PackedVector2Array([head-arrow*r*.66+cross,head,head-arrow*r*.66-cross]),Color("#d8efff"),2.0,true)
+	# Hollow diamonds mark only authored candidate positions. Bright center indicates
+	# an armed split; no red attack area and no markers after one attempt or death.
+	var split_active := fighting and not split_warning_cells().is_empty()
+	for cell: int in split_marker_cells():
+		var at := cell_position(cell)+Vector2(.50,.18)*cell_px
+		var r := maxf(3.0,minf(cell_px*.10,cell_px*.5-24.0))
+		_terrain_marks.draw_rect(Rect2(at-Vector2(r,r),Vector2(2*r,2*r)),Color("#233346"))
+		var corners := PackedVector2Array([at+Vector2(0,-r*.82),at+Vector2(r*.82,0),at+Vector2(0,r*.82),at+Vector2(-r*.82,0),at+Vector2(0,-r*.82)])
+		_terrain_marks.draw_polyline(corners,Color("#fff1bb") if split_active else Color("#d8efff"),2.0,true)
+		if split_active: _terrain_marks.draw_circle(at,maxf(1.,r*.25),Color("#fff1bb"))
 	var pattern: Array = sim.stage.get("gust_pattern", [])
 	if pattern.is_empty(): return
 	var marked: Array[int] = []

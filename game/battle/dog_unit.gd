@@ -36,6 +36,10 @@ var mirror_side := 0
 var mirror_pending := 0
 var magnet_caster := false
 var magnet_armed := false
+var split_caster := false
+var split_armed := false
+var split_used := false
+var split_phase := 0
 var stake: int = -1
 ## Số lần bị lùi thanh từ lượt gần nhất của nó.
 var cuts: int = 0

@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SPORES76 result=won ticks=120 warns=1 releases=1 born=1 disabled_ticks=98
+SPORES76_UI speed=1 ticks=120 born=1 result=won mismatch=
+SPORES76_UI speed=2 ticks=120 born=1 result=won mismatch=
+SPORES76_UI speed=4 ticks=120 born=1 result=won mismatch=
+PASS split/spores 137/137

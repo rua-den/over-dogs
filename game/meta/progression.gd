@@ -159,6 +159,11 @@ static func stage_for_battle(n: int) -> Dictionary:
 	for key: String in ["hot_cells", "blocked_cells", "conceal_cells", "current_cells", "light_cells", "cable_poles", "gust_pattern"]:
 		if stage.has(key):
 			encounter[key] = stage[key].duplicate(true)
+	if stage.has("split_rule"):
+		var split: Dictionary = stage.split_rule.duplicate(true)
+		split.template = GameData.foe(split.foe).duplicate(true)
+		encounter.split_actor = stage.split_actor
+		encounter.split_rule = split
 	if stage.has("summon"):
 		var summon: Dictionary = stage.summon.duplicate(true)
 		summon.template = GameData.foe(summon.foe).duplicate(true)

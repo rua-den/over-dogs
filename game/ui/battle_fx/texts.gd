@@ -18,6 +18,9 @@ const SKILLS := {
 	"zoom": ["Chạy cuồng", "Dựng khiên cho bạn gần rồi vụt sang cánh kia."],
 }
 const FOES := {
+	"bao-tu-sao": "Báo ô tách trước một lượt; chỉ tách một đợt, tối đa số con của màn.",
+	"bao-tu-con": "Bào tử con chỉ đánh thường; không tự tách.",
+	"bo-vo-trang": "Vỏ trăng cản đòn thường; chiêu đánh xuyên vỏ.",
 	"ken-nhat-thuc": "Kéo về cọc đã báo; không kéo qua ô đang có quân hoặc vật cản.",
 	"bo-tu": "Báo cọc neo trước một lượt, sau đó kéo cún trong vùng một ô trống về cọc.",
 	"sua-quy-dao": "Đứng xa đánh cún yếu trong tầm.",

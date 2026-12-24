@@ -94,3 +94,5 @@ Z-W 71–72: `bg/san-lo-gom.webp`/ `bg/san-phoi.webp` tạm cho trạm băng/đ�
 Z-O 73 Bệ phóng (pilot nội bộ): nền map/trận `bg/san-phoi.webp` dùng lại; Bọ Từ atlas Bọ sừng (`beetle`), Sứa Quỹ Đạo Lửa ma (`wisp`), Cua San Hô Cua Gốm. Vòng neo, mũi tên hướng vào và footprint từ trường là native geometry, không phải không trọng lực/hình mới. [Nguồn/hash](../../docs/qa/post60/zo/PLAN.md). Không thêm audio/art/quyền.
 
 Z-O 74–75: nền `bg/san-lo-gom.webp`/ `bg/san-phoi.webp` tạm; boss Kén Nhật Thực atlas Hộ Vệ Đa Cổ (`root-guardian`), Sứa Quỹ Đạo và Bọ Từ/Cua San Hô các atlas cũ. Vòng/mũi tên từ trường và nền gạch xanh vùng che là native code geometry, không art hoặc audio mới, quyền giữ nguyên.
+
+Z-S 76 Vườn bào tử (pilot nội bộ): `bg/san-lo-gom.webp` tạm cho map/nền; Bào Tử Sao và Bào Tử Con dùng atlas `wisp`, Bọ Vỏ Trăng atlas `beetle`, Sứa Quỹ Đạo hình cũ. Diamond rỗng/đã báo, spawn cue là hình học/hiệu ứng native, không phải art mới. [Bảng nguồn/hash](../../docs/qa/post60/zs/PLAN.md). Không thay đổi quyền; không sinh audio/art mới.

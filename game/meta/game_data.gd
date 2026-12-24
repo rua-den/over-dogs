@@ -97,7 +97,7 @@ static func validate(source: Dictionary = {}) -> Array[String]:
 	var dog_ids := _check_dogs(all.dogs, errors)
 	var foe_ids := _check_foes(all.foes, errors)
 	var item_ids := _check_gear(all.gear, errors)
-	_check_campaign(all.campaign, foe_ids, errors)
+	_check_campaign(all.campaign, foe_ids, errors, all.foes)
 	_check_economy(all.economy, dog_ids, item_ids, errors)
 	return errors
 
@@ -213,8 +213,9 @@ static func _check_gear(holder: Dictionary, errors: Array[String]) -> Array:
 	return ids
 
 
-static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[String]) -> void:
+static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[String], foe_holder: Dictionary) -> void:
 	var number := 0
+	var epilogue_ids := {}
 	var chapter_ids := []
 	for chapter: Dictionary in _entries(holder, "chapters", ["id", "name"], errors):
 		chapter_ids.append(chapter.id)
@@ -246,8 +247,12 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 			errors.append(label + ": " + late_error)
 		if entry.has("first_clear_epilogue"):
 			var ep: Variant = entry.first_clear_epilogue
-			if entry.id != 60 or not ep is Dictionary or not ep.get("id") is String or ep.id.is_empty() or not ep.get("text") is String or ep.text.is_empty():
+			if not entry.id in [60,78] or not ep is Dictionary or not ep.get("id") is String or ep.id.is_empty() or not ep.get("text") is String or ep.text.is_empty():
 				errors.append(label + ": kết truyện sai dạng")
+			elif epilogue_ids.has(ep.id) or (entry.id==78 and ep.id!="trai-dat-an-toan"):
+				errors.append(label + ": mã kết truyện trùng hoặc sai")
+			else:
+				epilogue_ids[ep.id]=true
 		var cells := {}
 		for placed: Variant in entry.foes:
 			if not placed is Dictionary:
@@ -271,6 +276,16 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 					if seen_walls.has(cell) or cells.has(cell) or cell in [10,12,14]:
 						errors.append("%s: bao thóc trùng quân, cọc hoặc ô" % label)
 					seen_walls[cell] = true
+		if entry.has("split_rule") and entry.split_rule is Dictionary:
+			_one_of(entry.split_rule.get("foe"),foe_ids,label+".split.foe",errors)
+			var catalog: Variant = foe_holder.get("foes",[])
+			if catalog is Array:
+				for foe: Variant in catalog:
+					if not foe is Dictionary: continue
+					if foe.get("id")==entry.split_rule.get("foe") and not foe.get("pattern") in ["near","weak"]:
+						errors.append(label+": bào tử con phải đánh thường")
+					if LateTerrain.final_split(entry) and foe.get("id")==entry.get("split_actor") and foe.get("pattern")!="boss":
+						errors.append(label+": chỉ trùm cuối có hai pha")
 		if entry.has("summon"):
 			var rule: Variant = entry.summon
 			if not rule is Dictionary or not rule.has_all(["actor","foe","max_count","attempt_actor_turn","candidate_cells"]):
