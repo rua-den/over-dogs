@@ -39,6 +39,7 @@ var shown_cell: int = 0
 var shown_mark: int = 0
 var shown_focus: int = -1
 var shown_windup: bool = false
+var shown_net_column := -1
 
 # Biểu tượng trạng thái hiện trễ cùng thanh máu, chờ đòn tới nơi.
 var _icon_shield: int = 0
@@ -73,6 +74,7 @@ func setup(source: DogUnit) -> void:
 	shown_mark = source.mark_turns
 	shown_focus = source.focus
 	shown_windup = source.windup
+	shown_net_column = source.net_column
 	_bar_hp = source.hp
 	_icon_shield = source.shield
 	_icon_mark = source.mark_turns
@@ -587,6 +589,10 @@ func _draw_status() -> void:
 		draw_arc(at, 6, 0, TAU, 20, Color(1.0, 0.75, 0.2), 2.0, true)
 		for d: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
 			draw_line(at + d * 4, at + d * 9, Color(1.0, 0.75, 0.2), 2.0)
+	if shown_net_column >= 0:
+		var fin := PackedVector2Array([Vector2(.62,.13)*s, Vector2(.76,.30)*s, Vector2(.90,.13)*s])
+		draw_polyline(fin, Color("#1b283c"), 7.0, true)
+		draw_polyline(fin, Color("#fff4ae"), 3.0, true)
 	if shown_windup:
 		draw_string_outline(UiTheme.BOLD, Vector2(s * 0.74, s * 0.34), "!", HORIZONTAL_ALIGNMENT_LEFT, -1,
 				int(s * 0.4), 6, Color(0.15, 0.02, 0.0))

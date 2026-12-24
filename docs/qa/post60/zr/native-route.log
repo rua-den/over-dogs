@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RIVER_UI stage=61 speed=1 outcome=won tick=80 ev=63 pushes=8 V_warns=0 surges=0 mismatch=
+RIVER_UI stage=61 speed=2 outcome=won tick=80 ev=63 pushes=8 V_warns=0 surges=0 mismatch=
+RIVER_UI stage=61 speed=4 outcome=won tick=80 ev=63 pushes=8 V_warns=0 surges=0 mismatch=
+RIVER_UI stage=62 speed=1 outcome=won tick=171 ev=130 pushes=7 V_warns=0 surges=0 mismatch=
+RIVER_UI stage=62 speed=2 outcome=won tick=171 ev=130 pushes=7 V_warns=0 surges=0 mismatch=
+RIVER_UI stage=62 speed=4 outcome=won tick=171 ev=130 pushes=7 V_warns=0 surges=0 mismatch=
+RIVER_UI stage=63 speed=1 outcome=won tick=255 ev=141 pushes=8 V_warns=6 surges=6 mismatch=
+RIVER_UI stage=63 speed=2 outcome=won tick=255 ev=141 pushes=8 V_warns=6 surges=6 mismatch=
+RIVER_UI stage=63 speed=4 outcome=won tick=255 ev=141 pushes=8 V_warns=6 surges=6 mismatch=
+PASS floodplain/route 107/107

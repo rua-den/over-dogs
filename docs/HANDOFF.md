@@ -4,17 +4,17 @@
 
 ## Mẫu sau màn 60 · Đồng nước
 
-- Màn 61 Bến phà (chương 7) là màn Godot native, mở sau khi thắng 60 và ghi được đoạn kết. Dòng nước đẩy một ô trống lên cuối lượt; Bọ bèo bám cọc, Cò Sương mổ mục tiêu xa. Hình/nền là tạm dùng từ tài nguyên hiện có. Không thêm đồ, cún hay bậc trang bị.
-- Đọc/ghi tiếp save v4; thắng 61 mới nâng v5, giữ backup v4. Không mở lại save v5 bằng build cũ chỉ biết 60 màn. [Biên bản mở khóa, kiểm độc lập và log](qa/post60/stage61/README.md), [thử từ save kiếm thật](qa/post60/earned/README.md).
+- Chương 7 Đồng nước là mẫu native 61 Bến phà → 62 Ruộng nổi → 63 Kênh sau bão, mở sau khi thắng 60 và ghi được đoạn kết. Dòng nước đẩy một ô trống lên cuối lượt; Bọ bèo bám cọc, Cò Sương mổ mục tiêu xa. 62 giữ hai cọc; trùm Lươn Mang Lưới báo trước cột cố định bằng vây chữ V rồi lướt. Hình/nền là tạm dùng từ tài nguyên hiện có. Không thêm đồ, cún hay bậc trang bị.
+- Đọc/ghi tiếp save v4; thắng 61 mới nâng v5, giữ backup v4. Không mở lại save v5 bằng build cũ chỉ biết 60 màn; build 61 cũng từ chối save đã đi qua 63 thay vì cắt tiến độ. [Biên bản mở khóa, kiểm độc lập và log](qa/post60/stage61/README.md), [thử từ save kiếm thật](qa/post60/earned/README.md), [luật và log 62–63](qa/post60/zr/README.md).
 - Chủ dự án đã cho không chặn việc code vì Cổng A; vẫn chưa có kết quả người thật, thiết bị hoặc quyền phát hành. Không phải hoàn tất roadmap vũ trụ.
 
 ## Đã có
 
-- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 61 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
+- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 63 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu v5 cho tiến trình thắng 61, đọc v1/v2/v3/v4, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 55 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
+- 59 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 
@@ -55,4 +55,4 @@
 2. Đo lại độ mượt khi màn hình mở khóa.
 3. Tìm loại tài khoản và ngày tạo tranh để điền sổ quyền.
 4. Chạy Cổng A với 10–15 người theo phiếu.
-5. Mẫu Đồng nước: hoàn thành các màn đã định tiếp theo với dữ liệu, trận thật, lưu/đọc và regression; không nhân rộng vùng mới nếu chưa chứng minh mẫu. Tách việc cân nhịp 25 ngày và đánh giá người chơi thật khỏi mở rộng kỹ thuật.
+5. Mẫu Đồng nước 61–63 là gói chức năng của vùng sau 60. Đánh giá pilot Z-U (đô thị, Bướm Đèn/Cua Sắt/Nhện Cáp) tiếp theo theo một mẫu có luật riêng; không tự tuyên bố các vùng quốc gia/thế giới/vũ trụ đã chơi được. Tách việc cân nhịp 25 ngày và đánh giá người chơi thật khỏi mở rộng kỹ thuật.

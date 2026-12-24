@@ -38,6 +38,17 @@ func play(n: int, slot: int, source: String) -> Dictionary:
 	root.add_child(app)
 	await frames()
 	if not must(app.store.last_load_status in ["ok","recovered"] and app.player.state.claimed == n-1, "load in product"): return {}
+	# A returning v4 player may have unread dog stories / the old stage-60 ending.
+	# Acknowledge only through the actual screen; do not write a seen flag.
+	if app.screen_name == "reward" and not app.player.unseen_stories().is_empty():
+		if not must(is_instance_valid(app.screen.skip_button), "story screen can be dismissed"): return {}
+		app.screen.skip_button.pressed.emit()
+		await frames()
+	if app.screen_name == "reward" and not app.player.unseen_epilogues().is_empty():
+		if not must(is_instance_valid(app.screen.primary_button), "see the ending before unlocking next stage"): return {}
+		app.screen.primary_button.pressed.emit()
+		await frames()
+	if not must(app.player.unseen_epilogues().is_empty(), "old ending acknowledged through UI"): return {}
 	var team: Array = app.player.team_for_stage(n)
 	if not must(team.size()==5 and team.has("vang"), "five earned dogs incl Vàng"): return {}
 	if not must(team.all(func(id: String) -> bool: return app.player.state.dogs.has(id)), "no borrowed dogs"): return {}
@@ -86,7 +97,7 @@ func play(n: int, slot: int, source: String) -> Dictionary:
 	var loaded: Dictionary = SaveStore.new(dir).load_state()
 	if not must(loaded.player == p, "disk recovery of earned result"): return {}
 	var levels: Array = team.map(func(id: String) -> int: return p.dogs[id].level)
-	print("Z-R ", JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
+	print("Z-R ", JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"save_version":loaded.version,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
 	app.free()
 	app=null
 	return {"won":won,"path":dir.path_join(SaveStore.MAIN),"ticks":result.ticks,"left":result.units_left,"pushes":pushes}
@@ -102,11 +113,9 @@ func _run() -> void:
 		var hash0 := FileAccess.get_sha256(SOURCE)
 		for n in range(61,last_stage+1):
 			var next_source := ""
-			var results: Array = []
 			for j in LAYOUTS.size():
 				var result := await play(n,j,source)
 				if failed: break
-				results.append(result)
 				# Predetermined order, no favorable stats/loot shopping between stages.
 				if result.won and next_source.is_empty(): next_source = result.path
 			if failed or not must(not next_source.is_empty(), "all pre-declared formations lose stage %d" % n): break

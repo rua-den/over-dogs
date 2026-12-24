@@ -284,6 +284,14 @@ func flash_sweep(center_cell: int, ms: float) -> void:
 	_overlay.queue_redraw()
 
 
+func flash_net_column(col: int, ms: float) -> void:
+	if col < 0 or col >= COLS or ms <= 0.0: return
+	for row_index: int in ROWS:
+		var cell := row_index * COLS + col
+		_sweep_left[cell] = maxf(_sweep_left.get(cell, 0.0), ms)
+	_overlay.queue_redraw()
+
+
 ## Hợp các vùng quét sắp chạm và vùng đang lấy đà của từng trùm sống.
 ## Dự đoán dùng quy tắc mục tiêu của trận trên trạng thái đang hiện.
 func danger_cells() -> Array[int]:
@@ -291,6 +299,9 @@ func danger_cells() -> Array[int]:
 	for cell: int in _sweep_left:
 		mask |= 1 << cell
 	for boss: UnitToken in tokens:
+		if boss.shown_hp > 0 and boss.shown_net_column >= 0:
+			for row_index: int in ROWS:
+				mask |= 1 << (row_index * COLS + boss.shown_net_column)
 		if not (boss.is_boss() and boss.shown_windup and boss.shown_hp > 0):
 			continue
 		var best: UnitToken = null
@@ -368,8 +379,8 @@ func mismatch() -> String:
 	for token: UnitToken in tokens:
 		var unit := token.unit
 		var shown := [token.shown_hp, token.shown_shield, token.shown_gauge, token.shown_cell, token.shown_mark,
-				token.shown_focus, token.shown_windup]
-		var real := [unit.hp, unit.shield, unit.gauge, unit.cell, unit.mark_turns, unit.focus, unit.windup]
+				token.shown_focus, token.shown_windup, token.shown_net_column]
+		var real := [unit.hp, unit.shield, unit.gauge, unit.cell, unit.mark_turns, unit.focus, unit.windup, unit.net_column]
 		if unit.hp <= 0:
 			if token.shown_hp != 0:
 				return "%s: đã gục nhưng hiện %d máu" % [unit.name, token.shown_hp]

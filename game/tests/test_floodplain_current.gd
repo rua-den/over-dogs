@@ -1,7 +1,6 @@
 extends SceneTree
-## Campaign 61 first: earned currency/gear fixture, deterministic board/view at all speeds.
+## Campaign 61 first: legal currency/gear fixture, actual simulation and movement against no-current control.
 const Pacing := preload("res://tools/balance/pacing.gd")
-const Screen := preload("res://ui/battle_screen.gd")
 const TITLE := "Bến phà"
 var good := 0
 var bad := 0

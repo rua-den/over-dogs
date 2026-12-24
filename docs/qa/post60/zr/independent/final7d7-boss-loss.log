@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MAP 7/63 button=Đánh màn 63 preview=Thưởng: 1.360 cơm, 10 đá
+BOSS_LOSS ticks=295 condition=elimination form=[24, 17, 22, 26, 29] wallet=[62, 6422, 49]
+BOSS_WIN ticks=290 condition=elimination form=[25, 20, 21, 24, 23] wallet=[63, 7782, 59]
+POST60_QC checks=21 actual battles=3 fail=0
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

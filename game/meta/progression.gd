@@ -166,6 +166,8 @@ static func stage_for_battle(n: int) -> Dictionary:
 	for key: String in ["scare", "first_clear_epilogue"]:
 		if stage.has(key):
 			encounter[key] = stage[key].duplicate(true)
+	if stage.has("net_charge_actor"):
+		encounter.net_charge_actor = stage.net_charge_actor
 	if stage.has("range_penalty"):
 		encounter.range_penalty = stage.range_penalty
 	return encounter

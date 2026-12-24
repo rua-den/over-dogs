@@ -52,6 +52,16 @@ static func check_stage(stage: Dictionary) -> String:
 			if not _integer(cell, COLS, CELLS - 1) or marked & (1 << int(cell)):
 				return "river current points off board or shares a cell"
 			marked |= 1 << int(cell)
+	if stage.has("net_charge_actor"):
+		var who: Variant = stage.net_charge_actor
+		if not who is String or who.is_empty() or not stage.get("foes") is Array:
+			return "invalid river charge actor"
+		var found := 0
+		for foe: Variant in stage.foes:
+			if foe is Dictionary and foe.get("id", foe.get("foe", "")) == who:
+				found += 1
+		if found != 1:
+			return "river charge actor must occur exactly once"
 	if stage.has("range_penalty") and not _integer(stage.range_penalty, 0, 1):
 		return "range_penalty must be 0 or 1"
 	if stage.has("scare"):

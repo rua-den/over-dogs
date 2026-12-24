@@ -213,6 +213,12 @@ func _draw() -> void:
 			draw_arc(from, s * (0.4 + 1.8 * t), 0, TAU, 36, Color(0.65, 1.0, 0.7, 0.7 * (1.0 - t)), 3.0, true)
 		"sweep":
 			draw_arc(to, s * (0.3 + 1.1 * t), 0, TAU, 36, Color(1.0, 0.3, 0.15, fade), 7.0 * (1.0 - t) + 1.0, true)
+		"net_wake":
+			var fin := from.lerp(to, t)
+			for trail: int in 3:
+				var at := fin - Vector2(0, trail * s * .18)
+				var points := PackedVector2Array([at+Vector2(-.23,-.12)*s,at,at+Vector2(.23,-.12)*s])
+				draw_polyline(points,Color(0.76,0.96,1.0,fade*(1.0-trail*.21)),maxf(1.0,s*.045),true)
 		"warn":
 			draw_arc(from, s * (0.75 - 0.2 * fmod(t * 3.0, 1.0)), 0, TAU, 32, Color(1.0, 0.25, 0.1, fade), 4.0, true)
 

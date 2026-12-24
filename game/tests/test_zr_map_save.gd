@@ -163,6 +163,10 @@ func test_authored_route() -> void:
 			"Arrows show the current." in screen_text(map), "%s playable localized title/tip/preview/action" % dims)
 		ck(not map.stage_buttons.has(GameData.stage_count() + 1) and
 			(not map.stage_buttons.has(62) or map.stage_buttons[62].disabled), "%s locks next and never fabricates stages" % dims)
+		if GameData.stage_count() >= 63:
+			var boss_node: Button = map.stage_buttons[63]
+			ck(boss_node.disabled and boss_node.size.is_equal_approx(Vector2(96, 96)) and "Boss 63" in screen_text(boss_node)
+				and map.stage_buttons[62].size.is_equal_approx(Vector2(58, 58)), "%s locked frontier boss has explicit native boss marker" % dims)
 	var screen: Control = app.screen
 	screen.fight_button.pressed.emit()
 	await frames()

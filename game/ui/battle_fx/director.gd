@@ -89,6 +89,17 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 		var at := board.centre(token.shown_cell)
 		var amount := int(effect.amount)
 		match String(effect.kind):
+			"net_column":
+				token.shown_net_column = int(effect.to)
+				var column := maxi(int(effect.to), int(effect.from))
+				if kind == "net_warn":
+					board.spawn("warn", start, start, length)
+					sound = "windup"
+				else:
+					arrive = sweep * .45
+					strong = true
+					board.flash_net_column(column, arrive)
+					board.spawn("net_wake",board.centre(column),board.centre((Board.ROWS - 1) * Board.COLS + column),sweep)
 			"move":
 				moved = true
 				var to := int(effect.to)
@@ -114,7 +125,7 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 				board.spawn("push_arrow", at, board.centre(to), length)
 				token.shown_cell = to
 				token.move_to(board.cell_position(to), length * 0.6, "push")
-				token.direction = "down" if token.unit.is_foe else "up"
+				token.direction = "up" if effect.get("source") == "current" else ("down" if token.unit.is_foe else "up")
 			"shell_crack":
 				board.spawn("note", at, at, length, arrive, "Vỡ vỏ!" if int(effect.to) == 0 else "Rạn vỏ")
 			"damage":

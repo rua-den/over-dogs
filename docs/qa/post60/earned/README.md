@@ -29,9 +29,23 @@ Epilogue **vẫn thuộc lần đầu qua 60**, không gắn với màn cuối �
 
 Đây là màn dạy luật: cả ba thế đều thắng, nhưng đường dịch chuyển khác nhau. Ba lượt không tự chứng minh người thật thấy dấu hay hiểu thế nào tốt. Chấp nhận màn 62/63 chỉ khi từ save vừa kiếm được có ít nhất một cách đi qua với đội hợp lệ và không bắt chờ ngày/mua đồ; cần thêm phép thử thua/đổi thế/đánh lại, không nhân quà, cảnh báo có thể đọc và chân thật rằng đối thủ không phải chó. Nếu kẹt, chỉnh **màn mới gây kẹt** và chạy lại ba thế trên cùng save, không đổi toàn bộ nền 1–60.
 
+## Kết quả tiếp theo: tuyến 61 → 62 → 63, phối hợp v5
+
+**Đã chạy thử đủ 3 màn, không có màn 64.** [Log thô 9 trận](stages61-63-v5.log) dùng code gameplay `4a3992421db4b6331c5cf5b5bfa101c080ed90e4` cộng map/save `4fc978380a38a785c424f75ab4a6b01022cbb6fa` từ cùng base. Đây là kiểm đối chiếu hai candidate đặt chung, không phải CI trên main. Bài thử mở bản sao v4 thật, bấm đọc đoạn kết cũ, vào map và trận; phần thưởng cập nhật từ kết quả thật. Mỗi màn dùng đội hình theo bảng trên, không mua/nâng/ăn trong cả tuyến. Trong một hàng các đội đều bắt đầu từ cùng hash save, không dồn thưởng của nhánh khác. Sau mỗi trận, bản lưu đọc lại đúng. Cột thắng là kết quả 3 cách xếp định trước, **không** phải tỉ lệ thắng ngoài thực tế.
+
+| Màn | Ba cách xếp: tick và kết quả | Thưởng thật | Nhận xét |
+|---|---|---|---|
+| 61 · Bến phà | 73 thắng / 71 thắng / 73 thắng | +1.320 cơm, +10 đá | Học dòng chảy; 5/5 cún sống cả ba lần. Lần thắng đầu tiên ghi save v5. |
+| 62 · Ruộng nổi | 110 thắng / 101 thắng / 98 thắng | +1.340 cơm, +10 đá | Ba kết quả đều là giữ cọc, không phải hạ hết. |
+| 63 · Kênh sau bão | 244 thắng / 295 thua / 285 thua | Thắng: +1.360 cơm, +10 đá; thua: +0/+0 | Vàng và đội đầu có đường thắng không cày (2/5 còn đứng). Hai thế khác giữ mốc 62. Không cần buff/nerf cả campaign. |
+
+Chỉ sau khi QC độc lập kiểm xong vòng thua→retry→nhận→reload và điều kiện hiển thị mới xác nhận bản tích hợp. Không mở vùng Z-U hoặc thêm bậc đồ từ 9 lượt thử này.
+
 ## Nhịp ngày không phải độ khó cục bộ
 
 [24 lượt mô phỏng seed trước đó](../../step4/earned-campaign/full60/seed-matrix.json): 10/20/40 trận một ngày có trung vị qua 60 lần lượt ngày 7/5/3, không seed nào kẹt. Ở 20 trận/ngày, 8/8 qua ngày 5; thiết kế §7 nhắm khoảng ngày 25. Bài UI ít đoán trước trên bản hiện tại hoàn tất ngày 4 thay vì 25: đây là bằng chứng về đường đi được, **không** phải thời gian thật hay mục tiêu đã đạt. Nếu cần đổi nhịp, thu số màn/ngày, số trận thực tế, số lần đổi thế và số lượt tự nguyện trở lại; tách tăng nội dung tự chọn khỏi việc tăng HP ép farm.
+
+**Chạy lại trên game tree main `b3e01b7`:** [log canonical mới đủ 3×8 seed](pacing-main-60.log). 10/20/40 trận/ngày có trung vị hoàn tất ngày **8/5/4** (không có seed kẹt); giữa và chậm nhất ở mức 20 đều ngày 5, D1/D3 = 13/44. Dòng tiêu đề của CLI cũ ghi “21–60 theo đường khớp”; chính mã `game/tools/balance/pacing.gd` gọi `Lib.fight` khi màn có quái, cả 60 màn đều có. Chỉ đọc kết quả 20 trận/ngày là “trung vị/chậm nhất bằng 5”; output CLI này không ghi theo từng seed nên **không** suy 8/8 từ số mới. Con số 8/8 là bộ dữ liệu cũ có JSON từng seed ở trên.
 
 ## Tái hiện
 

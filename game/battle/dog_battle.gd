@@ -359,6 +359,7 @@ func _build_foe(source: Dictionary, cell: int) -> DogUnit:
 	u.speed = int(source["speed"])
 	u.range = LateTerrain.effective_range(int(source["range"]), int(stage.get("range_penalty", 0)))
 	u.cell = cell
+	u.net_caster = stage.has("net_charge_actor") and u.roster_id == stage.net_charge_actor
 	u.summoner = stage.has("summon") and u.roster_id == stage.summon.actor
 	_add(u, _foes)
 	return u
@@ -504,6 +505,9 @@ func _turn(u: DogUnit) -> void:
 
 
 func _foe_turn(u: DogUnit) -> void:
+	if u.net_caster and (u.net_column >= 0 or u.acts % 4 == 1):
+		_net_charge_turn(u)
+		return
 	if u.summoner and not _called_pack and u.acts == int(stage.summon.attempt_actor_turn):
 		_called_pack = true
 		_ev_kind = "summon"
@@ -527,7 +531,7 @@ func _foe_turn(u: DogUnit) -> void:
 	if t == null:
 		_advance(u)
 		return
-	var boss := u.pattern == "boss"
+	var boss := u.pattern == "boss" and not u.net_caster
 	if boss and not u.windup and u.acts % 3 == 0:
 		u.windup = true
 		_ev_kind = "windup"
@@ -545,6 +549,43 @@ func _foe_turn(u: DogUnit) -> void:
 		_ev_target = t.id
 		return
 	_basic_attack(u, t, FOE_SPECIAL_PM if not boss and u.acts % 3 == 1 else Fx.ONE)
+
+
+## Telegraph on one actor turn and resolve on the next even if the chosen column is now empty.
+## Most occupied column; tie -> nearest to the eel, then left. Never re-target mid-charge.
+func _net_charge_turn(u: DogUnit) -> void:
+	if u.net_column < 0:
+		var counts: Array[int] = [0, 0, 0, 0, 0]
+		for ally in _allies:
+			if ally.hp > 0: counts[ally.cell % COLS] += 1
+		var best := -1
+		for col: int in COLS:
+			if counts[col] == 0: continue
+			if best < 0 or counts[col] > counts[best] or (counts[col] == counts[best] and absi(col - u.cell % COLS) < absi(best - u.cell % COLS)):
+				best = col
+		if best < 0: return
+		u.net_column = best
+		_ev_kind = "net_warn"
+		_effect(u.id, "net_column", 0, -1, best)
+		return
+	var locked := u.net_column
+	u.net_column = -1
+	_ev_kind = "net_surge"
+	_effect(u.id, "net_column", 0, locked, -1)
+	for ally in _allies:
+		if ally.hp > 0 and ally.cell % COLS == locked:
+			if _ev_target < 0: _ev_target = ally.id
+			_hit(u, ally, FOE_SPECIAL_PM, false)
+	# Surf to the foot of the marked column without occupying another unit/obstacle.
+	# If there's no landing slot, the wake still traverses the marked column.
+	if _ally_alive > 0:
+		for row_index: int in range(ROWS - 1, -1, -1):
+			var cell := row_index * COLS + locked
+			if cell == u.cell: break
+			if _grid[cell] == -1:
+				_move(u, cell, "move")
+				if record_events: _fx.back()["source"] = "net_surge"
+				break
 
 
 ## Chỉ kiểm mục tiêu trực tiếp. Vùng đánh lan đã định vẫn trúng trong bụi.
