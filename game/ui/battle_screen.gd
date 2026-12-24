@@ -156,8 +156,14 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 
 ## Ghi lại các tệp hình cần nạp. Chưa nạp ngay: để khung đầu (bàn, thanh, nút) vẽ xong đã,
 ## vì luồng nạp chạy cùng lúc dựng màn làm khung đầu chậm hẳn.
+func _units_to_load() -> Array:
+	var all: Array = squad + stage.foes
+	if stage.has("summon"): all.append(stage.summon.template)
+	return all
+
+
 func _preload_art() -> void:
-	for unit: Dictionary in squad + stage.foes:
+	for unit: Dictionary in _units_to_load():
 		for path: String in SpriteDb.files(String(unit.art)):
 			if not path in _loading:
 				_loading.append(path)
@@ -174,7 +180,7 @@ func finish_loading() -> void:
 	for path: String in _loading:
 		held.append(ResourceLoader.load_threaded_get(path) if _requested else load(path))
 	_loading.clear()
-	for unit: Dictionary in squad + stage.foes:
+	for unit: Dictionary in _units_to_load():
 		SpriteDb.get_art(String(unit.art))
 	for token: Board.UnitToken in board.tokens:
 		token.art = SpriteDb.get_art(token.unit.art)
@@ -225,6 +231,8 @@ func _refresh_setup() -> void:
 	if _selected >= 0:
 		_show_unit_card(_selected)
 		_text_label.text = "Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ."
+	elif stage.has("blocked_cells"):
+		_text_label.text = "Bao thóc chặn đường; đòn đánh xa vẫn tới mục tiêu. Giữ 2/3 cọc." if stage.goal == "hold" else "Bao thóc chặn đường và điểm đáp; không chặn đòn đánh xa."
 	elif stage.has("hot_cells"):
 		_text_label.text = "Giữ 2/3 cọc đủ 20 giây. Ô gạch cam đốt cả hai phe sau mỗi lượt." if stage.goal == "hold" else "Ô gạch cam: kết lượt trên đó mất 5% máu tối đa, trừ khiên trước."
 	elif stage.goal == "hold":

@@ -72,3 +72,5 @@ Các tài nguyên kế thừa được chép nguyên byte trừ khi từng dòng
 | gear/golden-retriever/run/*.png | [Native Bắp legacy Run gear v001](../../art/source/native-golden-run-gear-v001/README.md), exact 10 authored HTML overlays | 160 pose nguồn khớp body hash; native pivot [64,114], 95ms×4, chưa gắn renderer. Quyền theo nguồn cũ, private. |
 
 - Sân lò gốm (chương 3, chơi thử kín): `bg/san-lo-gom.webp` chép nguyên byte từ `prototypes/p0a5-04/art/generated-yard/san-lo-gom.webp` (SHA-256 `04582a6b7d84a3728e7a87f2d4d27c6824a2afbcf30eea71cfadd9a03174d4ec`). Nguồn [kiln-sidequest-v1](../../art/source/kiln-sidequest-v1/README.md). Cua Gốm dùng atlas kiln-crab có sẵn; Ốc bươu và Ốc Mẹ tạm dùng Bọ sừng, chưa có atlas riêng. Không đổi quyền công bố.
+
+Kho thóc (31–40, bản nội bộ): dùng lại đúng nền đang có `bg/san-phoi.webp` cho bản đồ và bàn. Dơi dùng atlas quạ; Vua Chuột dùng atlas chuột, cỡ và sắc phân biệt ở trận. Bao thóc là hình học UI native, không phải tranh hoàn thiện. Chưa tạo art mới và không thay đổi quyền phát hành.

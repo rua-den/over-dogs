@@ -248,6 +248,37 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 			if cells.has(placed.get("cell")):
 				errors.append("%s: ô trùng %s" % [label, placed.get("cell")])
 			cells[placed.get("cell")] = true
+		if entry.has("blocked_cells"):
+			var walls: Variant = entry.blocked_cells
+			if not walls is Array:
+				errors.append("%s: danh sách bao thóc sai dạng" % label)
+			else:
+				var seen_walls := {}
+				for cell: Variant in walls:
+					_number(cell, 0, 14, label + ".blocked_cells", errors)
+					if seen_walls.has(cell) or cells.has(cell) or cell in [10,12,14]:
+						errors.append("%s: bao thóc trùng quân, cọc hoặc ô" % label)
+					seen_walls[cell] = true
+		if entry.has("summon"):
+			var rule: Variant = entry.summon
+			if not rule is Dictionary or not rule.has_all(["actor","foe","max_count","attempt_actor_turn","candidate_cells"]):
+				errors.append("%s: sai luật gọi đàn" % label)
+			else:
+				_one_of(rule.foe,foe_ids,label + ".summon.foe",errors)
+				_number(rule.max_count,1,2,label + ".summon.max_count",errors)
+				_number(rule.attempt_actor_turn,1,20,label + ".summon.attempt_actor_turn",errors)
+				var callers := 0
+				for placed: Variant in entry.foes:
+					if placed is Dictionary and placed.get("foe") == rule.actor: callers += 1
+				if callers != 1 or rule.actor == rule.foe: errors.append("%s: chủ đàn không hợp lệ" % label)
+				if not rule.candidate_cells is Array or rule.candidate_cells.is_empty():
+					errors.append("%s: thiếu ô tiếp viện" % label)
+				else:
+					var destinations := {}
+					for cell: Variant in rule.candidate_cells:
+						_number(cell,0,14,label + ".summon.candidate_cells",errors)
+						if destinations.has(cell): errors.append("%s: trùng ô tiếp viện" % label)
+						destinations[cell] = true
 
 
 static func _check_economy(eco: Dictionary, dog_ids: Array, item_ids: Array, errors: Array[String]) -> void:

@@ -66,6 +66,7 @@ var new_mark_pm: int = 0
 
 var shell: bool = false
 ## Số mảnh giáp nung còn lại; bằng 0 sau khi vỡ. Vỏ ốc/bọ thường không dùng bộ đếm này.
+var summoner := false
 var shell_plates: int = 0
 ## Bị Cắn khắc (rat, toad) / bị Sủa xa khắc (crow, wisp).
 var prey_bite: bool = false

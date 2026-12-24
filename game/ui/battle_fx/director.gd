@@ -76,7 +76,13 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 			home = int(effect.to)
 	var runs := home != actor.shown_cell
 
+	if kind == "summon":
+		actor.act("hop", length)
+		board.spawn("note",start,start,length,0.0,"Gọi đàn!" if effects.any(func(e: Dictionary) -> bool: return e.kind == "spawn") else "Hết chỗ!")
 	for effect: Dictionary in effects:
+		if effect.kind == "spawn":
+			board.show_reinforcement(int(effect.unit),int(effect.to),int(effect.amount))
+			continue
 		var token: UnitToken = board.tokens[int(effect.unit)]
 		var at := board.centre(token.shown_cell)
 		var amount := int(effect.amount)

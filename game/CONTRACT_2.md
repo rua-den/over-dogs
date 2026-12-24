@@ -34,7 +34,7 @@ Số gốc: [GAME_DESIGN](../docs/GAME_DESIGN.md). Tệp này chốt chỗ mà t
 
 ## Trận • `battle/dog_battle.gd` (`class_name DogBattle extends RefCounted`), `battle/dog_unit.gd` (`DogUnit`)
 
-- `static func create(stage: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle`, `step()`, `run()`, `result()`. `RULES_VERSION := "dogs-2-kiln"`.
+- `static func create(stage: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle`, `step()`, `run()`, `result()`. `RULES_VERSION := "dogs-3-granary"`.
 - Bàn 5×6, nhịp 300 ms, thanh 1000, tối đa 300 nhịp (90 giây), không thắng thì `lost` (lý do `timeout`). Giữ cọc: 90 giây, 20 giây cộng dồn, như bản web.
 - Trạng thái đọc được giống `BattleSim`: `units, events, tick, outcome, reason, hold_ms, stakes, stage`.
 - Mỗi sự kiện: `{tick, actor, kind, skill, target, effects: [{unit, kind, amount, from, to}]}`. `kind` của hiệu ứng: `damage, blocked, heal, shield, gauge, push, move, mark, focus, faint`. Không có câu chữ trong `battle/`.
@@ -92,3 +92,7 @@ Lần lùi thứ k lên một quái kể từ lượt gần nhất của nó ch�
 Gạch nóng được đánh dấu trước trận. Kết lượt trên gạch nóng: mất 5% máu tối đa (tối thiểu 1), trừ khiên trước; cả cún và quái đều bị. Không quy công hạ gục cho con nào. Màn tiêu diệt dừng tính nhiệt sau đòn kết thúc; màn giữ cọc vẫn tính khi cuộc đấu còn diễn ra.
 
 Trùm Cua Gốm ở màn 30 có hai mảnh giáp: nhận 35% sát thương trước khi vỡ. Mỗi đòn chiêu gây sát thương làm rạn một mảnh; đòn phá mảnh cuối và các đòn sau gây đủ sát thương. Gặp nó ở màn 15 vẫn dùng luật vỏ cũ. Không đổi dữ liệu trận, thưởng hay định dạng lưu màn 1–20.
+
+## Chương 4 • Kho thóc
+
+Màn 31–40 có `blocked_cells` là các bao thóc ở nửa bàn quái: chặn bước, đào, đẩy, điểm đáp; không chặn đòn đánh xa, không chiếm cọc. Vua Chuột có một lần gọi thay lượt thứ 3. Mỗi ô đích trống nhận một chuột theo thứ tự ứng viên (tối đa hai), chỉ số nhân theo màn, thanh khởi đầu 0 và chưa được ra tay trong tick sinh; ô có người hoặc bao bị bỏ qua. Không đủ chỗ vẫn tiêu lượt gọi. Số chuột mới còn sống tính vào điều kiện thắng.

@@ -18,6 +18,9 @@ const FOE_LOOKS := {
 	"chuot-dau-dan": [1.35, Color(1.0, 0.82, 0.7)],
 	"qua-den": [1.0, Color(0.65, 0.62, 0.75)],
 	"coc-tia": [1.7, Color.WHITE],
+	"doi-kho": [0.85, Color(0.78,0.72,0.94)],
+	"doi-dau-dan": [1.33, Color(0.84,0.72,0.94)],
+	"vua-chuot": [1.4, Color(0.97,0.82,0.66)],
 	"ho-ve": [1.45, Color.WHITE],
 }
 
@@ -78,6 +81,24 @@ func setup(source: DogUnit) -> void:
 	_clock = source.id * 137.0
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+
+
+## Cùng tick sinh ra vẫn có quân khác đánh nó. Hiện đúng snapshot lúc xuất hiện,
+## không lấy trước sát thương của hiệu ứng tiếp sau.
+func setup_reinforcement(source: DogUnit, cell: int, hp_at_spawn: int) -> void:
+	setup(source)
+	shown_hp = hp_at_spawn
+	_bar_hp = hp_at_spawn
+	shown_cell = cell
+	shown_shield = 0
+	shown_gauge = 0
+	shown_mark = 0
+	shown_focus = -1
+	shown_windup = false
+	_icon_shield = 0
+	_icon_mark = 0
+	_icon_focus = -1
+	_bar_gauge = 0
 
 
 func place(at: Vector2) -> void:
@@ -143,7 +164,7 @@ func is_striking() -> bool:
 
 
 func is_boss() -> bool:
-	return unit.is_foe and unit.pattern == "boss"
+	return unit.is_foe and (unit.pattern == "boss" or unit.summoner)
 
 
 func is_fallen() -> bool:

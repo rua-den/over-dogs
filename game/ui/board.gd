@@ -10,7 +10,7 @@ const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
 const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
-const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom"}
+const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
 const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc"}
 const COLS := 5
@@ -130,6 +130,20 @@ func show_sim(source: DogBattle, in_fight: bool) -> void:
 		card.visible = false
 		range_id = -1
 	_layout()
+
+
+## Tạo token đúng thứ tự sự kiện. Không dựng trước quân tiếp viện bị chặn hoặc không sinh.
+func show_reinforcement(id: int, cell: int, hp_at_spawn: int) -> void:
+	assert(id == tokens.size() and id < sim.units.size())
+	var token := UnitToken.new()
+	token.setup_reinforcement(sim.units[id], cell, hp_at_spawn)
+	token.show_bars = fighting
+	token.cell_px = cell_px
+	token.size = Vector2(cell_px,cell_px)
+	_units_layer.add_child(token)
+	tokens.append(token)
+	token.place(cell_position(cell))
+	token.act("hop",260.0)
 
 
 func cell_vector(cell: int) -> Vector2:
@@ -446,6 +460,12 @@ func _draw_overlay() -> void:
 		_overlay.draw_line(origin + Vector2(0, y * cell_px), origin + Vector2(grid.x, y * cell_px), Color(1, 0.95, 0.8, 0.28), 1.0)
 	if sim == null:
 		return
+	# Bao thóc có quai và đường thắt rõ, không chỉ đánh dấu bằng màu.
+	for cell: int in sim.stage.get("blocked_cells", []):
+		var c := centre(cell)
+		_overlay.draw_colored_polygon(PackedVector2Array([c+Vector2(-.25,.25)*cell_px,c+Vector2(-.22,-.10)*cell_px,c+Vector2(-.10,-.20)*cell_px,c+Vector2(-.15,-.32)*cell_px,c+Vector2(.14,-.32)*cell_px,c+Vector2(.10,-.20)*cell_px,c+Vector2(.23,-.10)*cell_px,c+Vector2(.26,.25)*cell_px]),Color("#9a703e"))
+		_overlay.draw_line(c+Vector2(-.14,-.18)*cell_px,c+Vector2(.14,-.18)*cell_px,Color("#ffe0a3"),2)
+		_overlay.draw_line(c+Vector2(-.14,.18)*cell_px,c+Vector2(.08,.13)*cell_px,Color("#614425"),2)
 	# Dấu gạch nung nằm dưới quân, thấy được ngay lúc xếp đội; không nhấp nháy.
 	for cell: int in sim.stage.get("hot_cells", []):
 		var rect := Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-2)

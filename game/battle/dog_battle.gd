@@ -10,7 +10,7 @@ extends RefCounted
 
 @warning_ignore_start("integer_division")
 
-const RULES_VERSION := "dogs-2-kiln"
+const RULES_VERSION := "dogs-3-granary"
 const TICK_MS := 300
 const COLS := 5
 const ROWS := 6
@@ -77,6 +77,8 @@ var _foes: Array[DogUnit] = []
 var _ally_alive := 0
 var _foe_alive := 0
 var _hot_mask: int = 0
+var _scale_foes: int = 1000
+var _called_pack := false
 var _hold := false
 var _max_ticks := MAX_TICKS
 ## Ô -> mã con đang đứng, -1 khi trống.
@@ -108,7 +110,9 @@ func step() -> void:
 	for u in units:
 		if u.hp > 0:
 			u.gauge += u.speed
-	for u in units:
+	# Các quân mới do lượt gọi đàn sinh ra chưa nhận thanh của tick này.
+	for i: int in units.size():
+		var u := units[i]
 		if u.hp <= 0 or u.gauge < 1000:
 			continue
 		_turn(u)
@@ -218,6 +222,37 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 		used[int(f["cell"])] = true
 		if not ["near", "weak", "boss"].has(f.get("pattern", "near")):
 			return "pattern không hợp lệ."
+	if stage_data.has("blocked_cells"):
+		var walls: Variant = stage_data.blocked_cells
+		if not walls is Array or walls.size() > 12: return "Danh sách bao thóc sai."
+		var marked := {}
+		for cell: Variant in walls:
+			if not _is_int(cell,0,14) or int(cell) in STAKE_CELLS or marked.has(int(cell)) or used.has(int(cell)):
+				return "Bao thóc không được chặn cọc, chồng quân hoặc trùng."
+			marked[int(cell)] = true
+	if stage_data.has("summon"):
+		var rule: Variant = stage_data.summon
+		if not rule is Dictionary or not rule.get("actor") is String or not rule.get("template") is Dictionary:
+			return "Nguồn gọi đàn sai."
+		var callers := 0
+		for f: Dictionary in foes:
+			if f.get("id") == rule.actor: callers += 1
+		if callers != 1 or not _is_int(rule.get("attempt_actor_turn"),1,20) or not _is_int(rule.get("max_count"),1,2):
+			return "Cần một chủ đàn và một nhịp gọi hợp lệ."
+		var reserve: Dictionary = rule.template
+		if reserve.get("id", "") == "" or reserve.get("id") != rule.get("foe") or reserve.get("id") == rule.actor:
+			return "Mã quân tiếp viện sai."
+		for limit: Array in _FOE_LIMITS:
+			if limit[0] != "cell" and not _is_int(reserve.get(limit[0]),limit[1],limit[2]):
+				return "Chỉ số quân tiếp viện sai."
+		if not ["near","weak"].has(reserve.get("pattern","near")) or foes.size()+int(rule.max_count)>MAX_FOES:
+			return "Kiểu/giới hạn quân tiếp viện sai."
+		if not rule.get("candidate_cells") is Array or rule.candidate_cells.is_empty() or rule.candidate_cells.size() > 15:
+			return "Danh sách ô gọi đàn sai."
+		var checked := {}
+		for cell: Variant in rule.candidate_cells:
+			if not _is_int(cell,0,14) or checked.has(int(cell)): return "Ô tiếp viện sai hoặc trùng."
+			checked[int(cell)] = true
 	return ""
 
 
@@ -246,6 +281,9 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 	_max_ticks = int(stage_data.get("max_ticks", MAX_TICKS))
 	_grid.resize(CELLS)
 	_grid.fill(-1)
+	_scale_foes = foe_pm
+	for cell: int in stage_data.get("blocked_cells", []):
+		_grid[cell] = -2 # Khác cả quân thật (>=0) và ô trống (-1); chung một luật cho tất cả loại di chuyển.
 	_queue.resize(CELLS)
 	_first.resize(CELLS)
 	for i in squad.size():
@@ -274,24 +312,7 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		u.cell = formation[i]
 		_add(u, _allies)
 	for source: Dictionary in stage_data["foes"]:
-		var u := DogUnit.new()
-		u.is_foe = true
-		u.facing = -1
-		u.roster_id = str(source.get("id", ""))
-		u.name = str(source.get("name", u.roster_id))
-		u.art = str(source.get("art", ""))
-		u.tag = str(source.get("tag", ""))
-		u.pattern = source.get("pattern", "near")
-		u.shell = u.tag == "shell" or source.get("shell", false) == true
-		u.shell_plates = int(source.get("shell_plates", 0))
-		u.prey_bite = u.tag == "rat" or u.tag == "toad"
-		u.prey_bark = u.tag == "crow" or u.tag == "wisp"
-		u.max_hp = maxi(1, Fx.mul(int(source["hp"]), foe_pm))
-		u.power_m = maxi(1, Fx.mul(int(source["power"]) * Fx.ONE, foe_pm))
-		u.speed = int(source["speed"])
-		u.range = int(source["range"])
-		u.cell = int(source["cell"])
-		_add(u, _foes)
+		_build_foe(source, int(source.cell))
 	_ally_alive = _allies.size()
 	_foe_alive = _foes.size()
 	if _hold:
@@ -299,6 +320,29 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		_assign_stakes(_foes)
 	for cell in STAKE_CELLS:
 		stakes.append({"cell": cell, "owner": null, "contested": false})
+
+
+func _build_foe(source: Dictionary, cell: int) -> DogUnit:
+	var u := DogUnit.new()
+	u.is_foe = true
+	u.facing = -1
+	u.roster_id = str(source.get("id", ""))
+	u.name = str(source.get("name", u.roster_id))
+	u.art = str(source.get("art", ""))
+	u.tag = str(source.get("tag", ""))
+	u.pattern = source.get("pattern", "near")
+	u.shell = u.tag == "shell" or source.get("shell", false) == true
+	u.shell_plates = int(source.get("shell_plates", 0))
+	u.prey_bite = u.tag == "rat" or u.tag == "toad"
+	u.prey_bark = u.tag == "crow" or u.tag == "wisp"
+	u.max_hp = maxi(1, Fx.mul(int(source["hp"]), _scale_foes))
+	u.power_m = maxi(1, Fx.mul(int(source["power"]) * Fx.ONE, _scale_foes))
+	u.speed = int(source["speed"])
+	u.range = int(source["range"])
+	u.cell = cell
+	u.summoner = stage.has("summon") and u.roster_id == stage.summon.actor
+	_add(u, _foes)
+	return u
 
 
 func _add(u: DogUnit, team: Array[DogUnit]) -> void:
@@ -435,6 +479,18 @@ func _turn(u: DogUnit) -> void:
 
 
 func _foe_turn(u: DogUnit) -> void:
+	if u.summoner and not _called_pack and u.acts == int(stage.summon.attempt_actor_turn):
+		_called_pack = true
+		_ev_kind = "summon"
+		var count := 0
+		for cell: int in stage.summon.candidate_cells:
+			if _grid[cell] != -1: continue
+			var recruit := _build_foe(stage.summon.template, cell)
+			_foe_alive += 1
+			_effect(recruit.id, "spawn", recruit.max_hp, -1, cell)
+			count += 1
+			if count >= int(stage.summon.max_count): break
+		return
 	var t := _pick(u)
 	if u.focus >= 0:
 		var wanted := units[u.focus]
