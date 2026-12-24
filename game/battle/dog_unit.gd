@@ -29,6 +29,9 @@ var net_column := -1
 var net_caster := false
 var cable_caster := false
 var cable_armed := false
+var gust_caster := false
+var gust_index := -1
+var gust_next := 0
 var stake: int = -1
 ## Số lần bị lùi thanh từ lượt gần nhất của nó.
 var cuts: int = 0

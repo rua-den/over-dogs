@@ -364,6 +364,7 @@ func _build_foe(source: Dictionary, cell: int) -> DogUnit:
 	u.speed = int(source["speed"])
 	u.range = LateTerrain.effective_range(int(source["range"]), int(stage.get("range_penalty", 0)))
 	u.cell = cell
+	u.gust_caster = stage.has("gust_actor") and u.roster_id == stage.gust_actor
 	u.cable_caster = stage.has("cable_charge_actor") and u.roster_id == stage.cable_charge_actor
 	u.net_caster = stage.has("net_charge_actor") and u.roster_id == stage.net_charge_actor
 	u.summoner = stage.has("summon") and u.roster_id == stage.summon.actor
@@ -511,6 +512,9 @@ func _turn(u: DogUnit) -> void:
 
 
 func _foe_turn(u: DogUnit) -> void:
+	if u.gust_caster and (u.gust_index >= 0 or u.acts % 4 == 1):
+		if _ally_alive > 0 and _foe_alive > 0: _gust_turn(u)
+		return
 	if u.cable_caster and (u.cable_armed or u.acts % 4 == 1):
 		_cable_turn(u)
 		return
@@ -540,7 +544,7 @@ func _foe_turn(u: DogUnit) -> void:
 	if t == null:
 		_advance(u)
 		return
-	var boss := u.pattern == "boss" and not u.net_caster and not u.cable_caster
+	var boss := u.pattern == "boss" and not u.net_caster and not u.cable_caster and not u.gust_caster
 	if boss and not u.windup and u.acts % 3 == 0:
 		u.windup = true
 		_ev_kind = "windup"
@@ -612,6 +616,45 @@ func _cable_turn(u: DogUnit) -> void:
 		if ally.hp > 0 and ally.cell in _cable_span:
 			if _ev_target < 0: _ev_target = ally.id
 			_hit(u, ally, FOE_SPECIAL_PM, false)
+
+
+## Fixed row/direction warning for one actor turn. The release samples actual living
+## occupants and occupancy before ANY hit/push, preventing chain pushes into vacated cells.
+func _gust_turn(u: DogUnit) -> void:
+	var pattern: Array = stage.gust_pattern
+	if u.gust_index < 0:
+		u.gust_index = u.gust_next
+		u.gust_next = (u.gust_next + 1) % pattern.size()
+		_ev_kind = "gust_warn"
+		_effect(u.id, "gust_index", 0, -1, u.gust_index)
+		return
+	var locked := u.gust_index
+	u.gust_index = -1
+	_ev_kind = "gust_release"
+	_effect(u.id, "gust_index", 0, locked, -1)
+	var row := int(pattern[locked].row)
+	var direction := int(pattern[locked].direction)
+	var victims: Array[DogUnit] = []
+	var destinations: Dictionary = {}
+	for ally in _allies:
+		if ally.hp <= 0 or ally.cell / COLS != row: continue
+		victims.append(ally)
+		var next_col := ally.cell % COLS + direction
+		if next_col >= 0 and next_col < COLS:
+			var dest := ally.cell + direction
+			if _grid[dest] == -1: destinations[ally.id] = dest
+	if u.pattern == "boss":
+		for ally: DogUnit in victims:
+			if _ev_target < 0: _ev_target = ally.id
+			_hit(u, ally, Fx.ONE, false)
+	if _ally_alive == 0 or _foe_alive == 0: return
+	for ally: DogUnit in victims:
+		if ally.hp <= 0 or not destinations.has(ally.id): continue
+		var dest: int = destinations[ally.id]
+		if _grid[dest] != -1: continue
+		if _ev_target < 0: _ev_target = ally.id
+		_move(ally, dest, "push")
+		if record_events: _fx.back()["source"] = "gust"
 
 
 ## Chỉ kiểm mục tiêu trực tiếp. Vùng đánh lan đã định vẫn trúng trong bụi.

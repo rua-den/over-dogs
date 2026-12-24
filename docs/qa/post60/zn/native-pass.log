@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WIND67 result=won ticks=96 warns=3 releases=2 pushes=2 misses=0 disabled_ticks=112
+WIND67_UI speed=1 result=won ticks=96 mismatch=
+WIND67_UI speed=2 result=won ticks=96 mismatch=
+WIND67_UI speed=4 result=won ticks=96 mismatch=
+PASS wind/pass 103/103

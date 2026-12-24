@@ -156,9 +156,9 @@ static func stage_for_battle(n: int) -> Dictionary:
 			entry.pattern = "boss"
 		foes.append(entry)
 	var encounter := {"id": n, "name": stage.name, "goal": stage.goal, "foes": foes}
-	for key: String in ["hot_cells", "blocked_cells", "conceal_cells", "current_cells", "light_cells", "cable_poles"]:
+	for key: String in ["hot_cells", "blocked_cells", "conceal_cells", "current_cells", "light_cells", "cable_poles", "gust_pattern"]:
 		if stage.has(key):
-			encounter[key] = stage[key].duplicate()
+			encounter[key] = stage[key].duplicate(true)
 	if stage.has("summon"):
 		var summon: Dictionary = stage.summon.duplicate(true)
 		summon.template = GameData.foe(summon.foe).duplicate(true)
@@ -166,6 +166,8 @@ static func stage_for_battle(n: int) -> Dictionary:
 	for key: String in ["scare", "first_clear_epilogue"]:
 		if stage.has(key):
 			encounter[key] = stage[key].duplicate(true)
+	if stage.has("gust_actor"):
+		encounter.gust_actor = stage.gust_actor
 	if stage.has("cable_charge_actor"):
 		encounter.cable_charge_actor = stage.cable_charge_actor
 	if stage.has("net_charge_actor"):

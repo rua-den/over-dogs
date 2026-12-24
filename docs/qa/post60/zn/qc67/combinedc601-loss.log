@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MAP 9/67 preview=Thưởng: 1.440 cơm, 10 đá action=Đánh màn 67
+PLAY stage=67 speed=4 form=[22, 28, 17, 18, 23] ticks=145 hash=7905c9be1ef681b3cec4c65d15e818df476710dcd23763182f8f6191acd03570 reward={  } checked=lost
+RETRY_WIN stage=67 form=[25, 20, 21, 24, 23] ticks=109 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" }
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 6 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=4 form=[25, 20, 21, 24, 23] ticks=109 hash=7783d35ae6b5ff780b0c42ee8e1fc09bb4e452c849660c40e29ba666cda4d2af reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+ZN_QC checks=39 actual battles=4 fail=0
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -63,6 +63,21 @@ static func check_stage(stage: Dictionary) -> String:
 			if not _integer(cell, 0, CELLS - 1) or marked & (1 << int(cell)) or cell in obstacles:
 				return "lamp cells must be unique and unblocked"
 			marked |= 1 << int(cell)
+	if stage.has("gust_actor") or stage.has("gust_pattern"):
+		var who: Variant = stage.get("gust_actor")
+		var pattern: Variant = stage.get("gust_pattern")
+		if not who is String or who.is_empty() or not pattern is Array or pattern.is_empty() or pattern.size() > ROWS or not stage.get("foes") is Array:
+			return "invalid gust actor or pattern"
+		var rows := {}
+		for gust: Variant in pattern:
+			if not gust is Dictionary or not _integer(gust.get("row"), 0, ROWS-1) or not _integer(gust.get("direction"), -1, 1) or int(gust.direction) == 0 or rows.has(int(gust.row)):
+				return "gust needs unique rows and signed horizontal directions"
+			rows[int(gust.row)] = true
+		var count := 0
+		for foe: Variant in stage.foes:
+			if foe is Dictionary and foe.get("id",foe.get("foe","")) == who: count += 1
+		if count != 1 or stage.has("cable_charge_actor") or stage.has("net_charge_actor") or stage.has("scare") or stage.has("summon"):
+			return "gust actor must occur once and exclusively use gust"
 	if stage.has("cable_poles") or stage.has("cable_charge_actor"):
 		var poles: Variant = stage.get("cable_poles")
 		var who: Variant = stage.get("cable_charge_actor")
@@ -116,6 +131,16 @@ static func cable_span(stage: Dictionary) -> Array[int]:
 	if stage.has("cable_poles"):
 		for n: int in range(int(stage.cable_poles[0]), int(stage.cable_poles[1]) + 1):
 			cells.append(n)
+	return cells
+
+
+## Only use after stage validation. Indices refer to authored immutable patterns.
+static func gust_cells(stage: Dictionary, index: int) -> Array[int]:
+	var cells: Array[int] = []
+	var pattern: Array = stage.get("gust_pattern", [])
+	if index >= 0 and index < pattern.size():
+		var first := int(pattern[index].row) * COLS
+		for cell: int in range(first, first + COLS): cells.append(cell)
 	return cells
 
 

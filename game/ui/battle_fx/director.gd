@@ -89,6 +89,20 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 		var at := board.centre(token.shown_cell)
 		var amount := int(effect.amount)
 		match String(effect.kind):
+			"gust_index":
+				token.shown_gust_index = int(effect.to)
+				board.refresh_gust_markers()
+				if token.shown_gust_index >= 0:
+					board.spawn("warn",start,start,length)
+					sound = "windup"
+				else:
+					var index := int(effect.from)
+					var row_cells := LateTerrain.gust_cells(board.sim.stage,index)
+					var dir := int(board.sim.stage.gust_pattern[index].direction)
+					arrive = sweep * .45
+					strong = true
+					board.flash_gust_row(index,arrive)
+					board.spawn("gust_wave",board.centre(row_cells.front() if dir > 0 else row_cells.back()),board.centre(row_cells.back() if dir > 0 else row_cells.front()),sweep)
 			"cable_armed":
 				token.shown_cable_armed = int(effect.to) == 1
 				if token.shown_cable_armed:
@@ -136,7 +150,10 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 				board.spawn("push_arrow", at, board.centre(to), length)
 				token.shown_cell = to
 				token.move_to(board.cell_position(to), length * 0.6, "push")
-				token.direction = "up" if effect.get("source") == "current" else ("down" if token.unit.is_foe else "up")
+				if effect.get("source") == "gust":
+					token.direction = "right" if int(effect.to) > int(effect.from) else "left"
+				else:
+					token.direction = "up" if effect.get("source") == "current" else ("down" if token.unit.is_foe else "up")
 			"shell_crack":
 				board.spawn("note", at, at, length, arrive, "Vỡ vỏ!" if int(effect.to) == 0 else "Rạn vỏ")
 			"damage":

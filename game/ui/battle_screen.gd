@@ -232,6 +232,10 @@ func _refresh_setup() -> void:
 	if _selected >= 0:
 		_show_unit_card(_selected)
 		_text_label.text = "Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ."
+	elif stage.has("gust_pattern"):
+		_text_label.text = OdLocale.text("Gió: mũi tên báo hàng và hướng đẩy trước một lượt của quái.")
+		if stage.goal == "hold":
+			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
 	elif stage.has("cable_poles"):
 		_text_label.text = OdLocale.text("Dây cáp: hai cột đánh dấu đoạn phóng điện. Dây không chạm hai mép bàn.")
 	elif stage.has("light_cells"):

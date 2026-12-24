@@ -18,6 +18,8 @@ const SKILLS := {
 	"zoom": ["Chạy cuồng", "Dựng khiên cho bạn gần rồi vụt sang cánh kia."],
 }
 const FOES := {
+	"cua-san-ho": "Vỏ san hô cản đòn thường. Chiêu đánh đủ.",
+	"bo-ken-gio": "Phồng bụng báo trước hàng và hướng gió. Đẩy mỗi cún một ô trống ở lượt kế.",
 	"nhen-cap": "Căng dây một lượt, sau đó đánh đúng đoạn giữa hai cột, kể cả khi cún đã rời đi.",
 	"buom-den": "Khi chưa đánh được, chọn đường ngắn qua ô sáng hoặc ô kề đèn.",
 	"cua-sat": "Vỏ sắt cản đòn thường. Chiêu đánh đủ; có thể đi vòng.",

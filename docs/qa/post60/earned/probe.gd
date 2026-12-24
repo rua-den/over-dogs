@@ -5,6 +5,7 @@ const Screen := preload("res://ui/battle_screen.gd")
 const Sfx := preload("res://ui/battle_fx/sfx.gd")
 const SOURCE := "user://qa_earned60/save.json"
 const SOURCE63 := "user://qa_earned63/save.json"
+const SOURCE66 := "user://qa_earned66/save.json"
 const LAYOUTS := [[22,16,18,25,29], [20,16,18,26,28], [16,18,15,25,29]]
 const ALTERNATE_LAYOUTS := [[17,16,18,22,27],[15,19,17,25,29],[18,16,20,28,26],[22,20,24,27,17],[15,17,19,25,29],[24,20,22,25,29],[25,26,27,28,29]]
 const EDGE_LAYOUTS := [[15,17,19,26,28],[15,17,19,20,24],[19,17,15,29,25]]
@@ -102,6 +103,7 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 	if not must(model != null, "create parity simulation"): return {}
 	var golden := model.run()
 	var lamp_comparison := {}
+	var gust_comparison := {}
 	if b.stage.has("light_cells"):
 		# A/B with identical earned squad, formation & all other rules. No production data edits.
 		var unlit_stage := b.stage.duplicate(true)
@@ -112,6 +114,18 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 		var lit_moves := moth_steps(model)
 		var dark_moves := moth_steps(unlit)
 		lamp_comparison = {"changed_moth_trace":lit_moves!=dark_moves,"lit_steps":lit_moves,"dark_steps":dark_moves,"dark_outcome":dark_result.outcome,"dark_ticks":dark_result.ticks}
+	if b.stage.has("gust_actor") and b.stage.has("gust_pattern"):
+		# Paired removal turns caster back into a regular attacker. Measure net rule
+		# effect, not a claim that only a single displacement changed.
+		var calm := b.stage.duplicate(true)
+		calm.erase("gust_actor")
+		calm.erase("gust_pattern")
+		var no_gust := DogBattle.create(calm,b.formation,b.squad,b.foe_pm)
+		if not must(no_gust!=null,"paired stage without gust is legal"): return {}
+		var calm_result := no_gust.run()
+		var calm_trace := JSON.stringify(no_gust.events).sha256_text()
+		var gust_trace := JSON.stringify(model.events).sha256_text()
+		gust_comparison = {"changed_event_trace":calm_trace!=gust_trace,"calm_outcome":calm_result.outcome,"calm_ticks":calm_result.ticks,"calm_survivors":calm_result.units_left}
 	b.start_button.pressed.emit()
 	b.skip_intro()
 	b.set_speed(SPEEDS[slot%SPEEDS.size()])
@@ -123,12 +137,30 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 	var pushes := 0
 	var lamps := 0
 	var special: Dictionary = {}
+	var gust_releases: Array = []
+	var pending_gust: Dictionary = {}
 	for e: Dictionary in b.sim.events:
 		for fx: Dictionary in e.effects:
 			if fx.get("source") == "current": pushes += 1
 			if fx.get("source") == "lamp": lamps += 1
 			if not must(fx.kind not in ["move","push"] or int(fx.to) not in b.stage.get("blocked_cells",[]),"no move into blocked cell"): return {}
-		if "warn" in String(e.kind) or "cable" in String(e.kind):
+		if e.kind=="gust_warn":
+			var effect: Dictionary = e.effects[0]
+			if not must(effect.kind=="gust_index" and effect.from==-1 and not pending_gust.has(e.actor),"single gust warning lock"): return {}
+			pending_gust[e.actor] = {"index":int(effect.to),"tick":int(e.tick)}
+		if e.kind=="gust_release":
+			var effect: Dictionary = e.effects[0]
+			if not must(pending_gust.has(e.actor) and pending_gust[e.actor].index==effect.from and pending_gust[e.actor].tick<e.tick and effect.to==-1,"gust releases previously signaled row"): return {}
+			var pattern: Dictionary = b.stage.gust_pattern[int(effect.from)]
+			var moved: Array = []
+			for fx: Dictionary in e.effects:
+				if n in [67,68] and not must(fx.kind not in ["damage","faint"],"regular gust does not inflict direct damage"): return {}
+				if fx.get("source")=="gust":
+					if not must(floori(float(fx.from)/5)==int(pattern.row) and floori(float(fx.to)/5)==int(pattern.row) and fx.to-fx.from==pattern.direction,"gust moves exactly one cell in warned direction"): return {}
+					moved.append([fx.unit,fx.from,fx.to])
+			gust_releases.append({"warn_tick":pending_gust[e.actor].tick,"release_tick":e.tick,"row":pattern.row,"direction":pattern.direction,"moves":moved})
+			pending_gust.erase(e.actor)
+		if "warn" in String(e.kind) or "cable" in String(e.kind) or "gust" in String(e.kind):
 			special[e.kind] = special.get(e.kind,0)+1
 	var result := b.sim.result()
 	var won: bool = result.outcome == "won"
@@ -153,7 +185,7 @@ func play(n: int, slot: int, source: String, replay: bool = false, replacement: 
 	var loaded: Dictionary = SaveStore.new(dir).load_state()
 	if not must(loaded.player == p, "disk recovery of earned result"): return {}
 	var levels: Array = team.map(func(id: String) -> int: return p.dogs[id].level)
-	print(("Z-R " if n<=63 else "Z-U "), JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot%SPEEDS.size()],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"lamp_moves":lamps,"warning_events":special,"substitution":replacement,"lamp_comparison":lamp_comparison,"save_version":loaded.version,"replay":replay,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
+	print(("Z-R " if n<=63 else ("Z-U " if n<=66 else "Z-N ")), JSON.stringify({"stage":n,"formation":cells,"team":team,"levels":levels,"speed":SPEEDS[slot%SPEEDS.size()],"outcome":result.outcome,"reason":result.reason,"ticks":result.ticks,"left":result.units_left,"current_moves":pushes,"lamp_moves":lamps,"warning_events":special,"substitution":replacement,"lamp_comparison":lamp_comparison,"gust_comparison":gust_comparison,"gust_releases":gust_releases,"save_version":loaded.version,"replay":replay,"rice_delta":delta[0],"stone_delta":delta[1],"claimed":p.claimed,"source_sha256":FileAccess.get_sha256(source)}))
 	app.free()
 	app=null
 	return {"won":won,"path":dir.path_join(SaveStore.MAIN),"ticks":result.ticks,"left":result.units_left,"pushes":pushes}
@@ -164,7 +196,9 @@ func _run() -> void:
 	var first_stage := 61
 	var last_stage := 61
 	var keep63 := false
-	var check_replay := false
+	var keep66 := false
+	var check_replay_stage := 0
+	var all_zn_layouts := false
 	var try_alternates := false
 	var rear65 := false
 	var alternative_squad66 := false
@@ -172,15 +206,19 @@ func _run() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--end="): last_stage = int(arg.get_slice("=",1))
 		if arg == "--from63": first_stage = 64; last_stage = maxi(last_stage,64)
+		if arg == "--from66": first_stage = 67; last_stage = maxi(last_stage,67)
+		if arg == "--keep-earned66": keep66 = true
 		if arg == "--keep-earned63": keep63 = true
-		if arg == "--check-replay64": check_replay = true
+		if arg == "--check-replay64": check_replay_stage = 64
+		if arg == "--check-replay67": check_replay_stage = 67
+		if arg == "--all-zn-layouts": all_zn_layouts = true
 		if arg == "--try-alternates": try_alternates = true
 		if arg == "--extra-rear65": rear65 = true
 		if arg == "--test-owned-squads66": alternative_squad66 = true
 		if arg == "--edge-neighbors66": edge_neighbors66 = true
-	var original := SOURCE if first_stage==61 else SOURCE63
+	var original := SOURCE if first_stage==61 else (SOURCE63 if first_stage==64 else SOURCE66)
 	var source := original
-	if must(last_stage >= first_stage and last_stage <= 66 and GameData.stage_count()>=last_stage, "bounded sample endpoint") and must(FileAccess.file_exists(source), "missing isolated earned fixture"):
+	if must(last_stage >= first_stage and last_stage <= 69 and GameData.stage_count()>=last_stage, "bounded sample endpoint") and must(FileAccess.file_exists(source), "missing isolated earned fixture"):
 		var hash0 := FileAccess.get_sha256(original)
 		for n in range(first_stage,last_stage+1):
 			var next_source := ""
@@ -196,11 +234,16 @@ func _run() -> void:
 				if not failed and result.won and next_source.is_empty():
 					next_source=result.path
 					winning_slot=LAYOUTS.size()+ALTERNATE_LAYOUTS.size()-1
-			if not failed and next_source.is_empty() and try_alternates:
+			if not failed and next_source.is_empty() and try_alternates and not (all_zn_layouts and n>=67):
 				for j in range(LAYOUTS.size(),LAYOUTS.size()+ALTERNATE_LAYOUTS.size()):
 					var result := await play(n,j,source)
 					if failed: break
 					if result.won: next_source = result.path; winning_slot=j; break
+			if all_zn_layouts and n>=67 and not failed:
+				for j in range(LAYOUTS.size(),LAYOUTS.size()+ALTERNATE_LAYOUTS.size()+EDGE_LAYOUTS.size()):
+					var result := await play(n,j,source)
+					if failed: break
+					if result.won and next_source.is_empty(): next_source=result.path; winning_slot=j
 			if edge_neighbors66 and n==66 and not failed:
 				for j in range(LAYOUTS.size()+ALTERNATE_LAYOUTS.size(),LAYOUTS.size()+ALTERNATE_LAYOUTS.size()+EDGE_LAYOUTS.size()):
 					var result := await play(n,j,source)
@@ -216,18 +259,21 @@ func _run() -> void:
 					if failed: break
 			if failed or not must(not next_source.is_empty(), "all tested pre-declared formations lose stage %d" % n): break
 			source=next_source
-			if check_replay and n==64:
+			if n==check_replay_stage:
 				var rerun := await play(n,winning_slot,source,true)
 				if failed or not must(rerun.won,"retained winning formation must win replay"): break
 		must(hash0==FileAccess.get_sha256(original),"original source save untouched")
 		if not failed and keep63:
 			if must(last_stage==63, "keep63 only for exact stage63") and must(not FileAccess.file_exists(SOURCE63), "refuse overwrite earned fixture") and must(DirAccess.make_dir_recursive_absolute(SOURCE63.get_base_dir())==OK, "fixture output directory") and must(DirAccess.copy_absolute(source,SOURCE63)==OK, "freeze actual stage63 win"):
 				print("EARNED_FIXTURE claimed=63 sha256=",FileAccess.get_sha256(SOURCE63))
+		if not failed and keep66:
+			if must(last_stage==66, "keep66 only for exact stage66") and must(not FileAccess.file_exists(SOURCE66), "refuse overwrite earned fixture") and must(DirAccess.make_dir_recursive_absolute(SOURCE66.get_base_dir())==OK, "fixture output directory") and must(DirAccess.copy_absolute(source,SOURCE66)==OK, "freeze actual stage66 win"):
+				print("EARNED_FIXTURE claimed=66 sha256=",FileAccess.get_sha256(SOURCE66))
 	if is_instance_valid(app): app.free()
 	Sfx.volume=old_volume
 	for dir: String in owned_dirs:
 		for file: String in DirAccess.get_files_at(dir): DirAccess.remove_absolute(dir.path_join(file))
 		DirAccess.remove_absolute(dir)
-	print(("Z-R " if first_stage<=63 else "Z-U "), "FAIL" if failed else "PASS", " through ", last_stage)
+	print(("Z-R " if first_stage<=63 else ("Z-U " if first_stage<=66 else "Z-N ")), "FAIL" if failed else "PASS", " through ", last_stage)
 	for i in 30: await process_frame
 	quit(1 if failed else 0)

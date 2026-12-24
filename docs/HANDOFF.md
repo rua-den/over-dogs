@@ -13,13 +13,18 @@
 - Chương 8 mở sau thắng 63; màn 64 Chợ sớm là gói dạy luật đèn: Bướm Đèn tấn công trước, nếu phải tiến thì ưu tiên bước hợp lệ sáng trên đường cùng độ dài; Cua Sắt cùng vật cản tạo lối hẹp còn sườn bên phải. 65 Ga trên cao giữ hai trong ba cọc đủ 20 giây; 66 Trạm bơm có Nhện Cáp cảnh báo đoạn giữa 16–18, phóng ở lượt kế tiếp; hai mép bàn an toàn. Tranh/nền mượn từ tài nguyên cũ, không có art mới.
 - Kiểm replay, save v5 cũ, bản trước chỉ biết 63 từ chối tiến trình thắng64, bản 64 từ chối save đã thắng66; lần đầu 1.380/1.400/1.420 cơm và 10 đá, replay 414/420/426 cơm và 3 đá. Sửa UI quà ngày hiển thị đúng trần60 đã có (logic không đổi). [Biên bản](qa/post60/zu/README.md), [tuyến kiếm thật](qa/post60/zu/earned/README.md), [kế hoạch 64–66](qa/post60/zu/PLAN.md).
 
+## Mẫu Liên vùng Việt Nam · Z-N
+
+- Chương 9 mở sau thắng 66; 67 Đèo mây dạy luật gió: Bọ Kèn Gió báo trước hàng3 hướng phải, lượt kế mới đẩy ngang từng cún còn đứng trong hàng nếu ô đích trống từ đầu. Không đẩy chuỗi, ra ngoài bàn hay đuổi mục tiêu rời hàng. Cua San Hô giáp vỏ, tranh/nền dùng tạm nguồn cũ.
+- Màn 67 lần đầu 1.440 cơm+10 đá, replay432+3 còn quota, v5 giữ save/backup; build 66 từ chối tiến trình mới. [Biên bản](qa/post60/zn/README.md), [kế hoạch](qa/post60/zn/PLAN.md), [save kiếm thật](qa/post60/zn/earned/README.md).
+
 ## Đã có
 
-- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 66 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
+- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 67 màn (mốc 1–60 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu v5 cho tiến trình thắng 61, đọc v1/v2/v3/v4, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 62 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
+- 64 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 

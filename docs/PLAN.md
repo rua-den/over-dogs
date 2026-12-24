@@ -47,7 +47,7 @@ Phần này thay các đoạn cũ bên dưới khi hai bên khác nhau. Đoạn 
 
 **Biên bản kỹ thuật cuối 24/12/2026:** 60/60 màn chiến dịch + 30 tầng Tháp, 12 mã cún với lịch nhận, native Trùm tuần, Nhiệm vụ ngày, đổi Xu/Bánh thưởng, đoạn kết và lựa chọn Việt/Anh; 55/55 tệp test Godot Linux. Xem [bàn giao](HANDOFF.md) và [bằng chứng từng gói](qa/step4). Giá đổi và nhịp chơi chưa cân bằng theo người thật; hình/nền một số chương là tạm. Không thay điều kiện Cổng A, kiểm thiết bị hoặc quyền công bố. English kiểm các tuyến chính, không tuyên bố đã dịch mọi copy.
 
-[Đường đi sau màn 60: quái từng vùng, phòng tuyến quỹ đạo và kết truyện](ROADMAP_SPACE_2026-12-24.md) có mẫu native Đồng nước 61–63 với dòng nước, giữ cọc và trùm Lươn Mang Lưới báo cột lướt; Đô thị có mẫu native 64–66 với luật đèn, giữ cọc và Nhện Cáp phóng điện theo đoạn đã báo trước. Các vùng tiếp theo chưa là bản chơi. Phát triển bản Godot theo [từng gói Bước 4](ROADMAP_SPACE_2026-12-24.md#goi-buoc-4), ưu tiên gameplay trên Linux; thiếu tranh mới không chặn code.
+[Đường đi sau màn 60: quái từng vùng, phòng tuyến quỹ đạo và kết truyện](ROADMAP_SPACE_2026-12-24.md) có mẫu native Đồng nước 61–63 với dòng nước, giữ cọc và trùm Lươn Mang Lưới báo cột lướt; Đô thị có mẫu native 64–66 với luật đèn, giữ cọc và Nhện Cáp phóng điện theo đoạn đã báo trước. Liên vùng Việt Nam có pilot 67 Đèo mây với gió báo trước/đẩy ngang. Chưa mở các màn vùng tiếp theo. Phát triển bản Godot theo [từng gói Bước 4](ROADMAP_SPACE_2026-12-24.md#goi-buoc-4), ưu tiên gameplay trên Linux; thiếu tranh mới không chặn code.
 
 ## Điều chỉnh đã chốt · Các cún không đánh đồng loại
 

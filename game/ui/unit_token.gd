@@ -41,6 +41,7 @@ var shown_focus: int = -1
 var shown_windup: bool = false
 var shown_net_column := -1
 var shown_cable_armed := false
+var shown_gust_index := -1
 
 # Biểu tượng trạng thái hiện trễ cùng thanh máu, chờ đòn tới nơi.
 var _icon_shield: int = 0
@@ -77,6 +78,7 @@ func setup(source: DogUnit) -> void:
 	shown_windup = source.windup
 	shown_net_column = source.net_column
 	shown_cable_armed = source.cable_armed
+	shown_gust_index = source.gust_index
 	_bar_hp = source.hp
 	_icon_shield = source.shield
 	_icon_mark = source.mark_turns

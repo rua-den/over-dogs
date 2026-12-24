@@ -82,3 +82,5 @@ Kho thóc (31–40, bản nội bộ): dùng lại đúng nền đang có `bg/sa
 Đô thị 64 Chợ sớm (pilot nội bộ): nền map/trận dùng lại `bg/san-phoi.webp`. Bướm Đèn dùng atlas quạ (`crow`), Cua Sắt dùng Cua Gốm (`kiln-crab`). Ô đèn là ký hiệu tròn/tia native, lớp marker không nhận click đặt trên token nhưng dưới hiệu ứng/điều khiển. [Nguồn, hash và kế hoạch art tạm](../../docs/qa/post60/zu/PLAN.md). Không thêm ảnh mới/đổi quyền dùng.
 
 Đô thị 65–66: dùng lại nền sân phơi, Cua Gốm, quạ và Cóc Tía (`coc-tia`) tạm cho Nhện Cáp. Cọc, hai trụ dây, vùng gạch chéo cảnh báo và tia nối hai trụ là ký hiệu/hình học native; không phải art Nhện Cáp hoàn thiện. Quyền giữ nguyên, không sinh audio/tranh mới.
+
+Liên vùng 67 Đèo mây (pilot nội bộ): nền map/trận nguồn `bg/ground-dau-lang.webp`; Bọ Kèn Gió dùng atlas bọ (`beetle`), Cua San Hô dùng Cua Gốm (`kiln-crab`), Cò Sương dùng quạ (`crow`). Mũi tên hướng gió, vùng báo và vệt thổi là hình học native (không phải tranh hoàn thiện). [Nguồn/hash/kế hoạch](../../docs/qa/post60/zn/PLAN.md). Không có mới audio/ảnh/quyền công bố.
