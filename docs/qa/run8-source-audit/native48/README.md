@@ -1,5 +1,9 @@
 # Run8 · đối chiếu ảnh native 48px giữa các giống
 
+**Chốt mẫu số 20/20 nguồn, chưa đưa 20 giống vào game.** [Xem 20 giống, ảnh 8 hướng và nguồn theo từng giống](../../../../art/source/run8-expansion-v1/SOURCE_INDEX.md). Mốc `9acc1d5` có 160 master riêng (20×8), 1.920 pose (20×8×12); [498/498 tệp khớp Git, log kiểm riêng từng giống](full-twenty.log). Đã thu **80 PNG** từ Godot Linux: 20 bảng nền trơn, 20 bảng dùng texture sân thật và 40 bảng đối chứng bỏ cún. 1.920/1.920 crop 48px phân biệt trên toàn bộ 20 bảng nền trơn, cả 1.920 hiện trên nền sân; không suy ra 1.920 pose đạt mỹ thuật. Với Bergamasco, cụm lông phía trước không còn ô checker thấy được; lông dài che nhiều bàn chân. Vai/lưng của Shar Pei nhìn từ sau vẫn sáng hơn nhóm hướng bên, ghi rõ chưa đồng màu.
+
+**Thứ không đổi:** cây `game/` đúng ứng viên [82/82 và tuyến kiếm tới màn78](../../post60/zs/continuation/README.md); bộ art/approved, 16 mẫu gia đình, game/assets, dữ liệu 12 cún/đồ và code save giống main76. Vàng và Whippet có biến thể sửa vài pose ngoài 20 x 96 first-pack; không cộng lần hai, không gắn đè thân 4 hướng, không mặc thử bằng bộ đồ sai định dạng. Ảnh này không xác nhận chân trụ, layer đồ, thiết bị, Cổng A hay phát hành.
+
 Phạm vi: **thân trần tại những tư thế có sẵn**. Không viết vào `game/`, không dùng save, không mặc đồ, không cập nhật family Site. Các atlas R1 đi kèm manifest từng giống; phiên bản sửa 2–4 pose ở thư mục riêng không thay bảng R1 này.
 
 - Mốc đầu **5/20 nguồn đủ 8×12** tại `6edf0b2270d915fcdbfba91d18c45c98edfab595`: Whippet, Basset, Bedlington, Papillon, Afghan. [Năm hàng số liệu](first-five.log): **480 pose**, mỗi pose lấy từ framebuffer Godot hai lần ở đúng 48px: nền phẳng và nền `game/assets/bg/san-nha.png`; thêm hai ảnh đối chứng không có cún/giống. Cả 480 hiện ở hai nền; 96 crop nền phẳng phân biệt trong từng giống. Rerun cờ mới tạo ảnh Whippet sân giống từng byte với [bằng chứng UI độc lập](../../godot-ui-audit/continuation/whippet48.md).

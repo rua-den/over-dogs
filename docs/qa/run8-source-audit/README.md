@@ -1,5 +1,7 @@
 # Kiểm kê 20 giống cún Run8 mà không nhầm hình WIP với asset hoàn chỉnh
 
+[Đã khóa đủ 20/20 pack và 1.920/1.920 khung native 48px](native48/README.md); [mở ảnh và SHA nguồn theo từng giống](../../../art/source/run8-expansion-v1/SOURCE_INDEX.md). Các số ít hơn dưới đây là mốc kiểm lịch sử.
+
 Từ repo root: `python3 docs/qa/run8-source-audit/audit.py art/source/run8-expansion-v1` (Python ≥3.9, Pillow có `Image.Resampling`). Thêm `--require-complete 20` để kiểm đích đủ 20, hoặc `--require-complete 1` để kiểm pilot. Chạy trên **đúng SHA** định báo, không lấy số từ checkout đang vẽ. Không ghi lại ảnh, không đụng game hoặc save.
 
 - **PLANNED/WIP:** mới có tên hoặc vài master PNG, dù một hướng đã có đủ 12 pose vẫn không được tính là một pack.

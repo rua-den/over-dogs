@@ -2,6 +2,10 @@
 
 **Bước 4 có bản kỹ thuật đủ 60 màn, 12 cún và các mode chính** từ đợt phát triển 24/12/2026 (chủ dự án cho code 14:47 ICT). Chưa nghiệm thu phát hành, nghệ thuật/thiết bị/người chơi thật. Bản PC 20 màn tại `14be91d` vẫn là mốc để thử với người lạ, **chưa có kết quả Cổng A**. [Quyết định và phạm vi](PLAN.md).
 
+## Run8 · nguồn mở rộng (không thay dàn cún)
+
+[20 giống, ảnh 8 hướng, manifest và SHA của từng gói](../art/source/run8-expansion-v1/SOURCE_INDEX.md). 160 master nguồn → 1.920 pose đã qua [kiểm độc lập ở 128px/48px và xem native Yard](qa/run8-source-audit/native48/README.md). Đây là 20 **pack thân trần**; chưa phải 20 slot trong game, không ép gear 4×4 lên Run8 và không thay 16 mẫu gia đình. Vàng NE R3 được ưu tiên xem thử riêng (không phải chứng nhận chân trụ). Cổng A/thử người thật chưa chạy.
+
 ## Mẫu sau màn 60 · Đồng nước
 
 - Chương 7 Đồng nước là mẫu native 61 Bến phà → 62 Ruộng nổi → 63 Kênh sau bão, mở sau khi thắng 60 và ghi được đoạn kết. Dòng nước đẩy một ô trống lên cuối lượt; Bọ bèo bám cọc, Cò Sương mổ mục tiêu xa. 62 giữ hai cọc; trùm Lươn Mang Lưới báo trước cột cố định bằng vây chữ V rồi lướt. Hình/nền là tạm dùng từ tài nguyên hiện có. Không thêm đồ, cún hay bậc trang bị.

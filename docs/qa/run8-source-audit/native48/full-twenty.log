@@ -1,0 +1,77 @@
+20 first source packs, immutable index 9acc1d5dc74deef743c1d0c9a9621e5b6b9d5329. 20/20 SHA tree audits matched absolute source files. Variant subfolders where present included; source tooling/index outside individual packs not in 498.
+afghan-hound: 24 actual Git blobs exact; tree ea002763d6914988b224f221eaceafe4f6d30808; manifest 2577df2d4725ca942e3dd11940e204a9e33344b8
+airedale-terrier: 24 actual Git blobs exact; tree 301d5548401a7cba9b8efd7a007150291d170520; manifest 7ad6ab373124a405e40233732a9c93417321b0e5
+australian-cattle-dog: 24 actual Git blobs exact; tree f070890b3ae992555325dc0660741f0490cd7342; manifest c00c2975e8e393ea40c7650909a3ad2ce09e662c
+basenji: 24 actual Git blobs exact; tree 490b21929605a1a553e639cf254f45a7587b9fde; manifest ef51d53826839f667ef9de1b7c61b902f9111a89
+basset-hound: 21 actual Git blobs exact; tree fdf06fa466ea50f8676a9ea3b2cab88d4f2a61b6; manifest f30534429f42efa5bafbd35f7d501f8b05b724ba
+bedlington-terrier: 24 actual Git blobs exact; tree 0837391fc24a08bdd3cc42dff81e659d3340b469; manifest 457a9d2b7169b31d4f48d7f20ea04c296ee052ef
+bergamasco: 25 actual Git blobs exact; tree 0a6bafbf62570ce7e61cf10b08d4125aedff8cf4; manifest 27d4f97811d304d33d6e88905fe64b808b9bee75
+borzoi: 25 actual Git blobs exact; tree e22e7aaa108d86a30cfe0f5ae96750f9961a45b3; manifest 4e2f8f82bea482ea781051d9376f1fafb6b89bcf
+boxer: 25 actual Git blobs exact; tree 82888080271b347489bb95753b37b79a7202837a; manifest 594b8794d03012d6643a141b1be834e20e158ea4
+bull-terrier: 24 actual Git blobs exact; tree 9520c99d6173b1da00c28928427c5404a02a9b97; manifest 9c0313f20f366f2657db75f86f5034c7b315e285
+chow-chow: 24 actual Git blobs exact; tree 4326e8c525615cc5d9c411974fed8be2b9b25cf1; manifest bd213196b529f069ce101cf14756a06f1455c059
+english-springer-spaniel: 24 actual Git blobs exact; tree 65ad28802e5bb9563242046678dd5b7994ef8db3; manifest 890176bf4d2d98152b30171161757227e3160f42
+great-dane: 24 actual Git blobs exact; tree 4607e7344a64326862ef77c586de3404f8a912de; manifest ec920de00b73689a30220f890dcb843171e9bddf
+komondor: 24 actual Git blobs exact; tree 8d734cd476d8208577af30328818438732c541c4; manifest b3badd583f0012887c22d2f9249f94e421471aba
+newfoundland: 25 actual Git blobs exact; tree 31ccc79284092265d13690cd1f75fadcc1e4213c; manifest 395f955b0373e54f7dfdea0116c1ceb950cf4437
+papillon: 24 actual Git blobs exact; tree 9b0a6b50ad9956d789703b910a588a3c5df9d799; manifest 0fb296bff6601d1671ed82eb03f6b6dbcab6ec50
+pharaoh-hound: 25 actual Git blobs exact; tree cb2426d2f2f54a89a88a00670a2c13f546772385; manifest 507cf54ab8adbc13bc3d3a638ce29b347c01ad36
+shar-pei: 25 actual Git blobs exact; tree f52a0767c6d12e99359ea4ce9a519cfddcb3b82d; manifest 9ec6cf6e2aa519fc3f5cd7aba0e13e1961374521
+shih-tzu: 24 actual Git blobs exact; tree 7ad03a9cabce34128ef03590c4a88d96cd469af0; manifest ac114a9f3a295e5e99d0acb4a985bd6a6229495e
+whippet: 39 actual Git blobs exact; tree 0e25404b9466a80230541cbab0a296731ff7652e; manifest 88333bbf02e565c3c111a38157c5de74a6a1f749
+TOTAL 498/498 pack files match original Git SHA-1 object IDs on this commit.
+
+Guard: game tree equals e9a5af5 (82/82 canonical). art/approved, visual dog roster lock, game assets, dog and gear data and save tree equal main76. No production substitution.
+game: 9ee73e177ab7502d79395f4faca7ad621c68b2a8
+game/assets: 5a4c9e0415fdfeb007112e58e0284d6c45be8d7a
+art/approved: ae54142cb876df12cc2f4ee32b778b0e2506d3d8
+docs/visual/dog-roster-lock-v003: ef79397d8051d3851ef43f063cc2a93d4f5a13db
+game/data/dogs.json: 5edf4596449a15826415971f65d2147d1dc49d5f
+game/data/gear.json: a911248d47fe8f32d584dc0880047579f07c1614
+game/save: b7c63fc42d2759d2d5124c5b2843cf44205f1b94
+
+Independent decoded source / native timed receipt check:
+SOURCE whippet: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE basset-hound: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE bedlington-terrier: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE bull-terrier: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE papillon: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE komondor: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE basenji: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE shih-tzu: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE pharaoh-hound: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE borzoi: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE newfoundland: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE chow-chow: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE boxer: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE australian-cattle-dog: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE afghan-hound: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE airedale-terrier: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE great-dane: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE english-springer-spaniel: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE shar-pei: 8 masters; 96/96 distinct at 128/48; recorded native loop
+SOURCE bergamasco: 8 masters; 96/96 distinct at 128/48; recorded native loop
+TOTAL 20/20 source packs, 1920/1920 authored positions in validated packs, 0 invalid. Gait/gear/gameplay/hardware not accepted here.
+
+Independent captured framebuffer summary, Godot 4.8/X11/Mesa llvmpipe, real Yard + neutral + two controls per pack (80 PNG in private QA, 40 with dogs/40 blanks):
+afghan-hound | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 91.5% median 98.5% | largest cyclic silhouette change NW5→6 49.5%, largest wrap NW12→1 31.1% | yard sha256 e5cb218ad227dcce46cd8b608716d9128afbfa41253df8a8e38d7290640ca54a
+airedale-terrier | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 88.9% median 96.3% | largest cyclic silhouette change NW12→1 48.5%, largest wrap NW12→1 48.5% | yard sha256 c939b69d03b8fbbddea6aa72c9b78b456b1afc3a1fea2d9d85f3ac8db5ff3a45
+australian-cattle-dog | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 90.2% median 99.2% | largest cyclic silhouette change SE6→7 51.5%, largest wrap W12→1 32.6% | yard sha256 74e89f49e1d599cbcdcecaf593840dd5f371187dccf80bdc633ad77d39a307db
+basenji | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 91.7% median 97.4% | largest cyclic silhouette change W12→1 69.5%, largest wrap W12→1 69.5% | yard sha256 9abbc043e91be01c03697308c3a8f190c0d64a35c09d93a0beb41fa20da99e08
+basset-hound | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 92.3% median 98.3% | largest cyclic silhouette change E9→10 34.1%, largest wrap NW12→1 21.7% | yard sha256 79bdef99f01dfc597caa6ff9e0aaed7443f4168eb6d278ccc792451995c5f9d6
+bedlington-terrier | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 93.4% median 100.0% | largest cyclic silhouette change SE7→8 55.6%, largest wrap SW12→1 36.2% | yard sha256 4239ad6cbf5666fb5174dd4c386e9b416c5dae0eb42c1362b450c75642c7eb5e
+bergamasco | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 88.6% median 99.5% | largest cyclic silhouette change E7→8 41.8%, largest wrap SW12→1 28.8% | yard sha256 b93c7285938999568a237eed66ee7c8c89862d0cb557b021ee9913673ceeec41
+borzoi | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 93.4% median 97.4% | largest cyclic silhouette change W6→7 46.6%, largest wrap N12→1 31.6% | yard sha256 073f23875c97ffb3101ee60d66653b8e75a460685a4ce0a4544af58f852cf0af
+boxer | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 86.7% median 96.5% | largest cyclic silhouette change NE12→1 53.9%, largest wrap NE12→1 53.9% | yard sha256 912d2370ebbd21cbf24960e0a22efe9edb1ccbc77b3b09a1a37336ce0eaace57
+bull-terrier | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 94.6% median 99.6% | largest cyclic silhouette change NW9→10 51.3%, largest wrap NW12→1 49.7% | yard sha256 de4a252f0f778779f3119a9ec5d550502f639bab0d8493fe5103451d4cdee3b4
+chow-chow | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 83.4% median 95.8% | largest cyclic silhouette change E7→8 42.8%, largest wrap NE12→1 23.2% | yard sha256 dc4f12cf80f9f5beb1bd07c52fd64796412b94910c04b6fdd7d1c165565beea0
+english-springer-spaniel | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 86.4% median 98.9% | largest cyclic silhouette change E9→10 46.0%, largest wrap E12→1 30.7% | yard sha256 a93ef937dea2222cc1b7632bbc3c42551f6cff870862d6f55a836f9c1593eacf
+great-dane | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 82.8% median 99.5% | largest cyclic silhouette change W7→8 64.0%, largest wrap NE12→1 48.4% | yard sha256 e92e1cbc36a064e8caa93b57b9f7bce53c3e3a6ad915cdc9d32a1440cdd9e290
+komondor | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 93.8% median 99.3% | largest cyclic silhouette change SW7→8 50.6%, largest wrap SE12→1 24.2% | yard sha256 8d28301dbd1890563863fc86e4c350c3a4cc52ff9499b5a48eaa88124d2f55be
+newfoundland | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 80.9% median 98.2% | largest cyclic silhouette change SE5→6 33.9%, largest wrap NE12→1 31.1% | yard sha256 e4084363e84b867dbf17801ce0167d47b8e2ffdb8cd80d1f6a8d0cce131c31e6
+papillon | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 90.8% median 99.1% | largest cyclic silhouette change E7→8 41.7%, largest wrap N12→1 21.8% | yard sha256 e622c672b2d469a5d1f7e463400afc224278cfeb04ed0d03d5f46b31441171c7
+pharaoh-hound | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 82.3% median 93.4% | largest cyclic silhouette change NW12→1 62.6%, largest wrap NW12→1 62.6% | yard sha256 9803dcc1795e717fe6850665d385f2a46fd401421f94b49fc5680493a77adfa0
+shar-pei | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 87.5% median 95.2% | largest cyclic silhouette change E5→6 54.7%, largest wrap E12→1 44.6% | yard sha256 ae480458c5cfc67479e29110b824076000a50b64eb90c75a395d910a03d2d420
+shih-tzu | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 93.7% median 97.2% | largest cyclic silhouette change NE5→6 33.2%, largest wrap S12→1 26.3% | yard sha256 25c1bc73e0ea93e9435c5f751d1c373bf211f4148406c36cf0123076bf87a72c
+whippet | 96 dark+yard | 96 unique dark framebuffer crops | high-contrast-on-yard: min 93.2% median 100.0% | largest cyclic silhouette change W12→1 68.7%, largest wrap W12→1 68.7% | yard sha256 5ee68da6c7c6705f7439df75f644fc607393d77a3ec6ac0f9eae7691e07b1d88
+TOTAL 20 packs; 1920/1920 distinct native 48px dark framebuffer crops; sorted-crop SHA256 d9171decd0153d3572232b2e4cc926010672b662abe5b9bf54676dfdebe29387
