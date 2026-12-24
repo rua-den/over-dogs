@@ -4,15 +4,6 @@ extends Control
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const SpriteDb := preload("res://ui/sprite_db.gd")
-## Cóc Tía dùng tranh cóc bùn: đổi các điểm xanh lá sang tím. Dấu chân xanh non (g > 0,9) giữ nguyên.
-const PURPLE_SHADER := """shader_type canvas_item;
-void fragment() {
-	if (COLOR.r < 0.78 && COLOR.g > COLOR.r * 0.74 && COLOR.g > COLOR.b * 1.1 && COLOR.g < 0.9 && COLOR.g > 0.08) {
-		float g = COLOR.g;
-		COLOR.rgb = vec3(g * 0.92, COLOR.r * 0.40, min(1.0, g * 1.40));
-	}
-}
-"""
 ## Đòn thường: mọi kiểu đều chạm đích đúng giữa thời lượng.
 const CONTACT := 0.5
 ## Cún gục: choáng, ngồi thở có sao, rồi lon ton rời sân. Quái: tan thành bụi. Đơn vị ms ở ×1.
@@ -20,8 +11,6 @@ const DIZZY_MS := 350.0
 const SIT_MS := 900.0
 const TROT_MS := 1500.0
 const POOF_MS := 450.0
-
-static var _purple: ShaderMaterial
 
 ## Quái dùng chung hình thì khác cỡ và sắc: [hệ số cỡ, màu nhân].
 const FOE_LOOKS := {
@@ -87,13 +76,6 @@ func setup(source: DogUnit) -> void:
 	_icon_focus = source.focus
 	_bar_gauge = source.gauge
 	_clock = source.id * 137.0
-	if source.roster_id == "coc-tia":
-		if _purple == null:
-			var shader := Shader.new()
-			shader.code = PURPLE_SHADER
-			_purple = ShaderMaterial.new()
-			_purple.shader = shader
-		material = _purple
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 

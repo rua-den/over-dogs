@@ -25,6 +25,7 @@ const _ART_IDS: Array[String] = [
 ]
 const _FOE_VERBS := {
 	"rat": "vồ", "beetle": "húc", "kiln-crab": "kẹp", "crow": "mổ", "bog-toad": "phóng lưỡi trúng",
+	"coc-tia": "phóng lưỡi trúng",
 	"wisp": "phóng lửa về phía", "root-guardian": "quật rễ trúng",
 }
 ## Các ký tự mà String.prototype.trim của JavaScript cắt bỏ.

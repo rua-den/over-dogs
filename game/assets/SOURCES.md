@@ -1,6 +1,6 @@
 # Nguồn asset trong game/assets
 
-Chép nguyên byte từ kho, không vẽ lại và không sửa. Trạng thái theo [sổ asset](../../docs/ASSET_CATALOG.md); không tệp nào được ghi là đã duyệt sản xuất.
+Các tài nguyên kế thừa được chép nguyên byte trừ khi từng dòng ghi rõ có master mới. Trạng thái theo [sổ asset](../../docs/ASSET_CATALOG.md); không tệp nào được ghi là đã duyệt sản xuất.
 
 | Tệp | Nguồn | Trạng thái |
 |---|---|---|
@@ -17,6 +17,7 @@ Chép nguyên byte từ kho, không vẽ lại và không sửa. Trạng thái t
 | sprites/beetle_idle.png | prototypes/p0a5-04/art/battle-idle-v1/beetle.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
 | sprites/crow_idle.png | prototypes/p0a5-04/art/battle-idle-v1/crow.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
 | sprites/bog-toad_idle.png | prototypes/p0a5-04/art/battle-idle-v1/bog-toad.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
+| sprites/coc-tia_idle.png | [Master, prompt và hồ sơ Cóc Tía v01](../../art/source/coc-tia-v01/README.md) | Tạo mới bằng ImageGen, atlas riêng cho trùm ở màn 19–20; bản playtest kín, chưa duyệt phát hành. |
 | sprites/wisp_idle.png | prototypes/p0a5-04/art/battle-idle-v1/wisp.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
 | sprites/root-guardian_idle.png | prototypes/p0a5-04/art/battle-idle-v1/root-guardian.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
 | sprites/kiln-crab_idle.png | prototypes/p0a5-04/art/battle-idle-v1/kiln-crab.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
@@ -64,4 +65,5 @@ Chép nguyên byte từ kho, không vẽ lại và không sửa. Trạng thái t
 | bg/map-1.webp, bg/map-2.webp | prototypes/p0a5-04/art/generated-yard/ngo-tre.webp, bo-muong.webp | od-ground-ngo-tre, od-ground-bo-muong; nền bản đồ, không ghi duyệt sản xuất |
 | audio/battle.ogg | prototypes/p0a5-04/presentation/audio/battle.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
 | bg/ground-ngo-tre.webp, ground-bo-muong.webp, ground-ben-nuoc.webp, ground-dau-lang.webp | prototypes/p0a5-04/art/generated-yard/<cùng tên, không có "ground-"> | od-ground-*, nền trận; không ghi duyệt sản xuất |
-| gear/icon/leather-vest.svg, rain-coat.svg | SVG viết tay trong repo | Biểu tượng Áo da, Áo mưa; tranh tạm, chưa duyệt. Chưa có lớp đồ trên cún |
+| gear/icon/leather-vest.svg, rain-coat.svg | SVG viết tay trong repo | Icon cũ để dự phòng; Áo mưa ưu tiên WebP mới. |
+| gear/icon/rain-coat.webp, gear/{vang-battle,milo}/rain-coat.png | [Áo mưa v001](../../art/source/rain-coat-v001/README.md), dẫn xuất pixel từ ImageGen có prompt/hash | 2 cún × 8 pose Idle, chưa có lớp Run/Bite, chỉ playtest kín. |

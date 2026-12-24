@@ -8,7 +8,7 @@ Dừng ở **trước Cổng A**: bản 20 màn trên PC đã sẵn sàng cho ng
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu có phiên bản, bản dự phòng, chống hai cửa sổ ghi đè. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 20 tệp kiểm tra, đạt hết từ bản sạch.
+- 25 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía và Áo mưa; HTML audit chạy 3 kích thước. Không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 
@@ -22,7 +22,7 @@ Dừng ở **trước Cổng A**: bản 20 màn trên PC đã sẵn sàng cho ng
 - Độ mượt của bản có động tác mới chưa đo được vì màn hình máy bị khóa. Chạy lại khi mở khóa: `godot --path game -s res://tests/tools/bench_run.gd`.
 - Chưa thử trên điện thoại thật (hoãn có chủ ý), chưa thử trên một máy Windows khác.
 - Nhiều tranh chưa rõ quyền dùng thương mại: [sổ quyền](RIGHTS_LEDGER.md). Chỉ chia sẻ riêng.
-- Tranh tạm: Cóc Tía, Áo da, Áo mưa.
+- Có [atlas riêng Cóc Tía](../art/source/coc-tia-v01/README.md) và [Áo mưa](../art/source/rain-coat-v001/README.md) vừa Idle Vàng/Milo. Áo da vẫn tạm; 62/144 cặp đồ có lớp Idle, chưa ghi duyệt hình native và còn thiếu lớp Run/Bite.
 - Cân bằng còn lệch: đội Vàng, Mực, Milo, Lạp Xưởng, Xoáy vẫn trội ở cuối game. Màn 21–60 chỉ là ước lượng.
 
 ## Việc kế tiếp

@@ -10,6 +10,6 @@
     {"id": "lua", "name": "Lửa ma", "art": "wisp", "tag": "wisp", "hp": 75, "power": 15, "speed": 106, "range": 3, "pattern": "weak"},
     {"id": "ho-ve", "name": "Hộ Vệ Đa Cổ", "art": "root-guardian", "tag": "boss", "hp": 340, "power": 28, "speed": 96, "range": 2, "pattern": "boss"},
     {"id": "cua-gom", "name": "Cua Gốm", "art": "kiln-crab", "tag": "shell", "hp": 260, "power": 24, "speed": 94, "range": 1, "pattern": "near", "shell": true},
-    {"id": "coc-tia", "name": "Cóc Tía", "art": "bog-toad", "tag": "toad", "hp": 380, "power": 29, "speed": 98, "range": 2, "pattern": "boss", "art_note": "tranh tạm"}
+    {"id": "coc-tia", "name": "Cóc Tía", "art": "coc-tia", "tag": "toad", "hp": 380, "power": 29, "speed": 98, "range": 2, "pattern": "boss", "art_note": "Cóc Tía v01 · atlas riêng, chờ duyệt mỹ thuật"}
   ]
 }

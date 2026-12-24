@@ -336,6 +336,12 @@
         420
       ]
     },
+    "coc-tia": {
+      "file": "res://assets/sprites/coc-tia_idle.png",
+      "cell": 128,
+      "pivot": [64, 119],
+      "ms": [480, 420]
+    },
     "kiln-crab": {
       "file": "art/battle-idle-v1/kiln-crab.png",
       "cell": 128,

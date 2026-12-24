@@ -42,7 +42,7 @@ Phần này thay các đoạn cũ bên dưới khi hai bên khác nhau. Đoạn 
 | 5 · Ra mắt nhỏ | Đo người chơi quay lại trước khi làm thêm |
 | 6 · Mở bán | Chỉ sau khi Bước 5 đạt |
 
-**Tình trạng 24/12/2026:** Bước 1 còn thiếu phép thử trên điện thoại thật (hoãn, làm bản PC trước). Bước 2 xong phần máy: 12 cún nằm trong khoảng cho phép, không ai kẹt quá 2 ngày trong mô phỏng, xem [BALANCE](BALANCE.md) cho các chỗ còn lệch. Bước 3 chơi được đủ 20 màn trên PC, động tác đánh, trúng đòn, ngã làm bằng code; còn thiếu tranh riêng cho Cóc Tía và số đo độ mượt mới. **Cổng A cần 10–15 người lạ chơi thử, chưa làm. Chưa qua cổng này thì chưa làm Bước 4.**
+**Tình trạng 24/12/2026:** Bước 1 còn thiếu phép thử trên điện thoại thật (hoãn, làm bản PC trước). Bước 2 xong phần máy: 12 cún nằm trong khoảng cho phép, không ai kẹt quá 2 ngày trong mô phỏng, xem [BALANCE](BALANCE.md) cho các chỗ còn lệch. Bước 3 chơi được đủ 20 màn trên PC, động tác đánh, trúng đòn, ngã làm bằng code; đã có [atlas riêng cho Cóc Tía](../art/source/coc-tia-v01/README.md), kiểm import/màn 19–20 trên Linux; chưa duyệt hình trong viewport và chưa đo độ mượt mới. **Cổng A cần 10–15 người lạ chơi thử, chưa làm. Chưa qua cổng này thì chưa làm Bước 4.**
 | 7 · Mở rộng | Vùng đồng quê, tài khoản, bày trận quái, sàn diễn |
 
 [Đường đi sau màn 60: quái từng vùng, phòng tuyến quỹ đạo và kết truyện](ROADMAP_SPACE_2026-12-24.md) là đề xuất triển khai; không mở Bước 4 trước Cổng A.
