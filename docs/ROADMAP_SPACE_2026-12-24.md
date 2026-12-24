@@ -20,7 +20,7 @@
 | 21–30 | Sân lò gốm: ốc bươu, ô nóng, Cua Gốm nứt vỏ. | Bản Godot Bước 4 có 10 màn native 21–30; [biên bản kỹ thuật](qa/step4/chapter3/README.md). Sân lò gốm HTML là tham chiếu riêng. |
 | 31–40 | Kho thóc: dơi, bao thóc chắn đường, Vua Chuột gọi đàn. | Bản Godot có 10 màn native 31–40; [biên bản kỹ thuật](qa/step4/chapter4/README.md). Nền tạm. |
 | 41–50 | Ruộng ngô: châu chấu, rắn nước, bụi che tầm nhìn; Bù Nhìn Rơm dọa lùi. | Godot đủ 10 màn native; [biên bản](qa/step4/chapter5/README.md). Hình/nền tạm. |
-| 51–60 | Giếng cổ: cua đồng, tầm nhìn ngắn; Thuồng Luồng. Vệt sáng sau chiến thắng báo hiệu hiểm họa từ ngoài hành tinh. | Gói phát triển; chưa có trong baseline `14be91d`. Không đưa alien vào chương 1 hay dùng stage ID 1–60 cho nội dung khác. |
+| 51–60 | Giếng cổ: cua đồng, tầm nhìn ngắn; Thuồng Luồng. Vệt sáng sau chiến thắng báo hiệu hiểm họa từ ngoài hành tinh. | Godot đủ 10 màn native; [biên bản](qa/step4/chapter6/README.md). Vệt sáng có metadata, UI là gói riêng. Không có alien hoặc màn 61 giả. |
 
 <a id="goi-buoc-4"></a>
 ## Gói Bước 4: tích hợp từng chương

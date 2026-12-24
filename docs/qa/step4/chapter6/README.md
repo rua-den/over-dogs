@@ -1,0 +1,8 @@
+# Giếng cổ (51–60), technical evidence
+
+Actual developer freeze (Astra 6.2 Ultra) `688cb68799fd76fbd63319d469ec368b99ac0064`, exact integrated Tower+CH6 candidate `5eb87e13a5740b8e66f40f6416143276de360b33`, tree `98f5c3a6fd71f5c2f7cbbe7fca75995622c487b4`. Subsequent changes only docs/evidence. Independent QC actual [×1](merged60-1.log), [×2](merged60-2.log), [×4](merged60-4.log) 236×3=708/708, speed-identical native UI/battle/rewards/reload. Old1–50 in 150 native battles/17,325 ticks [after](merged60-native50.log) same digest 895d5a94… as reference.
+
+- Darkness range −1 minimum1 for normal attacks, tested both teams. Xù only at stage52. [Negative route](c60-neg.log) 244/244, real loss56 tick135 no payout, reposition wins; Thuồng Luồng 190 ticks/131 events, five windups/four sweeps, final first-clear rewards and intentional replay at 30% (390 rice), no stage61 or duplicate rescue. First-clear epilogue metadata present only, actual display is separate feature. Developer native route 275/275.
+- [Full isolated Linux Godot 4.8 regression](chapter6-isolated-suite.log) **43/43 PASS**, prior four chapters, Tower, native Bắp/Vàng and legacy parity all green.
+- [Fresh-save/native and canonical paced routes](../earned-campaign/full60/README.md) record actual new save→60 with 77 battles, 17 initial losses, no injected resources; one legitimate chest, last boss lose/reposition/win. Another strategy plays 75 fights across four virtual days without oracle; 24-seed matrix at 20 fights/day all eight seeds complete day5 vs design ~25 days. Neither automated test is a human metrics claim.
+- Full canonical 60 stages playable with temporary art; no space stage61, no human Gate A, FPS/native Windows check, asset-rights or public release. Keep save backups.
