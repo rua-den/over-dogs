@@ -1,0 +1,83 @@
+extends SceneTree
+## UX-003: 12-character name legal in data must not cross another dog's card.
+const SAVE_DIR := "user://test_ui_roster"
+var main: Control
+var checks := 0
+var failures := 0
+func _initialize() -> void:
+	call_deferred("run")
+func check(ok: bool, what: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr("FAIL " + what)
+func frames(n: int=3) -> void:
+	for i: int in n:
+		await process_frame
+func run() -> void:
+	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+	for f: String in DirAccess.get_files_at(SAVE_DIR):
+		DirAccess.remove_absolute(SAVE_DIR.path_join(f))
+	main=load("res://ui/main.tscn").instantiate()
+	main.save_directory=SAVE_DIR
+	root.add_child(main)
+	await frames()
+	main.player.set_dog_name("WWWWWWWWWWWW")
+	for n: int in range(1,21):
+		main.player.claim_stage(n)
+	check(main.player.state.claimed == 20, "post-level20 fixture")
+	# Explicit post-chapter test fixture: do not imply all twelve dogs unlock in 20 stages.
+	for dog: Dictionary in GameData.dogs():
+		if not main.player.state.dogs.has(dog.id):
+			main.player.state.dogs[dog.id]={"level":2,"star":1,"gear":{}}
+	for dims: Vector2i in [Vector2i(320,568),Vector2i(360,640),Vector2i(412,915),Vector2i(1100,700),Vector2i(640,360)]:
+		root.size=dims
+		await frames(5)
+		main.go("home")
+		await frames(8)
+		var home: Control = main.screen
+		check(home.dogs.size() == 12, "yard all fixture identities")
+		for dog: Control in home.dogs:
+			check(home.get_global_rect().encloses(dog.get_global_rect()), "%s yard %s stays in host" % [dims,dog.dog_id])
+			check(not dog.get_global_rect().intersects(home._bottom.get_global_rect()), "%s dog doesn't block controls" % dims)
+		for prop: Control in [home.bowl_button,home.chest_button,home.photo_button]:
+			check(home.get_global_rect().encloses(prop.get_global_rect()), "%s prop fits" % dims)
+		check(home.primary_button.text == "Chơi lại màn 20", "finished campaign still replays stage20")
+		for screen: String in ["dogs","team"]:
+			main.go(screen)
+			await frames()
+			var panel: Control = main.screen
+			check(panel.dog_buttons.size() == 12, "full fixture roster")
+			for d: Dictionary in GameData.dogs():
+				var card: Button = panel.dog_buttons[d.id]
+				var labels := card.find_children("*","Label",true,false)
+				var title: Label = labels[0]
+				var bounds := card.get_global_rect()
+				check(bounds.encloses(title.get_global_rect()), "%s %s %s name fits card (%.1f vs %.1f)" % [dims,screen,d.id,title.size.x,bounds.size.x])
+				check(title.text == main.player.dog_name(d.id), "keeps full legal name")
+				check(title.get_visible_line_count() >= title.get_line_count(), "no hidden line")
+				for part: Control in card.find_children("*","TextureRect",true,false):
+					check(bounds.encloses(part.get_global_rect()), "portrait fits")
+			if screen == "dogs":
+				panel.dog_buttons["bong"].pressed.emit()
+				check(main.screen_name == "dog" and main.screen.dog_id == "bong", "dog click retains identity")
+			else:
+				var original: String = panel.picked[0]
+				panel.dog_buttons[original].pressed.emit()
+				check(panel.primary_button.disabled, "incomplete team cannot save")
+				var replace: String = "bong" if not panel.picked.has("bong") else "xu"
+				panel.dog_buttons[replace].pressed.emit()
+				check(panel.picked.has(replace) and not panel.primary_button.disabled, "dog selection remains correct")
+				# Do not permanently modify actual selected team for next width.
+		print("ROSTER ",dims,": yard/late replay, cards, identity")
+	for a: Node in root.find_children("*","AudioStreamPlayer",true,false):
+		a.stop()
+		a.stream = null
+	await create_timer(0.25,true,false,true).timeout
+	main.free()
+	await frames()
+	for f: String in DirAccess.get_files_at(SAVE_DIR):
+		DirAccess.remove_absolute(SAVE_DIR.path_join(f))
+	DirAccess.remove_absolute(SAVE_DIR)
+	print("%s roster: %d checks; %d failures" % ["PASS" if failures==0 else "FAIL",checks,failures])
+	quit(int(failures!=0))

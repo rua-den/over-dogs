@@ -51,7 +51,8 @@ func _refresh() -> void:
 		var name := UiTheme.label(player.dog_name(id), 14, UiTheme.INK, true)
 		var role := UiTheme.label(("✓ " if at >= 0 else "") + Texts.ROLES[GameData.dog(id).role], 13,
 				UiTheme.GOLD if at >= 0 else UiTheme.MUTED, at >= 0)
-		var node := tile(toggle.bind(id), Vector2(108, 118), [portrait(GameData.dog(id).art, 68), name, role], at >= 0)
+		var node := tile(toggle.bind(id), Vector2(108, 142), [portrait(GameData.dog(id).art, 68), name, role], at >= 0)
+		fit_card_name(name, node)
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_grid.add_child(node)
 		dog_buttons[id] = node

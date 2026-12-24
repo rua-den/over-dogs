@@ -18,6 +18,8 @@ class Page(HTMLParser):
 p=Page();p.feed((B/"index.html").read_text())
 for attr in p.bindings: assert attr in p.ids, attr
 for uri in p.links:
+    if uri.startswith("https://github.com/rua-den/over-dogs/tree/"):
+        continue  # explicitly labelled WIP links; no network/publication here
     path, _, anchor=uri.partition("#")
     if not path: assert anchor in p.ids, anchor
     else: assert (B/path).is_file(), path

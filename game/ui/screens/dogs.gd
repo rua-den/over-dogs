@@ -16,8 +16,9 @@ func build() -> void:
 		var name := UiTheme.label(player.dog_name(id), 15, UiTheme.INK, true)
 		var info := UiTheme.label("Cấp %d%s" % [dog.level, " · %d★" % dog.star if app.unlocked("stars") else ""],
 				13, UiTheme.MUTED)
-		var node := tile(func() -> void: app.go("dog", {"dog": id}), Vector2(108, 128),
+		var node := tile(func() -> void: app.go("dog", {"dog": id}), Vector2(108, 154),
 				[portrait(GameData.dog(id).art, 76), name, info], id in player.state.team)
+		fit_card_name(name, node)
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(node)
 		dog_buttons[id] = node

@@ -211,5 +211,19 @@ func tile(action: Callable, min_size: Vector2, content: Array, gold: bool = fals
 	return node
 
 
+## Tên hợp lệ có thể rộng hơn ô 108 px. Giữ tên thật, hai dòng và dự phòng tooltip
+## (không cần rê chuột để đọc tên thông thường); không ép cột ngang tràn sang cún khác.
+func fit_card_name(node: Label, owner: Button) -> void:
+	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	node.max_lines_visible = 2
+	node.clip_text = true
+	node.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	node.custom_minimum_size.y = ceilf(node.get_theme_font("font").get_height(node.get_theme_font_size("font_size")) * 2.0 + 3.0)
+	owner.tooltip_text = node.text
+	owner.accessibility_name = node.text
+
+
 static func stars(count: int) -> String:
 	return "★".repeat(count) + "☆".repeat(5 - count)

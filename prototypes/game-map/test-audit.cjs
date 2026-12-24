@@ -15,16 +15,17 @@ const path=require('node:path'),{mkdirSync}=require('node:fs'),{pathToFileURL}=r
    assert.equal(await page.locator('#frames .frame').count(),52,'existing design frames');
    await page.locator('#openAudit').click();const dlg=page.locator('#nativeAudit');
    assert(await dlg.evaluate(n=>n.open));
-   const roster=page.locator('#auditDog option');assert.equal(await roster.count(),12);
+   const roster=page.locator('#auditDog option');const inventory=await page.evaluate(()=>({dogs:NATIVE_AUDIT.dogs.length,items:NATIVE_AUDIT.items.length,fitted:NATIVE_AUDIT.dogs.reduce((n,d)=>n+Object.keys(d.layers).length,0)}));
+   assert.equal(await roster.count(),inventory.dogs);
    let drawn=0;for(const value of await roster.evaluateAll(nodes=>nodes.map(n=>n.value))){
     await page.locator('#auditDog').selectOption(value);
     drawn+=await page.locator('#auditRows td a:text("Mở PNG")').count();
-    assert.equal(await page.locator('#auditRows tr').count(),12);
+    assert.equal(await page.locator('#auditRows tr').count(),inventory.items);
    }
-   assert.equal(drawn,60);
+   assert.equal(drawn,inventory.fitted);
    await page.locator('#UX-001 summary').click();
    if(capture)await page.screenshot({path:path.join(capture,'audit-HTML-'+width+'.png')});
-   await page.locator('[data-audit-frame]').click();assert(!(await dlg.evaluate(n=>n.open)));
+   await page.locator('[data-audit-frame="D5"]').click();assert(!(await dlg.evaluate(n=>n.open)));
    assert.equal(await page.locator('#layers [aria-current=true]').getAttribute('data-go'),'D5');
    await page.locator('#inspect [data-audit-issue]').click();
    assert(await page.locator('#UX-001').evaluate(n=>n.open));
@@ -32,10 +33,14 @@ const path=require('node:path'),{mkdirSync}=require('node:fs'),{pathToFileURL}=r
    // Exercise issue permalinks, including shader-free first load, not just modal buttons.
    await page.goto('about:blank');await page.goto(file+'#UX-002');
    assert(await dlg.evaluate(n=>n.open));assert(await page.locator('#UX-002').evaluate(n=>n.open));
-   await page.keyboard.press('Escape');await page.goto('about:blank');await page.goto(file+'#ART-001');
-   assert(await dlg.evaluate(n=>n.open));assert(await page.locator('#ART-001').evaluate(n=>n.open));
+   await page.keyboard.press('Escape');
+   for(const id of ['ART-001','UX-003','UX-BATTLE-018']){
+    await page.goto('about:blank');await page.goto(file+'#'+id);
+    assert(await dlg.evaluate(n=>n.open));assert(await page.locator('#'+id).evaluate(n=>n.open));
+    await page.keyboard.press('Escape');
+   }
    assert.deepEqual(errors,[]);await page.close();
-   console.log('PASS HTML '+width+'x'+height+': 52 frames, 144 cells, 60 actual fitted PNG links, frame D5, issue links and keyboard close.');
+   console.log('PASS HTML '+width+'x'+height+': 52 frames, '+inventory.dogs*inventory.items+' cells, '+inventory.fitted+' actual fitted PNG links, frame D5, issue links and keyboard close.');
   }
  } finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});

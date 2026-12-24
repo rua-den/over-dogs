@@ -1,0 +1,10 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAIL: màn 18 nhịp 32: hai trùm lấy đà, hiện [6, 10, 11, 12, 16] cần [2, 6, 7, 8, 10, 11, 12, 16]
+FAIL: màn 18 nhịp 42: đòn quét che mất cảnh báo khác: hiện [2, 6, 7, 8, 12] cần [2, 6, 7, 8, 10, 11, 12, 16]
+FAIL: không ghi đè vùng quét chưa hết
+HỎNG test_ui_poses: 3 lỗi
+WARNING: 28 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 12 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
