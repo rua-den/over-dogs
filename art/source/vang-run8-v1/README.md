@@ -31,3 +31,7 @@ godot --headless --path . --quit-after 15
 CHROMIUM_BIN=/path/to/chrome-headless-shell python3 verify_gallery.py
 ```
 Pillow, NumPy, SciPy for packing; Playwright and Chrome for the optional HTML smoke. Source PNGs preexist; re-export only crops actual source poses, thresholds alpha, removes isolated spill, samples with nearest neighbour and registers the cells. The tests do not draw images to make a passing sequence. No audio or third-party downloads. No native display was available for a rendered Godot screenshot.
+
+## Follow-up evidence (does not replace the eight-heading freeze)
+- [Independent QC: direction PASS, gait HOLD](proof/qc-d9507b5.md). The [SE03 drawn trial comparison](proof/qc-se03-compare.json) and [before/after](proof/se03-before-after-48.png) are still separate from the packed candidate.
+- [Native yard travel and front/back contact detail](proof/yard-stride.md): 8 actual shipped YardDog travel traces at 34 px/s in 100px slots. Production integration, rendered native yard stride and full gear fit remain unapproved.

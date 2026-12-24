@@ -1,0 +1,537 @@
+{
+ "method": "Fixed center regions [43,63) and [65,85) in each 128px cell, y >= 90. Center X of nonzero-alpha pixels in bottom 2px of each region; Y is lowest silhouette pixel. World-relative point = native displacement + (toeProxy - [64,119]) * native slot width/128. This is NOT measured contact or an identified anatomical paw. Screen-space occlusion can swap visible limbs.",
+ "directions": {
+  "s": [
+   {
+    "left": {
+     "proxy_source_xy": [
+      52,
+      112
+     ],
+     "proxy_world_xy": [
+      -9.375,
+      -5.469
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      73.0,
+      115
+     ],
+     "proxy_world_xy": [
+      7.031,
+      -3.125
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      57,
+      117
+     ],
+     "proxy_world_xy": [
+      -5.469,
+      -0.543
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      65.0,
+      113
+     ],
+     "proxy_world_xy": [
+      0.781,
+      -3.668
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      56,
+      118
+     ],
+     "proxy_world_xy": [
+      -6.25,
+      1.259
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      72,
+      118
+     ],
+     "proxy_world_xy": [
+      6.25,
+      1.259
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      58.0,
+      118
+     ],
+     "proxy_world_xy": [
+      -4.688,
+      2.279
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      73.0,
+      118
+     ],
+     "proxy_world_xy": [
+      7.031,
+      2.279
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      57.5,
+      115
+     ],
+     "proxy_world_xy": [
+      -5.078,
+      0.955
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      71,
+      117
+     ],
+     "proxy_world_xy": [
+      5.469,
+      2.517
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      57,
+      114
+     ],
+     "proxy_world_xy": [
+      -5.469,
+      1.194
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      69,
+      114
+     ],
+     "proxy_world_xy": [
+      3.906,
+      1.194
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      58.5,
+      113
+     ],
+     "proxy_world_xy": [
+      -4.297,
+      1.432
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      70,
+      109
+     ],
+     "proxy_world_xy": [
+      4.688,
+      -1.693
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      57.0,
+      115
+     ],
+     "proxy_world_xy": [
+      -5.469,
+      4.015
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      69.5,
+      115
+     ],
+     "proxy_world_xy": [
+      4.297,
+      4.015
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      57.0,
+      115
+     ],
+     "proxy_world_xy": [
+      -5.469,
+      5.035
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      68.0,
+      118
+     ],
+     "proxy_world_xy": [
+      3.125,
+      7.379
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      57,
+      118
+     ],
+     "proxy_world_xy": [
+      -5.469,
+      8.399
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      72,
+      116
+     ],
+     "proxy_world_xy": [
+      6.25,
+      6.836
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      57.5,
+      115
+     ],
+     "proxy_world_xy": [
+      -5.078,
+      7.075
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      69.5,
+      115
+     ],
+     "proxy_world_xy": [
+      4.297,
+      7.075
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      57.0,
+      108
+     ],
+     "proxy_world_xy": [
+      -5.469,
+      2.626
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      71.5,
+      112
+     ],
+     "proxy_world_xy": [
+      5.859,
+      5.751
+     ]
+    }
+   }
+  ],
+  "n": [
+   {
+    "left": {
+     "proxy_source_xy": [
+      50.0,
+      115
+     ],
+     "proxy_world_xy": [
+      -10.938,
+      -3.125
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      69,
+      114
+     ],
+     "proxy_world_xy": [
+      3.906,
+      -3.906
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      53,
+      117
+     ],
+     "proxy_world_xy": [
+      -8.594,
+      -2.582
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      70.5,
+      115
+     ],
+     "proxy_world_xy": [
+      5.078,
+      -4.145
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      54,
+      118
+     ],
+     "proxy_world_xy": [
+      -7.812,
+      -2.821
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      72,
+      117
+     ],
+     "proxy_world_xy": [
+      6.25,
+      -3.602
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      53,
+      116
+     ],
+     "proxy_world_xy": [
+      -8.594,
+      -5.404
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      73.5,
+      118
+     ],
+     "proxy_world_xy": [
+      7.422,
+      -3.841
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      59.0,
+      117
+     ],
+     "proxy_world_xy": [
+      -3.906,
+      -5.642
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      69.5,
+      116
+     ],
+     "proxy_world_xy": [
+      4.297,
+      -6.424
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      58.5,
+      113
+     ],
+     "proxy_world_xy": [
+      -4.297,
+      -9.787
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      70,
+      114
+     ],
+     "proxy_world_xy": [
+      4.688,
+      -9.006
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      53.5,
+      107
+     ],
+     "proxy_world_xy": [
+      -8.203,
+      -15.495
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      72.0,
+      113
+     ],
+     "proxy_world_xy": [
+      6.25,
+      -10.807
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      56,
+      115
+     ],
+     "proxy_world_xy": [
+      -6.25,
+      -10.265
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      71.5,
+      115
+     ],
+     "proxy_world_xy": [
+      5.859,
+      -10.265
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      55.5,
+      118
+     ],
+     "proxy_world_xy": [
+      -6.641,
+      -8.941
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      72.5,
+      118
+     ],
+     "proxy_world_xy": [
+      6.641,
+      -8.941
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      57.0,
+      118
+     ],
+     "proxy_world_xy": [
+      -5.469,
+      -9.961
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      72.5,
+      116
+     ],
+     "proxy_world_xy": [
+      6.641,
+      -11.524
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      59,
+      115
+     ],
+     "proxy_world_xy": [
+      -3.906,
+      -13.325
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      70.5,
+      114
+     ],
+     "proxy_world_xy": [
+      5.078,
+      -14.106
+     ]
+    }
+   },
+   {
+    "left": {
+     "proxy_source_xy": [
+      55.0,
+      109
+     ],
+     "proxy_world_xy": [
+      -7.031,
+      -19.032
+     ]
+    },
+    "right": {
+     "proxy_source_xy": [
+      73,
+      112
+     ],
+     "proxy_world_xy": [
+      7.031,
+      -16.689
+     ]
+    }
+   }
+  ]
+ }
+}
