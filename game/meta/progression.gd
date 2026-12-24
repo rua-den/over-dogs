@@ -156,13 +156,18 @@ static func stage_for_battle(n: int) -> Dictionary:
 			entry.pattern = "boss"
 		foes.append(entry)
 	var encounter := {"id": n, "name": stage.name, "goal": stage.goal, "foes": foes}
-	for key: String in ["hot_cells", "blocked_cells"]:
+	for key: String in ["hot_cells", "blocked_cells", "conceal_cells"]:
 		if stage.has(key):
 			encounter[key] = stage[key].duplicate()
 	if stage.has("summon"):
 		var summon: Dictionary = stage.summon.duplicate(true)
 		summon.template = GameData.foe(summon.foe).duplicate(true)
 		encounter.summon = summon
+	for key: String in ["scare", "first_clear_epilogue"]:
+		if stage.has(key):
+			encounter[key] = stage[key].duplicate(true)
+	if stage.has("range_penalty"):
+		encounter.range_penalty = stage.range_penalty
 	return encounter
 
 

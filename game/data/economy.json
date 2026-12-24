@@ -26,8 +26,9 @@
     {"stage": 4, "dog": "lap"},
     {"stage": 8, "dog": "bao"},
     {"stage": 20, "dog": "dau"},
-    {"stage": 40, "dog": "xoay"}
+    {"stage": 40, "dog": "xoay"},
+    {"stage": 47, "dog": "bong"}
   ],
   "drop_tier_last_stage": [20, 40, 60],
-  "drops": ["tin-collar", "field-vest", "red-collar", "cloth-band", "guard-band", "leather-paws", "reed-collar", "blue-band", "soft-paws", "leather-vest", "red-collar", "cloth-band", "runner-paws", "rain-coat", "tin-collar", "field-vest", "soft-paws", "blue-band", "runner-paws", "leather-vest", "tin-collar", "field-vest", "red-collar", "cloth-band", "guard-band", "leather-paws", "reed-collar", "blue-band", "soft-paws", "leather-vest", "reed-collar", "blue-band", "field-vest", "leather-paws", "leather-vest", "tin-collar", "guard-band", "runner-paws", "rain-coat", "red-collar"]
+  "drops": ["tin-collar", "field-vest", "red-collar", "cloth-band", "guard-band", "leather-paws", "reed-collar", "blue-band", "soft-paws", "leather-vest", "red-collar", "cloth-band", "runner-paws", "rain-coat", "tin-collar", "field-vest", "soft-paws", "blue-band", "runner-paws", "leather-vest", "tin-collar", "field-vest", "red-collar", "cloth-band", "guard-band", "leather-paws", "reed-collar", "blue-band", "soft-paws", "leather-vest", "reed-collar", "blue-band", "field-vest", "leather-paws", "leather-vest", "tin-collar", "guard-band", "runner-paws", "rain-coat", "red-collar", "tin-collar", "guard-band", "field-vest", "leather-paws", "red-collar", "soft-paws", "runner-paws", "blue-band", "rain-coat", "leather-vest"]
 }

@@ -4,11 +4,11 @@
 
 ## Đã có
 
-- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 40 màn (mốc 20 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
+- Bản Godot trong `game/`: đặt tên Vàng, sân nhà, bản đồ 50 màn (mốc 20 cũ giữ nguyên), trận đấu, lên cấp, lên sao, mặc đồ, chọn đội, bát cơm, rương, chụp ảnh đàn.
 - Luật trận 12 cún, 12 chiêu có hình riêng, trùm báo trước ô sắp quét, gợi ý đổi chỗ sau hai lần thua liên tiếp.
 - Bản lưu v3, đọc v1/v2, bản dự phòng và chống hai cửa sổ ghi đè. Tháp đèn có tiến độ riêng. Sổ mua hàng nằm riêng, chưa có hàng bán.
 - Máy cân bằng: [BALANCE](BALANCE.md). Phiếu chơi thử: [PLAYTEST_A](PLAYTEST_A.md).
-- 39 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
+- 42 tệp kiểm tra Godot 4.8 Linux đạt, gồm lưu tiến độ, cảnh báo hai boss, UI, art Cóc Tía, Áo mưa và Áo da; HTML audit chạy 3 kích thước. [Bảng rà từng màn](qa/godot-ui-audit/screen-coverage.md) ghi phạm vi tự động; không phải kết quả chơi thử người thật.
 
 ## Mở và kiểm tra
 
@@ -23,6 +23,8 @@
 
 - Tháp đèn đủ 30 tầng, mở khi qua20, Tuyết ở tầng30; thử native 30 trận và mở lại save, [biên bản](qa/step4/tower/README.md). Trùm tuần có engine/receipt test, chưa có luồng menu ở mốc này.
 
+- Chương 5 (41–50): [biên bản](qa/step4/chapter5/README.md), bụi ngô che mục tiêu, đòn lùi thật, thua46/đổi thế/thắng, Bông cứu một lần.
+
 ## Chưa làm hoặc chưa biết
 
 - Chưa có người thật nào chơi. Vui hay không, có quay lại không: chưa biết.
@@ -31,7 +33,7 @@
 - Chưa thử trên điện thoại thật (hoãn có chủ ý), chưa thử trên một máy Windows khác.
 - Nhiều tranh chưa rõ quyền dùng thương mại: [sổ quyền](RIGHTS_LEDGER.md). Chỉ chia sẻ riêng.
 - Có [atlas riêng Cóc Tía](../art/source/coc-tia-v01/README.md) và [Áo mưa](../art/source/rain-coat-v001/README.md) vừa Idle Vàng/Milo. [Áo da](../art/source/leather-vest-v001/README.md) cũng có lớp Idle Vàng/Milo; 64/144 cặp đồ có lớp Idle, chưa ghi duyệt hình native và còn thiếu đa số lớp Run/Bite. [10 lớp Run Vàng legacy](../art/source/native-vang-run-gear-v001/runtime-evidence/README.md) đã gắn Yard theo exact 4×4 pose/nhịp; 2 áo mới và Milo chưa có Run fit, không ghép sai. [10 lớp Run Bắp legacy](../art/source/native-golden-run-gear-v001/README.md) đã chạy Yard native, dùng khớp body/pivot/clock (1.582 kiểm tra). Battle/Bite và Run8 chưa đổi.
-- Cân bằng còn lệch: đội Vàng, Mực, Milo, Lạp Xưởng, Xoáy vẫn trội ở cuối game. Màn 21–30 đã đưa luật vào game; độ khó được thử tự động, chưa cân bằng bằng người thật. Màn 31–40 đã triển khai bao thóc chắn đường, Vua Chuột gọi đàn và cứu Xoáy; 41–60 chưa có trong mốc này.
+- Cân bằng còn lệch: đội Vàng, Mực, Milo, Lạp Xưởng, Xoáy vẫn trội ở cuối game. Màn 21–30 đã đưa luật vào game; độ khó được thử tự động, chưa cân bằng bằng người thật. Màn 31–40 đã triển khai bao thóc chắn đường, Vua Chuột gọi đàn và cứu Xoáy; 41–50 đã triển khai bụi ngô, Bù Nhìn Rơm dọa lùi và Bông ở47; 51–60 chưa có trong mốc này.
 
 ## Việc kế tiếp
 

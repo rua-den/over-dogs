@@ -10,7 +10,7 @@ const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
 const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
-const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi"}
+const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "san-phoi", 5: "ground-dau-lang"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
 const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc"}
 const COLS := 5
@@ -300,7 +300,7 @@ func danger_cells() -> Array[int]:
 				continue
 			var d := cell_vector(dog.shown_cell) - cell_vector(boss.shown_cell)
 			var steps := int(absf(d.x) + absf(d.y))
-			if steps > boss.unit.range:
+			if steps > boss.unit.range or not LateTerrain.visible(LateTerrain.cell_mask(sim.stage.get("conceal_cells", [])), boss.shown_cell, dog.shown_cell):
 				continue
 			if boss.shown_focus == dog.unit.id:
 				best = dog
@@ -474,6 +474,14 @@ func _draw_overlay() -> void:
 		for k: int in 3:
 			var point := rect.position + Vector2((0.19 + k * 0.22) * cell_px, rect.size.y * 0.83)
 			_overlay.draw_line(point, point + Vector2(0.095, -0.14) * cell_px, Color("#ffd39b"), 2.0)
+	# Bụi ngô là nền có gạch chéo, không giấu quân/HP và không chỉ phân biệt bằng màu.
+	for cell: int in sim.stage.get("conceal_cells", []):
+		var bush := Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-2)
+		_overlay.draw_rect(bush, Color(0.18, 0.45, 0.14, 0.35))
+		_overlay.draw_rect(bush, Color("#c5e5a0"), false, 2.0)
+		for k: int in 4:
+			var point := bush.position + Vector2((0.12 + k * 0.21) * cell_px, bush.size.y * 0.88)
+			_overlay.draw_line(point, point + Vector2(0.09, -0.13) * cell_px, Color("#d3eab0"), 2.0)
 	if not fighting and selected_id >= 0:
 		for cell: int in range(PLAYER_FIRST_CELL, COLS * ROWS):
 			_overlay.draw_rect(Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-3), Color(UiTheme.GOLD, 0.7), false, 1.5)

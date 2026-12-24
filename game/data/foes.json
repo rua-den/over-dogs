@@ -15,6 +15,10 @@
     {"id": "oc-me", "name": "Ốc Mẹ Men Rạn", "art": "beetle", "tag": "shell", "hp": 250, "power": 20, "speed": 80, "range": 2, "pattern": "boss", "shell": true, "art_note": "Trùm nhỏ lò gốm: tạm dùng atlas Bọ sừng."},
     {"id": "doi-kho", "name": "Dơi kho", "art": "crow", "tag": "crow", "hp": 76, "power": 14, "speed": 114, "range": 2, "pattern": "weak", "art_note": "Tạm dùng atlas quạ; chưa có tranh dơi"},
     {"id": "doi-dau-dan", "name": "Dơi Đầu Đàn", "art": "crow", "tag": "crow", "hp": 228, "power": 20, "speed": 105, "range": 2, "pattern": "weak", "art_note": "Trùm nhỏ, tạm dùng atlas quạ"},
-    {"id": "vua-chuot", "name": "Vua Chuột", "art": "rat", "tag": "rat", "hp": 305, "power": 24, "speed": 94, "range": 1, "pattern": "near", "art_note": "Tạm dùng atlas chuột; chế độ gọi đàn đi theo màn, không mượn đòn quét"}
+    {"id": "vua-chuot", "name": "Vua Chuột", "art": "rat", "tag": "rat", "hp": 305, "power": 24, "speed": 94, "range": 1, "pattern": "near", "art_note": "Tạm dùng atlas chuột; chế độ gọi đàn đi theo màn, không mượn đòn quét"},
+    {"id": "chau-chau", "name": "Châu chấu", "art": "beetle", "tag": "shell", "hp": 92, "power": 15, "speed": 120, "range": 1, "pattern": "weak", "art_note": "Tạm dùng atlas bọ sừng; chưa có tranh châu chấu"},
+    {"id": "ran-nuoc", "name": "Rắn nước", "art": "bog-toad", "tag": "toad", "hp": 118, "power": 17, "speed": 103, "range": 2, "pattern": "near", "art_note": "Tạm dùng atlas cóc; chưa có tranh rắn"},
+    {"id": "ran-dau-dan", "name": "Rắn Đầu Đàn", "art": "bog-toad", "tag": "toad", "hp": 265, "power": 24, "speed": 100, "range": 2, "pattern": "weak", "art_note": "Trùm nhỏ, atlas tạm cóc"},
+    {"id": "bu-nhin-rom", "name": "Bù Nhìn Rơm", "art": "root-guardian", "tag": "boss", "hp": 340, "power": 25, "speed": 92, "range": 2, "pattern": "near", "art_note": "Tạm dùng atlas Hộ Vệ; dọa lùi thay quét ngang"}
   ]
 }

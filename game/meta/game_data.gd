@@ -236,6 +236,13 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 				if distinct.has(cell):
 					errors.append("%s: ô nóng trùng" % label)
 				distinct[cell] = true
+		var late_error := LateTerrain.check_stage(entry)
+		if late_error != "":
+			errors.append(label + ": " + late_error)
+		if entry.has("first_clear_epilogue"):
+			var ep: Variant = entry.first_clear_epilogue
+			if entry.id != 60 or not ep is Dictionary or not ep.get("id") is String or ep.id.is_empty() or not ep.get("text") is String or ep.text.is_empty():
+				errors.append(label + ": kết truyện sai dạng")
 		var cells := {}
 		for placed: Variant in entry.foes:
 			if not placed is Dictionary:

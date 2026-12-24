@@ -64,6 +64,8 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 		actor.shown_windup = true
 		board.spawn("warn", start, start, length)
 		sound = "windup"
+	elif kind == "scare":
+		board.spawn("note", start, start, length, 0.0, "Dọa lùi!")
 	elif kind == "sweep":
 		actor.shown_windup = false
 		actor.act("slam", arrive / UnitToken.CONTACT, toward)

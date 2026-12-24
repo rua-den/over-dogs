@@ -1,0 +1,121 @@
+class_name LateTerrain
+extends RefCounted
+## Pure rules for CH5–6; no mutation of units, board, RNG, save or UI.
+## Caller validates fields before using them and applies effects through DogBattle.
+const COLS := 5
+const ROWS := 6
+const CELLS := COLS * ROWS
+const MAX_SCARE_TARGETS := 2
+
+static func _integer(value: Variant, low: int, high: int) -> bool:
+	if value is int:
+		return value >= low and value <= high
+	return value is float and value == floorf(value) and value >= low and value <= high
+
+
+static func valid_cell(cell: int) -> bool:
+	return cell >= 0 and cell < CELLS
+
+
+## Manhattan distance; no horizontal wrap on the 5×6 grid.
+static func distance(from_cell: int, to_cell: int) -> int:
+	if not valid_cell(from_cell) or not valid_cell(to_cell):
+		return CELLS
+	@warning_ignore("integer_division")
+	return absi(from_cell / COLS - to_cell / COLS) + absi(from_cell % COLS - to_cell % COLS)
+
+
+## Only call with validated values. Absent fields give mask 0 and penalty 0.
+static func cell_mask(cells: Array) -> int:
+	var mask := 0
+	for value: Variant in cells:
+		mask |= 1 << int(value)
+	return mask
+
+
+static func check_stage(stage: Dictionary) -> String:
+	if stage.has("conceal_cells"):
+		var cells: Variant = stage.conceal_cells
+		if not cells is Array:
+			return "conceal_cells must be an array"
+		var visited := {}
+		for cell: Variant in cells:
+			if not _integer(cell, 0, CELLS - 1) or visited.has(int(cell)):
+				return "conceal_cells must contain unique board cells"
+			visited[int(cell)] = true
+	if stage.has("range_penalty") and not _integer(stage.range_penalty, 0, 1):
+		return "range_penalty must be 0 or 1"
+	if stage.has("scare"):
+		var rule: Variant = stage.scare
+		if not rule is Dictionary or not rule.has_all(["actor", "first_actor_turn", "repeat_actor_turns", "distance", "max_targets", "retreat_cells"]):
+			return "invalid scare configuration"
+		if not rule.actor is String or rule.actor.is_empty():
+			return "invalid scare actor"
+		if not _integer(rule.first_actor_turn, 1, 100) or not _integer(rule.repeat_actor_turns, 1, 100):
+			return "invalid scare schedule"
+		if not _integer(rule.distance, 1, 9) or not _integer(rule.max_targets, 1, MAX_SCARE_TARGETS) or not _integer(rule.retreat_cells, 1, 1):
+			return "invalid scare geometry"
+		var foe_list: Variant = stage.get("foes", [])
+		if not foe_list is Array:
+			return "invalid scare foe list"
+		var count := 0
+		for foe: Variant in foe_list:
+			if foe is Dictionary and str(foe.get("id", foe.get("foe", ""))) == rule.actor:
+				count += 1
+		if count != 1:
+			return "scare actor must occur exactly once among foes"
+	return ""
+
+
+static func effective_range(base: int, penalty: int) -> int:
+	# Old stat values are already >=1. Absent field is exactly identity.
+	return maxi(1, base - penalty)
+
+
+## A concealed hostile needs adjacency. Friendly effects don't call this.
+static func visible(mask: int, from_cell: int, target: int) -> bool:
+	return valid_cell(from_cell) and valid_cell(target) and (
+		not mask & (1 << target) or distance(from_cell, target) <= 1)
+
+
+## Used for BFS goal radius, so a hidden target can't cause ranged AI to park.
+static func pursuit_range(mask: int, target: int, effective_normal_range: int) -> int:
+	if valid_cell(target) and mask & (1 << target):
+		return 1
+	return effective_normal_range
+
+
+static func scare_due(rule: Dictionary, actor: DogUnit) -> bool:
+	if rule.is_empty() or not actor.is_foe or actor.hp <= 0 or actor.roster_id != rule.get("actor", ""):
+		return false
+	var first := int(rule["first_actor_turn"])
+	var repeat := int(rule["repeat_actor_turns"])
+	return repeat > 0 and actor.acts >= first and (actor.acts - first) % repeat == 0
+
+
+## Select before moving. Stable tie by unit id, independent of array order.
+static func scare_targets(rule: Dictionary, actor: DogUnit, allies: Array[DogUnit], mask: int) -> Array[DogUnit]:
+	var selected: Array[DogUnit] = []
+	if not scare_due(rule, actor):
+		return selected
+	for ally: DogUnit in allies:
+		if ally.hp > 0 and not ally.is_foe and distance(actor.cell, ally.cell) <= int(rule.distance) and visible(mask, actor.cell, ally.cell):
+			selected.append(ally)
+	selected.sort_custom(func(a: DogUnit, b: DogUnit) -> bool:
+		var da := distance(actor.cell, a.cell)
+		var db := distance(actor.cell, b.cell)
+		return a.id < b.id if da == db else da < db)
+	if selected.size() > int(rule.max_targets):
+		selected.resize(int(rule.max_targets))
+	return selected
+
+
+## One square toward the ally spawn, applied one-by-one by the caller. -1 = no legal push.
+## Current grid uses -1 for unoccupied. A separate blocked mask remains authoritative.
+static func retreat_cell(unit: DogUnit, grid: PackedInt32Array, blocked_mask: int = 0) -> int:
+	if unit.is_foe or unit.hp <= 0 or not valid_cell(unit.cell) or grid.size() != CELLS:
+		return -1
+	var destination := unit.cell + COLS
+	if not valid_cell(destination) or blocked_mask & (1 << destination) or grid[destination] != -1:
+		return -1
+	return destination

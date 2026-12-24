@@ -236,6 +236,14 @@ func _refresh_setup() -> void:
 		_text_label.text = "Bao thóc chặn đường; đòn đánh xa vẫn tới mục tiêu. Giữ 2/3 cọc." if stage.goal == "hold" else "Bao thóc chặn đường và điểm đáp; không chặn đòn đánh xa."
 	elif stage.has("hot_cells"):
 		_text_label.text = "Giữ 2/3 cọc đủ 20 giây. Ô gạch cam đốt cả hai phe sau mỗi lượt." if stage.goal == "hold" else "Ô gạch cam: kết lượt trên đó mất 5% máu tối đa, trừ khiên trước."
+	elif stage.has("conceal_cells"):
+		_text_label.text = "Bụi ngô gạch xanh: chỉ địch kề bên mới nhắm được quân trong bụi."
+		if stage.goal == "hold":
+			_text_label.text += " Giữ 2/3 cọc đủ 20 giây."
+	elif int(stage.get("range_penalty", 0)) > 0:
+		_text_label.text = "Giếng tối: tầm đánh thường ngắn 1 ô (tối thiểu 1)."
+		if stage.goal == "hold":
+			_text_label.text += " Giữ 2/3 cọc đủ 20 giây."
 	elif stage.goal == "hold":
 		_text_label.text = "Giữ 2/3 cọc đủ 20 giây để thắng, tối đa 90 giây. Chạm cún hoặc quái để xem."
 	else:
@@ -432,6 +440,8 @@ func _play_next() -> void:
 	if played.skill != "":
 		board.show_skill(int(event.actor), played.skill, maxf(700.0 / speed, 350.0))
 		_text_label.text = "%s: %s" % [sim.units[int(event.actor)].name, Texts.SKILLS[played.skill][1]]
+	if event.kind == "scare":
+		_text_label.text = "Bù Nhìn Rơm dọa cún lùi!"
 	if played.sound != "":
 		sfx.play(played.sound, played.sound_delay)
 	if played.stop_in >= 0.0:

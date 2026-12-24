@@ -82,6 +82,8 @@ var _called_pack := false
 ## Only weekly side-mode settlements need the exact initial stats, before meals
 ## or starting gauge are spent. No dependency on rewards here.
 var _challenge_start_squad: Array[Dictionary] = []
+var _conceal_mask: int = 0
+var _scare_rule: Dictionary = {}
 var _hold := false
 var _max_ticks := MAX_TICKS
 ## Ô -> mã con đang đứng, -1 khi trống.
@@ -180,6 +182,9 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 		if not _is_int(cell, 0, CELLS - 1) or seen_hot & (1 << int(cell)):
 			return "Ô nóng ngoài bàn hoặc trùng."
 		seen_hot |= 1 << int(cell)
+	var late_error := LateTerrain.check_stage(stage_data)
+	if late_error != "":
+		return late_error
 	var used := {}
 	for cell in formation:
 		if cell < 15 or cell >= CELLS or used.has(cell):
@@ -282,11 +287,14 @@ func started_with_squad(expected: Array[Dictionary]) -> bool:
 
 func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> void:
 	stage = stage_data
+	_conceal_mask = LateTerrain.cell_mask(stage_data.get("conceal_cells", []))
+	_scare_rule = stage_data.get("scare", {})
 	for cell: int in stage_data.get("hot_cells", []):
 		_hot_mask |= 1 << cell
 	if stage_data.get("mode") == "weekly":
 		_challenge_start_squad = squad.duplicate(true)
 	_hold = stage_data["goal"] == "hold"
+	var range_penalty := int(stage_data.get("range_penalty", 0))
 	_max_ticks = int(stage_data.get("max_ticks", MAX_TICKS))
 	_grid.resize(CELLS)
 	_grid.fill(-1)
@@ -305,7 +313,7 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		u.max_hp = int(source["hp"])
 		u.power_m = int(source["power_m"])
 		u.speed = int(source["speed"])
-		u.range = int(source["range"])
+		u.range = LateTerrain.effective_range(int(source["range"]), range_penalty)
 		u.armor_pm = int(source["armor_pm"])
 		u.skill_pm = int(source["skill_pm"])
 		u.set4 = source["set4"]
@@ -347,7 +355,7 @@ func _build_foe(source: Dictionary, cell: int) -> DogUnit:
 	u.max_hp = maxi(1, Fx.mul(int(source["hp"]), _scale_foes))
 	u.power_m = maxi(1, Fx.mul(int(source["power"]) * Fx.ONE, _scale_foes))
 	u.speed = int(source["speed"])
-	u.range = int(source["range"])
+	u.range = LateTerrain.effective_range(int(source["range"]), int(stage.get("range_penalty", 0)))
 	u.cell = cell
 	u.summoner = stage.has("summon") and u.roster_id == stage.summon.actor
 	_add(u, _foes)
@@ -500,10 +508,13 @@ func _foe_turn(u: DogUnit) -> void:
 			count += 1
 			if count >= int(stage.summon.max_count): break
 		return
+	if not _scare_rule.is_empty() and LateTerrain.scare_due(_scare_rule, u):
+		_scare(u)
+		return
 	var t := _pick(u)
 	if u.focus >= 0:
 		var wanted := units[u.focus]
-		if wanted.hp > 0 and _dist[u.cell * CELLS + wanted.cell] <= u.range:
+		if wanted.hp > 0 and _dist[u.cell * CELLS + wanted.cell] <= u.range and _can_see(u, wanted):
 			t = wanted
 	if t == null:
 		_advance(u)
@@ -528,6 +539,23 @@ func _foe_turn(u: DogUnit) -> void:
 	_basic_attack(u, t, FOE_SPECIAL_PM if not boss and u.acts % 3 == 1 else Fx.ONE)
 
 
+## Chỉ kiểm mục tiêu trực tiếp. Vùng đánh lan đã định vẫn trúng trong bụi.
+func _can_see(u: DogUnit, target: DogUnit) -> bool:
+	return _conceal_mask == 0 or LateTerrain.visible(_conceal_mask, u.cell, target.cell)
+
+
+## Dọa lùi đúng thứ tự chọn trước; _move cập nhật grid/effect như mọi đòn đẩy.
+func _scare(u: DogUnit) -> void:
+	_ev_kind = "scare"
+	var targets := LateTerrain.scare_targets(_scare_rule, u, _allies, _conceal_mask)
+	if not targets.is_empty():
+		_ev_target = targets[0].id
+	for target: DogUnit in targets:
+		var spot := LateTerrain.retreat_cell(target, _grid)
+		if spot >= 0:
+			_move(target, spot, "push")
+
+
 ## Con trong tầm: gần nhất, ít máu, mã nhỏ. `weak`: ít máu, gần, mã nhỏ.
 func _pick(u: DogUnit) -> DogUnit:
 	var best: DogUnit = null
@@ -538,7 +566,7 @@ func _pick(u: DogUnit) -> DogUnit:
 		if v.hp <= 0:
 			continue
 		var d := _dist[row + v.cell]
-		if d > u.range:
+		if d > u.range or not _can_see(u, v):
 			continue
 		var score := v.hp * 64 + d if weak else d * 16777216 + v.hp
 		if best == null or score < best_score:
@@ -576,12 +604,14 @@ func _advance(u: DogUnit) -> void:
 			if v.hp > 0 and (desired == null or v.hp < desired.hp):
 				desired = v
 		if desired != null:
-			next = _path(u, _within[desired.cell * _MAX_RANGE + u.range])
+			var reach := LateTerrain.pursuit_range(_conceal_mask, desired.cell, u.range)
+			next = _path(u, _within[desired.cell * _MAX_RANGE + reach])
 	if next == -1:
 		var goal := 0
 		for v in enemies:
 			if v.hp > 0:
-				goal |= _within[v.cell * _MAX_RANGE + u.range]
+				var reach := LateTerrain.pursuit_range(_conceal_mask, v.cell, u.range)
+				goal |= _within[v.cell * _MAX_RANGE + reach]
 		if goal != 0:
 			next = _path(u, goal)
 	if next != -1:
@@ -939,7 +969,7 @@ func _dig(u: DogUnit) -> bool:
 	var best: DogUnit = null
 	var spot := -1
 	for f in _foes:
-		if f.hp <= 0:
+		if f.hp <= 0 or not _can_see(u, f):
 			continue
 		if best != null and (f.range < best.range or (f.range == best.range and f.hp >= best.hp)):
 			continue
@@ -972,7 +1002,7 @@ func _leap(u: DogUnit) -> bool:
 	var best: DogUnit = null
 	var spot := -1
 	for f in _foes:
-		if f.hp <= 0 or _dist[u.cell * CELLS + f.cell] > u.reach:
+		if f.hp <= 0 or _dist[u.cell * CELLS + f.cell] > u.reach or not _can_see(u, f):
 			continue
 		if best != null and f.hp >= best.hp:
 			continue
@@ -1000,7 +1030,7 @@ func _trick(u: DogUnit) -> bool:
 		var best: DogUnit = null
 		var best_score := 0
 		for f in _foes:
-			if f.hp <= 0 or taken & (1 << f.id):
+			if f.hp <= 0 or taken & (1 << f.id) or not _can_see(u, f):
 				continue
 			var d := _dist[u.cell * CELLS + f.cell]
 			if d > u.range:

@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+CORN n=41 ticks=70 concealed=[6, 8, 17, 19] scares=0 pushes=0 item=tin-collar
+CORN n=42 ticks=85 concealed=[6, 8, 16, 18] scares=0 pushes=0 item=guard-band
+CORN n=43 ticks=111 concealed=[5, 9, 16, 18] scares=0 pushes=0 item=field-vest
+CORN n=44 ticks=130 concealed=[1, 3, 15, 19] scares=0 pushes=0 item=leather-paws
+CORN n=45 ticks=126 concealed=[6, 7, 8, 17, 18] scares=0 pushes=0 item=red-collar
+CORN n=46 ticks=145 concealed=[6, 8, 20, 24] scares=0 pushes=0 item=soft-paws
+CORN n=47 ticks=91 concealed=[2, 6, 8, 16, 18] scares=0 pushes=0 item=runner-paws
+CORN n=48 ticks=137 concealed=[6, 8, 16, 18] scares=0 pushes=0 item=blue-band
+CORN n=49 ticks=157 concealed=[0, 4, 20, 24] scares=0 pushes=0 item=rain-coat
+CORN n=50 ticks=127 concealed=[0, 4, 16, 18, 22] scares=3 pushes=5 item=leather-vest
+PASS test_campaign_corn: 162/162
