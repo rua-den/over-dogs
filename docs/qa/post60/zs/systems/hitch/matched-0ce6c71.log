@@ -1,0 +1,83 @@
+CANDIDATE 0ce6c710f0eb33b120fa6fa63c18b78fe4a66755
+    GLX
+  dimensions:    1280x900 pixels (338x238 millimeters)
+SETUP stage1 fresh(setup_a)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+màn 1: 5 cún, 4 quái; đứng yên tệ nhất 88.2 ms; dựng 41.8 ms, khung đầu 1283.6 ms, hình quân hiện sau 1641.9 ms, khung tệ nhất khi nạp 176.2 ms
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+SETUP stage1 warm(setup_a)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+màn 1: 5 cún, 4 quái; đứng yên tệ nhất 71.6 ms; dựng 62.0 ms, khung đầu 452.0 ms, hình quân hiện sau 639.2 ms, khung tệ nhất khi nạp 46.3 ms
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+SETUP stage1 fresh(setup_b)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+màn 1: 5 cún, 4 quái; đứng yên tệ nhất 15.9 ms; dựng 39.6 ms, khung đầu 1131.0 ms, hình quân hiện sau 1498.0 ms, khung tệ nhất khi nạp 184.4 ms
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+SETUP stage1 warm(setup_b)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+màn 1: 5 cún, 4 quái; đứng yên tệ nhất 39.8 ms; dựng 264.5 ms, khung đầu 572.7 ms, hình quân hiện sau 706.1 ms, khung tệ nhất khi nạp 33.1 ms
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+MAIN first-fight fresh(bench_a), repeats within same process
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+TRACE {"frames":102,"idle_max":36.6,"idle_p95":29.58,"max":876.45,"p95":47.706,"repeat":0,"setup_ms":614.833,"slow":[{"at_ms":876.45,"end_intro":463.105666666667,"end_tick":0,"ms":876.45,"start_intro":600.0,"start_tick":0},{"at_ms":931.735,"end_intro":341.031,"end_tick":0,"ms":55.285,"start_intro":463.105666666667,"start_tick":0},{"at_ms":1608.151,"end_intro":-5.88900000000004,"end_tick":4,"ms":63.819,"start_intro":-5.88900000000004,"start_tick":3},{"at_ms":1838.903,"end_intro":-5.88900000000004,"end_tick":7,"ms":47.706,"start_intro":-5.88900000000004,"start_tick":7},{"at_ms":2805.798,"end_intro":-5.88900000000004,"end_tick":20,"ms":48.206,"start_intro":-5.88900000000004,"start_tick":19},{"at_ms":2881.643,"end_intro":-5.88900000000004,"end_tick":21,"ms":51.129,"start_intro":-5.88900000000004,"start_tick":20}]}
+TRACE {"frames":197,"idle_max":22.88,"idle_p95":13.186,"max":70.802,"p95":23.518,"repeat":1,"setup_ms":27.894,"slow":[{"at_ms":1346.286,"end_intro":-2.94641414141389,"end_tick":9,"ms":56.987,"start_intro":-2.94641414141389,"start_tick":9},{"at_ms":1402.907,"end_intro":-2.94641414141389,"end_tick":10,"ms":56.621,"start_intro":-2.94641414141389,"start_tick":9},{"at_ms":1922.982,"end_intro":-2.94641414141389,"end_tick":17,"ms":70.802,"start_intro":-2.94641414141389,"start_tick":16}]}
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+MAIN first-fight warm(bench_a), same profile fresh process
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+TRACE {"frames":113,"idle_max":151.067,"idle_p95":49.099,"max":194.706,"p95":85.592,"repeat":0,"setup_ms":499.889,"slow":[{"at_ms":194.706,"end_intro":454.26,"end_tick":0,"ms":194.706,"start_intro":600.0,"start_tick":0},{"at_ms":423.973,"end_intro":284.140333333333,"end_tick":0,"ms":170.408,"start_intro":304.049666666667,"start_tick":0},{"at_ms":591.491,"end_intro":15.2406666666667,"end_tick":0,"ms":50.637,"start_intro":31.9073333333333,"start_tick":0},{"at_ms":791.619,"end_intro":-38.358,"end_tick":1,"ms":85.592,"start_intro":-38.358,"start_tick":1},{"at_ms":1323.78,"end_intro":-38.358,"end_tick":8,"ms":86.183,"start_intro":-38.358,"start_tick":8},{"at_ms":1461.634,"end_intro":-38.358,"end_tick":10,"ms":137.854,"start_intro":-38.358,"start_tick":8},{"at_ms":1575.872,"end_intro":-38.358,"end_tick":12,"ms":83.959,"start_intro":-38.358,"start_tick":11},{"at_ms":1754.232,"end_intro":-38.358,"end_tick":14,"ms":62.664,"start_intro":-38.358,"start_tick":14},{"at_ms":1802.461,"end_intro":-38.358,"end_tick":15,"ms":48.229,"start_intro":-38.358,"start_tick":14},{"at_ms":3019.813,"end_intro":-38.358,"end_tick":30,"ms":114.222,"start_intro":-38.358,"start_tick":30}]}
+TRACE {"frames":180,"idle_max":98.515,"idle_p95":43.294,"max":83.245,"p95":31.215,"repeat":1,"setup_ms":40.945,"slow":[{"at_ms":1830.147,"end_intro":-0.846555555555593,"end_tick":16,"ms":83.245,"start_intro":-0.846555555555593,"start_tick":15},{"at_ms":1885.955,"end_intro":-0.846555555555593,"end_tick":17,"ms":55.808,"start_intro":-0.846555555555593,"start_tick":16}]}
+MAIN first-fight fresh(bench_b), repeats within same process
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+TRACE {"frames":36,"idle_max":144.026,"idle_p95":121.805,"max":1412.729,"p95":98.276,"repeat":0,"setup_ms":660.761,"slow":[{"at_ms":1412.729,"end_intro":468.799,"end_tick":0,"ms":1412.729,"start_intro":600.0,"start_tick":0},{"at_ms":1480.994,"end_intro":334.513333333333,"end_tick":0,"ms":68.265,"start_intro":468.799,"start_tick":0},{"at_ms":1549.224,"end_intro":266.666666666666,"end_tick":0,"ms":68.23,"start_intro":334.513333333333,"start_tick":0},{"at_ms":1640.829,"end_intro":198.687333333333,"end_tick":0,"ms":91.605,"start_intro":266.666666666666,"start_tick":0},{"at_ms":1710.451,"end_intro":110.473333333333,"end_tick":0,"ms":69.622,"start_intro":198.687333333333,"start_tick":0},{"at_ms":2152.061,"end_intro":-0.00000000000035527136788005,"end_tick":4,"ms":87.441,"start_intro":-0.00000000000035527136788005,"start_tick":3},{"at_ms":2226.159,"end_intro":-0.00000000000035527136788005,"end_tick":5,"ms":74.098,"start_intro":-0.00000000000035527136788005,"start_tick":4},{"at_ms":2282.589,"end_intro":-0.00000000000035527136788005,"end_tick":6,"ms":56.43,"start_intro":-0.00000000000035527136788005,"start_tick":5},{"at_ms":2536.878,"end_intro":-0.00000000000035527136788005,"end_tick":9,"ms":47.203,"start_intro":-0.00000000000035527136788005,"start_tick":9},{"at_ms":2616.082,"end_intro":-0.00000000000035527136788005,"end_tick":10,"ms":51.874,"start_intro":-0.00000000000035527136788005,"start_tick":10},{"at_ms":2710.797,"end_intro":-0.00000000000035527136788005,"end_tick":11,"ms":94.715,"start_intro":-0.00000000000035527136788005,"start_tick":10},{"at_ms":2786.261,"end_intro":-0.00000000000035527136788005,"end_tick":13,"ms":75.464,"start_intro":-0.00000000000035527136788005,"start_tick":11},{"at_ms":2879.993,"end_intro":-0.00000000000035527136788005,"end_tick":14,"ms":93.732,"start_intro":-0.00000000000035527136788005,"start_tick":13},{"at_ms":3124.183,"end_intro":-1.0,"end_tick":-1,"ms":98.276,"start_intro":-0.00000000000035527136788005,"start_tick":16}]}
+TRACE {"frames":63,"idle_max":201.073,"idle_p95":79.697,"max":241.846,"p95":84.967,"repeat":1,"setup_ms":43.783,"slow":[{"at_ms":75.954,"end_intro":515.0,"end_tick":0,"ms":75.954,"start_intro":600.0,"start_tick":0},{"at_ms":164.444,"end_intro":397.437,"end_tick":0,"ms":49.251,"start_intro":440.691,"start_tick":0},{"at_ms":267.496,"end_intro":314.103666666666,"end_tick":0,"ms":72.273,"start_intro":347.437,"start_tick":0},{"at_ms":312.623,"end_intro":255.229333333333,"end_tick":0,"ms":45.127,"start_intro":314.103666666666,"start_tick":0},{"at_ms":372.017,"end_intro":205.229333333333,"end_tick":0,"ms":59.394,"start_intro":255.229333333333,"start_tick":0},{"at_ms":437.263,"end_intro":152.256333333333,"end_tick":0,"ms":65.246,"start_intro":205.229333333333,"start_tick":0},{"at_ms":496.067,"end_intro":84.8223333333334,"end_tick":0,"ms":58.804,"start_intro":152.256333333333,"start_tick":0},{"at_ms":556.585,"end_intro":26.4890000000001,"end_tick":0,"ms":60.518,"start_intro":84.8223333333334,"start_tick":0},{"at_ms":803.374,"end_intro":-34.2076666666666,"end_tick":2,"ms":45.478,"start_intro":-34.2076666666666,"start_tick":2},{"at_ms":848.99,"end_intro":-34.2076666666666,"end_tick":3,"ms":45.616,"start_intro":-34.2076666666666,"start_tick":2},{"at_ms":904.861,"end_intro":-34.2076666666666,"end_tick":3,"ms":55.871,"start_intro":-34.2076666666666,"start_tick":3},{"at_ms":1146.707,"end_intro":-34.2076666666666,"end_tick":4,"ms":241.846,"start_intro":-34.2076666666666,"start_tick":3},{"at_ms":1210.548,"end_intro":-34.2076666666666,"end_tick":6,"ms":63.841,"start_intro":-34.2076666666666,"start_tick":4},{"at_ms":1446.764,"end_intro":-34.2076666666666,"end_tick":9,"ms":68.715,"start_intro":-34.2076666666666,"start_tick":9},{"at_ms":1541.682,"end_intro":-34.2076666666666,"end_tick":10,"ms":68.541,"start_intro":-34.2076666666666,"start_tick":10},{"at_ms":1626.649,"end_intro":-34.2076666666666,"end_tick":12,"ms":84.967,"start_intro":-34.2076666666666,"start_tick":10},{"at_ms":1737.143,"end_intro":-34.2076666666666,"end_tick":13,"ms":50.88,"start_intro":-34.2076666666666,"start_tick":13},{"at_ms":1792.515,"end_intro":-34.2076666666666,"end_tick":14,"ms":55.372,"start_intro":-34.2076666666666,"start_tick":13},{"at_ms":1840.487,"end_intro":-34.2076666666666,"end_tick":14,"ms":47.972,"start_intro":-34.2076666666666,"start_tick":14},{"at_ms":1935.498,"end_intro":-34.2076666666666,"end_tick":15,"ms":95.011,"start_intro":-34.2076666666666,"start_tick":14},{"at_ms":2066.787,"end_intro":-34.2076666666666,"end_tick":17,"ms":68.842,"start_intro":-34.2076666666666,"start_tick":17},{"at_ms":2139.239,"end_intro":-34.2076666666666,"end_tick":18,"ms":72.452,"start_intro":-34.2076666666666,"start_tick":17},{"at_ms":2274.475,"end_intro":-34.2076666666666,"end_tick":20,"ms":104.766,"start_intro":-34.2076666666666,"start_tick":19},{"at_ms":2370.588,"end_intro":-34.2076666666666,"end_tick":22,"ms":55.734,"start_intro":-34.2076666666666,"start_tick":21},{"at_ms":2429.544,"end_intro":-34.2076666666666,"end_tick":22,"ms":58.956,"start_intro":-34.2076666666666,"start_tick":22},{"at_ms":2670.682,"end_intro":-34.2076666666666,"end_tick":25,"ms":60.345,"start_intro":-34.2076666666666,"start_tick":25},{"at_ms":2929.181,"end_intro":-34.2076666666666,"end_tick":29,"ms":47.203,"start_intro":-34.2076666666666,"start_tick":29},{"at_ms":3110.724,"end_intro":-1.0,"end_tick":-1,"ms":69.812,"start_intro":-34.2076666666666,"start_tick":31}]}
+MAIN first-fight warm(bench_b), same profile fresh process
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+TRACE {"frames":115,"idle_max":75.804,"idle_p95":69.048,"max":198.705,"p95":55.269,"repeat":0,"setup_ms":835.108,"slow":[{"at_ms":198.705,"end_intro":480.779,"end_tick":0,"ms":198.705,"start_intro":600.0,"start_tick":0},{"at_ms":524.8,"end_intro":77.5883333333333,"end_tick":0,"ms":55.269,"start_intro":107.753666666667,"start_tick":0},{"at_ms":586.921,"end_intro":31.0583333333333,"end_tick":0,"ms":62.121,"start_intro":77.5883333333333,"start_tick":0},{"at_ms":1511.669,"end_intro":-35.8876666666665,"end_tick":11,"ms":58.107,"start_intro":-35.8876666666665,"start_tick":11},{"at_ms":1700.091,"end_intro":-35.8876666666665,"end_tick":13,"ms":188.422,"start_intro":-35.8876666666665,"start_tick":11},{"at_ms":2424.439,"end_intro":-35.8876666666665,"end_tick":23,"ms":56.109,"start_intro":-35.8876666666665,"start_tick":23}]}
+TRACE {"frames":105,"idle_max":30.664,"idle_p95":24.268,"max":192.108,"p95":50.221,"repeat":1,"setup_ms":27.306,"slow":[{"at_ms":192.108,"end_intro":550.654666666667,"end_tick":0,"ms":192.108,"start_intro":600.0,"start_tick":0},{"at_ms":350.301,"end_intro":339.043666666667,"end_tick":0,"ms":84.402,"start_intro":377.982666666667,"start_tick":0},{"at_ms":397.522,"end_intro":261.316,"end_tick":0,"ms":47.221,"start_intro":339.043666666667,"start_tick":0},{"at_ms":656.542,"end_intro":4.47699999999995,"end_tick":0,"ms":51.099,"start_intro":36.499,"start_tick":0},{"at_ms":1537.755,"end_intro":-51.984,"end_tick":11,"ms":50.221,"start_intro":-51.984,"start_tick":10},{"at_ms":1905.824,"end_intro":-51.984,"end_tick":15,"ms":48.768,"start_intro":-51.984,"start_tick":15},{"at_ms":2359.868,"end_intro":-51.984,"end_tick":20,"ms":179.362,"start_intro":-51.984,"start_tick":19},{"at_ms":2421.934,"end_intro":-51.984,"end_tick":22,"ms":62.066,"start_intro":-51.984,"start_tick":20},{"at_ms":2469.676,"end_intro":-51.984,"end_tick":22,"ms":47.742,"start_intro":-51.984,"start_tick":22}]}
