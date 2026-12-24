@@ -10,7 +10,7 @@ extends RefCounted
 
 @warning_ignore_start("integer_division")
 
-const RULES_VERSION := "dogs-1"
+const RULES_VERSION := "dogs-2-kiln"
 const TICK_MS := 300
 const COLS := 5
 const ROWS := 6
@@ -25,6 +25,8 @@ const MAX_FOES := 15
 
 const COUNTER_PM := 1250
 const SHELL_PM := 850
+const KILN_PLATE_PM := 350
+const HOT_CELL_HP_PM := 50
 const SAN_PM := 1400
 const CANH_BELOW_PM := 400
 const CANH_SHIELD_PM := 120
@@ -74,6 +76,7 @@ var _allies: Array[DogUnit] = []
 var _foes: Array[DogUnit] = []
 var _ally_alive := 0
 var _foe_alive := 0
+var _hot_mask: int = 0
 var _hold := false
 var _max_ticks := MAX_TICKS
 ## Ô -> mã con đang đứng, -1 khi trống.
@@ -162,6 +165,14 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 		return "foe_pm ngoài khoảng."
 	if squad.is_empty() or squad.size() > MAX_TEAM or formation.size() != squad.size():
 		return "Đội phải có 1 tới 5 cún, mỗi con một ô."
+	var hot: Variant = stage_data.get("hot_cells", [])
+	if not hot is Array or hot.size() > CELLS:
+		return "Danh sách ô nóng không hợp lệ."
+	var seen_hot := 0
+	for cell: Variant in hot:
+		if not _is_int(cell, 0, CELLS - 1) or seen_hot & (1 << int(cell)):
+			return "Ô nóng ngoài bàn hoặc trùng."
+		seen_hot |= 1 << int(cell)
 	var used := {}
 	for cell in formation:
 		if cell < 15 or cell >= CELLS or used.has(cell):
@@ -200,6 +211,8 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 		for limit: Array in _FOE_LIMITS:
 			if not _is_int(f.get(limit[0]), limit[1], limit[2]):
 				return "Chỉ số %s của quái không hợp lệ." % limit[0]
+		if f.has("shell_plates") and (not _is_int(f.shell_plates, 1, 3) or f.get("shell") != true):
+			return "Giáp nung cần 1–3 mảnh và quái có vỏ."
 		if used.has(int(f["cell"])):
 			return "Hai con trùng một ô."
 		used[int(f["cell"])] = true
@@ -227,6 +240,8 @@ static func _build_tables() -> void:
 
 func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> void:
 	stage = stage_data
+	for cell: int in stage_data.get("hot_cells", []):
+		_hot_mask |= 1 << cell
 	_hold = stage_data["goal"] == "hold"
 	_max_ticks = int(stage_data.get("max_ticks", MAX_TICKS))
 	_grid.resize(CELLS)
@@ -268,6 +283,7 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		u.tag = str(source.get("tag", ""))
 		u.pattern = source.get("pattern", "near")
 		u.shell = u.tag == "shell" or source.get("shell", false) == true
+		u.shell_plates = int(source.get("shell_plates", 0))
 		u.prey_bite = u.tag == "rat" or u.tag == "toad"
 		u.prey_bark = u.tag == "crow" or u.tag == "wisp"
 		u.max_hp = maxi(1, Fx.mul(int(source["hp"]), foe_pm))
@@ -411,6 +427,9 @@ func _turn(u: DogUnit) -> void:
 				_basic_attack(u, t, Fx.ONE)
 			else:
 				_advance(u)
+	# Gạch nóng tính sau lượt thật, trên ô kết lượt. Không có lượt phụ và không nhân với tốc độ UI.
+	if _hot_mask & (1 << u.cell) and (_hold or (_ally_alive > 0 and _foe_alive > 0)):
+		_kiln_heat(u)
 	if record_events:
 		events.append({"tick": tick, "actor": u.id, "kind": _ev_kind, "skill": _ev_skill, "target": _ev_target, "effects": _fx})
 
@@ -562,7 +581,16 @@ func _hit(a: DogUnit, t: DogUnit, hit_pm: int, is_skill: bool) -> void:
 		v = Fx.mul(v, a.skill_pm)
 	if (t.prey_bite and a.role == "can") or (t.prey_bark and a.role == "sua"):
 		v = Fx.mul(v, COUNTER_PM)
-	if t.shell and not is_skill:
+	if t.shell_plates > 0:
+		if is_skill:
+			var before := t.shell_plates
+			t.shell_plates -= 1
+			_effect(t.id, "shell_crack", 1, before, t.shell_plates)
+			if t.shell_plates == 0:
+				t.shell = false
+		if t.shell_plates > 0:
+			v = Fx.mul(v, KILN_PLATE_PM)
+	elif t.shell and not is_skill:
 		v = Fx.mul(v, SHELL_PM)
 	var plain := -1
 	if a.set_san and not a.san_mask & (1 << t.id):
@@ -594,19 +622,58 @@ func _hit(a: DogUnit, t: DogUnit, hit_pm: int, is_skill: bool) -> void:
 	t.stat_taken += dealt
 	if t.hp == 0:
 		_faint(a, t, is_skill)
-	elif t.set_canh and not t.canh_used and t.hp * 1000 < t.max_hp * CANH_BELOW_PM:
+	else:
+		_canh_after_damage(t)
+
+
+func _canh_after_damage(t: DogUnit) -> void:
+	if t.set_canh and not t.canh_used and t.hp * 1000 < t.max_hp * CANH_BELOW_PM:
 		t.canh_used = true
 		if _give_shield(t, Fx.mul(t.max_hp, CANH_SHIELD_PM)) > 0:
 			t.canh_shield = true
 
 
-func _faint(a: DogUnit, t: DogUnit, by_skill: bool) -> void:
+## Ô nóng đốt 5% máu tối đa, qua khiên trước; không tính là đòn đánh hoặc hạ quái của bất kỳ con nào.
+func _kiln_heat(u: DogUnit) -> void:
+	var amount := maxi(1, Fx.mul(u.max_hp, HOT_CELL_HP_PM))
+	if u.shield > 0:
+		var blocked := mini(u.shield, amount)
+		_effect(u.id, "blocked", blocked, u.shield, u.shield - blocked)
+		if record_events:
+			_fx.back()["source"] = "kiln"
+		u.shield -= blocked
+		amount -= blocked
+		if u.canh_shield:
+			u.stat_set += blocked
+	if amount == 0:
+		return
+	var dealt := mini(u.hp, amount)
+	_effect(u.id, "damage", dealt, u.hp, u.hp - dealt)
+	if record_events:
+		_fx.back()["source"] = "kiln"
+	u.hp -= dealt
+	u.stat_taken += dealt
+	if u.hp == 0:
+		_remove_fallen(u)
+		if record_events:
+			_fx.back()["source"] = "kiln"
+	else:
+		_canh_after_damage(u)
+
+
+func _remove_fallen(t: DogUnit) -> void:
 	_effect(t.id, "faint", 0, 0, 0)
 	_grid[t.cell] = -1
-	if not t.is_foe:
+	if t.is_foe:
+		_foe_alive -= 1
+	else:
 		_ally_alive -= 1
+
+
+func _faint(a: DogUnit, t: DogUnit, by_skill: bool) -> void:
+	_remove_fallen(t)
+	if not t.is_foe:
 		return
-	_foe_alive -= 1
 	if a.kind == Kind.LEAP and (by_skill or a.kill_any):
 		_effect(a.id, "gauge", a.kill_gauge, a.gauge, a.gauge + a.kill_gauge)
 		a.gauge += a.kill_gauge

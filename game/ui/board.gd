@@ -10,7 +10,7 @@ const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
 const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
-const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong"}
+const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
 const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc"}
 const COLS := 5
@@ -109,7 +109,7 @@ func _on_input(event: InputEvent) -> void:
 func show_sim(source: DogBattle, in_fight: bool) -> void:
 	sim = source
 	fighting = in_fight
-	background = background_for(int(source.stage.id))
+	background = background_for(int(source.stage.id) if source.stage.id is int or source.stage.id is float else 0)
 	queue_redraw()
 	clear_effects()
 	_sweep_left.clear()
@@ -446,6 +446,14 @@ func _draw_overlay() -> void:
 		_overlay.draw_line(origin + Vector2(0, y * cell_px), origin + Vector2(grid.x, y * cell_px), Color(1, 0.95, 0.8, 0.28), 1.0)
 	if sim == null:
 		return
+	# Dấu gạch nung nằm dưới quân, thấy được ngay lúc xếp đội; không nhấp nháy.
+	for cell: int in sim.stage.get("hot_cells", []):
+		var rect := Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-2)
+		_overlay.draw_rect(rect, Color(0.86, 0.24, 0.07, 0.28))
+		_overlay.draw_rect(rect, Color("#ffc077"), false, 2.0)
+		for k: int in 3:
+			var point := rect.position + Vector2((0.19 + k * 0.22) * cell_px, rect.size.y * 0.83)
+			_overlay.draw_line(point, point + Vector2(0.095, -0.14) * cell_px, Color("#ffd39b"), 2.0)
 	if not fighting and selected_id >= 0:
 		for cell: int in range(PLAYER_FIRST_CELL, COLS * ROWS):
 			_overlay.draw_rect(Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-3), Color(UiTheme.GOLD, 0.7), false, 1.5)

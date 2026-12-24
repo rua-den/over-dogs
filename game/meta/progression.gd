@@ -150,8 +150,15 @@ static func stage_for_battle(n: int) -> Dictionary:
 		var entry := {"shell": foe.get("shell", false), "cell": placed.cell}
 		for key: String in ["id", "name", "art", "tag", "hp", "power", "speed", "range", "pattern"]:
 			entry[key] = foe[key]
+		# Chỉ Cua Gốm ở cuối chương 3 mang giáp nung; giữ nguyên bản gặp ở màn 15.
+		if placed.has("shell_plates"):
+			entry.shell_plates = placed.shell_plates
+			entry.pattern = "boss"
 		foes.append(entry)
-	return {"id": n, "name": stage.name, "goal": stage.goal, "foes": foes}
+	var encounter := {"id": n, "name": stage.name, "goal": stage.goal, "foes": foes}
+	if stage.has("hot_cells"):
+		encounter.hot_cells = stage.hot_cells.duplicate()
+	return encounter
 
 
 static func _mul(value: int, pm: int) -> int:

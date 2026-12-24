@@ -107,6 +107,8 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 				token.shown_cell = to
 				token.move_to(board.cell_position(to), length * 0.6, "push")
 				token.direction = "down" if token.unit.is_foe else "up"
+			"shell_crack":
+				board.spawn("note", at, at, length, arrive, "Vỡ vỏ!" if int(effect.to) == 0 else "Rạn vỏ")
 			"damage":
 				token.shown_hp = int(effect.to)
 				token.delay_bars(arrive)

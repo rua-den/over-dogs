@@ -226,12 +226,24 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 		if not entry.foes is Array or entry.foes.size() < 4 or entry.foes.size() > 6:
 			errors.append("%s: phải có 4 đến 6 quái" % label)
 			continue
+		var hot: Variant = entry.get("hot_cells", [])
+		if not hot is Array:
+			errors.append("%s: danh sách gạch nóng sai dạng" % label)
+		else:
+			var distinct := {}
+			for cell: Variant in hot:
+				_number(cell, 0, 29, label + ".hot_cells", errors)
+				if distinct.has(cell):
+					errors.append("%s: ô nóng trùng" % label)
+				distinct[cell] = true
 		var cells := {}
 		for placed: Variant in entry.foes:
 			if not placed is Dictionary:
 				errors.append("%s: quái sai dạng" % label)
 				continue
 			_one_of(placed.get("foe"), foe_ids, label + ".foe", errors)
+			if placed.has("shell_plates"):
+				_number(placed.shell_plates, 1, 3, label + ".shell_plates", errors)
 			_number(placed.get("cell"), 0, 14, label + ".cell", errors)
 			if cells.has(placed.get("cell")):
 				errors.append("%s: ô trùng %s" % [label, placed.get("cell")])

@@ -17,7 +17,7 @@ Số gốc: [GAME_DESIGN](../docs/GAME_DESIGN.md). Tệp này chốt chỗ mà t
 - Mã cún: `vang muc tuyet milo lap xoay bap dau xu may bao bong`.
 - `foes.json`: `id, name, art, tag (rat|toad|crow|wisp|shell|boss), hp, power, speed, range, pattern (near|weak|boss)`. Trùm có thể có thêm `shell: true`.
 - `gear.json`: 12 món, 3 bộ, 3 bậc, 4 ô.
-- `stages.json` giữ cho bản web. Màn mới ở `campaign.json`: `id (1..60), chapter, name, goal (eliminate|hold), foes [{foe, cell}], tune_pm, tip`. Bước 2 cần đủ màn 1–20.
+- `stages.json` giữ cho bản web. Màn mới ở `campaign.json`: `id (1..60), chapter, name, goal (eliminate|hold), foes [{foe, cell}], tune_pm, tip`. Bước 2 gồm màn 1–20. Chương 3 (21–30) có thêm danh sách `hot_cells` (ô 0–29, không trùng) và `shell_plates` trên riêng trùm màn 30.
 - `economy.json`: mọi con số thu, chi, tăng độ khó.
 - `GameData.validate() -> Array[String]`: trả danh sách lỗi (thiếu khóa, mã lạ, ô trùng, số ngoài khoảng). Rỗng là đúng.
 
@@ -34,7 +34,7 @@ Số gốc: [GAME_DESIGN](../docs/GAME_DESIGN.md). Tệp này chốt chỗ mà t
 
 ## Trận • `battle/dog_battle.gd` (`class_name DogBattle extends RefCounted`), `battle/dog_unit.gd` (`DogUnit`)
 
-- `static func create(stage: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle`, `step()`, `run()`, `result()`. `RULES_VERSION := "dogs-1"`.
+- `static func create(stage: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle`, `step()`, `run()`, `result()`. `RULES_VERSION := "dogs-2-kiln"`.
 - Bàn 5×6, nhịp 300 ms, thanh 1000, tối đa 300 nhịp (90 giây), không thắng thì `lost` (lý do `timeout`). Giữ cọc: 90 giây, 20 giây cộng dồn, như bản web.
 - Trạng thái đọc được giống `BattleSim`: `units, events, tick, outcome, reason, hold_ms, stakes, stage`.
 - Mỗi sự kiện: `{tick, actor, kind, skill, target, effects: [{unit, kind, amount, from, to}]}`. `kind` của hiệu ứng: `damage, blocked, heal, shield, gauge, push, move, mark, focus, faint`. Không có câu chữ trong `battle/`.
@@ -86,3 +86,9 @@ Lần lùi thứ k lên một quái kể từ lượt gần nhất của nó ch�
 - Chạy đúng `DogBattle` và `Progression`, không chép luật. Song song nhiều tiến trình, mỗi lượt khoảng một phút.
 - Báo: tỉ lệ thắng từng cún ở đầu game và cuối game, đội mạnh và yếu, cách ráp tốt nhất từng cún, tỉ lệ lượt quái bị mất, nhịp ngày, chỗ kẹt.
 - Ngưỡng: từng cún 48–52% đầu game và 47–54% cuối game; không cún nào có mặt trong hơn 60% của 40 đội mạnh nhất; quái mất dưới 30% lượt; không ai kẹt cứng.
+
+## Chương 3 • Sân lò gốm
+
+Gạch nóng được đánh dấu trước trận. Kết lượt trên gạch nóng: mất 5% máu tối đa (tối thiểu 1), trừ khiên trước; cả cún và quái đều bị. Không quy công hạ gục cho con nào. Màn tiêu diệt dừng tính nhiệt sau đòn kết thúc; màn giữ cọc vẫn tính khi cuộc đấu còn diễn ra.
+
+Trùm Cua Gốm ở màn 30 có hai mảnh giáp: nhận 35% sát thương trước khi vỡ. Mỗi đòn chiêu gây sát thương làm rạn một mảnh; đòn phá mảnh cuối và các đòn sau gây đủ sát thương. Gặp nó ở màn 15 vẫn dùng luật vỏ cũ. Không đổi dữ liệu trận, thưởng hay định dạng lưu màn 1–20.

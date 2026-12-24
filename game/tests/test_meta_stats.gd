@@ -28,7 +28,7 @@ func _check(condition: bool, label: String) -> void:
 func _data() -> void:
 	var errors := GameData.validate()
 	_check(errors.is_empty(), "dữ liệu thật: %s" % [errors])
-	_check(GameData.dogs().size() == 12 and GameData.stage_count() == 20, "12 cún, 20 màn")
+	_check(GameData.dogs().size() == 12 and GameData.stage_count() >= 30, "12 cún, đủ các chương 1–3")
 	_check(GameData.gear().items.size() == 12, "12 món")
 	for n: int in range(1, 21):
 		var stage := GameData.stage(n)
@@ -124,7 +124,7 @@ func _costs() -> void:
 		GameData.stage(n).tune_pm = tunes[n]
 	var stage := Progression.stage_for_battle(10)
 	_check(stage.id == 10 and stage.goal == "eliminate" and stage.foes[0].tag == "boss" and stage.foes[0].cell == 7, "stage_for_battle")
-	_check(Progression.stage_for_battle(21) == {}, "không có màn 21")
+	_check(Progression.stage_for_battle(GameData.stage_count() + 1) == {}, "không có màn ngoài danh mục")
 
 
 func _bad_data() -> void:

@@ -225,6 +225,8 @@ func _refresh_setup() -> void:
 	if _selected >= 0:
 		_show_unit_card(_selected)
 		_text_label.text = "Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ."
+	elif stage.has("hot_cells"):
+		_text_label.text = "Giữ 2/3 cọc đủ 20 giây. Ô gạch cam đốt cả hai phe sau mỗi lượt." if stage.goal == "hold" else "Ô gạch cam: kết lượt trên đó mất 5% máu tối đa, trừ khiên trước."
 	elif stage.goal == "hold":
 		_text_label.text = "Giữ 2/3 cọc đủ 20 giây để thắng, tối đa 90 giây. Chạm cún hoặc quái để xem."
 	else:
@@ -236,7 +238,10 @@ func _show_unit_card(id: int) -> void:
 	var unit := sim.units[id]
 	var reach := "tầm %d" % unit.range
 	if unit.is_foe:
-		board.show_card("%s · %s" % [unit.name, reach], Texts.FOES.get(unit.roster_id, "Quái."), false)
+		var detail: String = Texts.FOES.get(unit.roster_id, "Quái.")
+		if unit.shell_plates > 0:
+			detail = "Giáp nung %d mảnh: mỗi chiêu gây sát thương phá một mảnh, vỡ hết mới đánh đủ lực." % unit.shell_plates
+		board.show_card("%s · %s" % [unit.name, reach], detail, false)
 	else:
 		var skill: Array = Texts.SKILLS.get(unit.skill, ["", ""])
 		board.show_card("%s · %s · %s" % [unit.name, Texts.ROLES.get(unit.role, ""), reach],

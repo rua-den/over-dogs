@@ -42,7 +42,7 @@ func run() -> void:
 			check(not dog.get_global_rect().intersects(home._bottom.get_global_rect()), "%s dog doesn't block controls" % dims)
 		for prop: Control in [home.bowl_button,home.chest_button,home.photo_button]:
 			check(home.get_global_rect().encloses(prop.get_global_rect()), "%s prop fits" % dims)
-		check(home.primary_button.text == "Chơi lại màn 20", "finished campaign still replays stage20")
+		check(home.primary_button.text == ("Đi tiếp: Màn 21" if GameData.stage_count() > 20 else "Chơi lại màn 20"), "save20 offers new stage if present, otherwise replay")
 		for screen: String in ["dogs","team"]:
 			main.go(screen)
 			await frames()
@@ -69,7 +69,17 @@ func run() -> void:
 				panel.dog_buttons[replace].pressed.emit()
 				check(panel.picked.has(replace) and not panel.primary_button.disabled, "dog selection remains correct")
 				# Do not permanently modify actual selected team for next width.
-		print("ROSTER ",dims,": yard/late replay, cards, identity")
+		print("ROSTER ",dims,": yard/post-stage20, cards, identity")
+	# At the actual deployed end, the CTA must still replay the last stage.
+	# Claim remaining test stages once; never equate stage20 to an expanded campaign end.
+	for n: int in range(21, GameData.stage_count() + 1):
+		check(main.player.claim_stage(n).ok, "finish fixture stage %d" % n)
+	for dims: Vector2i in [Vector2i(320,568),Vector2i(360,640),Vector2i(412,915),Vector2i(1100,700),Vector2i(640,360)]:
+		root.size = dims
+		await frames(5)
+		main.go("home")
+		await frames(8)
+		check(main.screen.primary_button.text == "Chơi lại màn %d" % GameData.stage_count(), "finished campaign replays deployed final stage")
 	for a: Node in root.find_children("*","AudioStreamPlayer",true,false):
 		a.stop()
 		a.stream = null

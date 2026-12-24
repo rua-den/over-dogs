@@ -28,5 +28,5 @@
     {"stage": 20, "dog": "dau"}
   ],
   "drop_tier_last_stage": [20, 40, 60],
-  "drops": ["tin-collar", "field-vest", "red-collar", "cloth-band", "guard-band", "leather-paws", "reed-collar", "blue-band", "soft-paws", "leather-vest", "red-collar", "cloth-band", "runner-paws", "rain-coat", "tin-collar", "field-vest", "soft-paws", "blue-band", "runner-paws", "leather-vest"]
+  "drops": ["tin-collar", "field-vest", "red-collar", "cloth-band", "guard-band", "leather-paws", "reed-collar", "blue-band", "soft-paws", "leather-vest", "red-collar", "cloth-band", "runner-paws", "rain-coat", "tin-collar", "field-vest", "soft-paws", "blue-band", "runner-paws", "leather-vest", "tin-collar", "field-vest", "red-collar", "cloth-band", "guard-band", "leather-paws", "reed-collar", "blue-band", "soft-paws", "leather-vest"]
 }

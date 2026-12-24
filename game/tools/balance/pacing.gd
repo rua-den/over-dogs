@@ -1,5 +1,5 @@
-## Người chơi mô phỏng dùng Player, Progression và DogBattle thật. Màn 1-20 đánh thật;
-## màn 21-60 qua khi sức mạnh đội đủ theo đường khớp (P cần = hệ số quái của màn x need_ratio).
+## Người chơi mô phỏng dùng Player, Progression và DogBattle thật. Màn đã ra đánh thật;
+## màn chưa có tới 60 tạm qua khi sức mạnh đội đủ theo đường khớp (P cần = hệ số quái của màn x need_ratio).
 extends RefCounted
 
 const Lib := preload("res://tools/balance/lib.gd")
@@ -119,7 +119,7 @@ static func simulate(spec: Dictionary) -> Dictionary:
 				tried.clear()
 			var won := false
 			var attempted := false
-			if n <= 20:
+			if not GameData.stage(n).foes.is_empty():
 				var choice := _choose(player, n, tried, rng)
 				if not choice.is_empty():
 					attempted = true

@@ -1,7 +1,8 @@
 {
   "chapters": [
     {"id": 1, "name": "Xóm nhỏ"},
-    {"id": 2, "name": "Bờ mương"}
+    {"id": 2, "name": "Bờ mương"},
+    {"id": 3, "name": "Sân lò gốm", "map_art": "res://assets/bg/san-lo-gom.webp"}
   ],
   "stages": [
     {"id": 1, "chapter": 1, "name": "Ngõ tre", "goal": "eliminate", "foes": [{"foe": "chuot", "cell": 11}, {"foe": "chuot", "cell": 13}, {"foe": "chuot", "cell": 6}, {"foe": "chuot", "cell": 8}], "tune_pm": 1200, "tip": "Cún đỡ đòn đứng trước, cún sủa xa đứng sau."},
@@ -23,6 +24,16 @@
     {"id": 17, "chapter": 2, "name": "Hai cọc bị chiếm", "goal": "hold", "foes": [{"foe": "coc", "cell": 10}, {"foe": "coc", "cell": 14}, {"foe": "qua-den", "cell": 1}, {"foe": "qua-den", "cell": 3}, {"foe": "chuot", "cell": 7}], "tune_pm": 1575, "tip": "Quái ngồi sẵn hai cọc bên. Xem cún nào chạy về cọc nào."},
     {"id": 18, "chapter": 2, "name": "Hai gốc đa", "goal": "eliminate", "foes": [{"foe": "ho-ve", "cell": 6}, {"foe": "ho-ve", "cell": 8}, {"foe": "chuot", "cell": 10}, {"foe": "chuot", "cell": 14}], "tune_pm": 1525, "tip": "Hai Hộ Vệ cùng quét ngang. Đứng túm là trúng cả đám."},
     {"id": 19, "chapter": 2, "name": "Cóc Tía ló đầu", "goal": "eliminate", "foes": [{"foe": "coc-tia", "cell": 7}, {"foe": "chuot", "cell": 11}, {"foe": "chuot", "cell": 13}, {"foe": "lua", "cell": 2}], "tune_pm": 1575, "tip": "Khi Cóc Tía lấy đà, cún đứng kề nhau sẽ trúng chung."},
-    {"id": 20, "chapter": 2, "name": "Đầm Cóc Tía", "goal": "eliminate", "foes": [{"foe": "coc-tia", "cell": 7}, {"foe": "coc", "cell": 11}, {"foe": "coc", "cell": 13}, {"foe": "lua", "cell": 0}, {"foe": "lua", "cell": 4}], "tune_pm": 1300, "tip": "Cóc Tía lấy đà rồi đánh lan. Đừng đứng sát nhau."}
+    {"id": 20, "chapter": 2, "name": "Đầm Cóc Tía", "goal": "eliminate", "foes": [{"foe": "coc-tia", "cell": 7}, {"foe": "coc", "cell": 11}, {"foe": "coc", "cell": 13}, {"foe": "lua", "cell": 0}, {"foe": "lua", "cell": 4}], "tune_pm": 1300, "tip": "Cóc Tía lấy đà rồi đánh lan. Đừng đứng sát nhau."},
+    {"id": 21, "chapter": 3, "name": "Cổng sân nung", "goal": "eliminate", "foes": [{"foe": "oc-buou", "cell": 11}, {"foe": "bo", "cell": 13}, {"foe": "chuot", "cell": 6}, {"foe": "qua", "cell": 2}], "hot_cells": [11, 16], "tune_pm": 1080, "tip": "Vệt gạch cam là ô nóng. Cả hai phe đều mất máu nếu kết lượt trên đó."},
+    {"id": 22, "chapter": 3, "name": "Dãy chum phơi", "goal": "eliminate", "foes": [{"foe": "oc-buou", "cell": 12}, {"foe": "oc-buou", "cell": 14}, {"foe": "chuot-lau", "cell": 10}, {"foe": "lua", "cell": 2}], "hot_cells": [7, 13, 18], "tune_pm": 1060, "tip": "Đổi cánh để cún không phải đứng lâu trên gạch nóng."},
+    {"id": 23, "chapter": 3, "name": "Bàn xoay đất", "goal": "eliminate", "foes": [{"foe": "bo", "cell": 10}, {"foe": "oc-buou", "cell": 11}, {"foe": "qua-den", "cell": 3}, {"foe": "lua", "cell": 4}, {"foe": "chuot", "cell": 13}], "hot_cells": [10, 15, 8], "tune_pm": 1050, "tip": "Cún đánh xa có thể đứng ngoài luồng hơi nóng."},
+    {"id": 24, "chapter": 3, "name": "Kho men lam", "goal": "hold", "foes": [{"foe": "oc-buou", "cell": 10}, {"foe": "oc-buou", "cell": 12}, {"foe": "chuot-lau", "cell": 14}, {"foe": "qua", "cell": 2}], "hot_cells": [7, 12, 16], "tune_pm": 1140, "tip": "Giữ hai cọc; không nhất thiết chọn cọc giữa đang nóng."},
+    {"id": 25, "chapter": 3, "name": "Ụ men vỡ", "goal": "eliminate", "foes": [{"foe": "oc-me", "cell": 12}, {"foe": "oc-buou", "cell": 11}, {"foe": "chuot", "cell": 13}, {"foe": "lua", "cell": 2}], "hot_cells": [6, 11, 16, 18], "tune_pm": 1200, "tip": "Ốc Mẹ có lớp vỏ dày. Chiêu gây sát thương xuyên vỏ ốc."},
+    {"id": 26, "chapter": 3, "name": "Lối hong bình", "goal": "eliminate", "foes": [{"foe": "oc-buou", "cell": 12}, {"foe": "qua", "cell": 3}, {"foe": "qua-den", "cell": 1}, {"foe": "coc", "cell": 10}, {"foe": "lua", "cell": 8}], "hot_cells": [11, 13, 18], "tune_pm": 1030, "tip": "Đổi vị trí cún đánh gần và xa khi băng qua lối hong."},
+    {"id": 27, "chapter": 3, "name": "Sân xếp ngói", "goal": "hold", "foes": [{"foe": "bo", "cell": 10}, {"foe": "oc-buou", "cell": 14}, {"foe": "lua", "cell": 2}, {"foe": "chuot-lau", "cell": 6}, {"foe": "qua", "cell": 4}], "hot_cells": [10, 14, 17], "tune_pm": 1110, "tip": "Hai cọc biên đang nóng. Giữ cọc giữa rồi chọn một cánh."},
+    {"id": 28, "chapter": 3, "name": "Lò hai cửa", "goal": "eliminate", "foes": [{"foe": "oc-buou", "cell": 11}, {"foe": "oc-buou", "cell": 13}, {"foe": "qua-den", "cell": 0}, {"foe": "lua", "cell": 4}, {"foe": "bo", "cell": 12}], "hot_cells": [7, 10, 14, 17], "tune_pm": 1030, "tip": "Đứng giữa hai cửa lò thì an toàn hơn dẫm lên vệt than."},
+    {"id": 29, "chapter": 3, "name": "Mẻ gốm cuối", "goal": "eliminate", "foes": [{"foe": "oc-me", "cell": 7}, {"foe": "oc-buou", "cell": 11}, {"foe": "chuot-lau", "cell": 14}, {"foe": "qua", "cell": 3}, {"foe": "lua", "cell": 1}], "hot_cells": [6, 8, 16, 18], "tune_pm": 1030, "tip": "Cho cún gây sát thương bằng chiêu đứng ở lối vào an toàn."},
+    {"id": 30, "chapter": 3, "name": "Lòng lò Cua Gốm", "goal": "eliminate", "foes": [{"foe": "cua-gom", "cell": 7, "shell_plates": 2}, {"foe": "oc-buou", "cell": 11}, {"foe": "oc-buou", "cell": 13}, {"foe": "lua", "cell": 2}], "hot_cells": [6, 8, 12, 17], "tune_pm": 1350, "tip": "Hai đòn chiêu trúng Cua Gốm làm vỡ hai mảng vỏ. Sau đó đòn thường đánh đủ lực."}
   ]
 }

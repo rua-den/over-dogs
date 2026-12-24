@@ -27,6 +27,8 @@ const FOES := {
 	"coc": "Trâu máu, phóng lưỡi gần.",
 	"lua": "Đứng xa, đốt con ít máu nhất.",
 	"ho-ve": "Trùm: lấy đà rồi quét ngang các con đứng sát.",
+	"oc-buou": "Ốc có vỏ: đòn thường bớt đau; chiêu gây sát thương đánh đủ.",
+	"oc-me": "Ốc Mẹ Men Rạn: lấy đà rồi quét. Chiêu đánh xuyên vỏ ốc.",
 	"cua-gom": "Có vỏ: đòn thường bớt đau, chiêu đánh đủ.",
 	"coc-tia": "Trùm: lấy đà rồi đánh lan. Đừng đứng sát.",
 }

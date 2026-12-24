@@ -9,7 +9,7 @@ static func first_fall(sim: DogBattle) -> Dictionary:
 	for event: Dictionary in sim.events:
 		for effect: Dictionary in event.effects:
 			if effect.kind == "faint" and not sim.units[int(effect.unit)].is_foe:
-				return {"victim": sim.units[int(effect.unit)], "killer": sim.units[int(event.actor)], "tick": event.tick}
+				return {"victim": sim.units[int(effect.unit)], "killer": sim.units[int(event.actor)], "source": effect.get("source", ""), "tick": event.tick}
 	return {}
 
 
@@ -21,7 +21,7 @@ static func top_foe(sim: DogBattle) -> Dictionary:
 			continue
 		var name := sim.units[int(event.actor)].name
 		for effect: Dictionary in event.effects:
-			if effect.kind == "damage" or effect.kind == "blocked":
+			if effect.get("source", "") != "kiln" and (effect.kind == "damage" or effect.kind == "blocked"):
 				totals[name] = int(totals.get(name, 0)) + int(effect.amount)
 	var best := {"name": "", "amount": 0}
 	for name: String in totals:
@@ -48,7 +48,7 @@ static func reason_text(sim: DogBattle, _start_cells: Array[int]) -> String:
 		lines.append("Hết giờ mà còn %d quái." % foes_left)
 	if not fall.is_empty():
 		lines.append("%s gục sớm nhất (giây %s) vì %s." % [fall.victim.name,
-				UiTheme.seconds(int(fall.tick) * DogBattle.TICK_MS), fall.killer.name])
+				UiTheme.seconds(int(fall.tick) * DogBattle.TICK_MS), "gạch nóng" if fall.source == "kiln" else fall.killer.name])
 	if top.amount > 0:
 		lines.append("Gây đau nhất: %s (%d)." % [top.name, top.amount])
 	return " ".join(lines)
