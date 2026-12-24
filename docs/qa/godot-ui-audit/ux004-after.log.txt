@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+YARD (320, 568) dogs=7 bottom shrink=38.0
+YARD (360, 640) dogs=7 bottom shrink=38.0
+YARD (412, 915) dogs=7 bottom shrink=38.0
+YARD (320, 568) dogs=12 bottom shrink=38.0
+YARD (360, 640) dogs=12 bottom shrink=38.0
+YARD (412, 915) dogs=12 bottom shrink=38.0
+PASS yard bounds: 480 checks; 0 failures

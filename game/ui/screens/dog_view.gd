@@ -27,9 +27,13 @@ static func make(art_id: String, side: float, worn: Dictionary = {}, face: Strin
 	return view
 
 
-static func has_gear_art(art_id: String) -> bool:
-	# Hỏi qua ResourceLoader để đúng cả trong bản đã đóng gói.
-	return ResourceLoader.exists("res://assets/gear/%s/red-collar.png" % art_id)
+static func gear_layer_path(art_id: String, item_id: String) -> String:
+	return "res://assets/gear/%s/%s.png" % [art_id, item_id]
+
+
+static func has_item_art(art_id: String, item_id: String) -> bool:
+	# Mỗi bản vẽ khớp riêng một cún/món; không dùng vòng đỏ làm đại diện.
+	return ResourceLoader.exists(gear_layer_path(art_id, item_id))
 
 
 func setup(art_id: String, worn: Dictionary = {}) -> void:
@@ -40,9 +44,9 @@ func setup(art_id: String, worn: Dictionary = {}) -> void:
 	for slot: String in SLOT_ORDER:
 		if not gear.has(slot):
 			continue
-		var path := "res://assets/gear/%s/%s.png" % [art, gear[slot].item]
-		if ResourceLoader.exists(path):
-			_layers.append(load(path))
+		var item: String = gear[slot].item
+		if has_item_art(art, item):
+			_layers.append(load(gear_layer_path(art, item)))
 	queue_redraw()
 
 

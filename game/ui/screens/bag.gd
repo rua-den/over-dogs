@@ -86,7 +86,7 @@ func _build_worn_preview() -> void:
 	if gear.has(slot):
 		var item: String = gear[slot].item
 		status = "Đang mặc: %s" % GameData.item(item).name
-		if not ResourceLoader.exists("res://assets/gear/%s/%s.png" % [art, item]):
+		if not DogView.has_item_art(art, item):
 			status += " · Chưa có hình cho cún này"
 	var caption := wrapped(status, 13, UiTheme.MUTED)
 	caption.name = "WornGearStatus"

@@ -50,6 +50,17 @@ func place(rect: Rect2, at: Vector2) -> void:
 	_target = position
 
 
+## Giữ vị trí và đích của cún nếu vẫn hợp lệ khi HUD đổi kích thước.
+func fit_area(rect: Rect2) -> void:
+	area = rect
+	_move_inside(position)
+	_target = _target.clamp(area.position, area.end - size)
+
+
+func _move_inside(at: Vector2) -> void:
+	position = at.clamp(area.position, area.end - size)
+
+
 func nudge(by: Vector2) -> void:
 	if area.size != Vector2.ZERO:
 		position = (position + by).clamp(area.position, area.end - size)
@@ -129,12 +140,14 @@ func react(others: Array) -> void:
 			view.running = true
 			var reach := maxf(70.0, centre.distance_to(position))
 			var from := (position - centre).angle()
+			var previous := position
 			for i: int in range(1, 13):
 				var at: Vector2 = centre + Vector2.from_angle(from + TAU * i / 12.0) * reach
 				at = at.clamp(area.position, area.end - size)
 				tween.tween_callback(run_toward.bind(at))
-				tween.tween_property(self, "position", at, 0.14)
-			tween.tween_property(self, "position", home, 0.2)
+				tween.tween_method(_move_inside, previous, at, 0.14)
+				previous = at
+			tween.tween_method(_move_inside, previous, home, 0.2)
 		"xu":
 			for face: String in ["left", "up", "right", "down", "left", "up", "right", "down"]:
 				tween.tween_callback(func() -> void:
@@ -154,11 +167,11 @@ func react(others: Array) -> void:
 			if dog_id == "vang" and not others.is_empty():
 				at = (friend + Vector2(36, 8)).clamp(area.position, area.end - size)
 			tween.tween_callback(run_toward.bind(at))
-			tween.tween_property(self, "position", at, 0.35)
+			tween.tween_method(_move_inside, home, at, 0.35)
 			tween.tween_callback(_stand)
 			tween.tween_interval(0.4)
 			tween.tween_callback(run_toward.bind(home))
-			tween.tween_property(self, "position", home, 0.45)
+			tween.tween_method(_move_inside, at, home, 0.45)
 		_:
 			# Sủa hoặc hú: nhún người; hú thì cả đàn nhảy theo.
 			for i: int in 2:

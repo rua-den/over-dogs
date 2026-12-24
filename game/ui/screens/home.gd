@@ -184,6 +184,12 @@ func _layout() -> void:
 
 ## Cún giữ khoảng cách và xếp trước sau theo bàn chân.
 func _process(_delta: float) -> void:
+	# Thông báo trong thanh dưới có thể đổi vùng trống mà màn không hề resize.
+	# Giữ đúng cún và đích đi hiện tại, chỉ kéo lại khi vùng sân thực sự đổi.
+	var current := yard_rect()
+	for dog: Button in dogs:
+		if dog.area != current:
+			dog.fit_area(current)
 	for i: int in dogs.size():
 		for j: int in range(i + 1, dogs.size()):
 			var a: Button = dogs[i]
