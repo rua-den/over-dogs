@@ -57,7 +57,7 @@ func build() -> void:
 	var tabs := row(body, 6)
 	for key: String in GameData.SLOTS:
 		var tab := button(OdLocale.text(SLOT_NAMES[key]), _show.bind(dog_id, key), 56, 52)
-		tab.add_theme_font_size_override("font_size", 14)
+		UiTheme.icon_only(tab, key, OdLocale.text(SLOT_NAMES[key]), 30)
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		UiTheme.set_gold(tab, key == slot)
 		tabs.add_child(tab)
@@ -65,6 +65,7 @@ func build() -> void:
 	_build_items()
 	_build_tracks()
 	var quick := primary(OdLocale.text("Mặc nhanh cho %s", player.dog_name(dog_id)), _best)
+	UiTheme.decorate(quick, "gear", 24)
 	quick.focus_mode = Control.FOCUS_ALL
 	var quick_ring := ring.duplicate() as StyleBoxFlat
 	quick_ring.border_color = UiTheme.GOLD_INK
@@ -83,9 +84,32 @@ func _build_tracks() -> void:
 		var level: int = player.state.slots[key]
 		var top: bool = level >= GameData.economy().growth.max_slot
 		var cost := Progression.slot_cost(level)
-		var node := button(OdLocale.text("%s cấp %d\n%s", [OdLocale.text(SLOT_NAMES[key]), level, OdLocale.text("Tối đa") if top else OdLocale.text("Nâng: %s đá", Player.group(cost))]),
-				_upgrade.bind(key))
-		node.add_theme_font_size_override("font_size", 13)
+		var heading := HBoxContainer.new()
+		heading.add_theme_constant_override("separation", 5)
+		heading.alignment = BoxContainer.ALIGNMENT_CENTER
+		var category := TextureRect.new()
+		category.texture = UiTheme.icon(key)
+		category.custom_minimum_size = Vector2(24, 24)
+		category.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		category.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		heading.add_child(category)
+		heading.add_child(UiTheme.label(OdLocale.text("Cấp %d", level), 14, UiTheme.INK, true))
+		var price := HBoxContainer.new()
+		price.add_theme_constant_override("separation", 4)
+		price.alignment = BoxContainer.ALIGNMENT_CENTER
+		if top:
+			price.add_child(UiTheme.label(OdLocale.text("Tối đa"), 13, UiTheme.MUTED))
+		else:
+			var currency := TextureRect.new()
+			currency.texture = UiTheme.icon("stone")
+			currency.custom_minimum_size = Vector2(20, 20)
+			currency.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			currency.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			price.add_child(currency)
+			price.add_child(UiTheme.label(Player.group(cost), 15, UiTheme.INK, true))
+		var node := tile(_upgrade.bind(key), Vector2(120, 60), [heading, price])
+		node.tooltip_text = OdLocale.text("%s cấp %d\n%s", [OdLocale.text(SLOT_NAMES[key]), level, OdLocale.text("Tối đa") if top else OdLocale.text("Nâng: %s đá", Player.group(cost))])
+		node.accessibility_name = node.tooltip_text
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		node.disabled = top or player.state.stone < cost
 		grid.add_child(node)
@@ -197,6 +221,7 @@ func _item_row(item: String, tier: int, count: int, wearing: bool) -> void:
 				about += OdLocale.text(" · bộ ") + OdLocale.text(entry.name)
 	words.add_child(wrapped(about, 13, UiTheme.MUTED))
 	var node := button(OdLocale.text("Cởi" if wearing else "Mặc"), _wear.bind("" if wearing else item, tier), 72, 52)
+	UiTheme.icon_only(node, "remove" if wearing else "plus", OdLocale.text("Cởi" if wearing else "Mặc"), 28)
 	line.add_child(node)
 	_compare(box, item, tier, wearing)
 	item_buttons["%s:%d%s" % [item, tier, ":worn" if wearing else ""]] = node

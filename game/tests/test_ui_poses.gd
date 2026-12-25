@@ -195,5 +195,5 @@ func _test_ending(stage: int, level: int, outcome: String) -> void:
 	_check(not "Thử" in panel.reason_label.text, "không khuyên khi chưa thử: " + panel.reason_label.text)
 	if outcome == "lost":
 		panel.show_hint("Đổi chỗ Vàng", "Đổi giúp")
-		_check(not panel.reason_label.visible and panel.hint_label.visible, "có gợi ý đã thử thì chỉ hiện nó")
+		_check(panel.reason_label.visible and panel.hint_label.visible, "có gợi ý và giữ lý do thua")
 	_close(battle)

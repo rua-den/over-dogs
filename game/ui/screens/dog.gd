@@ -63,7 +63,9 @@ func build() -> void:
 	if not app.unlocked("level") or dog.level >= GameData.economy().growth.max_level:
 		primary(OdLocale.text("Cấp tối đa" if app.unlocked("level") else "Về sân"), func() -> void: app.go("home"))
 	elif player.state.rice >= cost:
-		primary(OdLocale.text("Lên cấp · %s cơm", Player.group(cost)), _level_up.bind(0))
+		primary(OdLocale.text("Lên cấp") + " · " + Player.group(cost), _level_up.bind(0))
+		primary_button.tooltip_text = OdLocale.text("Lên cấp · %s cơm", Player.group(cost))
+		primary_button.accessibility_name = primary_button.tooltip_text
 	else:
 		primary(OdLocale.text("Thiếu %s cơm", Player.group(cost - player.state.rice)), func() -> void: pass).disabled = true
 
@@ -128,6 +130,7 @@ func _build_level(dog: Dictionary) -> void:
 	var reach := player.max_affordable_level(dog_id)
 	if reach > int(dog.level) + 1:
 		max_button = button(OdLocale.text("Nâng tối đa: lên cấp %d", reach), _level_up.bind(reach))
+		UiTheme.decorate(max_button, "upgrade", 24)
 
 
 ## SVG gốc theo lưới 24px, có nhãn chữ để không lệ thuộc màu/hình.
@@ -164,6 +167,7 @@ func _build_stars(dog: Dictionary) -> void:
 		star_button = button(OdLocale.text("Lên sao (+15%)"), func() -> void:
 			if app.done(player.star_up(dog_id), "equip"):
 				app.go("dog", {"dog": dog_id}))
+		UiTheme.decorate(star_button, "star", 22)
 		star_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		star_button.disabled = have < cost
 		line.add_child(star_button)
@@ -181,10 +185,14 @@ func _slot_column(head: Control, dog: Dictionary, keys: Array) -> void:
 	head.add_child(column)
 	for slot: String in keys:
 		var worn: Dictionary = dog.gear.get(slot, {})
-		var caption := UiTheme.label(OdLocale.text(SLOT_NAMES[slot]), 12, UiTheme.MUTED)
 		var node := tile(func() -> void: app.go("bag", {"dog": dog_id, "slot": slot}), Vector2(64, 66),
-				[gear_icon(worn.get("item", ""), 38), caption], not worn.is_empty())
-		node.accessibility_name = caption.text
+				[gear_icon(worn.get("item", ""), 38)] if not worn.is_empty() else [], not worn.is_empty())
+		var label := OdLocale.text(SLOT_NAMES[slot])
+		if worn.is_empty():
+			UiTheme.icon_only(node, slot, label, 30)
+		else:
+			node.accessibility_name = label + " · " + OdLocale.text(GameData.item(worn.item).name)
+			node.tooltip_text = node.accessibility_name
 		column.add_child(node)
 		slot_buttons[slot] = node
 

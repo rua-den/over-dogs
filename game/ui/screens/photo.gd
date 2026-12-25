@@ -38,10 +38,11 @@ func build() -> void:
 	pose_button = button("Đổi dáng", func() -> void:
 		pose = (pose + 1) % 3
 		_arrange())
+	UiTheme.icon_only(pose_button, "pose", "Đổi dáng")
 	body.add_child(pose_button)
 	path_label = wrapped("Ảnh được lưu trong máy, không gửi đi đâu.", 13, UiTheme.MUTED, false, true)
 	body.add_child(path_label)
-	primary("Chụp ảnh", _shoot)
+	UiTheme.decorate(primary("Chụp ảnh", _shoot), "camera", 28)
 
 
 func _arrange() -> void:

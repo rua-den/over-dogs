@@ -29,6 +29,7 @@ func setup(item_kind: String, text: String) -> void:
 
 func caption(text: String) -> void:
 	tooltip_text = text
+	accessibility_name = text
 	_label.visible = kind in ["quest", "clock"] or (kind == "bowl" and text.contains("×"))
 	_label.text = text
 	_label.reset_size()

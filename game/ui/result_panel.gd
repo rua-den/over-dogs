@@ -103,13 +103,13 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 		row.add_child(what)
 		column.add_child(row)
 		rows.append(what)
-	replay_button = UiTheme.button("Đánh lại", func() -> void: replay_pressed.emit(), Vector2(64, 50))
+	replay_button = UiTheme.button("Đánh lại", func() -> void: replay_pressed.emit(), Vector2(64, 52))
 	UiTheme.set_gold(replay_button, true)
-	formation_button = UiTheme.button("Đổi đội hình", func() -> void: formation_pressed.emit(), Vector2(64, 50))
-	list_button = UiTheme.button("Về", func() -> void: list_pressed.emit(), Vector2(64, 50))
+	formation_button = UiTheme.button("Đổi đội hình", func() -> void: formation_pressed.emit(), Vector2(64, 52))
+	list_button = UiTheme.button("Về", func() -> void: list_pressed.emit(), Vector2(64, 52))
 	UiTheme.decorate(replay_button, "sword", 20)
-	UiTheme.decorate(formation_button, "team", 20)
-	UiTheme.decorate(list_button, "back", 20)
+	UiTheme.icon_only(formation_button, "team", "Đổi đội hình")
+	UiTheme.icon_only(list_button, "back", "Về")
 	column.add_child(replay_button)
 	var pair := HBoxContainer.new()
 	pair.add_theme_constant_override("separation", 8)
@@ -121,13 +121,13 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 
 ## Dòng gợi ý và nút làm theo, nằm ngay trên "Đánh lại".
 func show_hint(text: String, action: String) -> void:
-	# Đã có lời khuyên được thử thì chỉ hiện nó.
-	reason_label.visible = false
+	# Giữ nguyên nguyên nhân thua bên cạnh lời khuyên đã thử.
+	reason_label.visible = true
 	hint_label = UiTheme.label(text + ".", 14, UiTheme.HP, true)
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_label.custom_minimum_size = Vector2(300, 0)
-	hint_button = UiTheme.button(action, func() -> void: hint_pressed.emit(), Vector2(64, 50))
+	hint_button = UiTheme.button(action, func() -> void: hint_pressed.emit(), Vector2(64, 52))
 	_column.add_child(hint_label)
 	_column.add_child(hint_button)
 	_column.move_child(hint_label, replay_button.get_index())

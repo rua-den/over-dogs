@@ -97,7 +97,8 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
 	add_child(head)
-	back_button = UiTheme.button("Lùi", func() -> void: go_back(), Vector2(62, 50))
+	back_button = UiTheme.button("Lùi", func() -> void: go_back(), Vector2(56, 52))
+	UiTheme.icon_only(back_button, "back", "Lùi")
 	head.add_child(back_button)
 	var title := UiTheme.label(stage_name, 18, UiTheme.INK, true)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -139,12 +140,12 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	add_child(_text_label)
 
 	_setup_bar = _bar()
-	team_button = UiTheme.button("Đội", choose_team.emit, Vector2(76, 54))
-	UiTheme.decorate(team_button, "team")
+	team_button = UiTheme.button("Đội", choose_team.emit, Vector2(54, 54))
+	UiTheme.icon_only(team_button, "team", "Đội")
 	team_button.visible = stage.get("mode", "") not in ["tower", "weekly"]
 	_setup_bar.add_child(team_button)
-	reset_button = UiTheme.button("Xếp lại", reset_formation, Vector2(76, 54))
-	reset_button.add_theme_font_size_override("font_size", 13)
+	reset_button = UiTheme.button("Xếp lại", reset_formation, Vector2(54, 54))
+	UiTheme.icon_only(reset_button, "reset", "Xếp lại")
 	_setup_bar.add_child(reset_button)
 	start_button = UiTheme.button("Bắt đầu", func() -> void: start(), Vector2(0, 54))
 	UiTheme.decorate(start_button, "sword")
@@ -158,6 +159,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 		speed_buttons[value] = node
 		_fight_bar.add_child(node)
 	pause_button = UiTheme.button("Tạm dừng", func() -> void: set_paused(not paused), Vector2(0, 54))
+	UiTheme.icon_only(pause_button, "pause", "Tạm dừng")
 	pause_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_fight_bar.add_child(pause_button)
 
@@ -416,7 +418,7 @@ func set_speed(value: int) -> void:
 
 func set_paused(value: bool) -> void:
 	paused = value
-	pause_button.text = "Tiếp tục" if paused else "Tạm dừng"
+	UiTheme.icon_only(pause_button, "play" if paused else "pause", "Tiếp tục" if paused else "Tạm dừng")
 
 
 func _process(delta: float) -> void:

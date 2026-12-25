@@ -45,6 +45,9 @@ func build() -> void:
 	shard_button = button(OdLocale.text("%d xu → 1 mảnh cún",Exchange.PRICE_SHARD), _exchange.bind("shard"))
 	stone_button = button(OdLocale.text("%d xu → %d đá rèn",[Exchange.PRICE_STONE,Exchange.STONE_GAIN]), _exchange.bind("stone"))
 	treat_button = button("1 bánh thưởng → 1 mảnh cún", _exchange.bind("treat"))
+	UiTheme.decorate(shard_button, "coin", 24)
+	UiTheme.decorate(stone_button, "stone", 24)
+	UiTheme.decorate(treat_button, "treat", 24)
 	for node: Button in [shard_button,treat_button,stone_button]:
 		node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body.add_child(node)
@@ -72,7 +75,8 @@ func _refresh() -> void:
 		_offers[kind]=offer
 		var node: Button = {"shard":shard_button,"stone":stone_button,"treat":treat_button}[kind]
 		node.disabled = not offer.ok or app.unsaved!=""
-		node.tooltip_text = OdLocale.text(Player.REASONS.get(offer.reason,"")) if not offer.ok else ""
+		node.accessibility_name = node.text
+		node.tooltip_text = OdLocale.text(Player.REASONS.get(offer.reason,"")) if not offer.ok else node.text
 
 
 func _exchange(kind: String) -> void:

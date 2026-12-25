@@ -63,8 +63,11 @@ func build() -> void:
 	var help := button("?", _guide.bind(0), 52, 52)
 	help.add_theme_font_size_override("font_size", 24)
 	help.tooltip_text = OdLocale.text("Hướng dẫn")
+	help.accessibility_name = help.tooltip_text
 	strip.add_child(help)
 	settings_button = GearButton.new()
+	settings_button.tooltip_text = OdLocale.text("Cài đặt")
+	settings_button.accessibility_name = settings_button.tooltip_text
 	settings_button.pressed.connect(func() -> void: app.go("settings"))
 	strip.add_child(settings_button)
 	var gap := Control.new()
@@ -81,6 +84,8 @@ func build() -> void:
 	for id: String in player.state.dogs:
 		var dog: Button = YardDog.new()
 		dog.setup(id, player.state.dogs[id].gear)
+		dog.accessibility_name = player.dog_name(id)
+		dog.tooltip_text = dog.accessibility_name
 		dog.pressed.connect(_poke.bind(dog))
 		dog.spoke.connect(_on_spoke)
 		_yard.add_child(dog)
@@ -133,8 +138,11 @@ func _guide(index: int) -> void:
 	if index > 0:
 		actions.append(["Lùi", _guide.bind(index - 1)])
 	actions.append(["Đóng", func() -> void: pass, index == steps.size() - 1])
-	app.popup("%d/%d · %s" % [index + 1, steps.size(), OdLocale.text(step[1])],
+	var dialog: Control = app.popup("%d/%d · %s" % [index + 1, steps.size(), OdLocale.text(step[1])],
 			[pic, wrapped(OdLocale.text(step[2]), 17, UiTheme.INK, false, true)], actions)
+	for node: Button in dialog.find_children("*", "Button", true, false):
+		if node.text == OdLocale.text("Lùi"):
+			UiTheme.icon_only(node, "back", "Lùi")
 
 
 func _update_clock() -> void:
@@ -150,6 +158,7 @@ func _update_clock() -> void:
 func _item(kind: String, text: String, action: Callable) -> Button:
 	var node: Button = YardItem.new()
 	node.setup(kind, text)
+	node.accessibility_name = text
 	node.pressed.connect(action)
 	add_child(node)
 	return node
@@ -176,9 +185,7 @@ func _build_bottom() -> void:
 
 	for pair: Array in [[dogs_button, "paw"], [bag_button, "bag"], [team_button, "team"], [map_button, "map"]]:
 		if pair[0] != null:
-			UiTheme.decorate(pair[0], pair[1], 22)
-			pair[0].vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-			pair[0].icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			UiTheme.icon_only(pair[0], pair[1], pair[0].text)
 	var next: int = app.max_open_stage()
 	var all_done: bool = player.state.claimed >= GameData.stage_count()
 	if player.frontier_story_pending():
