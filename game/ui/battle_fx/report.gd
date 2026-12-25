@@ -62,9 +62,9 @@ static func contribution(stat: Dictionary, set4: String) -> String:
 	if stat.healed > 0:
 		parts.append(OdLocale.text("hồi %d", stat.healed))
 	if stat.gauge_given > 0:
-		parts.append(OdLocale.text("cho thanh %d%%", stat.gauge_given / 10))
+		parts.append(OdLocale.text("cộng tổng %d%% thanh", stat.gauge_given / 10))
 	if stat.gauge_cut > 0:
-		parts.append(OdLocale.text("lùi quái %d%%", stat.gauge_cut / 10))
+		parts.append(OdLocale.text("lùi tổng %d%% thanh quái", stat.gauge_cut / 10))
 	match set4:
 		"canh":
 			parts.append(OdLocale.text("Canh Sân đỡ %d", stat.set_value))

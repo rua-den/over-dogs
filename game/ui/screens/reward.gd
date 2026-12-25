@@ -32,6 +32,8 @@ var results: Array = []
 var level_button: Button
 var home_button: Button
 var skip_button: Button
+var map_button: Button
+var _next_setup_stage := 0
 var arrivals: Array[String] = []
 var wear_buttons: Dictionary = {}
 
@@ -226,9 +228,20 @@ func _continue_from_reward(destination: String, parameters: Dictionary = {}) -> 
 	app.go(destination, parameters)
 
 
+func _next_setup() -> void:
+	# Re-check exact next and unlock at the moment the user taps, including save gate.
+	if app.unsaved != "" or _next_setup_stage != int(player.state.claimed) + 1 \
+			or _next_setup_stage > app.max_open_stage() or player.frontier_story_pending():
+		_continue_from_reward("map", {"stage": mini(int(player.state.claimed) + 1, GameData.stage_count())})
+		return
+	app.open_stage(_next_setup_stage)
+
+
 func _show_rewards() -> void:
 	_clear()
 	skip_button = null
+	map_button = null
+	_next_setup_stage = 0
 	_counts.clear()
 	_rows.clear()
 	wear_buttons.clear()
@@ -280,18 +293,29 @@ func _show_rewards() -> void:
 	var goal := player.next_goal()
 	body.add_child(wrapped(OdLocale.text("Kế tiếp: ") + YardDisplay.goal(player, goal) + ".", 14, UiTheme.MUTED, false, true))
 
-	home_button = button(OdLocale.text("Về sân"), _continue_from_reward.bind("home", {}), 88)
+	home_button = button(OdLocale.text("Về sân"), _continue_from_reward.bind("home", {}), 52)
 	UiTheme.icon_only(home_button, "home", "Về sân")
 	bar.add_child(home_button)
 	if app.unlocked("level") and goal.dog != "" and goal.missing == 0:
-		level_button = button(OdLocale.text("Lên cấp"), _continue_from_reward.bind("dog", {"dog": goal.dog}), 88)
-		UiTheme.decorate(level_button, "star", 24)
+		level_button = button(OdLocale.text("Lên cấp"), _continue_from_reward.bind("dog", {"dog": goal.dog}), 52)
+		UiTheme.icon_only(level_button, "upgrade", "Lên cấp", 24)
 		bar.add_child(level_button)
-	var next: int = mini(player.state.claimed + 1, GameData.stage_count())
+	var next: int = int(player.state.claimed) + 1
 	if replay_only:
 		primary(OdLocale.text("Bản đồ"), _continue_from_reward.bind("map", {"stage": _stage}))
+	elif not capped and _presented_epilogues.is_empty() and not player.frontier_story_pending() \
+			and next <= GameData.stage_count() and next <= app.max_open_stage():
+		# Direct next setup only after an ordinary first-clear receipt, never auto-start.
+		_next_setup_stage = next
+		map_button = button(OdLocale.text("Bản đồ"), _continue_from_reward.bind("map", {"stage": next}), 52)
+		UiTheme.icon_only(map_button, "map", "Bản đồ")
+		bar.add_child(map_button)
+		var forward := primary(OdLocale.text("Xếp cún · Màn %d", next), _next_setup)
+		forward.add_theme_font_size_override("font_size", 15)
+		forward.tooltip_text = forward.text + " · " + OdLocale.text(GameData.stage(next).name)
+		forward.accessibility_name = forward.tooltip_text
 	else:
-		primary(OdLocale.text("Đi tiếp"), _continue_from_reward.bind("map", {"stage": next}))
+		primary(OdLocale.text("Đi tiếp"), _continue_from_reward.bind("map", {"stage": mini(next, GameData.stage_count())}))
 	_animate(dancers)
 
 

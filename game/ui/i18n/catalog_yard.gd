@@ -1,6 +1,19 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"cộng tổng %d%% thanh": "total gauge given %d%%",
+	"lùi tổng %d%% thanh quái": "total enemy gauge cut %d%%",
+	"Tổng thanh lượt trong cả trận; có thể vượt 100%.": "Cumulative turn gauge over the match; can exceed 100%.",
+
+	"Đỡ đòn · Đứng trước bảo vệ bạn.": "Tank · Guard friends from the front.",
+	"Cắn · Áp sát quái cùng phía.": "Bite · Close in on foes on your side.",
+	"Sủa xa · Đứng sau tuyến trước.": "Ranged · Stay behind your frontline.",
+	"Lũ chuột kéo tới ngõ! Bốn cún hàng xóm được mượn tạm để giúp %s.": "Rats are coming! Four neighbor pups are temporarily loaned to help %s.",
+	"Mượn %d": "Loaned %d",
+	"Cún mượn tạm, chưa thuộc đàn.": "Temporary loan, not owned by your pack.",
+	"Thanh vàng (lượt) đầy → cún tự đánh.": "Yellow turn bar full → automatic attack.",
+	"Xếp cún · Màn %d": "Place pups · Stage %d",
+
 	"Học chơi · Màn 1": "Learn to play · Stage 1",
 	"Quà trận": "Battle loot",
 	"Đội tối đa cấp": "Pack at max level",

@@ -31,6 +31,9 @@ var cell_px: float = 64.0
 var direction: String = "down"
 var show_bars: bool = false
 var selected: bool = false
+## Presentation metadata from BattleScreen squad, never from the sim after rewards.
+var loaned := false
+const LOAN_BADGE: Texture2D = preload("res://ui/icons/loan.svg")
 
 # Trạng thái đang hiển thị; sau khi phát hết sự kiện phải bằng DogUnit.
 var shown_hp: int = 0
@@ -594,6 +597,11 @@ func _draw_sign(team: Color, alpha: float) -> void:
 	else:
 		draw_circle(at, r, Color(team, alpha))
 		draw_arc(at, r, 0, TAU, 20, dark, 1.5, true)
+		if loaned:
+			# Keep ally blue ring and add the same loan pictogram as the header.
+			var badge_size := maxf(13.0, s * 0.24)
+			draw_texture_rect(LOAN_BADGE, Rect2(at - Vector2.ONE * badge_size / 2.0,
+				Vector2.ONE * badge_size), false, Color(1, 1, 1, alpha))
 
 
 ## Trạng thái còn hiệu lực: bong bóng khiên, dấu chân (bị đánh dấu), hồng tâm (bị kéo chú ý).
