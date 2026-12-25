@@ -5,6 +5,10 @@ const PER_CHAPTER := 10
 const NODE := 58.0
 const BOSS := 96.0
 const STEP := 80.0
+# Room for a selected 10px halo and the lead dog above the highest boss.
+const TRAIL_TOP := 46.0
+const TRAIL_BOTTOM := 24.0
+const SELECT_PAD := 11.0
 const FoePreview := preload("res://ui/screens/foe_preview.gd")
 const FLAG_ICON: Texture2D = preload("res://ui/icons/flag.svg")
 const TEMP_MAP := preload("res://assets/bg/map-2.webp")
@@ -37,6 +41,7 @@ var _field: TextureRect
 var _info: VBoxContainer
 var _routes: Dictionary = {}
 var _chapters: Dictionary = {}
+var _reveal_ticket := 0
 
 
 func build() -> void:
@@ -108,10 +113,11 @@ func build() -> void:
 	trail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	trail_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	window.add_child(trail_scroll)
+	trail_scroll.resized.connect(_queue_selected_reveal)
 	trail_scroll.get_v_scroll_bar().value_changed.connect(_parallax)
 	window.resized.connect(_resize_field)
 	_trail = Control.new()
-	_trail.custom_minimum_size = Vector2(0, STEP + 64.0)
+	_trail.custom_minimum_size = Vector2(0, BOSS + TRAIL_TOP + TRAIL_BOTTOM)
 	_trail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_trail.mouse_filter = Control.MOUSE_FILTER_PASS
 	_trail.draw.connect(_draw_trail)
@@ -153,7 +159,8 @@ func _process(delta: float) -> void:
 	_last_draw = _elapsed
 	_air.queue_redraw()
 	if is_instance_valid(head_marker) and stage_buttons.has(player.state.claimed + 1):
-		head_marker.position.y = stage_buttons[player.state.claimed + 1].position.y - 37.0 + 3.0 * sin(_elapsed * 3.5)
+		var lead_node: Button = stage_buttons[player.state.claimed + 1]
+		head_marker.position.y = lead_node.position.y - _marker_lift(lead_node) + 3.0 * sin(_elapsed * 3.5)
 
 
 func _draw_air() -> void:
@@ -210,7 +217,7 @@ func _show_chapter() -> void:
 		node.queue_free()
 	stage_buttons.clear()
 	head_marker = null
-	_trail.custom_minimum_size.y = STEP * ids.size() + 64.0
+	_trail.custom_minimum_size.y = STEP * maxi(0, ids.size() - 1) + BOSS + TRAIL_TOP + TRAIL_BOTTOM
 	for n: int in ids:
 		stage_buttons[n] = _node(n)
 	if not lesson and app.max_open_stage() > player.state.claimed and stage_buttons.has(player.state.claimed + 1):
@@ -224,7 +231,7 @@ func _show_chapter() -> void:
 		_trail.add_child(head_marker)
 	_place()
 	_show_info()
-	_scroll_to_current.call_deferred()
+	_queue_selected_reveal()
 
 
 func _boss(n: int) -> bool:
@@ -246,6 +253,9 @@ func _node(n: int) -> Button:
 	else:
 		node = button(label, _pick.bind(n), side, side)
 	node.disabled = n > app.max_open_stage() or (lesson and n != 1)
+	var status := "Chưa mở khóa" if node.disabled else ("Đã vượt qua" if done else "Có thể chiến đấu")
+	node.accessibility_name = OdLocale.text("Màn %d · %s", [n, OdLocale.text(status)])
+	node.tooltip_text = node.accessibility_name
 	if not _boss(n):
 		node.add_theme_font_size_override("font_size", 17)
 		if node.disabled:
@@ -289,7 +299,7 @@ func _style(node: Button, n: int) -> void:
 ## Tâm của màn thứ index trong chương.
 func _spot(index: int) -> Vector2:
 	var span := _trail.size.x - BOSS - 16.0
-	return Vector2(8.0 + BOSS / 2.0 + span * SWAY[index % SWAY.size()], STEP * (stage_buttons.size() - 1 - index) + BOSS / 2.0 + 30.0)
+	return Vector2(8.0 + BOSS / 2.0 + span * SWAY[index % SWAY.size()], STEP * (stage_buttons.size() - 1 - index) + BOSS / 2.0 + TRAIL_TOP)
 
 
 func _place() -> void:
@@ -298,9 +308,12 @@ func _place() -> void:
 		var node: Button = stage_buttons[n]
 		node.position = _spot(index) - node.size / 2.0
 		index += 1
-	if head_marker != null:
+	if is_instance_valid(head_marker):
 		var node: Button = stage_buttons[player.state.claimed + 1]
-		head_marker.position = node.position + Vector2((node.size.x - head_marker.size.x) / 2.0, -34.0)
+		# A very short late-chapter trail can still fit the complete boss ring
+		# and marker. Slightly overlap the top edge, never the node's label.
+		head_marker.size = Vector2(34, 32) if _compact_boss_marker(node) else Vector2(44, 40)
+		head_marker.position = node.position + Vector2((node.size.x - head_marker.size.x) / 2.0, -_marker_lift(node))
 	_trail.queue_redraw()
 
 
@@ -348,20 +361,45 @@ func _draw_trail() -> void:
 		_trail.draw_arc(center, focus.size.x * 0.5 + 6, 0, TAU, 48, UiTheme.PRIMARY, 3.0, true)
 
 
-func _scroll_to_current() -> void:
-	# Có thể đã bấm Esc sau khi mở bản đồ, trước lần gọi deferred này.
+func _compact_boss_marker(node: Button) -> bool:
+	return node.size.y >= BOSS and trail_scroll.size.y > 0 and trail_scroll.size.y < 150.0
+
+
+func _marker_lift(node: Button) -> float:
+	return 20.0 if _compact_boss_marker(node) else 37.0
+
+
+## Selection or real viewport resize changes the geometry of the route card.
+## Wait until wrapping has settled before revealing it. A manual scroll never
+## queues this action, so dragging through future locked nodes remains free.
+func _queue_selected_reveal() -> void:
+	_reveal_ticket += 1
+	_scroll_to_current.call_deferred(_reveal_ticket)
+
+
+func _scroll_to_current(ticket: int) -> void:
 	if not is_inside_tree():
 		return
 	await get_tree().process_frame
-	if not is_inside_tree() or stage_buttons.is_empty():
+	if not is_inside_tree():
 		return
-	if chapter_scroll != null:
+	await get_tree().process_frame
+	if not is_inside_tree() or ticket != _reveal_ticket or not stage_buttons.has(selected):
+		return
+	if chapter_scroll != null and chapter_scroll.is_visible_in_tree():
 		for tab: Button in chapter_buttons:
 			if int(tab.get_meta("chapter_id")) == chapter:
 				chapter_scroll.ensure_control_visible(tab)
 				break
-	var target: Button = stage_buttons.get(selected, stage_buttons.values()[0])
-	trail_scroll.scroll_vertical = int(target.position.y + target.size.y / 2.0 - trail_scroll.size.y / 2.0)
+	_place()
+	var target: Button = stage_buttons[selected]
+	var top := target.position.y - SELECT_PAD
+	var bottom := target.position.y + target.size.y + SELECT_PAD
+	if is_instance_valid(head_marker) and selected == player.state.claimed + 1:
+		# Include the full bounced portrait, not only the circular button.
+		top = minf(top, target.position.y - _marker_lift(target) - 4.0)
+	var wanted := (top + bottom - trail_scroll.size.y) / 2.0
+	trail_scroll.scroll_vertical = maxi(0, roundi(wanted))
 
 
 func _pick(n: int) -> void:
@@ -375,6 +413,7 @@ func _pick(n: int) -> void:
 	picked.create_tween().tween_property(picked, "scale", Vector2.ONE, 0.25).from(Vector2.ONE * 0.87).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_trail.queue_redraw()
 	_show_info()
+	_queue_selected_reveal()
 
 
 ## World chapters can have long localized hints and milestone receipts.
