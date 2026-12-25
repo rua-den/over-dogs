@@ -43,6 +43,7 @@ var origin: Vector2
 var tokens: Array[UnitToken] = []
 var cell_buttons: Dictionary = {}
 var selected_id: int = -1
+var coach_cell: int = -1
 ## Con đang xem thẻ: tô các ô trong tầm của nó.
 var range_id: int = -1
 var fighting: bool = false
@@ -716,6 +717,11 @@ func _draw_terrain_marks() -> void:
 			_terrain_marks.draw_polyline(PackedVector2Array([head+Vector2(-r*.8*dir,-r*.65),head,head+Vector2(-r*.8*dir,r*.65)]),Color("#d8efff"),2.0,true)
 
 
+func refresh_coach() -> void:
+	if _overlay != null:
+		_overlay.queue_redraw()
+
+
 func _draw_overlay() -> void:
 	var grid := Vector2(COLS, ROWS) * cell_px
 	_overlay.draw_rect(Rect2(origin + Vector2(0, cell_px * 3), Vector2(grid.x, cell_px * 3)), Color(UiTheme.ALLY, 0.16))
@@ -781,6 +787,11 @@ func _draw_overlay() -> void:
 		_overlay.draw_rect(rect, Color(1.0, 0.9, 0.2), false, 2.0)
 	if range_id >= 0:
 		_draw_range(sim.units[range_id])
+	if not fighting and coach_cell >= PLAYER_FIRST_CELL:
+		var target := Rect2(cell_position(coach_cell), Vector2.ONE * cell_px).grow(-4)
+		_overlay.draw_rect(target, Color(UiTheme.GOLD, 0.26))
+		_overlay.draw_rect(target, Color("#231a0a"), false, 5.0)
+		_overlay.draw_rect(target, UiTheme.GOLD, false, 3.0)
 	if sim.stage.goal != "hold":
 		return
 	for i: int in sim.stakes.size():

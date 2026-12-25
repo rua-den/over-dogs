@@ -1,6 +1,12 @@
 extends RefCounted
 ## Exact VI source messages, reviewed EN display only; IDs and proper dog names remain unchanged.
 const EN := {
+	"1/3 · Chạm cún để xem kỹ năng.": "1/3 · Tap a pup to see its skill.",
+	"2/3 · Chạm ô khác để đổi chỗ.": "2/3 · Tap another tile to move.",
+	"2/3 · Chọn cún rồi chạm ô khác.": "2/3 · Select a pup, then another tile.",
+	"3/3 · Bấm Bắt đầu. Cún tự đánh!": "3/3 · Tap Start. Pups fight automatically!",
+	"Thắng rồi! Chạm mũi tên để nhận thưởng.": "You won! Tap the arrow to claim rewards.",
+	"Cùng học cách xếp đội!": "Let's learn to arrange the team!",
 	"%d lượt": "%d turns",
 	"Khiên %d": "Shield %d",
 	"Hồi %d": "Heal %d",

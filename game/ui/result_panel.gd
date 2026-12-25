@@ -132,3 +132,15 @@ func show_hint(text: String, action: String) -> void:
 	_column.add_child(hint_button)
 	_column.move_child(hint_label, replay_button.get_index())
 	_column.move_child(hint_button, replay_button.get_index())
+
+
+## One short next action, only after the guided first win.
+func show_first_win_coach() -> void:
+	var next := UiTheme.label(OdLocale.text("Thắng rồi! Chạm mũi tên để nhận thưởng."), 15, UiTheme.GOLD, true)
+	next.name = "FirstWinCoach"
+	next.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	next.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	next.custom_minimum_size = Vector2(300, 0)
+	_column.add_child(next)
+	_column.move_child(next, replay_button.get_index())
+	UiTheme.set_gold(list_button, true)

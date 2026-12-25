@@ -53,6 +53,8 @@ var speed_buttons: Dictionary = {}
 var confirm: Control
 
 var _selected: int = -1
+## Presentation-only first-fight coach; no save flags or mandatory gates.
+var coach_step: int = -1
 var _accumulator: float = 0.0
 ## Sự kiện đã tính nhưng chưa phát, và thời gian còn dừng cho chiêu đang xem.
 var _queue: Array[Dictionary] = []
@@ -233,6 +235,37 @@ func enter_setup() -> void:
 	_refresh_setup()
 
 
+## Called only by campaign stage 1 before its first clear.
+func enable_first_fight_coach() -> void:
+	coach_step = 0
+	_refresh_coach()
+
+
+func _refresh_coach() -> void:
+	if coach_step < 0:
+		return
+	board.coach_cell = -1
+	match coach_step:
+		0:
+			_text_label.text = OdLocale.text("1/3 · Chạm cún để xem kỹ năng.")
+			if not formation.is_empty():
+				board.coach_cell = formation[0]
+		1:
+			_text_label.text = OdLocale.text("2/3 · Chạm ô khác để đổi chỗ.")
+			if _selected < 0 and not formation.is_empty():
+				_text_label.text = OdLocale.text("2/3 · Chọn cún rồi chạm ô khác.")
+				board.coach_cell = formation[0]
+			elif _selected >= 0:
+				# Outline one free allied cell; any legal move or swap works.
+				for cell: int in range(15, 30):
+					if not formation.has(cell) and cell not in stage.get("blocked_cells", []):
+						board.coach_cell = cell
+						break
+		2:
+			_text_label.text = OdLocale.text("3/3 · Bấm Bắt đầu. Cún tự đánh!")
+	board.refresh_coach()
+
+
 func _refresh_setup() -> void:
 	BattleMusic.begin(self)
 	sim = DogBattle.create(stage, formation, squad, foe_pm)
@@ -297,6 +330,7 @@ func _refresh_setup() -> void:
 	# Luật của các mode riêng có trong dữ liệu, không đánh đổi hướng dẫn chiến dịch.
 	if _selected < 0 and stage.get("mode", "") in ["tower", "weekly"]:
 		_text_label.text = str(stage.get("tip", _text_label.text))
+	_refresh_coach()
 
 
 ## Thẻ nhỏ: vai, tập tính một dòng. Cún thì thẻ ở trên, quái thì thẻ ở dưới.
@@ -329,6 +363,7 @@ func tap_cell(cell: int) -> void:
 	if mode != Mode.SETUP:
 		return
 	var here := formation.find(cell)
+	var previous := formation.duplicate()
 	for unit: DogUnit in sim.units:
 		if unit.is_foe and unit.cell == cell:
 			_selected = -1
@@ -349,6 +384,11 @@ func tap_cell(cell: int) -> void:
 			formation[here] = from
 		_selected = -1
 		formation_changed.emit(formation)
+	if coach_step >= 0 and coach_step < 2:
+		if previous != formation:
+			coach_step = 2
+		elif _selected >= 0:
+			coach_step = 1
 	_refresh_setup()
 
 
@@ -369,6 +409,8 @@ func start() -> void:
 		_text_label.text = "Không bắt đầu được trận này."
 		return
 	mode = Mode.FIGHT
+	board.coach_cell = -1
+	board.refresh_coach()
 	_selected = -1
 	_accumulator = 0.0
 	_hold_left = 0.0
@@ -552,6 +594,9 @@ func _show_result() -> void:
 	mode = Mode.RESULT
 	result_panel = ResultPanel.new()
 	result_panel.build(sim, stage_name, squad, _start_cells)
+	if coach_step >= 0 and sim.outcome == "won":
+		result_panel.show_first_win_coach()
+		coach_step = -1
 	result_panel.replay_pressed.connect(start)
 	result_panel.formation_pressed.connect(enter_setup)
 	result_panel.list_pressed.connect(func() -> void: left.emit())
