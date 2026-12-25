@@ -44,6 +44,8 @@ var sim: DogBattle
 var sfx: Sfx
 var result_panel: ResultPanel
 var result_route := "campaign"
+## Label only from a saved actual first-clear receipt; zero authority to grant loot.
+var result_receipt_label := ""
 
 var board: Board
 var back_button: Button
@@ -76,6 +78,8 @@ var _start_cells: Array[int] = []
 var _start_squad: Array[Dictionary] = []
 var _end_left: float = 0.0
 var _count_label: Label
+var _loan_count: Label
+var _loan_row: HBoxContainer
 var _hold_box: VBoxContainer
 var _clock_label: Label
 var _ally_label: Label
@@ -115,7 +119,26 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	head.add_child(title)
 	_count_label = UiTheme.label("", 14, UiTheme.MUTED, true)
 	_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	head.add_child(_count_label)
+	var top_counts := VBoxContainer.new()
+	top_counts.alignment = BoxContainer.ALIGNMENT_CENTER
+	top_counts.add_theme_constant_override("separation", 0)
+	head.add_child(top_counts)
+	top_counts.add_child(_count_label)
+	_loan_row = HBoxContainer.new()
+	_loan_row.alignment = BoxContainer.ALIGNMENT_END
+	_loan_row.add_theme_constant_override("separation", 4)
+	top_counts.add_child(_loan_row)
+	var loan_icon := TextureRect.new()
+	loan_icon.texture = UiTheme.icon("loan")
+	loan_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	loan_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	loan_icon.custom_minimum_size = Vector2(16, 16)
+	loan_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_loan_row.add_child(loan_icon)
+	_loan_count = UiTheme.label("", 13, UiTheme.PRIMARY, true)
+	_loan_count.name = "LiveLoanCount"
+	_loan_row.add_child(_loan_count)
+	_loan_row.hide()
 
 	_hold_box = VBoxContainer.new()
 	_hold_box.visible = stage.goal == "hold" or _tower_deadline()
@@ -353,7 +376,7 @@ func _refresh_setup() -> void:
 	board.selected_id = _selected
 	board.range_id = _selected
 	board.card.visible = false
-	board.show_sim(sim, false)
+	board.show_sim(sim, false, squad)
 	_update_status()
 	if _selected >= 0:
 		_show_unit_card(_selected)
@@ -403,10 +426,11 @@ func _refresh_setup() -> void:
 	elif stage.goal == "hold":
 		_text_label.text = "Giữ 2/3 cọc đủ 20 giây để thắng, tối đa 90 giây. Chạm cún hoặc quái để xem."
 	else:
-		_text_label.text = OdLocale.text("Kéo để xếp đội · Chạm để xem chiêu")
-		var loans := squad.filter(func(u: Dictionary) -> bool: return u.get("loaned", false)).size()
-		if loans:
-			_text_label.text += "\n" + OdLocale.text("Thiếu %d cún · Mượn tự động", loans)
+		# A direct reward→setup route keeps the exact tactical clue formerly on Map.
+		var tip := String(stage.get("tip", ""))
+		if tip.is_empty() and stage.id is int and stage.get("mode", "") == "":
+			tip = String(GameData.stage(stage.id).get("tip", ""))
+		_text_label.text = OdLocale.text(tip) if not tip.is_empty() else OdLocale.text("Kéo để xếp đội · Chạm để xem chiêu")
 
 	# Luật của các mode riêng có trong dữ liệu, không đánh đổi hướng dẫn chiến dịch.
 	if _selected < 0 and stage.get("mode", "") in ["tower", "weekly"]:
@@ -492,6 +516,7 @@ func start() -> void:
 	if is_loading():
 		finish_loading()
 	_close_overlays()
+	result_receipt_label = ""
 	sim = DogBattle.create(stage, formation, squad, foe_pm)
 	if sim == null:
 		_text_label.text = "Không bắt đầu được trận này."
@@ -515,8 +540,8 @@ func start() -> void:
 	_fight_bar.visible = true
 	board.selected_id = -1
 	board.range_id = -1
-	board.show_sim(sim, true)
-	_text_label.text = "Cún tự đánh khi thanh vàng đầy."
+	board.show_sim(sim, true, _start_squad)
+	_text_label.text = OdLocale.text("Thanh vàng (lượt) đầy → cún tự đánh.")
 	_update_status()
 	_intro_left = INTRO_MS
 	fight_started.emit()
@@ -670,6 +695,15 @@ func _tower_deadline() -> bool:
 
 func _update_status() -> void:
 	_count_label.text = OdLocale.text("Cún %d · Quái %d", [_alive(false), _alive(true)])
+	# Token ownership is the actual starting squad, not the post-win revised roster.
+	var loans := 0
+	for token: Board.UnitToken in board.tokens:
+		if token.loaned and not token.unit.is_foe and token.unit.hp > 0:
+			loans += 1
+	_loan_row.visible = loans > 0
+	_loan_count.text = OdLocale.text("Mượn %d", loans)
+	_loan_row.tooltip_text = OdLocale.text("Cún mượn tạm, chưa thuộc đàn.")
+	_loan_row.accessibility_name = _loan_count.text + " · " + _loan_row.tooltip_text
 	if stage.goal == "hold":
 		_clock_label.text = OdLocale.text("Trận %s / 90 giây · giữ 2/3 cọc", UiTheme.seconds(sim.tick * DogBattle.TICK_MS))
 		_ally_label.text = OdLocale.text("● Đàn %s / 20s", UiTheme.seconds(sim.hold_ms[0]))
@@ -682,7 +716,7 @@ func _update_status() -> void:
 func _show_result() -> void:
 	mode = Mode.RESULT
 	result_panel = ResultPanel.new()
-	result_panel.build(sim, stage_name, _start_squad, _start_cells, result_route)
+	result_panel.build(sim, stage_name, _start_squad, _start_cells, result_route, result_receipt_label)
 	if _practice:
 		var note := OdLocale.text("Tập xong! Đội hình và tiến độ của bạn không thay đổi.")
 		if sim.outcome == "lost":

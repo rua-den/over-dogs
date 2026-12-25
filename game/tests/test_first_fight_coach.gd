@@ -107,12 +107,12 @@ func run() -> void:
 		if b.mode == Battle.Mode.RESULT:
 			var panel := b.result_panel
 			var reward_button := panel.list_button
-			var label := "View rewards" if lang == "en" else "Xem phần thưởng"
+			var label := OdLocale.text("Đón %s về đàn", GameData.dog("muc").name)
 			ck(reward_button.text == label and reward_button.accessibility_name == label and reward_button.tooltip_text == label and reward_button.icon == Battle.UiTheme.icon("chest"), lang + " localized truthful reward action")
 			ck(panel.home_button.has_theme_stylebox_override("normal") and not panel.stats_button.has_theme_stylebox_override("normal") and not panel.replay_button.is_visible_in_tree() and not panel.formation_button.is_visible_in_tree() and not panel.stats_scroll.visible, lang + " easy yard/stats first; replay only in stats")
 			var rect := get_root().get_visible_rect()
-			ck(not reward_button.is_visible_in_tree() and panel.receipt_note.visible, lang + " rewards noted without a third default action")
-			for btn: Button in [panel.home_button, panel.stats_button]:
+			ck(reward_button.is_visible_in_tree() and not panel.receipt_note.visible, lang + " saved first arrival offers direct receipt, Yard and Stats stay")
+			for btn: Button in [panel.home_button, panel.stats_button, reward_button]:
 				ck(rect.encloses(btn.get_global_rect()) and btn.size.x >= 52 and btn.size.y >= 52, lang + " result CTA inside viewport")
 			var credited: int = app.player.state.rice
 			await click(panel.stats_button.get_global_rect().get_center())

@@ -210,7 +210,7 @@ func _notification(what: int) -> void:
 
 
 ## Dựng quân mới cho một trận (hoặc bản xem trước khi xếp đội).
-func show_sim(source: DogBattle, in_fight: bool) -> void:
+func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = []) -> void:
 	_cancel_drag()
 	sim = source
 	fighting = in_fight
@@ -226,6 +226,7 @@ func show_sim(source: DogBattle, in_fight: bool) -> void:
 	for unit: DogUnit in sim.units:
 		var token := UnitToken.new()
 		token.setup(unit)
+		token.loaned = not unit.is_foe and unit.id < roster.size() and bool(roster[unit.id].get("loaned", false))
 		token.show_bars = in_fight
 		token.selected = unit.id == selected_id
 		token.size = Vector2.ZERO
