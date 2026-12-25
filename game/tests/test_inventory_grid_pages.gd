@@ -86,6 +86,10 @@ func run() -> void:
 			await frames()
 			var slots: Control = app.screen.find_child("ProfileLoadout", true, false)
 			check(slots.get_child_count() == 4 and slots.find_children("*","Button",true,false).is_empty(), "profile has four inspect-only tiles")
+			for tile: Control in slots.get_children():
+				var caption: Label = tile.get_node("SlotCaption")
+				var line_h := caption.get_theme_font("font").get_height(caption.get_theme_font_size("font_size"))
+				check(caption.size.y >= line_h and caption.get_visible_line_count() > 0, "visible legible slot caption " + tile.name)
 			check(slots.get_node("Slot_collar").accessibility_name.contains(OdLocale.text(GameData.item("red-collar").name)), "worn item name resolved")
 			check(slots.get_node("Slot_paws").accessibility_name.contains(OdLocale.text("Ô này đang trống.")), "empty slot status localized")
 			check(app.player.state == unchanged, "all browse interactions leave save untouched")
