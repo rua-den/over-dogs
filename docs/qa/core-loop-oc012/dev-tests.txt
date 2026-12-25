@@ -1,0 +1,80 @@
+
+--- oc012-tactical-native-final/native.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+OBS M8 player-led Milo -> Vàng, outcome=lost
+OBS M8 player-led Milo -> Vàng, outcome=lost
+PASS tactical learning 219/219
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+
+--- oc012-tactical-focused-last-retry/test_tactical_learning.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+OBS M8 player-led Milo -> Vàng, outcome=lost
+OBS M8 player-led Milo -> Vàng, outcome=lost
+PASS tactical learning 211/211
+
+--- oc012-tactical-focused-last-retry/test_ui_flow.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS test_ui_flow
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+
+--- oc012-tactical-focused-last-retry/test_ui_poses.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS test_ui_poses
+WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+
+--- oc012-tactical-focused-last-retry/test_ui_result_width.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS result layout: 408 checks; 0 failures
+
+--- oc012-tactical-dev-tests/test_battle_inspector_layout.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS 1098/1098 inspector layout checks
+
+--- oc012-tactical-dev-tests/test_battle_rules.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+ERROR: Đội hình không hợp lệ.
+PASS luật trận chung (1117 phép kiểm)
+
+--- oc012-tactical-dev-tests/test_engagement_route.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Không ghi được bản lưu: Skip
+PASS engagement route 222/222
+
+--- oc012-tactical-dev-tests/test_locale_yard_route.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS locale yard route: 549 checks
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+
+--- oc012-tactical-dev-tests/test_mobile_clarity.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+MOBILE CLARITY 636/636 pass
+
+--- oc012-tactical-dev-tests/test_sim_parity.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS 361 trận, 45761 nhịp khớp trạng thái (22 trận so từng sự kiện, 339 so hash) kết cục={ "won/elimination": 211, "lost/elimination": 49, "draw/duration-guard": 40, "won/hold-target": 42, "lost/hold-target": 8, "draw/hold-timeout": 5, "lost/hold-timeout": 5, "won/hold-timeout": 1 } sự kiện={ "move": 4511, "hit": 24244, "wait": 111, "mark": 732, "guard": 4996, "windup": 218, "splash": 206 }
+
+--- oc012-tactical-dev-tests/test_ui_flow.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS test_ui_flow
+
+--- oc012-tactical-dev-tests/test_ui_journey.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS test_ui_journey: 6301 kiểm tra
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+
+--- oc012-tactical-dev-tests/test_ui_poses.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS test_ui_poses
+WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+
+--- oc012-tactical-dev-tests/test_ui_result_width.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PASS result layout: 408 checks; 0 failures

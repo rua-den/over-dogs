@@ -16,6 +16,7 @@ var mvp_id := -1
 var title_label: Label
 var seconds_label: Label
 var reason_label: Label
+var learning_label: Label
 var rows: Array[Label] = []
 var replay_button: Button
 var formation_button: Button
@@ -46,7 +47,7 @@ func _badge(id: String, side: int) -> TextureRect:
 	return badge
 
 
-func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_cells: Array[int], route: String = "campaign", receipt_label: String = "") -> void:
+func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_cells: Array[int], route: String = "campaign", receipt_label: String = "", first_loss: bool = false) -> void:
 	shown = sim.result()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var shade := ColorRect.new()
@@ -69,7 +70,11 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	title_label = UiTheme.label(TITLES.get(shown.outcome, ""), 34, UiTheme.PRIMARY if shown.outcome == "won" else UiTheme.LOSS, true)
 	seconds_label = UiTheme.label(OdLocale.text("%s · %s giây", [stage_name,
 			UiTheme.seconds(int(shown.ticks) * DogBattle.TICK_MS)]), 14, UiTheme.MUTED)
-	reason_label = UiTheme.label(Report.reason_text(sim, start_cells), 14)
+	# When the first-loss lesson has a measured stage-relevant HP-only observation,
+	# keep time/first fall but avoid the old unqualified HP+shield total beside it.
+	var observation := Report.first_loss_insight(sim) if first_loss and route == "campaign" and shown.outcome == "lost" else ""
+	var include_top: bool = observation.is_empty() or not sim.stage.get("id") in [6,9,11]
+	reason_label = UiTheme.label(Report.reason_text(sim, start_cells, include_top), 14)
 	var heading := HBoxContainer.new()
 	heading.alignment = BoxContainer.ALIGNMENT_CENTER
 	heading.add_child(_badge("check" if shown.outcome == "won" else "paw", 32))
@@ -80,6 +85,14 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		line.custom_minimum_size = Vector2(300, 0)
 		column.add_child(line)
+	if not observation.is_empty():
+		learning_label = UiTheme.label(observation, 13, UiTheme.PRIMARY, true)
+		learning_label.name = "FirstLossObservation"
+		learning_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		learning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		learning_label.custom_minimum_size = Vector2(300, 0)
+		learning_label.accessibility_name = observation
+		column.add_child(learning_label)
 	mvp_id = Report.mvp(sim, shown.stats)
 	if mvp_id >= 0:
 		var winner := HBoxContainer.new()
@@ -201,6 +214,8 @@ func _toggle_stats() -> void:
 func set_stats_open(value: bool) -> void:
 	stats_scroll.visible = value
 	stats_actions.visible = value
+	if learning_label != null:
+		learning_label.visible = not value
 	if list_button != home_button:
 		list_button.visible = value or _direct_receipt
 		receipt_note.visible = not value and not _direct_receipt

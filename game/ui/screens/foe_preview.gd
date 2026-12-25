@@ -13,10 +13,10 @@ const BOUNDS := {
 	"kiln-crab": Rect2(17,19,93,98),
 }
 
-static func make(art: String) -> Control:
+static func make(art: String, side: int = 40) -> Control:
 	var plate := PanelContainer.new()
 	plate.name = "FoePreview"
-	plate.custom_minimum_size = Vector2(40,40)
+	plate.custom_minimum_size = Vector2(side,side)
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#c4b498")

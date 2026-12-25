@@ -14,6 +14,7 @@ const UiTheme := preload("res://ui/ui_theme.gd")
 const Board := preload("res://ui/board.gd")
 const ResultPanel := preload("res://ui/result_panel.gd")
 const Director := preload("res://ui/battle_fx/director.gd")
+const TacticalCue := preload("res://ui/battle_fx/tactical_cue.gd")
 const Sfx := preload("res://ui/battle_fx/sfx.gd")
 const Texts := preload("res://ui/battle_fx/texts.gd")
 const SpriteDb := preload("res://ui/sprite_db.gd")
@@ -46,6 +47,8 @@ var result_panel: ResultPanel
 var result_route := "campaign"
 ## Label only from a saved actual first-clear receipt; zero authority to grant loot.
 var result_receipt_label := ""
+## Only Main marks the actual first consecutive campaign loss, presentation only.
+var result_first_loss := false
 
 var board: Board
 var back_button: Button
@@ -85,6 +88,7 @@ var _clock_label: Label
 var _ally_label: Label
 var _foe_label: Label
 var _text_label: Label
+var _learning_row: HBoxContainer
 var _setup_bar: HBoxContainer
 var _fight_bar: HBoxContainer
 var _overlay_host: Control
@@ -171,6 +175,9 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	_text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_text_label)
+	_learning_row = HBoxContainer.new()
+	_learning_row.hide()
+	add_child(_learning_row)
 
 	_setup_bar = _bar()
 	team_button = UiTheme.button("Đội", choose_team.emit, Vector2(54, 54))
@@ -231,6 +238,8 @@ func finish_loading() -> void:
 	for token: Board.UnitToken in board.tokens:
 		token.art = SpriteDb.get_art(token.unit.art)
 		token.queue_redraw()
+	if mode == Mode.SETUP and _selected < 0 and not board.card.visible:
+		_sync_learning_cue()
 
 
 func _poll_loading() -> void:
@@ -449,6 +458,26 @@ func _refresh_setup() -> void:
 	if _selected < 0 and stage.get("mode", "") in ["tower", "weekly"]:
 		_text_label.text = str(stage.get("tip", _text_label.text))
 	_refresh_coach()
+	_sync_learning_cue()
+
+
+## Only a passive setup cue; no legal-cell/coach overlay is changed.
+func _sync_learning_cue() -> void:
+	if not is_instance_valid(_learning_row):
+		return
+	_learning_row.hide()
+	if mode != Mode.SETUP or _practice or coach_step >= 0 or _selected >= 0 or board.card.visible \
+			or not stage.get("id") is int or TacticalCue.describe(stage.id, stage).is_empty():
+		return
+	if stage.id == 8:
+		# Existing hold clock already shows the goal and target duration. Retain exact authored tip.
+		_text_label.text = OdLocale.text(GameData.stage(8).tip)
+	var at := _learning_row.get_index()
+	remove_child(_learning_row)
+	_learning_row.queue_free()
+	_learning_row = TacticalCue.make(stage.id, sim)
+	add_child(_learning_row)
+	move_child(_learning_row, at)
 
 
 ## Thẻ nhỏ: vai, tập tính một dòng. Cún thì thẻ ở trên, quái thì thẻ ở dưới.
@@ -488,6 +517,7 @@ func tap_cell(cell: int) -> void:
 			_refresh_setup()
 			board.range_id = unit.id
 			_show_unit_card(unit.id)
+			_learning_row.hide()
 			return
 	if cell < 15:
 		_selected = -1
@@ -530,6 +560,8 @@ func start() -> void:
 		finish_loading()
 	_close_overlays()
 	result_receipt_label = ""
+	result_first_loss = false
+	_learning_row.hide()
 	sim = DogBattle.create(stage, formation, squad, foe_pm)
 	if sim == null:
 		_text_label.text = "Không bắt đầu được trận này."
@@ -729,7 +761,7 @@ func _update_status() -> void:
 func _show_result() -> void:
 	mode = Mode.RESULT
 	result_panel = ResultPanel.new()
-	result_panel.build(sim, stage_name, _start_squad, _start_cells, result_route, result_receipt_label)
+	result_panel.build(sim, stage_name, _start_squad, _start_cells, result_route, result_receipt_label, result_first_loss)
 	if _practice:
 		var note := OdLocale.text("Tập xong! Đội hình và tiến độ của bạn không thay đổi.")
 		if sim.outcome == "lost":

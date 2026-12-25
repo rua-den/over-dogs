@@ -1,6 +1,19 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"Sủa xa khắc quạ/lửa ma": "Ranged counters crows/wisps",
+	"Cọc giữa: %s · %s": "Center stake: %s · %s",
+	"Cọc giữa · Đỡ đòn": "Center stake · Tank",
+	"Cọc giữa: chưa có cún nhận": "Center stake: no pup assigned",
+	"Cọc giữa (%d): %s": "Center stake (%d): %s",
+	"Sủa xa khắc quạ": "Ranged counters crows",
+	"Quét lan cún ở 4 ô kề mục tiêu": "Sweep hits pups on 4 tiles next to target",
+	"Cắn khắc cóc": "Bite counters toads",
+	"Khắc chế +%d%% trước các hệ số sát thương khác.": "Counter +%d%% before other damage modifiers.",
+	"Cọc cuối ghi nhận: đàn %d · tranh chấp %d.": "Last recorded stakes: pack %d · contested %d.",
+	"Quét giây %s trúng %d cún (máu/khiên).": "Sweep at %ss hit %d pups (HP/shields).",
+	"%s gây mất %d máu ở %d cún.": "%s dealt %d HP damage to %d pups.",
+
 	"cộng tổng %d%% thanh": "total gauge given %d%%",
 	"lùi tổng %d%% thanh quái": "total enemy gauge cut %d%%",
 	"Tổng thanh lượt trong cả trận; có thể vượt 100%.": "Cumulative turn gauge over the match; can exceed 100%.",
