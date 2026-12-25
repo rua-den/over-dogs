@@ -637,11 +637,11 @@ func _draw_bars() -> void:
 	var x := s * 0.08
 	var w := s * 0.84
 	var y := s - 14.0
-	# Actual source vector is sampled at the existing 14px combined HUD footprint.
+	# Rounded meter skin uses the same 14px combined HUD footprint.
 	draw_texture_rect(UiTheme.HUD_METER, Rect2(x - 1, y - 1, w + 2, 14), false, Color("#263840"))
 	# Distinct recessed HP/ATB tracks stay visible even at zero fill.
-	draw_rect(Rect2(x, y, w, 6), Color("#17252a"))
-	draw_rect(Rect2(x, y + 7, w, 5), Color("#17252a"))
+	draw_texture_rect(UiTheme.HUD_METER, Rect2(x, y, w, 6), false, Color("#17252a"))
+	draw_texture_rect(UiTheme.HUD_METER, Rect2(x, y + 7, w, 5), false, Color("#17252a"))
 	var ratio := clampf(_bar_hp / unit.max_hp, 0.0, 1.0)
 	var hp_color := UiTheme.HP_LOW if ratio <= 0.3 else (UiTheme.FOE if unit.is_foe else UiTheme.HP)
 	if ratio > 0.0:

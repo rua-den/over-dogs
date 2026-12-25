@@ -41,7 +41,7 @@ static func box(color: Color, border: Color = Color.TRANSPARENT, width: int = 0)
 	style.bg_color = color
 	style.border_color = border
 	style.set_border_width_all(width)
-	style.set_corner_radius_all(11)
+	style.set_corner_radius_all(14)
 	style.set_content_margin_all(6)
 	return style
 
@@ -64,16 +64,16 @@ const HUD_SKINS := {
 	"paper_active": preload("res://assets/hud/kenney-ui-pack/skin_paper_active.svg"),
 	"header": preload("res://assets/hud/kenney-ui-pack/skin_header.svg"),
 }
-const HUD_METER: Texture2D = preload("res://assets/hud/kenney-ui-pack/meter.svg")
+const HUD_METER: Texture2D = preload("res://assets/hud/kenney-ui-pack/meter_soft.svg")
 
-## The underlying Kenney vector paths retain their authored corner radius, bevel
-## and recessed panel lines; palette-only derivatives create readable states.
+## OC009 rounded frame adaptation of the original Kenney UI set. An 18px
+## nine-slice protects the 14–16px radius and keeps content padding unchanged.
 static func hud_skin(key: String, margin: float = 6.0) -> StyleBoxTexture:
 	var style := StyleBoxTexture.new()
 	style.texture = HUD_SKINS[key]
-	style.set_texture_margin_all(8.0)
-	if key in ["normal", "hover", "disabled", "selected_tile", "primary", "primary_hover"]:
-		style.set_texture_margin(SIDE_BOTTOM, 12.0)
+	style.set_texture_margin_all(18.0)
+	# Keep the soft corner geometry intact rather than stretching across it.
+	# Content margins stay independent of the 18px visual slice.
 	style.set_content_margin_all(margin)
 	return style
 
