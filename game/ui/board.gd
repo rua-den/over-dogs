@@ -28,6 +28,9 @@ const PLAYER_FIRST_CELL := 15
 const STAKE_NAMES: Array[String] = ["Trái", "Giữa", "Phải"]
 ## Trần số hiệu ứng cùng lúc; đầy thì bỏ cái cũ nhất.
 const MAX_EFFECTS := 48
+## At most three optional contact sprites, including delayed receipts. No extra effect nodes.
+const MAX_CONTACT_ART := 3
+var reduce_contact_motion := false
 ## Dải trên bàn dành cho tên chiêu, để tên luôn ở một chỗ mà không che đòn.
 const BANNER_STRIP := 40.0
 ## Các hiệu ứng là chữ: mỗi cái giữ một ô riêng, không đè lên nhau.
@@ -64,6 +67,8 @@ var _card_at_top := true
 
 
 func _init() -> void:
+	if OS.has_feature("web"):
+		reduce_contact_motion = JavaScriptBridge.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches") == true
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	clip_contents = true
 	_overlay = Control.new()
@@ -270,6 +275,12 @@ func spawn(kind: String, from: Vector2, to: Vector2, duration: float, delay: flo
 	node.duration = duration
 	node.delay = delay
 	node.text = text
+	if kind == "num_damage" and text.to_int() > 0 and not reduce_contact_motion:
+		var reserved := 0
+		for other: Effect in _fx_layer.get_children():
+			if other.contact_art and not other.is_queued_for_deletion() and other.age < other.delay + Effect.CONTACT_END_MS:
+				reserved += 1
+		node.contact_art = reserved < MAX_CONTACT_ART
 	node.visible = delay <= 0.0
 	if kind in LABELS:
 		node.rect = _place_label(kind, to, text)

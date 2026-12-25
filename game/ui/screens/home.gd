@@ -28,6 +28,7 @@ var tower_button: Button
 var bowl_button: Button
 
 var _yard: Control
+var _tasks: HBoxContainer
 var _bottom: VBoxContainer
 var _speaker: Button
 
@@ -62,15 +63,18 @@ func build() -> void:
 	pack.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	words.add_child(pack)
 	build_resource_strip(words)
-	lesson_button = button("Học chơi", func() -> void: app.open_lesson_map(player.state.claimed > 0), 72, 52)
-	lesson_button.add_theme_font_size_override("font_size", 14)
-	lesson_button.accessibility_name = OdLocale.text("Học chơi")
-	strip.add_child(lesson_button)
+	# On a fresh save the gold button already opens the first real lesson.
+	# Returning packs get a separate one-tap practice replay.
+	if player.state.claimed > 0:
+		lesson_button = button("", func() -> void: app.open_lesson_map(true), 52, 52)
+		UiTheme.icon_only(lesson_button, "guide", "Học chơi", 28)
+		strip.add_child(lesson_button)
 	settings_button = GearButton.new()
 	settings_button.tooltip_text = OdLocale.text("Cài đặt")
 	settings_button.accessibility_name = settings_button.tooltip_text
 	settings_button.pressed.connect(func() -> void: app.go("settings"))
 	strip.add_child(settings_button)
+	_build_tasks(column)
 	var gap := Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -169,23 +173,42 @@ func _item(kind: String, text: String, action: Callable) -> Button:
 	return node
 
 
-func _build_bottom() -> void:
-	if app.has_pending_rewards() and not app.practice_lesson:
-		reward_button = button(OdLocale.text("Xem phần thưởng"), app.show_pending_rewards, 64, 52)
-		reward_button.accessibility_name = reward_button.text
-		reward_button.tooltip_text = reward_button.text
-		UiTheme.decorate(reward_button, "chest")
-		_bottom.add_child(reward_button)
-	var goal := player.next_goal()
-	var text: String = YardDisplay.goal(player, goal)
-	text = text.left(1).to_upper() + text.substr(1)
-	if app.unlocked("level"):
-		goal_button = button(text, _go_goal, 52, 52)
-		UiTheme.decorate(goal_button, "flag", 20)
-		goal_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+## Context stays by the purse; keep the bottom dock for travel and navigation.
+func _build_tasks(column: VBoxContainer) -> void:
+	var has_goal: bool = app.unlocked("level")
+	var has_reward: bool = app.has_pending_rewards() and not app.practice_lesson
+	if not (has_goal or has_reward):
+		return
+	_tasks = row(column, 6)
+	_tasks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if has_goal:
+		var goal: Dictionary = player.next_goal()
+		var caption: String = OdLocale.text("Đội tối đa cấp")
+		var badge := "check"
+		if goal.kind != "done":
+			caption = "%s → %s" % [player.dog_name(goal.dog), OdLocale.text("Cấp %d", goal.level)]
+			badge = "upgrade" if goal.missing == 0 else "rice"
+			if goal.missing > 0:
+				caption += "\n" + OdLocale.text("Thiếu %s cơm", Player.group(goal.missing))
+		goal_button = button(caption, _go_goal, 52, 52)
+		goal_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		goal_button.add_theme_font_size_override("font_size", 14)
-		_bottom.add_child(goal_button)
+		goal_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		goal_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		goal_button.accessibility_name = YardDisplay.goal(player, goal)
+		goal_button.tooltip_text = goal_button.accessibility_name
+		UiTheme.decorate(goal_button, badge, 23)
+		_tasks.add_child(goal_button)
+	if has_reward:
+		reward_button = button(OdLocale.text("Quà trận"), app.show_pending_rewards, 82, 52)
+		reward_button.add_theme_font_size_override("font_size", 14)
+		reward_button.accessibility_name = OdLocale.text("Xem phần thưởng")
+		reward_button.tooltip_text = reward_button.accessibility_name
+		UiTheme.decorate(reward_button, "chest", 20)
+		_tasks.add_child(reward_button)
 
+
+func _build_bottom() -> void:
 	var nav := row(_bottom, 6)
 	nav.alignment = BoxContainer.ALIGNMENT_CENTER
 	if app.unlocked("level"):
@@ -220,13 +243,11 @@ func _build_bottom() -> void:
 	var all_done: bool = player.state.claimed >= GameData.stage_count()
 	if player.frontier_story_pending():
 		primary_button = button(OdLocale.text("Đọc đoạn kết"), func() -> void: app.go("reward", {"epilogue_only": true}))
+	elif player.state.claimed == 0:
+		primary_button = button(OdLocale.text("Học chơi · Màn 1"), func() -> void: app.open_lesson_map(false))
 	else:
 		primary_button = button(OdLocale.text("Chơi lại màn %d" if all_done or next <= player.state.claimed else "Đi tiếp: Màn %d", next),
-				func() -> void:
-					if player.state.claimed == 0:
-						app.open_lesson_map(false)
-					else:
-						app.open_stage(next))
+				func() -> void: app.open_stage(next))
 	UiTheme.decorate(primary_button, "sword")
 	UiTheme.set_gold(primary_button, true)
 	primary_button.add_theme_font_size_override("font_size", 19)
@@ -279,10 +300,13 @@ func _layout() -> void:
 	if not is_inside_tree():
 		return
 	await get_tree().process_frame
+	var above_items := 74.0
+	if _tasks != null:
+		above_items = maxf(above_items, _tasks.global_position.y - global_position.y + _tasks.size.y + 4.0)
 	for pair: Array in [[bowl_button, BOWL], [chest_button, CHEST], [photo_button, CAMERA]]:
 		if pair[0] != null:
 			var at := _on_picture(pair[1]) - Vector2(YardItem.SIDE.x / 2.0, 30.0)
-			pair[0].position = at.clamp(Vector2(8, 74), size - YardItem.SIDE - Vector2(8, 0))
+			pair[0].position = at.clamp(Vector2(8, above_items), size - YardItem.SIDE - Vector2(8, 0))
 	var rect := yard_rect()
 	var spots: Array[Vector2] = [Vector2(0.5, 0.55), Vector2(0.08, 0.15), Vector2(0.85, 0.2), Vector2(0.1, 0.9),
 		Vector2(0.9, 0.85), Vector2(0.45, 0.02), Vector2(0.62, 1.0), Vector2(0.27, 0.45), Vector2(1.0, 0.55),

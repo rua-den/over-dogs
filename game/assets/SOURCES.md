@@ -101,3 +101,9 @@ Z-S 76 Vườn bào tử (pilot nội bộ): `bg/san-lo-gom.webp` tạm cho map/
 
 - Bát cơm từ `prototypes/p0a5-04/art/rice-bowl-v001.svg`. Các nét chân, bản đồ, đồng hồ, cờ, túi, dấu chọn và cài đặt từ `art/source/ui/v001/svg`, đổi màu cho nền xanh. Các biểu tượng chỉ số và trạng thái còn lại dùng hình học SVG trong `ui/icons`.
 - `audio/bark.ogg` là tiếng cún tạo bằng Sound cho OverDogs, cắt khoảng lặng, xuất mono 32 kHz. Dùng cho kỹ năng sủa, lùa đàn và che bạn. Không kèm dữ liệu tiếp tục tạo âm thanh.
+
+## VFX tiếp xúc OC005 · od-vfx-void-contact v001
+
+Credit: **rua-den / VOID REBIRTH**, bộ găng W2 (R01). [Atlas nguồn](https://github.com/rua-den/void-rebirth/blob/c6885eee2aead63ef62a58c78d97203f46551fb6/assets/vfx/w2_active/gloves.png) được chép nguyên byte thành `game/assets/vfx/void_gloves_contact.png`; SHA-256 `8b60c66b3335d94752d9eac55bcde28c3c9e7512c8407e93fa55a672bb2a619d`. [Provenance từng khung](https://github.com/rua-den/void-rebirth/blob/c6885eee2aead63ef62a58c78d97203f46551fb6/docs/visual/art_candidates/vfx_gloves_active/r01/PROVENANCE.md): 3 keyframe ImageGen độc lập, không pixel bên thứ ba, không kết luận cấp phép thương mại. [Đăng ký nguồn](https://github.com/rua-den/void-rebirth/blob/c6885eee2aead63ef62a58c78d97203f46551fb6/game/presentation/fx/active_skill_art.gd): 3 ô 128×128 ngang, pivot giữa, 40/80/80 ms. Không lấy audio, shader, mã chiến đấu hoặc art khác.
+
+Chỉ mất HP thật mới có cụm sáng, neo ở sườn mục tiêu và giữ khoảng cách với dải HP/ATB 15 px. Không thêm node: dùng chung node số mất máu, 1 lệnh vẽ texture, giới hạn 3 cụm kể cả chờ tới nhịp chạm. Web bật giảm chuyển động không hiện cụm này; số HP vẫn đủ. Lượt chạy/tiếp đất không bị mất máu chỉ có dấu chân/vòng bụi. Hồi dùng tim và dấu cộng, khiên dùng huy hiệu và hai cung, thanh lượt dùng góc nhọn lên/xuống: đều hình học OverDogs đã có, tinh gọn để không nhầm với mất máu. Không đổi giờ chạm, luật hay SFX.

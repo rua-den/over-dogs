@@ -1,6 +1,7 @@
 extends "res://ui/screens/screen.gd"
 ## Trang một cún: hình, chỉ số, kỹ năng và tăng trưởng. Kho đồ độc lập.
 
+const SkillArt := preload("res://ui/screens/dog_skill_art.gd")
 const BagScreen = preload("res://ui/screens/bag.gd")
 
 var dog_id: String = ""
@@ -34,9 +35,9 @@ func build() -> void:
 	var status_row := row(body, 4)
 	status_row.add_child(wrapped(OdLocale.text("%s · tầm %d", [OdLocale.text(Texts.ROLES[data.role]), data.range]), 14, UiTheme.GOLD, true))
 
+	_build_skill(data, dog)
 	_equipped_strip(dog.gear)
 	_build_level(dog)
-	_build_skill(data, dog)
 	if max_button != null:
 		body.add_child(max_button)
 	if app.unlocked("stars"):
@@ -103,33 +104,106 @@ func _equipped_strip(gear: Dictionary) -> void:
 
 
 func _build_skill(data: Dictionary, dog: Dictionary) -> void:
-	var skill: Array = Texts.SKILLS[data.skill.kind]
+	var kind := String(data.skill.kind)
+	var skill: Array = Texts.SKILLS[kind]
+	var title := OdLocale.text(skill[0])
 	var box := card(body, UiTheme.GOLD)
-	var details := button(OdLocale.text(skill[0]) + "   ›", _skill_steps.bind(data, dog), 56, 56)
+	var details := button(title + "   ›", _skill_steps.bind(data, dog), 56, 56)
 	details.name = "SkillDetails"
-	UiTheme.decorate(details, {"do":"shield", "can":"sword", "sua":"bolt", "ho":"heart"}[data.role], 28)
+	details.focus_mode = Control.FOCUS_ALL
+	details.set_meta("skill_focus_accept", true)
+	details.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
+	details.icon = SkillArt.BY_KIND[kind]
+	details.expand_icon = true
+	details.add_theme_constant_override("icon_max_width", 40)
+	details.accessibility_name = OdLocale.text("Xem mốc kỹ năng: %s", title)
+	details.tooltip_text = details.accessibility_name
 	box.add_child(details)
+	box.add_child(wrapped(OdLocale.text(skill[1]), 15, UiTheme.INK))
 	var now := Progression.build_unit(dog_id, dog, player.state.slots, player.state.team)
-	var preview := wrapped(DogBattle.skill_preview(now), 14, UiTheme.GOLD, true, true)
+	var preview := wrapped(DogBattle.skill_preview(now), 14, UiTheme.GOLD, true)
 	preview.name = "SkillPreview"
 	box.add_child(preview)
-	box.add_child(wrapped(OdLocale.text(skill[1]), 14, UiTheme.MUTED))
 
 
 func _skill_steps(data: Dictionary, dog: Dictionary) -> void:
 	var skill: Array = Texts.SKILLS[data.skill.kind]
-	var content: Array = [wrapped(OdLocale.text(skill[1]), 15, UiTheme.INK, false, true)]
+	var description := wrapped(OdLocale.text(skill[1]), 16, UiTheme.INK)
+	description.name = "SkillExplanation"
+	var hero := HBoxContainer.new()
+	hero.add_theme_constant_override("separation", 10)
+	var badge := TextureRect.new()
+	badge.name = "InspectedSkillIcon"
+	badge.texture = SkillArt.BY_KIND[data.skill.kind]
+	badge.custom_minimum_size = Vector2(52, 52)
+	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hero.add_child(badge)
+	hero.add_child(description)
 	var levels := [1]
 	levels.append_array(GameData.economy().skill_tier_levels)
-	for level: int in levels:
-		var trial := dog.duplicate()
-		trial.level = level
-		var unit := Progression.build_unit(dog_id, trial, player.state.slots, player.state.team)
+	var rail := HBoxContainer.new()
+	rail.name = "SkillMilestones"
+	rail.add_theme_constant_override("separation", 6)
+	var selected_title := wrapped("", 16, UiTheme.GOLD, true)
+	selected_title.name = "TierStatus"
+	var stats := wrapped("", 16, UiTheme.INK, true)
+	stats.name = "TierEffect"
+	var group := ButtonGroup.new()
+	var active_index := 0
+	for i: int in levels.size():
+		var level: int = levels[i]
 		var reached: bool = dog.level >= level
-		var title := "%s  %s  ·  ×%.2f" % ["✓" if reached else "○", OdLocale.text("Cấp %d", level), unit.skill_pm / 1000.0]
-		content.append(wrapped(title, 15, UiTheme.GOLD if reached else UiTheme.MUTED, true, true))
-		content.append(wrapped(DogBattle.skill_preview(unit), 14, UiTheme.INK, false, true))
-	app.popup(OdLocale.text(skill[0]), content, [["Đóng", func() -> void: pass, true]])
+		if reached:
+			active_index = i
+		var state_text := OdLocale.text("Đã đạt" if reached else "Chưa đạt")
+		var label := OdLocale.text("Cấp %d", level)
+		# A future tier is inspectable. No button here trains, spends or writes a save.
+		var tab := button(str(level), _show_tier.bind(dog, level, selected_title, stats), 52, 54)
+		tab.name = "Tier%d" % level
+		tab.accessibility_name = "%s · %s" % [label, state_text]
+		tab.tooltip_text = tab.accessibility_name
+		tab.focus_mode = Control.FOCUS_ALL
+		tab.set_meta("skill_focus_accept", true)
+		tab.toggle_mode = true
+		tab.button_group = group
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tab.icon = UiTheme.icon("check") if reached else SkillArt.LOCK
+		tab.expand_icon = true
+		tab.add_theme_constant_override("icon_max_width", 18)
+		tab.add_theme_constant_override("h_separation", 3)
+		tab.add_theme_stylebox_override("pressed", UiTheme.box(Color("#315c45"), UiTheme.GOLD, 2))
+		tab.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
+		rail.add_child(tab)
+	var active := rail.get_child(active_index) as Button
+	active.set_pressed_no_signal(true)
+	_show_tier(dog, levels[active_index], selected_title, stats)
+	var content := [hero, wrapped(OdLocale.text("Mốc cấp · chạm để xem"), 14, UiTheme.MUTED), rail, selected_title, stats]
+	var open_button := body.find_child("SkillDetails", true, false) as Button
+	var modal: Control = app.popup(OdLocale.text(skill[0]), content, [["Đóng", func() -> void: pass, true]])
+	modal.set_meta("return_focus_to", open_button.get_path())
+	var close := modal.find_children("*", "Button", true, false).back() as Button
+	close.focus_mode = Control.FOCUS_ALL
+	close.set_meta("skill_focus_accept", true)
+	close.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
+	var cycle := rail.get_children()
+	cycle.append(close)
+	for i: int in cycle.size():
+		var item := cycle[i] as Button
+		item.focus_next = item.get_path_to(cycle[(i + 1) % cycle.size()])
+		item.focus_previous = item.get_path_to(cycle[(i - 1 + cycle.size()) % cycle.size()])
+	active.grab_focus()
+
+
+func _show_tier(dog: Dictionary, level: int, status: Label, detail: Label) -> void:
+	var trial := dog.duplicate()
+	trial.level = level
+	var unit := Progression.build_unit(dog_id, trial, player.state.slots, player.state.team)
+	var state_text := OdLocale.text("Đã đạt" if dog.level >= level else "Chưa đạt")
+	status.text = "%s · %s · ×%.2f" % [OdLocale.text("Cấp %d", level), state_text, unit.skill_pm / 1000.0]
+	detail.text = DogBattle.skill_preview(unit)
 
 
 ## Không mượn lớp đồ của cún khác. Dáng đứng thật khi mặc, chân dung riêng khi để trống.

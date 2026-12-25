@@ -6,6 +6,7 @@ Mỗi phiên bản một dòng. Dùng ID ổn định dạng `od-<nhóm>-<tên>`
 
 | ID | Phiên bản | Mốc | Trạng thái | Nguồn và quyền dùng | Tệp và cỡ thật | Mẫu phụ thuộc | Duyệt | QA |
 |---|---|---|---|---|---|---|---|---|
+| od-vfx-void-contact | v001 | OC005 | Ứng viên playtest | Bộ găng R01 của VOID REBIRTH, giữ nguyên atlas | [384×128, hash, credit, đăng ký](../game/assets/SOURCES.md#vfx-tiếp-xúc-oc005--od-vfx-void-contact-v001) | Tín hiệu mất HP thật | Chưa duyệt mỹ thuật/thiết bị | Kiểm tra receipt, frame và ngân sách ở `test_void_contact.gd`. |
 | od-item-golden-run-legacy | v001 | Godot PC Bước 4 | Yard Bắp Run legacy | 10 PNG authored cũ byte-identical với nguồn HTML | [Native Bắp legacy Run](../art/source/native-golden-run-gear-v001/README.md) | Native 4×4, pivot [64,114], 380ms loop | Chưa duyệt hình native/thiết bị | Godot 590/590 import, [1582/1582 Yard](../art/source/native-golden-run-gear-v001/runtime-evidence/README.md), 160 pose, 64 clock samples. |
 | od-item-vang-run-legacy | v001 | Godot PC pre-Gate A | Yard Vàng Run legacy | 10 PNG authored cũ byte-identical với nguồn HTML, không sinh mới | [Native Vàng legacy Run](../art/source/native-vang-run-gear-v001/README.md) | Thân Vàng exact 4×4 pose/pivot/clock | Chưa duyệt hình native/thiết bị | Godot 695/695 import + [2037/2037 Yard](../art/source/native-vang-run-gear-v001/runtime-evidence/README.md); 160 pose, 40 clips. |
 | od-item-leather-vest | v001 | Godot PC pre-Gate A | Ứng viên playtest kín | Dẫn xuất pixel từ ImageGen, giữ prompt/hash | [Icon & lớp Idle Vàng/Milo](../art/source/leather-vest-v001/README.md) | 2 cún × 8 pose | Chưa duyệt thương mại | Equip/cởi/reload 28/28; chưa Run/Bite hoặc viewport máy thật |
@@ -57,3 +58,7 @@ magick game/assets/sprites/milo_idle.png -crop 256x256+0+0 +repage -trim +repage
 ```
 
 Project Godot dùng cùng `res://assets/icon.png` cho icon và ảnh khởi động; Web export sinh favicon và Apple touch icon từ nguồn này. Không đổi ảnh hay chuyển động của Milo trong trận.
+
+### Hồ sơ kỹ năng cún
+
+[12 biểu tượng hiệu ứng và khóa mốc cấp](visual/DOG_SKILL_ICON_SOURCES.md) dùng lại tài nguyên VOID REBIRTH; ô mốc chỉ xem, không mua kỹ năng.

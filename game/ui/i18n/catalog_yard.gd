@@ -1,6 +1,13 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"Học chơi · Màn 1": "Learn to play · Stage 1",
+	"Quà trận": "Battle loot",
+	"Đội tối đa cấp": "Pack at max level",
+	"Xem mốc kỹ năng: %s": "Inspect skill milestones: %s",
+	"Mốc cấp · chạm để xem": "Level milestones · tap to inspect",
+	"Đã đạt": "Reached",
+	"Chưa đạt": "Not reached",
 	"Nâng %s": "Upgrade %s",
 	"%s cấp %d → %d": "%s level %d → %d",
 	"Đá rèn %s/%s": "Stones %s/%s",
