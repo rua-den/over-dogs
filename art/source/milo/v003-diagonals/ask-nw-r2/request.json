@@ -1,0 +1,31 @@
+{
+ "schema": "generate2dsprite.pixel_look_request.v1",
+ "tool": "pixel_look",
+ "kind": "view",
+ "key": "blue",
+ "cell": 8,
+ "canvas": [
+  1536,
+  1024
+ ],
+ "masterAt": [
+  18,
+  9
+ ],
+ "master": {
+  "file": "master.png",
+  "sha256": "bc334d897fd1a6c37036cf556fd26d478ed8629cf3e94a5270b3fc007a4f5f82",
+  "size": [
+   60,
+   109
+  ]
+ },
+ "references": [
+  "reference.png"
+ ],
+ "size": "1536x1024",
+ "next": "route_media.py image --prompt-file prompt.txt --reference reference.png --size 1536x1024 --out-dir <take>; then pixel_look.py view --image <take>/generated.png --request <this folder>",
+ "view": "custom",
+ "viewWords": "facing northwest (upper left): three-quarter BACK; rump closer to viewer toward lower right, ears and hint of muzzle furthest away in upper left. Rear view rotated 45 degrees; never head-on, never profile, genuinely draw the opposite side, no reflected pose.",
+ "outline": "drawn"
+}
