@@ -39,6 +39,7 @@ func build() -> void:
 	frame("%s · %s" % [player.dog_name(dog_id), OdLocale.text(data.breed)])
 
 	var head := pinned_row(6)
+	head.name = "ProfilePortraitRow"
 	head.alignment = BoxContainer.ALIGNMENT_CENTER
 	view = _big_view(data.art, dog)
 	view.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -50,9 +51,11 @@ func build() -> void:
 	var status_row := row(body, 4)
 	status_row.add_child(wrapped(OdLocale.text("%s · tầm %d", [OdLocale.text(Texts.ROLES[data.role]), data.range]), 14, UiTheme.PRIMARY, true))
 
+	# The ordinary +1 footer is always visible. Show exact current stats and
+	# next-level gains before skill/equipment, but never displace a tested hint.
+	_build_level(dog)
 	_build_skill(data, dog)
 	_equipped_strip(dog.gear)
-	_build_level(dog)
 	if max_button != null:
 		body.add_child(max_button)
 	if app.unlocked("stars"):
@@ -244,6 +247,7 @@ func _build_skill(data: Dictionary, dog: Dictionary) -> void:
 	var skill: Array = Texts.SKILLS[kind]
 	var title := OdLocale.text(skill[0])
 	var box := card(body, UiTheme.PRIMARY)
+	box.name = "ProfileSkillCard"
 	var details := button(title + "   ›", _skill_steps.bind(data, dog), 56, 56)
 	details.name = "SkillDetails"
 	details.focus_mode = Control.FOCUS_ALL
@@ -261,6 +265,14 @@ func _build_skill(data: Dictionary, dog: Dictionary) -> void:
 	var preview := wrapped(DogBattle.skill_preview(now), 14, UiTheme.PRIMARY, true)
 	preview.name = "SkillPreview"
 	box.add_child(preview)
+	if preview.text.contains("ATB"):
+		box.add_child(_atb_context("ProfileAtbContext", 13))
+
+
+func _atb_context(node_name: String, font_size: int) -> Label:
+	var note := wrapped(OdLocale.text("ATB = thanh lượt. Đầy thanh thì hành động."), font_size, UiTheme.MUTED)
+	note.name = node_name
+	return note
 
 
 func _skill_steps(data: Dictionary, dog: Dictionary) -> void:
@@ -320,6 +332,8 @@ func _skill_steps(data: Dictionary, dog: Dictionary) -> void:
 	active.set_pressed_no_signal(true)
 	_show_tier(dog, levels[active_index], selected_title, stats)
 	var content := [hero, wrapped(OdLocale.text("Mốc cấp · chạm để xem"), 14, UiTheme.MUTED), rail, selected_title, stats]
+	if stats.text.contains("ATB"):
+		content.append(_atb_context("SkillAtbContext", 14))
 	var open_button := body.find_child("SkillDetails", true, false) as Button
 	var modal: Control = app.popup(OdLocale.text(skill[0]), content, [["Đóng", func() -> void: pass, true]])
 	modal.set_meta("return_focus_to", open_button.get_path())
@@ -347,13 +361,19 @@ func _show_tier(dog: Dictionary, level: int, status: Label, detail: Label) -> vo
 
 ## Không mượn lớp đồ của cún khác. Dáng đứng thật khi mặc, chân dung riêng khi để trống.
 func _big_view(art: String, dog: Dictionary) -> Control:
+	# 320×568 still gets a pinned, crisp hero, with 28 extra logical pixels
+	# of reading room. Tall phones/desktop keep the original 140px art.
+	var side := 112.0 if app._host.size.y <= 660.0 else 140.0
 	if not dog.gear.is_empty():
-		return DogView.make(art, 140, dog.gear, "right")
-	return portrait(art, 140)
+		return DogView.make(art, side, dog.gear, "right")
+	var hero := portrait(art, side)
+	hero.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	return hero
 
 
 func _build_level(dog: Dictionary) -> void:
 	var box := card(body)
+	box.name = "ProfileStatsCard"
 	var slots: Dictionary = player.state.slots
 	var now := Progression.stats(dog_id, dog, slots, player.state.team)
 	var after := dog.duplicate()
@@ -369,6 +389,9 @@ func _build_level(dog: Dictionary) -> void:
 	_stat(grid, "hp", "Máu", Player.group(now.hp) + _gain(next.hp - now.hp))
 	_stat(grid, "power", "Lực", Player.group(power) + _gain(Fx.points(next.power_m) - power))
 	_stat(grid, "speed", "Tốc", str(now.speed))
+	var tip := wrapped(OdLocale.text("Tốc cao → thanh lượt đầy nhanh hơn."), 13, UiTheme.MUTED, false, true)
+	tip.name = "ProfileSpeedContext"
+	box.add_child(tip)
 	var reach := player.max_affordable_level(dog_id)
 	# While a tested target is outstanding, do not offer a second ambiguous
 	# multi-level "max" button that may spend beyond it. Footer is still +1.
@@ -393,7 +416,13 @@ func _stat(box: Control, id: String, label: String, value: String) -> void:
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_child(icon)
 	line.add_child(UiTheme.label(OdLocale.text(label), 13, UiTheme.MUTED))
-	column.add_child(wrapped(value, 15, UiTheme.INK, true, true))
+	var number := wrapped(value, 15, UiTheme.INK, true, true)
+	number.name = "StatValue_" + id
+	column.add_child(number)
+	column.accessibility_name = "%s: %s" % [OdLocale.text(label), value]
+	if id == "speed":
+		column.tooltip_text = OdLocale.text("Tốc cao → thanh lượt đầy nhanh hơn. Đầy thanh thì hành động.")
+		column.accessibility_name += ". " + column.tooltip_text
 
 
 func _gain(value: int) -> String:
