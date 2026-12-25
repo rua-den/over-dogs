@@ -365,7 +365,9 @@ func go(name: String, args: Dictionary = {}) -> void:
 	if name == "daily":
 		screen.claim_requested.connect(_claim_daily_from_panel.bind(String(args.ledger.get("day",""))))
 		screen.fight_requested.connect(go.bind("map"))
-	music("map" if name == "map" else "yard")
+	# Keep one continuous theme while browsing the yard, its pack, and equipment.
+	# The calmer original yard cue stays on the welcome and photo screens.
+	music("yard" if name in ["intro", "photo"] else "map")
 
 
 func _exchange_from_panel(offer: Dictionary, source: Control) -> void:

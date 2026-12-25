@@ -59,6 +59,7 @@ func _run() -> void:
 				main.go("bag", {"dog":dog.id,"slot":item.slot})
 				var wear: Button = main.screen.item_buttons["%s:1" % item.id]
 				wear.pressed.emit()
+				main.screen.selected_action.pressed.emit()
 				var view := main.screen.find_child("WornDogPreview", true, false) as DogView
 				var caption := main.screen.find_child("WornGearStatus", true, false) as Label
 				var has_layer := ResourceLoader.exists("res://assets/gear/%s/%s.png" % [dog.art,item.id])
@@ -67,6 +68,7 @@ func _run() -> void:
 				check(caption.text.contains(item.name) and caption.text.contains("Chưa có hình") != has_layer, "honest current item label")
 				var remove: Button = main.screen.item_buttons["%s:1:worn" % item.id]
 				remove.pressed.emit()
+				main.screen.selected_action.pressed.emit()
 				var bare := main.screen.find_child("WornDogPreview", true, false) as DogView
 				check(bare.layer_count() == 0 and not bare.gear.has(item.slot), "remove clears matched layer")
 				fitted += int(has_layer)

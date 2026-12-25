@@ -1,6 +1,8 @@
 extends "res://ui/screens/screen.gd"
 ## Trang một cún: hình, chỉ số, kỹ năng và tăng trưởng. Kho đồ độc lập.
 
+const BagScreen = preload("res://ui/screens/bag.gd")
+
 var dog_id: String = ""
 var max_button: Button
 var star_button: Button
@@ -32,6 +34,7 @@ func build() -> void:
 	var status_row := row(body, 4)
 	status_row.add_child(wrapped(OdLocale.text("%s · tầm %d", [OdLocale.text(Texts.ROLES[data.role]), data.range]), 14, UiTheme.GOLD, true))
 
+	_equipped_strip(dog.gear)
 	_build_level(dog)
 	_build_skill(data, dog)
 	if max_button != null:
@@ -52,6 +55,51 @@ func build() -> void:
 	if app.unlocked("level") and dog.level < GameData.economy().growth.max_level:
 		UiTheme.decorate(primary_button, "rice", 26)
 	paper_cards()
+
+
+# Character sheet is read-only. All swaps, upgrades and Quick Equip stay in Bag.
+func _equipped_strip(gear: Dictionary) -> void:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.PANEL, Color("#4d8570"), 1))
+	body.add_child(panel)
+	var strip := row(panel, 3)
+	strip.name = "ProfileLoadout"
+	for key: String in GameData.SLOTS:
+		var data: Dictionary = gear.get(key, {})
+		var entry := VBoxContainer.new()
+		entry.name = "Slot_" + key
+		entry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		strip.add_child(entry)
+		var art: Control
+		var caption := OdLocale.text(BagScreen.SLOT_NAMES[key])
+		if not data.is_empty():
+			art = gear_icon(data.item, 34)
+			caption = OdLocale.text(GameData.item(data.item).name)
+		else:
+			var outline := TextureRect.new()
+			outline.texture = UiTheme.icon(key)
+			outline.custom_minimum_size = Vector2(34,34)
+			outline.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			outline.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			outline.modulate = Color("#557269")
+			art = outline
+		art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		entry.add_child(art)
+		var name_label := wrapped(caption, 12, UiTheme.INK, false, true)
+		name_label.name = "SlotCaption"
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		# Autowrap with max_lines_visible can report a one-pixel minimum
+		# before layout; reserve two real font lines so touch users see names.
+		var line_height := name_label.get_theme_font("font").get_height(name_label.get_theme_font_size("font_size"))
+		name_label.custom_minimum_size.y = ceilf(line_height * 2.0 + name_label.get_theme_constant("line_spacing"))
+		name_label.clip_text = true
+		name_label.max_lines_visible = 2
+		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		entry.add_child(name_label)
+		entry.accessibility_name = OdLocale.text(BagScreen.SLOT_NAMES[key]) + ": " + (caption if not data.is_empty() else OdLocale.text("Ô này đang trống."))
+		entry.tooltip_text = entry.accessibility_name
 
 
 func _build_skill(data: Dictionary, dog: Dictionary) -> void:

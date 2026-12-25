@@ -16,7 +16,8 @@ func settle() -> void:
 func labels(c: Control) -> Array:
 	return c.find_children("*","Label",true,false).map(func(n: Label): return n.text)
 func card(key: String) -> VBoxContainer:
-	return app.screen.item_buttons[key].get_parent().get_parent()
+	app.screen.item_buttons[key].pressed.emit()
+	return app.screen.detail_card
 func receipt(box: VBoxContainer, node_name: String, expected: String, who: String) -> void:
 	var part: Control = box.find_child(node_name,true,false)
 	ck(part != null and expected in labels(part), who+" "+node_name+" "+expected)
@@ -71,8 +72,9 @@ func _run() -> void:
 			receipt(box,"GearSet_canh","-10%","Mực")
 			box=card("field-vest:2")
 			ck(box.find_children("GearSet_*","HFlowContainer",true,false).is_empty(),"Same set stays active when replaced")
+			await settle()
 			var screen: Rect2=app.screen.get_global_rect()
-			for row: HFlowContainer in app.screen.find_children("Gear*","HFlowContainer",true,false):
+			for row: HFlowContainer in app.overlay.find_children("Gear*","HFlowContainer",true,false):
 				for child: Control in row.get_children():
 					ck(child.get_global_rect().position.x>=screen.position.x-1 and child.get_global_rect().end.x<=screen.end.x+1,"No offscreen row")
 	app.free()

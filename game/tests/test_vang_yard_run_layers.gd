@@ -53,6 +53,7 @@ func gear_click(id: String, slot: String, key: String) -> void:
 		var b: Button=app.screen.item_buttons[key]
 		ck(not b.disabled and b.is_visible_in_tree(),"button usable "+key)
 		b.pressed.emit()
+		app.screen.selected_action.pressed.emit()
 		await frames()
 
 func exercise(dog: Button, item: String) -> void:

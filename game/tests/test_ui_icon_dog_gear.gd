@@ -55,7 +55,7 @@ func _run() -> void:
 			app.player.state.dogs.vang.gear = {}
 			app.go("dog", {"dog":"vang"})
 			await settle()
-			ck(app.screen.find_child("SkillDetails", true, false) != null and app.screen.find_child("ProfileGearStatus", true, false) == null, "profile is stat / skill only")
+			ck(app.screen.find_child("SkillDetails", true, false) != null and app.screen.find_child("ProfileLoadout", true, false).get_child_count() == 4, "skills and four read-only slots")
 			app.go("home")
 			app.screen.bag_button.pressed.emit()
 			app.screen.dog_buttons.vang.pressed.emit()
@@ -75,13 +75,17 @@ func _run() -> void:
 			app.player.state.bag["tin-collar:1"] = 1
 			app.screen.tab_buttons.collar.pressed.emit()
 			await settle()
-			var equip: Button = app.screen.item_buttons["tin-collar:1"]
-			icon_button(equip, OdLocale.text("Mặc"), "plus")
+			app.screen.item_buttons["tin-collar:1"].pressed.emit()
+			await settle()
+			var equip: Button = app.screen.selected_action
+			ck(equip.icon.resource_path.ends_with("/plus.svg") and equip.accessibility_name == OdLocale.text("Mặc") and equip.size.y >= 52, "clear explicit modal equip action")
 			equip.pressed.emit()
 			await settle()
 			ck(app.player.state.dogs.vang.gear.collar.item == "tin-collar", "Equip exact gear")
-			var remove: Button = app.screen.item_buttons["tin-collar:1:worn"]
-			icon_button(remove, OdLocale.text("Cởi"), "remove")
+			app.screen.item_buttons["tin-collar:1:worn"].pressed.emit()
+			await settle()
+			var remove: Button = app.screen.selected_action
+			ck(remove.icon.resource_path.ends_with("/remove.svg") and remove.accessibility_name == OdLocale.text("Cởi") and remove.size.y >= 52, "clear explicit modal remove action")
 			remove.pressed.emit()
 			await settle()
 			ck(not app.player.state.dogs.vang.gear.has("collar"), "Remove exact gear")
