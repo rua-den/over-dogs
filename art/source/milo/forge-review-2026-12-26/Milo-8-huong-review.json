@@ -1,0 +1,142 @@
+{
+  "N": {
+    "status": "CANONICAL 4-DIR",
+    "bbox": [
+      67,
+      21,
+      186,
+      238
+    ]
+  },
+  "W": {
+    "status": "CANONICAL 4-DIR",
+    "bbox": [
+      39,
+      75,
+      252,
+      238
+    ]
+  },
+  "E": {
+    "status": "CANONICAL 4-DIR",
+    "bbox": [
+      4,
+      76,
+      220,
+      238
+    ]
+  },
+  "S": {
+    "status": "CANONICAL 4-DIR",
+    "bbox": [
+      53,
+      21,
+      217,
+      238
+    ]
+  },
+  "SE": {
+    "status": "CANDIDATE",
+    "bbox": [
+      45,
+      20,
+      212,
+      238
+    ],
+    "rawBox": [
+      36,
+      72,
+      704,
+      944
+    ],
+    "sourceSHA256": "8b24976bab14875ce4ba289769b08bfb9cec960173a6e7545f5f97a862e2f41f",
+    "sourceSize": [
+      1024,
+      1536
+    ],
+    "factor": 0.25,
+    "anchor": [
+      128,
+      238
+    ],
+    "reviewOnly": true
+  },
+  "SW": {
+    "status": "CANDIDATE",
+    "bbox": [
+      46,
+      30,
+      210,
+      238
+    ],
+    "rawBox": [
+      24,
+      104,
+      681,
+      936
+    ],
+    "sourceSHA256": "193073867b2db4c84d4b064f5b3e270372f0632a5d1017f5d6b4951f15ed103e",
+    "sourceSize": [
+      1024,
+      1536
+    ],
+    "factor": 0.25,
+    "anchor": [
+      128,
+      238
+    ],
+    "reviewOnly": true
+  },
+  "NE": {
+    "status": "CANDIDATE",
+    "bbox": [
+      50,
+      20,
+      207,
+      238
+    ],
+    "rawBox": [
+      42,
+      72,
+      670,
+      944
+    ],
+    "sourceSHA256": "b17d91d66615d2e76cd29b759177ba5caccd3afecbe9eddb4bb32344dad8bca9",
+    "sourceSize": [
+      1024,
+      1536
+    ],
+    "factor": 0.25,
+    "anchor": [
+      128,
+      238
+    ],
+    "reviewOnly": true
+  },
+  "NW": {
+    "status": "CANDIDATE",
+    "bbox": [
+      55,
+      21,
+      201,
+      238
+    ],
+    "rawBox": [
+      47,
+      74,
+      632,
+      941
+    ],
+    "sourceSHA256": "727d10af65a254726c1aec3060881da31b5f2487607383ac98b15220e4e463ed",
+    "sourceSize": [
+      1024,
+      1536
+    ],
+    "factor": 0.25,
+    "anchor": [
+      128,
+      238
+    ],
+    "reviewOnly": true
+  }
+}
