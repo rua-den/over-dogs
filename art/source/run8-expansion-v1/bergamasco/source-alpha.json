@@ -1,7 +1,0 @@
-{
-  "s": {
-    "master_sha256": "ab0c5f841c1c360052e20ceabd57807af328455dab6fb8489240367b2956d2c7",
-    "floor": 224,
-    "note": "Original S sheet renders all 12 true bodies over an unintended low-alpha checker matte. Four native-size comparisons at 176,192,210,224: only 224 removed visible white checks around all long coat locks and pale feet while keeping authentic body outlines; smallest complete body 27646 source pixels, largest disconnected residual 8. No reconstruction or invented fur."
-  }
-}

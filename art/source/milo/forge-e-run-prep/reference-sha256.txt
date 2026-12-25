@@ -1,7 +1,0 @@
-e7a1876c9913d1036e64e22c2f693663df39a1b1c92d941c6c7e651d25a6ae48  references/anchor-3x4.png
-49d7b13fec1f23698013f77ef6004fb5f4f52195a312f1ae9c9658abff50ed02  references/milo-e-idle-0.png
-0c96eb0fc528b7472c206efd2fb7d07dc8a0553aeea455cbfe5edec48be12aaa  references/milo-e-idle-1.png
-bb873c42c12ff36b4a259ddee566bdef5659634f411d5b3c1c9baff6bc9a6815  references/milo-e-run-0.png
-6f099b6968b3997f1600da54be110c703c78b5d887ea9a654468b043bd585735  references/milo-e-run-1.png
-db784840b9a78e054e02f506db47ea9987a3b831c681ffef5b6cc7121e04384f  references/milo-e-run-2.png
-43a3c93b0ca3a2ac967c0ebebab4ae05b7068dbe2862cb72a7fac108055c2c15  references/milo-e-run-3.png

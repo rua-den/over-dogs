@@ -1,7 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-PORT70 result=won ticks=128 warn=1 flips=1 guards=5 disabled_ticks=91
-PORT70_UI speed=1 ticks=128 result=won mismatch=
-PORT70_UI speed=2 ticks=128 result=won mismatch=
-PORT70_UI speed=4 ticks=128 result=won mismatch=
-PASS mirror/port 113/113

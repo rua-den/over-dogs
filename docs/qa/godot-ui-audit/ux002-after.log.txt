@@ -1,6 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-PROFILE (320, 568): checked 12 dogs
-PROFILE (360, 640): checked 12 dogs
-PROFILE (412, 915): checked 12 dogs
-PASS profile: 252 checks; 0 failures

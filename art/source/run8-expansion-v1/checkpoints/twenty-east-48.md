@@ -1,5 +1,0 @@
-# Twenty breed silhouettes at actual 48 pixels
-
-This historical QA plate samples positions 1 and 7 of each independently painted original E source: 40 thumbnails of 240 E positions, not 20 accepted full Run sets. Inspect the PNG at 100%, and each breed folder for the full authored-sheet manifest. No stand-ins, repaints of family locks, or production resource changes. The approved 16-image family directory at b5b30af and integration (3425aa5) has the identical Git tree f99c9284e732a0da34eef8fdce0d3d4b0ab3090d. The source queue excludes all of their IDs and the two old archival additional IDs.
-
-The two long-legged grey breeds differ most visibly at the head, chest, ears and length of legs (Whippet/Great Dane); inspect on bright ground before deployment. Compare Afghan silk, pale Komondor cords and dark Bergamasco mats; do not consider a shared hairy outline alone adequate for distant recognition. Basset is a broad, low hound, not the narrow Dachshund already in the family. All have native-state and worn game-fit gates regardless of silhouette.

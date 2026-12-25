@@ -1,4 +1,0 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://preview.gd" id="P"]
-[node name="VangPrivateProbe" type="Node2D"]
-script = ExtResource("P")

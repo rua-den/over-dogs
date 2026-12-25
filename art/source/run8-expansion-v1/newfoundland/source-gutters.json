@@ -1,6 +1,0 @@
-{
-  "s": {
-    "master_sha256": "e8d8555271358f6124f7df00c740df166e68b116396c0096417c90541c283470",
-    "note": "The mathematical row-three boundary was just 1px from the crown of F11, but the original has 52 fully-free pixels from row two to row three. Use the midpoints of the actual inter-row transparent gaps, verified on the entire raw S sheet. Do not trim head or feet."
-  }
-}

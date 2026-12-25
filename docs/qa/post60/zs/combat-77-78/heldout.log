@@ -1,6 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-HELDOUT 64 distinct legal five-dog layouts, excludes 13 tuning layouts; first seed=24122026 consumed through=24122089
-HELDOUT 77 W/L=33/31 warnings=64 release=64 hatch_0_1_2=[0, 11, 53] mirror=0 phases=0 victory_with_phase_and_spawn=0 split_disabled_control_altwins=48 changed_trace=64 flipped_outcome=15 digest=af833ea91d16006f55e52da192a46cbed9ae5bb4c47878c6478b5a54c35f8464
-HELDOUT 78 W/L=22/42 warnings=47 release=44 hatch_0_1_2=[20, 8, 36] mirror=56 phases=47 victory_with_phase_and_spawn=22 split_disabled_control_altwins=30 changed_trace=47 flipped_outcome=8 digest=0e63dcb2c84131daf861d713742609db477979ca51f6928e7da2a492e579ee7f
-PASS 256 checks, 384 native engine battles, no save mutation; no additional tuning.

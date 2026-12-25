@@ -1,7 +1,0 @@
-# Vàng NE8/9 R3 · isolated two-pose follow-up
-
-Starting point: [contact R2](../contact-r2/README.md) at 23dc3ca728c5f2c7c3e5cc24ecf98b12700d4b35. Replaced just the 8th and 9th NE poses with two genuinely painted intermediate drawings referenced to the original NE sheet. Relative to R2, 94/96 body positions remain byte-identical. No roster/game resource touched; this is the existing juvenile Vàng, **not a 21st expansion breed**. Exact uncropped ImageGen master, source prompt, uniform registration, digest, sample and timing proof accompany this alternate (30ms × 12, original [64,119] ground pivot).
-
-**Independent Linux Godot, actual 48px neutral + moving courtyard.** 7→8 / 8→9 / 9→10 native mask changes: R2 19.9 / 41.9 / 22.1% → R3 21.2 / 16.6 / 17.5%. No equally large new silhouette jump in these adjacent pairs. Head regions remain within neighbouring dimensions. Over 8→9, the rear low-pixel proxy moves (-5.8,+0.6)→(+0.9,+0.6) px and the front proxy (+4.7,-8.4)→(+2.3,-1.4) px. The new 7→8 rear low switches by ~9px, likely an earlier change of loaded hind leg: these measurements are not individual foot-stability verification.
-
-Prefer the R3 NE strip **for bare isolated visual trial only**. Local unique-pixel proof: 96 unique at both 128/48; isolated Godot headless 8/8 played full loops, actual review scene instantiated its 8 compass mappings and 9 sprites. New overlaid strip is ne.png; all other seven remain from contact-r2/atlas. No wearable, live gameplay, family-site or physical-device acceptance.

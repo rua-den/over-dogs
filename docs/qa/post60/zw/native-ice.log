@@ -1,6 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-ICE71_UI speed=1 ticks=217 result=won hold=[20000, 0] sides=[-1, 1, -1] guards=2 mismatch=
-ICE71_UI speed=2 ticks=217 result=won hold=[20000, 0] sides=[-1, 1, -1] guards=2 mismatch=
-ICE71_UI speed=4 ticks=217 result=won hold=[20000, 0] sides=[-1, 1, -1] guards=2 mismatch=
-PASS mirror/ice 97/97

@@ -1,7 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-SCREENS (320, 568) intro/feed, keyboard leave, photo input, debug/release settings, capped reward
-SCREENS (390, 844) intro/feed, keyboard leave, photo input, debug/release settings, capped reward
-SCREENS (412, 915) intro/feed, keyboard leave, photo input, debug/release settings, capped reward
-SCREENS (1100, 700) intro/feed, keyboard leave, photo input, debug/release settings, capped reward
-PASS remaining screens: 468 checks; 0 failures (no rendered screenshot)

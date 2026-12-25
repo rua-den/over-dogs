@@ -1,5 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-stage 19: boss=1 ordinary=0
-stage 20: boss=1 ordinary=2
-PASS: native stages 19/20 bind real distinct Cóc Tía atlas; 8 distinct grounded poses, normal Cóc bùn unchanged

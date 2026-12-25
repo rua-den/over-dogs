@@ -1,6 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-FAIL: native worn preview exists at (320, 568)
-FAIL: native worn preview exists at (360, 640)
-FAIL: native worn preview exists at (412, 915)
-FAIL wardrobe: 3 checks, 3 failures

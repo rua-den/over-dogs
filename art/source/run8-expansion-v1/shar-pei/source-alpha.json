@@ -1,7 +1,0 @@
-{
-  "n": {
-    "master_sha256": "bd9ad9f90c1a0c4089450b33b4774f61d067d1e08e3d571fa53232a38a489c13",
-    "floor": 210,
-    "note": "Original north has translucent pale matte (outer corner alpha 152), not a painted ground. Inspected at 176/184/192/210/224: lower floors leave a pale outline foreign to other angles; 210 preserves original dark dog contour and feet with twelve separate body components, minimum 24435 pixels, next largest 1 pixel. Unlike 224 it need not excise a further ~1000 body-edge pixels per pose. Original stored unchanged."
-  }
-}

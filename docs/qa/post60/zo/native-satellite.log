@@ -1,6 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-SATELLITE74_UI speed=1 ticks=190 hold=[20000, 2400] pulls=5 off_stake=0 disabled_hold=[20000, 11100] mismatch=
-SATELLITE74_UI speed=2 ticks=190 hold=[20000, 2400] pulls=5 off_stake=0 disabled_hold=[20000, 11100] mismatch=
-SATELLITE74_UI speed=4 ticks=190 hold=[20000, 2400] pulls=5 off_stake=0 disabled_hold=[20000, 11100] mismatch=
-PASS magnet/satellite 101/101

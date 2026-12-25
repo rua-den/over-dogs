@@ -1,3 +1,0 @@
-PASS HTML 320x568: 52 frames, 144 cells, 60 actual fitted PNG links, frame D5, issue links and keyboard close.
-PASS HTML 390x844: 52 frames, 144 cells, 60 actual fitted PNG links, frame D5, issue links and keyboard close.
-PASS HTML 1280x720: 52 frames, 144 cells, 60 actual fitted PNG links, frame D5, issue links and keyboard close.

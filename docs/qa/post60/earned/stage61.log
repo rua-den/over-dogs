@@ -1,6 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-Z-R {"claimed":61,"current_moves":4,"formation":[22,16,18,25,29],"left":5,"levels":[22,22,22,22,22],"outcome":"won","reason":"elimination","rice_delta":1320,"source_sha256":"d063136657bf2c4f72c20da685f21c2f1e0b9127fd5eb8cb380e387742b773d5","speed":1,"stage":61,"stone_delta":10,"team":["vang","muc","milo","bap","lap"],"ticks":73}
-Z-R {"claimed":61,"current_moves":6,"formation":[20,16,18,26,28],"left":5,"levels":[22,22,22,22,22],"outcome":"won","reason":"elimination","rice_delta":1320,"source_sha256":"d063136657bf2c4f72c20da685f21c2f1e0b9127fd5eb8cb380e387742b773d5","speed":2,"stage":61,"stone_delta":10,"team":["vang","muc","milo","bap","lap"],"ticks":71}
-Z-R {"claimed":61,"current_moves":6,"formation":[16,18,15,25,29],"left":5,"levels":[22,22,22,22,22],"outcome":"won","reason":"elimination","rice_delta":1320,"source_sha256":"d063136657bf2c4f72c20da685f21c2f1e0b9127fd5eb8cb380e387742b773d5","speed":4,"stage":61,"stone_delta":10,"team":["vang","muc","milo","bap","lap"],"ticks":73}
-Z-R PASS through 61

@@ -1,6 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-FERRY formation=[16, 18, 17, 26, 28] result=won tick=73 river_pushes=6
-FERRY formation=[17, 16, 18, 22, 27] result=won tick=88 river_pushes=3
-FERRY formation=[15, 19, 17, 25, 29] result=won tick=80 river_pushes=8
-PASS floodplain/current 87/87

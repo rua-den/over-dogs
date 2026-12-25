@@ -1,8 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-MASK vi root(320, 568) node=(96.0, 96.0) shown=(96.0, 96.0) words=["Trùm 63"] live face=true reward=Thưởng: 1.360 cơm, 10 đá GO=true
-MASK vi root(390, 844) node=(96.0, 96.0) shown=(96.0, 96.0) words=["Trùm 63"] live face=true reward=Thưởng: 1.360 cơm, 10 đá GO=true
-MASK vi root(1280, 720) node=(96.00002, 96.0) shown=(96.0, 96.0) words=["Trùm 63"] live face=true reward=Thưởng: 1.360 cơm, 10 đá GO=true
-MASK en root(320, 568) node=(96.0, 96.0) shown=(96.0, 96.0) words=["Boss 63"] live face=true reward=Reward: 1.360 rice, 10 stones GO=true
-MASK en root(390, 844) node=(96.0, 96.0) shown=(96.0, 96.0) words=["Boss 63"] live face=true reward=Reward: 1.360 rice, 10 stones GO=true
-MASK en root(1280, 720) node=(96.00002, 96.0) shown=(96.0, 96.0) words=["Boss 63"] live face=true reward=Reward: 1.360 rice, 10 stones GO=true

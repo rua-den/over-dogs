@@ -1,8 +1,0 @@
-Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
-
-MARKET_ROUTE lit=[[7, 2, 1], [7, 1, 0]] dark=[[7, 2, 1], [7, 1, 6]]
-MARKET ticks=130 result=won lure steps=2
-MARKET_UI speed=1 result=won tick=130 mismatch=
-MARKET_UI speed=2 result=won tick=130 mismatch=
-MARKET_UI speed=4 result=won tick=130 mismatch=
-PASS urban/light 89/89
