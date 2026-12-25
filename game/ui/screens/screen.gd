@@ -148,7 +148,7 @@ func button(text: String, action: Callable, width: float = 56, height: float = B
 	return node
 
 
-## Nút vàng chiếm phần còn lại của thanh dưới.
+## Nút hành động chính chiếm phần còn lại của thanh dưới.
 func primary(text: String, action: Callable) -> Button:
 	primary_button = button(text, action)
 	primary_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL

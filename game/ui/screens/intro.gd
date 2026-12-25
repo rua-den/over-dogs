@@ -67,6 +67,7 @@ func _show_name() -> void:
 		var option := button(dog.name, _select.bind(id), 56, 58)
 		option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		option.icon = load("res://assets/portraits/%s.webp" % dog.art)
+		option.expand_icon = true
 		option.add_theme_constant_override("icon_max_width", 32)
 		choices.add_child(option)
 		_choices[id] = option

@@ -5,7 +5,7 @@ extends RefCounted
 const BG := Color("#13272d")
 const PANEL := Color("#1b353b")
 const PANEL_HI := Color("#28454d")
-const BORDER := Color("#597680")
+const BORDER := Color("#779299")
 const INK := Color("#f3f7f7")
 const MUTED := Color("#b7cbd0")
 const PRIMARY := Color("#6de2ce")
@@ -54,6 +54,7 @@ static func icon(key: String) -> Texture2D:
 
 static func decorate(node: Button, key: String, width: int = 22) -> void:
 	node.icon = icon(key)
+	node.expand_icon = true
 	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	node.set_meta("single_ink", key in SINGLE_INK)
 	_apply_icon_ink(node)
@@ -93,7 +94,7 @@ static func make() -> Theme:
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		theme.set_color(state, "Button", INK)
 	theme.set_stylebox("normal", "Button", box(PANEL_HI, BORDER, 1))
-	theme.set_stylebox("hover", "Button", box(SELECTION, BORDER, 1))
+	theme.set_stylebox("hover", "Button", box(SELECTION, PRIMARY, 1))
 	theme.set_stylebox("pressed", "Button", box(SELECTION, PRIMARY, 2))
 	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
 	theme.set_stylebox("disabled", "Button", box(Color("#203138"), Color("#415963"), 1))

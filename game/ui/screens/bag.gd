@@ -118,7 +118,7 @@ func _build_tracks() -> void:
 	var icon := TextureRect.new()
 	icon.texture = UiTheme.icon(key)
 	icon.name = "UpgradeCategoryIcon"
-	# Gold line art is intended for forest panels; darken only this paper-card icon.
+	# Monochrome line art: dark ink is required on this porcelain card.
 	icon.modulate = UiTheme.PAPER_INK
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -327,7 +327,7 @@ func _build_items() -> void:
 		cursor = following
 		if cursor >= end:
 			break
-	var empty_style := UiTheme.box(Color("#213c33"), Color("#486052"), 1)
+	var empty_style := UiTheme.box(UiTheme.PANEL, UiTheme.BORDER.darkened(0.25), 1)
 	for i in range(grid.get_child_count(), PAGE_CELLS):
 		var empty := Panel.new()
 		empty.mouse_filter = Control.MOUSE_FILTER_IGNORE

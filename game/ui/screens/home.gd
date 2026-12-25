@@ -63,7 +63,7 @@ func build() -> void:
 	pack.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	words.add_child(pack)
 	build_resource_strip(words)
-	# On a fresh save the gold button already opens the first real lesson.
+	# On a fresh save the primary button already opens the first real lesson.
 	# Returning packs get a separate one-tap practice replay.
 	if player.state.claimed > 0:
 		lesson_button = button("", func() -> void: app.open_lesson_map(true), 52, 52)

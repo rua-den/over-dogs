@@ -411,7 +411,7 @@ func _show_info() -> void:
 	if player.lends_may(selected):
 		_info.add_child(wrapped("Mây sang giúp trận này.", 14, UiTheme.HP, true))
 	if lesson:
-		route_status.text = OdLocale.text("Chạm màn 1 có viền vàng trên đường mòn." if not _lesson_node_picked else "Đây là đối thủ. Xem mục tiêu rồi vào xếp cún.")
+		route_status.text = OdLocale.text("Chạm màn 1 có viền xanh ngọc trên đường mòn." if not _lesson_node_picked else "Đây là đối thủ. Xem mục tiêu rồi vào xếp cún.")
 		fight_button.disabled = not _lesson_node_picked
 		fight_button.text = OdLocale.text("Xếp cún")
 		UiTheme.set_gold(fight_button, _lesson_node_picked)

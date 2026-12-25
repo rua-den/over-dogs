@@ -37,7 +37,7 @@ func build() -> void:
 		grid.add_child(node)
 		dog_buttons[id] = node
 	var waiting: int = GameData.DOG_IDS.size() - player.state.dogs.size()
-	var note := OdLocale.text("Viền vàng là đội đang ra trận.")
+	var note := OdLocale.text("Viền xanh ngọc đánh dấu đội đang ra trận.")
 	if waiting > 0:
 		note += OdLocale.text(" Còn %d cún đang đợi trên đường.", waiting)
 	body.add_child(wrapped(note, 14, UiTheme.MUTED, false, true))
