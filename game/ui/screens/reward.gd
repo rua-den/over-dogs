@@ -2,6 +2,7 @@ extends "res://ui/screens/screen.gd"
 ## Sau khi thắng: chuyện cứu cún mới (bỏ qua được), rồi phần thưởng.
 
 const YardDisplay := preload("res://ui/i18n/yard_display.gd")
+const BattleScreen := preload("res://ui/battle_screen.gd")
 const STORIES := {
 	"muc": ["Một chú chó đen trắng đang lùa vịt lạc về bờ.", "Vịt đủ rồi, Mực ngó quanh: còn thiếu một đàn."],
 	"milo": ["Có tiếng ư ử dưới gầm xe. Một chú chân ngắn kẹt ở đó.", "Kéo ra được, Milo cắn nhẹ gót cảm ơn rồi đi theo luôn."],
@@ -230,8 +231,14 @@ func _continue_from_reward(destination: String, parameters: Dictionary = {}) -> 
 
 func _next_setup() -> void:
 	# Re-check exact next and unlock at the moment the user taps, including save gate.
-	if app.unsaved != "" or _next_setup_stage != int(player.state.claimed) + 1 \
-			or _next_setup_stage > app.max_open_stage() or player.frontier_story_pending():
+	if app.unsaved != "":
+		app.go("reward", args)
+		return
+	# The previous Map route refreshes and persists the day (including Mây on day seven).
+	# Never skip existing daily/rollback behavior when the date changed on this receipt.
+	if str(app.today.call()) != String(player.state.day) or _next_setup_stage != int(player.state.claimed) + 1 \
+			or _next_setup_stage > app.max_open_stage() or player.frontier_story_pending() \
+			or not BattleScreen.has_campaign_setup_tip(Progression.stage_for_battle(_next_setup_stage)):
 		_continue_from_reward("map", {"stage": mini(int(player.state.claimed) + 1, GameData.stage_count())})
 		return
 	app.open_stage(_next_setup_stage)
@@ -245,6 +252,10 @@ func _show_rewards() -> void:
 	_counts.clear()
 	_rows.clear()
 	wear_buttons.clear()
+	# A story acknowledgement can fail to persist after initial successful reward save.
+	if app.unsaved != "":
+		_show_unsaved()
+		return
 	frame(OdLocale.text("Phần thưởng"), true, false)
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
 	var rice := 0
@@ -304,7 +315,8 @@ func _show_rewards() -> void:
 	if replay_only:
 		primary(OdLocale.text("Bản đồ"), _continue_from_reward.bind("map", {"stage": _stage}))
 	elif not capped and _presented_epilogues.is_empty() and not player.frontier_story_pending() \
-			and next <= GameData.stage_count() and next <= app.max_open_stage():
+			and next <= GameData.stage_count() and next <= app.max_open_stage() \
+			and BattleScreen.has_campaign_setup_tip(Progression.stage_for_battle(next)):
 		# Direct next setup only after an ordinary first-clear receipt, never auto-start.
 		_next_setup_stage = next
 		map_button = button(OdLocale.text("Bản đồ"), _continue_from_reward.bind("map", {"stage": next}), 52)

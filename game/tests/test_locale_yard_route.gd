@@ -181,7 +181,7 @@ func _run() -> void:
 	if app.screen_name == "reward":
 		app.screen.finish_reveal()
 		await frames()
-		ck(app.screen.primary_button.text == "Place pups · Stage 22" and app.screen.map_button != null, "reward direct setup CTA and explicit Map English")
+		ck(app.screen.primary_button.text == "Continue" and app.screen.map_button == null, "terrain-stage reward retains Map preview English")
 		audit(Vector2i(320,568),"reward")
 	var earned: Dictionary = app.state.duplicate(true)
 	app.go("settings")

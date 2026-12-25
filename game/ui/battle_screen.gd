@@ -370,6 +370,19 @@ func _refresh_coach() -> void:
 	board.refresh_coach()
 
 
+## True only where the default setup text shows the canonical Map tip.
+## Special goals/terrain keep their existing dedicated explanation and the Map preview.
+static func has_campaign_setup_tip(encounter: Dictionary) -> bool:
+	if not encounter.get("id") is int or encounter.get("mode", "") != "" \
+			or encounter.get("goal", "") != "eliminate" or int(encounter.get("range_penalty", 0)) > 0:
+		return false
+	for key: String in ["split_actor", "magnet_actor", "mirror_actor", "gust_pattern", "cable_poles", \
+			"light_cells", "current_cells", "net_charge_actor", "blocked_cells", "hot_cells", "conceal_cells"]:
+		if encounter.has(key):
+			return false
+	return not String(GameData.stage(encounter.id).get("tip", "")).is_empty()
+
+
 func _refresh_setup() -> void:
 	BattleMusic.begin(self)
 	sim = DogBattle.create(stage, formation, squad, foe_pm)
