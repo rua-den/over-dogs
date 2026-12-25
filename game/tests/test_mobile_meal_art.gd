@@ -89,5 +89,5 @@ func run() -> void:
 			await tap(back)
 			ck(app.screen_name=="dog" and app.screen.dog_id=="vang","real Back pointer callback")
 	app.free()
-	print("Mobile meal art/navigation: ",total-failed,"/",total)
+	print("PASS " if failed == 0 else "FAIL ", "mobile meal art/navigation: ",total-failed,"/",total)
 	quit(1 if failed else 0)
