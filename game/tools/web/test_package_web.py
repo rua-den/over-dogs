@@ -65,6 +65,7 @@ class BootstrapTest(unittest.TestCase):
         self.assertIn(f'src="index.png?v={version}" alt="OverDogs"', html)
         self.assertIn('<title>OverDogs</title>', html)
         self.assertEqual(html.count(web.RECEIPT_MARK), 1)
+        self.assertEqual(html.count(web.PALETTE_MARK), 1)
         self.assertEqual(html.count('Bản tải web: '), 2)
         self.assertIn('fullsize--false use-filter--false', html)
         self.assertIn(SHELL[SHELL.index('	const missing'):].replace(web.PROGRESS_CALLBACK, web.PROGRESS_UPDATE), html)
@@ -148,6 +149,47 @@ class BootstrapTest(unittest.TestCase):
         self.page.write_text(SHELL.replace('<title>OverDogs</title>', '<title>OverDogs</title><meta name="overdogs-version" content="bad">'))
         with self.assertRaises(ValueError):
             web.package(self.dist, bootstrap_only=True)
+
+    def test_palette_refresh_preserves_prior_bootstrap_and_receipt(self):
+        web.package(self.dist)
+        # Recover a packaged v005 shell by removing just the v006 CSS layer.
+        palette = (web.TOOLS / 'startup_palette.css').read_text(encoding='utf-8')
+        fresh = self.page.read_text()
+        self.assertIn(palette, fresh)
+        self.page.write_text(fresh.replace(palette + '\n', ''))
+        before = self.files()
+        web.package(self.dist, bootstrap_only=True)
+        after = self.files()
+        self.assertEqual([k for k in before if before[k] != after[k]], ['index.html'])
+        self.assertEqual(fresh, self.page.read_text())
+        self.assertIn('#13272d', palette)
+        self.assertIn('#1b353b', palette)
+        self.assertIn('#6de2ce', palette)
+        self.assertRegex(palette, r'#status-progress.*accent-color:var\(--od-boot-jade\)')
+        web.package(self.dist, bootstrap_only=True)
+        self.assertEqual(after, self.files())
+
+    def test_palette_keeps_text_controls_and_focus_legible(self):
+        import re
+        palette = (web.TOOLS / 'startup_palette.css').read_text(encoding='utf-8')
+        tokens = dict(re.findall(r'--od-boot-(\w+): (#\w{6});', palette))
+        def luminance(color):
+            channels = (int(color[i:i+2], 16) / 255 for i in (1, 3, 5))
+            rgb = (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels)
+            return sum(c * w for c, w in zip(rgb, (0.2126, 0.7152, 0.0722)))
+        def contrast(first, second):
+            a, b = sorted((luminance(tokens[first]), luminance(tokens[second])))
+            return (b + 0.05) / (a + 0.05)
+        for first, second in [('ink', 'bg'), ('ink', 'panel'), ('muted', 'panel'), ('jade', 'bg')]:
+            self.assertGreaterEqual(contrast(first, second), 4.5, (first, second))
+        for first, second in [('edge', 'panel'), ('jade', 'panel'), ('ink', 'panel')]:
+            self.assertGreaterEqual(contrast(first, second), 3.0, (first, second))
+
+    def test_native_boot_color_matches_web_background(self):
+        project = (web.TOOLS.parents[1] / 'project.godot').read_text()
+        rgba = project.split('boot_splash/bg_color=Color(')[1].split(')')[0]
+        rgb = [round(float(channel) * 255) for channel in rgba.split(',')[:3]]
+        self.assertEqual(rgb, [19, 39, 45])
 
     def test_incompatible_modes_refused(self):
         before = self.files()

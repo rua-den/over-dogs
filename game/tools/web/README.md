@@ -26,3 +26,5 @@ Kiểm tra luồng JavaScript trên HTML đã đóng gói bằng Node 18+:
 Đây là test shell với DOM/engine giả, không thay cho chạy Godot trong trình duyệt thật.
 
 Milo chạy từ trái sang phải dựa trên callback tải thật của Godot; nếu chưa biết tổng dữ liệu, Milo chạy tại chỗ và thanh tiến độ không có phần trăm. Atlas được sao chép nguyên byte (hàng 2, khung 0–3, 100ms/khung), dùng URL theo băm nội dung. Giảm chuyển động trong hệ điều hành sẽ tắt animation. Bản xuất mới dùng cùng icon dự án cho favicon/Apple touch; chế độ cập nhật splash không đổi các icon đó.
+
+Bảng màu khởi động OC006 dùng nền lạnh #13272D, panel #1B353B, ngọc #6DE2CE và chữ sứ sáng như UI native. Lớp CSS cuối áp dụng cả gói mới và gói cũ khi chạy bootstrap-only, không nâng phiên bản trò chơi hay thay nội dung tiến độ/thông báo.
