@@ -302,6 +302,20 @@ func _coach_target(index: int) -> int:
 	return -1
 
 
+func _coach_move_text(index: int, target: int) -> String:
+	if target < 0:
+		return OdLocale.text("2/3 · Không còn ô hợp lệ. Bấm Bỏ hướng dẫn.")
+	if formation.has(target):
+		return OdLocale.text("2/3 · Chạm cún có mũi tên để đổi chỗ.")
+	var previous_row := _coach_row(formation[index])
+	var target_row := _coach_row(target)
+	if target_row < previous_row:
+		return OdLocale.text("2/3 · Chạm ô có mũi tên: đưa cún lên trước.")
+	if target_row > previous_row:
+		return OdLocale.text("2/3 · Chạm ô có mũi tên: đưa cún về sau.")
+	return OdLocale.text("2/3 · Chạm ô có mũi tên: dời cún sang bên.")
+
+
 func _refresh_coach() -> void:
 	if coach_step < 0:
 		return
@@ -327,18 +341,7 @@ func _refresh_coach() -> void:
 			elif _selected >= 0:
 				# Suggest a legal, role-appropriate move instead of sending every pup to the rear.
 				board.coach_cell = _coach_target(_selected)
-				if board.coach_cell >= 0:
-					if formation.has(board.coach_cell):
-						_text_label.text = OdLocale.text("2/3 · Chạm cún có mũi tên để đổi chỗ.")
-					else:
-						var previous_row := _coach_row(formation[_selected])
-						var target_row := _coach_row(board.coach_cell)
-						if target_row < previous_row:
-							_text_label.text = OdLocale.text("2/3 · Chạm ô có mũi tên: đưa cún lên trước.")
-						elif target_row > previous_row:
-							_text_label.text = OdLocale.text("2/3 · Chạm ô có mũi tên: đưa cún về sau.")
-						else:
-							_text_label.text = OdLocale.text("2/3 · Chạm ô có mũi tên: dời cún sang bên.")
+				_text_label.text = _coach_move_text(_selected, board.coach_cell)
 		2:
 			_text_label.text = OdLocale.text("3/3 · Bạn xếp đội, cún tự đánh. Bấm Bắt đầu!")
 	board.refresh_coach()

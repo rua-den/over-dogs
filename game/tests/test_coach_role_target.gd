@@ -38,6 +38,8 @@ func run() -> void:
 		"no legal empty tile: legal distinct teammate swap")
 	battle.stage.blocked_cells = range(15,30)
 	ck(battle._coach_target(0)==-1, "unavailable board doesn't invent a target")
+	ck(battle._coach_move_text(0, -1) == OdLocale.text("2/3 · Không còn ô hợp lệ. Bấm Bỏ hướng dẫn."),
+		"no arrow never claims a marked tile; explicit skip")
 	battle.free()
 	print("%s coach role target: %d/%d" % ["PASS" if failures==0 else "FAIL", checks-failures, checks])
 	quit(int(failures>0))

@@ -31,6 +31,7 @@ const EN := {
 	"2/3 · Chạm ô có mũi tên: đưa cún về sau.": "2/3 · Tap the arrow: move your pup back.",
 	"2/3 · Chạm ô có mũi tên: dời cún sang bên.": "2/3 · Tap the arrow: move your pup sideways.",
 	"2/3 · Chạm cún có mũi tên để đổi chỗ.": "2/3 · Tap the marked pup to swap places.",
+	"2/3 · Không còn ô hợp lệ. Bấm Bỏ hướng dẫn.": "2/3 · No legal tile. Press Skip lesson.",
 	"3/3 · Bạn xếp đội, cún tự đánh. Bấm Bắt đầu!": "3/3 · You place them; they fight. Press Start!",
 	"Sổ tay": "Field guide",
 	"Bạn chọn đường và xếp cún. Cún chỉ tự đánh sau khi bạn bấm Bắt đầu.": "You choose the stage and place your pups. They only fight after you press Start.",
