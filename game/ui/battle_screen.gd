@@ -270,6 +270,52 @@ func _skip_coach() -> void:
 	_refresh_setup()
 
 
+## Rows increase away from opponents. Favor the nearest same-column move toward
+## a front line for melee/tanks or toward the rear for ranged/support.
+static func _coach_row(cell: int) -> int:
+	return floori(float(cell) / Board.COLS)
+
+
+func _coach_target(index: int) -> int:
+	if index < 0 or index >= formation.size():
+		return -1
+	var from := formation[index]
+	var role := String(squad[index].get("role", ""))
+	var preference := -1 if role in ["do", "can"] else (1 if role in ["sua", "ho"] else 0)
+	var chosen := -1
+	var best := INF
+	var blocked: Array = stage.get("blocked_cells", [])
+	# Prefer free tiles; if none are available, a legal swap still completes the lesson.
+	for allow_swap: bool in [false, true]:
+		for cell: int in range(15, Board.COLS * Board.ROWS):
+			if cell == from or cell in blocked or formation.has(cell) != allow_swap:
+				continue
+			var dy := _coach_row(cell) - _coach_row(from)
+			var dx := absi(cell % Board.COLS - from % Board.COLS)
+			var rank := 0 if (preference == 0 or dy * preference > 0) else (1 if dy == 0 else 2)
+			var score := float(rank * 100 + (absi(dy) + dx) * 10 + dx)
+			if score < best:
+				best = score
+				chosen = cell
+		if chosen >= 0:
+			return chosen
+	return -1
+
+
+func _coach_move_text(index: int, target: int) -> String:
+	if target < 0:
+		return OdLocale.text("2/3 · Không còn ô hợp lệ. Bấm Bỏ hướng dẫn.")
+	if formation.has(target):
+		return OdLocale.text("2/3 · Chạm cún có mũi tên để đổi chỗ.")
+	var previous_row := _coach_row(formation[index])
+	var target_row := _coach_row(target)
+	if target_row < previous_row:
+		return OdLocale.text("2/3 · Chạm ô có mũi tên: đưa cún lên trước.")
+	if target_row > previous_row:
+		return OdLocale.text("2/3 · Chạm ô có mũi tên: đưa cún về sau.")
+	return OdLocale.text("2/3 · Chạm ô có mũi tên: dời cún sang bên.")
+
+
 func _refresh_coach() -> void:
 	if coach_step < 0:
 		return
@@ -293,11 +339,9 @@ func _refresh_coach() -> void:
 				_text_label.text = OdLocale.text("2/3 · Chọn cún rồi chạm ô khác.")
 				board.coach_cell = formation[0]
 			elif _selected >= 0:
-				# Practice with a free allied tile; any legal move or swap works.
-				for cell: int in range(29, 14, -1):
-					if not formation.has(cell) and cell not in stage.get("blocked_cells", []):
-						board.coach_cell = cell
-						break
+				# Suggest a legal, role-appropriate move instead of sending every pup to the rear.
+				board.coach_cell = _coach_target(_selected)
+				_text_label.text = _coach_move_text(_selected, board.coach_cell)
 		2:
 			_text_label.text = OdLocale.text("3/3 · Bạn xếp đội, cún tự đánh. Bấm Bắt đầu!")
 	board.refresh_coach()

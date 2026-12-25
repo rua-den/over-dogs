@@ -1,0 +1,763 @@
+{
+  "bouts": [
+    {
+      "assists": 1,
+      "attempt": 1,
+      "formation": [
+        17,
+        16,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 2,
+      "outcome": "won",
+      "reason": "Đàn đã đuổi hết quái.",
+      "rice": 120,
+      "route_ms": 738,
+      "seconds": 14.7,
+      "skills": 4,
+      "stage": 1,
+      "stone": 10,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 0,
+      "attempt": 1,
+      "formation": [
+        17,
+        16,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 2,
+      "outcome": "won",
+      "reason": "Đàn đã đuổi hết quái.",
+      "rice": 220,
+      "route_ms": 268,
+      "seconds": 17.4,
+      "skills": 6,
+      "stage": 2,
+      "stone": 20,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 4,
+      "attempt": 1,
+      "formation": [
+        17,
+        16,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 0,
+      "outcome": "won",
+      "reason": "Đàn đã đuổi hết quái.",
+      "rice": 380,
+      "route_ms": 215,
+      "seconds": 28.5,
+      "skills": 10,
+      "stage": 3,
+      "stone": 30,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 0,
+      "attempt": 1,
+      "formation": [
+        17,
+        16,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "xuong",
+        "left": 4
+      },
+      "mvp": 0,
+      "outcome": "won",
+      "reason": "Đàn giữ cọc 20,0 giây, quái 2,4 giây.",
+      "rice": 560,
+      "route_ms": 604,
+      "seconds": 54.6,
+      "skills": 11,
+      "stage": 4,
+      "stone": 40,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 3,
+      "attempt": 1,
+      "formation": [
+        17,
+        16,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "xuong",
+        "left": 3
+      },
+      "mvp": 2,
+      "outcome": "won",
+      "reason": "Đàn đã đuổi hết quái.",
+      "rice": 760,
+      "route_ms": 177,
+      "seconds": 22.5,
+      "skills": 7,
+      "stage": 5,
+      "stone": 50,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 0,
+      "attempt": 1,
+      "formation": [
+        17,
+        16,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "xuong",
+        "left": 2
+      },
+      "mvp": 3,
+      "outcome": "lost",
+      "reason": "Milo gục sớm nhất (giây 6,3) vì Quạ đen. Gây đau nhất: Quạ xám (355).",
+      "rice": 760,
+      "route_ms": 221,
+      "seconds": 34.2,
+      "skills": 7,
+      "stage": 6,
+      "stone": 50,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 0,
+      "attempt": 2,
+      "formation": [
+        17,
+        16,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "xuong",
+        "left": 1
+      },
+      "mvp": 3,
+      "outcome": "lost",
+      "reason": "Milo gục sớm nhất (giây 6,3) vì Quạ đen. Gây đau nhất: Quạ xám (355).",
+      "rice": 760,
+      "route_ms": 174,
+      "seconds": 34.2,
+      "skills": 7,
+      "stage": 6,
+      "stone": 50,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 3,
+      "attempt": 3,
+      "formation": [
+        17,
+        16,
+        23,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 0,
+      "outcome": "won",
+      "reason": "Đàn đã đuổi hết quái.",
+      "rice": 980,
+      "route_ms": 275,
+      "seconds": 37.5,
+      "skills": 13,
+      "stage": 6,
+      "stone": 60,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 0,
+      "attempt": 1,
+      "formation": [
+        17,
+        16,
+        23,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 2,
+      "outcome": "lost",
+      "reason": "Vàng gục sớm nhất (giây 12,0) vì Chuột đồng. Gây đau nhất: Bọ sừng (491).",
+      "rice": 980,
+      "route_ms": 292,
+      "seconds": 36.6,
+      "skills": 11,
+      "stage": 7,
+      "stone": 60,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 0,
+      "attempt": 2,
+      "formation": [
+        17,
+        16,
+        23,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 2,
+      "outcome": "lost",
+      "reason": "Vàng gục sớm nhất (giây 12,0) vì Chuột đồng. Gây đau nhất: Bọ sừng (491).",
+      "rice": 980,
+      "route_ms": 189,
+      "seconds": 36.6,
+      "skills": 11,
+      "stage": 7,
+      "stone": 60,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 2,
+      "attempt": 3,
+      "formation": [
+        17,
+        16,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 2,
+      "outcome": "won",
+      "reason": "Đàn đã đuổi hết quái.",
+      "rice": 1220,
+      "route_ms": 187,
+      "seconds": 39.9,
+      "skills": 11,
+      "stage": 7,
+      "stone": 70,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 0,
+      "attempt": 1,
+      "formation": [
+        17,
+        16,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 4,
+      "outcome": "lost",
+      "reason": "Đàn giữ cọc 0,0 giây, quái 20,0 giây.",
+      "rice": 1220,
+      "route_ms": 375,
+      "seconds": 30.6,
+      "skills": 10,
+      "stage": 8,
+      "stone": 70,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 0,
+      "attempt": 2,
+      "formation": [
+        17,
+        16,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 4,
+      "outcome": "lost",
+      "reason": "Đàn giữ cọc 0,0 giây, quái 20,0 giây.",
+      "rice": 1220,
+      "route_ms": 292,
+      "seconds": 30.6,
+      "skills": 10,
+      "stage": 8,
+      "stone": 70,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 0,
+      "attempt": 3,
+      "formation": [
+        17,
+        15,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 4,
+      "outcome": "won",
+      "reason": "Đàn giữ cọc 20,0 giây, quái 0,0 giây.",
+      "rice": 1480,
+      "route_ms": 277,
+      "seconds": 60.3,
+      "skills": 13,
+      "stage": 8,
+      "stone": 80,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 2,
+      "attempt": 1,
+      "formation": [
+        17,
+        15,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "xuong",
+        "left": 4
+      },
+      "mvp": 4,
+      "outcome": "won",
+      "reason": "Đàn đã đuổi hết quái.",
+      "rice": 1760,
+      "route_ms": 304,
+      "seconds": 50.1,
+      "skills": 13,
+      "stage": 9,
+      "stone": 90,
+      "team": [
+        "vang",
+        "muc",
+        "bao",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 1,
+      "attempt": 1,
+      "formation": [
+        17,
+        15,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "xuong",
+        "left": 3
+      },
+      "mvp": 4,
+      "outcome": "lost",
+      "reason": "Vàng gục sớm nhất (giây 6,0) vì Chuột đồng. Gây đau nhất: Hộ Vệ Đa Cổ (424).",
+      "rice": 1760,
+      "route_ms": 363,
+      "seconds": 25.2,
+      "skills": 5,
+      "stage": 10,
+      "stone": 90,
+      "team": [
+        "vang",
+        "muc",
+        "bao",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 1,
+      "attempt": 2,
+      "formation": [
+        17,
+        15,
+        18,
+        25,
+        29
+      ],
+      "meal": {
+        "id": "xuong",
+        "left": 2
+      },
+      "mvp": 4,
+      "outcome": "lost",
+      "reason": "Vàng gục sớm nhất (giây 6,0) vì Chuột đồng. Gây đau nhất: Hộ Vệ Đa Cổ (424).",
+      "rice": 1760,
+      "route_ms": 247,
+      "seconds": 25.2,
+      "skills": 5,
+      "stage": 10,
+      "stone": 90,
+      "team": [
+        "vang",
+        "muc",
+        "bao",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 1,
+      "attempt": 3,
+      "formation": [
+        17,
+        15,
+        29,
+        25,
+        18
+      ],
+      "meal": {
+        "id": "xuong",
+        "left": 1
+      },
+      "mvp": 2,
+      "outcome": "lost",
+      "reason": "Vàng gục sớm nhất (giây 6,0) vì Chuột đồng. Gây đau nhất: Chuột đồng (443).",
+      "rice": 1760,
+      "route_ms": 286,
+      "seconds": 30.9,
+      "skills": 6,
+      "stage": 10,
+      "stone": 90,
+      "team": [
+        "vang",
+        "muc",
+        "bao",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 1,
+      "attempt": 4,
+      "formation": [
+        25,
+        15,
+        29,
+        17,
+        18
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 1,
+      "outcome": "lost",
+      "reason": "Bắp gục sớm nhất (giây 6,3) vì Hộ Vệ Đa Cổ. Gây đau nhất: Chuột đồng (502).",
+      "rice": 1760,
+      "route_ms": 250,
+      "seconds": 27.6,
+      "skills": 5,
+      "stage": 10,
+      "stone": 90,
+      "team": [
+        "vang",
+        "muc",
+        "bao",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 3,
+      "attempt": 5,
+      "formation": [
+        25,
+        18,
+        29,
+        17,
+        15
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 4,
+      "outcome": "lost",
+      "reason": "Bắp gục sớm nhất (giây 6,3) vì Hộ Vệ Đa Cổ. Gây đau nhất: Hộ Vệ Đa Cổ (535).",
+      "rice": 1760,
+      "route_ms": 332,
+      "seconds": 43.8,
+      "skills": 9,
+      "stage": 10,
+      "stone": 90,
+      "team": [
+        "vang",
+        "muc",
+        "bao",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 3,
+      "attempt": 6,
+      "formation": [
+        29,
+        18,
+        25,
+        17,
+        15
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 4,
+      "outcome": "lost",
+      "reason": "Bắp gục sớm nhất (giây 6,3) vì Hộ Vệ Đa Cổ. Gây đau nhất: Hộ Vệ Đa Cổ (488).",
+      "rice": 1760,
+      "route_ms": 267,
+      "seconds": 40.8,
+      "skills": 9,
+      "stage": 10,
+      "stone": 90,
+      "team": [
+        "vang",
+        "muc",
+        "bao",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 1,
+      "attempt": 7,
+      "formation": [
+        29,
+        17,
+        25,
+        18,
+        15
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 0,
+      "outcome": "lost",
+      "reason": "Bắp gục sớm nhất (giây 12,0) vì Chuột đồng. Gây đau nhất: Hộ Vệ Đa Cổ (508).",
+      "rice": 1760,
+      "route_ms": 227,
+      "seconds": 33.0,
+      "skills": 8,
+      "stage": 10,
+      "stone": 90,
+      "team": [
+        "vang",
+        "muc",
+        "bao",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "assists": 1,
+      "attempt": 8,
+      "formation": [
+        29,
+        17,
+        15,
+        18,
+        25
+      ],
+      "meal": {
+        "id": "",
+        "left": 0
+      },
+      "mvp": 2,
+      "outcome": "lost",
+      "reason": "Bắp gục sớm nhất (giây 12,0) vì Chuột đồng. Gây đau nhất: Hộ Vệ Đa Cổ (537).",
+      "rice": 1760,
+      "route_ms": 240,
+      "seconds": 39.0,
+      "skills": 7,
+      "stage": 10,
+      "stone": 90,
+      "team": [
+        "vang",
+        "muc",
+        "bao",
+        "bap",
+        "lap"
+      ]
+    }
+  ],
+  "claimed": 9,
+  "failed": false,
+  "logical": "[P: (0.0, 0.0), S: (360.0, 779.0)]",
+  "native_framebuffer": true,
+  "observations": [
+    "Alternative legal role-aware placement: highlighted 28, selected empty frontline cell17 through pointer.",
+    "Pause actual button freeze=true",
+    "CLEAR M1 claimed=1 dogs=[\"vang\", \"muc\"] rice=120 stone=10",
+    "Training Vàng 1→2 rice 120→80",
+    "M2 visible tip: Chuột lẻn tìm cún yếu. Đừng để cún yếu đứng một mình ngoài rìa.",
+    "CLEAR M2 claimed=2 dogs=[\"vang\", \"muc\", \"milo\"] rice=220 stone=20",
+    "Gear after quick equip {\"collar\":{\"item\":\"tin-collar\",\"tier\":1},\"vest\":{\"item\":\"field-vest\",\"tier\":1}}",
+    "M3 visible tip: Quạ núp phía sau. Cho cún cắn đứng cùng phía để áp sát.",
+    "CLEAR M3 claimed=3 dogs=[\"vang\", \"muc\", \"milo\", \"bap\"] rice=380 stone=30",
+    "Meal selected via yard: {\"id\":\"xuong\",\"left\":5}",
+    "M4 visible tip: Giữ cọc: đứng lên ít nhất 2 trong 3 cọc.",
+    "CLEAR M4 claimed=4 dogs=[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\"] rice=560 stone=40",
+    "M5 visible tip: Chuột đầu đàn đánh đau. Để cún máu dày chặn nó.",
+    "CLEAR M5 claimed=5 dogs=[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\"] rice=760 stone=50",
+    "M6 visible tip: Thua thì đổi chỗ trước, chưa cần nâng cấp.",
+    "LOSS M6 A2 verified hint=Thử đổi chỗ: Milo lùi một hàng.; reason=Milo gục sớm nhất (giây 6,3) vì Quạ đen. Gây đau nhất: Quạ xám (355).",
+    "CLEAR M6 claimed=6 dogs=[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\"] rice=980 stone=60",
+    "M7 visible tip: Bọ có vỏ, chiêu đánh vào đau hơn đòn thường.",
+    "LOSS M7 A2 verified hint=Thử đổi chỗ: Milo lên một hàng.; reason=Vàng gục sớm nhất (giây 12,0) vì Chuột đồng. Gây đau nhất: Bọ sừng (491).",
+    "CLEAR M7 claimed=7 dogs=[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\"] rice=1220 stone=70",
+    "M8 visible tip: Cún đỡ đòn giữ cọc giữa, hai cún khác giữ hai bên.",
+    "LOSS M8 A2 verified hint=Thử đổi chỗ: Mực sang trái một ô.; reason=Đàn giữ cọc 0,0 giây, quái 20,0 giây.",
+    "CLEAR M8 claimed=8 dogs=[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\", \"bao\"] rice=1480 stone=80",
+    "Meal selected via yard: {\"id\":\"xuong\",\"left\":5}",
+    "Team tactical swap Milo→Bảo [\"vang\", \"muc\", \"bao\", \"bap\", \"lap\"]",
+    "M9 visible tip: Che cún sủa xa để chúng kịp hạ quạ.",
+    "CLEAR M9 claimed=9 dogs=[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\", \"bao\"] rice=1760 stone=90",
+    "M10 visible tip: Hộ Vệ lấy đà rồi quét ngang. Đừng đứng sát nhau.",
+    "Manual positional swap [17, 15, 18, 25, 29]→[17, 15, 29, 25, 18]",
+    "Manual positional swap [17, 15, 29, 25, 18]→[25, 15, 29, 17, 18]",
+    "Manual positional swap [25, 15, 29, 17, 18]→[25, 18, 29, 17, 15]",
+    "Manual positional swap [25, 18, 29, 17, 15]→[29, 18, 25, 17, 15]",
+    "Manual positional swap [29, 18, 25, 17, 15]→[29, 17, 25, 18, 15]",
+    "Manual positional swap [29, 17, 25, 18, 15]→[29, 17, 15, 18, 25]",
+    "Manual positional swap [29, 17, 15, 18, 25]→[18, 17, 15, 29, 25]",
+    "Progress stalled at M10; no save mutation/forced win"
+  ],
+  "physical": "(390, 844)",
+  "pointer_clicks": 207,
+  "shots": 38,
+  "wall_ms": 23856
+}

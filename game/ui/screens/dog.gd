@@ -9,6 +9,15 @@ var max_button: Button
 var star_button: Button
 var focus_button: Button
 var view: Control
+## Display-only context from the last battle hint; never part of player/save.
+var hint_target_level := 0
+var hint_stage := 0
+var hint_formation: Array[int] = []
+var hint_team: Array = []
+var hint_button: Button
+var hint_retry_button: Button
+var hint_title: Label
+var hint_shortage: Label
 
 
 func back() -> void:
@@ -17,9 +26,14 @@ func back() -> void:
 
 func build() -> void:
 	DogView.yard_backdrop(self)
-	dog_id = args.get("dog", player.starter_id())
-	if not player.state.dogs.has(dog_id):
-		dog_id = player.state.team[0]
+	var requested: Variant = args.get("dog", player.starter_id())
+	dog_id = requested if requested is String and player.state.dogs.has(requested) else player.state.team[0]
+	var target: Variant = args.get("hint_target_level", 0)
+	# A target belongs only to the exact owned dog in the route, not the normal
+	# profile fallback. Invalid/missing hints keep the ordinary view.
+	if requested is String and requested == dog_id and target is int and target > 0 and target <= GameData.economy().growth.max_level and app.unlocked("level"):
+		hint_target_level = target
+		_read_retry_context()
 	var data := GameData.dog(dog_id)
 	var dog: Dictionary = player.state.dogs[dog_id]
 	frame("%s · %s" % [player.dog_name(dog_id), OdLocale.text(data.breed)])
@@ -32,6 +46,7 @@ func build() -> void:
 	if args.get("changed", false) and view is DogView:
 		view.celebrate()
 
+	_build_level_hint(dog)
 	var status_row := row(body, 4)
 	status_row.add_child(wrapped(OdLocale.text("%s · tầm %d", [OdLocale.text(Texts.ROLES[data.role]), data.range]), 14, UiTheme.PRIMARY, true))
 
@@ -56,6 +71,127 @@ func build() -> void:
 	if app.unlocked("level") and dog.level < GameData.economy().growth.max_level:
 		UiTheme.decorate(primary_button, "rice", 26)
 	paper_cards()
+
+
+## First scroll card after the portrait: preserve the exact tested target and
+## quote the whole remaining cost. Ordinary footer still upgrades one level.
+func _build_level_hint(dog: Dictionary) -> void:
+	if hint_target_level <= 0:
+		return
+	var box := card(body, UiTheme.PRIMARY)
+	box.name = "LevelHintCard"
+	var current: int = dog.level
+	var suggested := "Mức đề xuất" if OdLocale.language == "vi" else "Suggested target"
+	var title := OdLocale.text("%s cấp %d → %d", [player.dog_name(dog_id), current, hint_target_level])
+	if current >= hint_target_level:
+		title = "%s · %s" % [OdLocale.text("Đã đạt"), OdLocale.text("Cấp %d", hint_target_level)]
+	hint_title = wrapped("%s\n%s" % [suggested, title], 16, UiTheme.PRIMARY, true, true)
+	hint_title.name = "HintTarget"
+	hint_title.accessibility_name = hint_title.text
+	box.add_child(hint_title)
+	if current >= hint_target_level:
+		_build_hint_retry(box)
+		return
+
+	var cost := _hint_cost(current, hint_target_level)
+	var caption := "%s → %s · %s" % [OdLocale.text("Lên cấp"), OdLocale.text("Cấp %d", hint_target_level), OdLocale.text("%s cơm", Player.group(cost))]
+	hint_button = button(caption, _apply_level_hint.bind(dog_id, hint_target_level, current, cost), 56, 52)
+	hint_button.name = "HintUpgradeTarget"
+	hint_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint_button.accessibility_name = caption
+	hint_button.tooltip_text = caption
+	UiTheme.decorate(hint_button, "rice", 22)
+	UiTheme.set_gold(hint_button, true)
+	hint_button.disabled = player.state.rice < cost
+	box.add_child(hint_button)
+	if hint_button.disabled:
+		hint_shortage = wrapped(OdLocale.text("Thiếu %s cơm", Player.group(cost - player.state.rice)), 14, UiTheme.MUTED, true, true)
+		hint_shortage.name = "HintShortage"
+		hint_shortage.accessibility_name = hint_shortage.text
+		box.add_child(hint_shortage)
+	_build_hint_retry(box)
+
+
+func _read_retry_context() -> void:
+	var stage: Variant = args.get("hint_stage", 0)
+	var cells: Variant = args.get("hint_formation", [])
+	var team: Variant = args.get("hint_team", [])
+	if not stage is int or stage < 1 or stage > app.max_open_stage() or not cells is Array or not team is Array:
+		return
+	if cells.size() != team.size() or cells.is_empty() or team != player.team_for_stage(stage):
+		return
+	var checked: Array[int] = []
+	for cell: Variant in cells:
+		if not cell is int or cell < 15 or cell >= 30 or checked.has(cell):
+			return
+		checked.append(cell)
+	hint_stage = stage
+	hint_formation = checked
+	hint_team = team.duplicate()
+
+
+func _retry_context_valid() -> bool:
+	return hint_stage > 0 and hint_stage <= app.max_open_stage() and not hint_formation.is_empty() and hint_team == player.team_for_stage(hint_stage)
+
+
+func _build_hint_retry(box: VBoxContainer) -> void:
+	if not _retry_context_valid():
+		return
+	var original := "Đội hình cũ" if OdLocale.language == "vi" else "Original formation"
+	var caption := "%s · %s" % [OdLocale.text("Đánh lại màn %d", hint_stage), original]
+	hint_retry_button = button(caption, _retry_hint_setup)
+	hint_retry_button.name = "HintRetry"
+	hint_retry_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint_retry_button.accessibility_name = caption
+	hint_retry_button.tooltip_text = caption
+	UiTheme.decorate(hint_retry_button, "sword", 20)
+	box.add_child(hint_retry_button)
+
+
+func _retry_hint_setup() -> void:
+	if app.screen != self or not _retry_context_valid():
+		return
+	var cells: Array[int] = hint_formation.duplicate()
+	app.open_stage(hint_stage)
+	# Clicking Retry is the explicit choice to restore the tested layout.
+	# A normal change has its own formation_changed bookkeeping. Neither
+	# opening the hint nor leaving a dog profile modifies formation.
+	if app.battle != null and app.battle.formation != cells:
+		app.battle.formation.assign(cells)
+		app.battle.formation_changed.emit(app.battle.formation)
+		app.battle.enter_setup()
+
+
+func _hint_cost(current: int, target: int) -> int:
+	var total := 0
+	for level: int in range(current, target):
+		total += Progression.level_cost(level)
+	return total
+
+
+## The button is an explicit opt-in. Revalidate a stale quote on click and
+## rebuild instead of charging more/differently from what the user saw.
+func _apply_level_hint(id: String, target: int, quoted_level: int, quoted_cost: int) -> void:
+	if app.screen != self or id != dog_id or target != hint_target_level or not player.state.dogs.has(id) or not app.unlocked("level"):
+		return
+	var level: int = player.state.dogs[id].level
+	if target <= level or target > GameData.economy().growth.max_level or level != quoted_level or _hint_cost(level, target) != quoted_cost or player.state.rice < quoted_cost:
+		_refresh_profile()
+		return
+	_level_up(target)
+
+
+## Context remains on same-profile edits and voluntary one-level upgrades.
+## Leaving via Back or opening another dog uses an ordinary profile route.
+func _refresh_profile() -> void:
+	var route := {"dog": dog_id}
+	if hint_target_level > 0:
+		route["hint_target_level"] = hint_target_level
+		if _retry_context_valid():
+			route["hint_stage"] = hint_stage
+			route["hint_formation"] = hint_formation.duplicate()
+			route["hint_team"] = hint_team.duplicate()
+	app.go("dog", route)
 
 
 # Character sheet is read-only. All swaps, upgrades and Quick Equip stay in Bag.
@@ -234,7 +370,9 @@ func _build_level(dog: Dictionary) -> void:
 	_stat(grid, "power", "Lực", Player.group(power) + _gain(Fx.points(next.power_m) - power))
 	_stat(grid, "speed", "Tốc", str(now.speed))
 	var reach := player.max_affordable_level(dog_id)
-	if reach > int(dog.level) + 1:
+	# While a tested target is outstanding, do not offer a second ambiguous
+	# multi-level "max" button that may spend beyond it. Footer is still +1.
+	if reach > int(dog.level) + 1 and hint_target_level <= int(dog.level):
 		max_button = button(OdLocale.text("Nâng tối đa: lên cấp %d", reach), _level_up.bind(reach))
 		UiTheme.decorate(max_button, "upgrade", 24)
 
@@ -272,7 +410,7 @@ func _build_stars(dog: Dictionary) -> void:
 	if cost > 0:
 		star_button = button(OdLocale.text("Lên sao (+15%)"), func() -> void:
 			if app.done(player.star_up(dog_id), "equip"):
-				app.go("dog", {"dog": dog_id}))
+				_refresh_profile())
 		UiTheme.decorate(star_button, "star", 22)
 		star_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		star_button.disabled = have < cost
@@ -280,11 +418,11 @@ func _build_stars(dog: Dictionary) -> void:
 	var focused: bool = player.state.focus == dog_id
 	focus_button = button(OdLocale.text("✓ Đang nhận mảnh" if focused else "Nhận mảnh"), func() -> void:
 		if app.done(player.set_focus(dog_id)):
-			app.go("dog", {"dog": dog_id}))
+			_refresh_profile())
 	focus_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(focus_button)
 
 
 func _level_up(target: int) -> void:
 	if app.done(player.level_up(dog_id, target), "equip"):
-		app.go("dog", {"dog": dog_id})
+		_refresh_profile()

@@ -644,7 +644,26 @@ func _run_hint() -> void:
 func _apply_hint(found: Dictionary) -> void:
 	play_log.event("hint_used", {"stage": _lost_stage, "kind": "move" if found.has("cells") else "level"})
 	if found.has("dog"):
-		go("dog", {"dog": found.dog})
+		var id: Variant = found.dog
+		# Do not route a stale / borrowed-dog hint to a different owned dog.
+		if not id is String or not player.state.dogs.has(id):
+			show_toast(Player.REASONS.get("not_owned", "Chưa làm được."))
+			return
+		var route := {"dog": id}
+		var display: Variant = found.get("display", {})
+		if display is Dictionary and display.get("kind", "") == "level":
+			var target: Variant = display.get("level", 0)
+			if target is int and target > 0 and target <= GameData.economy().growth.max_level:
+				route["hint_target_level"] = target
+				# The solver used this exact stage, team and formation. Keep only
+				# a route snapshot (not a save edit) so retry returns to setup.
+				if battle != null and _lost_stage > 0 and _lost_stage <= max_open_stage():
+					route["hint_stage"] = _lost_stage
+					route["hint_formation"] = battle.formation.duplicate()
+					route["hint_team"] = player.team_for_stage(_lost_stage).duplicate()
+		go("dog", route)
+		return
+	if battle == null or not found.has("cells"):
 		return
 	battle.formation.assign(found.cells)
 	battle.formation_changed.emit(battle.formation)
