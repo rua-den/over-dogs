@@ -1,0 +1,4 @@
+error: Failed to fetch: https://download-r2.pytorch.org/whl/cpu/torchaudio-2.5.1%2Bcpu-cp312-cp312-linux_x86_64.whl
+  cause: error sending request for url (https://download-r2.pytorch.org/whl/cpu/torchaudio-2.5.1%2Bcpu-cp312-cp312-linux_x86_64.whl)
+  cause: client error (Connect)
+  cause: operation timed out
