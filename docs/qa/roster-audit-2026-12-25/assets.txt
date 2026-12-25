@@ -1,0 +1,82 @@
+NATIVE CLIPS: id | action | rows×frames | atlas | cell | pivot | distinct/total | literal L/R-mirror matches | path | sha256
+vang-battle	idle	4×2	256×512	128	[64, 119]	8/8	0	game/assets/sprites/vang-battle_idle.png	60ad067222fd527abb522c2d67f03cead0e6239c2dd93cc1542c6a34daed203d
+vang-battle	run	4×4	512×512	128	[64, 119]	16/16	0	game/assets/sprites/vang-battle_run.png	7a289e147e1007d434aa2dc47d52a3daa3d700364d8de8ac89ef6b7c085f2384
+border-collie	idle	4×2	512×1024	256	[128, 238]	8/8	0	game/assets/sprites/border-collie_idle.png	398a08583f18d559d253c5cf8f1e1cd7f6e35bc7133dd16cb45bfc6cb44e99d2
+border-collie	run	4×4	512×512	128	[64, 115]	16/16	0	game/assets/sprites/border-collie_run.webp	fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2
+samoyed	idle	4×2	256×512	128	[64, 119]	8/8	0	game/assets/sprites/samoyed_idle.png	14442ab5c489f920659295b4d291eb9aa3d7d51b3f67f62f8f55e6fa0101fa00
+samoyed	run	4×4	512×512	128	[64, 119]	16/16	0	game/assets/sprites/samoyed_run.png	03de75175bcb4bf06384caf53362b0d53ccba483be7d1ab5061def13ad983691
+milo	idle	4×2	512×1024	256	[128, 238]	8/8	0	game/assets/sprites/milo_idle.png	3cde1b5cee9eacb7e53a74ae522d117c52a6f1777fd43e4c23d478d69106934d
+milo	run	4×4	1024×1024	256	[128, 238]	16/16	0	game/assets/sprites/milo_run.png	22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d
+milo	bite	4×4	1024×1024	256	[128, 238]	16/16	0	game/assets/sprites/milo_bite.png	4a6e50d39388825350293b0fd48b0bad172057b5d42e45df7fc46f0a9226dc88
+dachshund	idle	4×2	256×512	128	[64, 119]	8/8	0	game/assets/sprites/dachshund_idle.png	21ade0712201a8738ff1f466d573c14c95d80b4f14c22558b45fc898805dd5be
+dachshund	run	4×4	512×512	128	[64, 113]	16/16	0	game/assets/sprites/dachshund_run.webp	aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2
+phu-quoc	idle	4×2	256×512	128	[64, 119]	8/8	0	game/assets/sprites/phu-quoc_idle.png	3a7234ea8b92fdef4102ee70ca02f545751b37cad1397042891a276326df0dd5
+phu-quoc	run	4×4	512×512	128	[64, 119]	16/16	0	game/assets/sprites/phu-quoc_run.png	d59e530714ed0657ee6e7f3dc902db7e976689e3aaf26fac649bc669b61f6e59
+golden-retriever	idle	4×2	512×1024	256	[128, 238]	8/8	0	game/assets/sprites/golden-retriever_idle.png	06dfacc48a8ee2beeb60be02534dc406aa7d4571750d6288e13cde563b131f10
+golden-retriever	run	4×4	512×512	128	[64, 114]	16/16	0	game/assets/sprites/golden-retriever_run.webp	817b32fae2bf30ff210c697fc8a6bb49f73cc0727b9cf89aa21b6f3fb259c3d2
+beagle	idle	4×2	256×512	128	[64, 119]	8/8	0	game/assets/sprites/beagle_idle.png	a5f3f563dd5c65e1719287cae010080a379e7540c7fb1bc53ea6dd91da2b6c8c
+beagle	run	4×4	512×512	128	[64, 119]	16/16	0	game/assets/sprites/beagle_run.png	200f17a85e6df30dcfb42cedf7fb9ffe4cdb207d276e7742d57b7a27c40d17f2
+poodle	idle	4×2	256×512	128	[64, 119]	8/8	0	game/assets/sprites/poodle_idle.png	6b4c22b86f002a1c1e7aca47c4d4c59767b3bd7d4c0a6cf2420ab8217807e7e4
+poodle	run	4×4	512×512	128	[64, 119]	16/16	0	game/assets/sprites/poodle_run.png	4aa929ca0550041f7adbf244c6a351c23e8968975a9234a93e40f5c7666d7526
+siberian-husky	idle	4×2	512×1024	256	[128, 238]	8/8	0	game/assets/sprites/siberian-husky_idle.png	2f03e6f94376cd386dc2bdc9da111a3ff2bb503592781e7674f1bcbd908bbb07
+siberian-husky	run	4×4	512×512	128	[64, 119]	16/16	0	game/assets/sprites/siberian-husky_run.png	005e2eb72bc066b85f6a2bc2381853dec671775db45d936b1b50264e3b699e38
+pug	idle	4×2	256×512	128	[64, 119]	8/8	0	game/assets/sprites/pug_idle.png	94b96989c775cc6f0e57f2f60e0dcaa786740b5c0060ea80abee1bc98939b43b
+pug	run	4×4	512×512	128	[64, 113]	16/16	0	game/assets/sprites/pug_run.webp	9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480
+pembroke-corgi	idle	4×2	512×1024	256	[128, 238]	8/8	0	game/assets/sprites/pembroke-corgi_idle.png	015c7e649e26ddb1955af334763a13390ced4b66a3892e58c790714887e9de40
+pembroke-corgi	run	4×4	512×512	128	[64, 119]	16/16	0	game/assets/sprites/pembroke-corgi_run.png	0043cb51956909c5189aae3e92428a2d89e8c5bb50a28863475d4445a7e427c0
+
+MILO ARCHIVE
+Milo archive	idle	4×2	512×1024	256	[128, 238]	8/8	0	assets/milo/v002/idle.png	3cde1b5cee9eacb7e53a74ae522d117c52a6f1777fd43e4c23d478d69106934d
+Milo archive	walk	4×4	1024×1024	256	[128, 238]	16/16	0	assets/milo/v002/walk.png	f070cf16ff74fed73a9be36f3d35662c8c0a888eaf51baa5a27b9d4045d43430
+Milo archive	run	4×4	1024×1024	256	[128, 238]	16/16	0	assets/milo/v002/run.png	22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d
+Milo archive	bite	4×4	1024×1024	256	[128, 238]	16/16	0	assets/milo/v002/bite.png	4a6e50d39388825350293b0fd48b0bad172057b5d42e45df7fc46f0a9226dc88
+Milo archive	mark	4×4	1024×1024	256	[128, 238]	16/16	0	assets/milo/v002/mark.png	a459e77ffae93ab87745944bbffe13051a417722084d2f6e2b1c80e08e5aabc0
+
+HTML-ONLY LEGACY RUN (not runtime)
+co-vang	run	4×4	512×512	128	None	16/16	0	prototypes/p0a5-04/art/run/co-vang.webp	07e628cdc7950192ddeac1691fba39250c702e7c0e94969b36e06f902ad9b8d2
+na	run	4×4	1024×1024	256	[128, 238]	16/16	0	prototypes/p0a5-03/na256.png	ac3c7ceeccf79a74f99806f1237a6ae12911f69c9fe97c7660a25fbdaf67c082
+cardigan	run	4×4	512×512	128	[64, 119]	16/16	0	prototypes/p0a5-04/art/run-v2/cardigan.png	23a4647545af1cce8d584f43c56058de24f8bedf624c178fdeb12a464a344cd0
+chihuahua	run	4×4	512×512	128	[64, 119]	16/16	0	prototypes/p0a5-04/art/run-v2/chihuahua.png	c029b136e8721b46778ffb50422d9050fa402e78be4f85447bb34b100eec4866
+dalmatian	run	4×4	512×512	128	[64, 119]	16/16	0	prototypes/p0a5-04/art/run-v2/dalmatian.png	3d27d2e97285f9f3ec0b09b90c467172e00bb83e6774896cd649f50315e75b3d
+schnauzer	run	4×4	512×512	128	[64, 119]	16/16	0	prototypes/p0a5-04/art/run-v2/schnauzer.png	86c49632f7074176620d42620a64ba197c5a5cd8081582e495fb60d0d3e486a8
+
+GEAR FILES (registered native Idle candidates, separate from exact fitted QA)
+vang	12/12 idle	10/12 run	game/assets/gear/vang-battle
+muc	10/12 idle	0/12 run	game/assets/gear/border-collie
+tuyet	0/12 idle	0/12 run	game/assets/gear/samoyed
+milo	12/12 idle	0/12 run	game/assets/gear/milo
+lap	10/12 idle	0/12 run	game/assets/gear/dachshund
+xoay	0/12 idle	0/12 run	game/assets/gear/phu-quoc
+bap	10/12 idle	10/12 run	game/assets/gear/golden-retriever
+dau	0/12 idle	0/12 run	game/assets/gear/beagle
+xu	0/12 idle	0/12 run	game/assets/gear/poodle
+may	0/12 idle	0/12 run	game/assets/gear/siberian-husky
+bao	10/12 idle	0/12 run	game/assets/gear/pug
+bong	0/12 idle	0/12 run	game/assets/gear/pembroke-corgi
+
+EXPANSION: id | registered dirs | distinct pixels 128/48 | mirrored counterpart hashes | atlas geometry/pivot/loop | source manifest SHA256
+whippet	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	c5303477e086756b757e8e1eb4c737374b58fd23f3dfe8f6e2c2745268f3d12e
+basset-hound	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	46011d7f085524bd0b87d0312b8691fec77bc973a8551cc9d01614330da6f7eb
+bedlington-terrier	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	5a6608d7ab0e7d8ad55bf620934b26f8155ccb7b91074172e9fa29fe73eb66b9
+bull-terrier	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	7e0eb76417a94d2f77f09d255b1826bec5230db51f65d5f5a62faa1f50bb282f
+papillon	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	9eaf96a6baaf9b0eed4f67f7873b5c2a98c6ed0094cf4bf1728ee3db0907d053
+komondor	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	7d8f7c306b9242204504d6dece791bd9a9e595ba4e521ea78d9ab88a4b1ec334
+basenji	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	9d2645192dfeffd991db501b3c7ae505a21d57e2c407e507ae3ed926d6ac511e
+shih-tzu	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	97eda79b25105adc2d2ee1f4bdfbba67854ed686d03f543c17e4f9de809ea0fa
+pharaoh-hound	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	a9f26941dbcf5f21b09a64a114fb67527653a2c4a09197f764085ec8d707e82c
+borzoi	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	004c5f47fdce8c072d81b73e94d5a341b086400bdec78930823ff6a56a794585
+newfoundland	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	c3460477ab6737475410d07a5574f85c851d9aeed7faf22559d8227d555d3958
+chow-chow	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	440c9b396b63e17a1ca2451ff3c238d2a39c39eab70b6ec34378826631985e02
+boxer	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	de84fc071e416d2594bdccbba14d2f69a3955a85efafca40f431241967ee3eac
+australian-cattle-dog	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	f0e586a74084eaad50214e927c2c671bdab119bbfa7cccf4b9511a8f86e880e1
+afghan-hound	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	d09c409445f63ff3232841a5a45bb9fd3cd7df7d4e81605d871abf2d85fb9a5a
+airedale-terrier	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	3e11a1991c6e45bbc37f61fb055096b64087d0c4172a0266dffc4cb84bf59ccb
+great-dane	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	78242af5b8956ced154ee55641cc9e950fe4956ee9481ae4c8127af285b8ec4f
+english-springer-spaniel	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	559d79f79f52e90398ac018e7c463af492bc37f93a57ec7478a8d21e2b045271
+shar-pei	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	1a936083aa070c753b87680222951e4e226641c459b3423995f98d259c410a32
+bergamasco	8/8	96/96 96/96	0	8 strips 1536×128; pivot [64, 116]; 376ms	17f32458c7f5c6d1a5c8ea37f423ea8a68eb313a2293c1a317751141051ac14d
+
+VANG RUN8 WIP:
+8 dirs; distinct frames 96 96 manifest 961b11d9379b2a25340487d3e0a1695271d21f676f23be78bdb397e69295c1a6 status PRIVATE_CANDIDATE_NOT_RUNTIME
+Vang native runtime separate from WIP; no approval inferred.
+PASS file/cell/digest audit; static crops not artistic/gait certification
