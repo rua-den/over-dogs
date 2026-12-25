@@ -148,7 +148,7 @@ func _run() -> void:
 					ck(name != null and name.get_total_character_count() == USER_NAME.length(), "roster collision name not auto-translated")
 					ck(includes(app.screen,"Lv. 60"), "real roster levels English")
 				"dog":
-					ck(app.screen.title_label.text == USER_NAME + " · Village dog" and includes(app.screen,"Wearing 1 items"), "actual profile title/worn status English")
+					ck(app.screen.title_label.text == USER_NAME + " · Village dog" and not includes(app.screen,"Wearing 1 items"), "actual profile title, no equipment controls or status")
 					ck(includes(app.screen,"Tank · range 1") and includes(app.screen,"HP"), "profile skill/stat labels English")
 				"bag":
 					ck(includes(app.screen,"Wearing: Tin Collar") and app.screen.tab_buttons.collar.text.is_empty() and app.screen.tab_buttons.collar.tooltip_text == "Collar" and app.screen.tab_buttons.collar.icon != null and app.screen.tab_buttons.collar.accessibility_name == "Collar", "actual inventory names and gear slot English")

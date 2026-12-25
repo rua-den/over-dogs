@@ -59,7 +59,7 @@ func run() -> void:
 			await settle()
 			var nav: Button = app.screen.map_button
 			var scale_by := root.get_screen_transform().get_scale().abs()
-			ck(nav.size.x == 52 and nav.size.y >= 52, "compact yard toolbar")
+			ck(nav.size.x == 76 and nav.size.y >= 52, "compact labeled yard toolbar")
 			ck(minf(nav.size.x*scale_by.x,nav.size.y*scale_by.y)>=44, "yard map tap >=44 physical px")
 			ck(nav.icon.get_width()>=64 and nav.texture_filter==CanvasItem.TEXTURE_FILTER_LINEAR,"sharp hi-DPI nav")
 			for id: String in Player.MEALS:

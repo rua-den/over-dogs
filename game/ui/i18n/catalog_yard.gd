@@ -1,6 +1,16 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"Nâng %s": "Upgrade %s",
+	"%s cấp %d → %d": "%s level %d → %d",
+	"Đá rèn %s/%s": "Stones %s/%s",
+	"Trang bị chưa mở.": "Gear is locked.",
+	"Kho đồ": "Inventory",
+	"Rãnh chung cả đàn": "Pack-wide slot",
+	"%s cấp %d": "%s level %d",
+	"Đang mặc": "Equipped",
+	"Ô này đang trống.": "This slot is empty.",
+	"Trong kho": "In stock",
 	"1/3 · Chạm cún dưới mũi tên để xem chiêu.": "1/3 · Tap the pup under the arrow to see its skill.",
 	"2/3 · Chạm ô có mũi tên để dời cún.": "2/3 · Tap the marked tile to move your pup.",
 	"3/3 · Bạn xếp đội, cún tự đánh. Bấm Bắt đầu!": "3/3 · You place them; they fight. Press Start!",

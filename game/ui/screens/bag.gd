@@ -1,5 +1,5 @@
 extends "res://ui/screens/screen.gd"
-## Đồ theo ô, bốn rãnh nâng chung cả đội, và "mặc nhanh".
+## Kho đồ theo ô. Một rãnh nâng cấp của danh mục đang xem; mặc nhanh tại đây.
 
 const SLOT_NAMES := {"collar": "Vòng cổ", "vest": "Áo", "band": "Khăn", "paws": "Giày"}
 const TIER_NAMES: Array[String] = ["", "Thường", "Tốt", "Quý"]
@@ -27,7 +27,7 @@ func build() -> void:
 	return_dog = args.get("return_dog", args.get("dog", ""))
 	dog_id = args.get("dog", player.state.team[0])
 	slot = args.get("slot", "collar")
-	frame(OdLocale.text("Túi đồ"))
+	frame(OdLocale.text("Kho đồ"))
 	_build_worn_preview()
 
 	var people := ScrollContainer.new()
@@ -62,58 +62,65 @@ func build() -> void:
 		UiTheme.set_gold(tab, key == slot)
 		tabs.add_child(tab)
 		tab_buttons[key] = tab
-	_build_items()
 	_build_tracks()
+	_build_items()
 	var quick := primary(OdLocale.text("Mặc nhanh cho %s", player.dog_name(dog_id)), _best)
 	UiTheme.decorate(quick, "gear", 24)
 	quick.focus_mode = Control.FOCUS_ALL
+	quick.disabled = not app.unlocked("gear")
 	var quick_ring := ring.duplicate() as StyleBoxFlat
 	quick_ring.border_color = UiTheme.GOLD_INK
 	quick.add_theme_stylebox_override("focus", quick_ring)
+	paper_cards()
 
 
 func _build_tracks() -> void:
 	var tracks := card(body)
-	tracks.add_child(wrapped(OdLocale.text("Rãnh đồ chung cả đội. Thay đồ không mất gì."), 13, UiTheme.MUTED))
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 6)
-	grid.add_theme_constant_override("v_separation", 6)
-	tracks.add_child(grid)
-	for key: String in GameData.SLOTS:
-		var level: int = player.state.slots[key]
-		var top: bool = level >= GameData.economy().growth.max_slot
-		var cost := Progression.slot_cost(level)
-		var heading := HBoxContainer.new()
-		heading.add_theme_constant_override("separation", 5)
-		heading.alignment = BoxContainer.ALIGNMENT_CENTER
-		var category := TextureRect.new()
-		category.texture = UiTheme.icon(key)
-		category.custom_minimum_size = Vector2(24, 24)
-		category.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		category.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		heading.add_child(category)
-		heading.add_child(UiTheme.label(OdLocale.text("Cấp %d", level), 14, UiTheme.INK, true))
-		var price := HBoxContainer.new()
-		price.add_theme_constant_override("separation", 4)
-		price.alignment = BoxContainer.ALIGNMENT_CENTER
-		if top:
-			price.add_child(UiTheme.label(OdLocale.text("Tối đa"), 13, UiTheme.MUTED))
-		else:
-			var currency := TextureRect.new()
-			currency.texture = UiTheme.icon("stone")
-			currency.custom_minimum_size = Vector2(20, 20)
-			currency.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			currency.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			price.add_child(currency)
-			price.add_child(UiTheme.label(Player.group(cost), 15, UiTheme.INK, true))
-		var node := tile(_upgrade.bind(key), Vector2(120, 60), [heading, price])
-		node.tooltip_text = OdLocale.text("%s cấp %d\n%s", [OdLocale.text(SLOT_NAMES[key]), level, OdLocale.text("Tối đa") if top else OdLocale.text("Nâng: %s đá", Player.group(cost))])
-		node.accessibility_name = node.tooltip_text
-		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		node.disabled = top or player.state.stone < cost
-		grid.add_child(node)
-		track_buttons[key] = node
+	var key := slot
+	var level: int = player.state.slots[key]
+	var top: bool = level >= GameData.economy().growth.max_slot
+	var cost := Progression.slot_cost(level)
+	var line := row(tracks, 6)
+	var icon := TextureRect.new()
+	icon.texture = UiTheme.icon(key)
+	icon.name = "UpgradeCategoryIcon"
+	# Gold line art is intended for forest panels; darken only this paper-card icon.
+	icon.modulate = Color("#315346")
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(28, 28)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(icon)
+	var text := VBoxContainer.new()
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(text)
+	var heading := OdLocale.text("%s cấp %d", [OdLocale.text(SLOT_NAMES[key]), level]) if top else OdLocale.text("%s cấp %d → %d", [OdLocale.text(SLOT_NAMES[key]), level, level + 1])
+	text.add_child(wrapped(heading, 14, UiTheme.INK, true))
+	text.add_child(wrapped("Rãnh chung cả đàn", 12, UiTheme.MUTED))
+	if not top:
+		var prev := Progression.gear_bonus({key: {"tier":1}}, player.state.slots)
+		var upgraded: Dictionary = player.state.slots.duplicate()
+		upgraded[key] = level + 1
+		var next := Progression.gear_bonus({key: {"tier":1}}, upgraded)
+		var row_up := HBoxContainer.new()
+		row_up.name = "UpgradePreview"
+		text.add_child(row_up)
+		for stat: String in prev:
+			if next[stat] != prev[stat]:
+				_stat_badge(row_up, stat, _signed_percent(next[stat] - prev[stat]), UiTheme.HP)
+	var node := button(OdLocale.text("Tối đa") if top else OdLocale.text("Nâng %s", Player.group(cost)), _upgrade.bind(key), 92, 52)
+	node.add_theme_font_size_override("font_size", 13)
+	UiTheme.decorate(node, "check" if top else "stone", 20)
+	node.tooltip_text = OdLocale.text("%s cấp %d\n%s", [OdLocale.text(SLOT_NAMES[key]), level, OdLocale.text("Tối đa") if top else OdLocale.text("Nâng: %s đá", Player.group(cost))])
+	node.accessibility_name = node.tooltip_text
+	node.disabled = top or player.state.stone < cost or not app.unlocked("gear")
+	UiTheme.set_gold(node, not node.disabled)
+	line.add_child(node)
+	if not top:
+		text.add_child(wrapped(OdLocale.text("Đá rèn %s/%s", [Player.group(player.state.stone), Player.group(cost)]), 12, UiTheme.MUTED))
+	if not app.unlocked("gear"):
+		text.add_child(wrapped("Trang bị chưa mở.", 12, UiTheme.MUTED))
+	track_buttons[key] = node
 
 
 ## Bản xem trước cố định giữa tiêu đề và phần chọn món: không nhận chạm, không chặn cuộn.
@@ -234,29 +241,35 @@ func _compare(box: Control, item: String, tier: int, wearing: bool) -> void:
 
 func _build_items() -> void:
 	var worn: Dictionary = player.state.dogs[dog_id].gear.get(slot, {})
+	body.add_child(wrapped("Đang mặc", 14, UiTheme.GOLD, true))
 	if not worn.is_empty():
 		_item_row(worn.item, worn.tier, 1, true)
+	else:
+		body.add_child(wrapped("Ô này đang trống.", 13, UiTheme.MUTED))
+	body.add_child(wrapped("Trong kho", 14, UiTheme.GOLD, true))
+	var found := false
 	for entry: Dictionary in GameData.gear().items:
 		if entry.slot != slot:
 			continue
 		for tier: int in [3, 2, 1]:
 			var count: int = player.state.bag.get("%s:%d" % [entry.id, tier], 0)
-			if count > 0 and not (worn.get("item") == entry.id and worn.get("tier") == tier):
-				_item_row(entry.id, tier, count, false)
-	if item_buttons.is_empty():
+			if count > 0:
+				found = true
+				_item_row(entry.id, tier, count, false, worn.get("item") == entry.id and worn.get("tier") == tier)
+	if not found:
 		body.add_child(wrapped(OdLocale.text("Chưa có %s nào. Qua màn mới sẽ có thêm.", OdLocale.text(SLOT_NAMES[slot]).to_lower()), 14,
 				UiTheme.MUTED, false, true))
 
 
-func _item_row(item: String, tier: int, count: int, wearing: bool) -> void:
+func _item_row(item: String, tier: int, count: int, wearing: bool, same_as_worn: bool = false) -> void:
 	var data := GameData.item(item)
-	var box := card(body, UiTheme.GOLD if wearing else Color("#4d8570"))
+	var box := card(body, UiTheme.GOLD if wearing else [Color("#8b8f7a"), Color("#3f9a5b"), Color("#3a7fc4")][tier - 1])
 	var line := row(box)
 	line.add_child(gear_icon(item, 48))
 	var words := VBoxContainer.new()
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(words)
-	words.add_child(wrapped("%s%s" % [OdLocale.text(data.name), " ×%d" % count if count > 1 else ""], 15, UiTheme.INK, true))
+	words.add_child(wrapped("%s%s" % [OdLocale.text(data.name), "" if wearing else " ×%d" % count], 15, UiTheme.INK, true))
 	var about := OdLocale.text(TIER_NAMES[tier])
 	if app.unlocked("sets"):
 		for entry: Dictionary in GameData.gear().sets:
@@ -264,10 +277,26 @@ func _item_row(item: String, tier: int, count: int, wearing: bool) -> void:
 				about += OdLocale.text(" · bộ ") + OdLocale.text(entry.name)
 	words.add_child(wrapped(about, 13, UiTheme.MUTED))
 	var node := button(OdLocale.text("Cởi" if wearing else "Mặc"), _wear.bind("" if wearing else item, tier), 72, 52)
-	UiTheme.icon_only(node, "remove" if wearing else "plus", OdLocale.text("Cởi" if wearing else "Mặc"), 28)
+	UiTheme.icon_only(node, "remove" if wearing else ("check" if same_as_worn else "plus"), OdLocale.text("Cởi" if wearing else ("Đang mặc món này rồi." if same_as_worn else "Mặc")), 28)
+	node.disabled = same_as_worn
 	line.add_child(node)
 	_compare(box, item, tier, wearing)
+	if wearing and app.unlocked("sets"):
+		var counts := Progression.set_counts(player.state.dogs[dog_id].gear)
+		for entry: Dictionary in GameData.gear().sets:
+			if entry.id == data.set:
+				var have: int = counts.get(entry.id, 0)
+				box.add_child(wrapped("%s %d/4 · %s" % [OdLocale.text(entry.name), have, set_text(entry, have)], 13,
+					UiTheme.GOLD if have >= 2 else UiTheme.MUTED))
 	item_buttons["%s:%d%s" % [item, tier, ":worn" if wearing else ""]] = node
+
+
+static func set_text(entry: Dictionary, count: int) -> String:
+	var stat: String = {"hp": "máu", "power": "lực", "speed": "tốc"}[entry.two.stat]
+	var four: String = {"canh": "khiên khi nguy", "chay": "vào trận nửa thanh", "san": "đòn đầu +40%"}[entry.four]
+	@warning_ignore("integer_division")
+	var percent: int = int(entry.two.pm) / 10
+	return OdLocale.text("2 món +%d%% %s%s, 4 món %s", [percent, OdLocale.text(stat), OdLocale.text(" (đang có)") if count >= 2 else "", OdLocale.text(four)])
 
 
 ## The screen receives input ahead of Main's unfocused Enter => primary shortcut.
@@ -291,16 +320,22 @@ func _show(id: String, key: String, changed: bool = false) -> void:
 
 
 func _upgrade(key: String) -> void:
+	if not app.unlocked("gear"):
+		return
 	if app.done(player.slot_up(key), "equip"):
 		_show(dog_id, slot, true)
 
 
 func _wear(item: String, tier: int) -> void:
+	if not app.unlocked("gear"):
+		return
 	if app.done(player.equip(dog_id, slot, item, tier), "equip"):
 		_show(dog_id, slot, true)
 
 
 func _best() -> void:
+	if not app.unlocked("gear"):
+		return
 	if wear_best(player, dog_id) > 0:
 		app.save_now()
 		app.play("equip")

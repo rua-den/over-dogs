@@ -41,7 +41,9 @@ func run() -> void:
 			app.go_back()
 			ck(app.screen_name=="home","%s %s: yard > bag > tab > Milo > back -> yard, got %s" % [lang,size,app.screen_name])
 			app.go("dog", {"dog":"vang"})
-			app.screen.slot_buttons.collar.pressed.emit()
+			# Preserve explicit (e.g. legacy) return-origin contract, while normal
+			# navigation enters through the single Home inventory control.
+			app.go("bag", {"dog":"vang","slot":"collar","return_dog":"vang"})
 			app.screen.dog_buttons.milo.pressed.emit()
 			app.player.state.bag["tin-collar:1"]=1
 			app.screen.tab_buttons.collar.pressed.emit()

@@ -43,15 +43,19 @@ func _run() -> void:
 			scroll.scroll_vertical = 10000
 			await frames()
 			check(not scroll.is_ancestor_of(picture) and is_equal_approx(y,picture.global_position.y), "%s %s: profile portrait stays pinned" % [dims,d.id])
-			var badge: Label = main.screen.find_child("ProfileGearStatus", true, false)
-			var available := ResourceLoader.exists("res://assets/gear/%s/red-collar.png" % d.art)
-			check(badge != null and (badge.text.contains("chưa có hình") != available), "visible worn item coverage")
+			check(main.screen.find_child("ProfileGearStatus", true, false) == null and main.screen.find_child("SkillPreview", true, false) != null, "profile no gear controls, retains skill")
 			for stat: String in ["hp","power","speed"]:
 				var icon := main.screen.find_child("Stat_" + stat, true, false) as TextureRect
 				check(icon != null and icon.texture != null and icon.mouse_filter == Control.MOUSE_FILTER_IGNORE, "runtime stat icon " + stat)
 			check(picture.get_global_rect().end.y <= scroll.global_position.y + 1 and scroll.size.y >= 116, "details remain accessible")
-			main.screen.slot_buttons.collar.pressed.emit()
-			check(main.screen_name == "bag" and main.screen.dog_id == d.id, "slot opens this dog's wardrobe")
+			main.go("home")
+			main.screen.bag_button.pressed.emit()
+			main.screen.dog_buttons[d.id].pressed.emit()
+			await frames()
+			check(main.screen_name == "bag" and main.screen.dog_id == d.id, "shared inventory selects this dog")
+			var badge: Label = main.screen.find_child("WornGearStatus", true, false)
+			var available := ResourceLoader.exists("res://assets/gear/%s/red-collar.png" % d.art)
+			check(badge != null and (badge.text.to_lower().contains("chưa có hình") != available), "worn item coverage visible in inventory")
 			tested += 1
 		print("PROFILE %s: checked %d dogs" % [dims,tested])
 	for a: Node in root.find_children("*","AudioStreamPlayer",true,false):
