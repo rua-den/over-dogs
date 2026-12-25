@@ -137,9 +137,11 @@ func _retry_context_valid() -> bool:
 func _build_hint_retry(box: VBoxContainer) -> void:
 	if not _retry_context_valid():
 		return
-	var caption := OdLocale.text("Đánh lại màn %d", hint_stage)
+	var original := "Đội hình cũ" if OdLocale.language == "vi" else "Original formation"
+	var caption := "%s · %s" % [OdLocale.text("Đánh lại màn %d", hint_stage), original]
 	hint_retry_button = button(caption, _retry_hint_setup)
 	hint_retry_button.name = "HintRetry"
+	hint_retry_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_retry_button.accessibility_name = caption
 	hint_retry_button.tooltip_text = caption
 	UiTheme.decorate(hint_retry_button, "sword", 20)

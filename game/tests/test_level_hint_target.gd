@@ -137,7 +137,7 @@ func test_case(lang: String, dims: Vector2i) -> void:
 		if id!="muc": ck(app.player.state.dogs[id]==before.dogs[id],"other dog unchanged "+id)
 	# Explicit Retry button returns to the same setup, even if disposable
 	# fixture changes the stored formation after receiving the hint.
-	ck(h.hint_retry_button!=null and h.hint_stage==11,"reached suggestion offers same-stage retry")
+	ck(h.hint_retry_button!=null and h.hint_stage==11 and h.hint_retry_button.text.contains("Đội hình cũ" if lang=="vi" else "Original formation") and h.hint_retry_button.accessibility_name==h.hint_retry_button.text,"reached suggestion explicitly offers original formation retry")
 	app.state.formation=[25,28,19,24,29]
 	await tap(h.hint_retry_button)
 	ck(app.screen_name=="battle" and app.battle.mode==Battle.Mode.SETUP and app.battle.formation==[29,28,19,24,25],"explicit retry restores exact tested layout, never auto-starts")
