@@ -17,6 +17,11 @@ const EN := {
 	"Tập xong! Đội hình và tiến độ của bạn không thay đổi.": "Practice complete! Your formation and progress are unchanged.",
 	"Về sân": "Back to yard",
 
+	"Món này:": "Item:",
+	"Khi mặc:": "When equipped:",
+	"Khi thay:": "When swapped:",
+	"Khi cởi:": "When removed:",
+	"Bộ 2/4:": "Set 2/4:",
 	"Chạm chân cún, chọn một bạn rồi chạm tên chiêu để xem sức mạnh.": "Tap the paw, pick a pup, then tap the skill to see its power.",
 	"Chọn cún và ô đồ. Xem chỉ số thay đổi trước khi mặc.": "Pick a pup and a gear slot. Compare stats before equipping.",
 	"Chọn đủ 5 cún. Nếu đàn còn ít, hàng xóm sẽ tự sang giúp.": "Choose five pups. Neighbors fill empty slots if you have fewer than five.",

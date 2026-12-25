@@ -151,42 +151,85 @@ func _build_worn_preview() -> void:
 
 
 func _stat_badge(line: Control, stat: String, amount: String, color: Color = UiTheme.INK) -> void:
+	# Keep a stat icon and its value together when a narrow card wraps.
+	var cluster := HBoxContainer.new()
+	cluster.add_theme_constant_override("separation", 3)
+	line.add_child(cluster)
 	var icon := TextureRect.new()
 	icon.texture = load("res://ui/icons/stats/%s.svg" % stat)
 	icon.custom_minimum_size = Vector2(18, 18)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	line.add_child(icon)
-	line.add_child(UiTheme.label(amount, 13, color, true))
+	cluster.add_child(icon)
+	var value := UiTheme.label(amount, 13, color, true)
+	value.tooltip_text = OdLocale.text({"hp": "Máu", "power": "Lực", "speed": "Tốc"}[stat])
+	value.accessibility_name = value.tooltip_text + " " + amount
+	cluster.add_child(value)
 
 
-# Compare the complete build, including set bonuses lost when replacing a piece.
+# Fractions from Progression.gear_bonus use 1/20000. Preserve half-slot values
+# (e.g. 2.875%) and localized decimal punctuation instead of rounding them away.
+static func _signed_percent(amount: int) -> String:
+	var number := ("%.3f" % (float(amount) / 200.0)).rstrip("0").rstrip(".")
+	if OdLocale.language != "en":
+		number = number.replace(".", ",")
+	return ("+" if amount > 0 else "") + number + "%"
+
+
+func _bonus_row(box: Control, heading: String, identity: String) -> HFlowContainer:
+	var flow := HFlowContainer.new()
+	flow.name = identity
+	flow.add_theme_constant_override("h_separation", 5)
+	flow.add_theme_constant_override("v_separation", 2)
+	box.add_child(flow)
+	flow.add_child(UiTheme.label(OdLocale.text(heading), 13, UiTheme.MUTED))
+	return flow
+
+
+# Keep the item bonus separate from the full-build prediction when equipped,
+# replaced or removed. Neither the comparison nor own-item stats change Player.
 func _compare(box: Control, item: String, tier: int, wearing: bool) -> void:
 	var dog: Dictionary = player.state.dogs[dog_id]
 	var trial := dog.duplicate(true)
+	var one := {}
+	one[slot] = {"item": item, "tier": tier}
+	var intrinsic := Progression.gear_bonus(one, player.state.slots)
+	var base := _bonus_row(box, "Món này:", "GearBase")
+	for stat: String in intrinsic:
+		if intrinsic[stat] != 0:
+			_stat_badge(base, stat, _signed_percent(intrinsic[stat]), UiTheme.INK)
+
+	var replacing: bool = trial.gear.has(slot) and not wearing
 	if wearing:
 		trial.gear.erase(slot)
 	else:
-		trial.gear[slot] = {"item": item, "tier": tier}
+		trial.gear[slot] = one[slot]
 	var before := Progression.stats(dog_id, dog, player.state.slots, player.state.team)
 	var after := Progression.stats(dog_id, trial, player.state.slots, player.state.team)
 	var diff := {"hp": after.hp - before.hp, "power": Fx.points(after.power_m) - Fx.points(before.power_m),
 			"speed": after.speed - before.speed}
-	var line := row(box, 6)
-	line.name = "GearDelta"
-	line.alignment = BoxContainer.ALIGNMENT_CENTER
+	var net := _bonus_row(box, "Khi cởi:" if wearing else ("Khi thay:" if replacing else "Khi mặc:"), "GearDelta")
 	for stat: String in diff:
 		var value: int = diff[stat]
 		if value != 0:
-			_stat_badge(line, stat, "%+d" % value, UiTheme.HP if value > 0 else UiTheme.HP_LOW)
-	if line.get_child_count() == 0:
-		line.add_child(UiTheme.label("±0", 13, UiTheme.MUTED))
-	if before.set4 != after.set4:
-		for entry: Dictionary in GameData.gear().sets:
-			if entry.id == before.set4 or entry.id == after.set4:
-				var gain: bool = entry.id == after.set4
-				box.add_child(wrapped(("+ " if gain else "− ") + OdLocale.text(entry.name) + " 4/4", 13, UiTheme.HP if gain else UiTheme.HP_LOW, true, true))
+			_stat_badge(net, stat, "%+d" % value, UiTheme.HP if value > 0 else UiTheme.HP_LOW)
+	if net.get_child_count() == 1:
+		net.add_child(UiTheme.label("±0", 13, UiTheme.MUTED))
+
+	var old_sets := Progression.set_counts(dog.gear)
+	var new_sets := Progression.set_counts(trial.gear)
+	for entry: Dictionary in GameData.gear().sets:
+		var old_two: bool = int(old_sets.get(entry.id, 0)) >= 2
+		var new_two: bool = int(new_sets.get(entry.id, 0)) >= 2
+		if old_two != new_two:
+			var pm := int(entry.two.pm) * 20 * (1 if new_two else -1)
+			var set_row := _bonus_row(box, "Bộ 2/4:", "GearSet_" + entry.id)
+			set_row.add_child(UiTheme.label(OdLocale.text(entry.name), 13, UiTheme.MUTED))
+			_stat_badge(set_row, entry.two.stat, _signed_percent(pm), UiTheme.HP if new_two else UiTheme.HP_LOW)
+		if before.set4 != after.set4 and (entry.four == before.set4 or entry.four == after.set4):
+			var gain: bool = entry.four == after.set4
+			box.add_child(wrapped(("+ " if gain else "− ") + OdLocale.text(entry.name) + " 4/4", 13, UiTheme.HP if gain else UiTheme.HP_LOW, true, true))
 
 
 func _build_items() -> void:
