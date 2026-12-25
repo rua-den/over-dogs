@@ -111,3 +111,7 @@ Chỉ mất HP thật mới có cụm sáng, neo ở sườn mục tiêu và gi�
 ## HUD OC007
 
 Kenney UI Pack 2.0 (CC0-1.0), four verified original SVGs and color-only derivatives. [License](hud/kenney-ui-pack/LICENSE.txt), [source hashes and provenance](../../docs/visual/OC007_FREE_HUD.md).
+
+## OC008 illustrated controls
+
+45 original OverDogs vector pictograms under `ui/icons`, not generated from third-party glyphs. [Art and source change report](../../docs/visual/OC008_ICON_ART.md) and exact SHA-256 [ledger](../data/ui-icon-art-v2.json).

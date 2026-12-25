@@ -118,8 +118,7 @@ func _build_tracks() -> void:
 	var icon := TextureRect.new()
 	icon.texture = UiTheme.icon(key)
 	icon.name = "UpgradeCategoryIcon"
-	# Monochrome line art: dark ink is required on this porcelain card.
-	icon.modulate = UiTheme.PAPER_INK
+	# Full-color category illustration retains its own contrasting keyline.
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.custom_minimum_size = Vector2(28, 28)

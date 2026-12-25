@@ -14,4 +14,5 @@ const BY_KIND := {
 	"nap": preload("res://ui/icons/void_skills/hp.png"),
 	"zoom": preload("res://ui/icons/void_skills/speed.png"),
 }
-const LOCK := preload("res://ui/icons/void_skills/lock.png")
+## Generic progression state uses the current OverDogs family; skill identity art above remains unchanged.
+const LOCK := preload("res://ui/icons/lock.svg")

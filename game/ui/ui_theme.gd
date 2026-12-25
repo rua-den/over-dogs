@@ -31,7 +31,7 @@ const GAUGE := Color("#ffe66b")
 
 # Bundle the tiny status alphabet: Web exports cannot rely on the OS's emoji/symbol fonts.
 const BACK_ICON: Texture2D = preload("res://ui/icons/back.svg")
-const SINGLE_INK := ["back", "close", "check", "bag", "band", "camera", "collar", "download", "flag", "gear", "guide", "home", "loan", "lock", "log", "log_off", "map", "mute", "pause", "paw", "paws", "play", "plus", "pose", "remove", "reset", "skip", "team", "upgrade", "vest", "volume"]
+const COMPACT_ICONS := ["back", "close", "check", "bag", "band", "camera", "collar", "download", "flag", "gear", "guide", "home", "loan", "lock", "log", "log_off", "map", "mute", "pause", "paw", "paws", "play", "plus", "pose", "remove", "reset", "skip", "team", "upgrade", "vest", "volume"]
 const REGULAR: Font = preload("res://assets/fonts/regular-ui.tres")
 const BOLD: Font = preload("res://assets/fonts/bold-ui.tres")
 
@@ -89,10 +89,10 @@ static func decorate(node: Button, key: String, width: int = 22) -> void:
 	# Raster import resolution must not control touch-button minimum size.
 	node.expand_icon = true
 	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	node.set_meta("single_ink", key in SINGLE_INK)
+	node.set_meta("illustrated_icon", key in COMPACT_ICONS)
 	_apply_icon_ink(node)
 	# Keep authored full-color illustrations legible; only interface glyphs shrink.
-	node.add_theme_constant_override("icon_max_width", mini(width, 20) if key in SINGLE_INK else width)
+	node.add_theme_constant_override("icon_max_width", mini(width, 20) if key in COMPACT_ICONS else width)
 
 
 ## Icon-first action: keep a meaningful text alternative without occupying button space.
@@ -110,11 +110,11 @@ static func icon_only(node: Button, key: String, localized_semantic_name: String
 		return
 	node.icon = texture
 	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	node.set_meta("single_ink", key in SINGLE_INK)
+	node.set_meta("illustrated_icon", key in COMPACT_ICONS)
 	_apply_icon_ink(node)
 	node.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	node.expand_icon = true
-	node.add_theme_constant_override("icon_max_width", mini(size, 22) if key in SINGLE_INK else size)
+	node.add_theme_constant_override("icon_max_width", mini(size, 22) if key in COMPACT_ICONS else size)
 	node.text = ""
 
 
@@ -205,16 +205,15 @@ static func set_gold(node: Button, gold: bool) -> void:
 			node.remove_theme_color_override(state)
 
 
-# Recolor line icons only. Preserve skin/food/portrait colors on selected controls.
+# Keep the new illustrated artwork in its original colors on jade and dark tiles.
+# Selected state is signaled by the existing skin; only disabled controls dim.
 static func _apply_icon_ink(node: Button) -> void:
-	var monochrome: bool = node.get_meta("single_ink", false)
-	var selected: bool = node.get_meta("gold_surface", false)
-	for state: String in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color", "icon_hover_pressed_color", "icon_disabled_color"]:
-		if monochrome:
-			var tint := MUTED if state == "icon_disabled_color" else (PRIMARY_INK if selected else INK)
-			node.add_theme_color_override(state, tint)
-		else:
-			node.remove_theme_color_override(state)
+	for state: String in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color", "icon_hover_pressed_color"]:
+		node.remove_theme_color_override(state)
+	if node.get_meta("illustrated_icon", false):
+		node.add_theme_color_override("icon_disabled_color", Color(0.65, 0.65, 0.65, 0.72))
+	else:
+		node.remove_theme_color_override("icon_disabled_color")
 
 
 static func seconds(ms: int) -> String:
