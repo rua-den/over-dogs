@@ -31,6 +31,7 @@ var hint_button: Button
 
 var _column: VBoxContainer
 var _hint_slot: VBoxContainer
+var _loss_actions: HBoxContainer
 
 
 func _badge(id: String, side: int) -> TextureRect:
@@ -123,6 +124,12 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 		rows.append(what)
 	_hint_slot = VBoxContainer.new()
 	column.add_child(_hint_slot)
+	# Campaign defeats keep the next tactical action visible without opening Stats.
+	# If a verified hint arrives, both tactical actions share one compact row.
+	if route == "campaign" and shown.outcome == "lost":
+		_loss_actions = HBoxContainer.new()
+		_loss_actions.add_theme_constant_override("separation", 6)
+		column.add_child(_loss_actions)
 	var choices := HBoxContainer.new()
 	choices.add_theme_constant_override("separation", 6)
 	column.add_child(choices)
@@ -162,7 +169,10 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		node.accessibility_name = node.text
 		node.tooltip_text = node.text
-		stats_actions.add_child(node)
+		if node == formation_button and _loss_actions != null:
+			_loss_actions.add_child(node)
+		else:
+			stats_actions.add_child(node)
 	formation_button.add_theme_font_size_override("font_size", 13)
 	UiTheme.decorate(replay_button, "sword", 16)
 	UiTheme.decorate(formation_button, "team", 16)
@@ -195,4 +205,9 @@ func show_hint(text: String, action: String) -> void:
 	hint_label.custom_minimum_size = Vector2(300, 0)
 	hint_button = UiTheme.button(action, func() -> void: hint_pressed.emit(), Vector2(64, 52))
 	_hint_slot.add_child(hint_label)
-	_hint_slot.add_child(hint_button)
+	if _loss_actions != null:
+		hint_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hint_button.add_theme_font_size_override("font_size", 13)
+		_loss_actions.add_child(hint_button)
+	else:
+		_hint_slot.add_child(hint_button)
