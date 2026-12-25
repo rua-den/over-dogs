@@ -749,9 +749,12 @@ func popup(title: String, content: Array, buttons: Array) -> Control:
 
 func close_popup() -> void:
 	if overlay != null:
+		var return_focus: Control = get_node_or_null(overlay.get_meta("return_focus_to")) if overlay.has_meta("return_focus_to") else null
 		remove_child(overlay)
 		overlay.queue_free()
 		overlay = null
+		if is_instance_valid(return_focus) and return_focus.is_visible_in_tree():
+			return_focus.grab_focus()
 
 
 # --- Lưu, âm thanh ---
@@ -853,7 +856,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Bắt trước giao diện: nút vừa bấm còn giữ tiêu điểm không được giành phím của nút chính.
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept") and not get_viewport().gui_get_focus_owner() is LineEdit:
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus != null and focus.has_meta("skill_focus_accept"):
+		# These read-only controls deliberately own confirm. Let BaseButton handle
+		# press/release only when the control belongs to the currently active surface.
+		var surface: Control = overlay if overlay != null else screen
+		if surface != null and surface.is_ancestor_of(focus):
+			return
+	if event.is_action_pressed("ui_accept") and not focus is LineEdit:
 		var node := main_button()
 		if node != null and node.is_visible_in_tree() and not node.disabled:
 			get_viewport().set_input_as_handled()

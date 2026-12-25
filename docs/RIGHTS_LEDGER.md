@@ -16,6 +16,8 @@ Repo chưa có tệp LICENSE chung. [Ghi chú của bản HTML](../prototypes/p0
 
 ## Hình ảnh
 
+Biểu tượng kỹ năng mượn từ VOID REBIRTH theo yêu cầu chủ dự án: [nguồn, phiên bản, đăng ký và SHA-256 từng tệp](visual/DOG_SKILL_ICON_SOURCES.md). Không áp dụng một giấy phép chung cho tài nguyên khác.
+
 | Nhóm | Tệp | Nguồn tìm thấy | Bằng chứng | Dùng thương mại | Cần làm |
 |---|---|---|---|---|---|
 | Tranh concept sân và luồng chơi | `prototypes/p0a5-03/goal-v1.png` | Sổ asset ghi concept sân tạo bằng ImageGen. Chưa có ghi chép nối đúng tệp này với bản đó | [ASSET_CATALOG](ASSET_CATALOG.md), [ART_BIBLE](ART_BIBLE.md) | Chưa rõ | Chỉ dùng tham chiếu. Xác nhận nguồn tệp |

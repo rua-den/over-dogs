@@ -57,3 +57,7 @@ magick game/assets/sprites/milo_idle.png -crop 256x256+0+0 +repage -trim +repage
 ```
 
 Project Godot dùng cùng `res://assets/icon.png` cho icon và ảnh khởi động; Web export sinh favicon và Apple touch icon từ nguồn này. Không đổi ảnh hay chuyển động của Milo trong trận.
+
+### Hồ sơ kỹ năng cún
+
+[12 biểu tượng hiệu ứng và khóa mốc cấp](visual/DOG_SKILL_ICON_SOURCES.md) dùng lại tài nguyên VOID REBIRTH; ô mốc chỉ xem, không mua kỹ năng.
