@@ -596,11 +596,20 @@ func _on_fight_finished(result: Dictionary, n: int) -> void:
 	_lost_stage = n
 	if result.outcome != "won":
 		_losses += 1
+	var receipt_label := ""
 	if result.outcome == "won":
 		var first: bool = n > player.state.claimed
 		var got := player.claim_stage(n) if first else player.replay_reward(n)
 		_pending.append({"stage": n, "first": first, "reward": got.get("reward", {}), "reason": got.reason})
-	save_now()
+		if first and got.ok:
+			var loot: Dictionary = got.get("reward", {})
+			var arrival := String(loot.get("dog", ""))
+			if arrival != "":
+				receipt_label = OdLocale.text("Đón %s về đàn", GameData.dog(arrival).name)
+			elif String(loot.get("item", "")) != "":
+				receipt_label = OdLocale.text("Quà trận")
+	var saved := save_now()
+	battle.result_receipt_label = receipt_label if saved == OK else ""
 	# Đánh lại ngay trong trận phải thấy món còn lại, cấp và cún mới.
 	battle.squad = player.squad_for_stage(n)
 	# Lần thua đầu để người chơi tự tìm.

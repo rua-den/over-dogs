@@ -1,0 +1,351 @@
+extends SceneTree
+const MAIN := preload("res://ui/main.tscn")
+const Battle := preload("res://ui/battle_screen.gd")
+const Sfx := preload("res://ui/battle_fx/sfx.gd")
+var app: Control
+var evidence := ""
+var save_dir := "user://oc_core_route"
+var bouts: Array[Dictionary] = []
+var observations: Array[String] = []
+var click_count := 0
+var shots := 0
+var native := true
+var failed := false
+var size_case := Vector2i(320,568)
+var started := 0
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func settle(n:int=3) -> void:
+	for i in n: await process_frame
+
+func note(t:String) -> void:
+	observations.append(t)
+	print("OBS ",t)
+
+func must(ok:bool, text:String) -> bool:
+	if not ok:
+		failed=true
+		note("FAIL "+text)
+	return ok
+
+func shot(name_:String) -> void:
+	if not native: return
+	await settle(2)
+	await RenderingServer.frame_post_draw
+	var image_: Image = root.get_texture().get_image()
+	if image_ != null and not image_.is_empty():
+		var path := evidence.path_join("%02d-%s.png" % [shots,name_])
+		if image_.save_png(path)==OK:
+			shots+=1
+			print("SHOT ",name_," ",image_.get_size())
+
+func click(at:Vector2) -> void:
+	if not root.get_visible_rect().has_point(at):
+		must(false,"pointer outside viewport "+str(at))
+		return
+	var press := InputEventMouseButton.new()
+	press.button_index=MOUSE_BUTTON_LEFT
+	press.position=at
+	press.pressed=true
+	root.push_input(press,true)
+	var release := press.duplicate() as InputEventMouseButton
+	release.pressed=false
+	root.push_input(release,true)
+	click_count+=1
+	await settle()
+
+func tap(node:Control) -> bool:
+	if not is_instance_valid(node) or not node.is_visible_in_tree() or (node is Button and node.disabled):
+		return must(false,"Missing/disabled pointer target "+str(node)+" screen="+app.screen_name)
+	# Actual action uses input events; harness scroll only brings a reachable target into view.
+	var p:=node.get_parent()
+	while p!=null:
+		if p is ScrollContainer: p.ensure_control_visible(node)
+		p=p.get_parent()
+	await settle()
+	var at:=node.get_global_rect().get_center()
+	if not root.get_visible_rect().has_point(at): return must(false,"CTA outside viewport "+str(node)+" "+str(node.get_global_rect())+" viewport="+str(root.get_visible_rect()))
+	await click(at)
+	return true
+
+func find_button(prefix:String, scope:Node) -> Button:
+	for node:Node in scope.find_children("*","Button",true,false):
+		if node.is_visible_in_tree() and (node.text.begins_with(prefix) or node.accessibility_name.begins_with(prefix) or node.tooltip_text.begins_with(prefix)):
+			return node
+	return null
+
+func tile(b:Battle, cell:int) -> void:
+	await click(b.board.global_position+b.board.centre(cell))
+
+func make_app() -> void:
+	app=MAIN.instantiate()
+	app.save_directory=save_dir
+	app.playtest_enabled=true
+	app.bench_enabled=false
+	root.add_child(app)
+	await settle(6)
+
+func run() -> void:
+	evidence=OS.get_environment("OD_CORE_OUT")
+	if evidence.is_empty():
+		printerr("OD_CORE_OUT required"); quit(3); return
+	native=DisplayServer.get_name()!="headless"
+	if OS.get_environment("OD_CORE_SIZE")=="390":size_case=Vector2i(390,844)
+	root.size=size_case
+	started=Time.get_ticks_msec()
+	OdLocale.preference_path="user://oc_core_locale.cfg"
+	OdLocale.change("vi")
+	Sfx.volume=0.0
+	await make_app()
+	if not must(app.screen_name=="intro","fresh real intro"): await finish();return
+	await shot("intro")
+	for i in 3:
+		if not await tap(app.screen.primary_button): await finish();return
+	if not must(app.screen_name=="map","intro to real lesson map"):await finish();return
+	await shot("map-first")
+	await tap(app.screen.stage_buttons[1])
+	await tap(app.screen.fight_button)
+	if not must(app.screen_name=="battle","first battle setup"):await finish();return
+	var b: Battle=app.battle
+	b.finish_loading()
+	b.set_process(false)
+	await settle()
+	await shot("coach-1")
+	await tile(b,b.board.coach_cell)
+	await shot("coach-2-skill")
+	if OS.get_environment("OD_CORE_FORWARD_COACH")=="1":
+		note("Alternative legal role-aware placement: highlighted %d, selected empty frontline cell17 through pointer." % b.board.coach_cell)
+		await tile(b,17)
+	elif OS.get_environment("OD_CORE_BACK_COACH")=="1":
+		note("Patched coach highlighted %d; exercised alternative user-chosen legal rear cell28 for comparable loss route." % b.board.coach_cell)
+		await tile(b,28)
+	else:
+		await tile(b,b.board.coach_cell)
+	if not must(b.coach_step==2 and not b.start_button.disabled,"actual coach skill/placement completed"):await finish();return
+	for n in range(1,12):
+		if failed: break
+		if n>1:
+			if not await prepare(n): break
+			b=app.battle
+		var done:=false
+		for attempt in range(1,9):
+			if not await play_bout(b,n,attempt): break
+			if b.sim.outcome=="won":
+				done=true
+				await receive(n,b)
+				break
+			if not await retry(n,attempt,b): break
+			if app.screen_name=="battle":
+				b=app.battle
+			else:
+				break
+		if not done:
+			note("Progress stalled at M%d; no save mutation/forced win" % n)
+			break
+	if app.screen_name=="home":
+		var before: Dictionary=app.player.state.duplicate(true)
+		await shot("yard-return")
+		app.queue_free()
+		await settle(5)
+		await make_app()
+		note("RELOAD screen=%s claimed=%d rice=%d stone=%d dogs=%s preserved=%s" % [app.screen_name,app.player.state.claimed,app.player.state.rice,app.player.state.stone,str(app.player.state.dogs.keys()),str(app.player.state==before)])
+	await finish()
+
+func prepare(n:int) -> bool:
+	if not must(app.screen_name=="home","yard before stage "+str(n)): return false
+	if n==2:
+		# Open the actual dog profile and skill detail, train once with earned rice.
+		await tap(app.screen.dogs_button)
+		await tap(app.screen.dog_buttons.vang)
+		await shot("dog-profile")
+		var details:=app.screen.find_child("SkillDetails",true,false) as Button
+		await tap(details)
+		await shot("skill-milestones")
+		var close:=find_button("Đóng",app)
+		if close!=null: await tap(close)
+		else: note("Skill dialog close button not located"); return false
+		var old_level:int=app.player.state.dogs.vang.level
+		var old_rice:int=app.player.state.rice
+		if not app.screen.primary_button.disabled:
+			await tap(app.screen.primary_button)
+		note("Training Vàng %d→%d rice %d→%d" % [old_level,app.player.state.dogs.vang.level,old_rice,app.player.state.rice])
+		await tap(app.screen.back_button)
+		await tap(app.screen.back_button)
+	if n==3:
+		# Quick equip from the real bag with already earned drops; no resource injection.
+		await tap(app.screen.bag_button)
+		await shot("inventory")
+		if not app.screen.primary_button.disabled:
+			await tap(app.screen.primary_button)
+		note("Gear after quick equip "+JSON.stringify(app.player.state.dogs.vang.gear))
+		await tap(app.screen.back_button)
+	if n in [4,9]:
+		if app.screen.bowl_button!=null:
+			await tap(app.screen.bowl_button)
+			await shot("meal-menu")
+			var meal:=app.find_child("Meal_xuong",true,false) as Button
+			if is_instance_valid(meal) and not meal.disabled:
+				await tap(meal)
+				note("Meal selected via yard: "+JSON.stringify(app.player.state.meal))
+			else:
+				var close:=find_button("Đóng",app)
+				if close!=null:await tap(close)
+	if n==9 and app.player.state.dogs.has("bao") and app.screen.team_button!=null:
+		await tap(app.screen.team_button)
+		await shot("team-before-choice")
+		if app.screen.picked.has("milo"):
+			await tap(app.screen.dog_buttons.milo)
+			await tap(app.screen.dog_buttons.bao)
+			note("Team tactical swap Milo→Bảo "+str(app.screen.picked))
+		await tap(app.screen.primary_button)
+	if not must(app.screen_name=="home","yard before map after meta action"):return false
+	await tap(app.screen.map_button)
+	if not must(app.screen_name=="map" and app.screen.stage_buttons.has(n),"actual next stage present M"+str(n)):return false
+	await tap(app.screen.stage_buttons[n])
+	note("M%d visible tip: %s" % [n,GameData.stage(n).tip])
+	await tap(app.screen.fight_button)
+	if not must(app.screen_name=="battle","map clicked actual battle M"+str(n)):return false
+	app.battle.finish_loading()
+	app.battle.set_process(false)
+	await settle()
+	return true
+
+func play_bout(b:Battle,n:int,attempt:int) -> bool:
+	var route_start:=Time.get_ticks_msec()
+	if b.mode==Battle.Mode.SETUP:
+		if not await tap(b.start_button):return false
+	if not must(b.mode==Battle.Mode.FIGHT,"fight entered M%d attempt%d" % [n,attempt]):return false
+	await tile(b,12) # actual tap skip intro/entrance
+	if n==1 and attempt==1:
+		await tap(b.pause_button)
+		var tick:=b.sim.tick
+		for i in 5:b._process(.125)
+		note("Pause actual button freeze="+str(b.paused and tick==b.sim.tick))
+		await tap(b.pause_button)
+	await tap(b.speed_buttons[4])
+	var shot_fight:=false
+	for i in 8000:
+		if b.mode==Battle.Mode.RESULT:break
+		b._process(.125)
+		if not shot_fight and b.sim.tick>=45:
+			shot_fight=true
+			if attempt==1 and n in [1,4,8,10,11]:await shot("m%d-combat" % n)
+		if i%160==0:await settle(1)
+	if not must(b.mode==Battle.Mode.RESULT,"actual result M%d attempt%d" % [n,attempt]):return false
+	await settle(3)
+	var result:Dictionary=b.sim.result()
+	var assists:=0
+	var skills:=0
+	for ev:Dictionary in b.sim.events:
+		if not String(ev.get("skill","")).is_empty():skills+=1
+		for e:Dictionary in ev.get("effects",[]):
+			if e.get("source","")=="assist":assists+=1
+	var row:Dictionary={"stage":n,"attempt":attempt,"outcome":b.sim.outcome,"seconds":result.ticks*DogBattle.TICK_MS/1000.0,
+		"reason":b.result_panel.reason_label.text,"team":app.player.team_for_stage(n),"formation":b._start_cells.duplicate(),"assists":assists,"skills":skills,
+		"mvp":b.result_panel.mvp_id,"rice":app.player.state.rice,"stone":app.player.state.stone,"meal":app.player.state.meal.duplicate(),"route_ms":Time.get_ticks_msec()-route_start}
+	bouts.append(row)
+	print("BOUT ",JSON.stringify(row))
+	if n==1 or n==10 or attempt==2:await shot("m%d-a%d-result" % [n,attempt])
+	return true
+
+func receive(n:int,b:Battle) -> void:
+	await tap(b.result_panel.stats_button)
+	if n in [1,8,10]:await shot("m%d-stats" % n)
+	await tap(b.result_panel.home_button)
+	if not must(app.screen_name=="home","result→yard M"+str(n)):return
+	if app.screen.reward_button!=null:
+		await tap(app.screen.reward_button)
+		if not must(app.screen_name=="reward","yard reward receipt M"+str(n)):return
+		for i in 8:
+			if app.screen_name!="reward":break
+			if app.screen.home_button!=null and app.screen.home_button.is_visible_in_tree():break
+			var btn:Button=app.screen.primary_button
+			if btn==null or not btn.is_visible_in_tree():break
+			if n in [1,2,3,4,8] and i==0:await shot("m%d-recruit" % n)
+			await tap(btn)
+		if app.screen_name=="reward":
+			if n in [1,3,10]:await shot("m%d-reward" % n)
+			# Reward item suggested quick-wear is an actual UI action, not a state mutation.
+			if n!=2 and not app.screen.wear_buttons.is_empty():
+				var item:Button=app.screen.wear_buttons.values()[0]
+				if not item.disabled:await tap(item)
+			if n==7:
+				must(app.screen.map_button==null and app.screen._next_setup_stage==0,"M7 actual reward retains M8 map route")
+				await tap(app.screen.primary_button)
+				var map_tip:=OdLocale.text(GameData.stage(8).tip)
+				must(app.screen_name=="map" and app.screen.selected==8,"M7 receipt actual pointer reaches M8 preview")
+				must(app.screen.find_children("*","Label",true,false).any(func(l:Label)->bool:return l.is_visible_in_tree() and l.text.contains(map_tip)),"M8 exact tactical tip visible")
+				await shot("m7-to-m8-preview")
+				await tap(app.screen.back_button)
+			else:
+				if app.screen.home_button!=null:await tap(app.screen.home_button)
+	note("CLEAR M%d claimed=%d dogs=%s rice=%d stone=%d" % [n,app.player.state.claimed,str(app.player.state.dogs.keys()),app.player.state.rice,app.player.state.stone])
+
+func retry(n:int,attempt:int,b:Battle) -> bool:
+	# The game deliberately exposes a verified hint only after two consecutive losses.
+	# Inspect result before either retry or a hint. Speed-up steps compute the actual game hint.
+	if attempt>=2:
+		for i in 1600:
+			if app.hint==null or app.hint.done:
+				await settle(2)
+				break
+			app._process(.03)
+			if i%30==0:await settle(1)
+		if b.result_panel.hint_button!=null:
+			note("LOSS M%d A%d verified hint=%s; reason=%s" % [n,attempt,b.result_panel.hint_label.text,b.result_panel.reason_label.text])
+			await shot("m%d-a%d-hint" % [n,attempt])
+			var found:Dictionary=app.hint.result.duplicate() if app.hint!=null else {}
+			await tap(b.result_panel.hint_button)
+			if app.screen_name=="dog":
+				var dog:String=app.screen.dog_id
+				var old:int=app.player.state.dogs[dog].level
+				var to:int=int(found.get("level",old+1))
+				if app.screen.max_button!=null and to==app.player.max_affordable_level(dog) and not app.screen.max_button.disabled:
+					await tap(app.screen.max_button)
+				else:
+					for i in mini(8,maxi(1,to-old)):
+						if not app.screen.primary_button.disabled:await tap(app.screen.primary_button)
+				note("Hint level trained %s %d→%d" % [dog,old,app.player.state.dogs[dog].level])
+				await tap(app.screen.back_button)
+				await tap(app.screen.back_button)
+				if not await prepare(n):return false
+				return true
+			return app.screen_name=="battle"
+	if OS.get_environment("OD_PATCHED")=="1":
+		if not must(b.result_panel.formation_button.is_visible_in_tree() and not b.result_panel.stats_scroll.visible,
+			"direct formation visible before Stats M%d A%d" % [n,attempt]):return false
+		if n in [6,9] and attempt==1: await shot("m%d-direct-formation-loss" % n)
+		if not await tap(b.result_panel.formation_button):return false
+		if not must(b.mode==Battle.Mode.SETUP,"direct formation action opened setup"):return false
+		note("Direct loss formation pointer M%d A%d" % [n,attempt])
+		if attempt==1:return true
+	else:
+		await tap(b.result_panel.stats_button)
+	if OS.get_environment("OD_PATCHED")!="1" and attempt==1:
+		# First retry deliberately unchanged, reveals whether tactical hint can recover.
+		await tap(b.result_panel.replay_button)
+		return b.mode==Battle.Mode.FIGHT
+	if OS.get_environment("OD_PATCHED")!="1": await tap(b.result_panel.formation_button)
+	if b.mode==Battle.Mode.SETUP:
+		# Change one pair of existing positions; no hidden search or simulator solution.
+		var before:=b.formation.duplicate()
+		var a:int=before[attempt%before.size()]
+		var c:int=before[(attempt+2)%before.size()]
+		await tile(b,a)
+		await tile(b,c)
+		note("Manual positional swap "+str(before)+"→"+str(b.formation))
+		return true
+	return false
+
+func finish() -> void:
+	var log_path:=ProjectSettings.globalize_path(save_dir+"/playtest/log.csv")
+	if FileAccess.file_exists(log_path):
+		var f:=FileAccess.open(evidence.path_join("log.csv"),FileAccess.WRITE);f.store_string(FileAccess.get_file_as_string(log_path));f.close()
+	var out:=FileAccess.open(evidence.path_join("route.json"),FileAccess.WRITE)
+	out.store_string(JSON.stringify({"native_framebuffer":native,"physical":str(root.size),"logical":str(root.get_visible_rect()),"bouts":bouts,"observations":observations,
+		"pointer_clicks":click_count,"shots":shots,"claimed":app.player.state.claimed if app!=null else -1,"wall_ms":Time.get_ticks_msec()-started,"failed":failed}, "  "))
+	out.close()
+	print("ROUTE SUMMARY claimed=",app.player.state.claimed," bouts=",bouts.size()," pointer=",click_count," frameshots=",shots," native=",native," failed=",failed)
+	quit(int(failed))

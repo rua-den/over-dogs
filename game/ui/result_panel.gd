@@ -32,6 +32,7 @@ var hint_button: Button
 var _column: VBoxContainer
 var _hint_slot: VBoxContainer
 var _loss_actions: HBoxContainer
+var _direct_receipt := false
 
 
 func _badge(id: String, side: int) -> TextureRect:
@@ -45,7 +46,7 @@ func _badge(id: String, side: int) -> TextureRect:
 	return badge
 
 
-func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_cells: Array[int], route: String = "campaign") -> void:
+func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_cells: Array[int], route: String = "campaign", receipt_label: String = "") -> void:
 	shown = sim.result()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var shade := ColorRect.new()
@@ -85,7 +86,14 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 		winner.name = "MatchMVP"
 		winner.alignment = BoxContainer.ALIGNMENT_CENTER
 		winner.add_child(_badge("star", 24))
-		winner.add_child(UiTheme.label("MVP  ·  " + sim.units[mvp_id].name, 15, UiTheme.GOLD, true))
+		var loaned: bool = mvp_id < squad.size() and bool(squad[mvp_id].get("loaned", false))
+		if loaned:
+			var loan_badge := _badge("loan", 20)
+			loan_badge.name = "MvpLoanBadge"
+			winner.add_child(loan_badge)
+		var mvp_name := UiTheme.label("MVP  ·  " + sim.units[mvp_id].name + (OdLocale.text(" · Mượn") if loaned else ""), 15, UiTheme.GOLD, true)
+		mvp_name.name = "MvpName"
+		winner.add_child(mvp_name)
 		column.add_child(winner)
 	# Keep the initial result focused: two obvious choices, not a combat setup menu.
 	stats_scroll = ScrollContainer.new()
@@ -100,7 +108,9 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	for i: int in shown.stats.size():
 		var stat: Dictionary = shown.stats[i]
 		var unit := sim.units[int(stat.unit)]
-		var who := UiTheme.label(unit.name + (OdLocale.text(" (gục)") if unit.hp <= 0 else ""), 13, UiTheme.GOLD, true)
+		var was_loaned := bool(squad[i].get("loaned", false))
+		var who := UiTheme.label(unit.name + (OdLocale.text(" · Mượn") if was_loaned else "") + (OdLocale.text(" (gục)") if unit.hp <= 0 else ""), 13, UiTheme.GOLD, true)
+		who.name = "ContributionName_%d" % i
 		# Tên do chủ đàn đặt có thể dài 12 ký tự, cộng nhãn "gục".
 		# Giữ đúng tên, xuống dòng trong cột; không làm cả hộp kết quả rộng hơn màn.
 		who.custom_minimum_size = Vector2(104, 0)
@@ -109,6 +119,9 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 		what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		what.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		what.custom_minimum_size = Vector2(160, 0)
+		if stat.gauge_given > 0 or stat.gauge_cut > 0:
+			what.tooltip_text = OdLocale.text("Tổng thanh lượt trong cả trận; có thể vượt 100%.")
+			what.accessibility_name = what.text + " · " + what.tooltip_text
 		var row := HBoxContainer.new()
 		row.add_child(who)
 		var icon := "sword"
@@ -150,7 +163,8 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	# Campaign reward is already credited by Main. The optional receipt stays
 	# discoverable here and at the yard; it is not a second claim.
 	if route == "campaign" and shown.outcome == "won":
-		list_button = UiTheme.button(OdLocale.text("Xem phần thưởng"), func() -> void: list_pressed.emit(), Vector2(64, 52))
+		_direct_receipt = not receipt_label.is_empty()
+		list_button = UiTheme.button(receipt_label if _direct_receipt else OdLocale.text("Xem phần thưởng"), func() -> void: list_pressed.emit(), Vector2(64, 52))
 		list_button.accessibility_name = list_button.text
 		list_button.tooltip_text = list_button.text
 		UiTheme.decorate(list_button, "chest", 22)
@@ -188,8 +202,8 @@ func set_stats_open(value: bool) -> void:
 	stats_scroll.visible = value
 	stats_actions.visible = value
 	if list_button != home_button:
-		list_button.visible = value
-		receipt_note.visible = not value
+		list_button.visible = value or _direct_receipt
+		receipt_note.visible = not value and not _direct_receipt
 	stats_button.text = OdLocale.text("Thu gọn" if value else "Thống kê")
 	stats_button.accessibility_name = stats_button.text
 	stats_button.tooltip_text = stats_button.text

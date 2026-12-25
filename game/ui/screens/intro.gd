@@ -10,6 +10,14 @@ var _chosen := "vang"
 var _choices: Dictionary = {}
 var _pup: Control
 var _box: VBoxContainer
+var _role_label: Label
+var _role_icon: TextureRect
+const SkillArt := preload("res://ui/screens/dog_skill_art.gd")
+const STARTER_ROLE_CUE := {
+	"do": "Đỡ đòn · Đứng trước bảo vệ bạn.",
+	"can": "Cắn · Áp sát quái cùng phía.",
+	"sua": "Sủa xa · Đứng sau tuyến trước.",
+}
 
 
 func build() -> void:
@@ -73,6 +81,21 @@ func _show_name() -> void:
 		choices.add_child(option)
 		_choices[id] = option
 		UiTheme.set_gold(option, id == _chosen)
+	# One compact cue for the selected starter; no extra stats or text in each tile.
+	var role_row := row(_box, 6)
+	role_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_role_icon = TextureRect.new()
+	_role_icon.name = "StarterRoleIcon"
+	_role_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_role_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_role_icon.custom_minimum_size = Vector2(25, 25)
+	_role_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	role_row.add_child(_role_icon)
+	_role_label = wrapped("", 13, UiTheme.PRIMARY, true)
+	_role_label.name = "StarterRoleCue"
+	_role_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	role_row.add_child(_role_label)
+	_refresh_role_cue()
 	name_edit = LineEdit.new()
 	name_edit.text = GameData.dog(_chosen).name
 	name_edit.max_length = Player.NAME_LIMIT
@@ -93,6 +116,7 @@ func _select(id: String) -> void:
 	_chosen = id
 	for key: String in _choices:
 		UiTheme.set_gold(_choices[key], key == id)
+	_refresh_role_cue()
 	var column := _pup.get_parent()
 	var index := _pup.get_index()
 	_pup.queue_free()
@@ -100,6 +124,19 @@ func _select(id: String) -> void:
 	_pup.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_child(_pup)
 	column.move_child(_pup, index)
+
+
+func _refresh_role_cue() -> void:
+	if step != 0 or not is_instance_valid(_role_label):
+		return
+	var data := GameData.dog(_chosen)
+	_role_icon.texture = SkillArt.BY_KIND.get(data.skill.kind)
+	_role_label.text = OdLocale.text(STARTER_ROLE_CUE.get(data.role, "Hỗ trợ"))
+	for id: String in _choices:
+		var role_text := OdLocale.text(Texts.ROLES[GameData.dog(id).role])
+		var label := String(GameData.dog(id).name) + " · " + role_text
+		_choices[id].accessibility_name = label
+		_choices[id].tooltip_text = label
 
 
 func _named() -> void:
@@ -139,7 +176,7 @@ func _fed() -> void:
 func _show_rats() -> void:
 	step = 2
 	_clear_box()
-	prompt_label = wrapped(OdLocale.text("Lũ chuột kéo tới ngõ! Bốn bạn hàng xóm sang giúp %s.", player.dog_name(player.starter_id())), 17, UiTheme.INK, true, true)
+	prompt_label = wrapped(OdLocale.text("Lũ chuột kéo tới ngõ! Bốn cún hàng xóm được mượn tạm để giúp %s.", player.dog_name(player.starter_id())), 17, UiTheme.INK, true, true)
 	_box.add_child(prompt_label)
 	_box.add_child(wrapped(OdLocale.text("Bạn chọn đường và xếp cún. Cún chỉ tự đánh sau khi bạn bấm Bắt đầu."), 15, UiTheme.INK, false, true))
 	primary_button = button("3/3 · Học chơi", func() -> void: app.open_lesson_map(false))
@@ -157,8 +194,9 @@ func _set_language(code: String) -> void:
 		app.show_toast("Không lưu được ngôn ngữ.")
 		return
 	_refresh_language_buttons()
+	_refresh_role_cue()
 	# Don't rebuild the name edit or lose an in-progress name.
 	if step == 1:
 		prompt_label.text = OdLocale.text("%s đói rồi.", player.dog_name(player.starter_id()))
 	elif step == 2:
-		prompt_label.text = OdLocale.text("Lũ chuột kéo tới ngõ! Bốn bạn hàng xóm sang giúp %s.", player.dog_name(player.starter_id()))
+		prompt_label.text = OdLocale.text("Lũ chuột kéo tới ngõ! Bốn cún hàng xóm được mượn tạm để giúp %s.", player.dog_name(player.starter_id()))

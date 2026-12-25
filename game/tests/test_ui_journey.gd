@@ -116,7 +116,7 @@ func _rewards(n: int, new_dog: String) -> void:
 	_check((new_dog in _screen().arrivals) == (new_dog != ""), "màn %d: cún mới %s" % [n, new_dog])
 	if new_dog != "":
 		await _press(_screen().primary_button, "Đón về")
-	await _press(_screen().primary_button, "Đi tiếp")
+	await _press(_screen().map_button if _screen().map_button != null else _screen().primary_button, "Bản đồ màn tiếp vẫn mở")
 
 
 func _next_fight(n: int) -> void:
