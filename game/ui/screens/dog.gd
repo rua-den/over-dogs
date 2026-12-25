@@ -1,14 +1,10 @@
 extends "res://ui/screens/screen.gd"
-## Trang một cún: hình, tập tính, chỉ số, lên cấp, sao, bốn ô đồ.
-
-const SLOT_NAMES := {"collar": "Vòng cổ", "vest": "Áo", "band": "Khăn", "paws": "Giày"}
+## Trang một cún: hình, chỉ số, kỹ năng và tăng trưởng. Kho đồ độc lập.
 
 var dog_id: String = ""
 var max_button: Button
 var star_button: Button
 var focus_button: Button
-var wear_button: Button
-var slot_buttons: Dictionary = {}
 var view: Control
 
 
@@ -27,35 +23,19 @@ func build() -> void:
 
 	var head := pinned_row(6)
 	head.alignment = BoxContainer.ALIGNMENT_CENTER
-	if app.unlocked("gear"):
-		_slot_column(head, dog, ["collar", "band"])
 	view = _big_view(data.art, dog)
 	view.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(view)
-	if app.unlocked("gear"):
-		_slot_column(head, dog, ["vest", "paws"])
 	if args.get("changed", false) and view is DogView:
 		view.celebrate()
 
 	var status_row := row(body, 4)
 	status_row.add_child(wrapped(OdLocale.text("%s · tầm %d", [OdLocale.text(Texts.ROLES[data.role]), data.range]), 14, UiTheme.GOLD, true))
-	var count: int = dog.gear.size()
-	var fitted: int = view.layer_count() if view is DogView else 0
-	var text := OdLocale.text("Chưa mặc đồ") if count == 0 else OdLocale.text("Đang mặc %d món", count)
-	if fitted < count:
-		text += OdLocale.text(" · %d món chưa có hình", count - fitted)
-	var status := wrapped(text, 13, UiTheme.MUTED)
-	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	status.name = "ProfileGearStatus"
-	status.visible = app.unlocked("gear") or count > 0
-	status_row.add_child(status)
 
 	_build_level(dog)
 	_build_skill(data, dog)
 	if max_button != null:
 		body.add_child(max_button)
-	if app.unlocked("gear"):
-		_build_gear(dog)
 	if app.unlocked("stars"):
 		_build_stars(dog)
 
@@ -71,6 +51,7 @@ func build() -> void:
 
 	if app.unlocked("level") and dog.level < GameData.economy().growth.max_level:
 		UiTheme.decorate(primary_button, "rice", 26)
+	paper_cards()
 
 
 func _build_skill(data: Dictionary, dog: Dictionary) -> void:
@@ -177,57 +158,6 @@ func _build_stars(dog: Dictionary) -> void:
 			app.go("dog", {"dog": dog_id}))
 	focus_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(focus_button)
-
-
-func _slot_column(head: Control, dog: Dictionary, keys: Array) -> void:
-	var column := VBoxContainer.new()
-	column.alignment = BoxContainer.ALIGNMENT_CENTER
-	head.add_child(column)
-	for slot: String in keys:
-		var worn: Dictionary = dog.gear.get(slot, {})
-		var node := tile(func() -> void: app.go("bag", {"dog": dog_id, "slot": slot}), Vector2(64, 66),
-				[gear_icon(worn.get("item", ""), 38)] if not worn.is_empty() else [], not worn.is_empty())
-		var label := OdLocale.text(SLOT_NAMES[slot])
-		if worn.is_empty():
-			UiTheme.icon_only(node, slot, label, 30)
-		else:
-			node.accessibility_name = label + " · " + OdLocale.text(GameData.item(worn.item).name)
-			node.tooltip_text = node.accessibility_name
-		column.add_child(node)
-		slot_buttons[slot] = node
-
-
-func _build_gear(dog: Dictionary) -> void:
-	var box := card(body)
-	wear_button = button(OdLocale.text("Mặc nhanh"), func() -> void: wear_best())
-	UiTheme.decorate(wear_button, "gear", 24)
-	box.add_child(wear_button)
-	if app.unlocked("sets"):
-		var counts := Progression.set_counts(dog.gear)
-		for entry: Dictionary in GameData.gear().sets:
-			var count: int = counts.get(entry.id, 0)
-			if count == 0:
-				continue
-			box.add_child(wrapped("%s %d/4 · %s" % [OdLocale.text(entry.name), count, set_text(entry, count)], 13,
-					UiTheme.GOLD if count >= 2 else UiTheme.MUTED, count >= 2))
-
-
-static func set_text(entry: Dictionary, count: int) -> String:
-	var stat: String = {"hp": "máu", "power": "lực", "speed": "tốc"}[entry.two.stat]
-	var four: String = {"canh": "khiên khi nguy", "chay": "vào trận nửa thanh", "san": "đòn đầu +40%"}[entry.four]
-	@warning_ignore("integer_division")
-	var percent: int = int(entry.two.pm) / 10
-	return OdLocale.text("2 món +%d%% %s%s, 4 món %s", [percent, OdLocale.text(stat), OdLocale.text(" (đang có)") if count >= 2 else "", OdLocale.text(four)])
-
-
-func wear_best() -> void:
-	var changed: int = load("res://ui/screens/bag.gd").wear_best(player, dog_id)
-	if changed > 0:
-		app.save_now()
-		app.play("equip")
-		app.go("dog", {"dog": dog_id, "changed": true})
-	else:
-		app.show_toast("Đang mặc bộ tốt nhất rồi.")
 
 
 func _level_up(target: int) -> void:

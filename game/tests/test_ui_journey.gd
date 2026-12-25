@@ -226,10 +226,11 @@ func _journey() -> void:
 
 
 func _press_wear() -> void:
-	_main.go("dog", {"dog": "vang"})
+	_main.go("home")
 	await _frames()
-	if _screen().wear_button != null:
-		await _press(_screen().wear_button, "Mặc nhanh ở trang cún")
+	await _press(_screen().bag_button, "Kho đồ")
+	await _press(_screen().dog_buttons.vang, "Chọn Vàng")
+	await _press(_screen().primary_button, "Mặc nhanh duy nhất trong Kho đồ")
 
 
 # --- Soát bố cục ---

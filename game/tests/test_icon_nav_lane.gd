@@ -45,7 +45,7 @@ func _run() -> void:
 			root.size = resolution
 			app.go("home")
 			await frames()
-			for pair: Array in [[app.screen.dogs_button,"Đàn chó"], [app.screen.bag_button,"Đồ"], [app.screen.team_button,"Đội"], [app.screen.map_button,"Bản đồ"]]:
+			for pair: Array in [[app.screen.dogs_button,"Đàn chó"], [app.screen.bag_button,"Kho đồ"], [app.screen.team_button,"Đội"], [app.screen.map_button,"Bản đồ"]]:
 				var nav: Button = pair[0]
 				icon_check(nav, lang + " " + pair[1])
 				check(nav.tooltip_text == OdLocale.text(pair[1]), "localized semantic")

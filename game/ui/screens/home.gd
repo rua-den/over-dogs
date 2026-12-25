@@ -124,7 +124,7 @@ func build() -> void:
 func _guide(index: int) -> void:
 	var steps := [
 		["paw", "Đàn chó", "Chạm chân cún, chọn một bạn rồi chạm tên chiêu để xem sức mạnh."],
-		["bag", "Đồ", "Chọn cún và ô đồ. Xem chỉ số thay đổi trước khi mặc."],
+		["bag", "Kho đồ", "Chọn cún và ô đồ. Xem chỉ số thay đổi trước khi mặc."],
 		["team", "Đội", "Chọn đủ 5 cún. Nếu đàn còn ít, hàng xóm sẽ tự sang giúp."],
 		["map", "Bản đồ", "Chọn màn sáng trên đường mòn. Xem quái và mục tiêu trước khi đánh."],
 		["sword", "Xếp đội", "Kéo cún đỡ đòn lên trước, cún đánh xa ra sau. Thanh vàng đầy thì cún tự hành động."],
@@ -190,8 +190,8 @@ func _build_bottom() -> void:
 	nav.alignment = BoxContainer.ALIGNMENT_CENTER
 	if app.unlocked("level"):
 		dogs_button = _nav(nav, OdLocale.text("Đàn chó"), func() -> void: app.go("dogs"))
-	if app.unlocked("gear"):
-		bag_button = _nav(nav, OdLocale.text("Đồ"), func() -> void: app.go("bag"))
+	if app.unlocked("gear") or app.unlocked("level"):
+		bag_button = _nav(nav, OdLocale.text("Kho đồ"), func() -> void: app.go("bag"))
 	if app.unlocked("team"):
 		team_button = _nav(nav, OdLocale.text("Đội"), func() -> void: app.go("team"))
 	map_button = _nav(nav, OdLocale.text("Bản đồ"), func() -> void: app.go("map"))
@@ -199,6 +199,23 @@ func _build_bottom() -> void:
 	for pair: Array in [[dogs_button, "paw"], [bag_button, "bag"], [team_button, "team"], [map_button, "map"]]:
 		if pair[0] != null:
 			UiTheme.icon_only(pair[0], pair[1], pair[0].text)
+	# B1's dock uses a tiny caption under each pictogram. Keep those captions
+	# visible on touch screens instead of requiring hover or repeated guesses.
+	for entry: Array in [[dogs_button, "Đàn chó"], [bag_button, "Kho đồ"], [team_button, "Đội"], [map_button, "Bản đồ"]]:
+		var nav_button: Button = entry[0]
+		if nav_button == null:
+			continue
+		nav_button.custom_minimum_size.x = 76
+		nav_button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		nav_button.add_theme_constant_override("icon_max_width", 24)
+		var label := UiTheme.label(OdLocale.text(entry[1]), 12, UiTheme.INK, true)
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		nav_button.add_child(label)
+		label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		label.offset_top = -20
+		label.offset_bottom = -4
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var next: int = app.max_open_stage()
 	var all_done: bool = player.state.claimed >= GameData.stage_count()
 	if player.frontier_story_pending():
