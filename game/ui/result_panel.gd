@@ -55,7 +55,7 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var panel := PanelContainer.new()
-	var style := UiTheme.box(UiTheme.PANEL, UiTheme.BORDER, 2)
+	var style := UiTheme.panel_box(UiTheme.PANEL, UiTheme.BORDER)
 	style.set_content_margin_all(12)
 	panel.add_theme_stylebox_override("panel", style)
 	panel.custom_minimum_size = Vector2(336, 0)

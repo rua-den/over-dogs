@@ -51,7 +51,9 @@ func build() -> void:
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin_box(self).add_child(column)
 	var hud := PanelContainer.new()
-	hud.add_theme_stylebox_override("panel", UiTheme.box(Color(UiTheme.BG, 0.94), UiTheme.BORDER, 1))
+	var header_skin := UiTheme.panel_box(UiTheme.BG, UiTheme.BORDER)
+	header_skin.set_content_margin_all(6.0)
+	hud.add_theme_stylebox_override("panel", header_skin)
 	column.add_child(hud)
 	var strip := row(hud)
 	var words := VBoxContainer.new()
