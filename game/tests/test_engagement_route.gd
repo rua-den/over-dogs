@@ -6,6 +6,7 @@ const Report := preload("res://ui/battle_fx/report.gd")
 var checks := 0
 var failures := 0
 var screenshot_dir := ""
+var scenario_day := "2026-12-01"
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -53,6 +54,12 @@ func run() -> void:
 	screenshot_dir=OS.get_environment("OD_ENGAGEMENT_OUT")
 	var gauge := Report.contribution({"damage":0,"shielded":0,"healed":0,"gauge_given":80,"gauge_cut":1440,"set_value":0},"")
 	ck(gauge.contains("144%") and gauge.contains(OdLocale.text("lùi tổng %d%% thanh quái",144)), "aggregate gauge >100 explicitly total")
+	ck(Battle.has_campaign_setup_tip(Progression.stage_for_battle(2)),"ordinary elimination preserves exact Map tip")
+	ck(not Battle.has_campaign_setup_tip(Progression.stage_for_battle(8)),"hold-stage needs original Map preview")
+	for n: int in range(1,GameData.stage_count()+1):
+		var encounter:=Progression.stage_for_battle(n)
+		if encounter.goal=="hold":
+			ck(not Battle.has_campaign_setup_tip(encounter),"all hold stages keep Map preview M%d" % n)
 	for spec: Array in [[Vector2i(320,568), "vi", true], [Vector2i(390,844), "en", false]]:
 		root.size=spec[0]
 		OdLocale.preference_path="user://engagement_%s_%d.cfg" % [spec[1], OS.get_process_id()]
@@ -60,6 +67,8 @@ func run() -> void:
 		var prefix: String = spec[1] + "_" + str(spec[0].x)
 		var app: Control=MAIN.instantiate()
 		app.save_directory="user://engagement_%s_%d" % [spec[1],OS.get_process_id()]
+		scenario_day="2026-12-01"
+		app.today=func()->String:return scenario_day
 		app.playtest_enabled=false
 		app.bench_enabled=false
 		root.add_child(app)
@@ -114,10 +123,13 @@ func run() -> void:
 		var earned: Dictionary=app.player.state.duplicate(true)
 		await press(p.list_button) # one actual tap, no Stats/Yard required
 		ck(app.screen_name=="reward" and app.screen.arrivals.has("muc"),"actual story receipt")
+		var receipt_args: Dictionary=app.screen.args.duplicate(true)
 		await press(app.screen.primary_button)
 		ck(app.screen_name=="reward" and app.screen.map_button!=null,"receipt offers Map and direct placement")
 		ck(app.screen.primary_button.text==OdLocale.text("Xếp cún · Màn %d",2),"exact stage CTA")
 		ck(app.player.state.rice==earned.rice and app.player.state.stone==earned.stone,"receipt not claimed twice")
+		if not screenshot_dir.is_empty():
+			await create_timer(1.0).timeout # Capture fully revealed earned counts, not a tween intermediate.
 		await shot(prefix+"-next-formation")
 		if spec[2]:
 			await press(app.screen.primary_button)
@@ -131,6 +143,35 @@ func run() -> void:
 		await shot(prefix+"-next-tip")
 		await press(app.battle.back_button)
 		ck(app.screen_name=="map" and app.screen.selected==2 and app.player.state.claimed==1,"setup Back opens map without progressing")
+		# Explicit clock/save test fixture reopens the exact earned receipt; no new rewards are granted.
+		if not spec[2]:
+			for day: int in range(2,7):
+				scenario_day="2026-12-%02d" % day
+				app.go("map",{"stage":2})
+				await frames()
+			ck(app.player.state.played==6 and not app.player.state.dogs.has("may"),"day six fixture no Mây yet")
+			app.go("reward",receipt_args)
+			await frames()
+			await press(app.screen.primary_button)
+			ck(app.screen.map_button!=null,"ordinary first receipt CTA before rollover")
+			scenario_day="2026-12-07"
+			await press(app.screen.primary_button)
+			ck(app.screen_name=="map" and app.player.state.day==scenario_day and app.player.state.dogs.has("may"),"forward day rollover uses original map refresh and Mây")
+			ck(app.player.state.played==7 and app.unsaved=="","day seven persisted")
+			app.go("reward",receipt_args)
+			await frames()
+			while app.screen.skip_button!=null and app.screen.skip_button.is_visible_in_tree():
+				await press(app.screen.skip_button)
+			scenario_day="2026-12-06"
+			await press(app.screen.primary_button)
+			ck(app.screen_name=="map" and app.player.state.day==scenario_day and app.player.state.played==7,"clock rollback uses original map refresh, no extra played day")
+			app.go("reward",receipt_args)
+			await frames()
+			app.store.stop_after="tmp_written"
+			await press(app.screen.primary_button)
+			ck(app.screen_name=="reward" and app.unsaved!="" and app.screen.map_button==null and app.screen._next_setup_stage==0,"story save failure offers no direct formation CTA")
+			app.store.stop_after=""
+			ck(app.player.state.rice==earned.rice and app.player.state.stone==earned.stone,"clock/save fixture does not duplicate earns")
 		for node: Node in root.find_children("*","AudioStreamPlayer",true,false):
 			node.stop()
 			node.stream=null
