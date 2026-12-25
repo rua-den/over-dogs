@@ -1,0 +1,2 @@
+PASS Chromium Linux local file:// 390px: direction select, PNG preview, 12-frame scrub, motion toggle and no horizontal overflow
+PASS Chromium Linux local file:// 1280px: direction select, PNG preview, 12-frame scrub, motion toggle and no horizontal overflow

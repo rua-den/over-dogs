@@ -1,0 +1,9 @@
+# Basset Hound • new-breed 02 · Run source candidate
+
+A low, substantial tricolor hound, with a broad white muzzle/blaze, long brown pendant ears, saddle and upright white-tipped tail. The silhouette is distinct from the family's Beagle/Dachshund and the new, narrower Whippet. E was authored against the published original roster style board; N/NE/SE/S/SW/W/NW were authored independently against E. [Eight exact prompts](prompts.json), actual transparent sources in masters/, source and export SHA-256s, frame rectangles/registration/timing in [manifest](manifest.json). No private photos, audio, gear or external recordings.
+
+[Actual 48px contact board](review48.png), N NE E SE S SW W NW. The back faces show rump/raised tail with facial features hidden; the approaching diagonals show face/chest turned left or right. Side profiles retain the distinct low chest and floppy-ear outline. At 48px single stills: heading/identity read by the artist. N/S naturally occlude part of the legs with body and ears, so physical paw planting and ear motion need live review. Native review and source export do not add a new playable dog or equipment.
+
+**Technical source PASS:** all 96 source regions have transparent gutters; 96/96 unique at both 128px and 48px. [Linux Godot 4.8 native log](linux-native.log) observed twelve decoded distinct poses and a timed wrap in all 8 headings, 376ms with ground pivot [64,116]. Largest cyclic silhouette change at 48px is SW9→10, 34.8%; no wrap exceeds 22.2%. This is a locator for inspection, not a natural-gait certificate. World-space plants, independent motion approval, gear fit, phone/Windows and commercial clearance unverified.
+
+Rebuild: from parent, `python pack.py basset-hound` and `sh verify-native.sh basset-hound`. Bare, isolated review-only source. No game or Site modification.

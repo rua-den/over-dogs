@@ -1,0 +1,181 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ARRIVAL muc stage=1
+ARRIVAL milo stage=2
+ARRIVAL bap stage=3
+ARRIVAL lap stage=4
+ARRIVAL bao stage=8
+ARRIVAL dau stage=20
+ARRIVAL may day=7
+ARRIVAL tuyet floor=30 outcome=won ticks=43
+ARRIVAL xoay stage=40
+ARRIVAL bong stage=47
+ARRIVAL xu stage=52
+YARD vang art=vang-battle idle=res://assets/sprites/vang-battle_idle.png run=res://assets/sprites/vang-battle_run.png bite=false
+YARD muc art=border-collie idle=res://assets/sprites/border-collie_idle.png run=res://assets/sprites/border-collie_run.webp bite=false
+YARD milo art=milo idle=res://assets/sprites/milo_idle.png run=res://assets/sprites/milo_run.png bite=true
+YARD bap art=golden-retriever idle=res://assets/sprites/golden-retriever_idle.png run=res://assets/sprites/golden-retriever_run.webp bite=false
+YARD lap art=dachshund idle=res://assets/sprites/dachshund_idle.png run=res://assets/sprites/dachshund_run.webp bite=false
+YARD bao art=pug idle=res://assets/sprites/pug_idle.png run=res://assets/sprites/pug_run.webp bite=false
+YARD dau art=beagle idle=res://assets/sprites/beagle_idle.png run=res://assets/sprites/beagle_run.png bite=false
+YARD may art=siberian-husky idle=res://assets/sprites/siberian-husky_idle.png run=res://assets/sprites/siberian-husky_run.png bite=false
+YARD tuyet art=samoyed idle=res://assets/sprites/samoyed_idle.png run=res://assets/sprites/samoyed_run.png bite=false
+YARD xoay art=phu-quoc idle=res://assets/sprites/phu-quoc_idle.png run=res://assets/sprites/phu-quoc_run.png bite=false
+YARD bong art=pembroke-corgi idle=res://assets/sprites/pembroke-corgi_idle.png run=res://assets/sprites/pembroke-corgi_run.png bite=false
+YARD xu art=poodle idle=res://assets/sprites/poodle_idle.png run=res://assets/sprites/poodle_run.png bite=false
+BATTLE vang texture=res://assets/sprites/vang-battle_idle.png
+BATTLE muc texture=res://assets/sprites/border-collie_idle.png
+BATTLE tuyet texture=res://assets/sprites/samoyed_idle.png
+BATTLE milo texture=res://assets/sprites/milo_idle.png
+BATTLE lap texture=res://assets/sprites/dachshund_idle.png
+BATTLE xoay texture=res://assets/sprites/phu-quoc_idle.png
+BATTLE bap texture=res://assets/sprites/golden-retriever_idle.png
+BATTLE dau texture=res://assets/sprites/beagle_idle.png
+BATTLE xu texture=res://assets/sprites/poodle_idle.png
+BATTLE may texture=res://assets/sprites/siberian-husky_idle.png
+BATTLE bao texture=res://assets/sprites/pug_idle.png
+BATTLE bong texture=res://assets/sprites/pembroke-corgi_idle.png
+BATTLE vang texture=res://assets/sprites/vang-battle_idle.png
+BATTLE muc texture=res://assets/sprites/border-collie_idle.png
+BATTLE tuyet texture=res://assets/sprites/samoyed_idle.png
+WARNING: Thiếu hình cho art: whippet
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE whippet 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: basset-hound
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE basset-hound 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: bedlington-terrier
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE bedlington-terrier 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: bull-terrier
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE bull-terrier 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: papillon
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE papillon 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: komondor
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE komondor 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: basenji
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE basenji 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: shih-tzu
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE shih-tzu 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: pharaoh-hound
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE pharaoh-hound 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: borzoi
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE borzoi 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: newfoundland
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE newfoundland 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: chow-chow
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE chow-chow 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: boxer
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE boxer 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: australian-cattle-dog
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE australian-cattle-dog 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: afghan-hound
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE afghan-hound 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: airedale-terrier
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE airedale-terrier 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: great-dane
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE great-dane 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: english-springer-spaniel
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE english-springer-spaniel 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: shar-pei
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE shar-pei 8×12 native decode/registration; NOT gameplay
+WARNING: Thiếu hình cho art: bergamasco
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_art (res://ui/sprite_db.gd:56)
+         [1] run (docs/qa/roster-audit-2026-12-25/native_audit.gd:165)
+         [2] frames (docs/qa/roster-audit-2026-12-25/native_audit.gd:19)
+SOURCE bergamasco 8×12 native decode/registration; NOT gameplay
+PASS native roster audit 2874/2874

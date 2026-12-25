@@ -1,0 +1,87 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PLAY 1 won tick=49 left=5 cells=[22, 16, 18, 25, 29] levels=[1, 1] rice=120 forge=10 meal=
+PLAY 2 won tick=54 left=5 cells=[22, 16, 18, 25, 29] levels=[2, 2, 2] rice=180 forge=10 meal=
+PLAY 3 won tick=95 left=5 cells=[22, 16, 18, 25, 29] levels=[4, 4, 4, 4] rice=160 forge=10 meal=
+PLAY 4 won tick=115 left=4 cells=[22, 16, 18, 25, 29] levels=[5, 4, 4, 4, 4] rice=180 forge=20 meal=
+PLAY 5 won tick=86 left=4 cells=[22, 16, 18, 25, 29] levels=[5, 5, 4, 4, 4] rice=220 forge=15 meal=
+PLAY 6 lost tick=142 left=0 cells=[22, 16, 18, 25, 29] levels=[5, 5, 5, 4, 4] rice=60 forge=0 meal=
+PLAY 6 won tick=142 left=3 cells=[17, 16, 18, 22, 27] levels=[5, 5, 5, 4, 4] rice=280 forge=10 meal=
+PLAY 7 won tick=97 left=3 cells=[17, 16, 18, 22, 27] levels=[5, 5, 5, 5, 4] rice=360 forge=20 meal=
+PLAY 8 won tick=135 left=3 cells=[17, 16, 18, 22, 27] levels=[6, 5, 5, 5, 5] rice=260 forge=10 meal=
+PLAY 9 won tick=110 left=3 cells=[17, 16, 18, 22, 27] levels=[6, 6, 5, 5, 5] rice=340 forge=20 meal=
+PLAY 10 won tick=180 left=1 cells=[17, 16, 18, 22, 27] levels=[6, 6, 6, 5, 5] rice=440 forge=10 meal=
+CHECKPOINT 10 fights=11 day=1 chests=1
+PLAY 11 won tick=106 left=2 cells=[17, 16, 18, 22, 27] levels=[6, 6, 6, 6, 6] rice=360 forge=20 meal=
+PLAY 12 won tick=142 left=2 cells=[17, 16, 18, 22, 27] levels=[7, 6, 6, 6, 6] rice=460 forge=10 meal=
+PLAY 13 won tick=116 left=2 cells=[17, 16, 18, 22, 27] levels=[7, 7, 6, 6, 6] rice=580 forge=20 meal=
+PLAY 14 won tick=217 left=3 cells=[17, 16, 18, 22, 27] levels=[7, 7, 7, 7, 6] rice=480 forge=10 meal=
+PLAY 15 lost tick=114 left=0 cells=[17, 16, 18, 22, 27] levels=[7, 7, 7, 7, 7] rice=240 forge=10 meal=
+PLAY 15 lost tick=107 left=0 cells=[22, 16, 18, 25, 29] levels=[7, 7, 7, 7, 7] rice=240 forge=10 meal=
+PLAY 15 lost tick=112 left=0 cells=[20, 16, 18, 26, 28] levels=[7, 7, 7, 7, 7] rice=240 forge=10 meal=
+PLAY 15 won tick=151 left=1 cells=[16, 18, 15, 25, 29] levels=[7, 7, 7, 7, 7] rice=640 forge=20 meal=
+PLAY 16 won tick=161 left=1 cells=[16, 18, 15, 25, 29] levels=[8, 8, 7, 7, 7] rice=500 forge=30 meal=
+DAY 1 end_claimed=16 fights=20 chests=1
+PLAY 17 lost tick=211 left=1 cells=[16, 18, 15, 25, 29] levels=[9, 9, 8, 8, 8] rice=280 forge=0 meal=
+PLAY 17 lost tick=114 left=3 cells=[22, 16, 18, 25, 29] levels=[9, 9, 8, 8, 8] rice=280 forge=0 meal=
+PLAY 17 won tick=182 left=3 cells=[17, 16, 18, 22, 27] levels=[9, 9, 8, 8, 8] rice=720 forge=10 meal=
+PLAY 18 won tick=145 left=3 cells=[17, 16, 18, 22, 27] levels=[9, 9, 9, 9, 8] rice=540 forge=20 meal=
+PLAY 19 lost tick=121 left=0 cells=[17, 16, 18, 22, 27] levels=[9, 9, 9, 9, 9] rice=220 forge=20 meal=
+PLAY 19 won tick=182 left=1 cells=[22, 16, 18, 25, 29] levels=[9, 9, 9, 9, 9] rice=700 forge=30 meal=
+PLAY 20 won tick=146 left=2 cells=[22, 16, 18, 25, 29] levels=[10, 9, 9, 9, 9] rice=840 forge=10 meal=
+CHECKPOINT 20 fights=27 day=2 chests=2
+PLAY 21 won tick=64 left=5 cells=[22, 16, 18, 25, 29] levels=[10, 10, 10, 9, 9] rice=640 forge=20 meal=
+PLAY 22 won tick=69 left=4 cells=[22, 16, 18, 25, 29] levels=[10, 10, 10, 10, 9] rice=820 forge=30 meal=
+PLAY 23 won tick=53 left=5 cells=[22, 16, 18, 25, 29] levels=[11, 10, 10, 10, 10] rice=620 forge=10 meal=
+PLAY 24 won tick=107 left=5 cells=[22, 16, 18, 25, 29] levels=[11, 11, 10, 10, 10] rice=800 forge=20 meal=
+PLAY 25 won tick=77 left=4 cells=[22, 16, 18, 25, 29] levels=[11, 11, 11, 11, 10] rice=600 forge=30 meal=
+PLAY 26 won tick=100 left=3 cells=[22, 16, 18, 25, 29] levels=[11, 11, 11, 11, 11] rice=820 forge=10 meal=
+PLAY 27 won tick=101 left=5 cells=[22, 16, 18, 25, 29] levels=[12, 11, 11, 11, 11] rice=1020 forge=20 meal=
+PLAY 28 won tick=65 left=5 cells=[22, 16, 18, 25, 29] levels=[12, 12, 12, 11, 11] rice=800 forge=30 meal=
+PLAY 29 won tick=85 left=5 cells=[22, 16, 18, 25, 29] levels=[12, 12, 12, 12, 11] rice=1040 forge=10 meal=
+PLAY 30 won tick=103 left=3 cells=[22, 16, 18, 25, 29] levels=[13, 12, 12, 12, 12] rice=820 forge=20 meal=
+CHECKPOINT 30 fights=37 day=2 chests=2
+PLAY 31 won tick=65 left=5 cells=[22, 16, 18, 25, 29] levels=[13, 13, 12, 12, 12] rice=1060 forge=30 meal=
+PLAY 32 won tick=82 left=4 cells=[22, 16, 18, 25, 29] levels=[13, 13, 13, 13, 12] rice=840 forge=40 meal=
+PLAY 33 won tick=101 left=5 cells=[22, 16, 18, 25, 29] levels=[13, 13, 13, 13, 13] rice=1120 forge=15 meal=
+DAY 2 end_claimed=33 fights=40 chests=2
+PLAY 34 won tick=76 left=5 cells=[22, 16, 18, 25, 29] levels=[15, 14, 14, 14, 14] rice=1020 forge=25 meal=
+PLAY 35 won tick=125 left=3 cells=[22, 16, 18, 25, 29] levels=[15, 15, 14, 14, 14] rice=1260 forge=35 meal=
+PLAY 36 won tick=180 left=3 cells=[22, 16, 18, 25, 29] levels=[15, 15, 15, 15, 14] rice=960 forge=10 meal=
+PLAY 37 won tick=82 left=5 cells=[22, 16, 18, 25, 29] levels=[15, 15, 15, 15, 15] rice=1240 forge=20 meal=
+PLAY 38 won tick=190 left=4 cells=[22, 16, 18, 25, 29] levels=[16, 16, 15, 15, 15] rice=900 forge=30 meal=
+PLAY 39 won tick=123 left=3 cells=[22, 16, 18, 25, 29] levels=[16, 16, 16, 15, 15] rice=1180 forge=40 meal=
+PLAY 40 won tick=148 left=3 cells=[22, 16, 18, 25, 29] levels=[16, 16, 16, 16, 15] rice=1480 forge=10 meal=
+CHECKPOINT 40 fights=47 day=3 chests=3
+PLAY 41 won tick=68 left=5 cells=[22, 16, 18, 25, 29] levels=[17, 16, 16, 16, 16] rice=1160 forge=20 meal=
+PLAY 42 won tick=77 left=3 cells=[22, 16, 18, 25, 29] levels=[17, 17, 16, 16, 16] rice=1460 forge=30 meal=
+PLAY 43 won tick=111 left=5 cells=[22, 16, 18, 25, 29] levels=[17, 17, 17, 17, 16] rice=1140 forge=40 meal=
+PLAY 44 won tick=102 left=4 cells=[22, 16, 18, 25, 29] levels=[17, 17, 17, 17, 17] rice=1480 forge=10 meal=
+PLAY 45 won tick=157 left=2 cells=[22, 16, 18, 25, 29] levels=[18, 18, 17, 17, 17] rice=1120 forge=20 meal=
+PLAY 46 won tick=157 left=3 cells=[22, 16, 18, 25, 29] levels=[18, 18, 18, 17, 17] rice=1460 forge=30 meal=
+PLAY 47 won tick=91 left=3 cells=[22, 16, 18, 25, 29] levels=[18, 18, 18, 18, 18] rice=1140 forge=40 meal=
+PLAY 48 won tick=123 left=4 cells=[22, 16, 18, 25, 29] levels=[19, 18, 18, 18, 18] rice=1480 forge=10 meal=
+PLAY 49 lost tick=97 left=2 cells=[22, 16, 18, 25, 29] levels=[19, 19, 19, 18, 18] rice=40 forge=10 meal=
+PLAY 49 won tick=148 left=2 cells=[17, 16, 18, 22, 27] levels=[19, 19, 19, 18, 18] rice=1120 forge=20 meal=
+PLAY 50 won tick=109 left=4 cells=[17, 16, 18, 22, 27] levels=[19, 19, 19, 19, 18] rice=1500 forge=30 meal=
+CHECKPOINT 50 fights=58 day=3 chests=3
+PLAY 51 won tick=148 left=1 cells=[17, 16, 18, 22, 27] levels=[20, 19, 19, 19, 19] rice=1140 forge=40 meal=
+PLAY 52 won tick=208 left=1 cells=[17, 16, 18, 22, 27] levels=[20, 20, 19, 19, 19] rice=1520 forge=10 meal=
+DAY 3 end_claimed=52 fights=60 chests=3
+PLAY 53 won tick=148 left=3 cells=[17, 16, 18, 22, 27] levels=[21, 21, 21, 20, 20] rice=1420 forge=45 meal=
+PLAY 54 won tick=120 left=4 cells=[17, 16, 18, 22, 27] levels=[21, 21, 21, 21, 20] rice=1800 forge=10 meal=
+PLAY 55 won tick=140 left=1 cells=[17, 16, 18, 22, 27] levels=[22, 21, 21, 21, 21] rice=1360 forge=20 meal=
+PLAY 56 won tick=162 left=3 cells=[17, 16, 18, 22, 27] levels=[22, 22, 21, 21, 21] rice=1740 forge=30 meal=
+PLAY 57 lost tick=107 left=0 cells=[17, 16, 18, 22, 27] levels=[22, 22, 22, 22, 21] rice=60 forge=30 meal=
+PLAY 57 won tick=112 left=3 cells=[22, 16, 18, 25, 29] levels=[22, 22, 22, 22, 21] rice=1300 forge=40 meal=
+PLAY 58 lost tick=96 left=0 cells=[22, 16, 18, 25, 29] levels=[22, 22, 22, 22, 22] rice=460 forge=40 meal=
+PLAY 58 lost tick=127 left=0 cells=[17, 16, 18, 22, 27] levels=[22, 22, 22, 22, 22] rice=460 forge=40 meal=
+PLAY 58 lost tick=158 left=0 cells=[20, 16, 18, 26, 28] levels=[22, 22, 22, 22, 22] rice=460 forge=40 meal=
+PLAY 58 won tick=174 left=1 cells=[16, 18, 15, 25, 29] levels=[22, 22, 22, 22, 22] rice=1720 forge=50 meal=
+PLAY 59 won tick=157 left=3 cells=[16, 18, 15, 25, 29] levels=[23, 22, 22, 22, 22] rice=2120 forge=15 meal=
+PLAY 60 lost tick=280 left=0 cells=[16, 18, 15, 25, 29] levels=[23, 23, 23, 22, 22] rice=360 forge=15 meal=
+PLAY 60 lost tick=166 left=0 cells=[22, 16, 18, 25, 29] levels=[23, 23, 23, 22, 22] rice=360 forge=15 meal=
+PLAY 60 lost tick=166 left=0 cells=[17, 16, 18, 22, 27] levels=[23, 23, 23, 22, 22] rice=360 forge=15 meal=
+PLAY 60 won tick=160 left=1 cells=[20, 16, 18, 26, 28] levels=[23, 23, 23, 22, 22] rice=1660 forge=25 meal=
+CHECKPOINT 60 fights=75 day=4 chests=4
+PACED result=60/60 real_fights=75 simulated_days=4 chests=4

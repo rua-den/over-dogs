@@ -1,0 +1,6 @@
+PASS HTML native rows 320x568: 9 audit IDs, 9 bidirectional frame jumps, 9 modal bound/status checks; no screenshot claim.
+PASS HTML 320x568: 52 frames, 144 cells, 64 actual fitted PNG links, frame D5, issue links and keyboard close.
+PASS HTML native rows 390x844: 9 audit IDs, 9 bidirectional frame jumps, 9 modal bound/status checks; no screenshot claim.
+PASS HTML 390x844: 52 frames, 144 cells, 64 actual fitted PNG links, frame D5, issue links and keyboard close.
+PASS HTML native rows 1280x720: 9 audit IDs, 9 bidirectional frame jumps, 9 modal bound/status checks; no screenshot claim.
+PASS HTML 1280x720: 52 frames, 144 cells, 64 actual fitted PNG links, frame D5, issue links and keyboard close.

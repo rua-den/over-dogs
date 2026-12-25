@@ -1,0 +1,86 @@
+{
+  "identity": "vang-battle",
+  "age": "juvenile",
+  "actions": [
+    "idle"
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "frames": 2,
+  "cell": [
+    128,
+    128
+  ],
+  "pivot": [
+    64,
+    119
+  ],
+  "attachmentOrigin": [
+    0,
+    0
+  ],
+  "sourceSHA256": "60ad067222fd527abb522c2d67f03cead0e6239c2dd93cc1542c6a34daed203d",
+  "paintOrder": [
+    "vest",
+    "paws",
+    "band",
+    "collar"
+  ],
+  "items": {
+    "red-collar": {
+      "file": "red-collar.png",
+      "slot": "collar",
+      "sha256": "c8c135f17869edbd11c50561864682bc110b841cebcc30035e9d3a81c98474df"
+    },
+    "reed-collar": {
+      "file": "reed-collar.png",
+      "slot": "collar",
+      "sha256": "a295ed45c807a71ba7d7dc0a0de1c04dfb46a52133f133345d9b131da2e2b397"
+    },
+    "tin-collar": {
+      "file": "tin-collar.png",
+      "slot": "collar",
+      "sha256": "0b48d7b460e4f56f3de508ea38a117e1e87127928e13c59666fcd744996d66e9"
+    },
+    "cloth-band": {
+      "file": "cloth-band.png",
+      "slot": "band",
+      "sha256": "42ad9ce8597b54660c0246946b9d828f30048b690b5c7b3d7b0ec23a155757b1"
+    },
+    "blue-band": {
+      "file": "blue-band.png",
+      "slot": "band",
+      "sha256": "f3fbea357e0769f214741891c45d43b7ae9be092e19150083bb9e3624fc3b4f1"
+    },
+    "guard-band": {
+      "file": "guard-band.png",
+      "slot": "band",
+      "sha256": "27572b66a1dce400d8934f06378d63501c4cc91f9163c6c7d49e488770906a43"
+    },
+    "soft-paws": {
+      "file": "soft-paws.png",
+      "slot": "paws",
+      "sha256": "52493d66714b6db4130f2d46c7de22d9f2e75e2d7259177d1654a03751c95239"
+    },
+    "leather-paws": {
+      "file": "leather-paws.png",
+      "slot": "paws",
+      "sha256": "a5c4a406c2cd819ca8d2ec4217743410218f87d2321e2f21b268442c6b081b94"
+    },
+    "runner-paws": {
+      "file": "runner-paws.png",
+      "slot": "paws",
+      "sha256": "0d5547e1f746691632385bcf81753257d6fe3c3bd2159110a37009d24ab788b0"
+    },
+    "field-vest": {
+      "file": "field-vest.png",
+      "slot": "vest",
+      "sha256": "72f6cc92e155e46a29fab953443687b56b0496acb0a9e487bc53c3414c09acd3"
+    }
+  },
+  "notes": "Rendered only on the original juvenile Idle sheet. Rear curly tail and fur occlude dorsal clothing, and the rear view has no collar pendant."
+}

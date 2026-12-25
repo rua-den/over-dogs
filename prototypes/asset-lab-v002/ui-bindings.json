@@ -1,0 +1,278 @@
+{
+  "checked_prototype": "557352a7154cd874694f435b98aaa6b2741f69be",
+  "binding_groups": [
+    {
+      "screen": "global",
+      "prototype": "header [data-a=bag]",
+      "labels": "Cơm · {rice}",
+      "theme": "ODResource",
+      "event": "Open bag, not claim."
+    },
+    {
+      "screen": "global",
+      "prototype": "header [data-a=settings]",
+      "labels": "Chọn kịch bản thử",
+      "theme": "ODRound",
+      "event": "Open scenarios; fixed 44×44 + icon-settings."
+    },
+    {
+      "screen": "global",
+      "prototype": "nav .dock button[data-a=home|kennel|bag|map]",
+      "labels": "Nhà / Chuồng / Túi / Bản đồ",
+      "theme": "ODTab / ODTabSelected",
+      "event": "Select tab via aria-current=page. Map remains tappable to explain the first-feed lock."
+    },
+    {
+      "screen": "ledger screens",
+      "prototype": ".bookhead button[data-a=home|welcome|kennel]",
+      "labels": "Quay lại",
+      "theme": "ODBack",
+      "event": "Go to caller; preserve kennel selection and scroll. Use icon-back."
+    },
+    {
+      "screen": "welcome",
+      "prototype": "#nickname",
+      "labels": "Tên cún",
+      "theme": "ODField",
+      "event": "Edit; limit 14 characters. Unconfirmed data, not a button."
+    },
+    {
+      "screen": "welcome",
+      "prototype": "[data-a=adopt]",
+      "labels": "Đón cún về sân",
+      "theme": "ODPrimary",
+      "event": "Accept once; open yard."
+    },
+    {
+      "screen": "save error",
+      "prototype": "[data-a=reload] / [data-a=guest]",
+      "labels": "Thử lại / Chơi tạm",
+      "theme": "ODPrimary / ODSand",
+      "event": "Retry read or temporary guest without overwriting original."
+    },
+    {
+      "screen": "yard",
+      "prototype": ".pet[data-a=\"dog:{id}\"]",
+      "labels": "Chọn {tên cún}",
+      "theme": "ODHotspot / ODHotspotSelected",
+      "event": "Sprite+shadow above clear target. For selected dog draw ring, name tag; mature yard opens profile."
+    },
+    {
+      "screen": "yard",
+      "prototype": ".foodBowl[data-a=\"feed:0\"]",
+      "labels": "Cho cún ăn từ bát cơm",
+      "theme": "ODHotspot",
+      "event": "Place prop-feed-bowl above transparent hitbox. Trigger feed, not a second reward."
+    },
+    {
+      "screen": "yard, profile",
+      "prototype": "[data-a=\"feed:{id}\"]",
+      "labels": "Cho {tên cún} ăn / Cho ăn · 1 cơm",
+      "theme": "ODPrimary",
+      "event": "If no rice or already full, keep tappable and show reason via ODToast; do not silently disable."
+    },
+    {
+      "screen": "yard",
+      "prototype": "[data-a=profile] / [data-a=quests]",
+      "labels": "Xem hồ sơ / Nhiệm vụ",
+      "theme": "ODPrimary / ODSand",
+      "event": "Open selected dog record or quest log."
+    },
+    {
+      "screen": "yard",
+      "prototype": "[data-a=map]",
+      "labels": "Xem bản đồ xóm",
+      "theme": "ODPrimary",
+      "event": "Open map; first-feed lock explains why."
+    },
+    {
+      "screen": "yard, result",
+      "prototype": "[data-a=claim]",
+      "labels": "Nhận 3 phần cơm",
+      "theme": "ODPrimary",
+      "event": "One-time claim. In mature/claimed result omit CTA; never count twice."
+    },
+    {
+      "screen": "away card",
+      "prototype": "[data-a=collectAway] / [data-a=hideAway] / [data-a=showAway]",
+      "labels": "Nhận {n} phần / Để sau / Mở lại thẻ thu hoạch",
+      "theme": "ODPrimary / ODSand / ODPrimary",
+      "event": "Collect only once; hide / re-open without changing pending award."
+    },
+    {
+      "screen": "kennel",
+      "prototype": "#search / #filter",
+      "labels": "Tìm cún… / Tất cả · Ngoài sân · Trong chuồng",
+      "theme": "ODField / ODSelect + ODPopup",
+      "event": "Filter live. Place text/chevron separately. Normalize new grid scroll; preserve focus."
+    },
+    {
+      "screen": "kennel",
+      "prototype": ".kenGrid button[data-a=\"pick:{id}\"] / .crate.empty",
+      "labels": "{tên cún} / {ô trống}",
+      "theme": "ODCrate / ODCrateSelected / ODEmptyCrate",
+      "event": "5 columns; 100 slots in unfiltered sample. Empty slots are not actions. Separate yard dot and long accessible name."
+    },
+    {
+      "screen": "kennel",
+      "prototype": "[data-a=profile]",
+      "labels": "Hồ sơ",
+      "theme": "ODUtility",
+      "event": "Open selected dog. Back restores scroll."
+    },
+    {
+      "screen": "profile",
+      "prototype": "[data-a=swap]",
+      "labels": "Vào chuồng / Ra sân",
+      "theme": "ODUtility",
+      "event": "Change residency only. Block last dog or >10 outside with toast; team is independent."
+    },
+    {
+      "screen": "bag",
+      "prototype": "[data-a=kennel]",
+      "labels": "Chọn cún để chăm",
+      "theme": "ODPrimary",
+      "event": "Open kennel, no purchase."
+    },
+    {
+      "screen": "map",
+      "prototype": ".mapPoint[data-a=stage]",
+      "labels": "Sân phơi",
+      "theme": "ODMapPin",
+      "event": "Map marker with separate flag opens same stage as CTA."
+    },
+    {
+      "screen": "map",
+      "prototype": "[data-a=stage].action",
+      "labels": "Xem điểm đến",
+      "theme": "ODPrimary",
+      "event": "Stage detail."
+    },
+    {
+      "screen": "stage",
+      "prototype": "[data-a=battle] / [data-a=map]",
+      "labels": "Xếp đội / Quay lại",
+      "theme": "ODPrimary / ODSand",
+      "event": "Open prebattle formation or back to map."
+    },
+    {
+      "screen": "missing module",
+      "prototype": "[data-a=map]",
+      "labels": "Về bản đồ",
+      "theme": "ODSand",
+      "event": "Back safely; do not change progress."
+    },
+    {
+      "screen": "quests",
+      "prototype": "[data-a=map|home].action",
+      "labels": "Mở bản đồ / Về sân cho ăn",
+      "theme": "ODPrimary",
+      "event": "Choose map or yard according to first meal."
+    },
+    {
+      "screen": "settings",
+      "prototype": "[data-a=\"example:welcome|one|five|home|ten|return|loss|loss-battle\"]",
+      "labels": "Lần đầu / Sân 1 cún / Sân 5 cún / Sân 6 cún / Sân 10 cún / Trở về có quà / Kết quả thua / Trận thua mẫu",
+      "theme": "ODSand",
+      "event": "Eight separate scenario buttons. Open isolated demo; no overwrite of ordinary save."
+    },
+    {
+      "screen": "settings",
+      "prototype": "[data-a=goOriginal]",
+      "labels": "Về lượt chơi đã lưu",
+      "theme": "ODUtility",
+      "event": "Return from sandbox fixture."
+    },
+    {
+      "screen": "result",
+      "prototype": "[data-a=retry] / [data-a=home]",
+      "labels": "Xếp đội lại / Về sân",
+      "theme": "ODPrimary / ODSand",
+      "event": "Restore formation on retry, no first-loss cost. Home remains available after win/loss."
+    },
+    {
+      "screen": "formation",
+      "prototype": "[data-action=back] / [data-action=reset] / [data-action=start]",
+      "labels": "‹ Bản đồ / Xếp lại / Bắt đầu",
+      "theme": "ODBattle / ODBattle / ODPrimary",
+      "event": "Back, restore formation, then start Full Auto."
+    },
+    {
+      "screen": "formation",
+      "prototype": "[data-action=\"cell15\" … \"cell29\"]",
+      "labels": "Ô {16…30} · {cún|trống}",
+      "theme": "ODCell / ODCellAvailable / ODCellSelected",
+      "event": "Lower half is interactive; move/swap/deselect. Upper 15 use ODAwayCell; neither team is targetable while fighting."
+    },
+    {
+      "screen": "formation",
+      "prototype": "button[data-portrait=\"0\" … \"4\"]",
+      "labels": "{tên cún} · {giống}",
+      "theme": "ODPortrait / ODPortraitSelected",
+      "event": "Select portrait or tap same again to clear; preserve focus. During battle no click; out state uses ODOutPortrait."
+    },
+    {
+      "screen": "battle",
+      "prototype": "[data-action=speed1|speed2|speed4]",
+      "labels": "×1 / ×2 / ×4",
+      "theme": "ODBattle / ODBattleSelected",
+      "event": "Choice remains selected; no per-turn input."
+    },
+    {
+      "screen": "battle",
+      "prototype": "[data-action=pause]",
+      "labels": "Tạm dừng / Tiếp tục",
+      "theme": "ODBattle / ODPrimary",
+      "event": "Pause freezes the current match. Resume keeps HP and ATB; icon-pause/play optional alongside live text."
+    },
+    {
+      "screen": "battle",
+      "prototype": "[data-action=retreat]",
+      "labels": "Rút lui",
+      "theme": "ODBattle",
+      "event": "Open modal and suspend fight while asking."
+    },
+    {
+      "screen": "retreat modal",
+      "prototype": "[data-action=stay] / [data-action=leave]",
+      "labels": "Ở lại / Về bản đồ",
+      "theme": "ODBattle / ODPrimary",
+      "event": "Stay restores prior pause state; leave returns to map. Use ODConfirm over ODScrim."
+    },
+    {
+      "screen": "standalone module fallback",
+      "prototype": "[data-action=back] / [data-action=retry]",
+      "labels": "Về bản đồ / Xếp lại",
+      "theme": "ODBattle / ODPrimary",
+      "event": "Standalone harness result only; embedded host normally renders result screen instead."
+    }
+  ],
+  "box_or_display_role": {
+    "slab": "welcome, yard care, mature yard, away/harvest, pending reward, map, stage, win/loss, save error and module-error bodies",
+    "book": "kennel, profile, bag, quest list and test-scenario sheet",
+    "confirm": "retreat dialog; panel above scrim",
+    "dock": "bottom navigation group",
+    "brand": "wordmark plaque; text + paw separate",
+    "combat-head": "fight/formation header and living score",
+    "combat-dock": "portrait rail container, instruction/event log, clock and action rows",
+    "board": "5×6 perimeter, transparent center, never bake dogs or cell labels",
+    "ticket": "kennel selected dog, pending bag award, settings note",
+    "row": "bag rice and coin strips",
+    "quest": "journal task row; checkbox/check glyph separate",
+    "portrait-mat": "profile illustration ground; dog is separate",
+    "caption": "chapter / yard location plaque",
+    "name-tag": "selected dog name",
+    "toast": "runtime errors and notices, long strings wrap",
+    "scrim": "retreat dimmer, full-rect noninteractive background under modal",
+    "yard-seal": "slab/result emblem backing, fixed-aspect texture + separately placed rice/flag/leaf/clock/home",
+    "rail-empty": "spare rail background / optional; corrected game uses per-portrait boxes",
+    "meter-track": "back for hunger, HP and action time; keep individual UI node",
+    "meter-hunger": "profile fullness (0–100)",
+    "meter-hp": "ally/enemy HP; cut from left",
+    "meter-hp-low": "low HP; combine with numeric/readout and threshold",
+    "meter-atb": "separate ATB clock; do not recolour HP as ATB",
+    "cue-ground-ally/foe/acting": "under-token ally/foe/selected/acting outlines; marker shape is independent of colour",
+    "cue-shadow / cue-yard-dot": "point of contact and kennel occupancy badge; neither is a button",
+    "identity-free wrappers": "No new texture for structural .shell, .view, .scroll, .kenGrid, .actionrow, .row, text-only clock/score/instruction; lay out with Containers."
+  }
+}

@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS n: 12 source-derived unique decoded frames and complete native loop at prescribed durations [32.0, 30.0, 32.0, 30.0, 32.0, 32.0, 32.0, 30.0, 32.0, 30.0, 32.0, 32.0] pivot=(-64.0, -116.0)
+PASS ne: 12 source-derived unique decoded frames and complete native loop at prescribed durations [32.0, 30.0, 32.0, 30.0, 32.0, 32.0, 32.0, 30.0, 32.0, 30.0, 32.0, 32.0] pivot=(-64.0, -116.0)
+PASS e: 12 source-derived unique decoded frames and complete native loop at prescribed durations [32.0, 30.0, 32.0, 30.0, 32.0, 32.0, 32.0, 30.0, 32.0, 30.0, 32.0, 32.0] pivot=(-64.0, -116.0)
+PASS se: 12 source-derived unique decoded frames and complete native loop at prescribed durations [32.0, 30.0, 32.0, 30.0, 32.0, 32.0, 32.0, 30.0, 32.0, 30.0, 32.0, 32.0] pivot=(-64.0, -116.0)
+PASS s: 12 source-derived unique decoded frames and complete native loop at prescribed durations [32.0, 30.0, 32.0, 30.0, 32.0, 32.0, 32.0, 30.0, 32.0, 30.0, 32.0, 32.0] pivot=(-64.0, -116.0)
+PASS sw: 12 source-derived unique decoded frames and complete native loop at prescribed durations [32.0, 30.0, 32.0, 30.0, 32.0, 32.0, 32.0, 30.0, 32.0, 30.0, 32.0, 32.0] pivot=(-64.0, -116.0)
+PASS w: 12 source-derived unique decoded frames and complete native loop at prescribed durations [32.0, 30.0, 32.0, 30.0, 32.0, 32.0, 32.0, 30.0, 32.0, 30.0, 32.0, 32.0] pivot=(-64.0, -116.0)
+PASS nw: 12 source-derived unique decoded frames and complete native loop at prescribed durations [32.0, 30.0, 32.0, 30.0, 32.0, 32.0, 32.0, 30.0, 32.0, 30.0, 32.0, 32.0] pivot=(-64.0, -116.0)
+PASS papillon 8/8 timed loops, 96/96 decoded distinct frames, Linux Godot: source proof only.

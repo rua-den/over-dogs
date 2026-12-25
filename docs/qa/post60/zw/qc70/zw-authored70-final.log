@@ -1,0 +1,18 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+World seam actual stage=69 outcome=won ticks=59 board= save=[isolated QA storage]/data70final/godot/app_userdata/OverDogs/test_zw_save_8/save.json
+WORLD CTA 70 focus=muc locale=vi viewport=(320, 568) cta=[P: (92.0, 576.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 640.0)] preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh Vàng
+WORLD CTA 70 focus=muc locale=vi viewport=(390, 844) cta=[P: (92.0, 715.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 779.0)] preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh Vàng
+WORLD CTA 70 focus=muc locale=vi viewport=(1280, 720) cta=[P: (480.0, 576.0), S: (261.0, 56.0)] host=[P: (388.0, 0.0), S: (361.0, 640.0)] preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh Vàng
+WORLD CTA 70 focus=muc locale=en viewport=(320, 568) cta=[P: (92.0, 576.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 640.0)] preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for Vàng
+WORLD CTA 70 focus=muc locale=en viewport=(390, 844) cta=[P: (92.0, 715.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 779.0)] preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for Vàng
+WORLD CTA 70 focus=muc locale=en viewport=(1280, 720) cta=[P: (480.0, 576.0), S: (261.0, 56.0)] host=[P: (388.0, 0.0), S: (361.0, 640.0)] preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for Vàng
+World seam actual stage=70 outcome=won ticks=44 board= save=[isolated QA storage]/data70final/godot/app_userdata/OverDogs/test_zw_save_8/legacy69_muc/save.json
+WORLD CTA 70 focus=vang locale=vi viewport=(320, 568) cta=[P: (92.0, 576.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 640.0)] preview=Thưởng: 1.500 cơm, 10 đá, 25 mảnh Vàng
+WORLD CTA 70 focus=vang locale=vi viewport=(390, 844) cta=[P: (92.0, 715.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 779.0)] preview=Thưởng: 1.500 cơm, 10 đá, 25 mảnh Vàng
+WORLD CTA 70 focus=vang locale=vi viewport=(1280, 720) cta=[P: (480.0, 576.0), S: (261.0, 56.0)] host=[P: (388.0, 0.0), S: (361.0, 640.0)] preview=Thưởng: 1.500 cơm, 10 đá, 25 mảnh Vàng
+WORLD CTA 70 focus=vang locale=en viewport=(320, 568) cta=[P: (92.0, 576.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 640.0)] preview=Reward: 1.500 rice, 10 stones, 25 shards for Vàng
+WORLD CTA 70 focus=vang locale=en viewport=(390, 844) cta=[P: (92.0, 715.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 779.0)] preview=Reward: 1.500 rice, 10 stones, 25 shards for Vàng
+WORLD CTA 70 focus=vang locale=en viewport=(1280, 720) cta=[P: (480.0, 576.0), S: (261.0, 56.0)] host=[P: (388.0, 0.0), S: (361.0, 640.0)] preview=Reward: 1.500 rice, 10 stones, 25 shards for Vàng
+World seam actual stage=70 outcome=won ticks=44 board= save=[isolated QA storage]/data70final/godot/app_userdata/OverDogs/test_zw_save_8/legacy69_vang/save.json
+PASS ZW MAP SAVE 238/238 actual authored route

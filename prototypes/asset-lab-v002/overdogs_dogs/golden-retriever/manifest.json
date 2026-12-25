@@ -1,0 +1,374 @@
+{
+  "id": "od-dog-golden-retriever",
+  "version": "v002",
+  "asset_scope": "rounder-body visual lock candidate, adult standing idle only",
+  "species": "Golden Retriever",
+  "stage": "adult",
+  "identity_observed": "Broad gentle muzzle, downward floppy ears, feathering on chest and low plume tail.",
+  "breed_reference": "https://www.akc.org/dog-breeds/golden-retriever/",
+  "repo_basis": "prototypes/p0a5-03/index.html at 3f3cee99e46f96305309af70afe5198fdc504ee0",
+  "runtime_cell_px": 256,
+  "render_order": [
+    "scene/contact shadow (separate; not baked or provided)",
+    "body",
+    "optional equipment overlay (not provided)"
+  ],
+  "clips": [
+    {
+      "action": "idle",
+      "atlas": "od-dog-golden-retriever_v002_adult_idle.png",
+      "source": "source/od-dog-golden-retriever_v002_adult_idle.ora",
+      "columns": 2,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "pivot_semantics": "Ground plane, cell-local continuous pixels: centered on the extreme lower contact clusters; lowest occupied pixel row 237. In Godot with centered AnimatedSprite2D and node origin at feet use offset=(0,-110).",
+      "neck_hint_semantics": "per-facing estimated design socket only; not an anatomical rig or tested equipment fit",
+      "loop": true,
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            143,
+            112,
+            158,
+            299
+          ],
+          "ink_rect": [
+            82,
+            64,
+            92,
+            174
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            139
+          ],
+          "support_extreme_x_px": [
+            107,
+            149
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "51d652cb81ddd40bac248f64ad1c8d97cec58dad9babc990b69ce32ebc218280",
+          "png": "frames/od-dog-golden-retriever_v002_adult_idle_down_0.png"
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            588,
+            112,
+            157,
+            299
+          ],
+          "ink_rect": [
+            83,
+            64,
+            91,
+            174
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            129,
+            139
+          ],
+          "support_extreme_x_px": [
+            107,
+            148
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "39a034ac8d30f3169b373a5e28b814c958c686b2faa07cb3d6e5a4c8a428996a",
+          "png": "frames/od-dog-golden-retriever_v002_adult_idle_down_1.png"
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            22,
+            581,
+            388,
+            274
+          ],
+          "ink_rect": [
+            12,
+            79,
+            225,
+            159
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            84,
+            146
+          ],
+          "support_extreme_x_px": [
+            75,
+            181
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "d7af0319eb67ea1e0448fa74c54bdda0bf633f68c51da18e195a5f1741f2ad57",
+          "png": "frames/od-dog-golden-retriever_v002_adult_idle_left_0.png"
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            464,
+            581,
+            389,
+            274
+          ],
+          "ink_rect": [
+            11,
+            79,
+            226,
+            159
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            83,
+            146
+          ],
+          "support_extreme_x_px": [
+            75,
+            181
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "5a0935e600bd49a5ec0bec49d2a4d184601e0f926fe385cd8ed57a11c08df64b",
+          "png": "frames/od-dog-golden-retriever_v002_adult_idle_left_1.png"
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            41,
+            1024,
+            377,
+            274
+          ],
+          "ink_rect": [
+            23,
+            79,
+            219,
+            159
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            172,
+            146
+          ],
+          "support_extreme_x_px": [
+            77,
+            180
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "d4a7e70e076983755303b7ab1cb64ab09e2a053e9c95e2239f7eb5e3524c7ab8",
+          "png": "frames/od-dog-golden-retriever_v002_adult_idle_right_0.png"
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            484,
+            1024,
+            376,
+            274
+          ],
+          "ink_rect": [
+            23,
+            79,
+            218,
+            159
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            171,
+            146
+          ],
+          "support_extreme_x_px": [
+            77,
+            180
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "795c26ba6ca54f9144424afca0ab7d9f5a94a528d6cac3b72ecfd084cd40dd9d",
+          "png": "frames/od-dog-golden-retriever_v002_adult_idle_right_1.png"
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            145,
+            1411,
+            156,
+            331
+          ],
+          "ink_rect": [
+            83,
+            46,
+            91,
+            192
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            129,
+            119
+          ],
+          "support_extreme_x_px": [
+            101,
+            155
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "1460e77148dceddfc4a09a4e1454223f09d229012b11d4e046eafaf7d2ba0241",
+          "png": "frames/od-dog-golden-retriever_v002_adult_idle_up_0.png"
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            589,
+            1411,
+            159,
+            331
+          ],
+          "ink_rect": [
+            84,
+            46,
+            92,
+            192
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            130,
+            119
+          ],
+          "support_extreme_x_px": [
+            103,
+            153
+          ],
+          "pose": "ear_or_tail_settle",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "e77a66395fbf74e15d8f07a042b024628019f6b95253a69eb5e7017e6ab45378",
+          "png": "frames/od-dog-golden-retriever_v002_adult_idle_up_1.png"
+        }
+      ]
+    }
+  ],
+  "spriteframes": "od-dog-golden-retriever_v002_adult_idle.tres",
+  "scene_texture_filter": "NEAREST",
+  "equipment": "Separate equipment not provided. Village dog collar is baked; NOT a removable fit demo.",
+  "not_in_scope": [
+    "walk",
+    "run",
+    "bite",
+    "mark",
+    "puppy",
+    "equipped",
+    "physical mobile performance"
+  ],
+  "art_owner_review": "pending",
+  "provenance": {
+    "tool": "OpenAI built-in ImageGen edit of the matching owned v001 runtime atlas; body fullness only; no whole-frame stretching, copied directions or recoloring.",
+    "generation_prompt": "source/prompt.txt",
+    "master": "source/imagegen-master.png",
+    "master_sha256": "2f5aeb44c1970dd9a4fa5c390a554ea8331b83b47545a968cb9e308e3ca1a9f4",
+    "reference_version": "v001",
+    "reference_asset": "od-dog-golden-retriever_v001_adult_idle.png",
+    "reference_sha256": "2f395e6b93b312d7c52535eab7a7c94c38038ceafa477b88b7305fcc38b27048",
+    "source_layers": "one editable body layer per pose, no anatomical rig; original hi-res master preserved",
+    "manual_paint_frames": 0,
+    "export": "alpha>=128 largest 8 components; nearest RGBA, shared scale, center on supporting paw span",
+    "atlas_sha256": "06dfacc48a8ee2beeb60be02534dc406aa7d4571750d6288e13cde563b131f10"
+  }
+}

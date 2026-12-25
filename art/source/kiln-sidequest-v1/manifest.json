@@ -1,0 +1,76 @@
+{
+  "stageId": "san-lo-gom",
+  "version": 1,
+  "generator": "OpenAI built-in ImageGen; build and seed not exposed",
+  "referenceInputs": [],
+  "scope": "Original fictional village pottery kiln and plate-wearing crab. Runtime art plus source PNGs, no simulation data baked into art.",
+  "grid": {
+    "cols": 5,
+    "rows": 6,
+    "allCellsWalkable": true,
+    "cellOrder": "zero-based, row major",
+    "allyDeployment": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "defaultAllies": [
+      22,
+      16,
+      18,
+      25,
+      29
+    ],
+    "foes": [
+      7,
+      10,
+      14,
+      0,
+      4
+    ]
+  },
+  "spriteFrames": {
+    "id": "kiln-crab",
+    "faction": "foe",
+    "file": "prototypes/p0a5-04/art/battle-idle-v1/kiln-crab.png",
+    "cell": [
+      128,
+      128
+    ],
+    "pivotPx": [
+      64,
+      119
+    ],
+    "rows": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "durationsMs": [
+      620,
+      260
+    ],
+    "loop": true,
+    "filter": "nearest"
+  },
+  "sha256": {
+    "art/source/kiln-sidequest-v1/kiln-master.png": "92c81778e85dd97de381fde24b5fe16236eeceaf81fb0ab6e27e889eee5459bc",
+    "art/source/kiln-sidequest-v1/crab-master.png": "56f8be84915f62ca8090a503bb7c4a5be7114b3c661af85bd27c523fe9ec11ea",
+    "prototypes/p0a5-04/art/generated-yard/san-lo-gom.webp": "04582a6b7d84a3728e7a87f2d4d27c6824a2afbcf30eea71cfadd9a03174d4ec",
+    "prototypes/p0a5-04/art/generated-yard/kiln-crab.webp": "17b6d15304542ca3247849de59f398c04d8cf20c908d00ac0d6cae9a26c93d0c",
+    "prototypes/p0a5-04/art/battle-idle-v1/kiln-crab.png": "bba71a4106d2d332dc93e62aa05e8a48017874fe3545722aff05ae7b6766f9ba"
+  }
+}

@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+LIGHTHOUSE_UI speed=1 result=won tick=168 releases=4 pushes=2 damage=4 misses=1 mismatch=
+LIGHTHOUSE_UI speed=2 result=won tick=168 releases=4 pushes=2 damage=4 misses=1 mismatch=
+LIGHTHOUSE_UI speed=4 result=won tick=168 releases=4 pushes=2 damage=4 misses=1 mismatch=
+PASS wind/lighthouse 105/105

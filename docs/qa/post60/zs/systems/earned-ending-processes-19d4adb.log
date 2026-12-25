@@ -1,0 +1,6 @@
+CURRENT_CANDIDATE 19d4adb60ed686ce047daf5358e40778c9788fed
+EARNED_UNREAD_SOURCE_SHA256 8c2a0a667bf13987c6b6f1fe76beb28ebd64950f4fc9683a1b607a68602b947b
+PASS Z-S separate native ending process 17 ack
+PASS Z-S separate native ending process 31 reopen
+PASS Z-S separate decoder process: catalog=78 case=read78 status=ok exact main+backup bytes
+SOURCE_UNCHANGED 8c2a0a667bf13987c6b6f1fe76beb28ebd64950f4fc9683a1b607a68602b947b

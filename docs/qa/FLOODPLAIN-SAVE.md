@@ -1,0 +1,6 @@
+# Đồng nước — chuyển mốc lưu
+
+- Với save Xóm nhỏ đã qua màn 60, chương Đồng nước chỉ mở khi đã ghi được mốc đọc đoạn kết. Trước đó vẫn đánh lại màn 60 được. Chỉ hiện các màn thực sự có dữ liệu; qua từng màn để mở màn kế.
+- Đọc đoạn kết và mở chương mới không đổi định dạng lưu. Thắng màn mới lần đầu mới lưu v5; lần ghi chuyển mốc giữ byte của v4 trước đó trong tệp dự phòng luân phiên. Đừng mở tiến trình v5 bằng build cũ chỉ có 60 màn; build cũ từ chối đọc/ghi/xóa/cất bản mới hơn. Nếu cần quay lại build cũ để chơi, hãy chủ động giữ một bản sao thư mục lưu v4 ở nơi khác trước khi thắng màn 61. Không dùng lẫn thư mục lưu giữa các build thử.
+- Trận chiến dịch thật ở Đồng nước vẫn tính nhiệm vụ ngày, còn mức thưởng ngày tối đa vẫn dựa trên màn 60. Màn 61 thưởng lần đầu 1.320 cơm + 10 đá, không có đồ/mảnh/cún; phần thưởng đánh lại là 396 cơm + 3 đá trong giới hạn ngày.
+- Test `game/tests/test_zr_map_save.gd` dùng thư mục `user://test_zr_save_…` riêng. Có thể chạy với `godot --headless --path game --script res://tests/test_zr_map_save.gd`. Từ bản dựng chưa chứa dữ liệu màn 61 chỉ kiểm tra tương thích v4 và chặn bản lưu mới hơn; từ bản dựng có sân chơi sẽ chạy tuyến mở khóa và trận Godot thật. Các kiểm tra này không phải chứng nhận hiệu năng điện thoại hoặc nghiệm thu người chơi.

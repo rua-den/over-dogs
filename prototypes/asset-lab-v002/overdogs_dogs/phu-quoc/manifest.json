@@ -1,0 +1,186 @@
+{
+  "id": "od-dog-phu-quoc",
+  "version": "v002",
+  "species": "Phú Quốc Ridgeback",
+  "age": "adult; stylized",
+  "role": "yard / grid standing, neutral",
+  "canon_status": "named in phase 0 plan",
+  "source": "source/od-dog-phu-quoc_v002_stand.ora",
+  "master": "raw/phu-quoc.png",
+  "master_sha256": "00e344872673c9b5a14acf146114c5f790b228df2539dc6dd4e8966e97b9e1b6",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "atlas": "od-dog-phu-quoc_v002_stand.png",
+  "cell_px": [
+    256,
+    256
+  ],
+  "sheet_px": [
+    256,
+    1024
+  ],
+  "frame_count": 4,
+  "frames_per_direction": 1,
+  "loop": false,
+  "timing_ms": null,
+  "draw_order": [
+    "contact shadow (external; not in these PNGs)",
+    "body",
+    "optional equipment (not supplied)"
+  ],
+  "pivot_note": "Shared Godot world-space ground axis. Move Sprite2D origin/offset; no collision data.",
+  "neck_hint_note": "Artist estimate for future fittings, not equipment-tested.",
+  "frames": [
+    {
+      "direction": "down",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "estimated_support_center": [
+        128,
+        238
+      ],
+      "ink_rect": [
+        91,
+        34,
+        103,
+        205
+      ],
+      "source_crop_xyxy": [
+        201,
+        62,
+        450,
+        560
+      ],
+      "scale_nearest": 0.4124087591240876,
+      "neck_hint": [
+        131,
+        128
+      ],
+      "event": null,
+      "ms": null
+    },
+    {
+      "direction": "left",
+      "index": 0,
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "estimated_support_center": [
+        134,
+        238
+      ],
+      "ink_rect": [
+        5,
+        38,
+        226,
+        204
+      ],
+      "source_crop_xyxy": [
+        644,
+        66,
+        1192,
+        561
+      ],
+      "scale_nearest": 0.4124087591240876,
+      "neck_hint": [
+        75,
+        120
+      ],
+      "event": null,
+      "ms": null
+    },
+    {
+      "direction": "right",
+      "index": 0,
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "estimated_support_center": [
+        128,
+        238
+      ],
+      "ink_rect": [
+        29,
+        36,
+        219,
+        205
+      ],
+      "source_crop_xyxy": [
+        60,
+        685,
+        592,
+        1181
+      ],
+      "scale_nearest": 0.4124087591240876,
+      "neck_hint": [
+        182,
+        116
+      ],
+      "event": null,
+      "ms": null
+    },
+    {
+      "direction": "up",
+      "index": 0,
+      "rect": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "estimated_support_center": [
+        128,
+        238
+      ],
+      "ink_rect": [
+        90,
+        23,
+        80,
+        217
+      ],
+      "source_crop_xyxy": [
+        850,
+        664,
+        1045,
+        1191
+      ],
+      "scale_nearest": 0.4124087591240876,
+      "neck_hint": [
+        129,
+        92
+      ],
+      "event": null,
+      "ms": null
+    }
+  ],
+  "public_status": "art candidate, not owner approved"
+}

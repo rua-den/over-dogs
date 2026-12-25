@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WORLD_CTA vi (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (320, 568) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (390, 844) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA vi (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(181.0, 52.0)
+WORLD_MAP vi (1280, 720) selected=70 focus=muc preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng
+WORLD_CTA en (320, 568) focus=muc host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (320, 568) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (390, 844) focus=muc host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (390, 844) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+WORLD_CTA en (1280, 720) focus=muc host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom=8.0 tab=(98.0, 52.0)
+WORLD_MAP en (1280, 720) selected=70 focus=muc preview=Reward: 1.500 rice, 10 stones, 10 shards for Mực, 15 shards for QC Vàng
+MAP 10/70 preview=Thưởng: 1.500 cơm, 10 đá, 10 mảnh Mực, 15 mảnh QC Vàng action=Đánh màn 70
+WORLD_PLAY stage=70 speed=1 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 1500, "stone": 10, "shards": { "muc": 10, "vang": 15 }, "item": "", "tier": 0, "dog": "" }
+MAP 10/70 preview=Thưởng đánh lại: 450 cơm + 3 đá (còn 5 lượt) action=Đánh lại màn 70
+WORLD_PLAY stage=70 speed=1 form=[25, 20, 21, 24, 23] tick=208 hash=dc17907f18d1ed6d7375714f2039415861af67ac0eb0583c6f8b4c3244bc4e78 focus=muc receipt={ "rice": 450, "stone": 3 }
+WORLD_QC checks=77 actual battles=2 fail=0
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "identity": "border-collie",
+  "saveOwner": "collie",
+  "age": "adult",
+  "actions": [
+    "idle"
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "frames": 2,
+  "cell": [
+    256,
+    256
+  ],
+  "pivot": [
+    128,
+    238
+  ],
+  "frameMs": [
+    1380,
+    120
+  ],
+  "attachmentOrigin": [
+    0,
+    0
+  ],
+  "registeredTo": "../roster-v003/atlas/lab/border-collie.png",
+  "sourceSHA256": "398a08583f18d559d253c5cf8f1e1cd7f6e35bc7133dd16cb45bfc6cb44e99d2",
+  "paintOrder": [
+    "vest",
+    "paws",
+    "band",
+    "collar"
+  ],
+  "items": {
+    "red-collar": {
+      "file": "red-collar.png",
+      "slot": "collar",
+      "sha256": "9bf5eb144bc4a79591473ddaa7c9257053d845c4f6107f7499a306ab2197624f"
+    },
+    "reed-collar": {
+      "file": "reed-collar.png",
+      "slot": "collar",
+      "sha256": "2281eb9e5b4be63f6eeba30ce97fd9fbcb4e34a013bbae649031ea008ece0a30"
+    },
+    "tin-collar": {
+      "file": "tin-collar.png",
+      "slot": "collar",
+      "sha256": "8d16cd79122384461eaa8d2dcd90790d12c77729f4b09b4281da43fd5b562a5b"
+    },
+    "cloth-band": {
+      "file": "cloth-band.png",
+      "slot": "band",
+      "sha256": "7100f8d02b78dd324d86759b9fdd7e2efda6d3a4c3730ede8d8bb65562465471"
+    },
+    "blue-band": {
+      "file": "blue-band.png",
+      "slot": "band",
+      "sha256": "ae77edba4923c1155b984ee375574be1647fca77daf33909acd5c0b0c75b091d"
+    },
+    "guard-band": {
+      "file": "guard-band.png",
+      "slot": "band",
+      "sha256": "338db9f94f6701a3bf11803d805398311b53ab607b71fb82ce5102ff90fa5335"
+    },
+    "soft-paws": {
+      "file": "soft-paws.png",
+      "slot": "paws",
+      "sha256": "defe01d42f460b44773f64d880743fd1a5a453f6a19e8d09f128eeff27d13862"
+    },
+    "leather-paws": {
+      "file": "leather-paws.png",
+      "slot": "paws",
+      "sha256": "24c949a1e27da9a7141e8a6e4153878585002de4e7cbad1ca4d574ed37546942"
+    },
+    "runner-paws": {
+      "file": "runner-paws.png",
+      "slot": "paws",
+      "sha256": "e5883c6a54593977982c4ae3914bc3e58350500d2ebb6a9f42f35aac76e98789"
+    },
+    "field-vest": {
+      "file": "field-vest.png",
+      "slot": "vest",
+      "sha256": "26b616ec75574ac0558d878d70e77c07f609fdffa0bcd56839b390a17fad3bd8"
+    }
+  }
+}

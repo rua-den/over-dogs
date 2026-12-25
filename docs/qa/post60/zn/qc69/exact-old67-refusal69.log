@@ -1,0 +1,5 @@
+40a354f3bd8ccd08f8e9bd9eb005f6ef363acccf
+3779dedb5047a48bb082b08cc757f2f8c1cb1025
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS exact old67 opens real claim67, refuses actual same-schema 69 save/load/erase/archive, preserves main and backup bytes

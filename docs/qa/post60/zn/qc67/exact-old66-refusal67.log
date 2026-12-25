@@ -1,0 +1,5 @@
+f47f60037f1a06bc93c9fd33e3aaad05ee1f6624
+16c18ab82d5a0bcf4efa5ce2fd75e6493a4c5a55
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS exact old66 opens real claim66, refuses actual same-schema 67 save/load/erase/archive, preserves main and backup bytes

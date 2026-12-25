@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OverDogs · Bản đồ toàn game</title>
+<link rel="stylesheet" href="../p0a5-04/ui/type.css">
+<link rel="stylesheet" href="screens.css">
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="audit.css">
+</head>
+<body>
+<header class="bar">
+  <button class="tool only-small" id="toggleLayers" aria-expanded="false">Danh sách màn</button>
+  <strong class="file">OverDogs · Bản đồ toàn game</strong>
+  <div class="toggles" role="group" aria-label="Lớp hiển thị">
+    <button class="tool" id="tCore" aria-pressed="true"><i class="sw core"></i>Core loop</button>
+    <button class="tool" id="tFlow" aria-pressed="true"><i class="sw flow"></i>Đường đi</button>
+    <button class="tool" id="tGap" aria-pressed="true"><i class="sw gap"></i>Chỗ thiếu</button>
+  </div>
+  <div class="zoom" role="group" aria-label="Thu phóng">
+    <button class="tool" id="zOut" aria-label="Thu nhỏ">−</button>
+    <button class="tool num" id="zFit" title="Xem toàn bộ (phím 0)">100%</button>
+    <button class="tool" id="zIn" aria-label="Phóng to">+</button>
+  </div>
+  <button class="tool" id="openAudit" aria-haspopup="dialog" aria-controls="nativeAudit">Audit Godot</button>
+  <button class="tool play" id="play">▶ Bấm thử</button>
+</header>
+<main class="app">
+  <nav class="layers" id="layers" aria-label="Danh sách màn"></nav>
+  <div class="canvas" id="canvas" tabindex="0" aria-label="Canvas. Kéo để di chuyển, Ctrl và lăn chuột để phóng to.">
+    <div class="world" id="world">
+      <div id="sections"></div>
+      <div id="frames"></div>
+      <svg id="edges" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <aside class="inspect" id="inspect" aria-live="polite"></aside>
+</main>
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Bấm thử" hidden>
+  <div class="pbar"><button class="tool" id="pBack">← Lùi</button><span id="pName"></span><button class="tool" id="pClose">Đóng</button></div>
+  <div class="pstage"><div id="pHost"></div></div>
+</div>
+<dialog id="nativeAudit" aria-labelledby="auditTitle">
+  <header><div><small>OVER DOGS / KIỂM TRA NỘI BỘ</small><h2 id="auditTitle">Soát bản Godot</h2></div><form method="dialog"><button class="tool">Đóng</button></form></header>
+  <div class="audit-content">
+    <p>Bản đồ 52 khung và màu trạng thái trên canvas là <b>thiết kế</b> đã có từ trước, không phải ảnh hoặc trạng thái phát hành của game. Xem mục Ứng viên 78 để biết phạm vi native gần nhất; mốc 21–60 bên dưới là lịch sử. Bảng này tách kết quả đọc file, kiểm thử Godot và duyệt hình bằng mắt. <a href="../../docs/qa/godot-ui-audit/html-browser.log.txt">Log thử bảng HTML</a> · <a href="../../docs/qa/godot-ui-audit/regression-profile.log.txt">22 bài Godot</a> · <a href="../../docs/qa/godot-ui-audit/regression-roster.log.txt">23 bài sau roster</a> · <a href="../../docs/qa/godot-ui-audit/regression-yard.log.txt">25 bài sau yard</a> · <a href="../../docs/qa/godot-ui-audit/regression-remaining.log.txt">27 bài sau kết quả</a>.</p>
+    <nav aria-label="Mục kiểm tra"><a href="#auditCandidate78">Ứng viên 78</a><a href="#auditIssues">Lỗi</a><a href="#auditRoster">Cún × món</a><a href="#auditScreens">Màn / trạng thái</a><a href="#auditNativeProgress">Mở rộng 21–60</a><a href="#auditCompare">Ảnh trước / sau</a></nav>
+    <section id="auditCandidate78"><h3>Ứng viên Godot 78 · phạm vi đã kiểm, không phải phát hành</h3>
+      <details open id="NATIVE-CANDIDATE-078"><summary><span class="audit-chip integrated">Native</span> Bằng chứng ứng viên 78</summary>
+      <p><a href="../../docs/qa/godot-ui-audit/continuation/screen-matrix.md">Đối chiếu đủ 52 khung</a>: 23 tác vụ tương đương, 15 một phần, 14 chưa có. <a href="../../docs/qa/godot-ui-audit/continuation/disposition-78.md">Vì sao còn 29 khung và hai lỗi đã sửa</a> · <a href="../../docs/qa/godot-ui-audit/continuation/native-finale.md">Chứng cứ map, thắng/thua và kết 77–78</a> · <a href="../../docs/qa/godot-ui-audit/continuation/native-receipt.md">Tủ đồ: before/after</a> · <a href="../../art/source/run8-expansion-v1/README.md">Cún mới: danh mục nguồn, chưa vào game</a>. Không dùng hình mô phỏng trên bảng làm bằng chứng native hoặc test điện thoại.</p>
+      <p><button type="button" data-audit-frame="P4">Khung P4 · thử đồ</button> <button type="button" data-audit-frame="W7">Khung W7 · về nhà</button></p></details>
+    </section>
+    <section id="auditIssues"><h3>Lỗi và bằng chứng</h3>
+      <details id="UX-001"><summary>UX-001 · Nặng · Túi đồ không hiện cún đang mặc</summary>
+        <p><b>Trước:</b> chỉ thấy chân dung trong thanh cuộn. <b>Sau:</b> xem cún đang mặc ngay trên danh sách; ô nào chưa có tranh theo cún ghi rõ, không mượn hình của cún khác.</p>
+        <p><b>Verdict:</b> PASS hành vi trên Godot Linux headless ở 320×568, 360×640, 412×915. Duyệt PNG thực tế: <b>chưa có</b>.</p>
+        <p><a href="../../docs/qa/godot-ui-audit/ux001-before.log.txt">Trước: 3 lỗi</a> · <a href="../../docs/qa/godot-ui-audit/ux001-after.log.txt">Sau: 585 kiểm tra</a> · <a href="../../game/tests/test_ui_wardrobe.gd">Mã kiểm thử</a> · <button type="button" data-audit-frame="D5">Xem khung D5</button></p></details>
+      <details id="UX-002"><summary>UX-002 · Nặng · Mất hình cún khi cuộn hồ sơ</summary><p><b>Trước:</b> phải cuộn ngược để nhớ đang chỉnh cún nào; chỉ số chỉ có chữ. <b>Sau:</b> giữ đúng cún ở trên khi nâng cấp, xem sao và chọn món. Máu, Lực, Tốc có biểu tượng riêng kèm nhãn chữ. Nếu chưa có lớp trên thân, báo số món còn thiếu.</p><p><b>Verdict:</b> native headless: 12 cún × 3 cỡ, 252 kiểm tra. Duyệt PNG: chưa có. <a href="../../docs/qa/godot-ui-audit/ux002-before.log.txt">Trước</a> · <a href="../../docs/qa/godot-ui-audit/ux002-after.log.txt">Sau</a> · <a href="../../game/tests/test_ui_profile.gd">Kiểm thử</a></p></details>
+      <details id="UX-003"><summary>UX-003 · Nặng · Tên cún tràn sang bên cạnh</summary><p><b>Trước:</b> tên hợp lệ 12 ký tự rộng 174px trong ô 108px (Đàn cún), 163px trong ô 108px (Đội); kéo cả chân dung lệch. <b>Sau:</b> tối đa hai dòng, giữ nguyên tên trong dữ liệu và mô tả nút, không làm lệch cún khác.</p><p><b>Verdict:</b> 20 lỗi → 651/651 kiểm tra hành vi/khung ở 5 cỡ, có fixture sau màn 20. Duyệt PNG chưa có. <a href="../../docs/qa/godot-ui-audit/ux003-before.log.txt">Trước</a> · <a href="../../docs/qa/godot-ui-audit/ux003-after.log.txt">Sau</a> · <a href="../../game/tests/test_ui_roster.gd">Kiểm thử</a></p></details>
+      <details id="UX-004"><summary>UX-004 · Nặng · Thông báo bát cơm đẩy nút đè lên cún</summary><p><b>Trước:</b> thông báo đổi món làm thanh dưới cao thêm 38px, cún vẫn tính đích theo sân cũ. <b>Sau:</b> cập nhật ranh sân khi bố cục đổi, giữ vị trí hợp lệ của cún và hạn chế cả đường chạy đang diễn.</p><p><b>Verdict:</b> 78/480 lỗi → 480/480 kiểm tra native, 7 cún cuối chương và fixture 12 cún ở ba cỡ. Duyệt PNG chưa có. <a href="../../docs/qa/godot-ui-audit/ux004-before.log.txt">Trước</a> · <a href="../../docs/qa/godot-ui-audit/ux004-after.log.txt">Sau</a> · <a href="../../game/tests/test_ui_yard_bounds.gd">Kiểm thử</a></p></details>
+      <details id="UX-BATTLE-018"><summary>UX-BATTLE-018 · Nặng · Trận 18 ẩn mất vùng cảnh báo trùm thứ hai</summary><p><b>Trước:</b> ở nhịp 32 và 42, chỉ 5/8 ô nguy hiểm hiện ra. <b>Sau:</b> ghép vùng của cả hai trùm đang lấy đà hoặc đang quét; từng vùng hết đúng hạn. Gameplay lane đã sửa trong main <code>43da386</code>.</p><p><b>Verdict:</b> <a href="../../docs/qa/godot-ui-audit/ux-battle-018-before.log.txt">3 lỗi trước</a> · <a href="../../docs/qa/godot-ui-audit/ux-battle-018-after.log.txt">PASS test_ui_poses</a>. Chưa duyệt PNG; lưu nguyên cảnh báo cleanup của engine trong log. <a href="../../game/tests/tools/sweep18_shots.gd">Công cụ chụp hai nhịp</a> · <a href="../../docs/qa/godot-ui-audit/sweep18-capture-before.log.txt">Trước, verify-only</a> · <a href="../../docs/qa/godot-ui-audit/sweep18-capture-after.log.txt">Sau, verify-only</a> · <button type="button" data-audit-frame="C4">Xem khung C4</button></p></details>
+      <details id="UX-005"><summary>UX-005 · Nặng · Tên cún làm lệch màn kết quả thắng/thua</summary><p>Đội có tên hợp lệ dài 12 ký tự; thêm (gục) làm tên rộng 187px thay vì 104px. Nút Đánh lại/Về văng ra khỏi khung 360px. Sau sửa: giữ tên thật, cho xuống dòng trong cột, không đẩy bảng thống kê hay hai nút.</p><p><b>Verdict:</b> trận 10 thắng và 20 thua thật trên bốn cỡ; trước 60 lỗi, sau 304/304 kiểm tra. <a href="../../docs/qa/godot-ui-audit/ux005-before.log.txt">Trước</a> · <a href="../../docs/qa/godot-ui-audit/ux005-after.log.txt">Sau</a> · <a href="../../game/tests/test_ui_result_width.gd">Kiểm thử</a>. Không giả lập kết quả/ảnh.</p></details>
+      <details id="ART-001"><summary>ART-001 · Nặng · Thiếu lớp mặc theo cún</summary><p id="artOpen"></p><p>Icon trong túi không thay cho lớp áo trên người. Ma trận bên dưới chỉ kiểm file Idle. Run, clipping và duyệt đẹp còn riêng, chưa PASS.</p></details>
+    </section>
+    <section id="auditRoster"><h3>Đối chiếu cún × trang bị</h3><p id="auditCount"></p>
+      <label for="auditDog">Chọn cún Godot</label> <select id="auditDog"></select>
+      <div id="auditDogHeading"></div><table><caption>Chọn tài nguyên để mở PNG/SVG gốc, không phải ảnh chụp Godot.</caption><thead><tr><th>Món</th><th>Trong túi</th><th>Lớp mặc Idle</th></tr></thead><tbody id="auditRows"></tbody></table>
+    </section>
+    <section id="auditScreens"><h3>Màn và trạng thái</h3><p><a href="../../docs/qa/godot-ui-audit/screen-coverage.md">Ma trận đầy đủ các màn Godot thực</a> · <a href="../../docs/qa/godot-ui-audit/remaining-screens.log.txt">468 kiểm tra luồng còn lại</a>. Mở mã kiểm thử để xem phạm vi. Các hàng dưới đây không tự chuyển sang <b>duyệt hình</b> khi test headless chạy xanh.</p><ul id="auditStates"></ul>
+      <p><a href="../../game/tests/test_ui_journey.gd">Luồng + bố cục</a> · <a href="../../game/tests/tools/home_shots.gd">Công cụ chụp ngoài trận</a> · <a href="../../game/tests/tools/ui_shots.gd">Công cụ chụp trận</a></p></section>
+    <section id="auditNativeProgress"><h3>Biên bản trước đó · mốc 21–60</h3>
+      <p class="audit-baseline"><b>Đã tích hợp:</b> main GitHub <code>8c409070</code>: 60 màn + Tháp 30 + Trùm tuần + Nhiệm vụ ngày + epilogue + Shop (50/50); bản tích hợp này bổ sung Việt/Anh tuyến chính (55/55). Map geometry kiểm trên checkout <code>e076d2a</code>. Báo cáo các bản đóng băng kế tiếp bên dưới để so sánh; bản ứng viên <b>không đồng nghĩa đã lên main</b>. Không phải bản web public. <a href="../../docs/qa/godot-ui-audit/step4/README.md">SHA, lệnh, ma trận phạm vi</a>.</p>
+      <details id="NATIVE-MAP-060"><summary><span class="audit-chip integrated">Native</span> MAP-060 · Sáu chương, 60 màn</summary>
+        <p><b>Trước:</b> bản 20 màn không thể đi tiếp sau Cốc Tía. <b>Sau:</b> 21–30 Sân lò gốm, 31–40 Kho thóc, 41–50 Ruộng ngô, 51–60 Giếng cổ. Chỉ mở chương/màn sau đúng tiến độ; tự cuộn tới chương đang chọn, CH3 dùng nền riêng sẵn có; CH4–6 ghi Nền tạm.</p>
+        <p><b>Verdict:</b> luồng map/save native chương 3–6; 585 + 795 + 708 + 708 kiểm tra QC ở tốc độ ×1/×2/×4, không phải 2.796 người chơi. <a href="../../docs/qa/step4/chapter3/README.md">21–30</a> · <a href="../../docs/qa/step4/chapter4/README.md">31–40</a> · <a href="../../docs/qa/step4/chapter5/README.md">41–50</a> · <a href="../../docs/qa/step4/chapter6/README.md">51–60</a> · <a href="../../game/tests/test_campaign_route_save.gd">Mã test khóa / save / fixture tab</a> · <a href="../../docs/qa/godot-ui-audit/step4/map60_layout.log">787/787 hình học 60 màn thật, 3 cỡ</a> · <button type="button" data-audit-frame="C1">Xem C1</button></p>
+        <p class="audit-open">Còn: duyệt PNG/Godot thật, nền/quái chính thức, nhịp chơi và FPS thiết bị. Không nhận là có màn 61 hay ra vũ trụ.</p></details>
+      <details id="NATIVE-BATTLE-060"><summary><span class="audit-chip integrated">Native</span> BATTLE-060 · Trùm &amp; chuỗi thắng/thua đến 60</summary>
+        <p><b>Trước:</b> chỉ hai chương. <b>Sau:</b> ô nóng và vỏ Cua Gốm, bao thóc chặn đường và Vua Chuột gọi đàn, bụi ngô che tầm nhìn và Bù Nhìn Rơm dọa lùi, trời tối giảm tầm và Thuồng Luồng. 60/60 màn qua bằng tuyến save trắng, 77 trận thật, thua lần đầu 17 màn; lần thử cuối trùm60 sống 3/5. Mô phỏng chọn thế trước khi đánh lại; không dùng tiền tặng. Nhịp thực nghiệm 24 seed nhanh hơn mục tiêu (20 trận/ngày ảo: cả 8 seed hoàn tất vào ngày 5, thiết kế khoảng 25 ngày).</p>
+        <p><a href="../../docs/qa/step4/earned-campaign/full60/README.md">Tuyến save trắng + ma trận seed</a> · <a href="../../docs/qa/step4/chapter6/c60-neg.log">Thua56, đổi thế; trùm60, replay đúng</a> · <a href="../../game/tests/test_campaign_well.gd">Mã test chương 6</a> · <button type="button" data-audit-frame="C4">Xem C4</button></p>
+        <p class="audit-open">Đây là kiểm luật/reward/save, chưa duyệt mỹ thuật bản chiến đấu hoặc nhịp người chơi. Tuổi thọ vòng chơi vẫn là vấn đề cân bằng, không ép farm dựa vào số liệu này.</p></details>
+      <details id="NATIVE-TOWER-030"><summary><span class="audit-chip integrated">Native</span> TOWER-030 · Tháp đèn</summary>
+        <p><b>Trước:</b> khung E1 là concept. <b>Sau:</b> mở sau màn 20, đủ 30 tầng và sáu luật, đánh lại không rơi thưởng lần đầu, Tuyết tầng 30 đúng một lần. Save v2→v3 tách thưởng khỏi campaign và giữ dự phòng.</p>
+        <p><b>Verdict:</b> <a href="../../docs/qa/step4/tower/README.md">Tích hợp exact c252116</a> · <a href="../../docs/qa/step4/tower/c252-tower-40.log">551/551 trên 30 tầng</a> · <a href="../../docs/qa/step4/tower/c252-native-replay.log">Replay không thưởng trùng</a> · <a href="../../game/tests/test_tower_ui_save.gd">47 kiểm tra route/save trên Godot</a> · <button type="button" data-audit-frame="E1">Xem E1</button>.</p>
+        <p class="audit-open">Còn: duyệt thật độ khó từng luật, ảnh UI &amp; thiết bị. Không gọi là 30 tầng đã duyệt hình.</p></details>
+      <details id="NATIVE-WEEKLY-001"><summary><span class="audit-chip integrated">Native / main</span> WEEKLY-001 · Trùm tuần</summary>
+        <p><b>Trước:</b> concept ở E2. <b>Sau ứng viên:</b> đội khách theo luật chuẩn hóa, không mượn món ăn/đội chỉnh số để nhận thưởng, dấu tuần UTC chống trả trùng, qua tuần mới có thưởng một lần; giữ save campaign.</p>
+        <p><b>Verdict ứng viên:</b> <code>adf2a836</code> 91 kiểm tra qua năm trận thắng thật, <code>91683a6</code> 69 kiểm tra chooser ở 320×568, 390×844, 1280×720 (component scope) và test native loss/retry/save; bản kết hợp chính xác 60+Tháp+tuần <code>adf2a836</code> 45/45, local merge <code>ad395f8</code>. <a href="../../docs/qa/godot-ui-audit/step4/weekly-adf2a836.log">Raw QC</a> · <a href="../../docs/qa/godot-ui-audit/step4/daily-weekly-cdc2558-suite.log">Suite partner cdc2558</a> · <a href="../../docs/qa/godot-ui-audit/step4/weekly-combined45.log">Suite combined 45/45</a> · <button type="button" data-audit-frame="E2">Xem E2</button></p>
+        <p class="audit-open">Đã có main (weekly receipt <code>12297a8d</code>), còn hình Godot. Test thắng không chứng nhận cân bằng fair với người chơi.</p></details>
+      <details id="NATIVE-DAILY-001"><summary><span class="audit-chip integrated">Native / main</span> DAILY-001 · Rương / nhiệm vụ ngày</summary>
+        <p><b>Trước:</b> việc ngày mới là khung thiết kế. <b>Sau ứng viên:</b> mốc mở chức năng, rương và quà nhiệm vụ tách rõ 2+1, thử thắng campaign thường và thưởng đúng; trận chế độ khác không tính nhầm. Save v4 đọc save trước và không trả quà trùng; lỗi ghi file cho retry.</p>
+        <p><b>Verdict ứng viên:</b> <code>5f8ce7d</code> 32/32 independent; <code>cdc2558</code> 43/43 ở branch riêng; bản combined đủ 60+Tháp+tuần+ngày <code>0df0ac4a</code> 48/48 và độc lập actual save40 32/32, local merge <code>c8a5611</code>. <a href="../../docs/qa/godot-ui-audit/step4/daily-5f8ce7d.log">QC raw</a> · <a href="../../docs/qa/godot-ui-audit/step4/daily-weekly-cdc2558-suite.log">Suite source raw</a> · <a href="../../docs/qa/godot-ui-audit/step4/daily40-combined.log">QC combined32</a> · <a href="../../docs/qa/godot-ui-audit/step4/daily-combined48.log">Suite combined48/48</a> · <button type="button" data-audit-frame="B3">Xem B3</button> · <button type="button" data-audit-frame="B2">Xem B2</button></p>
+        <p class="audit-open">Đã có main <code>db5e627</code>, còn duyệt ảnh; không nhầm Quà 7 ngày hay các chức năng ngày khác đã làm.</p></details>
+      <details id="NATIVE-EPILOGUE-060"><summary><span class="audit-chip integrated">Native / main</span> EPILOGUE-060 · Dấu sáng cuối chương 6</summary>
+        <p><b>Trước:</b> dữ liệu hook ở trận cuối nhưng chưa hiện trong Reward. <b>Sau tích hợp:</b> lần đầu thắng màn60 hiện lời dẫn tại màn thưởng, kiểm đúng giao viewport 320×568; thoát trước màn thưởng rồi mở lại vẫn có cơ hội xem một lần; replay không lặp đoạn và không mở màn61.</p>
+        <p><b>Verdict native:</b> <code>be84ff7</code> 31/31, first clear/replay thật 146 tick trên save59 kiếm được; source 46/46 file Linux. Combined <code>298f2c4</code> độc lập 26 kiểm tra v4 và 24 old v2; <a href="../../docs/qa/godot-ui-audit/step4/epilogue-combined49.log">full serial 49/49</a>. <a href="../../docs/qa/godot-ui-audit/step4/epilogue-earned59.log">Raw save59 → trận60</a> · <a href="../../docs/qa/godot-ui-audit/step4/epilogue-be84ff7-suite.log">Suite source</a> · <a href="../../docs/qa/godot-ui-audit/step4/epilogue-combined-oldv2.log">Combined old v2</a> · <a href="../../docs/qa/godot-ui-audit/step4/epilogue-combined-v4.log">Combined v4</a> · <button type="button" data-audit-frame="C5">Xem C5</button></p>
+        <p class="audit-open">Main <code>c8d65e2</code> đã có; chỉ là chữ dẫn truyện, chưa phải cutscene mới, chưa phải hình render hay màn vũ trụ chơi được.</p></details>
+      <details id="NATIVE-GEAR-BAP"><summary><span class="audit-chip integrated">Native</span> GEAR-BẮP · Lớp đồ khi chạy</summary>
+        <p><b>Trước:</b> chỉ có mái đồ Idle trong ma trận. <b>Sau:</b> Bắp (Golden) dùng đúng thân Golden, 10 lớp đồ × 4 hướng × 4 khung Run gốc, không mượn thân chó khác. Native túi → sân → reload 1.582/1.582 checks; xem log tích hợp chương 3. Vẫn không gọi là đã có Run 8 hướng hoặc toàn bộ cún.</p>
+        <p><a href="../../docs/qa/step4/chapter3/chapter3-combined-fixed-suite.log">Log Godot Bắp + Vàng</a> · <a href="../../game/tests/test_ui_gear_lookup.gd">Kiểm lookup</a> · <button type="button" data-audit-frame="D5">Xem D5</button></p>
+        <p class="audit-open">Còn art fit từng chó, 8 hướng/12 Run frames đúng nguồn, clipping, PNG duyệt hình; ma trận ở trên chỉ đếm PNG Idle.</p></details>
+      <details id="NATIVE-LOCALE-001"><summary><span class="audit-chip integrated">Native / main</span> LOCALE-001 · Việt / English</summary>
+        <p><b>Trước:</b> UI tiếng Việt. <b>Sau:</b> chọn ngôn ngữ và lưu lại, Intro/Home/Map/Battle/Result, hồ sơ/túi/đội và các menu phụ bằng English; đổi lại Việt giữ nguyên tên cún/save. Phạm vi test tuyến chính, không chứng nhận mọi dòng thoại.</p>
+        <p><b>Verdict phạm vi có test:</b> <code>e6bd33a</code> nền và <code>6c6febc4</code> dynamic, 566/566 preference và 57/57 actual route (320×568 viewport ảo, viewport logic 360×640); 275 chapter6, 69 weekly chooser, 74 weekly save, 47 tower, test_ui_flow cũng green ở branch đó. <a href="../../docs/qa/godot-ui-audit/step4/locale-pref.log">Raw preference</a> · <a href="../../docs/qa/godot-ui-audit/step4/locale-playable.log">Raw route</a> · <button type="button" data-audit-frame="G1">Xem G1</button></p>
+        <p><a href="../../docs/qa/step4/locale/README.md">Bản kiểm cuối 55/55; 1102 locale + 244 intro, nút đạt 46,22px thật trong layout 320px</a>.</p><p class="audit-open">Còn duyệt glyph/tràn dòng trong ảnh thực và thiết bị; không gọi tất cả copy đã dịch.</p></details>
+      <details id="NATIVE-SHOP-001"><summary><span class="audit-chip integrated">Native / main</span> SHOP-001 · Đổi vật phẩm</summary>
+        <p><b>Trước:</b> cửa hàng concept F1. <b>Sau:</b> đổi 10 Xu lấy 1 mảnh cún đang sở hữu, 20 Xu lấy 5 đá rèn, 1 bánh thưởng phổ thông lấy 1 mảnh. Vào từ Tháp hoặc Home/ngày 2; báo thiếu tiền, tôn trọng cap, từ chối báo giá cũ và cún chưa sở hữu; ghi save lỗi có retry.</p>
+        <p><b>Verdict ứng viên:</b> <code>73645f1</code> 49/49 native; riêng EN <code>98bd321</code> 14/14. <a href="../../docs/qa/godot-ui-audit/step4/shop-73645f1.log">Raw native</a> · <a href="../../docs/qa/godot-ui-audit/step4/shop-en-98bd321.log">Raw EN</a> · <button type="button" data-audit-frame="F1">Xem F1</button></p>
+        <p class="audit-open">Không tiền thật, không quay may rủi. Main <code>8c409070</code>, <a href="../../docs/qa/step4/shop/README.md">50/50 native suite và save/retry</a>. Chưa có mũ/slot art, cân bằng giá hoặc ảnh duyệt.</p></details>
+    </section>
+    <section id="auditCompare"><h3>Ảnh Godot thật / đối chiếu</h3><p>Chưa nhập ảnh chuẩn. Chọn hai PNG cùng màn, cùng chó, cùng cỡ từ hai bản Godot. Ảnh chỉ nằm trong cửa sổ này, không tải lên máy chủ.</p><div class="audit-pair"><label>Trước <input type="file" accept="image/png" data-photo="auditBefore"><img id="auditBefore" hidden alt="Ảnh Godot trước khi sửa"></label><label>Sau <input type="file" accept="image/png" data-photo="auditAfter"><img id="auditAfter" hidden alt="Ảnh Godot sau khi sửa"></label></div>
+      <p><a href="../../docs/qa/godot-ui-audit/README.md">Cách chụp cùng cảnh trên PC</a> · <a href="../../docs/visual/overdogs-visual-lock-v002.html">Bảng mỹ thuật</a> · <a href="../p0a5-04/art/generated-dogs/review.html">Mẫu đồ mặc</a> · <a href="../p0a5-04/art/roster-v003/gallery.html">Roster HTML</a> · <span id="artRun8"></span></p>
+      <h4>Kho asset đang làm (WIP, chưa phải game)</h4>
+      <ul><li><a href="https://github.com/rua-den/over-dogs/tree/work/overdogs-vang-run8-wip">Vàng Run tám hướng: branch đang vẽ</a> · Danh sách source và mục <code>art/source/vang-run8-v1/review.html</code>; tải checkout nội bộ rồi mở file. Chỉ đếm hướng/khung đã kiểm trong manifest của chính nhánh; không coi là runtime hiện tại.</li>
+      <li><a href="https://github.com/rua-den/over-dogs/tree/51fa08e7f9e80f63a63a26ec6c75af26cfd797ae/art/source/foe-concepts-regions-v01">Sáu concept quái, từ làng tới vũ trụ</a> · Bản ý tưởng để duyệt; không phải art hoàn thiện của các chương native hay stage61. Không có quái chó.</li></ul>
+      <p>Hai đường dẫn trên chỉ tới kho source của dự án; không cấp quyền truy cập mới hoặc công khai ảnh. Bảng native vẫn chỉ dùng assets đã nằm trong checkout này.</p></section>
+  </div>
+</dialog>
+<script src="screens.js"></script>
+<script src="screens-later.js"></script>
+<script src="screens-unique.js"></script>
+<script src="boards.js"></script>
+<script src="boards-build.js"></script>
+<script src="board.js"></script>
+<script src="audit-inventory.js"></script>
+<script src="audit.js"></script>
+</body>
+</html>

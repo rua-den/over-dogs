@@ -1,0 +1,374 @@
+{
+  "id": "od-dog-siberian-husky",
+  "version": "v002",
+  "asset_scope": "rounder-body visual lock candidate, adult standing idle only",
+  "species": "Siberian Husky",
+  "stage": "adult",
+  "identity_observed": "Upright ears, light symmetrical face mask and high bushy curled tail, slate saddle.",
+  "breed_reference": "https://www.akc.org/dog-breeds/siberian-husky/",
+  "repo_basis": "prototypes/p0a5-03/index.html at 3f3cee99e46f96305309af70afe5198fdc504ee0",
+  "runtime_cell_px": 256,
+  "render_order": [
+    "scene/contact shadow (separate; not baked or provided)",
+    "body",
+    "optional equipment overlay (not provided)"
+  ],
+  "clips": [
+    {
+      "action": "idle",
+      "atlas": "od-dog-siberian-husky_v002_adult_idle.png",
+      "source": "source/od-dog-siberian-husky_v002_adult_idle.ora",
+      "columns": 2,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "pivot_semantics": "Ground plane, cell-local continuous pixels: centered on the extreme lower contact clusters; lowest occupied pixel row 237. In Godot with centered AnimatedSprite2D and node origin at feet use offset=(0,-110).",
+      "neck_hint_semantics": "per-facing estimated design socket only; not an anatomical rig or tested equipment fit",
+      "loop": true,
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            142,
+            34,
+            160,
+            378
+          ],
+          "ink_rect": [
+            82,
+            20,
+            92,
+            218
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            114
+          ],
+          "support_extreme_x_px": [
+            112,
+            143
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "feb2bf33c899d1e50f102a8ccca6451888e2187fae42c6f51023bd2ce7a07991",
+          "png": "frames/od-dog-siberian-husky_v002_adult_idle_down_0.png"
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            585,
+            34,
+            161,
+            378
+          ],
+          "ink_rect": [
+            82,
+            20,
+            93,
+            218
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            114
+          ],
+          "support_extreme_x_px": [
+            113,
+            144
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "11fdcf957e7df23b67fdce7b46c145baab3deebfbaf53e67cdc5ed7d0ca59a7d",
+          "png": "frames/od-dog-siberian-husky_v002_adult_idle_down_1.png"
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            15,
+            521,
+            368,
+            333
+          ],
+          "ink_rect": [
+            8,
+            46,
+            212,
+            192
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            76,
+            127
+          ],
+          "support_extreme_x_px": [
+            74,
+            181
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "8d853890dd2ef68f293fe40a088312a9e1e43ba37693519e760c4fc8d9ff71ae",
+          "png": "frames/od-dog-siberian-husky_v002_adult_idle_left_0.png"
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            458,
+            521,
+            368,
+            333
+          ],
+          "ink_rect": [
+            8,
+            46,
+            212,
+            192
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            76,
+            127
+          ],
+          "support_extreme_x_px": [
+            75,
+            182
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "84f32bfab457f49cf91cfe0deaa8f2e0e9ad81eef0f8d348612d3dd915134d04",
+          "png": "frames/od-dog-siberian-husky_v002_adult_idle_left_1.png"
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            66,
+            962,
+            360,
+            337
+          ],
+          "ink_rect": [
+            39,
+            44,
+            207,
+            194
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            180,
+            125
+          ],
+          "support_extreme_x_px": [
+            78,
+            179
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "8b5bb55c37ad5ab5bdaa96fc318d83258306b2062fba4e5580338f52efb302d8",
+          "png": "frames/od-dog-siberian-husky_v002_adult_idle_right_0.png"
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            511,
+            962,
+            360,
+            337
+          ],
+          "ink_rect": [
+            41,
+            44,
+            207,
+            194
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            182,
+            125
+          ],
+          "support_extreme_x_px": [
+            76,
+            181
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "f2fe30efc86d79c393a34b99a2121e40324f96b7ec08795d19582500bff49dc6",
+          "png": "frames/od-dog-siberian-husky_v002_adult_idle_right_1.png"
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            139,
+            1359,
+            166,
+            384
+          ],
+          "ink_rect": [
+            80,
+            17,
+            96,
+            221
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            101
+          ],
+          "support_extreme_x_px": [
+            103,
+            153
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "0d3fb52ccaf66cbd4c9ed09d75ea5835d5642572f3c33fd4fadedeaf0df19901",
+          "png": "frames/od-dog-siberian-husky_v002_adult_idle_up_0.png"
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            582,
+            1374,
+            167,
+            369
+          ],
+          "ink_rect": [
+            80,
+            26,
+            96,
+            212
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            107
+          ],
+          "support_extreme_x_px": [
+            103,
+            153
+          ],
+          "pose": "ear_or_tail_settle",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "4268be8accdc458edd8a088509cf735a0bffd1f7da1ce68f285ad5cd71b5164d",
+          "png": "frames/od-dog-siberian-husky_v002_adult_idle_up_1.png"
+        }
+      ]
+    }
+  ],
+  "spriteframes": "od-dog-siberian-husky_v002_adult_idle.tres",
+  "scene_texture_filter": "NEAREST",
+  "equipment": "Separate equipment not provided. Village dog collar is baked; NOT a removable fit demo.",
+  "not_in_scope": [
+    "walk",
+    "run",
+    "bite",
+    "mark",
+    "puppy",
+    "equipped",
+    "physical mobile performance"
+  ],
+  "art_owner_review": "pending",
+  "provenance": {
+    "tool": "OpenAI built-in ImageGen edit of the matching owned v001 runtime atlas; body fullness only; no whole-frame stretching, copied directions or recoloring.",
+    "generation_prompt": "source/prompt.txt",
+    "master": "source/imagegen-master.png",
+    "master_sha256": "5621852204e953633a9459e58f701992ff21e651f6a1f1bd5a77607fc2e3c24d",
+    "reference_version": "v001",
+    "reference_asset": "od-dog-siberian-husky_v001_adult_idle.png",
+    "reference_sha256": "5bc1ca77eb4af8ac577b12841815c88535976458fe30a9562a6111ea217ec2f5",
+    "source_layers": "one editable body layer per pose, no anatomical rig; original hi-res master preserved",
+    "manual_paint_frames": 0,
+    "export": "alpha>=128 largest 8 components; nearest RGBA, shared scale, center on supporting paw span",
+    "atlas_sha256": "2f03e6f94376cd386dc2bdc9da111a3ff2bb503592781e7674f1bcbd908bbb07"
+  }
+}

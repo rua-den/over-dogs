@@ -1,0 +1,175 @@
+{
+  "asset": "coc-tia",
+  "source": "imagegen-master.png",
+  "source_sha256": "f1412c8a5e8e92647afef47814b09e4609fc5d83cd822da1d9f81aa3d6908915",
+  "source_size": [
+    887,
+    1774
+  ],
+  "output": "game/assets/sprites/coc-tia_idle.png",
+  "output_sha256": "445ebf93b87754be5e30df7fb70f82acf45f727bb4fb91a7af10d92a1145cc6e",
+  "alpha": "RGBA, hard silhouette",
+  "cell": 128,
+  "pivot": [
+    64,
+    119
+  ],
+  "frames_per_row": 2,
+  "frame_ms": [
+    480,
+    420
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "frames": [
+    {
+      "direction": "down",
+      "frame": 0,
+      "source_bbox_in_cell": [
+        16,
+        78,
+        427,
+        408
+      ],
+      "size_px": [
+        94,
+        75
+      ],
+      "offset_px": [
+        17,
+        45
+      ]
+    },
+    {
+      "direction": "down",
+      "frame": 1,
+      "source_bbox_in_cell": [
+        16,
+        78,
+        427,
+        408
+      ],
+      "size_px": [
+        94,
+        75
+      ],
+      "offset_px": [
+        17,
+        45
+      ]
+    },
+    {
+      "direction": "left",
+      "frame": 0,
+      "source_bbox_in_cell": [
+        17,
+        88,
+        427,
+        400
+      ],
+      "size_px": [
+        94,
+        72
+      ],
+      "offset_px": [
+        17,
+        48
+      ]
+    },
+    {
+      "direction": "left",
+      "frame": 1,
+      "source_bbox_in_cell": [
+        16,
+        70,
+        426,
+        400
+      ],
+      "size_px": [
+        94,
+        76
+      ],
+      "offset_px": [
+        17,
+        44
+      ]
+    },
+    {
+      "direction": "right",
+      "frame": 0,
+      "source_bbox_in_cell": [
+        17,
+        87,
+        427,
+        401
+      ],
+      "size_px": [
+        94,
+        72
+      ],
+      "offset_px": [
+        17,
+        48
+      ]
+    },
+    {
+      "direction": "right",
+      "frame": 1,
+      "source_bbox_in_cell": [
+        17,
+        71,
+        426,
+        401
+      ],
+      "size_px": [
+        94,
+        76
+      ],
+      "offset_px": [
+        17,
+        44
+      ]
+    },
+    {
+      "direction": "up",
+      "frame": 0,
+      "source_bbox_in_cell": [
+        17,
+        90,
+        427,
+        397
+      ],
+      "size_px": [
+        94,
+        70
+      ],
+      "offset_px": [
+        17,
+        50
+      ]
+    },
+    {
+      "direction": "up",
+      "frame": 1,
+      "source_bbox_in_cell": [
+        16,
+        62,
+        426,
+        397
+      ],
+      "size_px": [
+        94,
+        77
+      ],
+      "offset_px": [
+        17,
+        43
+      ]
+    }
+  ],
+  "review": "Private playtest candidate; not a public release or owner acceptance."
+}

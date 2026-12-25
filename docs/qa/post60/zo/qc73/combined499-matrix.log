@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ORBIT_CTA stage73 vi (320, 568) cta=[P: (92.0, 576.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 640.0)] bottom=8.0
+NATIVE_MATRIX vi (320, 568) current=73 hit=(58.0, 58.0) reward=Thưởng: 1.560 cơm, 10 đá text=Bản đồ | Cơm 23.136 · Đá 164 | Chương 11 · Đã qua 0/1 màn · Nền tạm | Màn 73 · Bệ phóng | Đuổi hết quái. Bọ Từ báo vùng kéo quanh cọc giữa. Cún trong vùng chỉ trượt một ô trống về cọc; dàn đội ngoài vòng. | ×1 | ×1 | ×2 | Thưởng: 1.560 cơm, 10 đá | 
+ORBIT_CTA stage73 vi (390, 844) cta=[P: (92.0, 715.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 779.0)] bottom=8.0
+NATIVE_MATRIX vi (390, 844) current=73 hit=(58.0, 58.0) reward=Thưởng: 1.560 cơm, 10 đá text=Bản đồ | Cơm 23.136 · Đá 164 | Chương 11 · Đã qua 0/1 màn · Nền tạm | Màn 73 · Bệ phóng | Đuổi hết quái. Bọ Từ báo vùng kéo quanh cọc giữa. Cún trong vùng chỉ trượt một ô trống về cọc; dàn đội ngoài vòng. | ×1 | ×1 | ×2 | Thưởng: 1.560 cơm, 10 đá | 
+ORBIT_CTA stage73 vi (1280, 720) cta=[P: (480.0, 576.0), S: (261.0, 56.0)] host=[P: (388.0, 0.0), S: (361.0, 640.0)] bottom=8.0
+NATIVE_MATRIX vi (1280, 720) current=73 hit=(58.0, 58.0) reward=Thưởng: 1.560 cơm, 10 đá text=Bản đồ | Cơm 23.136 · Đá 164 | Chương 11 · Đã qua 0/1 màn · Nền tạm | Màn 73 · Bệ phóng | Đuổi hết quái. Bọ Từ báo vùng kéo quanh cọc giữa. Cún trong vùng chỉ trượt một ô trống về cọc; dàn đội ngoài vòng. | ×1 | ×1 | ×2 | Thưởng: 1.560 cơm, 10 đá | 
+ORBIT_CTA stage73 en (320, 568) cta=[P: (92.0, 576.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 640.0)] bottom=8.0
+NATIVE_MATRIX en (320, 568) current=73 hit=(58.0, 58.0) reward=Reward: 1.560 rice, 10 stones text=Bản đồ | Rice 23.136 · Stones 164 | Chapter 11 · 0/1 cleared · Temporary art | Stage 73 · Launch pad | Defeat all monsters. Magnet beetle warns a pull around the middle post. Pups slide one empty tile toward it. Stay outside the ring. | ×1 | ×1 | ×2 | Reward: 1.560 rice, 10 stones | 
+ORBIT_CTA stage73 en (390, 844) cta=[P: (92.0, 715.0), S: (260.0, 56.0)] host=[P: (0.0, 0.0), S: (360.0, 779.0)] bottom=8.0
+NATIVE_MATRIX en (390, 844) current=73 hit=(58.0, 58.0) reward=Reward: 1.560 rice, 10 stones text=Bản đồ | Rice 23.136 · Stones 164 | Chapter 11 · 0/1 cleared · Temporary art | Stage 73 · Launch pad | Defeat all monsters. Magnet beetle warns a pull around the middle post. Pups slide one empty tile toward it. Stay outside the ring. | ×1 | ×1 | ×2 | Reward: 1.560 rice, 10 stones | 
+ORBIT_CTA stage73 en (1280, 720) cta=[P: (480.0, 576.0), S: (261.0, 56.0)] host=[P: (388.0, 0.0), S: (361.0, 640.0)] bottom=8.0
+NATIVE_MATRIX en (1280, 720) current=73 hit=(58.0, 58.0) reward=Reward: 1.560 rice, 10 stones text=Bản đồ | Rice 23.136 · Stones 164 | Chapter 11 · 0/1 cleared · Temporary art | Stage 73 · Launch pad | Defeat all monsters. Magnet beetle warns a pull around the middle post. Pups slide one empty tile toward it. Stay outside the ring. | ×1 | ×1 | ×2 | Reward: 1.560 rice, 10 stones | 
+ZO_QC checks=50 actual battles=0 fail=0
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

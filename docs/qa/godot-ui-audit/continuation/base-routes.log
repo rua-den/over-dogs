@@ -1,0 +1,88 @@
+== test_ui_gear_lookup ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS gear lookup: 290 checks, 64 matching files; 0 failures
+EXIT=0
+== test_ui_wardrobe ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Coverage: 64/144 dog-item pairs have native Idle fitted PNGs; 80 visibly labeled unavailable.
+PASS wardrobe: 585 checks, 0 failures
+EXIT=0
+== test_ui_profile ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PROFILE (320, 568): checked 12 dogs
+PROFILE (360, 640): checked 12 dogs
+PROFILE (412, 915): checked 12 dogs
+PASS profile: 252 checks; 0 failures
+EXIT=0
+== test_ui_roster ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ROSTER (320, 568): yard/post-stage20, cards, identity
+ROSTER (360, 640): yard/post-stage20, cards, identity
+ROSTER (412, 915): yard/post-stage20, cards, identity
+ROSTER (1100, 700): yard/post-stage20, cards, identity
+ROSTER (640, 360): yard/post-stage20, cards, identity
+PASS roster: 712 checks; 0 failures
+EXIT=0
+== test_ui_result_width ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RESULT (320, 568) stage=20 lost row name width=104.0 viewport=360.0
+RESULT (320, 568) stage=10 won row name width=104.0 viewport=360.0
+RESULT (390, 844) stage=20 lost row name width=104.0 viewport=360.0
+RESULT (390, 844) stage=10 won row name width=104.0 viewport=360.0
+RESULT (412, 915) stage=20 lost row name width=104.0 viewport=360.0
+RESULT (412, 915) stage=10 won row name width=104.0 viewport=360.0
+RESULT (1100, 700) stage=20 lost row name width=104.0 viewport=1005.0
+RESULT (1100, 700) stage=10 won row name width=104.0 viewport=1005.0
+PASS result layout: 304 checks; 0 failures
+EXIT=0
+== test_ui_remaining_screens ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SCREENS (320, 568) intro/feed, keyboard leave, photo input, debug/release settings, capped reward
+SCREENS (390, 844) intro/feed, keyboard leave, photo input, debug/release settings, capped reward
+SCREENS (412, 915) intro/feed, keyboard leave, photo input, debug/release settings, capped reward
+SCREENS (1100, 700) intro/feed, keyboard leave, photo input, debug/release settings, capped reward
+PASS remaining screens: 548 checks; 0 failures (no rendered screenshot)
+EXIT=0
+== test_locale_daily_photo ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS locale Daily/photo/bench 38/38
+EXIT=0
+== test_locale_yard_route ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS locale yard route: 429 checks
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT=0
+== test_tower_ui_save ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS test_tower_ui_save: 47 checks, actual Godot battle/UI/save
+EXIT=0
+== test_weekly_ui ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS Weekly chooser: 69 checks, 0 failures (buttons, loan ownership, receipts, 3 sizes; component scope)
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT=0
+== test_exchange_locale ==
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS Exchange localization: 14 checks, 0 failures
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT=0

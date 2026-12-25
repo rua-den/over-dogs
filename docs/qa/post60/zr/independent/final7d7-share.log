@@ -1,0 +1,63 @@
+Over Dogs native independent QA | candidate 7d77a3cf64d211cfca9c3ef16be546e99cea28e9
+Frozen baseline: b3e01b764ba19fdb5cb840a740517c30decc73a7 / Godot 4.8 official headless Linux, synthetic earned QA profiles; no physical phone/FPS/human gate claim.
+Earned stage59 v4 fixture: 96549319298e758d6d187a535034a2d387ddcb2922a09592c2716488a3904d6d. Earned stage60 v4 seen epilogue: 1c9f6123de0f01e3f8b0a2a7602ce4bf047441a4d5fb657a4763351f7f10ac58.
+
+1
+PRESENT speed=1 ticks=72 form=[24, 17, 22, 26, 29] trace=6db2b101cf4a49b0d900fe868b8d1425f32fe735a2568f29d8f8364483bae0ec current=5 foes=[{ "foe": "bo-beo", "cell": 10 }, { "foe": "bo-beo", "cell": 14 }, { "foe": "co-suong", "cell": 6 }, { "foe": "co-suong", "cell": 8 }]
+ZROUTE id=62 speed=1 form=[24, 17, 22, 26, 29] ticks=126 trace=349f88cdfa2de2d0c03a4c6ac6cd1d34161e013f1e47993f1495d458a67b5b32 warns=0 surges=0 damage=0 reward={ "rice": 1340, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+MAP 7/63 button=Đánh màn 63 preview=Thưởng: 1.360 cơm, 10 đá
+ZROUTE id=63 speed=1 form=[25, 20, 21, 24, 23] ticks=290 trace=4b903bf173b2207163a9e34344869e3d34180e96600ce80c5d0fc56defb73fb4 warns=7 surges=6 damage=6 reward={ "rice": 1360, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+POST60_QC checks=82 actual battles=4 fail=0
+
+en
+PRESENT speed=2 ticks=72 form=[24, 17, 22, 26, 29] trace=6db2b101cf4a49b0d900fe868b8d1425f32fe735a2568f29d8f8364483bae0ec current=5 foes=[{ "foe": "bo-beo", "cell": 10 }, { "foe": "bo-beo", "cell": 14 }, { "foe": "co-suong", "cell": 6 }, { "foe": "co-suong", "cell": 8 }]
+ZROUTE id=62 speed=2 form=[24, 17, 22, 26, 29] ticks=126 trace=349f88cdfa2de2d0c03a4c6ac6cd1d34161e013f1e47993f1495d458a67b5b32 warns=0 surges=0 damage=0 reward={ "rice": 1340, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+MAP 7/63 button=Fight stage 63 preview=Reward: 1.360 rice, 10 stones
+ZROUTE id=63 speed=2 form=[25, 20, 21, 24, 23] ticks=290 trace=4b903bf173b2207163a9e34344869e3d34180e96600ce80c5d0fc56defb73fb4 warns=7 surges=6 damage=6 reward={ "rice": 1360, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+POST60_QC checks=83 actual battles=4 fail=0
+
+4
+PRESENT speed=4 ticks=72 form=[24, 17, 22, 26, 29] trace=6db2b101cf4a49b0d900fe868b8d1425f32fe735a2568f29d8f8364483bae0ec current=5 foes=[{ "foe": "bo-beo", "cell": 10 }, { "foe": "bo-beo", "cell": 14 }, { "foe": "co-suong", "cell": 6 }, { "foe": "co-suong", "cell": 8 }]
+ZROUTE id=62 speed=4 form=[24, 17, 22, 26, 29] ticks=126 trace=349f88cdfa2de2d0c03a4c6ac6cd1d34161e013f1e47993f1495d458a67b5b32 warns=0 surges=0 damage=0 reward={ "rice": 1340, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+MAP 7/63 button=Đánh màn 63 preview=Thưởng: 1.360 cơm, 10 đá
+ZROUTE id=63 speed=4 form=[25, 20, 21, 24, 23] ticks=290 trace=4b903bf173b2207163a9e34344869e3d34180e96600ce80c5d0fc56defb73fb4 warns=7 surges=6 damage=6 reward={ "rice": 1360, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+POST60_QC checks=82 actual battles=4 fail=0
+
+loss
+PRESENT speed=4 ticks=72 form=[24, 17, 22, 26, 29] trace=6db2b101cf4a49b0d900fe868b8d1425f32fe735a2568f29d8f8364483bae0ec current=5 foes=[{ "foe": "bo-beo", "cell": 10 }, { "foe": "bo-beo", "cell": 14 }, { "foe": "co-suong", "cell": 6 }, { "foe": "co-suong", "cell": 8 }]
+ZROUTE id=62 speed=4 form=[24, 17, 22, 26, 29] ticks=126 trace=349f88cdfa2de2d0c03a4c6ac6cd1d34161e013f1e47993f1495d458a67b5b32 warns=0 surges=0 damage=0 reward={ "rice": 1340, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+MAP 7/63 button=Đánh màn 63 preview=Thưởng: 1.360 cơm, 10 đá
+ZROUTE id=63 speed=4 form=[25, 20, 21, 24, 23] ticks=290 trace=4b903bf173b2207163a9e34344869e3d34180e96600ce80c5d0fc56defb73fb4 warns=7 surges=6 damage=6 reward={ "rice": 1360, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }
+POST60_QC checks=108 actual battles=6 fail=0
+
+59
+LOCK source59=96549319298e758d6d187a535034a2d387ddcb2922a09592c2716488a3904d6d after=96549319298e758d6d187a535034a2d387ddcb2922a09592c2716488a3904d6d
+POST60_QC checks=4 actual battles=0 fail=0
+
+parity
+PASS OLD60 180 real battles 180 21642ticks 111d91436271c9d8fff7f9c2e6d5ed2a38a08ce5b0c115be912608eb12119532
+
+seam59
+EPILOGUE_V4_NATIVE checks=32 failure=0 retained=[586, 10, 30, 1002, { "day": "2026-12-25", "basis": 40, "split": true, "chest": true, "quest": true, "finished": true }]
+
+devreg
+
+downgrade
+OLDER actual v4 reads newer refuses write/erase/archive [2, 2, 2] unchanged=true
+
+old5
+OLDER actual v5 reads newer refuses write/erase/archive [2, 2, 2] unchanged=true
+
+boss-loss
+MAP 7/63 button=Đánh màn 63 preview=Thưởng: 1.360 cơm, 10 đá
+BOSS_LOSS ticks=295 condition=elimination form=[24, 17, 22, 26, 29] wallet=[62, 6422, 49]
+BOSS_WIN ticks=290 condition=elimination form=[25, 20, 21, 24, 23] wallet=[63, 7782, 59]
+POST60_QC checks=21 actual battles=3 fail=0
+
+tile
+MASK vi root(320, 568) node=(96.0, 96.0) shown=(96.0, 96.0) words=["Trùm 63"] reward=Thưởng: 1.360 cơm, 10 đá GO=false
+MASK vi root(390, 844) node=(96.0, 96.0) shown=(96.0, 96.0) words=["Trùm 63"] reward=Thưởng: 1.360 cơm, 10 đá GO=false
+MASK vi root(1280, 720) node=(96.00002, 96.0) shown=(96.0, 96.0) words=["Trùm 63"] reward=Thưởng: 1.360 cơm, 10 đá GO=false
+MASK en root(320, 568) node=(96.0, 96.0) shown=(96.0, 96.0) words=["Boss 63"] reward=Reward: 1.360 rice, 10 stones GO=false
+MASK en root(390, 844) node=(96.0, 96.0) shown=(96.0, 96.0) words=["Boss 63"] reward=Reward: 1.360 rice, 10 stones GO=false
+MASK en root(1280, 720) node=(96.00002, 96.0) shown=(96.0, 96.0) words=["Boss 63"] reward=Reward: 1.360 rice, 10 stones GO=false

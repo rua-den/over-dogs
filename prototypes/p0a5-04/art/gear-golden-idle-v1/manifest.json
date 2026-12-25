@@ -1,0 +1,88 @@
+{
+  "identity": "golden-retriever",
+  "ownerId": "golden",
+  "ownerRosterIndex": 10,
+  "age": "adult",
+  "actions": [
+    "idle"
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "frames": 2,
+  "cell": [
+    256,
+    256
+  ],
+  "pivot": [
+    128,
+    238
+  ],
+  "attachmentOrigin": [
+    0,
+    0
+  ],
+  "sourceSHA256": "06dfacc48a8ee2beeb60be02534dc406aa7d4571750d6288e13cde563b131f10",
+  "paintOrder": [
+    "vest",
+    "paws",
+    "band",
+    "collar"
+  ],
+  "items": {
+    "red-collar": {
+      "file": "red-collar.png",
+      "slot": "collar",
+      "sha256": "c45ebfb08ad50e47b232a16dfa3e15a01a5367449c41ec6d270a39011967f128"
+    },
+    "reed-collar": {
+      "file": "reed-collar.png",
+      "slot": "collar",
+      "sha256": "d769dbb710fe547259f6f69dbbec8c0c1e6f26bd08204b4c8232e8deb3e1ef2b"
+    },
+    "tin-collar": {
+      "file": "tin-collar.png",
+      "slot": "collar",
+      "sha256": "71eefaca230f8a7d212465cf79c50be3e2cfc2cb36b0b7d16b772b21a803b3ac"
+    },
+    "cloth-band": {
+      "file": "cloth-band.png",
+      "slot": "band",
+      "sha256": "732bbda0e7544ec0f870c744a9484737f4889fc809685ab2e26fff388742261e"
+    },
+    "blue-band": {
+      "file": "blue-band.png",
+      "slot": "band",
+      "sha256": "126780dfa83549126bc8571c626fbf995aef4637db17974ecf7b593b6435afc8"
+    },
+    "guard-band": {
+      "file": "guard-band.png",
+      "slot": "band",
+      "sha256": "6ef5827624389260e3b659841bf06e2b48b099dab8d1fc617955a5949dc89a9d"
+    },
+    "soft-paws": {
+      "file": "soft-paws.png",
+      "slot": "paws",
+      "sha256": "bfaa3779b2495c532129d26bbaefc2a97067bd0754cf94951ff9f830c0719380"
+    },
+    "leather-paws": {
+      "file": "leather-paws.png",
+      "slot": "paws",
+      "sha256": "c63e561c55aef5023b67d88090fe6b0d6e87cddd0313411855d97de4ab434e94"
+    },
+    "runner-paws": {
+      "file": "runner-paws.png",
+      "slot": "paws",
+      "sha256": "a26920cae2b5e852f659626bb194e9052e2894a8d88623ac0250b7bce0ec9061"
+    },
+    "field-vest": {
+      "file": "field-vest.png",
+      "slot": "vest",
+      "sha256": "4c8d03b1a1c5d07164a8a16d37c2d3173be3a2bcd36c127be78edddd220dae34"
+    }
+  },
+  "notes": "Only Bắp via campaign roster owner golden; do not attach to generic Golden visuals, juvenile Vàng, or Run."
+}

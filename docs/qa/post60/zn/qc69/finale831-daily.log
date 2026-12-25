@@ -1,0 +1,8 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MAP 9/67 preview=Thưởng: 1.440 cơm, 10 đá action=Đánh màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+NEW_DAY PREVIEW Quà hôm nay | Cơm 13.836 · Đá 102 | Rương vắng nhà | 2.600 cơm · 60 đá · 8 mảnh Mực | Dẫn đàn ra trận | Chơi hết 1 trận ở bản đồ thường. Thắng hoặc thua đều tính. | 1.300 cơm · 10 đá · 1 xu | 
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 10 lượt) action=Đánh lại màn 67
+DAYCAP from=[67, 13836, 102] to=[67, 18168, 175] ledger={ "day": "2026-12-26", "basis": 60, "split": true, "chest": true, "quest": true, "finished": true }
+ZN_QC checks=35 actual battles=2 fail=0

@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+URBAN_UI stage=65 speed=1 result=won ticks=187 lamps=1 warns=0 strikes=0 hits=0 misses=0 mismatch=
+URBAN_UI stage=65 speed=2 result=won ticks=187 lamps=1 warns=0 strikes=0 hits=0 misses=0 mismatch=
+URBAN_UI stage=65 speed=4 result=won ticks=187 lamps=1 warns=0 strikes=0 hits=0 misses=0 mismatch=
+URBAN_UI stage=66 speed=1 result=won ticks=163 lamps=0 warns=4 strikes=4 hits=1 misses=3 mismatch=
+URBAN_UI stage=66 speed=2 result=won ticks=163 lamps=0 warns=4 strikes=4 hits=1 misses=3 mismatch=
+URBAN_UI stage=66 speed=4 result=won ticks=163 lamps=0 warns=4 strikes=4 hits=1 misses=3 mismatch=
+PASS urban/cable 116/116

@@ -1,0 +1,1409 @@
+{
+  "nativeFittedFrames": [
+    {
+      "item": "red-collar",
+      "facing": "down",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "uniquePx": 162,
+      "changeAt44px": 27,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0556
+    },
+    {
+      "item": "red-collar",
+      "facing": "down",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "uniquePx": 158,
+      "changeAt44px": 26,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1139
+    },
+    {
+      "item": "red-collar",
+      "facing": "left",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "uniquePx": 74,
+      "changeAt44px": 15,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.3784
+    },
+    {
+      "item": "red-collar",
+      "facing": "left",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "uniquePx": 83,
+      "changeAt44px": 16,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.3735
+    },
+    {
+      "item": "red-collar",
+      "facing": "right",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "uniquePx": 91,
+      "changeAt44px": 21,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1538
+    },
+    {
+      "item": "red-collar",
+      "facing": "right",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "uniquePx": 91,
+      "changeAt44px": 23,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1758
+    },
+    {
+      "item": "red-collar",
+      "facing": "up",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "uniquePx": 29,
+      "changeAt44px": 7,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "red-collar",
+      "facing": "up",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "uniquePx": 26,
+      "changeAt44px": 8,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "reed-collar",
+      "facing": "down",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "uniquePx": 160,
+      "changeAt44px": 27,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0187
+    },
+    {
+      "item": "reed-collar",
+      "facing": "down",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "uniquePx": 156,
+      "changeAt44px": 26,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0513
+    },
+    {
+      "item": "reed-collar",
+      "facing": "left",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "uniquePx": 67,
+      "changeAt44px": 13,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.3134
+    },
+    {
+      "item": "reed-collar",
+      "facing": "left",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "uniquePx": 71,
+      "changeAt44px": 15,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.3521
+    },
+    {
+      "item": "reed-collar",
+      "facing": "right",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "uniquePx": 83,
+      "changeAt44px": 20,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1687
+    },
+    {
+      "item": "reed-collar",
+      "facing": "right",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "uniquePx": 83,
+      "changeAt44px": 21,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1566
+    },
+    {
+      "item": "reed-collar",
+      "facing": "up",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "uniquePx": 29,
+      "changeAt44px": 8,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "reed-collar",
+      "facing": "up",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "uniquePx": 26,
+      "changeAt44px": 8,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "tin-collar",
+      "facing": "down",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "uniquePx": 160,
+      "changeAt44px": 27,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.025
+    },
+    {
+      "item": "tin-collar",
+      "facing": "down",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "uniquePx": 156,
+      "changeAt44px": 26,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0705
+    },
+    {
+      "item": "tin-collar",
+      "facing": "left",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "uniquePx": 148,
+      "changeAt44px": 29,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1689
+    },
+    {
+      "item": "tin-collar",
+      "facing": "left",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "uniquePx": 160,
+      "changeAt44px": 30,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1625
+    },
+    {
+      "item": "tin-collar",
+      "facing": "right",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "uniquePx": 164,
+      "changeAt44px": 32,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0549
+    },
+    {
+      "item": "tin-collar",
+      "facing": "right",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "uniquePx": 165,
+      "changeAt44px": 31,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0788
+    },
+    {
+      "item": "tin-collar",
+      "facing": "up",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "uniquePx": 29,
+      "changeAt44px": 8,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "tin-collar",
+      "facing": "up",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "uniquePx": 26,
+      "changeAt44px": 8,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "cloth-band",
+      "facing": "down",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "uniquePx": 322,
+      "changeAt44px": 48,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1118
+    },
+    {
+      "item": "cloth-band",
+      "facing": "down",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "uniquePx": 321,
+      "changeAt44px": 47,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1589
+    },
+    {
+      "item": "cloth-band",
+      "facing": "left",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "uniquePx": 219,
+      "changeAt44px": 36,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "cloth-band",
+      "facing": "left",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "uniquePx": 219,
+      "changeAt44px": 36,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "cloth-band",
+      "facing": "right",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "uniquePx": 182,
+      "changeAt44px": 29,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "cloth-band",
+      "facing": "right",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "uniquePx": 182,
+      "changeAt44px": 29,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "cloth-band",
+      "facing": "up",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "uniquePx": 216,
+      "changeAt44px": 42,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1157
+    },
+    {
+      "item": "cloth-band",
+      "facing": "up",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "uniquePx": 221,
+      "changeAt44px": 41,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1131
+    },
+    {
+      "item": "blue-band",
+      "facing": "down",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "uniquePx": 322,
+      "changeAt44px": 48,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1118
+    },
+    {
+      "item": "blue-band",
+      "facing": "down",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "uniquePx": 321,
+      "changeAt44px": 47,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1589
+    },
+    {
+      "item": "blue-band",
+      "facing": "left",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "uniquePx": 220,
+      "changeAt44px": 36,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "blue-band",
+      "facing": "left",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "uniquePx": 220,
+      "changeAt44px": 36,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "blue-band",
+      "facing": "right",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "uniquePx": 183,
+      "changeAt44px": 31,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "blue-band",
+      "facing": "right",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "uniquePx": 183,
+      "changeAt44px": 31,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "blue-band",
+      "facing": "up",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "uniquePx": 216,
+      "changeAt44px": 42,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1157
+    },
+    {
+      "item": "blue-band",
+      "facing": "up",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "uniquePx": 221,
+      "changeAt44px": 41,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1131
+    },
+    {
+      "item": "guard-band",
+      "facing": "down",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "uniquePx": 322,
+      "changeAt44px": 48,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1118
+    },
+    {
+      "item": "guard-band",
+      "facing": "down",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "uniquePx": 321,
+      "changeAt44px": 47,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1589
+    },
+    {
+      "item": "guard-band",
+      "facing": "left",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "uniquePx": 232,
+      "changeAt44px": 38,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "guard-band",
+      "facing": "left",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "uniquePx": 232,
+      "changeAt44px": 38,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "guard-band",
+      "facing": "right",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "uniquePx": 193,
+      "changeAt44px": 31,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "guard-band",
+      "facing": "right",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "uniquePx": 193,
+      "changeAt44px": 31,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.0
+    },
+    {
+      "item": "guard-band",
+      "facing": "up",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "uniquePx": 216,
+      "changeAt44px": 42,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1157
+    },
+    {
+      "item": "guard-band",
+      "facing": "up",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "uniquePx": 221,
+      "changeAt44px": 41,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.1131
+    },
+    {
+      "item": "soft-paws",
+      "facing": "down",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "uniquePx": 252,
+      "changeAt44px": 41,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7937,
+      "registeredToePixels": [
+        70,
+        64
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "facing": "down",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "uniquePx": 251,
+      "changeAt44px": 42,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7968,
+      "registeredToePixels": [
+        64,
+        69
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "facing": "left",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "uniquePx": 326,
+      "changeAt44px": 64,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.6104,
+      "registeredToePixels": [
+        46,
+        45,
+        52,
+        53
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "facing": "left",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "uniquePx": 326,
+      "changeAt44px": 65,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.6104,
+      "registeredToePixels": [
+        46,
+        45,
+        52,
+        53
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "facing": "right",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "uniquePx": 339,
+      "changeAt44px": 67,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7021,
+      "registeredToePixels": [
+        47,
+        48,
+        53,
+        58
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "facing": "right",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "uniquePx": 339,
+      "changeAt44px": 66,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.708,
+      "registeredToePixels": [
+        47,
+        48,
+        53,
+        58
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "facing": "up",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "uniquePx": 292,
+      "changeAt44px": 49,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.6884,
+      "registeredToePixels": [
+        64,
+        69
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "facing": "up",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "uniquePx": 279,
+      "changeAt44px": 47,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.6918,
+      "registeredToePixels": [
+        64,
+        64
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "facing": "down",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "uniquePx": 252,
+      "changeAt44px": 41,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7937,
+      "registeredToePixels": [
+        70,
+        64
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "facing": "down",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "uniquePx": 251,
+      "changeAt44px": 42,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7968,
+      "registeredToePixels": [
+        64,
+        69
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "facing": "left",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "uniquePx": 338,
+      "changeAt44px": 67,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.6065,
+      "registeredToePixels": [
+        41,
+        44,
+        47,
+        48
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "facing": "left",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "uniquePx": 337,
+      "changeAt44px": 67,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.6065,
+      "registeredToePixels": [
+        41,
+        44,
+        47,
+        48
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "facing": "right",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "uniquePx": 339,
+      "changeAt44px": 65,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7227,
+      "registeredToePixels": [
+        44,
+        49,
+        44,
+        49
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "facing": "right",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "uniquePx": 338,
+      "changeAt44px": 65,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7286,
+      "registeredToePixels": [
+        44,
+        49,
+        44,
+        49
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "facing": "up",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "uniquePx": 292,
+      "changeAt44px": 49,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.6884,
+      "registeredToePixels": [
+        64,
+        69
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "facing": "up",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "uniquePx": 279,
+      "changeAt44px": 47,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.6918,
+      "registeredToePixels": [
+        64,
+        64
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "facing": "down",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "uniquePx": 252,
+      "changeAt44px": 42,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7937,
+      "registeredToePixels": [
+        70,
+        64
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "facing": "down",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "uniquePx": 251,
+      "changeAt44px": 43,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7968,
+      "registeredToePixels": [
+        64,
+        69
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "facing": "left",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "uniquePx": 325,
+      "changeAt44px": 67,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.5877,
+      "registeredToePixels": [
+        42,
+        43,
+        47,
+        48
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "facing": "left",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "uniquePx": 325,
+      "changeAt44px": 68,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.5877,
+      "registeredToePixels": [
+        42,
+        43,
+        47,
+        48
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "facing": "right",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "uniquePx": 331,
+      "changeAt44px": 66,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7069,
+      "registeredToePixels": [
+        42,
+        47,
+        44,
+        49
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "facing": "right",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "uniquePx": 331,
+      "changeAt44px": 66,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.713,
+      "registeredToePixels": [
+        42,
+        47,
+        44,
+        49
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "facing": "up",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "uniquePx": 292,
+      "changeAt44px": 49,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.6884,
+      "registeredToePixels": [
+        64,
+        69
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "facing": "up",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "uniquePx": 279,
+      "changeAt44px": 48,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.6918,
+      "registeredToePixels": [
+        64,
+        64
+      ]
+    },
+    {
+      "item": "field-vest",
+      "facing": "down",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "uniquePx": 254,
+      "changeAt44px": 41,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.5079
+    },
+    {
+      "item": "field-vest",
+      "facing": "down",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        0,
+        256,
+        128
+      ],
+      "uniquePx": 250,
+      "changeAt44px": 41,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.584
+    },
+    {
+      "item": "field-vest",
+      "facing": "left",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        128,
+        128,
+        256
+      ],
+      "uniquePx": 630,
+      "changeAt44px": 89,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.5968
+    },
+    {
+      "item": "field-vest",
+      "facing": "left",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "uniquePx": 630,
+      "changeAt44px": 88,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.5968
+    },
+    {
+      "item": "field-vest",
+      "facing": "right",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        256,
+        128,
+        384
+      ],
+      "uniquePx": 652,
+      "changeAt44px": 93,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.5215
+    },
+    {
+      "item": "field-vest",
+      "facing": "right",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        256,
+        256,
+        384
+      ],
+      "uniquePx": 657,
+      "changeAt44px": 95,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.5175
+    },
+    {
+      "item": "field-vest",
+      "facing": "up",
+      "frame": 0,
+      "sourceCell": [
+        0,
+        384,
+        128,
+        512
+      ],
+      "uniquePx": 624,
+      "changeAt44px": 88,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7676
+    },
+    {
+      "item": "field-vest",
+      "facing": "up",
+      "frame": 1,
+      "sourceCell": [
+        128,
+        384,
+        256,
+        512
+      ],
+      "uniquePx": 628,
+      "changeAt44px": 89,
+      "detachedPixels": 0,
+      "eyeRegionPx": 0,
+      "puppyMaskOverlap": 0.7166
+    }
+  ],
+  "source": "21ade0712201a8738ff1f466d573c14c95d80b4f14c22558b45fc898805dd5be",
+  "durationMs": [
+    1060,
+    160
+  ]
+}

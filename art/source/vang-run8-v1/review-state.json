@@ -1,0 +1,42 @@
+{
+  "s": {
+    "master": "s.png",
+    "decision": "FACING_READABLE_QC_PENDING",
+    "note": "Face stays centered and both forepaws alternate. Their arc is modest at 48 px: inspect during locomotion before approval."
+  },
+  "ne": {
+    "master": "ne.png",
+    "decision": "FACING_READABLE_QC_PENDING",
+    "note": "Rump, back, and forepaw distinguish the away/right diagonal. Evaluate foot travel independently in the yard."
+  },
+  "se": {
+    "master": "se02.png",
+    "decision": "FACING_READABLE_QC_PENDING",
+    "note": "SE02 now shows two eyes, forward chest, off-center muzzle and tail to the left. The original SE01 read as profile; review the pair. Paw overlap still needs independent gameplay QC."
+  },
+  "n": {
+    "master": "n.png",
+    "decision": "CANDIDATE_QC_PENDING",
+    "note": "True rear: no muzzle or eyes, back of head and paw pads; compare scale to shipped rear."
+  },
+  "nw": {
+    "master": "nw.png",
+    "decision": "CANDIDATE_QC_PENDING",
+    "note": "True rear-left: no far eye, chest points away, near forepaw and white tail resolve at opposing ends."
+  },
+  "sw": {
+    "master": "sw.png",
+    "decision": "CANDIDATE_QC_PENDING",
+    "note": "Approaching left: both eyes, front shoulder and two forepaws, trace body overlap and tail fringe at 48px."
+  },
+  "w": {
+    "master": "w.png",
+    "decision": "CANDIDATE_QC_PENDING",
+    "note": "True left profile with only near eye, grounded forepaws and back-leg recovery. Independently authored, not direction-flipped."
+  },
+  "e": {
+    "master": "e.png",
+    "decision": "CANDIDATE_QC_PENDING",
+    "note": "True right profile, long extension, paws gather then push. Compare widest contact pose to original baseline."
+  }
+}

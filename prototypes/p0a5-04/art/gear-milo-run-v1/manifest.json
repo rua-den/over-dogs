@@ -1,0 +1,107 @@
+{
+  "identity": "milo",
+  "ownerId": "milo",
+  "ownerRosterIndex": 2,
+  "action": "run",
+  "actions": [
+    "run"
+  ],
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "cell": [
+    256,
+    256
+  ],
+  "frames": 4,
+  "attachmentOrigin": [
+    0,
+    0
+  ],
+  "pivot": [
+    128,
+    238
+  ],
+  "sourceSHA256": "0485a75ec89f9b274027748977eba94068c8a341535cb72060cc8196f43a71b8",
+  "reference": {
+    "file": "prototypes/p0a5-03/milo256.png",
+    "sha256": "0485a75ec89f9b274027748977eba94068c8a341535cb72060cc8196f43a71b8",
+    "sourceCommit": "c4ef6c4bace5a79a5173887abcb5ec3fe558183f",
+    "gitBlob": "b50d0d794cbbb196e5a787dcbe222890f63647a0"
+  },
+  "paintOrder": [
+    "vest",
+    "paws",
+    "band",
+    "collar"
+  ],
+  "facingScale": {
+    "down": 0.82
+  },
+  "timing": {
+    "nativeCatalogMs": [
+      100,
+      100,
+      100,
+      100
+    ],
+    "webPhaseUnit": "distance",
+    "webPhasePerTravel": 0.43,
+    "web": "Keep the stock Yard Run body and sample its current frame/direction before drawing the transparent layers. No extra timer."
+  },
+  "items": {
+    "red-collar": {
+      "file": "red-collar.png",
+      "slot": "collar",
+      "sha256": "a5fd4d2116784d87cc49c0d78cd67b162109b1adf8abbf4292f73727404064ff"
+    },
+    "reed-collar": {
+      "file": "reed-collar.png",
+      "slot": "collar",
+      "sha256": "297e61d6d4840081826127ef238d763a2a36fee43e35aa4be4dd7d98b4f1e9bb"
+    },
+    "tin-collar": {
+      "file": "tin-collar.png",
+      "slot": "collar",
+      "sha256": "85221a2958f948f8f48aec2c7e387dee9a4235edd01d3ee653b56aa0c8854c77"
+    },
+    "cloth-band": {
+      "file": "cloth-band.png",
+      "slot": "band",
+      "sha256": "6acb1afc9d2cd3f0323c4cd2c264f4563776b887bc921de8bd36f568c611131b"
+    },
+    "blue-band": {
+      "file": "blue-band.png",
+      "slot": "band",
+      "sha256": "ba9812ced2040ea63b91831cfe973a60e4c2be1b8c87d933e8ae2b64534eaf0f"
+    },
+    "guard-band": {
+      "file": "guard-band.png",
+      "slot": "band",
+      "sha256": "6be3deee3eaf9cbed59fdbfe7400e56b0d73657fac977a69919420ae7bd1726e"
+    },
+    "soft-paws": {
+      "file": "soft-paws.png",
+      "slot": "paws",
+      "sha256": "5ff84e1703ff4af8b920997a24d1b31e016e31a1dc6828326a0fd39ce3277444"
+    },
+    "leather-paws": {
+      "file": "leather-paws.png",
+      "slot": "paws",
+      "sha256": "539d15526a3254ffe9332e33b9676fd77fbc232dfbdf9184d8ea3cbea7af9ec9"
+    },
+    "runner-paws": {
+      "file": "runner-paws.png",
+      "slot": "paws",
+      "sha256": "af413bcd330ef816e09613935985e9f83c3afe1995eb872431acdec1843f6ba3"
+    },
+    "field-vest": {
+      "file": "field-vest.png",
+      "slot": "vest",
+      "sha256": "bcd5de4aaef5cd7667a70383ad8361ecbb9168070654f1f8fce1a0d13d579061"
+    }
+  }
+}

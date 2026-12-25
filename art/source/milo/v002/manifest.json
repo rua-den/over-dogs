@@ -1,0 +1,2504 @@
+{
+  "id": "od-dog-milo",
+  "version": "v002",
+  "species": "Cardigan Welsh Corgi",
+  "runtime_cell_px": 256,
+  "render_order": [
+    "scene/contact shadow (separate)",
+    "body",
+    "optional equipment overlay (not provided)"
+  ],
+  "clips": [
+    {
+      "action": "idle",
+      "columns": 2,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "source": "art/source/milo/v002/idle.ora",
+      "atlas": "assets/milo/v002/idle.png",
+      "master_sha256": "b979dbb79cf2163503ba44bc47bfcaadfcd525c296e00d9b354a777c9670b657",
+      "master_size": [
+        1024,
+        1536
+      ],
+      "pivot_semantics": "shared ground origin, pixel-space",
+      "neck_hint_semantics": "design estimate, not a tested equipment socket",
+      "loop": true,
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            161,
+            56,
+            409,
+            385
+          ],
+          "ink_rect": [
+            53,
+            21,
+            164,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            132,
+            143
+          ],
+          "ms": 420,
+          "pose": "attentive",
+          "event": null
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            609,
+            56,
+            868,
+            385
+          ],
+          "ink_rect": [
+            53,
+            21,
+            171,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            135,
+            143
+          ],
+          "ms": 420,
+          "pose": "relaxed",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            77,
+            424,
+            459,
+            716
+          ],
+          "ink_rect": [
+            39,
+            75,
+            213,
+            163
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            103,
+            170
+          ],
+          "ms": 420,
+          "pose": "attentive",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            533,
+            424,
+            929,
+            716
+          ],
+          "ink_rect": [
+            31,
+            75,
+            221,
+            163
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            97,
+            170
+          ],
+          "ms": 420,
+          "pose": "relaxed",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            80,
+            772,
+            462,
+            1057
+          ],
+          "ink_rect": [
+            4,
+            76,
+            216,
+            162
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            155,
+            170
+          ],
+          "ms": 420,
+          "pose": "attentive",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            539,
+            773,
+            929,
+            1057
+          ],
+          "ink_rect": [
+            4,
+            77,
+            221,
+            161
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            159,
+            170
+          ],
+          "ms": 420,
+          "pose": "relaxed",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            183,
+            1117,
+            376,
+            1468
+          ],
+          "ink_rect": [
+            67,
+            21,
+            119,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            126,
+            97
+          ],
+          "ms": 420,
+          "pose": "attentive",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            628,
+            1117,
+            842,
+            1468
+          ],
+          "ink_rect": [
+            66,
+            21,
+            132,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            132,
+            97
+          ],
+          "ms": 420,
+          "pose": "relaxed",
+          "event": null
+        }
+      ]
+    },
+    {
+      "action": "walk",
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "source": "art/source/milo/v002/walk.ora",
+      "atlas": "assets/milo/v002/walk.png",
+      "master_sha256": "f1596ad17f3e962077ad896a2869eada644f98111f310e6af08c95899db0f415",
+      "master_size": [
+        1254,
+        1254
+      ],
+      "pivot_semantics": "shared ground origin, pixel-space",
+      "neck_hint_semantics": "design estimate, not a tested equipment socket",
+      "loop": true,
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            64,
+            39,
+            259,
+            300
+          ],
+          "ink_rect": [
+            47,
+            21,
+            162,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            125,
+            143
+          ],
+          "ms": 145,
+          "pose": "step_a",
+          "event": null
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            378,
+            39,
+            571,
+            291
+          ],
+          "ink_rect": [
+            48,
+            28,
+            160,
+            210
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            125,
+            146
+          ],
+          "ms": 145,
+          "pose": "pass_a",
+          "event": null
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            692,
+            39,
+            883,
+            296
+          ],
+          "ink_rect": [
+            48,
+            24,
+            159,
+            214
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            124,
+            144
+          ],
+          "ms": 145,
+          "pose": "step_b",
+          "event": null
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            1005,
+            39,
+            1195,
+            293
+          ],
+          "ink_rect": [
+            49,
+            27,
+            158,
+            211
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            125,
+            145
+          ],
+          "ms": 145,
+          "pose": "pass_b",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            20,
+            371,
+            288,
+            573
+          ],
+          "ink_rect": [
+            18,
+            73,
+            219,
+            165
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            84,
+            169
+          ],
+          "ms": 145,
+          "pose": "step_a",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            335,
+            372,
+            600,
+            573
+          ],
+          "ink_rect": [
+            20,
+            74,
+            216,
+            164
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            85,
+            169
+          ],
+          "ms": 145,
+          "pose": "pass_a",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            649,
+            374,
+            917,
+            571
+          ],
+          "ink_rect": [
+            18,
+            77,
+            219,
+            161
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            84,
+            170
+          ],
+          "ms": 145,
+          "pose": "step_b",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            962,
+            374,
+            1233,
+            573
+          ],
+          "ink_rect": [
+            18,
+            76,
+            221,
+            162
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            84,
+            170
+          ],
+          "ms": 145,
+          "pose": "pass_b",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            21,
+            676,
+            283,
+            875
+          ],
+          "ink_rect": [
+            18,
+            71,
+            219,
+            167
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            171,
+            168
+          ],
+          "ms": 145,
+          "pose": "step_a",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            332,
+            677,
+            596,
+            875
+          ],
+          "ink_rect": [
+            18,
+            72,
+            221,
+            166
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            173,
+            168
+          ],
+          "ms": 145,
+          "pose": "pass_a",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            648,
+            677,
+            910,
+            875
+          ],
+          "ink_rect": [
+            18,
+            72,
+            219,
+            166
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            171,
+            168
+          ],
+          "ms": 145,
+          "pose": "step_b",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            961,
+            677,
+            1224,
+            878
+          ],
+          "ink_rect": [
+            18,
+            70,
+            220,
+            168
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            172,
+            167
+          ],
+          "ms": 145,
+          "pose": "pass_b",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            80,
+            966,
+            226,
+            1228
+          ],
+          "ink_rect": [
+            68,
+            21,
+            121,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            97
+          ],
+          "ms": 145,
+          "pose": "step_a",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            395,
+            968,
+            541,
+            1226
+          ],
+          "ink_rect": [
+            68,
+            24,
+            121,
+            214
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            99
+          ],
+          "ms": 145,
+          "pose": "pass_a",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            710,
+            968,
+            853,
+            1229
+          ],
+          "ink_rect": [
+            69,
+            22,
+            118,
+            216
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            98
+          ],
+          "ms": 145,
+          "pose": "step_b",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            1022,
+            968,
+            1170,
+            1224
+          ],
+          "ink_rect": [
+            66,
+            26,
+            123,
+            212
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            100
+          ],
+          "ms": 145,
+          "pose": "pass_b",
+          "event": null
+        }
+      ]
+    },
+    {
+      "action": "run",
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "source": "art/source/milo/v002/run.ora",
+      "atlas": "assets/milo/v002/run.png",
+      "master_sha256": "eeb1d03ecc4adc38b77a3be5154e7d6fc13fadc6a582d17dccc70a55cb574590",
+      "master_size": [
+        1254,
+        1254
+      ],
+      "pivot_semantics": "shared ground origin, pixel-space",
+      "neck_hint_semantics": "design estimate, not a tested equipment socket",
+      "loop": true,
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            67,
+            31,
+            256,
+            300
+          ],
+          "ink_rect": [
+            52,
+            21,
+            152,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            125,
+            143
+          ],
+          "ms": 100,
+          "pose": "reach_a",
+          "event": null
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            381,
+            31,
+            571,
+            288
+          ],
+          "ink_rect": [
+            52,
+            31,
+            153,
+            207
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            125,
+            147
+          ],
+          "ms": 100,
+          "pose": "gather_a",
+          "event": null
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            694,
+            31,
+            884,
+            300
+          ],
+          "ink_rect": [
+            52,
+            21,
+            153,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            125,
+            143
+          ],
+          "ms": 100,
+          "pose": "reach_b",
+          "event": null
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            1008,
+            31,
+            1208,
+            278
+          ],
+          "ink_rect": [
+            48,
+            39,
+            161,
+            199
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            125,
+            150
+          ],
+          "ms": 100,
+          "pose": "gather_b",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            25,
+            377,
+            290,
+            585
+          ],
+          "ink_rect": [
+            13,
+            57,
+            230,
+            181
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            82,
+            162
+          ],
+          "ms": 100,
+          "pose": "reach_a",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            337,
+            383,
+            600,
+            598
+          ],
+          "ink_rect": [
+            14,
+            51,
+            229,
+            187
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            83,
+            159
+          ],
+          "ms": 100,
+          "pose": "gather_a",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            651,
+            384,
+            915,
+            598
+          ],
+          "ink_rect": [
+            14,
+            52,
+            229,
+            186
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            83,
+            160
+          ],
+          "ms": 100,
+          "pose": "reach_b",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            964,
+            383,
+            1231,
+            594
+          ],
+          "ink_rect": [
+            12,
+            55,
+            232,
+            183
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            82,
+            161
+          ],
+          "ms": 100,
+          "pose": "gather_b",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            18,
+            687,
+            289,
+            898
+          ],
+          "ink_rect": [
+            12,
+            57,
+            232,
+            181
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            174,
+            162
+          ],
+          "ms": 100,
+          "pose": "reach_a",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            336,
+            692,
+            601,
+            907
+          ],
+          "ink_rect": [
+            14,
+            54,
+            227,
+            184
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            173,
+            161
+          ],
+          "ms": 100,
+          "pose": "gather_a",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            649,
+            693,
+            916,
+            909
+          ],
+          "ink_rect": [
+            14,
+            53,
+            229,
+            185
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            174,
+            160
+          ],
+          "ms": 100,
+          "pose": "reach_b",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            964,
+            691,
+            1231,
+            904
+          ],
+          "ink_rect": [
+            14,
+            56,
+            229,
+            182
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            174,
+            162
+          ],
+          "ms": 100,
+          "pose": "gather_b",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            80,
+            958,
+            236,
+            1236
+          ],
+          "ink_rect": [
+            67,
+            21,
+            122,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            97
+          ],
+          "ms": 100,
+          "pose": "reach_a",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            394,
+            958,
+            550,
+            1230
+          ],
+          "ink_rect": [
+            67,
+            26,
+            122,
+            212
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            100
+          ],
+          "ms": 100,
+          "pose": "gather_a",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            707,
+            958,
+            863,
+            1236
+          ],
+          "ink_rect": [
+            67,
+            21,
+            122,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            97
+          ],
+          "ms": 100,
+          "pose": "reach_b",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            1021,
+            958,
+            1177,
+            1218
+          ],
+          "ink_rect": [
+            67,
+            35,
+            122,
+            203
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            106
+          ],
+          "ms": 100,
+          "pose": "gather_b",
+          "event": null
+        }
+      ]
+    },
+    {
+      "action": "bite",
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "source": "art/source/milo/v002/bite.ora",
+      "atlas": "assets/milo/v002/bite.png",
+      "master_sha256": "2bd9287f5280864756e9463dff368ec5d3a9583812140afd9c1791173715e349",
+      "master_size": [
+        1254,
+        1254
+      ],
+      "pivot_semantics": "shared ground origin, pixel-space",
+      "neck_hint_semantics": "design estimate, not a tested equipment socket",
+      "loop": false,
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            61,
+            42,
+            263,
+            292
+          ],
+          "ink_rect": [
+            45,
+            33,
+            166,
+            205
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            125,
+            148
+          ],
+          "ms": 110,
+          "pose": "brace",
+          "event": null
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            376,
+            40,
+            575,
+            292
+          ],
+          "ink_rect": [
+            46,
+            31,
+            163,
+            207
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            124,
+            147
+          ],
+          "ms": 80,
+          "pose": "open",
+          "event": null
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            690,
+            41,
+            891,
+            292
+          ],
+          "ink_rect": [
+            46,
+            32,
+            165,
+            206
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            125,
+            147
+          ],
+          "ms": 95,
+          "pose": "contact",
+          "event": "visual_bite_contact"
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            1003,
+            42,
+            1197,
+            289
+          ],
+          "ink_rect": [
+            48,
+            35,
+            159,
+            203
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            124,
+            149
+          ],
+          "ms": 155,
+          "pose": "recover",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            12,
+            376,
+            301,
+            575
+          ],
+          "ink_rect": [
+            23,
+            88,
+            217,
+            150
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            88,
+            175
+          ],
+          "ms": 110,
+          "pose": "brace",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            322,
+            377,
+            616,
+            576
+          ],
+          "ink_rect": [
+            12,
+            88,
+            224,
+            150
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            79,
+            175
+          ],
+          "ms": 80,
+          "pose": "open",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            634,
+            383,
+            928,
+            575
+          ],
+          "ink_rect": [
+            4,
+            94,
+            234,
+            144
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            74,
+            178
+          ],
+          "ms": 95,
+          "pose": "contact",
+          "event": "visual_bite_contact"
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            954,
+            376,
+            1242,
+            575
+          ],
+          "ink_rect": [
+            24,
+            88,
+            228,
+            150
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            92,
+            175
+          ],
+          "ms": 155,
+          "pose": "recover",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            12,
+            683,
+            301,
+            872
+          ],
+          "ink_rect": [
+            14,
+            95,
+            219,
+            143
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            167,
+            178
+          ],
+          "ms": 110,
+          "pose": "brace",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            325,
+            672,
+            617,
+            872
+          ],
+          "ink_rect": [
+            15,
+            87,
+            229,
+            151
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            175,
+            175
+          ],
+          "ms": 80,
+          "pose": "open",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            639,
+            672,
+            930,
+            872
+          ],
+          "ink_rect": [
+            9,
+            87,
+            236,
+            151
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            174,
+            175
+          ],
+          "ms": 95,
+          "pose": "contact",
+          "event": "visual_bite_contact"
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            957,
+            672,
+            1241,
+            869
+          ],
+          "ink_rect": [
+            8,
+            89,
+            235,
+            149
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            172,
+            175
+          ],
+          "ms": 155,
+          "pose": "recover",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            75,
+            953,
+            231,
+            1222
+          ],
+          "ink_rect": [
+            70,
+            36,
+            117,
+            202
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            107
+          ],
+          "ms": 110,
+          "pose": "brace",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            392,
+            950,
+            543,
+            1224
+          ],
+          "ink_rect": [
+            71,
+            32,
+            114,
+            206
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            104
+          ],
+          "ms": 80,
+          "pose": "open",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            709,
+            952,
+            859,
+            1227
+          ],
+          "ink_rect": [
+            72,
+            31,
+            113,
+            207
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            103
+          ],
+          "ms": 95,
+          "pose": "contact",
+          "event": "visual_bite_contact"
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            1015,
+            956,
+            1172,
+            1221
+          ],
+          "ink_rect": [
+            69,
+            39,
+            118,
+            199
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            109
+          ],
+          "ms": 155,
+          "pose": "recover",
+          "event": null
+        }
+      ]
+    },
+    {
+      "action": "mark",
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "source": "art/source/milo/v002/mark.ora",
+      "atlas": "assets/milo/v002/mark.png",
+      "master_sha256": "c43fe821ce82895e53817f8aab2f23d70b44985ebb5f38e7b121fc8d01e1fa28",
+      "master_size": [
+        1254,
+        1254
+      ],
+      "pivot_semantics": "shared ground origin, pixel-space",
+      "neck_hint_semantics": "design estimate, not a tested equipment socket",
+      "loop": false,
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            63,
+            36,
+            261,
+            290
+          ],
+          "ink_rect": [
+            49,
+            21,
+            169,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            130,
+            143
+          ],
+          "ms": 130,
+          "pose": "stand",
+          "event": null
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            377,
+            36,
+            576,
+            290
+          ],
+          "ink_rect": [
+            51,
+            21,
+            170,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            133,
+            143
+          ],
+          "ms": 150,
+          "pose": "shift",
+          "event": null
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            690,
+            36,
+            891,
+            289
+          ],
+          "ink_rect": [
+            49,
+            22,
+            172,
+            216
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            132,
+            143
+          ],
+          "ms": 310,
+          "pose": "leg_lift",
+          "event": "visual_leg_lift"
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "rect": [
+            768,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            1003,
+            38,
+            1206,
+            290
+          ],
+          "ink_rect": [
+            49,
+            23,
+            173,
+            215
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            132,
+            143
+          ],
+          "ms": 190,
+          "pose": "settle",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            15,
+            365,
+            296,
+            587
+          ],
+          "ink_rect": [
+            18,
+            63,
+            221,
+            175
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            84,
+            164
+          ],
+          "ms": 130,
+          "pose": "stand",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            330,
+            365,
+            609,
+            587
+          ],
+          "ink_rect": [
+            18,
+            63,
+            219,
+            175
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            84,
+            164
+          ],
+          "ms": 150,
+          "pose": "shift",
+          "event": null
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            643,
+            366,
+            918,
+            587
+          ],
+          "ink_rect": [
+            20,
+            64,
+            216,
+            174
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            85,
+            165
+          ],
+          "ms": 310,
+          "pose": "leg_lift",
+          "event": "visual_leg_lift"
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "rect": [
+            768,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            957,
+            366,
+            1237,
+            587
+          ],
+          "ink_rect": [
+            18,
+            64,
+            220,
+            174
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            84,
+            165
+          ],
+          "ms": 190,
+          "pose": "settle",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            17,
+            665,
+            298,
+            886
+          ],
+          "ink_rect": [
+            18,
+            64,
+            221,
+            174
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            173,
+            165
+          ],
+          "ms": 130,
+          "pose": "stand",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            333,
+            663,
+            612,
+            886
+          ],
+          "ink_rect": [
+            18,
+            63,
+            219,
+            175
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            171,
+            164
+          ],
+          "ms": 150,
+          "pose": "shift",
+          "event": null
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            646,
+            663,
+            926,
+            886
+          ],
+          "ink_rect": [
+            18,
+            63,
+            220,
+            175
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            172,
+            164
+          ],
+          "ms": 310,
+          "pose": "leg_lift",
+          "event": "visual_leg_lift"
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "rect": [
+            768,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            960,
+            663,
+            1239,
+            886
+          ],
+          "ink_rect": [
+            18,
+            63,
+            219,
+            175
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            171,
+            164
+          ],
+          "ms": 190,
+          "pose": "settle",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            83,
+            951,
+            231,
+            1223
+          ],
+          "ink_rect": [
+            76,
+            21,
+            118,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            135,
+            97
+          ],
+          "ms": 130,
+          "pose": "stand",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            397,
+            951,
+            545,
+            1223
+          ],
+          "ink_rect": [
+            74,
+            21,
+            118,
+            217
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            133,
+            97
+          ],
+          "ms": 150,
+          "pose": "shift",
+          "event": null
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "rect": [
+            512,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            708,
+            951,
+            858,
+            1222
+          ],
+          "ink_rect": [
+            73,
+            22,
+            120,
+            216
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            133,
+            98
+          ],
+          "ms": 310,
+          "pose": "leg_lift",
+          "event": "visual_leg_lift"
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "rect": [
+            768,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            1024,
+            951,
+            1172,
+            1222
+          ],
+          "ink_rect": [
+            75,
+            22,
+            118,
+            216
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            134,
+            98
+          ],
+          "ms": 190,
+          "pose": "settle",
+          "event": null
+        }
+      ]
+    }
+  ]
+}

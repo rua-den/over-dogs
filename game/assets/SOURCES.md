@@ -1,0 +1,121 @@
+# Nguồn asset trong game/assets
+
+Các tài nguyên kế thừa được chép nguyên byte trừ khi từng dòng ghi rõ có master mới. Trạng thái theo [sổ asset](../../docs/ASSET_CATALOG.md); không tệp nào được ghi là đã duyệt sản xuất.
+
+| Tệp | Nguồn | Trạng thái |
+|---|---|---|
+| sprites/vang-battle_idle.png | prototypes/p0a5-04/art/battle-idle-v1/vang-battle.png | Sổ asset không có dòng riêng; thuộc bộ Idle mới của catalog trận (nhắc ở "Thư viện roster v003.1": "Idle không đồng nghĩa có Run"). Không ghi duyệt sản xuất |
+| sprites/vang-battle_run.png | prototypes/p0a5-04/art/run-v2/vang-battle.png | "Vàng con · Run": atlas 4 hướng x 4 pose; sổ asset không ghi duyệt mỹ thuật |
+| sprites/vang-battle_run.json | prototypes/p0a5-04/art/run-v2/vang-battle.json | Metadata của Run Vàng con |
+| sprites/border-collie_idle.png | prototypes/p0a5-04/art/roster-v003/atlas/lab/border-collie.png | Thư viện roster v003.1: chân dung đã chốt, clip Idle không được ghi là duyệt |
+| sprites/golden-retriever_idle.png | prototypes/p0a5-04/art/roster-v003/atlas/lab/golden-retriever.png | Như trên |
+| sprites/dachshund_idle.png | prototypes/p0a5-04/art/battle-idle-v1/dachshund.png | Bộ Idle của catalog trận; battle-idle-v1/DESIGN-B.md: "chưa duyệt thành asset sản xuất" |
+| sprites/milo_idle.png | prototypes/p0a5-04/art/roster-v003/atlas/milo/idle.png | od-dog-milo v002: "Chờ duyệt mỹ thuật", chưa duyệt sản xuất |
+| sprites/milo_run.png | prototypes/p0a5-04/art/roster-v003/atlas/milo/run.png | od-dog-milo v002: "Chờ duyệt mỹ thuật", chưa duyệt sản xuất |
+| sprites/milo_bite.png | prototypes/p0a5-04/art/roster-v003/atlas/milo/bite.png | od-dog-milo v002: "Chờ duyệt mỹ thuật", chưa duyệt sản xuất |
+| sprites/rat_idle.png | prototypes/p0a5-04/art/battle-idle-v1/rat.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
+| sprites/beetle_idle.png | prototypes/p0a5-04/art/battle-idle-v1/beetle.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
+| sprites/crow_idle.png | prototypes/p0a5-04/art/battle-idle-v1/crow.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
+| sprites/bog-toad_idle.png | prototypes/p0a5-04/art/battle-idle-v1/bog-toad.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
+| sprites/coc-tia_idle.png | [Master, prompt và hồ sơ Cóc Tía v01](../../art/source/coc-tia-v01/README.md) | Tạo mới bằng ImageGen, atlas riêng cho trùm ở màn 19–20; bản playtest kín, chưa duyệt phát hành. |
+| sprites/wisp_idle.png | prototypes/p0a5-04/art/battle-idle-v1/wisp.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
+| sprites/root-guardian_idle.png | prototypes/p0a5-04/art/battle-idle-v1/root-guardian.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
+| sprites/kiln-crab_idle.png | prototypes/p0a5-04/art/battle-idle-v1/kiln-crab.png | Bộ Idle của catalog trận; sổ asset không có dòng riêng, không ghi duyệt |
+| sprites/idle-catalog.json | prototypes/p0a5-04/battle/idle-catalog.json | Dữ liệu khung, hướng, điểm neo |
+| sprites/roster-manifest.json | prototypes/p0a5-04/art/roster-v003/canonical-manifest.json | Dữ liệu clip run/bite của Milo |
+| bg/san-phoi.webp | prototypes/p0a5-04/battle/assets/od-san-phoi_v001-play.webp | od-san-phoi v001, bản chơi; sổ asset chỉ ghi "Sân phơi và sân nhà Goal v1 không thay hình", không ghi trạng thái duyệt |
+| icon.png | cắt từ prototypes/p0a5-04/art/battle-idle-v1/vang-battle.png, ghép nền xanh | Icon tạm để thử APK, chưa duyệt |
+| fonts/regular.woff | prototypes/p0a5-04/ui/fonts/regular.woff | Yard Sans (tập con Noto Sans 2.004), SIL OFL 1.1; không thuộc sổ asset |
+| fonts/bold.woff | prototypes/p0a5-04/ui/fonts/bold.woff | Như trên |
+| fonts/OFL.txt | prototypes/p0a5-04/ui/fonts/OFL.txt | Giấy phép phông |
+| sprites/samoyed_idle.png | prototypes/p0a5-04/art/battle-idle-v1/samoyed.png | Bộ Idle của catalog trận (battle-idle-v1), thử nghiệm, chưa duyệt |
+| sprites/phu-quoc_idle.png | prototypes/p0a5-04/art/battle-idle-v1/phu-quoc.png | Bộ Idle của catalog trận (battle-idle-v1), thử nghiệm, chưa duyệt |
+| sprites/poodle_idle.png | prototypes/p0a5-04/art/battle-idle-v1/poodle.png | Bộ Idle của catalog trận (battle-idle-v1), thử nghiệm, chưa duyệt |
+| sprites/pug_idle.png | prototypes/p0a5-04/art/battle-idle-v1/pug.png | Bộ Idle của catalog trận (battle-idle-v1), thử nghiệm, chưa duyệt |
+| sprites/beagle_idle.png | prototypes/p0a5-04/art/battle-idle-v1/beagle.png | Bộ Idle của catalog trận (battle-idle-v1), thử nghiệm, chưa duyệt |
+| sprites/siberian-husky_idle.png | prototypes/p0a5-04/art/roster-v003/atlas/lab/siberian-husky.png | Atlas Idle thư viện roster v003.1; không ghi duyệt |
+| sprites/pembroke-corgi_idle.png | prototypes/p0a5-04/art/roster-v003/atlas/lab/pembroke-corgi.png | Atlas Idle thư viện roster v003.1; không ghi duyệt |
+| sprites/samoyed_run.png | prototypes/p0a5-04/art/run-v2/samoyed.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/samoyed_run.json | prototypes/p0a5-04/art/run-v2/samoyed.json | Metadata của Run |
+| sprites/phu-quoc_run.png | prototypes/p0a5-04/art/run-v2/phu-quoc.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/phu-quoc_run.json | prototypes/p0a5-04/art/run-v2/phu-quoc.json | Metadata của Run |
+| sprites/poodle_run.png | prototypes/p0a5-04/art/run-v2/poodle.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/poodle_run.json | prototypes/p0a5-04/art/run-v2/poodle.json | Metadata của Run |
+| sprites/siberian-husky_run.png | prototypes/p0a5-04/art/run-v2/siberian-husky.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/siberian-husky_run.json | prototypes/p0a5-04/art/run-v2/siberian-husky.json | Metadata của Run |
+| sprites/pembroke-corgi_run.png | prototypes/p0a5-04/art/run-v2/pembroke-corgi.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/pembroke-corgi_run.json | prototypes/p0a5-04/art/run-v2/pembroke-corgi.json | Metadata của Run |
+| sprites/beagle_run.png | prototypes/p0a5-04/art/run-v2/beagle.png | Bản Run thử của run-v2; sổ asset không ghi duyệt |
+| sprites/beagle_run.json | prototypes/p0a5-04/art/run-v2/beagle.json | Metadata của Run |
+| sprites/border-collie_run.webp | prototypes/p0a5-04/art/run/border-collie.webp | Bản Run đang dùng ở sân web; catalogue ghi pivot null (chưa đo), điểm neo trong game đo từ đáy alpha |
+| sprites/golden-retriever_run.webp | prototypes/p0a5-04/art/run/golden-retriever.webp | Bản Run đang dùng ở sân web; catalogue ghi pivot null (chưa đo), điểm neo trong game đo từ đáy alpha |
+| sprites/dachshund_run.webp | prototypes/p0a5-04/art/run/dachshund.webp | Bản Run đang dùng ở sân web; catalogue ghi pivot null (chưa đo), điểm neo trong game đo từ đáy alpha |
+| sprites/pug_run.webp | prototypes/p0a5-04/art/run/pug.webp | Bản Run đang dùng ở sân web; catalogue ghi pivot null (chưa đo), điểm neo trong game đo từ đáy alpha |
+| audio/hit.ogg | prototypes/p0a5-04/presentation/audio/hit.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| audio/equip.ogg | prototypes/p0a5-04/presentation/audio/equip.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| audio/windup.ogg | prototypes/p0a5-04/presentation/audio/windup.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| audio/victory.ogg | prototypes/p0a5-04/presentation/audio/victory.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| audio/defeat.ogg | prototypes/p0a5-04/presentation/audio/defeat.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| bg/san-nha.png | prototypes/p0a5-03/yard.png | Sân nhà Goal v1; Art Bible ghi đã chọn bố cục sân và HUD (21/12/2026), chưa phải duyệt asset sản xuất |
+| audio/yard.ogg, map.ogg, feed.ogg, ball.ogg | prototypes/p0a5-04/presentation/audio | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| portraits/vang-battle.webp | prototypes/p0a5-04/art/generated-dogs/portraits/vang.webp | Chân dung Vàng con; không ghi duyệt sản xuất |
+| portraits/*.webp còn lại | prototypes/p0a5-04/art/roster-v003/<giống>-v*.webp | Chân dung roster v003.1: "owner-confirmed static appearance only" |
+| gear/<art>/*.png | prototypes/p0a5-04/art/gear-{vang,collie,dachshund,golden,milo,pug}-idle-v1 | Lớp đồ khớp dáng Idle của 6 cún; bản thử, không ghi duyệt |
+| gear/icon/*.webp | prototypes/p0a5-04/art/generated-dogs/gear | Biểu tượng 10 món; bản thử, không ghi duyệt |
+| bg/map-1.webp, bg/map-2.webp | prototypes/p0a5-04/art/generated-yard/ngo-tre.webp, bo-muong.webp | od-ground-ngo-tre, od-ground-bo-muong; nền bản đồ, không ghi duyệt sản xuất |
+| audio/battle.ogg | prototypes/p0a5-04/presentation/audio/battle.ogg | Ngân hàng âm thanh Xóm nhỏ v001: "Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật" |
+| bg/ground-ngo-tre.webp, ground-bo-muong.webp, ground-ben-nuoc.webp, ground-dau-lang.webp | prototypes/p0a5-04/art/generated-yard/<cùng tên, không có "ground-"> | od-ground-*, nền trận; không ghi duyệt sản xuất |
+| gear/icon/leather-vest.svg, rain-coat.svg | SVG viết tay trong repo | Icon cũ để dự phòng; Áo mưa và Áo da ưu tiên WebP mới. |
+| gear/icon/rain-coat.webp, gear/{vang-battle,milo}/rain-coat.png | [Áo mưa v001](../../art/source/rain-coat-v001/README.md), dẫn xuất pixel từ ImageGen có prompt/hash | 2 cún × 8 pose Idle, chưa có lớp Run/Bite, chỉ playtest kín. |
+| gear/icon/leather-vest.webp, gear/{vang-battle,milo}/leather-vest.png | [Áo da v001](../../art/source/leather-vest-v001/README.md), dẫn xuất pixel từ ImageGen có prompt/hash | 2 cún × 8 pose Idle, chưa có lớp Run/Bite, chỉ playtest kín. |
+| gear/vang-battle/run/*.png | [Native Vàng legacy Run gear v001](../../art/source/native-vang-run-gear-v001/README.md), exact 10 authored HTML layers reused | 10 món × 16 pose native import, đã gắn Yard bằng draw-plan khớp body; hai áo mới không có Run. Quyền theo nguồn cũ, private. |
+| gear/golden-retriever/run/*.png | [Native Bắp legacy Run gear v001](../../art/source/native-golden-run-gear-v001/README.md), exact 10 authored HTML overlays | 160 pose nguồn khớp body hash; native pivot [64,114], 95ms×4, chưa gắn renderer. Quyền theo nguồn cũ, private. |
+
+- Sân lò gốm (chương 3, chơi thử kín): `bg/san-lo-gom.webp` chép nguyên byte từ `prototypes/p0a5-04/art/generated-yard/san-lo-gom.webp` (SHA-256 `04582a6b7d84a3728e7a87f2d4d27c6824a2afbcf30eea71cfadd9a03174d4ec`). Nguồn [kiln-sidequest-v1](../../art/source/kiln-sidequest-v1/README.md). Cua Gốm dùng atlas kiln-crab có sẵn; Ốc bươu và Ốc Mẹ tạm dùng Bọ sừng, chưa có atlas riêng. Không đổi quyền công bố.
+
+Kho thóc (31–40, bản nội bộ): dùng lại đúng nền đang có `bg/san-phoi.webp` cho bản đồ và bàn. Dơi dùng atlas quạ; Vua Chuột dùng atlas chuột, cỡ và sắc phân biệt ở trận. Bao thóc là hình học UI native, không phải tranh hoàn thiện. Chưa tạo art mới và không thay đổi quyền phát hành.
+
+Đồng nước (61, mẫu nội bộ): nền trận dùng lại chính xác `bg/ground-ben-nuoc.webp`; bản đồ dùng fallback đã có. Bọ bèo dùng atlas Bọ sừng (`beetle`), Cò Sương dùng atlas quạ (`crow`). Dòng chảy là ký hiệu hình học native, không phải tranh mới. Chưa có art riêng hay đổi quyền phân phối.
+
+62–63 cùng nguồn Đồng nước: 62 dùng cọc native hiện hữu, 63 Lươn Mang Lưới tạm dùng atlas Cóc Tía, vây V và dấu cột lướt là trình bày hình học native. Không sinh asset mới, không đổi quyền dùng.
+
+Đô thị 64 Chợ sớm (pilot nội bộ): nền map/trận dùng lại `bg/san-phoi.webp`. Bướm Đèn dùng atlas quạ (`crow`), Cua Sắt dùng Cua Gốm (`kiln-crab`). Ô đèn là ký hiệu tròn/tia native, lớp marker không nhận click đặt trên token nhưng dưới hiệu ứng/điều khiển. [Nguồn, hash và kế hoạch art tạm](../../docs/qa/post60/zu/PLAN.md). Không thêm ảnh mới/đổi quyền dùng.
+
+Đô thị 65–66: dùng lại nền sân phơi, Cua Gốm, quạ và Cóc Tía (`coc-tia`) tạm cho Nhện Cáp. Cọc, hai trụ dây, vùng gạch chéo cảnh báo và tia nối hai trụ là ký hiệu/hình học native; không phải art Nhện Cáp hoàn thiện. Quyền giữ nguyên, không sinh audio/tranh mới.
+
+Liên vùng 67 Đèo mây (pilot nội bộ): nền map/trận nguồn `bg/ground-dau-lang.webp`; Bọ Kèn Gió dùng atlas bọ (`beetle`), Cua San Hô dùng Cua Gốm (`kiln-crab`), Cò Sương dùng quạ (`crow`). Mũi tên hướng gió, vùng báo và vệt thổi là hình học native (không phải tranh hoàn thiện). [Nguồn/hash/kế hoạch](../../docs/qa/post60/zn/PLAN.md). Không có mới audio/ảnh/quyền công bố.
+
+Liên vùng 68–69: dùng lại nền nước `bg/ground-ben-nuoc.webp` đã có, atlases Cua Gốm, bọ, quạ, Cá Đuối Mùa Gió dùng tạm Cóc Tía. Ký hiệu vây/điệu nghiêng và mũi tên là native presentation; không phải sprite Cá Đuối hoàn thiện. Không đổi quyền dùng/không thêm audio.
+
+Z-W 70 Cảng trung chuyển (pilot nội bộ): map/trận dùng lại `bg/ground-ben-nuoc.webp`, Bọ Gương dùng atlas Bọ sừng (`beetle`), Sứa Đèn dùng Lửa ma (`wisp`), Cua San Hô dùng Cua Gốm. Dấu ngoặc sườn hiện tại và ba chấm sườn kế, hiệu ứng phản sáng là native presentation (không phải tranh mới). [Nguồn/hash](../../docs/qa/post60/zw/PLAN.md). Không thêm audio/asset/quyền.
+
+Z-W 71–72: `bg/san-lo-gom.webp`/ `bg/san-phoi.webp` tạm cho trạm băng/đài tín hiệu; Cự Giáp Cực Quang atlas Hộ Vệ Đa Cổ (`root-guardian`), Bọ Gương bọ, Sứa Đèn lửa ma, Cua San Hô Cua Gốm. Marker giáp gương dùng cùng hình học; không art/âm thanh mới, quyền giữ nguyên.
+
+Z-O 73 Bệ phóng (pilot nội bộ): nền map/trận `bg/san-phoi.webp` dùng lại; Bọ Từ atlas Bọ sừng (`beetle`), Sứa Quỹ Đạo Lửa ma (`wisp`), Cua San Hô Cua Gốm. Vòng neo, mũi tên hướng vào và footprint từ trường là native geometry, không phải không trọng lực/hình mới. [Nguồn/hash](../../docs/qa/post60/zo/PLAN.md). Không thêm audio/art/quyền.
+
+Z-O 74–75: nền `bg/san-lo-gom.webp`/ `bg/san-phoi.webp` tạm; boss Kén Nhật Thực atlas Hộ Vệ Đa Cổ (`root-guardian`), Sứa Quỹ Đạo và Bọ Từ/Cua San Hô các atlas cũ. Vòng/mũi tên từ trường và nền gạch xanh vùng che là native code geometry, không art hoặc audio mới, quyền giữ nguyên.
+
+Z-S 76 Vườn bào tử (pilot nội bộ): `bg/san-lo-gom.webp` tạm cho map/nền; Bào Tử Sao và Bào Tử Con dùng atlas `wisp`, Bọ Vỏ Trăng atlas `beetle`, Sứa Quỹ Đạo hình cũ. Diamond rỗng/đã báo, spawn cue là hình học/hiệu ứng native, không phải art mới. [Bảng nguồn/hash](../../docs/qa/post60/zs/PLAN.md). Không thay đổi quyền; không sinh audio/art mới.
+
+## Giao diện và âm thanh trận đấu · 25/12/2026
+
+- Bát cơm từ `prototypes/p0a5-04/art/rice-bowl-v001.svg`. Các nét chân, bản đồ, đồng hồ, cờ, túi, dấu chọn và cài đặt từ `art/source/ui/v001/svg`, đổi màu cho nền xanh. Các biểu tượng chỉ số và trạng thái còn lại dùng hình học SVG trong `ui/icons`.
+- `audio/bark.ogg` là tiếng cún tạo bằng Sound cho OverDogs, cắt khoảng lặng, xuất mono 32 kHz. Dùng cho kỹ năng sủa, lùa đàn và che bạn. Không kèm dữ liệu tiếp tục tạo âm thanh.
+
+## VFX tiếp xúc OC005 · od-vfx-void-contact v001
+
+Credit: **rua-den / VOID REBIRTH**, bộ găng W2 (R01). [Atlas nguồn](https://github.com/rua-den/void-rebirth/blob/c6885eee2aead63ef62a58c78d97203f46551fb6/assets/vfx/w2_active/gloves.png) được chép nguyên byte thành `game/assets/vfx/void_gloves_contact.png`; SHA-256 `8b60c66b3335d94752d9eac55bcde28c3c9e7512c8407e93fa55a672bb2a619d`. [Provenance từng khung](https://github.com/rua-den/void-rebirth/blob/c6885eee2aead63ef62a58c78d97203f46551fb6/docs/visual/art_candidates/vfx_gloves_active/r01/PROVENANCE.md): 3 keyframe ImageGen độc lập, không pixel bên thứ ba, không kết luận cấp phép thương mại. [Đăng ký nguồn](https://github.com/rua-den/void-rebirth/blob/c6885eee2aead63ef62a58c78d97203f46551fb6/game/presentation/fx/active_skill_art.gd): 3 ô 128×128 ngang, pivot giữa, 40/80/80 ms. Không lấy audio, shader, mã chiến đấu hoặc art khác.
+
+Chỉ mất HP thật mới có cụm sáng, neo ở sườn mục tiêu và giữ khoảng cách với dải HP/ATB 15 px. Không thêm node: dùng chung node số mất máu, 1 lệnh vẽ texture, giới hạn 3 cụm kể cả chờ tới nhịp chạm. Web bật giảm chuyển động không hiện cụm này; số HP vẫn đủ. Lượt chạy/tiếp đất không bị mất máu chỉ có dấu chân/vòng bụi. Hồi dùng tim và dấu cộng, khiên dùng huy hiệu và hai cung, thanh lượt dùng góc nhọn lên/xuống: đều hình học OverDogs đã có, tinh gọn để không nhầm với mất máu. Không đổi giờ chạm, luật hay SFX.
+
+## HUD OC007
+
+Kenney UI Pack 2.0 (CC0-1.0), four verified original SVGs and color-only derivatives. [License](hud/kenney-ui-pack/LICENSE.txt), [source hashes and provenance](../../docs/visual/OC007_FREE_HUD.md).
+
+## OC008 illustrated controls
+
+45 original OverDogs vector pictograms under `ui/icons`, not generated from third-party glyphs. [Art and source change report](../../docs/visual/OC008_ICON_ART.md) and exact SHA-256 [ledger](../data/ui-icon-art-v2.json).
+
+## OC009 rounded HUD
+
+The OC007 CC0 original asset files/notice remain exact. Current skin shapes and rounded meter are the project-authored curves documented in [OC009](../../docs/visual/OC009_SOFT_ROUNDED_HUD.md); no additional art pack imported.

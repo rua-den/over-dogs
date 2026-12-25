@@ -1,0 +1,12 @@
+{
+  "tool": "ChatGPT ImageGen",
+  "identity": "samoyed",
+  "referenceCommit": "f1cd96a1f4d4a723277a6d2313f3330ed56ae3b0",
+  "reference": "prototypes/p0a5-04/art/battle-idle-v1/samoyed.png",
+  "referenceSHA256": "14442ab5c489f920659295b4d291eb9aa3d7d51b3f67f62f8f55e6fa0101fa00",
+  "generatorOutputSHA256": "c17f771f38c26bec2032b9e7f085828993a00f27ba64022f5d2553e662db0a5c",
+  "retainedSourceSHA256": "13ff74bf0651c842ec6f647d4f16a302e626d29d491870b7ac63ad0e1f800066",
+  "retainedSource": "master.webp",
+  "retainedTransform": "Max 960 px per side, aspect preserved, RGBA lossless WebP",
+  "approved": false
+}

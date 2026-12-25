@@ -1,0 +1,374 @@
+{
+  "id": "od-dog-pembroke-corgi",
+  "version": "v002",
+  "asset_scope": "rounder-body visual lock candidate, adult standing idle only",
+  "species": "Pembroke Welsh Corgi",
+  "stage": "adult",
+  "identity_observed": "Short legs, long low body, upright ears, bobtail and white bib. Distinct from brindle long-tailed Cardigan.",
+  "breed_reference": "https://www.akc.org/dog-breeds/pembroke-welsh-corgi/",
+  "repo_basis": "prototypes/p0a5-03/index.html at 3f3cee99e46f96305309af70afe5198fdc504ee0",
+  "runtime_cell_px": 256,
+  "render_order": [
+    "scene/contact shadow (separate; not baked or provided)",
+    "body",
+    "optional equipment overlay (not provided)"
+  ],
+  "clips": [
+    {
+      "action": "idle",
+      "atlas": "od-dog-pembroke-corgi_v002_adult_idle.png",
+      "source": "source/od-dog-pembroke-corgi_v002_adult_idle.ora",
+      "columns": 2,
+      "rows": 4,
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "pivot_semantics": "Ground plane, cell-local continuous pixels: centered on the extreme lower contact clusters; lowest occupied pixel row 237. In Godot with centered AnimatedSprite2D and node origin at feet use offset=(0,-110).",
+      "neck_hint_semantics": "per-facing estimated design socket only; not an anatomical rig or tested equipment fit",
+      "loop": true,
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            138,
+            128,
+            168,
+            284
+          ],
+          "ink_rect": [
+            80,
+            74,
+            97,
+            164
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            145
+          ],
+          "support_extreme_x_px": [
+            108,
+            148
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "71b0c560c607c3c16c29a899f3d8cfd8cc81952e22e9981ed9b52ee35896cad9",
+          "png": "frames/od-dog-pembroke-corgi_v002_adult_idle_down_0.png"
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "source_rect": [
+            582,
+            128,
+            168,
+            284
+          ],
+          "ink_rect": [
+            80,
+            74,
+            97,
+            164
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            145
+          ],
+          "support_extreme_x_px": [
+            108,
+            148
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "b3d4d9e5da84a913f3346fa0b14a912c298913a2726088ffd16825fea297916a",
+          "png": "frames/od-dog-pembroke-corgi_v002_adult_idle_down_1.png"
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            33,
+            588,
+            320,
+            269
+          ],
+          "ink_rect": [
+            19,
+            82,
+            185,
+            156
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            78,
+            148
+          ],
+          "support_extreme_x_px": [
+            83,
+            174
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "e50fee1def1bb6f37cae6429b8a61f5c9c5173649168c8e84db1b40f6cb48ac7",
+          "png": "frames/od-dog-pembroke-corgi_v002_adult_idle_left_0.png"
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "source_rect": [
+            477,
+            588,
+            320,
+            269
+          ],
+          "ink_rect": [
+            19,
+            82,
+            185,
+            156
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            78,
+            148
+          ],
+          "support_extreme_x_px": [
+            83,
+            174
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "c4b2e6e98a4e87f6acb34a78f7e019ec80859289c86e45f74eb96b5c55362821",
+          "png": "frames/od-dog-pembroke-corgi_v002_adult_idle_left_1.png"
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            94,
+            1028,
+            317,
+            271
+          ],
+          "ink_rect": [
+            56,
+            81,
+            183,
+            157
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            180,
+            147
+          ],
+          "support_extreme_x_px": [
+            84,
+            173
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "a914194cec294b5a6317e10a9b23497f079cdacdbf3259d890941bebd262c8f5",
+          "png": "frames/od-dog-pembroke-corgi_v002_adult_idle_right_0.png"
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "source_rect": [
+            537,
+            1028,
+            317,
+            271
+          ],
+          "ink_rect": [
+            55,
+            81,
+            183,
+            157
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            179,
+            147
+          ],
+          "support_extreme_x_px": [
+            83,
+            172
+          ],
+          "pose": "blink",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "397ad25be00d0efd354136752c6fa15c85945804bb0cac37e6d1137366781d05",
+          "png": "frames/od-dog-pembroke-corgi_v002_adult_idle_right_1.png"
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "rect": [
+            0,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            138,
+            1455,
+            168,
+            287
+          ],
+          "ink_rect": [
+            80,
+            72,
+            97,
+            166
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            135
+          ],
+          "support_extreme_x_px": [
+            104,
+            152
+          ],
+          "pose": "attentive",
+          "ms": 1380,
+          "event": null,
+          "rgba_sha256": "8f7b8f53d1f3cb3a37f23123dedd269f387a88e67490e3d4b47eba76d29b19f7",
+          "png": "frames/od-dog-pembroke-corgi_v002_adult_idle_up_0.png"
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "rect": [
+            256,
+            768,
+            256,
+            256
+          ],
+          "source_rect": [
+            582,
+            1466,
+            168,
+            276
+          ],
+          "ink_rect": [
+            80,
+            78,
+            97,
+            160
+          ],
+          "pivot": [
+            128,
+            238
+          ],
+          "neck_hint": [
+            128,
+            139
+          ],
+          "support_extreme_x_px": [
+            104,
+            153
+          ],
+          "pose": "ear_or_tail_settle",
+          "ms": 120,
+          "event": null,
+          "rgba_sha256": "57caf6548cdb1fee5320faabcae5114f5a15e901243e5b27414711caa6b0b438",
+          "png": "frames/od-dog-pembroke-corgi_v002_adult_idle_up_1.png"
+        }
+      ]
+    }
+  ],
+  "spriteframes": "od-dog-pembroke-corgi_v002_adult_idle.tres",
+  "scene_texture_filter": "NEAREST",
+  "equipment": "Separate equipment not provided. Village dog collar is baked; NOT a removable fit demo.",
+  "not_in_scope": [
+    "walk",
+    "run",
+    "bite",
+    "mark",
+    "puppy",
+    "equipped",
+    "physical mobile performance"
+  ],
+  "art_owner_review": "pending",
+  "provenance": {
+    "tool": "OpenAI built-in ImageGen edit of the matching owned v001 runtime atlas; body fullness only; no whole-frame stretching, copied directions or recoloring.",
+    "generation_prompt": "source/prompt.txt",
+    "master": "source/imagegen-master.png",
+    "master_sha256": "35c223b267594167208576956e4a7a4cc340baa11d2a89159676e2d4caf66f91",
+    "reference_version": "v001",
+    "reference_asset": "od-dog-pembroke-corgi_v001_adult_idle.png",
+    "reference_sha256": "376de505b513f0b7f0084ae35cae55a2546a9a7c00f019a8482b3bd83e5f97f1",
+    "source_layers": "one editable body layer per pose, no anatomical rig; original hi-res master preserved",
+    "manual_paint_frames": 0,
+    "export": "alpha>=128 largest 8 components; nearest RGBA, shared scale, center on supporting paw span",
+    "atlas_sha256": "015c7e649e26ddb1955af334763a13390ced4b66a3892e58c790714887e9de40"
+  }
+}

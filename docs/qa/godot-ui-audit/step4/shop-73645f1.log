@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: Không ghi được bản lưu: Can't open file
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:677)
+         [1] _exchange_from_panel (res://ui/main.gd:354)
+         [2] _exchange (res://ui/screens/shop.gd:82)
+         [3] press (res://tests/test_exchange_shop.gd:29)
+         [4] run (res://tests/test_exchange_shop.gd:116)
+         [5] press (res://tests/test_exchange_shop.gd:30)
+         [6] frames (res://tests/test_exchange_shop.gd:24)
+PASS deterministic native reward exchange: 49 checks, 0 failures
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

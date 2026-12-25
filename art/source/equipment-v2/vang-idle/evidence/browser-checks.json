@@ -1,0 +1,628 @@
+{
+  "checks": [
+    "authored battle V\u00e0ng alias receives gear",
+    "adults, Na and false opposing V\u00e0ng never receive puppy equipment",
+    "field-vest down 0 exact composite, visible difference",
+    "field-vest down 1 exact composite, visible difference",
+    "soft-paws down 0 exact composite, visible difference",
+    "soft-paws down 1 exact composite, visible difference",
+    "leather-paws down 0 exact composite, visible difference",
+    "leather-paws down 1 exact composite, visible difference",
+    "runner-paws down 0 exact composite, visible difference",
+    "runner-paws down 1 exact composite, visible difference",
+    "cloth-band down 0 exact composite, visible difference",
+    "cloth-band down 1 exact composite, visible difference",
+    "blue-band down 0 exact composite, visible difference",
+    "blue-band down 1 exact composite, visible difference",
+    "guard-band down 0 exact composite, visible difference",
+    "guard-band down 1 exact composite, visible difference",
+    "red-collar down 0 exact composite, visible difference",
+    "red-collar down 1 exact composite, visible difference",
+    "reed-collar down 0 exact composite, visible difference",
+    "reed-collar down 1 exact composite, visible difference",
+    "tin-collar down 0 exact composite, visible difference",
+    "tin-collar down 1 exact composite, visible difference",
+    "kit down 0 exact composite, visible difference",
+    "kit down 1 exact composite, visible difference",
+    "field-vest left 0 exact composite, visible difference",
+    "field-vest left 1 exact composite, visible difference",
+    "soft-paws left 0 exact composite, visible difference",
+    "soft-paws left 1 exact composite, visible difference",
+    "leather-paws left 0 exact composite, visible difference",
+    "leather-paws left 1 exact composite, visible difference",
+    "runner-paws left 0 exact composite, visible difference",
+    "runner-paws left 1 exact composite, visible difference",
+    "cloth-band left 0 exact composite, visible difference",
+    "cloth-band left 1 exact composite, visible difference",
+    "blue-band left 0 exact composite, visible difference",
+    "blue-band left 1 exact composite, visible difference",
+    "guard-band left 0 exact composite, visible difference",
+    "guard-band left 1 exact composite, visible difference",
+    "red-collar left 0 exact composite, visible difference",
+    "red-collar left 1 exact composite, visible difference",
+    "reed-collar left 0 exact composite, visible difference",
+    "reed-collar left 1 exact composite, visible difference",
+    "tin-collar left 0 exact composite, visible difference",
+    "tin-collar left 1 exact composite, visible difference",
+    "kit left 0 exact composite, visible difference",
+    "kit left 1 exact composite, visible difference",
+    "field-vest right 0 exact composite, visible difference",
+    "field-vest right 1 exact composite, visible difference",
+    "soft-paws right 0 exact composite, visible difference",
+    "soft-paws right 1 exact composite, visible difference",
+    "leather-paws right 0 exact composite, visible difference",
+    "leather-paws right 1 exact composite, visible difference",
+    "runner-paws right 0 exact composite, visible difference",
+    "runner-paws right 1 exact composite, visible difference",
+    "cloth-band right 0 exact composite, visible difference",
+    "cloth-band right 1 exact composite, visible difference",
+    "blue-band right 0 exact composite, visible difference",
+    "blue-band right 1 exact composite, visible difference",
+    "guard-band right 0 exact composite, visible difference",
+    "guard-band right 1 exact composite, visible difference",
+    "red-collar right 0 exact composite, visible difference",
+    "red-collar right 1 exact composite, visible difference",
+    "reed-collar right 0 exact composite, visible difference",
+    "reed-collar right 1 exact composite, visible difference",
+    "tin-collar right 0 exact composite, visible difference",
+    "tin-collar right 1 exact composite, visible difference",
+    "kit right 0 exact composite, visible difference",
+    "kit right 1 exact composite, visible difference",
+    "field-vest up 0 exact composite, visible difference",
+    "field-vest up 1 exact composite, visible difference",
+    "soft-paws up 0 exact composite, visible difference",
+    "soft-paws up 1 exact composite, visible difference",
+    "leather-paws up 0 exact composite, visible difference",
+    "leather-paws up 1 exact composite, visible difference",
+    "runner-paws up 0 exact composite, visible difference",
+    "runner-paws up 1 exact composite, visible difference",
+    "cloth-band up 0 exact composite, visible difference",
+    "cloth-band up 1 exact composite, visible difference",
+    "blue-band up 0 exact composite, visible difference",
+    "blue-band up 1 exact composite, visible difference",
+    "guard-band up 0 exact composite, visible difference",
+    "guard-band up 1 exact composite, visible difference",
+    "red-collar up 0 exact composite, visible difference",
+    "red-collar up 1 exact composite, visible difference",
+    "reed-collar up 0 exact composite, visible difference",
+    "reed-collar up 1 exact composite, visible difference",
+    "tin-collar up 0 exact composite, visible difference",
+    "tin-collar up 1 exact composite, visible difference",
+    "kit up 0 exact composite, visible difference",
+    "kit up 1 exact composite, visible difference",
+    "real Run path suppresses Idle canvas",
+    "reduced motion retains correct fitted frame 0",
+    "no browser errors"
+  ],
+  "visualCoverage": [
+    {
+      "item": "field-vest",
+      "direction": "down",
+      "frame": 0,
+      "differentPixels": 797
+    },
+    {
+      "item": "field-vest",
+      "direction": "down",
+      "frame": 1,
+      "differentPixels": 799
+    },
+    {
+      "item": "soft-paws",
+      "direction": "down",
+      "frame": 0,
+      "differentPixels": 448
+    },
+    {
+      "item": "soft-paws",
+      "direction": "down",
+      "frame": 1,
+      "differentPixels": 448
+    },
+    {
+      "item": "leather-paws",
+      "direction": "down",
+      "frame": 0,
+      "differentPixels": 448
+    },
+    {
+      "item": "leather-paws",
+      "direction": "down",
+      "frame": 1,
+      "differentPixels": 448
+    },
+    {
+      "item": "runner-paws",
+      "direction": "down",
+      "frame": 0,
+      "differentPixels": 448
+    },
+    {
+      "item": "runner-paws",
+      "direction": "down",
+      "frame": 1,
+      "differentPixels": 448
+    },
+    {
+      "item": "cloth-band",
+      "direction": "down",
+      "frame": 0,
+      "differentPixels": 366
+    },
+    {
+      "item": "cloth-band",
+      "direction": "down",
+      "frame": 1,
+      "differentPixels": 367
+    },
+    {
+      "item": "blue-band",
+      "direction": "down",
+      "frame": 0,
+      "differentPixels": 366
+    },
+    {
+      "item": "blue-band",
+      "direction": "down",
+      "frame": 1,
+      "differentPixels": 367
+    },
+    {
+      "item": "guard-band",
+      "direction": "down",
+      "frame": 0,
+      "differentPixels": 366
+    },
+    {
+      "item": "guard-band",
+      "direction": "down",
+      "frame": 1,
+      "differentPixels": 367
+    },
+    {
+      "item": "red-collar",
+      "direction": "down",
+      "frame": 0,
+      "differentPixels": 245
+    },
+    {
+      "item": "red-collar",
+      "direction": "down",
+      "frame": 1,
+      "differentPixels": 245
+    },
+    {
+      "item": "reed-collar",
+      "direction": "down",
+      "frame": 0,
+      "differentPixels": 227
+    },
+    {
+      "item": "reed-collar",
+      "direction": "down",
+      "frame": 1,
+      "differentPixels": 227
+    },
+    {
+      "item": "tin-collar",
+      "direction": "down",
+      "frame": 0,
+      "differentPixels": 228
+    },
+    {
+      "item": "tin-collar",
+      "direction": "down",
+      "frame": 1,
+      "differentPixels": 228
+    },
+    {
+      "item": "kit",
+      "direction": "down",
+      "frame": 0,
+      "differentPixels": 1284
+    },
+    {
+      "item": "kit",
+      "direction": "down",
+      "frame": 1,
+      "differentPixels": 1278
+    },
+    {
+      "item": "field-vest",
+      "direction": "left",
+      "frame": 0,
+      "differentPixels": 818
+    },
+    {
+      "item": "field-vest",
+      "direction": "left",
+      "frame": 1,
+      "differentPixels": 818
+    },
+    {
+      "item": "soft-paws",
+      "direction": "left",
+      "frame": 0,
+      "differentPixels": 537
+    },
+    {
+      "item": "soft-paws",
+      "direction": "left",
+      "frame": 1,
+      "differentPixels": 537
+    },
+    {
+      "item": "leather-paws",
+      "direction": "left",
+      "frame": 0,
+      "differentPixels": 571
+    },
+    {
+      "item": "leather-paws",
+      "direction": "left",
+      "frame": 1,
+      "differentPixels": 572
+    },
+    {
+      "item": "runner-paws",
+      "direction": "left",
+      "frame": 0,
+      "differentPixels": 555
+    },
+    {
+      "item": "runner-paws",
+      "direction": "left",
+      "frame": 1,
+      "differentPixels": 555
+    },
+    {
+      "item": "cloth-band",
+      "direction": "left",
+      "frame": 0,
+      "differentPixels": 194
+    },
+    {
+      "item": "cloth-band",
+      "direction": "left",
+      "frame": 1,
+      "differentPixels": 181
+    },
+    {
+      "item": "blue-band",
+      "direction": "left",
+      "frame": 0,
+      "differentPixels": 193
+    },
+    {
+      "item": "blue-band",
+      "direction": "left",
+      "frame": 1,
+      "differentPixels": 178
+    },
+    {
+      "item": "guard-band",
+      "direction": "left",
+      "frame": 0,
+      "differentPixels": 203
+    },
+    {
+      "item": "guard-band",
+      "direction": "left",
+      "frame": 1,
+      "differentPixels": 192
+    },
+    {
+      "item": "red-collar",
+      "direction": "left",
+      "frame": 0,
+      "differentPixels": 156
+    },
+    {
+      "item": "red-collar",
+      "direction": "left",
+      "frame": 1,
+      "differentPixels": 143
+    },
+    {
+      "item": "reed-collar",
+      "direction": "left",
+      "frame": 0,
+      "differentPixels": 142
+    },
+    {
+      "item": "reed-collar",
+      "direction": "left",
+      "frame": 1,
+      "differentPixels": 131
+    },
+    {
+      "item": "tin-collar",
+      "direction": "left",
+      "frame": 0,
+      "differentPixels": 211
+    },
+    {
+      "item": "tin-collar",
+      "direction": "left",
+      "frame": 1,
+      "differentPixels": 193
+    },
+    {
+      "item": "kit",
+      "direction": "left",
+      "frame": 0,
+      "differentPixels": 1493
+    },
+    {
+      "item": "kit",
+      "direction": "left",
+      "frame": 1,
+      "differentPixels": 1482
+    },
+    {
+      "item": "field-vest",
+      "direction": "right",
+      "frame": 0,
+      "differentPixels": 810
+    },
+    {
+      "item": "field-vest",
+      "direction": "right",
+      "frame": 1,
+      "differentPixels": 808
+    },
+    {
+      "item": "soft-paws",
+      "direction": "right",
+      "frame": 0,
+      "differentPixels": 537
+    },
+    {
+      "item": "soft-paws",
+      "direction": "right",
+      "frame": 1,
+      "differentPixels": 532
+    },
+    {
+      "item": "leather-paws",
+      "direction": "right",
+      "frame": 0,
+      "differentPixels": 572
+    },
+    {
+      "item": "leather-paws",
+      "direction": "right",
+      "frame": 1,
+      "differentPixels": 565
+    },
+    {
+      "item": "runner-paws",
+      "direction": "right",
+      "frame": 0,
+      "differentPixels": 558
+    },
+    {
+      "item": "runner-paws",
+      "direction": "right",
+      "frame": 1,
+      "differentPixels": 552
+    },
+    {
+      "item": "cloth-band",
+      "direction": "right",
+      "frame": 0,
+      "differentPixels": 209
+    },
+    {
+      "item": "cloth-band",
+      "direction": "right",
+      "frame": 1,
+      "differentPixels": 193
+    },
+    {
+      "item": "blue-band",
+      "direction": "right",
+      "frame": 0,
+      "differentPixels": 204
+    },
+    {
+      "item": "blue-band",
+      "direction": "right",
+      "frame": 1,
+      "differentPixels": 194
+    },
+    {
+      "item": "guard-band",
+      "direction": "right",
+      "frame": 0,
+      "differentPixels": 219
+    },
+    {
+      "item": "guard-band",
+      "direction": "right",
+      "frame": 1,
+      "differentPixels": 199
+    },
+    {
+      "item": "red-collar",
+      "direction": "right",
+      "frame": 0,
+      "differentPixels": 174
+    },
+    {
+      "item": "red-collar",
+      "direction": "right",
+      "frame": 1,
+      "differentPixels": 159
+    },
+    {
+      "item": "reed-collar",
+      "direction": "right",
+      "frame": 0,
+      "differentPixels": 149
+    },
+    {
+      "item": "reed-collar",
+      "direction": "right",
+      "frame": 1,
+      "differentPixels": 133
+    },
+    {
+      "item": "tin-collar",
+      "direction": "right",
+      "frame": 0,
+      "differentPixels": 175
+    },
+    {
+      "item": "tin-collar",
+      "direction": "right",
+      "frame": 1,
+      "differentPixels": 159
+    },
+    {
+      "item": "kit",
+      "direction": "right",
+      "frame": 0,
+      "differentPixels": 1463
+    },
+    {
+      "item": "kit",
+      "direction": "right",
+      "frame": 1,
+      "differentPixels": 1439
+    },
+    {
+      "item": "field-vest",
+      "direction": "up",
+      "frame": 0,
+      "differentPixels": 615
+    },
+    {
+      "item": "field-vest",
+      "direction": "up",
+      "frame": 1,
+      "differentPixels": 561
+    },
+    {
+      "item": "soft-paws",
+      "direction": "up",
+      "frame": 0,
+      "differentPixels": 447
+    },
+    {
+      "item": "soft-paws",
+      "direction": "up",
+      "frame": 1,
+      "differentPixels": 437
+    },
+    {
+      "item": "leather-paws",
+      "direction": "up",
+      "frame": 0,
+      "differentPixels": 447
+    },
+    {
+      "item": "leather-paws",
+      "direction": "up",
+      "frame": 1,
+      "differentPixels": 437
+    },
+    {
+      "item": "runner-paws",
+      "direction": "up",
+      "frame": 0,
+      "differentPixels": 447
+    },
+    {
+      "item": "runner-paws",
+      "direction": "up",
+      "frame": 1,
+      "differentPixels": 437
+    },
+    {
+      "item": "cloth-band",
+      "direction": "up",
+      "frame": 0,
+      "differentPixels": 82
+    },
+    {
+      "item": "cloth-band",
+      "direction": "up",
+      "frame": 1,
+      "differentPixels": 57
+    },
+    {
+      "item": "blue-band",
+      "direction": "up",
+      "frame": 0,
+      "differentPixels": 82
+    },
+    {
+      "item": "blue-band",
+      "direction": "up",
+      "frame": 1,
+      "differentPixels": 57
+    },
+    {
+      "item": "guard-band",
+      "direction": "up",
+      "frame": 0,
+      "differentPixels": 82
+    },
+    {
+      "item": "guard-band",
+      "direction": "up",
+      "frame": 1,
+      "differentPixels": 57
+    },
+    {
+      "item": "red-collar",
+      "direction": "up",
+      "frame": 0,
+      "differentPixels": 35
+    },
+    {
+      "item": "red-collar",
+      "direction": "up",
+      "frame": 1,
+      "differentPixels": 16
+    },
+    {
+      "item": "reed-collar",
+      "direction": "up",
+      "frame": 0,
+      "differentPixels": 35
+    },
+    {
+      "item": "reed-collar",
+      "direction": "up",
+      "frame": 1,
+      "differentPixels": 16
+    },
+    {
+      "item": "tin-collar",
+      "direction": "up",
+      "frame": 0,
+      "differentPixels": 35
+    },
+    {
+      "item": "tin-collar",
+      "direction": "up",
+      "frame": 1,
+      "differentPixels": 16
+    },
+    {
+      "item": "kit",
+      "direction": "up",
+      "frame": 0,
+      "differentPixels": 1067
+    },
+    {
+      "item": "kit",
+      "direction": "up",
+      "frame": 1,
+      "differentPixels": 993
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,16 @@
+{
+  "source": "art/source/milo/v003-forge-pilot/references/idle-down-00.png",
+  "source_sha256": "974393fa9b5e2bd8d18d44c03ee5549b39ffc3611a31246a7b5d0fb6bf1ad277",
+  "ruler": "art/source/milo/v003-forge-pilot/master-ruler-128.png",
+  "ruler_sha256": "f3b2bce526369e11d4a45d6b11f0b3d841ed91722d05603a15435d788b439525",
+  "method": "existing v002 down-attentive 256\u00d7256 cell sampled nearest at 2:1 solely to fit Forge 8px lattice into a 1536\u00d71024 sheet; not generated art or runtime replacement",
+  "source_pivot": [
+    128,
+    238
+  ],
+  "ruler_pivot": [
+    64,
+    119
+  ],
+  "identity": "Milo v002, existing sprite. Both ears attentive. Front chest bib white and fine blaze, individual dark copper brindle bands, cream white paw tips, pale brush tail. No collar; no private photo."
+}

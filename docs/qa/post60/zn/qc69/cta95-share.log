@@ -1,0 +1,92 @@
+Exact independent CTA correction retake — 95ea3cf9d2088aeae6e7cb9c9b979737b6b77e9c/tree d0ce2fbd24d7af5ab24fa1a0f70a344c5ab87931
+Game diff from e83110c: only 2 English catalog strings and targeted test geometry. Engine data/runtime all byte-identical; prior exhaustive wind evidence remains applicable.
+Godot Linux 4.8 headless; 10/10 groups, 375 native control assertions, 16 actual battle UI runs. No human/physical/FPS/CI claims.
+
+=== cta95-cta68.log ===
+CTA 68 vi (320, 568) host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP69 vi (320, 568) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=6 face=true words=["Trùm 69"]
+CTA 68 vi (390, 844) host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP69 vi (390, 844) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=6 face=true words=["Trùm 69"]
+CTA 68 vi (1280, 720) host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom-margin=8.0
+MAP69 vi (1280, 720) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.00002, 96.0) locked=true shown=(58.0, 58.0) title_chars=6 face=true words=["Trùm 69"]
+CTA 68 en (320, 568) host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP69 en (320, 568) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=3 face=true words=["Boss 69"]
+CTA 68 en (390, 844) host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP69 en (390, 844) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.0, 96.0) locked=true shown=(58.0, 58.0) title_chars=3 face=true words=["Boss 69"]
+CTA 68 en (1280, 720) host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom-margin=8.0
+MAP69 en (1280, 720) cleared=67 selected=68 68=(58.0, 58.0) 69=(96.00002, 96.0) locked=true shown=(58.0, 58.0) title_chars=3 face=true words=["Boss 69"]
+MAP69 checks=42 fail=0
+
+=== cta95-cta69.log ===
+CTA 69 vi (320, 568) host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP69 vi (320, 568) cleared=68 selected=69 68=(58.0, 58.0) 69=(96.0, 96.0) locked=false shown=(96.0, 96.0) title_chars=6 face=true words=["Trùm 69"]
+CTA 69 vi (390, 844) host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP69 vi (390, 844) cleared=68 selected=69 68=(58.0, 58.0) 69=(96.0, 96.0) locked=false shown=(96.0, 96.0) title_chars=6 face=true words=["Trùm 69"]
+CTA 69 vi (1280, 720) host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom-margin=8.0
+MAP69 vi (1280, 720) cleared=68 selected=69 68=(58.0, 58.0) 69=(96.00002, 96.0) locked=false shown=(96.0, 96.0) title_chars=6 face=true words=["Trùm 69"]
+CTA 69 en (320, 568) host=[P: (0.0, 0.0), S: (360.0, 640.0)] cta=[P: (92.0, 576.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP69 en (320, 568) cleared=68 selected=69 68=(58.0, 58.0) 69=(96.0, 96.0) locked=false shown=(96.0, 96.0) title_chars=3 face=true words=["Boss 69"]
+CTA 69 en (390, 844) host=[P: (0.0, 0.0), S: (360.0, 779.0)] cta=[P: (92.0, 715.0), S: (260.0, 56.0)] bottom-margin=8.0
+MAP69 en (390, 844) cleared=68 selected=69 68=(58.0, 58.0) 69=(96.0, 96.0) locked=false shown=(96.0, 96.0) title_chars=3 face=true words=["Boss 69"]
+CTA 69 en (1280, 720) host=[P: (388.0, 0.0), S: (361.0, 640.0)] cta=[P: (480.0, 576.0), S: (261.0, 56.0)] bottom-margin=8.0
+MAP69 en (1280, 720) cleared=68 selected=69 68=(58.0, 58.0) 69=(96.00002, 96.0) locked=false shown=(96.0, 96.0) title_chars=3 face=true words=["Boss 69"]
+MAP69 checks=42 fail=0
+
+=== cta95-earned67.log ===
+MAP 9/68 preview=Thưởng: 1.460 cơm, 10 đá action=Đánh màn 68
+PLAY stage=68 speed=4 form=[20, 25, 23, 19, 27] ticks=157 hash=ed81b0b6219eb5ea45049c91397f0d3ce00132774762c12d5a8202c22a03029e reward={ "stage": 68, "first": true, "reward": { "rice": 1460, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/69 preview=Thưởng: 1.480 cơm, 10 đá action=Đánh màn 69
+PLAY stage=69 speed=4 form=[25, 20, 21, 24, 23] ticks=115 hash=84c019b7b7d0e4717e76065379f4aab937268cc3b6fcfc643546adfdd95e68ac reward={  } checked=lost
+RETRY_WIN stage=69 form=[15, 17, 19, 25, 29] ticks=196 reward={ "stage": 69, "first": true, "reward": { "rice": 1480, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" }
+ZN_QC checks=43 actual battles=4 fail=0
+
+=== cta95-four.log ===
+MAP 9/67 preview=Thưởng: 1.440 cơm, 10 đá action=Đánh màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 6 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=4 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/68 preview=Thưởng: 1.460 cơm, 10 đá action=Đánh màn 68
+PLAY stage=68 speed=4 form=[20, 25, 23, 19, 27] ticks=157 hash=ed81b0b6219eb5ea45049c91397f0d3ce00132774762c12d5a8202c22a03029e reward={ "stage": 68, "first": true, "reward": { "rice": 1460, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/69 preview=Thưởng: 1.480 cơm, 10 đá action=Đánh màn 69
+PLAY stage=69 speed=4 form=[20, 25, 23, 19, 27] ticks=217 hash=c95937bdcc02798de029f2b4feb5b792bfeb5d03d0b891f5d807d84f70d30e0d reward={ "stage": 69, "first": true, "reward": { "rice": 1480, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+ZN_QC checks=58 actual battles=4 fail=0
+
+=== cta95-matrix.log ===
+NATIVE_MATRIX vi (320, 568) current=67 hit=(58.0, 58.0) reward=Thưởng: 1.440 cơm, 10 đá text=Bản đồ | Cơm 12.396 · Đá 92 | Chương 9 · Đã qua 0/3 màn · Nền tạm | Trùm 69 | Màn 67 · Đèo mây | Đuổi hết quái. Bọ Kèn Gió báo hàng sẽ thổi sang phải. Chừa ô trống hoặc dàn cún sang hàng khác. | ×2 | ×1 | ×1 | Thưởng: 1.440 cơm, 10 đá | 
+NATIVE_MATRIX vi (390, 844) current=67 hit=(58.0, 58.0) reward=Thưởng: 1.440 cơm, 10 đá text=Bản đồ | Cơm 12.396 · Đá 92 | Chương 9 · Đã qua 0/3 màn · Nền tạm | Trùm 69 | Màn 67 · Đèo mây | Đuổi hết quái. Bọ Kèn Gió báo hàng sẽ thổi sang phải. Chừa ô trống hoặc dàn cún sang hàng khác. | ×2 | ×1 | ×1 | Thưởng: 1.440 cơm, 10 đá | 
+NATIVE_MATRIX vi (1280, 720) current=67 hit=(58.0, 58.0) reward=Thưởng: 1.440 cơm, 10 đá text=Bản đồ | Cơm 12.396 · Đá 92 | Chương 9 · Đã qua 0/3 màn · Nền tạm | Trùm 69 | Màn 67 · Đèo mây | Đuổi hết quái. Bọ Kèn Gió báo hàng sẽ thổi sang phải. Chừa ô trống hoặc dàn cún sang hàng khác. | ×2 | ×1 | ×1 | Thưởng: 1.440 cơm, 10 đá | 
+NATIVE_MATRIX en (320, 568) current=67 hit=(58.0, 58.0) reward=Reward: 1.440 rice, 10 stones text=Bản đồ | Rice 12.396 · Stones 92 | Chapter 9 · 0/3 cleared · Temporary art | Boss 69 | Stage 67 · Cloud Pass | Defeat all monsters. The Gust beetle warns which row will be pushed right. Leave an empty tile or spread pups across other rows. | ×2 | ×1 | ×1 | Reward: 1.440 rice, 10 stones | 
+NATIVE_MATRIX en (390, 844) current=67 hit=(58.0, 58.0) reward=Reward: 1.440 rice, 10 stones text=Bản đồ | Rice 12.396 · Stones 92 | Chapter 9 · 0/3 cleared · Temporary art | Boss 69 | Stage 67 · Cloud Pass | Defeat all monsters. The Gust beetle warns which row will be pushed right. Leave an empty tile or spread pups across other rows. | ×2 | ×1 | ×1 | Reward: 1.440 rice, 10 stones | 
+NATIVE_MATRIX en (1280, 720) current=67 hit=(58.0, 58.0) reward=Reward: 1.440 rice, 10 stones text=Bản đồ | Rice 12.396 · Stones 92 | Chapter 9 · 0/3 cleared · Temporary art | Boss 69 | Stage 67 · Cloud Pass | Defeat all monsters. The Gust beetle warns which row will be pushed right. Leave an empty tile or spread pups across other rows. | ×2 | ×1 | ×1 | Reward: 1.440 rice, 10 stones | 
+ZN_QC checks=74 actual battles=0 fail=0
+
+=== cta95-old67.log ===
+OLDER actual v5 reads newer refuses write/erase/archive [2, 2, 2] unchanged=true
+
+=== cta95-one.log ===
+MAP 9/67 preview=Thưởng: 1.440 cơm, 10 đá action=Đánh màn 67
+PLAY stage=67 speed=1 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/67 preview=Thưởng đánh lại: 432 cơm + 3 đá (còn 6 lượt) action=Đánh lại màn 67
+PLAY stage=67 speed=1 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/68 preview=Thưởng: 1.460 cơm, 10 đá action=Đánh màn 68
+PLAY stage=68 speed=1 form=[20, 25, 23, 19, 27] ticks=157 hash=ed81b0b6219eb5ea45049c91397f0d3ce00132774762c12d5a8202c22a03029e reward={ "stage": 68, "first": true, "reward": { "rice": 1460, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/69 preview=Thưởng: 1.480 cơm, 10 đá action=Đánh màn 69
+PLAY stage=69 speed=1 form=[20, 25, 23, 19, 27] ticks=217 hash=c95937bdcc02798de029f2b4feb5b792bfeb5d03d0b891f5d807d84f70d30e0d reward={ "stage": 69, "first": true, "reward": { "rice": 1480, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+ZN_QC checks=58 actual battles=4 fail=0
+
+=== cta95-parity67.log ===
+PASS OLD67 real battles 201 24453ticks 5befae1f18ca851f47dadbcb71762ad6ae4a9489102ce69bfd9948871393fccd
+
+=== cta95-parity69.log ===
+PASS OLD69 real battles 207 25330ticks 48b05d330894832103b461446b17ba2324f86ca08ab741feb4f338dea880a732
+
+=== cta95-two.log ===
+MAP 9/67 preview=Reward: 1.440 rice, 10 stones action=Fight stage 67
+PLAY stage=67 speed=2 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": true, "reward": { "rice": 1440, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/67 preview=Replay reward: 432 rice + 3 stones (6 left) action=Replay stage 67
+PLAY stage=67 speed=2 form=[20, 25, 23, 19, 27] ticks=128 hash=d1f3c6e513b2795b1795c75cd693da9e2a7c7dd3c79e25677f360a52978db5b7 reward={ "stage": 67, "first": false, "reward": { "rice": 432, "stone": 3 }, "reason": "" } checked=won
+MAP 9/68 preview=Reward: 1.460 rice, 10 stones action=Fight stage 68
+PLAY stage=68 speed=2 form=[20, 25, 23, 19, 27] ticks=157 hash=ed81b0b6219eb5ea45049c91397f0d3ce00132774762c12d5a8202c22a03029e reward={ "stage": 68, "first": true, "reward": { "rice": 1460, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+MAP 9/69 preview=Reward: 1.480 rice, 10 stones action=Fight stage 69
+PLAY stage=69 speed=2 form=[20, 25, 23, 19, 27] ticks=217 hash=c95937bdcc02798de029f2b4feb5b792bfeb5d03d0b891f5d807d84f70d30e0d reward={ "stage": 69, "first": true, "reward": { "rice": 1480, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+ZN_QC checks=58 actual battles=4 fail=0

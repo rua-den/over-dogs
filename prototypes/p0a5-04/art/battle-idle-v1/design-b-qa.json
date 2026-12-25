@@ -1,0 +1,2245 @@
+{
+  "atlasCell": 128,
+  "anchor": [
+    64,
+    119
+  ],
+  "test": "actual-opaque-alpha-64-and-visual-facing-check",
+  "reviewed": [
+    {
+      "sourceSha256": "97ba2d2a84a16cb8150572ab5d716b53c6352eb4b0ed87c7c145dc1d58483d6f",
+      "outputSha256": "21ade0712201a8738ff1f466d573c14c95d80b4f14c22558b45fc898805dd5be",
+      "sourceSize": [
+        887,
+        1774
+      ],
+      "atlasSize": [
+        256,
+        512
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": [
+        1060,
+        160
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "direction": "down",
+          "bounds": [
+            139,
+            86,
+            320,
+            379
+          ],
+          "alphaBounds": [
+            137,
+            84,
+            322,
+            381
+          ],
+          "alphaArea": 31953,
+          "footX": 230.10588235294117,
+          "sourceCrop": [
+            137,
+            84,
+            185,
+            297
+          ],
+          "sourceBox": [
+            0,
+            0,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            42,
+            47,
+            45,
+            72
+          ],
+          "sourceCommonScale": 0.24242424242424243
+        },
+        {
+          "index": 1,
+          "direction": "down",
+          "bounds": [
+            124,
+            86,
+            309,
+            379
+          ],
+          "alphaBounds": [
+            122,
+            84,
+            311,
+            381
+          ],
+          "alphaArea": 31766,
+          "footX": 217.0,
+          "sourceCrop": [
+            565,
+            84,
+            189,
+            297
+          ],
+          "sourceBox": [
+            443,
+            0,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            41,
+            47,
+            46,
+            72
+          ],
+          "sourceCommonScale": 0.24242424242424243
+        },
+        {
+          "index": 2,
+          "direction": "left",
+          "bounds": [
+            43,
+            115,
+            398,
+            349
+          ],
+          "alphaBounds": [
+            41,
+            113,
+            400,
+            351
+          ],
+          "alphaArea": 46379,
+          "footX": 253.7391304347826,
+          "sourceCrop": [
+            41,
+            556,
+            359,
+            238
+          ],
+          "sourceBox": [
+            0,
+            443,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            20,
+            62,
+            87,
+            58
+          ],
+          "sourceCommonScale": 0.24242424242424243
+        },
+        {
+          "index": 3,
+          "direction": "left",
+          "bounds": [
+            32,
+            115,
+            388,
+            349
+          ],
+          "alphaBounds": [
+            30,
+            113,
+            390,
+            351
+          ],
+          "alphaArea": 46606,
+          "footX": 243.6115107913669,
+          "sourceCrop": [
+            473,
+            556,
+            360,
+            238
+          ],
+          "sourceBox": [
+            443,
+            443,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            20,
+            62,
+            87,
+            58
+          ],
+          "sourceCommonScale": 0.24242424242424243
+        },
+        {
+          "index": 4,
+          "direction": "right",
+          "bounds": [
+            56,
+            94,
+            404,
+            333
+          ],
+          "alphaBounds": [
+            54,
+            92,
+            406,
+            335
+          ],
+          "alphaArea": 46039,
+          "footX": 197.86029411764707,
+          "sourceCrop": [
+            54,
+            979,
+            352,
+            243
+          ],
+          "sourceBox": [
+            0,
+            887,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            22,
+            61,
+            85,
+            59
+          ],
+          "sourceCommonScale": 0.24242424242424243
+        },
+        {
+          "index": 5,
+          "direction": "right",
+          "bounds": [
+            47,
+            94,
+            395,
+            333
+          ],
+          "alphaBounds": [
+            45,
+            92,
+            397,
+            335
+          ],
+          "alphaArea": 45983,
+          "footX": 187.82481751824818,
+          "sourceCrop": [
+            488,
+            979,
+            352,
+            243
+          ],
+          "sourceBox": [
+            443,
+            887,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            22,
+            61,
+            85,
+            59
+          ],
+          "sourceCommonScale": 0.24242424242424243
+        },
+        {
+          "index": 6,
+          "direction": "up",
+          "bounds": [
+            139,
+            80,
+            316,
+            355
+          ],
+          "alphaBounds": [
+            137,
+            78,
+            318,
+            357
+          ],
+          "alphaArea": 34749,
+          "footX": 226.86516853932585,
+          "sourceCrop": [
+            137,
+            1408,
+            181,
+            279
+          ],
+          "sourceBox": [
+            0,
+            1330,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            42,
+            52,
+            44,
+            68
+          ],
+          "sourceCommonScale": 0.24242424242424243
+        },
+        {
+          "index": 7,
+          "direction": "up",
+          "bounds": [
+            126,
+            80,
+            306,
+            355
+          ],
+          "alphaBounds": [
+            124,
+            78,
+            308,
+            357
+          ],
+          "alphaArea": 34873,
+          "footX": 215.86516853932585,
+          "sourceCrop": [
+            567,
+            1408,
+            184,
+            279
+          ],
+          "sourceBox": [
+            443,
+            1330,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            42,
+            52,
+            45,
+            68
+          ],
+          "sourceCommonScale": 0.24242424242424243
+        }
+      ],
+      "checks": [
+        {
+          "dir": "down",
+          "changedPixels": 2435,
+          "opacityAreaDelta": 0.0047,
+          "feetBottom": [
+            119,
+            119
+          ],
+          "lowerSupportCentroidDelta": 0.41
+        },
+        {
+          "dir": "left",
+          "changedPixels": 3384,
+          "opacityAreaDelta": 0.0004,
+          "feetBottom": [
+            120,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.0
+        },
+        {
+          "dir": "right",
+          "changedPixels": 3452,
+          "opacityAreaDelta": 0.0048,
+          "feetBottom": [
+            120,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.82
+        },
+        {
+          "dir": "up",
+          "changedPixels": 2505,
+          "opacityAreaDelta": 0.0005,
+          "feetBottom": [
+            120,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.5
+        }
+      ],
+      "asset": "dachshund.png",
+      "id": "dachshund",
+      "generation": "OpenAI ImageGen",
+      "references": [
+        "roster-v003/dachshund-v2.webp",
+        "run/dachshund.webp"
+      ]
+    },
+    {
+      "sourceSha256": "bc4380b48e4892fc0e3fd681933a299fe4632107df1d4584cef34f42d05c1e99",
+      "outputSha256": "94b96989c775cc6f0e57f2f60e0dcaa786740b5c0060ea80abee1bc98939b43b",
+      "sourceSize": [
+        887,
+        1774
+      ],
+      "atlasSize": [
+        256,
+        512
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": [
+        1060,
+        160
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "direction": "down",
+          "bounds": [
+            136,
+            94,
+            351,
+            410
+          ],
+          "alphaBounds": [
+            134,
+            92,
+            353,
+            412
+          ],
+          "alphaArea": 47490,
+          "footX": 243.0,
+          "sourceCrop": [
+            134,
+            92,
+            219,
+            320
+          ],
+          "sourceBox": [
+            0,
+            0,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            38,
+            42,
+            53,
+            77
+          ],
+          "sourceCommonScale": 0.24074074074074073
+        },
+        {
+          "index": 1,
+          "direction": "down",
+          "bounds": [
+            97,
+            93,
+            310,
+            410
+          ],
+          "alphaBounds": [
+            95,
+            91,
+            312,
+            412
+          ],
+          "alphaArea": 46397,
+          "footX": 202.0,
+          "sourceCrop": [
+            538,
+            91,
+            217,
+            321
+          ],
+          "sourceBox": [
+            443,
+            0,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            38,
+            42,
+            52,
+            77
+          ],
+          "sourceCommonScale": 0.24074074074074073
+        },
+        {
+          "index": 2,
+          "direction": "left",
+          "bounds": [
+            69,
+            88,
+            393,
+            355
+          ],
+          "alphaBounds": [
+            67,
+            86,
+            395,
+            357
+          ],
+          "alphaArea": 59238,
+          "footX": 270.80434782608694,
+          "sourceCrop": [
+            67,
+            529,
+            328,
+            271
+          ],
+          "sourceBox": [
+            0,
+            443,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            24,
+            54,
+            79,
+            65
+          ],
+          "sourceCommonScale": 0.24074074074074073
+        },
+        {
+          "index": 3,
+          "direction": "left",
+          "bounds": [
+            32,
+            87,
+            357,
+            355
+          ],
+          "alphaBounds": [
+            30,
+            85,
+            359,
+            357
+          ],
+          "alphaArea": 59179,
+          "footX": 236.30337078651687,
+          "sourceCrop": [
+            473,
+            528,
+            329,
+            272
+          ],
+          "sourceBox": [
+            443,
+            443,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            24,
+            54,
+            79,
+            65
+          ],
+          "sourceCommonScale": 0.24074074074074073
+        },
+        {
+          "index": 4,
+          "direction": "right",
+          "bounds": [
+            86,
+            47,
+            403,
+            312
+          ],
+          "alphaBounds": [
+            84,
+            45,
+            405,
+            314
+          ],
+          "alphaArea": 57337,
+          "footX": 204.7826086956522,
+          "sourceCrop": [
+            84,
+            932,
+            321,
+            269
+          ],
+          "sourceBox": [
+            0,
+            887,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            26,
+            55,
+            77,
+            65
+          ],
+          "sourceCommonScale": 0.24074074074074073
+        },
+        {
+          "index": 5,
+          "direction": "right",
+          "bounds": [
+            51,
+            47,
+            363,
+            312
+          ],
+          "alphaBounds": [
+            49,
+            45,
+            365,
+            314
+          ],
+          "alphaArea": 56839,
+          "footX": 172.2967032967033,
+          "sourceCrop": [
+            492,
+            932,
+            316,
+            269
+          ],
+          "sourceBox": [
+            443,
+            887,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            26,
+            55,
+            76,
+            65
+          ],
+          "sourceCommonScale": 0.24074074074074073
+        },
+        {
+          "index": 6,
+          "direction": "up",
+          "bounds": [
+            141,
+            7,
+            340,
+            327
+          ],
+          "alphaBounds": [
+            139,
+            5,
+            342,
+            329
+          ],
+          "alphaArea": 52215,
+          "footX": 240.0,
+          "sourceCrop": [
+            139,
+            1335,
+            203,
+            324
+          ],
+          "sourceBox": [
+            0,
+            1330,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            40,
+            41,
+            49,
+            78
+          ],
+          "sourceCommonScale": 0.24074074074074073
+        },
+        {
+          "index": 7,
+          "direction": "up",
+          "bounds": [
+            97,
+            8,
+            309,
+            327
+          ],
+          "alphaBounds": [
+            95,
+            6,
+            311,
+            329
+          ],
+          "alphaArea": 51752,
+          "footX": 203.2621359223301,
+          "sourceCrop": [
+            538,
+            1336,
+            216,
+            323
+          ],
+          "sourceBox": [
+            443,
+            1330,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            38,
+            42,
+            52,
+            78
+          ],
+          "sourceCommonScale": 0.24074074074074073
+        }
+      ],
+      "checks": [
+        {
+          "dir": "down",
+          "changedPixels": 3104,
+          "opacityAreaDelta": 0.0359,
+          "feetBottom": [
+            119,
+            119
+          ],
+          "lowerSupportCentroidDelta": 1.0
+        },
+        {
+          "dir": "left",
+          "changedPixels": 3840,
+          "opacityAreaDelta": 0.0093,
+          "feetBottom": [
+            119,
+            119
+          ],
+          "lowerSupportCentroidDelta": 0.0
+        },
+        {
+          "dir": "right",
+          "changedPixels": 3763,
+          "opacityAreaDelta": 0.0081,
+          "feetBottom": [
+            120,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.15
+        },
+        {
+          "dir": "up",
+          "changedPixels": 3436,
+          "opacityAreaDelta": 0.0101,
+          "feetBottom": [
+            119,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.17
+        }
+      ],
+      "asset": "pug.png",
+      "id": "pug",
+      "generation": "OpenAI ImageGen",
+      "references": [
+        "roster-v003/pug-v2.webp",
+        "roster-v003/atlas/lab/pug.png"
+      ]
+    },
+    {
+      "sourceSha256": "4faccfe63a96a27221d9d9e403a5bbe4d8b14404be83b9c65700252806b10283",
+      "outputSha256": "3a7234ea8b92fdef4102ee70ca02f545751b37cad1397042891a276326df0dd5",
+      "sourceSize": [
+        887,
+        1774
+      ],
+      "atlasSize": [
+        256,
+        512
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": [
+        620,
+        320
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "direction": "down",
+          "bounds": [
+            165,
+            44,
+            314,
+            410
+          ],
+          "alphaBounds": [
+            163,
+            42,
+            316,
+            412
+          ],
+          "alphaArea": 34549,
+          "footX": 217.40845070422534,
+          "sourceCrop": [
+            163,
+            42,
+            153,
+            370
+          ],
+          "sourceBox": [
+            0,
+            0,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            46,
+            32,
+            36,
+            88
+          ],
+          "sourceCommonScale": 0.23670212765957446
+        },
+        {
+          "index": 1,
+          "direction": "down",
+          "bounds": [
+            161,
+            64,
+            314,
+            409
+          ],
+          "alphaBounds": [
+            159,
+            62,
+            316,
+            411
+          ],
+          "alphaArea": 33772,
+          "footX": 218.40845070422534,
+          "sourceCrop": [
+            602,
+            62,
+            157,
+            349
+          ],
+          "sourceBox": [
+            443,
+            0,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            46,
+            37,
+            37,
+            83
+          ],
+          "sourceCommonScale": 0.23670212765957446
+        },
+        {
+          "index": 2,
+          "direction": "left",
+          "bounds": [
+            50,
+            36,
+            391,
+            370
+          ],
+          "alphaBounds": [
+            48,
+            34,
+            393,
+            372
+          ],
+          "alphaArea": 43644,
+          "footX": 250.3943661971831,
+          "sourceCrop": [
+            48,
+            477,
+            345,
+            338
+          ],
+          "sourceBox": [
+            0,
+            443,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            23,
+            39,
+            82,
+            80
+          ],
+          "sourceCommonScale": 0.23670212765957446
+        },
+        {
+          "index": 3,
+          "direction": "left",
+          "bounds": [
+            52,
+            43,
+            392,
+            370
+          ],
+          "alphaBounds": [
+            50,
+            41,
+            394,
+            372
+          ],
+          "alphaArea": 43672,
+          "footX": 250.88732394366198,
+          "sourceCrop": [
+            493,
+            484,
+            344,
+            331
+          ],
+          "sourceBox": [
+            443,
+            443,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            24,
+            41,
+            81,
+            78
+          ],
+          "sourceCommonScale": 0.23670212765957446
+        },
+        {
+          "index": 4,
+          "direction": "right",
+          "bounds": [
+            52,
+            35,
+            393,
+            370
+          ],
+          "alphaBounds": [
+            50,
+            33,
+            395,
+            372
+          ],
+          "alphaArea": 44005,
+          "footX": 192.6056338028169,
+          "sourceCrop": [
+            50,
+            920,
+            345,
+            339
+          ],
+          "sourceBox": [
+            0,
+            887,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            23,
+            39,
+            82,
+            80
+          ],
+          "sourceCommonScale": 0.23670212765957446
+        },
+        {
+          "index": 5,
+          "direction": "right",
+          "bounds": [
+            52,
+            42,
+            394,
+            370
+          ],
+          "alphaBounds": [
+            50,
+            40,
+            396,
+            372
+          ],
+          "alphaArea": 43904,
+          "footX": 191.0,
+          "sourceCrop": [
+            493,
+            927,
+            346,
+            332
+          ],
+          "sourceBox": [
+            443,
+            887,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            23,
+            41,
+            82,
+            79
+          ],
+          "sourceCommonScale": 0.23670212765957446
+        },
+        {
+          "index": 6,
+          "direction": "up",
+          "bounds": [
+            169,
+            29,
+            304,
+            401
+          ],
+          "alphaBounds": [
+            167,
+            27,
+            306,
+            403
+          ],
+          "alphaArea": 31556,
+          "footX": 223.5,
+          "sourceCrop": [
+            167,
+            1357,
+            139,
+            376
+          ],
+          "sourceBox": [
+            0,
+            1330,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            48,
+            30,
+            33,
+            89
+          ],
+          "sourceCommonScale": 0.23670212765957446
+        },
+        {
+          "index": 7,
+          "direction": "up",
+          "bounds": [
+            161,
+            48,
+            305,
+            401
+          ],
+          "alphaBounds": [
+            159,
+            46,
+            307,
+            403
+          ],
+          "alphaArea": 30847,
+          "footX": 223.30985915492957,
+          "sourceCrop": [
+            602,
+            1376,
+            148,
+            357
+          ],
+          "sourceBox": [
+            443,
+            1330,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            46,
+            35,
+            35,
+            85
+          ],
+          "sourceCommonScale": 0.23670212765957446
+        }
+      ],
+      "checks": [
+        {
+          "dir": "down",
+          "changedPixels": 2627,
+          "opacityAreaDelta": 0.016,
+          "feetBottom": [
+            120,
+            120
+          ],
+          "lowerSupportCentroidDelta": 2.14
+        },
+        {
+          "dir": "left",
+          "changedPixels": 3332,
+          "opacityAreaDelta": 0.0049,
+          "feetBottom": [
+            119,
+            119
+          ],
+          "lowerSupportCentroidDelta": 1.04
+        },
+        {
+          "dir": "right",
+          "changedPixels": 3486,
+          "opacityAreaDelta": 0.0012,
+          "feetBottom": [
+            119,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.0
+        },
+        {
+          "dir": "up",
+          "changedPixels": 2505,
+          "opacityAreaDelta": 0.0212,
+          "feetBottom": [
+            119,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.0
+        }
+      ],
+      "asset": "phu-quoc.png",
+      "id": "phu-quoc",
+      "generation": "OpenAI ImageGen",
+      "references": [
+        "roster-v003/phu-quoc-v3.webp",
+        "roster-v003/atlas/lab/phu-quoc.png"
+      ]
+    },
+    {
+      "sourceSha256": "af9bfed2787cc8b0079533d0c8714025822fcfeb93d97dc6453c0d97784df1c5",
+      "outputSha256": "6b4c22b86f002a1c1e7aca47c4d4c59767b3bd7d4c0a6cf2420ab8217807e7e4",
+      "sourceSize": [
+        887,
+        1774
+      ],
+      "atlasSize": [
+        256,
+        512
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": [
+        1060,
+        160
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "direction": "down",
+          "bounds": [
+            127,
+            68,
+            316,
+            395
+          ],
+          "alphaBounds": [
+            125,
+            66,
+            318,
+            397
+          ],
+          "alphaArea": 43069,
+          "footX": 222.0,
+          "sourceCrop": [
+            125,
+            66,
+            193,
+            331
+          ],
+          "sourceBox": [
+            0,
+            0,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            40,
+            39,
+            47,
+            80
+          ],
+          "sourceCommonScale": 0.2420749279538905
+        },
+        {
+          "index": 1,
+          "direction": "down",
+          "bounds": [
+            128,
+            68,
+            317,
+            395
+          ],
+          "alphaBounds": [
+            126,
+            66,
+            319,
+            397
+          ],
+          "alphaArea": 42849,
+          "footX": 222.5,
+          "sourceCrop": [
+            569,
+            66,
+            193,
+            331
+          ],
+          "sourceBox": [
+            443,
+            0,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            40,
+            39,
+            47,
+            80
+          ],
+          "sourceCommonScale": 0.2420749279538905
+        },
+        {
+          "index": 2,
+          "direction": "left",
+          "bounds": [
+            54,
+            59,
+            378,
+            393
+          ],
+          "alphaBounds": [
+            52,
+            57,
+            380,
+            395
+          ],
+          "alphaArea": 60570,
+          "footX": 238.37777777777777,
+          "sourceCrop": [
+            52,
+            500,
+            328,
+            338
+          ],
+          "sourceBox": [
+            0,
+            443,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            24,
+            38,
+            79,
+            82
+          ],
+          "sourceCommonScale": 0.2420749279538905
+        },
+        {
+          "index": 3,
+          "direction": "left",
+          "bounds": [
+            56,
+            59,
+            379,
+            393
+          ],
+          "alphaBounds": [
+            54,
+            57,
+            381,
+            395
+          ],
+          "alphaArea": 60757,
+          "footX": 238.5,
+          "sourceCrop": [
+            497,
+            500,
+            327,
+            338
+          ],
+          "sourceBox": [
+            443,
+            443,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            24,
+            38,
+            79,
+            82
+          ],
+          "sourceCommonScale": 0.2420749279538905
+        },
+        {
+          "index": 4,
+          "direction": "right",
+          "bounds": [
+            68,
+            58,
+            389,
+            391
+          ],
+          "alphaBounds": [
+            66,
+            56,
+            391,
+            393
+          ],
+          "alphaArea": 60337,
+          "footX": 204.61481481481482,
+          "sourceCrop": [
+            66,
+            943,
+            325,
+            337
+          ],
+          "sourceBox": [
+            0,
+            887,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            24,
+            38,
+            79,
+            82
+          ],
+          "sourceCommonScale": 0.2420749279538905
+        },
+        {
+          "index": 5,
+          "direction": "right",
+          "bounds": [
+            69,
+            58,
+            389,
+            391
+          ],
+          "alphaBounds": [
+            67,
+            56,
+            391,
+            393
+          ],
+          "alphaArea": 60039,
+          "footX": 204.72388059701493,
+          "sourceCrop": [
+            510,
+            943,
+            324,
+            337
+          ],
+          "sourceBox": [
+            443,
+            887,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            25,
+            38,
+            78,
+            82
+          ],
+          "sourceCommonScale": 0.2420749279538905
+        },
+        {
+          "index": 6,
+          "direction": "up",
+          "bounds": [
+            128,
+            65,
+            315,
+            408
+          ],
+          "alphaBounds": [
+            126,
+            63,
+            317,
+            410
+          ],
+          "alphaArea": 43943,
+          "footX": 222.0,
+          "sourceCrop": [
+            126,
+            1393,
+            191,
+            347
+          ],
+          "sourceBox": [
+            0,
+            1330,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            41,
+            35,
+            46,
+            84
+          ],
+          "sourceCommonScale": 0.2420749279538905
+        },
+        {
+          "index": 7,
+          "direction": "up",
+          "bounds": [
+            128,
+            65,
+            316,
+            408
+          ],
+          "alphaBounds": [
+            126,
+            63,
+            318,
+            410
+          ],
+          "alphaArea": 43984,
+          "footX": 221.69,
+          "sourceCrop": [
+            569,
+            1393,
+            192,
+            347
+          ],
+          "sourceBox": [
+            443,
+            1330,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            41,
+            35,
+            46,
+            84
+          ],
+          "sourceCommonScale": 0.2420749279538905
+        }
+      ],
+      "checks": [
+        {
+          "dir": "down",
+          "changedPixels": 2941,
+          "opacityAreaDelta": 0.0126,
+          "feetBottom": [
+            119,
+            119
+          ],
+          "lowerSupportCentroidDelta": 0.0
+        },
+        {
+          "dir": "left",
+          "changedPixels": 4426,
+          "opacityAreaDelta": 0.0022,
+          "feetBottom": [
+            120,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.0
+        },
+        {
+          "dir": "right",
+          "changedPixels": 4439,
+          "opacityAreaDelta": 0.0187,
+          "feetBottom": [
+            120,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.19
+        },
+        {
+          "dir": "up",
+          "changedPixels": 3073,
+          "opacityAreaDelta": 0.0084,
+          "feetBottom": [
+            119,
+            119
+          ],
+          "lowerSupportCentroidDelta": 0.63
+        }
+      ],
+      "asset": "poodle.png",
+      "id": "poodle",
+      "generation": "OpenAI ImageGen",
+      "references": [
+        "roster-v003/poodle-v2.webp"
+      ]
+    },
+    {
+      "sourceSha256": "afb3bf169a272b3064bd2f3a66cdfd2b3d12ef2b1294ffabebab7d056ef9a942",
+      "outputSha256": "ab90fa0ba742c17e911d7779007c1d120431779c2ac52df7e3f448de4c1b53f9",
+      "sourceSize": [
+        887,
+        1774
+      ],
+      "atlasSize": [
+        256,
+        512
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": [
+        620,
+        320
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "direction": "down",
+          "bounds": [
+            132,
+            63,
+            313,
+            403
+          ],
+          "alphaBounds": [
+            130,
+            61,
+            315,
+            405
+          ],
+          "alphaArea": 46657,
+          "footX": 221.85263157894738,
+          "sourceCrop": [
+            130,
+            61,
+            185,
+            344
+          ],
+          "sourceBox": [
+            0,
+            0,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            41,
+            34,
+            46,
+            85
+          ],
+          "sourceCommonScale": 0.24786324786324787
+        },
+        {
+          "index": 1,
+          "direction": "down",
+          "bounds": [
+            132,
+            66,
+            313,
+            403
+          ],
+          "alphaBounds": [
+            130,
+            64,
+            315,
+            405
+          ],
+          "alphaArea": 46730,
+          "footX": 223.14736842105262,
+          "sourceCrop": [
+            573,
+            64,
+            185,
+            341
+          ],
+          "sourceBox": [
+            443,
+            0,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            41,
+            35,
+            46,
+            85
+          ],
+          "sourceCommonScale": 0.24786324786324787
+        },
+        {
+          "index": 2,
+          "direction": "left",
+          "bounds": [
+            31,
+            57,
+            405,
+            399
+          ],
+          "alphaBounds": [
+            29,
+            55,
+            407,
+            401
+          ],
+          "alphaArea": 67919,
+          "footX": 248.42592592592592,
+          "sourceCrop": [
+            29,
+            498,
+            378,
+            346
+          ],
+          "sourceBox": [
+            0,
+            443,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            17,
+            34,
+            94,
+            86
+          ],
+          "sourceCommonScale": 0.24786324786324787
+        },
+        {
+          "index": 3,
+          "direction": "left",
+          "bounds": [
+            32,
+            57,
+            406,
+            399
+          ],
+          "alphaBounds": [
+            30,
+            55,
+            408,
+            401
+          ],
+          "alphaArea": 68200,
+          "footX": 252.85981308411215,
+          "sourceCrop": [
+            473,
+            498,
+            378,
+            346
+          ],
+          "sourceBox": [
+            443,
+            443,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            17,
+            34,
+            94,
+            86
+          ],
+          "sourceCommonScale": 0.24786324786324787
+        },
+        {
+          "index": 4,
+          "direction": "right",
+          "bounds": [
+            37,
+            58,
+            412,
+            397
+          ],
+          "alphaBounds": [
+            35,
+            56,
+            414,
+            399
+          ],
+          "alphaArea": 68286,
+          "footX": 204.5581395348837,
+          "sourceCrop": [
+            35,
+            943,
+            379,
+            343
+          ],
+          "sourceBox": [
+            0,
+            887,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            17,
+            34,
+            94,
+            85
+          ],
+          "sourceCommonScale": 0.24786324786324787
+        },
+        {
+          "index": 5,
+          "direction": "right",
+          "bounds": [
+            39,
+            58,
+            413,
+            397
+          ],
+          "alphaBounds": [
+            37,
+            56,
+            415,
+            399
+          ],
+          "alphaArea": 68404,
+          "footX": 205.5581395348837,
+          "sourceCrop": [
+            480,
+            943,
+            378,
+            343
+          ],
+          "sourceBox": [
+            443,
+            887,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            17,
+            34,
+            94,
+            85
+          ],
+          "sourceCommonScale": 0.24786324786324787
+        },
+        {
+          "index": 6,
+          "direction": "up",
+          "bounds": [
+            132,
+            55,
+            313,
+            402
+          ],
+          "alphaBounds": [
+            130,
+            53,
+            315,
+            404
+          ],
+          "alphaArea": 46408,
+          "footX": 223.01941747572815,
+          "sourceCrop": [
+            130,
+            1383,
+            185,
+            351
+          ],
+          "sourceBox": [
+            0,
+            1330,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            41,
+            32,
+            46,
+            87
+          ],
+          "sourceCommonScale": 0.24786324786324787
+        },
+        {
+          "index": 7,
+          "direction": "up",
+          "bounds": [
+            133,
+            58,
+            313,
+            402
+          ],
+          "alphaBounds": [
+            131,
+            56,
+            315,
+            404
+          ],
+          "alphaArea": 46616,
+          "footX": 222.5,
+          "sourceCrop": [
+            574,
+            1386,
+            184,
+            348
+          ],
+          "sourceBox": [
+            443,
+            1330,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            41,
+            33,
+            46,
+            86
+          ],
+          "sourceCommonScale": 0.24786324786324787
+        }
+      ],
+      "checks": [
+        {
+          "dir": "down",
+          "changedPixels": 3409,
+          "opacityAreaDelta": 0.0113,
+          "feetBottom": [
+            119,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.06
+        },
+        {
+          "dir": "left",
+          "changedPixels": 4862,
+          "opacityAreaDelta": 0.0026,
+          "feetBottom": [
+            120,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.0
+        },
+        {
+          "dir": "right",
+          "changedPixels": 4980,
+          "opacityAreaDelta": 0.0083,
+          "feetBottom": [
+            119,
+            119
+          ],
+          "lowerSupportCentroidDelta": 0.46
+        },
+        {
+          "dir": "up",
+          "changedPixels": 3412,
+          "opacityAreaDelta": 0.0014,
+          "feetBottom": [
+            119,
+            119
+          ],
+          "lowerSupportCentroidDelta": 0.59
+        }
+      ],
+      "asset": "schnauzer.png",
+      "id": "schnauzer",
+      "generation": "OpenAI ImageGen",
+      "references": [
+        "roster-v003/schnauzer-v2.webp"
+      ]
+    },
+    {
+      "sourceSha256": "178e1e582765211803af66cf79e1b17a9f93b63076cd90d8fa97d4d4259444fe",
+      "outputSha256": "1e75da089012891247d66bbac169bea93d418637334d86b47bfcc9f1c979689f",
+      "sourceSize": [
+        887,
+        1774
+      ],
+      "atlasSize": [
+        256,
+        512
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": [
+        1060,
+        160
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "direction": "down",
+          "bounds": [
+            146,
+            42,
+            333,
+            405
+          ],
+          "alphaBounds": [
+            144,
+            40,
+            335,
+            407
+          ],
+          "alphaArea": 54163,
+          "footX": 237.0,
+          "sourceCrop": [
+            144,
+            40,
+            191,
+            367
+          ],
+          "sourceBox": [
+            0,
+            0,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            42,
+            33,
+            45,
+            87
+          ],
+          "sourceCommonScale": 0.23641304347826086
+        },
+        {
+          "index": 1,
+          "direction": "down",
+          "bounds": [
+            109,
+            54,
+            313,
+            405
+          ],
+          "alphaBounds": [
+            107,
+            52,
+            315,
+            407
+          ],
+          "alphaArea": 50963,
+          "footX": 211.0,
+          "sourceCrop": [
+            550,
+            52,
+            208,
+            355
+          ],
+          "sourceBox": [
+            443,
+            0,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            40,
+            36,
+            49,
+            84
+          ],
+          "sourceCommonScale": 0.23641304347826086
+        },
+        {
+          "index": 2,
+          "direction": "left",
+          "bounds": [
+            70,
+            76,
+            382,
+            368
+          ],
+          "alphaBounds": [
+            68,
+            74,
+            384,
+            370
+          ],
+          "alphaArea": 54676,
+          "footX": 242.6095238095238,
+          "sourceCrop": [
+            68,
+            517,
+            316,
+            296
+          ],
+          "sourceBox": [
+            0,
+            443,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            26,
+            49,
+            75,
+            70
+          ],
+          "sourceCommonScale": 0.23641304347826086
+        },
+        {
+          "index": 3,
+          "direction": "left",
+          "bounds": [
+            51,
+            92,
+            367,
+            368
+          ],
+          "alphaBounds": [
+            49,
+            90,
+            369,
+            370
+          ],
+          "alphaArea": 54347,
+          "footX": 229.11428571428573,
+          "sourceCrop": [
+            492,
+            533,
+            320,
+            280
+          ],
+          "sourceBox": [
+            443,
+            443,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            26,
+            53,
+            76,
+            66
+          ],
+          "sourceCommonScale": 0.23641304347826086
+        },
+        {
+          "index": 4,
+          "direction": "right",
+          "bounds": [
+            78,
+            39,
+            383,
+            333
+          ],
+          "alphaBounds": [
+            76,
+            37,
+            385,
+            335
+          ],
+          "alphaArea": 53054,
+          "footX": 212.24752475247524,
+          "sourceCrop": [
+            76,
+            924,
+            309,
+            298
+          ],
+          "sourceBox": [
+            0,
+            887,
+            443,
+            443
+          ],
+          "normalizedRect": [
+            28,
+            49,
+            73,
+            70
+          ],
+          "sourceCommonScale": 0.23641304347826086
+        },
+        {
+          "index": 5,
+          "direction": "right",
+          "bounds": [
+            61,
+            56,
+            372,
+            333
+          ],
+          "alphaBounds": [
+            59,
+            54,
+            374,
+            335
+          ],
+          "alphaArea": 52616,
+          "footX": 196.5,
+          "sourceCrop": [
+            502,
+            941,
+            315,
+            281
+          ],
+          "sourceBox": [
+            443,
+            887,
+            444,
+            443
+          ],
+          "normalizedRect": [
+            27,
+            53,
+            74,
+            66
+          ],
+          "sourceCommonScale": 0.23641304347826086
+        },
+        {
+          "index": 6,
+          "direction": "up",
+          "bounds": [
+            141,
+            14,
+            317,
+            378
+          ],
+          "alphaBounds": [
+            139,
+            12,
+            319,
+            380
+          ],
+          "alphaArea": 52610,
+          "footX": 228.5,
+          "sourceCrop": [
+            139,
+            1342,
+            180,
+            368
+          ],
+          "sourceBox": [
+            0,
+            1330,
+            443,
+            444
+          ],
+          "normalizedRect": [
+            42,
+            32,
+            43,
+            87
+          ],
+          "sourceCommonScale": 0.23641304347826086
+        },
+        {
+          "index": 7,
+          "direction": "up",
+          "bounds": [
+            116,
+            40,
+            310,
+            378
+          ],
+          "alphaBounds": [
+            114,
+            38,
+            312,
+            380
+          ],
+          "alphaArea": 51038,
+          "footX": 212.0,
+          "sourceCrop": [
+            557,
+            1368,
+            198,
+            342
+          ],
+          "sourceBox": [
+            443,
+            1330,
+            444,
+            444
+          ],
+          "normalizedRect": [
+            40,
+            39,
+            47,
+            81
+          ],
+          "sourceCommonScale": 0.23641304347826086
+        }
+      ],
+      "checks": [
+        {
+          "dir": "down",
+          "changedPixels": 3509,
+          "opacityAreaDelta": 0.0644,
+          "feetBottom": [
+            120,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.06
+        },
+        {
+          "dir": "left",
+          "changedPixels": 3776,
+          "opacityAreaDelta": 0.0116,
+          "feetBottom": [
+            119,
+            119
+          ],
+          "lowerSupportCentroidDelta": 0.37
+        },
+        {
+          "dir": "right",
+          "changedPixels": 3637,
+          "opacityAreaDelta": 0.0152,
+          "feetBottom": [
+            119,
+            119
+          ],
+          "lowerSupportCentroidDelta": 0.48
+        },
+        {
+          "dir": "up",
+          "changedPixels": 3549,
+          "opacityAreaDelta": 0.0363,
+          "feetBottom": [
+            119,
+            120
+          ],
+          "lowerSupportCentroidDelta": 0.55
+        }
+      ],
+      "asset": "na.png",
+      "id": "na",
+      "generation": "OpenAI ImageGen",
+      "references": [
+        "../../p0a5-03/na256.png"
+      ]
+    }
+  ]
+}

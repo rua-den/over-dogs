@@ -1,0 +1,12 @@
+{
+  "tool": "ChatGPT ImageGen",
+  "identity": "siberian-husky",
+  "referenceCommit": "f1cd96a1f4d4a723277a6d2313f3330ed56ae3b0",
+  "reference": "prototypes/p0a5-04/art/roster-v003/atlas/lab/siberian-husky.png",
+  "referenceSHA256": "2f03e6f94376cd386dc2bdc9da111a3ff2bb503592781e7674f1bcbd908bbb07",
+  "generatorOutputSHA256": "4b88d106fd802c538916f6b1429d39d51c9f8fd82f6fa982111a3c22247d31ad",
+  "retainedSourceSHA256": "3326d9602325e1b9f93a36873dd7fa1dec086b824237d1e86c8968b0fd103878",
+  "retainedSource": "master.webp",
+  "retainedTransform": "Max 960 px per side, aspect preserved, RGBA lossless WebP",
+  "approved": false
+}

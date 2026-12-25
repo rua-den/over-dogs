@@ -1,0 +1,137 @@
+ĐẠT   tests/test_balance_stages.gd
+PASS test_balance_stages
+ĐẠT   tests/test_battle_rules.gd
+PASS luật trận chung (1108 phép kiểm)
+ĐẠT   tests/test_battle_skills.gd
+PASS 12 chiêu, số tính tay (65 phép kiểm)
+ĐẠT   tests/test_battle_speed.gd
+PASS tốc độ (1 phép kiểm)
+ĐẠT   tests/test_campaign_corn.gd
+PASS test_campaign_corn: 162/162
+ĐẠT   tests/test_campaign_epilogue_ui.gd
+PASS test_campaign_epilogue_ui: 31 checks, actual boss60 and saved once story
+ĐẠT   tests/test_campaign_granary.gd
+PASS test_campaign_granary: 223/223
+ĐẠT   tests/test_campaign_kiln.gd
+PASS test_campaign_kiln: 163/163
+ĐẠT   tests/test_campaign_route_save.gd
+PASS test_campaign_route_save: 66 checks (native route, v2 save continuity)
+ĐẠT   tests/test_campaign_well.gd
+PASS test_campaign_well: 275/275
+ĐẠT   tests/test_challenges.gd
+PASS Challenges: 417 checks; 30/30 tower floors cleared and replayed, 4/4 weekly fights; rewards 585 coins / 6 tower treats / ["tuyet"]; failures 0
+ĐẠT   tests/test_coc_tia_art.gd
+PASS: native stages 19/20 bind real distinct Cóc Tía atlas; 8 distinct grounded poses, normal Cóc bùn unchanged
+ĐẠT   tests/test_daily_gameplay.gd
+PASS Daily native v4 route: 31 checks, 0 failures; v3 -> home -> campaign -> chest+quest -> refused write -> retry -> reload
+ĐẠT   tests/test_daily_quests.gd
+PASS Daily quest budget: 757 checks, 0 failures (isolated; no store/UI)
+ĐẠT   tests/test_daily_ui.gd
+PASS Daily UI component: 42 checks, 0 failures
+ĐẠT   tests/test_exchange_locale.gd
+PASS Exchange localization: 14 checks, 0 failures
+ĐẠT   tests/test_exchange_shop.gd
+PASS deterministic native reward exchange: 49 checks, 0 failures
+ĐẠT   tests/test_floodplain_current.gd
+PASS floodplain/current 87/87
+ĐẠT   tests/test_floodplain_route.gd
+PASS floodplain/route 107/107
+ĐẠT   tests/test_floodplain_rules.gd
+PASS floodplain/rules 12/12
+ĐẠT   tests/test_golden_legacy_run_assets.gd
+PASS Golden legacy Run asset import: 590 checks, 160 body/layer pose pairs, 64 real body clock samples, 0 failures (not Yard runtime)
+ĐẠT   tests/test_golden_yard_run_layers.gd
+PASS Golden Yard Run: 1582 checks, 0 failures (actual Bag/YardDog/draw plan/reload)
+ĐẠT   tests/test_late_terrain.gd
+PASS late terrain helper 2859 checks (not DogBattle runtime)
+ĐẠT   tests/test_late_terrain_runtime.gd
+PASS late terrain runtime 95 checks (actual DogBattle isolated mechanics)
+ĐẠT   tests/test_leather_vest.gd
+PASS leather-vest: 28 checks, 0 failures (native menu signals/resources, headless)
+ĐẠT   tests/test_locale_daily_photo.gd
+PASS locale Daily/photo/bench 38/38
+ĐẠT   tests/test_locale_playable_route.gd
+PASS locale playable route 61/61
+ĐẠT   tests/test_locale_preferences.gd
+PASS locale preferences/UI 646 checks
+ĐẠT   tests/test_locale_yard_route.gd
+PASS locale yard route: 423 checks
+ĐẠT   tests/test_meta_meals.gd
+PASS test_meta_meals: 14 kiểm tra
+ĐẠT   tests/test_meta_player.gd
+PASS test_meta_player: 183 kiểm tra
+ĐẠT   tests/test_meta_stats.gd
+PASS test_meta_stats: 224 kiểm tra
+ĐẠT   tests/test_mirror_port.gd
+PASS mirror/port 113/113
+ĐẠT   tests/test_playtest.gd
+PASS test_playtest: 68 kiểm tra
+ĐẠT   tests/test_raincoat.gd
+PASS rain-coat: 28 checks, 0 failures (native menu signals/resources, headless)
+ĐẠT   tests/test_review_fixes.gd
+PASS test_review_fixes: 102 kiểm tra
+ĐẠT   tests/test_save_migration.gd
+PASS test_save_migration: 63 kiểm tra
+ĐẠT   tests/test_save_store.gd
+PASS test_save_store: 281 kiểm tra
+ĐẠT   tests/test_sim_parity.gd
+PASS 361 trận, 45761 nhịp khớp trạng thái (22 trận so từng sự kiện, 339 so hash) kết cục={ "won/elimination": 211, "lost/elimination": 49, "draw/duration-guard": 40, "won/hold-target": 42, "lost/hold-target": 8, "draw/hold-timeout": 5, "lost/hold-timeout": 5, "won/hold-timeout": 1 } sự kiện={ "move": 4511, "hit": 24244, "wait": 111, "mark": 732, "guard": 4996, "windup": 218, "splash": 206 }
+ĐẠT   tests/test_sim_rules.gd
+PASS 47 kiểm tra luật (lỗi push_error phía trên là chủ ý)
+ĐẠT   tests/test_tower_ui_save.gd
+PASS test_tower_ui_save: 47 checks, actual Godot battle/UI/save
+ĐẠT   tests/test_ui_battle_audio.gd
+PASS test_ui_battle_audio
+ĐẠT   tests/test_ui_flow.gd
+PASS test_ui_flow
+ĐẠT   tests/test_ui_frame_stats.gd
+PASS test_ui_frame_stats
+ĐẠT   tests/test_ui_gear_lookup.gd
+PASS gear lookup: 290 checks, 64 matching files; 0 failures
+ĐẠT   tests/test_ui_journey.gd
+PASS test_ui_journey: 4783 kiểm tra
+ĐẠT   tests/test_ui_main.gd
+PASS test_ui_main: 42 kiểm tra
+ĐẠT   tests/test_ui_poses.gd
+PASS test_ui_poses
+ĐẠT   tests/test_ui_profile.gd
+PASS profile: 252 checks; 0 failures
+ĐẠT   tests/test_ui_remaining_screens.gd
+PASS remaining screens: 548 checks; 0 failures (no rendered screenshot)
+ĐẠT   tests/test_ui_result_width.gd
+PASS result layout: 304 checks; 0 failures
+ĐẠT   tests/test_ui_roster.gd
+PASS roster: 706 checks; 0 failures
+ĐẠT   tests/test_ui_skills.gd
+PASS test_ui_skills: 12 chiêu
+ĐẠT   tests/test_ui_wardrobe.gd
+PASS wardrobe: 585 checks, 0 failures
+ĐẠT   tests/test_ui_yard_bounds.gd
+PASS yard bounds: 480 checks; 0 failures
+ĐẠT   tests/test_urban_cable.gd
+PASS urban/cable 116/116
+ĐẠT   tests/test_urban_light.gd
+PASS urban/light 89/89
+ĐẠT   tests/test_vang_legacy_run_assets.gd
+PASS Vang legacy Run native assets: 695 checks, 160 synchronized pose indices, 40 four-frame clips, 0 failures (import proof; not Yard runtime)
+ĐẠT   tests/test_vang_yard_run_layers.gd
+PASS Vang Yard Run integration: 2037 checks, 0 failures (headless actual bag+YardDog+draw plan)
+ĐẠT   tests/test_weekly_main_save.gd
+PASS test_weekly_main_save: 74 checks, real battles + old save/reload/rollback
+ĐẠT   tests/test_weekly_ui.gd
+PASS Weekly chooser: 69 checks, 0 failures (buttons, loan ownership, receipts, 3 sizes; component scope)
+ĐẠT   tests/test_wind_lagoon.gd
+PASS wind/lagoon 95/95
+ĐẠT   tests/test_wind_lighthouse.gd
+PASS wind/lighthouse 105/105
+ĐẠT   tests/test_wind_pass.gd
+PASS wind/pass 103/103
+ĐẠT   tests/test_zn_map_save.gd
+PASS ZN MAP SAVE 192/192 actual authored route
+ĐẠT   tests/test_zr_map_save.gd
+PASS ZR MAP SAVE 37/37 mode=authored native route
+ĐẠT   tests/test_zu_map_save.gd
+PASS ZU MAP SAVE 163/163 actual authored route
+ĐẠT   tests/test_zw_map_save.gd
+PASS ZW MAP SAVE 238/238 actual authored route
+Đã chạy 68 tệp kiểm tra

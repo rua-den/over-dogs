@@ -1,0 +1,16 @@
+[   370.776] _XSERVTransSocketOpenCOTSServer: Unable to open socket for local
+[   370.776] _XSERVTransOpen: transport open failed for local/c65c086bfeb4:78
+[   370.776] _XSERVTransMakeAllCOTSServerListeners: failed to open listener for local
+[   370.776] _XSERVTransSocketOpenCOTSServer: Unable to open socket for unix
+[   370.776] _XSERVTransOpen: transport open failed for unix/c65c086bfeb4:78
+[   370.776] _XSERVTransMakeAllCOTSServerListeners: failed to open listener for unix
+[   370.776] (EE)
+Fatal server error:
+[   370.776] (EE) Cannot establish any listening sockets - Make sure an X server isn't already running(EE)
+[   370.776] (EE)
+Please consult the The X.Org Foundation support
+	 at http://wiki.x.org
+ for help.
+[   370.776] (EE) Please also check the log file at "/tmp/od-ui-xorg78.log" for additional information.
+[   370.776] (EE)
+[   370.776] (EE) Server terminated with error (1). Closing log file.

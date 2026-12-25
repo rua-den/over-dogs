@@ -1,0 +1,54 @@
+{
+  "ora_reexport_exact_rgba": true,
+  "frames": 8,
+  "source_layer_count": 8,
+  "canvas": [
+    512,
+    1024
+  ],
+  "runtime_alpha": [
+    0,
+    255
+  ],
+  "all_bboxes_contained": true,
+  "contact_baseline_y": 238,
+  "idle_support_proxy": [
+    {
+      "direction": "down",
+      "lower_extreme_screen_x_delta_px": [
+        0,
+        0
+      ],
+      "delta_nonidentical_pixels": 10913
+    },
+    {
+      "direction": "left",
+      "lower_extreme_screen_x_delta_px": [
+        0,
+        0
+      ],
+      "delta_nonidentical_pixels": 16890
+    },
+    {
+      "direction": "right",
+      "lower_extreme_screen_x_delta_px": [
+        0,
+        -1
+      ],
+      "delta_nonidentical_pixels": 17341
+    },
+    {
+      "direction": "up",
+      "lower_extreme_screen_x_delta_px": [
+        2,
+        0
+      ],
+      "delta_nonidentical_pixels": 12027
+    }
+  ],
+  "interpretation": "Idle lower-silhouette footprint proxy only; not a walking foot-slip test. No motion or attack events beyond a short idle blink.",
+  "owner_art_approval": "NOT RUN",
+  "equipment_fit": "NOT RUN",
+  "device_qa": "NOT RUN",
+  "runtime_sha256": "398a08583f18d559d253c5cf8f1e1cd7f6e35bc7133dd16cb45bfc6cb44e99d2"
+}

@@ -1,0 +1,75 @@
+ĐẠT   tests/test_balance_stages.gd
+PASS test_balance_stages
+ĐẠT   tests/test_battle_rules.gd
+PASS luật trận chung (1108 phép kiểm)
+ĐẠT   tests/test_battle_skills.gd
+PASS 12 chiêu, số tính tay (65 phép kiểm)
+ĐẠT   tests/test_battle_speed.gd
+PASS tốc độ (1 phép kiểm)
+ĐẠT   tests/test_campaign_granary.gd
+PASS test_campaign_granary: 223/223
+ĐẠT   tests/test_campaign_kiln.gd
+PASS test_campaign_kiln: 163/163
+ĐẠT   tests/test_campaign_route_save.gd
+PASS test_campaign_route_save: 66 checks (native route, v2 save continuity)
+ĐẠT   tests/test_coc_tia_art.gd
+PASS: native stages 19/20 bind real distinct Cóc Tía atlas; 8 distinct grounded poses, normal Cóc bùn unchanged
+ĐẠT   tests/test_golden_legacy_run_assets.gd
+PASS Golden legacy Run asset import: 590 checks, 160 body/layer pose pairs, 64 real body clock samples, 0 failures (not Yard runtime)
+ĐẠT   tests/test_golden_yard_run_layers.gd
+PASS Golden Yard Run: 1582 checks, 0 failures (actual Bag/YardDog/draw plan/reload)
+ĐẠT   tests/test_leather_vest.gd
+PASS leather-vest: 28 checks, 0 failures (native menu signals/resources, headless)
+ĐẠT   tests/test_meta_meals.gd
+PASS test_meta_meals: 14 kiểm tra
+ĐẠT   tests/test_meta_player.gd
+PASS test_meta_player: 183 kiểm tra
+ĐẠT   tests/test_meta_stats.gd
+PASS test_meta_stats: 206 kiểm tra
+ĐẠT   tests/test_playtest.gd
+PASS test_playtest: 68 kiểm tra
+ĐẠT   tests/test_raincoat.gd
+PASS rain-coat: 28 checks, 0 failures (native menu signals/resources, headless)
+ĐẠT   tests/test_review_fixes.gd
+PASS test_review_fixes: 102 kiểm tra
+ĐẠT   tests/test_save_migration.gd
+PASS test_save_migration: 63 kiểm tra
+ĐẠT   tests/test_save_store.gd
+PASS test_save_store: 281 kiểm tra
+ĐẠT   tests/test_sim_parity.gd
+PASS 361 trận, 45761 nhịp khớp trạng thái (22 trận so từng sự kiện, 339 so hash) kết cục={ "won/elimination": 211, "lost/elimination": 49, "draw/duration-guard": 40, "won/hold-target": 42, "lost/hold-target": 8, "draw/hold-timeout": 5, "lost/hold-timeout": 5, "won/hold-timeout": 1 } sự kiện={ "move": 4511, "hit": 24244, "wait": 111, "mark": 732, "guard": 4996, "windup": 218, "splash": 206 }
+ĐẠT   tests/test_sim_rules.gd
+PASS 47 kiểm tra luật (lỗi push_error phía trên là chủ ý)
+ĐẠT   tests/test_ui_battle_audio.gd
+PASS test_ui_battle_audio
+ĐẠT   tests/test_ui_flow.gd
+PASS test_ui_flow
+ĐẠT   tests/test_ui_frame_stats.gd
+PASS test_ui_frame_stats
+ĐẠT   tests/test_ui_gear_lookup.gd
+PASS gear lookup: 290 checks, 64 matching files; 0 failures
+ĐẠT   tests/test_ui_journey.gd
+PASS test_ui_journey: 4584 kiểm tra
+ĐẠT   tests/test_ui_main.gd
+PASS test_ui_main: 42 kiểm tra
+ĐẠT   tests/test_ui_poses.gd
+PASS test_ui_poses
+ĐẠT   tests/test_ui_profile.gd
+PASS profile: 252 checks; 0 failures
+ĐẠT   tests/test_ui_remaining_screens.gd
+PASS remaining screens: 468 checks; 0 failures (no rendered screenshot)
+ĐẠT   tests/test_ui_result_width.gd
+PASS result layout: 304 checks; 0 failures
+ĐẠT   tests/test_ui_roster.gd
+PASS roster: 676 checks; 0 failures
+ĐẠT   tests/test_ui_skills.gd
+PASS test_ui_skills: 12 chiêu
+ĐẠT   tests/test_ui_wardrobe.gd
+PASS wardrobe: 585 checks, 0 failures
+ĐẠT   tests/test_ui_yard_bounds.gd
+PASS yard bounds: 480 checks; 0 failures
+ĐẠT   tests/test_vang_legacy_run_assets.gd
+PASS Vang legacy Run native assets: 695 checks, 160 synchronized pose indices, 40 four-frame clips, 0 failures (import proof; not Yard runtime)
+ĐẠT   tests/test_vang_yard_run_layers.gd
+PASS Vang Yard Run integration: 2037 checks, 0 failures (headless actual bag+YardDog+draw plan)
+Đã chạy 37 tệp kiểm tra

@@ -1,0 +1,21 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+MAP 11/74 preview=Thưởng: 1.580 cơm, 10 đá action=Đánh màn 74
+PLAY stage=74 speed=4 form=[26, 15, 19, 25, 23] ticks=186 hash=0ea1464221a32b47be287b9387f8a8acecdd704609ffe482a346c19a2f65005e reward={ "stage": 74, "first": true, "reward": { "rice": 1580, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" } checked=won
+ORBIT_PULL stage=74 count=5
+ORBIT_EARNED74 9e9b4095c988a0f25292ce173ca620fd3edb22adaa6cd5c04931c6cc1d7d285a
+MAP 11/75 preview=Thưởng: 1.600 cơm, 10 đá action=Đánh màn 75
+PLAY stage=75 speed=4 form=[24, 17, 22, 26, 29] ticks=116 hash=4c83c73f503f8798da66660040a9d9dd5e4da4375041145a13865f0cccf481e6 reward={  } checked=lost
+RETRY_WIN stage=75 form=[22, 18, 26, 20, 27] ticks=154 reward={ "stage": 75, "first": true, "reward": { "rice": 1600, "stone": 10, "shards": {  }, "item": "", "tier": 0, "dog": "" }, "reason": "" }
+ORBIT_PULL stage=75 count=4
+MAP 11/74 preview=Thưởng đánh lại: 474 cơm + 3 đá (còn 2 lượt) action=Đánh lại màn 74
+PLAY stage=74 speed=4 form=[22, 18, 26, 20, 27] ticks=206 hash=3c78e1fbb0faa82f8847bc621cd8aabb8e195414ccd16e88e838eb87ab16e5c3 reward={ "stage": 74, "first": false, "reward": { "rice": 474, "stone": 3 }, "reason": "" } checked=won
+ORBIT_PULL stage=74 count=1
+MAP 11/75 preview=Thưởng đánh lại: 480 cơm + 3 đá (còn 1 lượt) action=Đánh lại màn 75
+PLAY stage=75 speed=4 form=[22, 18, 26, 20, 27] ticks=154 hash=fbc8a4a91a2844f704ab4fadbfd973385b270037f3ad042bc0dfc1c6e0038195 reward={ "stage": 75, "first": false, "reward": { "rice": 480, "stone": 3 }, "reason": "" } checked=won
+ORBIT_PULL stage=75 count=4
+ZO_QC checks=68 actual battles=6 fail=0
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

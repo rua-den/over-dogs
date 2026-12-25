@@ -1,0 +1,5 @@
+104ab7e2be85cfb259c3fa705606c7dfef261771
+9c14556033f74650b3d87c64d44048c54cc54407
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS exact 63 decoder refuses actual same-schema 64 load/save/archive/erase, main and backup byte-exact

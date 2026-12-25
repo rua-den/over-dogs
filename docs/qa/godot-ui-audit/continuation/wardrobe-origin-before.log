@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAIL vi (320, 568): yard > bag > tab > Milo > back -> yard, got dog
+FAIL vi (320, 568): Vàng profile > bag > equip Milo > back -> Vàng profile, got dog/milo
+FAIL vi (390, 844): yard > bag > tab > Milo > back -> yard, got dog
+FAIL vi (390, 844): Vàng profile > bag > equip Milo > back -> Vàng profile, got dog/milo
+FAIL vi (1280, 720): yard > bag > tab > Milo > back -> yard, got dog
+FAIL vi (1280, 720): Vàng profile > bag > equip Milo > back -> Vàng profile, got dog/milo
+FAIL en (320, 568): yard > bag > tab > Milo > back -> yard, got dog
+FAIL en (320, 568): Vàng profile > bag > equip Milo > back -> Vàng profile, got dog/milo
+FAIL en (390, 844): yard > bag > tab > Milo > back -> yard, got dog
+FAIL en (390, 844): Vàng profile > bag > equip Milo > back -> Vàng profile, got dog/milo
+FAIL en (1280, 720): yard > bag > tab > Milo > back -> yard, got dog
+FAIL en (1280, 720): Vàng profile > bag > equip Milo > back -> Vàng profile, got dog/milo
+FAIL wardrobe origin: 24 checks, 12 failures

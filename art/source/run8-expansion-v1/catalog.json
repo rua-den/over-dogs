@@ -1,0 +1,29 @@
+{
+  "scope": "Art source candidates only. No gameplay IDs, economics, locks, claim of art approval, commercial license, site change or runtime deployment.",
+  "dedupe_base":"902e8d4459525d061f22b6c29ea81cbb021f1992",
+  "existing_ids":["milo","co-vang","golden-retriever","pembroke-corgi","siberian-husky","border-collie","beagle","cardigan","phu-quoc","chihuahua","pug","dachshund","dalmatian","samoyed","poodle","schnauzer","na","vang-juvenile"],
+  "new_art_queue":[
+    ["whippet","Sighthound, narrow folded ears, very tucked waist, long fine limbs"],
+    ["basset-hound","Low scent hound, broad chest, pendulous ears past jaw and heavy knuckles"],
+    ["bedlington-terrier","Arched fleece topline, lamb-like head, tufted low ears"],
+    ["bull-terrier","Egg-shaped downface, small triangle eyes, barrel torso, upright ears"],
+    ["papillon","Butterfly ear fans, fine legs, single plume curled over back"],
+    ["komondor","Large rectangular body, long separated cords, rounded muzzle fringe"],
+    ["basenji","Fine compact body with forehead wrinkles and tightly coiled tail"],
+    ["shih-tzu","Low short muzzle, moustache and coat skirting; plume over rump"],
+    ["pharaoh-hound","Tall triangular ears, square russet body, tapered nose and tail"],
+    ["borzoi","Long narrow nose, curved tall back, feathered underside and tail"],
+    ["newfoundland","Massive rounded head and chest, water-resistant feathered coat"],
+    ["chow-chow","Small upright round ears nested in mane, stiff full tail over back"],
+    ["boxer","Short square muzzle, folded ears, strong shoulders and compact loin"],
+    ["australian-cattle-dog","Sturdy blue-speckled body, upright ears, broad neck, angular mask"],
+    ["afghan-hound","Narrow head, long silky curtain coat, ring-tip tail"],
+    ["airedale-terrier","Rectangular tan beard, small folded ears, compact grizzled saddle"],
+    ["great-dane","Giant long-legged square head, deep keel, natural drop ears"],
+    ["english-springer-spaniel","Long soft ears, moderate frame, feathery leg fringes"],
+    ["shar-pei","Hippo-like broad muzzle, compact ears, skin folds and high curled tail"],
+    ["bergamasco","Substantial sheepdog with broad flat flocks, not Komondor's cylindrical cords"]
+  ],
+  "direction_order":["n","ne","e","se","s","sw","w","nw"],"frames_per_direction":12,"expected_positions_per_completed_breed":96,
+  "completion_rule":"Only a breed directory with validated manifest + eight sourced, correctly oriented headings counts as a source pack. Twenty queue entries do not mean twenty painted dogs. World-space gait, gear fit and gameplay acceptance are separate."
+}

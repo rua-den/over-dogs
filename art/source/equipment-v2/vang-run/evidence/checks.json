@@ -1,0 +1,1746 @@
+{
+  "checks": [
+    {
+      "item": "red-collar",
+      "direction": "down",
+      "frame": 0,
+      "changedDogCellPixels": 231,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "c100dcdbedf008a0452a8f9436687fc36c9afd0ecf00d3fac201d345800a92f2"
+    },
+    {
+      "item": "red-collar",
+      "direction": "down",
+      "frame": 1,
+      "changedDogCellPixels": 232,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "ee39f00377ee5aa59a0f610b056bb0dc5fffe69880c049db0261ba0a6688f07b"
+    },
+    {
+      "item": "red-collar",
+      "direction": "down",
+      "frame": 2,
+      "changedDogCellPixels": 233,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "e4f1abcec193ed7458c3bf1fc2874780f0b977879748e4e8c5599abc617a6fd8"
+    },
+    {
+      "item": "red-collar",
+      "direction": "down",
+      "frame": 3,
+      "changedDogCellPixels": 241,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "72356c328c7725e9ef1a99672ce8718d810ef85cbb1714b1f3f36a45bb5feb9b"
+    },
+    {
+      "item": "red-collar",
+      "direction": "left",
+      "frame": 0,
+      "changedDogCellPixels": 172,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "56fb0d24a83aa82d50ff895e3800f4a8a5c3dd89e8ac02fe4c36d794c13d0bfa"
+    },
+    {
+      "item": "red-collar",
+      "direction": "left",
+      "frame": 1,
+      "changedDogCellPixels": 199,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "23824ecd0377364a8318deb8efc642233a2e9c56529dc7586e315532e82af124"
+    },
+    {
+      "item": "red-collar",
+      "direction": "left",
+      "frame": 2,
+      "changedDogCellPixels": 226,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "7c14def4934515896caace0c6c7b2ef8e82496632159a3f6bd51e585e4c77990"
+    },
+    {
+      "item": "red-collar",
+      "direction": "left",
+      "frame": 3,
+      "changedDogCellPixels": 209,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "bad40844eb4a31b742476f0ca9145f2acfd6dbe53cd65cf0ecb2df8da631ff40"
+    },
+    {
+      "item": "red-collar",
+      "direction": "right",
+      "frame": 0,
+      "changedDogCellPixels": 149,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "f8b7b770e5b6afde274a63d8738d3d5d7681e4e7181519d0a1fae966b10e3f50"
+    },
+    {
+      "item": "red-collar",
+      "direction": "right",
+      "frame": 1,
+      "changedDogCellPixels": 176,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "ca57863231f3663cd7f864d8a351574cda19eead0ebf5b4d169289ff26012cec"
+    },
+    {
+      "item": "red-collar",
+      "direction": "right",
+      "frame": 2,
+      "changedDogCellPixels": 150,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "9c985c15a9f1daafda20add9ee9345759a9c587cf6a2932a8fcdab844183480b"
+    },
+    {
+      "item": "red-collar",
+      "direction": "right",
+      "frame": 3,
+      "changedDogCellPixels": 131,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "8e7a4ea035ca3f3c7975dba11836bc489ccd538e16b08ae47b15dd8b6739c5a5"
+    },
+    {
+      "item": "red-collar",
+      "direction": "up",
+      "frame": 0,
+      "changedDogCellPixels": 29,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "3ccc04af8c8943f6a17f501c8fa2e8b77566fefb6f6ffad376e44f5093d524f4"
+    },
+    {
+      "item": "red-collar",
+      "direction": "up",
+      "frame": 1,
+      "changedDogCellPixels": 47,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "bb9a2588b7369c1a3ec8fd80498c02cab269731d05fbb258cdaf5a8b9d779461"
+    },
+    {
+      "item": "red-collar",
+      "direction": "up",
+      "frame": 2,
+      "changedDogCellPixels": 39,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "1a111084c0e6b2631c6ad102b378ab68c4fd34579468a011d4a63e96b9145c69"
+    },
+    {
+      "item": "red-collar",
+      "direction": "up",
+      "frame": 3,
+      "changedDogCellPixels": 31,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "7bbcf9de94030dbf888337489638be318aa58a97796231b497d293aed8e0ede8"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "down",
+      "frame": 0,
+      "changedDogCellPixels": 219,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "5a51f3d0d7050ebecd6bc7bbaa52d7916466853d5cee406281b88b0f4df125e5"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "down",
+      "frame": 1,
+      "changedDogCellPixels": 217,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "6755f778ac4804f06e87ed23991db2aab6df255d43a4c201d5e06c56495bc55b"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "down",
+      "frame": 2,
+      "changedDogCellPixels": 217,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "701e1e72641879ae86c63d531387de7ffe596497aa4891123f10506101bd94fb"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "down",
+      "frame": 3,
+      "changedDogCellPixels": 226,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "bb331a2d01c40b4556355ecdd26c3c58c15fc9feab90889a064a546444bc4a3b"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "left",
+      "frame": 0,
+      "changedDogCellPixels": 155,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "9c0d8ebc90afd1e04ea0a2b17321a8f1b0355cef8610df3de39e807f699d9de4"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "left",
+      "frame": 1,
+      "changedDogCellPixels": 177,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "73ac64ffe725fd85f06e348dc3c3c033141bb8a6dcac16fcc93f0a071048f8a1"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "left",
+      "frame": 2,
+      "changedDogCellPixels": 194,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "2d1c23822cf6f096480e5c689edbf3e268fc95a54ee67ac2e4c26aa0d06df1a9"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "left",
+      "frame": 3,
+      "changedDogCellPixels": 178,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "b83a43acddfa136b3039107d324e69cf53e5b27a5b4cb06c73622fb2c4689a1c"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "right",
+      "frame": 0,
+      "changedDogCellPixels": 130,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "1de95b8dbff9cf2d8fd67e3332ca6159620ed370caf66c16b120ea04c9f5302e"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "right",
+      "frame": 1,
+      "changedDogCellPixels": 154,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "cb99a2c9e0af6baad30ea1cc51a871ab06e9664bcf209da041c55bbfcc984ea0"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "right",
+      "frame": 2,
+      "changedDogCellPixels": 133,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "4cc5e3d9b43b6766f4b36e806adcef52627c67c5b3ba4e4db6287824832d5e01"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "right",
+      "frame": 3,
+      "changedDogCellPixels": 120,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "6d53f2a476de9f0220dd5d6ebb915c6feefd986ba167ccf0d542c50ea1ee01ba"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "up",
+      "frame": 0,
+      "changedDogCellPixels": 29,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "85d4e2762448d9620d1b891c89bb7fa2cfd7aab3e2268c6011ebbf8088eb12ab"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "up",
+      "frame": 1,
+      "changedDogCellPixels": 47,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "ca69ca989b62037f1b03c3574025b5940df0163cbf3fa78b5a552daf075cb86b"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "up",
+      "frame": 2,
+      "changedDogCellPixels": 39,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "ed3076a1fa846eef57df47e876c200e330cbdd13906eb18e2887168bf278915e"
+    },
+    {
+      "item": "reed-collar",
+      "direction": "up",
+      "frame": 3,
+      "changedDogCellPixels": 31,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "14133d8666749b2b7c148b7919475a19845d2f9cca007c8444a7c30fe2bb6cf6"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "down",
+      "frame": 0,
+      "changedDogCellPixels": 217,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "671f10b0d38290fbd358a861ce058b8b3ac089723b39b20fb34beb6a78bc7ac4"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "down",
+      "frame": 1,
+      "changedDogCellPixels": 221,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "d5b3924febba2a0f1bfde7dab3c71a2bea5829d957fbe61ad7a762ed42bcf216"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "down",
+      "frame": 2,
+      "changedDogCellPixels": 219,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "72b85c7a14a58beafdc63c99625975d3c1f900b430726e0d42dcbd5887a42eac"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "down",
+      "frame": 3,
+      "changedDogCellPixels": 230,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "f076754f4b7471ca2ce388d631dbb40b0c91dadd7dd2323f2750da4fde0299d9"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "left",
+      "frame": 0,
+      "changedDogCellPixels": 220,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "d3cedeeefa9259808387f60d8ac825be2487e1ab42026d1558796af3d0c9ff9d"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "left",
+      "frame": 1,
+      "changedDogCellPixels": 245,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "07395fbde29b35d33552d1e05ad044eaa47d0598672f6a0ac62ff73efe5db362"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "left",
+      "frame": 2,
+      "changedDogCellPixels": 309,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "6c31a5a6e8c2628112883d4f6ce3b4c39feb1f4279987c2e3d4ba90737961891"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "left",
+      "frame": 3,
+      "changedDogCellPixels": 257,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "44b386122e7a606c3b65eb0fba343a4ef60604c4b4072023b572e926dc9e8075"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "right",
+      "frame": 0,
+      "changedDogCellPixels": 183,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "4b9d33323cf51e87950f2b23eb3ac93826f5c3dfa8f1577645e63ff5f687178f"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "right",
+      "frame": 1,
+      "changedDogCellPixels": 219,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "4c74333224c180bcbf3d2615d7be80b444a6d383e99c58a2ec1d7ff4e08d1ece"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "right",
+      "frame": 2,
+      "changedDogCellPixels": 194,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "cfe1251594742b614d2a704e8f5ba01e031af229105613a9541ae586e3ebeb3a"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "right",
+      "frame": 3,
+      "changedDogCellPixels": 176,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "390765873a8468ea14b2a9125afe649347753a1ed62734d29e3d304244b704cb"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "up",
+      "frame": 0,
+      "changedDogCellPixels": 29,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "c1bf7a13c1404389b9ee46c2ef525be17f0905bc33c5708f43ff04606644e6d1"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "up",
+      "frame": 1,
+      "changedDogCellPixels": 47,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "3cedaa7b9d184ff3baa44b29e37cf1ff6b8198806f04ae630d2edad8af503d8d"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "up",
+      "frame": 2,
+      "changedDogCellPixels": 39,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "cc46956dd42c882703486ef5ede0aef8920930da13678cc352d16767a54f9bf9"
+    },
+    {
+      "item": "tin-collar",
+      "direction": "up",
+      "frame": 3,
+      "changedDogCellPixels": 31,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "9d6cebe53a1f473f57fe89a5ed2fa77c1c29856d354e7368ac3d6d7f205c1133"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "down",
+      "frame": 0,
+      "changedDogCellPixels": 314,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "0024ce06449d8aa65983a97dda5574ffd92180df595c3cdc96bce6967b8ff4a5"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "down",
+      "frame": 1,
+      "changedDogCellPixels": 312,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "af08e72c1c2ca94604dc4131d1f2e04b74cb7ff9a5748c91afed61bfa86cea9e"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "down",
+      "frame": 2,
+      "changedDogCellPixels": 311,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "66966f3302d4b70878aa731e6b8a9dffbe019de43f9bcf6f01020d19e58e3f7f"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "down",
+      "frame": 3,
+      "changedDogCellPixels": 325,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "54388a578a8432326520d81a8254c9955d7db806ec39cdd7a5c8632b6187c1f9"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "left",
+      "frame": 0,
+      "changedDogCellPixels": 244,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "1d1b7fdc379995cd15abf2b8e382c563bbed91e9cbf5488a05aa4ed6560fccd2"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "left",
+      "frame": 1,
+      "changedDogCellPixels": 254,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "3cf67ffa30a507264be017ae63829c20baf266c65f8fb57ee88eb5f19d3cea99"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "left",
+      "frame": 2,
+      "changedDogCellPixels": 260,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "0e6126c130047ad416fc8d0e323283e1d077f68e7b6e323caaccbfd7be6989d6"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "left",
+      "frame": 3,
+      "changedDogCellPixels": 295,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "8c6c33ae7f4d78a6f22468f1391dda55dd6f2b29c264bf26b4f6b07d75d8befd"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "right",
+      "frame": 0,
+      "changedDogCellPixels": 189,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "f82776ac0f952d4c7d97ec8a94899ac7ba8a042ea80c490eab6843467d7092b5"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "right",
+      "frame": 1,
+      "changedDogCellPixels": 224,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "9280ee3ab75934c7c731cb9c4982c465f03b0ce5cac121a48cee55b164e3f463"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "right",
+      "frame": 2,
+      "changedDogCellPixels": 214,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "924aee6a4e505c98aa182d90d8503a9736ea6f7adfdb58a21ab80164761ca9c1"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "right",
+      "frame": 3,
+      "changedDogCellPixels": 200,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "0eda93a812ef2d0335a5cdb4d79485692e024892009638984338505b79a8b1f5"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "up",
+      "frame": 0,
+      "changedDogCellPixels": 81,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "61f4c1ff497c5d011e765630003b52b138c943b6e7b2b0956bb89d946854d6e3"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "up",
+      "frame": 1,
+      "changedDogCellPixels": 46,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "975aaa29b0c273243705d879475de3befbbf2278a474401013988ae56594cc30"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "up",
+      "frame": 2,
+      "changedDogCellPixels": 35,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "95965c96bfd4eb8ba7f3cdd0885aace9155f1029692bc7e41a58844be4542be7"
+    },
+    {
+      "item": "cloth-band",
+      "direction": "up",
+      "frame": 3,
+      "changedDogCellPixels": 124,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "12ed8a6f4e6a8e64adc059d8f964925f060fe2d825774117dfe6bb1ffb5729ea"
+    },
+    {
+      "item": "blue-band",
+      "direction": "down",
+      "frame": 0,
+      "changedDogCellPixels": 314,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "71c8b2efa0f23b56e04ad885fca63c4aad7803029e1368a7d7047fea996a20b4"
+    },
+    {
+      "item": "blue-band",
+      "direction": "down",
+      "frame": 1,
+      "changedDogCellPixels": 312,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "b1519d77ef23e333d684a06e908235afc7c5691ea85a84b9241ea584ed99dca8"
+    },
+    {
+      "item": "blue-band",
+      "direction": "down",
+      "frame": 2,
+      "changedDogCellPixels": 311,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "0f9b20c96e3c4e038da7fea03f09a8e5285bee48e7df59ef54b99dc6912e69c3"
+    },
+    {
+      "item": "blue-band",
+      "direction": "down",
+      "frame": 3,
+      "changedDogCellPixels": 325,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "b8f3ff16c084b41d2960f4523d57ce6035ba4ec76303f0ce3f7eb97051d0c20f"
+    },
+    {
+      "item": "blue-band",
+      "direction": "left",
+      "frame": 0,
+      "changedDogCellPixels": 249,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "5241764847c3796741cc04804578a675ff66823b6fba0cdfac158ca83d881c67"
+    },
+    {
+      "item": "blue-band",
+      "direction": "left",
+      "frame": 1,
+      "changedDogCellPixels": 261,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "55a63dfe19facd6050b263239023350ba81cbd6990f23f80709e1e627a4fa09b"
+    },
+    {
+      "item": "blue-band",
+      "direction": "left",
+      "frame": 2,
+      "changedDogCellPixels": 266,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "57c189c0a87d4dc118d350786817230b8c48bbc33ee6dbd6520560f1160f3e35"
+    },
+    {
+      "item": "blue-band",
+      "direction": "left",
+      "frame": 3,
+      "changedDogCellPixels": 298,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "8dd70f79e63302d25e77484f2f75d554b28ae11fb88c566134d016379b733c38"
+    },
+    {
+      "item": "blue-band",
+      "direction": "right",
+      "frame": 0,
+      "changedDogCellPixels": 193,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "0580d8dfceaf7956723cb10ebdc334c37809aa6893dd585103ede212f30a1ab4"
+    },
+    {
+      "item": "blue-band",
+      "direction": "right",
+      "frame": 1,
+      "changedDogCellPixels": 229,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "e8415df1ede7dc30ebdd65981d55e378b8aa11ee8121e112b47be0867e8520d4"
+    },
+    {
+      "item": "blue-band",
+      "direction": "right",
+      "frame": 2,
+      "changedDogCellPixels": 218,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "45bcf1f8611a6b87ef309c76fc33d080e9a0bd13b327f77c2d52e771f51bcde0"
+    },
+    {
+      "item": "blue-band",
+      "direction": "right",
+      "frame": 3,
+      "changedDogCellPixels": 204,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "b63a1419eccb3cf2547a5d9ebb1bee906d6f192225f8c1f538c68e92c05d5ba6"
+    },
+    {
+      "item": "blue-band",
+      "direction": "up",
+      "frame": 0,
+      "changedDogCellPixels": 81,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "142f44e6290bbf7dc58bd6c6547dd1563db44ac2b6f6f71a66db40b8574902ca"
+    },
+    {
+      "item": "blue-band",
+      "direction": "up",
+      "frame": 1,
+      "changedDogCellPixels": 46,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "8e3c7a3899f98d070cc5ccb679a0783df63c18500536878ff0fc02e27662b0d0"
+    },
+    {
+      "item": "blue-band",
+      "direction": "up",
+      "frame": 2,
+      "changedDogCellPixels": 35,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "30dac98efd734871c63fe26b1cd3f376652bed3f641f34000cd8232710788519"
+    },
+    {
+      "item": "blue-band",
+      "direction": "up",
+      "frame": 3,
+      "changedDogCellPixels": 124,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "f7740ede3889bfc2d68935339aa2214ca03cbf33f1a0f2f346085f87bcd85aad"
+    },
+    {
+      "item": "guard-band",
+      "direction": "down",
+      "frame": 0,
+      "changedDogCellPixels": 314,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "85ead87938698b547044f4eb326d7fd4ac1bad00e208a773bf7e4c796b0541ed"
+    },
+    {
+      "item": "guard-band",
+      "direction": "down",
+      "frame": 1,
+      "changedDogCellPixels": 312,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "4f41b00f599be8094b63cc66a6f8b01d0b009661f6a54f8bf910cdb215ac5bb5"
+    },
+    {
+      "item": "guard-band",
+      "direction": "down",
+      "frame": 2,
+      "changedDogCellPixels": 311,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "e6097a739d6c36a590b6e88479bcc47c585f2ac6e435898c51cd71de00dcca81"
+    },
+    {
+      "item": "guard-band",
+      "direction": "down",
+      "frame": 3,
+      "changedDogCellPixels": 325,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "cb6d75e314a5c73c07ffd132862018b9ed271c37f214d450376e3f63f74c55fa"
+    },
+    {
+      "item": "guard-band",
+      "direction": "left",
+      "frame": 0,
+      "changedDogCellPixels": 259,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "e8fca12e1efd3508c874b710bf59dea70eba843b3f0a51c8dddcffdfc0af41e6"
+    },
+    {
+      "item": "guard-band",
+      "direction": "left",
+      "frame": 1,
+      "changedDogCellPixels": 271,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "41e2869fe10dbabc0f5ce6bcbc67bef41dee68cf0d2cc1b24de920a3579b28cc"
+    },
+    {
+      "item": "guard-band",
+      "direction": "left",
+      "frame": 2,
+      "changedDogCellPixels": 286,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "4a6eaa18c58bdc46f021068a3901c167c4c4e1b27c2aceb482ff25ad962cc902"
+    },
+    {
+      "item": "guard-band",
+      "direction": "left",
+      "frame": 3,
+      "changedDogCellPixels": 312,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "ca85baf02b16c061c3ec709804a7d4aba17334e798922245f865b0373b7cc7bc"
+    },
+    {
+      "item": "guard-band",
+      "direction": "right",
+      "frame": 0,
+      "changedDogCellPixels": 200,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "1d57608274070be2a4721f55321b1ebf74cbbecf13bc8de5c5e79c7011e8a169"
+    },
+    {
+      "item": "guard-band",
+      "direction": "right",
+      "frame": 1,
+      "changedDogCellPixels": 244,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "be678daa418686c1d7faa7bef62fb87e017d03adac18a4b0d17d8e58e1c3d68a"
+    },
+    {
+      "item": "guard-band",
+      "direction": "right",
+      "frame": 2,
+      "changedDogCellPixels": 224,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "8f8cef97e6a9c1f8e5b32ec53e8f16134c84408a5482aafe234cf26fdd75d188"
+    },
+    {
+      "item": "guard-band",
+      "direction": "right",
+      "frame": 3,
+      "changedDogCellPixels": 213,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "7ee1fcce95f48731ff3be25070ef4512996ab02edf90d3b1af1a2ad86f195c8e"
+    },
+    {
+      "item": "guard-band",
+      "direction": "up",
+      "frame": 0,
+      "changedDogCellPixels": 81,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "80bb2e07dcb072cf7b2f0f60bf2f2e42d8b57d0d1cb1bbdb4dd24be59c2f3130"
+    },
+    {
+      "item": "guard-band",
+      "direction": "up",
+      "frame": 1,
+      "changedDogCellPixels": 46,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "6ac2efd51831e7304c96d7ad2801d590950e9c31e6a8d5ee6d61542e3806c1f1"
+    },
+    {
+      "item": "guard-band",
+      "direction": "up",
+      "frame": 2,
+      "changedDogCellPixels": 35,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "1b2f7579d8ae5cebccbd110a748866100627caeae99996922a3d3e6fcad70255"
+    },
+    {
+      "item": "guard-band",
+      "direction": "up",
+      "frame": 3,
+      "changedDogCellPixels": 124,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "a16bc9c9d4ef8e5563d9ba09033752f3d4d9da86e2e2613968623ebd81c15faa"
+    },
+    {
+      "item": "soft-paws",
+      "direction": "down",
+      "frame": 0,
+      "changedDogCellPixels": 528,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "16f9a00d2b8069b03a3155950f5890b99e623048459a6a220c8eed2ae396fa19",
+      "pawPixelsWithin5px": [
+        47,
+        46,
+        53,
+        58
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "down",
+      "frame": 1,
+      "changedDogCellPixels": 508,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "d6052aba5fd43f66193b4febf5113185ce8ef93212699c85aff60d39fd96256e",
+      "pawPixelsWithin5px": [
+        47,
+        35,
+        54,
+        51
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "down",
+      "frame": 2,
+      "changedDogCellPixels": 514,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "df0be6104a017d8d0c4b9f63328bd66bd127442e60a7bb47a59d8d869f03e80f",
+      "pawPixelsWithin5px": [
+        45,
+        41,
+        71,
+        47
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "down",
+      "frame": 3,
+      "changedDogCellPixels": 487,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "caa3e1cb35dc1eecbb2affbaa58a4f4910996b772cbd912c596a68b46c191c89",
+      "pawPixelsWithin5px": [
+        51,
+        33,
+        52,
+        54
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "left",
+      "frame": 0,
+      "changedDogCellPixels": 499,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "5e233b0e578308173ffa6faf47d9068a5979d59079bdc5735624245e5e586e85",
+      "pawPixelsWithin5px": [
+        56,
+        56,
+        57,
+        68
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "left",
+      "frame": 1,
+      "changedDogCellPixels": 387,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "bdf2090eb43743882d7d7d78c7313d43cd20f64b061fb1e73e9a786717ab1191",
+      "pawPixelsWithin5px": [
+        50,
+        75,
+        56,
+        44
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "left",
+      "frame": 2,
+      "changedDogCellPixels": 440,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "fb69db5209f9a17047ef2d6400f05c246b647880539730cbcb34a8e32625f880",
+      "pawPixelsWithin5px": [
+        52,
+        65,
+        60,
+        55
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "left",
+      "frame": 3,
+      "changedDogCellPixels": 517,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "8852e8bcde467a8a6d2e47cf209f3a07f9963bd86ccf8538a2a74ae39749174b",
+      "pawPixelsWithin5px": [
+        48,
+        63,
+        56,
+        51
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "right",
+      "frame": 0,
+      "changedDogCellPixels": 669,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "0e6777fd58e12addb6886afd6f6d94ef69fb8eaa7e7ded3bd901cc9c668ea884",
+      "pawPixelsWithin5px": [
+        60,
+        65,
+        60,
+        66
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "right",
+      "frame": 1,
+      "changedDogCellPixels": 502,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "b09720a1814d6fb725ffc4366a55e00a9e86e844acb61f5509aadca8b46de1c5",
+      "pawPixelsWithin5px": [
+        50,
+        45,
+        54,
+        57
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "right",
+      "frame": 2,
+      "changedDogCellPixels": 414,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "69bbc4fb4eabf15e1a7eb7d20568e5aee6b56f0778201c6dfb1242cab8b3a5cb",
+      "pawPixelsWithin5px": [
+        48,
+        63,
+        45,
+        45
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "right",
+      "frame": 3,
+      "changedDogCellPixels": 554,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "0765552bb878faac4a128f530a568b7542c4569197e10bb55a55a7b0e465c132",
+      "pawPixelsWithin5px": [
+        52,
+        60,
+        57,
+        53
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "up",
+      "frame": 0,
+      "changedDogCellPixels": 409,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "b58d6e625418cf82c3897446c1a5bef9871ed63fcd38a676942a0a0b62ab3e25",
+      "pawPixelsWithin5px": [
+        42,
+        42,
+        52,
+        49
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "up",
+      "frame": 1,
+      "changedDogCellPixels": 517,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "9842b2e1d3135777890320e3e328440cef59b0430e912dbc7f6c4925603775f8",
+      "pawPixelsWithin5px": [
+        33,
+        44,
+        54,
+        54
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "up",
+      "frame": 2,
+      "changedDogCellPixels": 312,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "085b1d06b6b0a57fa94f8d3d3df42460a56f5639102a75909295bcf362b6063b",
+      "pawPixelsWithin5px": [
+        42,
+        43,
+        48,
+        49
+      ]
+    },
+    {
+      "item": "soft-paws",
+      "direction": "up",
+      "frame": 3,
+      "changedDogCellPixels": 475,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "a4372d043a69341dfb734f4f17a7eb7c7cd6451212b1a274e6db2116c01b8877",
+      "pawPixelsWithin5px": [
+        45,
+        38,
+        40,
+        35
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "down",
+      "frame": 0,
+      "changedDogCellPixels": 527,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "6855ddf68463bb929cd0074c6a5acef75aa0f579f386b71b89889c549e64bd62",
+      "pawPixelsWithin5px": [
+        47,
+        46,
+        53,
+        58
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "down",
+      "frame": 1,
+      "changedDogCellPixels": 508,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "56081c06061d01cf555ca6b2f5fd3e5fc29bbbc2565e230c294bb78b2496a6d5",
+      "pawPixelsWithin5px": [
+        47,
+        35,
+        54,
+        51
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "down",
+      "frame": 2,
+      "changedDogCellPixels": 514,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "884be0389bfed0e405ce082357fff765ec52ef8085a605e23a98ddf7e60a8e18",
+      "pawPixelsWithin5px": [
+        45,
+        41,
+        71,
+        47
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "down",
+      "frame": 3,
+      "changedDogCellPixels": 487,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "1a965c37652381baeea9edb7f14ad995d29b2dcc4307bf633121fc01144f9caf",
+      "pawPixelsWithin5px": [
+        51,
+        33,
+        52,
+        54
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "left",
+      "frame": 0,
+      "changedDogCellPixels": 499,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "932d577a9a182767ec8b436ab7925e8ac231cfe972e819a8d3f3cdcff98b5305",
+      "pawPixelsWithin5px": [
+        56,
+        56,
+        57,
+        68
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "left",
+      "frame": 1,
+      "changedDogCellPixels": 387,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "35e1593c6313e86bb056e4c8059f5d81d1791885ae1f1968043e6fefcbb4ea2d",
+      "pawPixelsWithin5px": [
+        50,
+        75,
+        56,
+        44
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "left",
+      "frame": 2,
+      "changedDogCellPixels": 440,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "ca51e04ba73bba160f894a3dde2d914faf55388a45cf5ddc598969336ad7658a",
+      "pawPixelsWithin5px": [
+        52,
+        65,
+        60,
+        55
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "left",
+      "frame": 3,
+      "changedDogCellPixels": 517,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "c30474ccbba3072878d7d0616b06eddafaed9ea4a2298f1aacde1deed56f5055",
+      "pawPixelsWithin5px": [
+        48,
+        63,
+        56,
+        51
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "right",
+      "frame": 0,
+      "changedDogCellPixels": 669,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "f0f56c1e2ca1ef9efe2c69e7f78acbbba24cfb5a2b214783c684f34659a1ae11",
+      "pawPixelsWithin5px": [
+        60,
+        65,
+        60,
+        66
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "right",
+      "frame": 1,
+      "changedDogCellPixels": 502,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "bc13b6ac637fd8fee38a7f3493380376c134bc988f08c827674cf4edca2425cd",
+      "pawPixelsWithin5px": [
+        50,
+        45,
+        54,
+        57
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "right",
+      "frame": 2,
+      "changedDogCellPixels": 414,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "229f5bbfd3717ff819700218ce31ed3ec90e9266a05043be9975069df1f04d17",
+      "pawPixelsWithin5px": [
+        48,
+        63,
+        45,
+        45
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "right",
+      "frame": 3,
+      "changedDogCellPixels": 554,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "a22aa0c2cbe537688c40e57ac97e6aa3e295433a7085dbec0950c68d86455880",
+      "pawPixelsWithin5px": [
+        52,
+        60,
+        57,
+        53
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "up",
+      "frame": 0,
+      "changedDogCellPixels": 409,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "1d7b1e6650ccabc7eae969ef71feb031cf6368546f759023eb659c6938e30700",
+      "pawPixelsWithin5px": [
+        42,
+        42,
+        52,
+        49
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "up",
+      "frame": 1,
+      "changedDogCellPixels": 517,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "5b66f4eaecd68ffe9ab735b196a285235d5a584f3e04eae69a022fe52ad6767e",
+      "pawPixelsWithin5px": [
+        33,
+        44,
+        54,
+        54
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "up",
+      "frame": 2,
+      "changedDogCellPixels": 312,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "6e45f707899e220102b041f3122e6704ae81e58727358eccb2cfcbdc8b97eba3",
+      "pawPixelsWithin5px": [
+        42,
+        43,
+        48,
+        49
+      ]
+    },
+    {
+      "item": "leather-paws",
+      "direction": "up",
+      "frame": 3,
+      "changedDogCellPixels": 475,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "8a50a16036ab881c1be10b70ccf84c976f93e6917395eecd3b78adf0b7a81857",
+      "pawPixelsWithin5px": [
+        45,
+        38,
+        40,
+        35
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "down",
+      "frame": 0,
+      "changedDogCellPixels": 528,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "725a75c82d7c719e40d5e108f98d04cf44563125940401cd6028993e18471c17",
+      "pawPixelsWithin5px": [
+        47,
+        46,
+        53,
+        58
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "down",
+      "frame": 1,
+      "changedDogCellPixels": 508,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "77cbe14524049003d511bb433a06c199fa3c35e4e444f7d80e05b3b4f0f4c204",
+      "pawPixelsWithin5px": [
+        47,
+        35,
+        54,
+        51
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "down",
+      "frame": 2,
+      "changedDogCellPixels": 514,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "96fb266a7f14b6d5664a106f15a60586467d7d8d7dfeead1aee4934751708a17",
+      "pawPixelsWithin5px": [
+        45,
+        41,
+        71,
+        47
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "down",
+      "frame": 3,
+      "changedDogCellPixels": 487,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "327393c6342a724bbcdd18ec9cea7149e6bca305b0a00af87b9c5884270c9f27",
+      "pawPixelsWithin5px": [
+        51,
+        33,
+        52,
+        54
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "left",
+      "frame": 0,
+      "changedDogCellPixels": 499,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "869f071584d239bc8daf5ee3b37f367bd4a9d6a94758fcac22b99f37bd64884d",
+      "pawPixelsWithin5px": [
+        56,
+        56,
+        57,
+        68
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "left",
+      "frame": 1,
+      "changedDogCellPixels": 387,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "b1d71e54c030bd63fdbe6de21293da4118da2eda5534a35e8050872183fe7c85",
+      "pawPixelsWithin5px": [
+        50,
+        75,
+        56,
+        44
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "left",
+      "frame": 2,
+      "changedDogCellPixels": 440,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "8eed1f84a1ba2a382dd5594d54bb4aec1d8688fc70dd338b3369934fd403cb23",
+      "pawPixelsWithin5px": [
+        52,
+        65,
+        60,
+        55
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "left",
+      "frame": 3,
+      "changedDogCellPixels": 517,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "5cd6b8df70382de0565690f93b399dc52cb4cb7ac7ab32bfbaaf0ddad1d7ad27",
+      "pawPixelsWithin5px": [
+        48,
+        63,
+        56,
+        51
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "right",
+      "frame": 0,
+      "changedDogCellPixels": 669,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "c1e7d2a21fefe74697000ad6465c22086ccf7725b97a0507b4336f6c0585b7ef",
+      "pawPixelsWithin5px": [
+        60,
+        65,
+        60,
+        66
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "right",
+      "frame": 1,
+      "changedDogCellPixels": 502,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "6e8a0cfec694db326c850076e9eed7e104d43a81a8496e7d34ba33efe00341cb",
+      "pawPixelsWithin5px": [
+        50,
+        45,
+        54,
+        57
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "right",
+      "frame": 2,
+      "changedDogCellPixels": 414,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "f34f770c786676553b9ea779d6193679910a788b58f747fe73c5c1032a15743d",
+      "pawPixelsWithin5px": [
+        48,
+        63,
+        45,
+        45
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "right",
+      "frame": 3,
+      "changedDogCellPixels": 554,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "6ba69cbc69e77f9b3af204a76ab15c7a3b576f0334af38c79ebe352117a24102",
+      "pawPixelsWithin5px": [
+        52,
+        60,
+        57,
+        53
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "up",
+      "frame": 0,
+      "changedDogCellPixels": 409,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "47d49fa682558fa8521ea744fbcda3dac603d83c56e889e05df2b93098f42ca2",
+      "pawPixelsWithin5px": [
+        42,
+        42,
+        52,
+        49
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "up",
+      "frame": 1,
+      "changedDogCellPixels": 517,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "fcbdc579bb2dfd6b245fc913124880f00bf7baaa7311e0bd41b01f11ee9eded7",
+      "pawPixelsWithin5px": [
+        33,
+        44,
+        54,
+        54
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "up",
+      "frame": 2,
+      "changedDogCellPixels": 312,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "df3ead84a8cda49a4fd35b198fac747504d305bb242bf7f7704310c04123c438",
+      "pawPixelsWithin5px": [
+        42,
+        43,
+        48,
+        49
+      ]
+    },
+    {
+      "item": "runner-paws",
+      "direction": "up",
+      "frame": 3,
+      "changedDogCellPixels": 475,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "d3705b3c52bfc73759add161112230eeec37621bad2f1205d2c25912fae95256",
+      "pawPixelsWithin5px": [
+        45,
+        38,
+        40,
+        35
+      ]
+    },
+    {
+      "item": "field-vest",
+      "direction": "down",
+      "frame": 0,
+      "changedDogCellPixels": 538,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "8df561263e2e46f535d71505d8a7fe74150ce773d962ca77b815f5e10b01658f"
+    },
+    {
+      "item": "field-vest",
+      "direction": "down",
+      "frame": 1,
+      "changedDogCellPixels": 597,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "57170ab2a1399ce7ee8a856f0a56232a15f5095213acaf625da09b695e456a32"
+    },
+    {
+      "item": "field-vest",
+      "direction": "down",
+      "frame": 2,
+      "changedDogCellPixels": 416,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "58a0b8ff4270dff0fd45a5c4324d4009a6c5bfe85531369bd58359b98b4749ed"
+    },
+    {
+      "item": "field-vest",
+      "direction": "down",
+      "frame": 3,
+      "changedDogCellPixels": 552,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "be2dd66de489954bb8705140fc52423555bef262cd16ec7fd73a6bb4b20e76fa"
+    },
+    {
+      "item": "field-vest",
+      "direction": "left",
+      "frame": 0,
+      "changedDogCellPixels": 496,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "3c7a882437f42be676ffac4c6b4bb01b4215e293d9b0948dc1dccc642a7812b5"
+    },
+    {
+      "item": "field-vest",
+      "direction": "left",
+      "frame": 1,
+      "changedDogCellPixels": 515,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "22219f159e62aeafb85aafce9dc252ab6b933939affd2bbec85ebd60301180c4"
+    },
+    {
+      "item": "field-vest",
+      "direction": "left",
+      "frame": 2,
+      "changedDogCellPixels": 428,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "6d750ec60a70aad267c2e13807f55e6afcee3eb85d9e0b9e9575cdb84aad7cef"
+    },
+    {
+      "item": "field-vest",
+      "direction": "left",
+      "frame": 3,
+      "changedDogCellPixels": 505,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "53f591f5f086dd78336302684e06530515e35ddb1a6b711f2bbf2f12502d80f7"
+    },
+    {
+      "item": "field-vest",
+      "direction": "right",
+      "frame": 0,
+      "changedDogCellPixels": 413,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "a25fbedc810304ec028690995b22ceca142e8a7022412ae1e68fe8283d65ba4a"
+    },
+    {
+      "item": "field-vest",
+      "direction": "right",
+      "frame": 1,
+      "changedDogCellPixels": 447,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "31aa0c69fd8353f74af8759b2e6dc228e257e7c1a7b870c25a8c40d522c2bea6"
+    },
+    {
+      "item": "field-vest",
+      "direction": "right",
+      "frame": 2,
+      "changedDogCellPixels": 468,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "5bf9f1bf0a0ebb41bca5dc4d38d9aa04333a24fd4d784b152b770fb61bb7b226"
+    },
+    {
+      "item": "field-vest",
+      "direction": "right",
+      "frame": 3,
+      "changedDogCellPixels": 451,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "44e823cbf4e865fdb02a98cb8f36e6911efff7339faf100d45dc74a1954fccd5"
+    },
+    {
+      "item": "field-vest",
+      "direction": "up",
+      "frame": 0,
+      "changedDogCellPixels": 172,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "73c1c1bbebc3fca55ca4c34b8cd7c30f6c085c500c53b018d2169e6d354faf24"
+    },
+    {
+      "item": "field-vest",
+      "direction": "up",
+      "frame": 1,
+      "changedDogCellPixels": 370,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "ec33bd40f081af75382c1cb88f2ab949a13a844e8eabe2d0fcb02041575ae11a"
+    },
+    {
+      "item": "field-vest",
+      "direction": "up",
+      "frame": 2,
+      "changedDogCellPixels": 181,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "ef212cee36608518c052717a6238d692cdfb4976ca48c3bb9c3e0bfbd629a8b2"
+    },
+    {
+      "item": "field-vest",
+      "direction": "up",
+      "frame": 3,
+      "changedDogCellPixels": 494,
+      "outsideWeltPixels": 0,
+      "eyeRegionPixels": 0,
+      "frameHash": "eb191a30cdd1adf67a4b76f5320c1fcf499bb4f8e91f0446327388d54b381cf3"
+    }
+  ],
+  "exactTimedDirections": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "previewFrameMs": [
+    90,
+    95,
+    80,
+    95
+  ],
+  "allOriginalFrames": 16,
+  "items": 10
+}

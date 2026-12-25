@@ -1,0 +1,154 @@
+{
+  "version": "v003",
+  "status": "owner-confirmed",
+  "date": "2026-12-21",
+  "scope": "Static right-facing silhouette and breed identity reference only; not animation, gameplay or integration approval.",
+  "art_tree_source": "OverDogs 16-option ballot, source 4c5e54fcbffa91c028f5fb4dd225bea27a66ee78",
+  "asset_count": 16,
+  "assets": [
+    {
+      "id": "milo",
+      "name": "Milo",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/milo-v2.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": "862bbbacab814a847dbace6529d713a7962572a36151039a9eaed05f4cc1f273"
+    },
+    {
+      "id": "co-vang",
+      "name": "Chó cỏ Việt",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/co-vang-v2.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": "de430b43fbd3f142b82dbc1815f791584788ed2d302b7fb350762b00a54dff9f"
+    },
+    {
+      "id": "golden-retriever",
+      "name": "Golden Retriever",
+      "chosen_version": "v1",
+      "file": "art/approved/dog-roster-v003/golden-retriever-v1.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": "16d627564861d17fead7e048f31bf9b210ead3ca40349638f0e7f9a89f85dc50"
+    },
+    {
+      "id": "pembroke-corgi",
+      "name": "Pembroke Corgi",
+      "chosen_version": "v1",
+      "file": "art/approved/dog-roster-v003/pembroke-corgi-v1.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": "1f66a21b3462a1f7b93d406d4a751d483634a219f378c35b407e5ea836586631"
+    },
+    {
+      "id": "siberian-husky",
+      "name": "Siberian Husky",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/siberian-husky-v2.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": "7bb7fd9ff65afed99b26a0356ea8645cd705c0622d4f8adedd21c85776c26cb0"
+    },
+    {
+      "id": "border-collie",
+      "name": "Border Collie",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/border-collie-v2.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": "c01378a89a078f7d6534940d28b7d8988a82021cb0068898b9e907559d208178"
+    },
+    {
+      "id": "beagle",
+      "name": "Beagle",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/beagle-v2.webp",
+      "width": 256,
+      "height": 256,
+      "sha256": "746884ea577e34fc631df6c9e53d92fe3122e65e7ab154301089e85e195fe136"
+    },
+    {
+      "id": "cardigan",
+      "name": "Cardigan blue-merle",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/cardigan-v2.webp",
+      "width": 256,
+      "height": 256,
+      "sha256": "a3bb07ab24cf8f688344d23f9e82e610530bb95f3fd895901dc308baa3b64463"
+    },
+    {
+      "id": "phu-quoc",
+      "name": "Chó Phú Quốc",
+      "chosen_version": "v3",
+      "file": "art/approved/dog-roster-v003/phu-quoc-v3.webp",
+      "width": 256,
+      "height": 256,
+      "sha256": "db0e73d36df8ce33d789fa4096361e5fbe80ca4024f9b277c29a10946c15903e"
+    },
+    {
+      "id": "chihuahua",
+      "name": "Chihuahua",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/chihuahua-v2.webp",
+      "width": 256,
+      "height": 256,
+      "sha256": "423b31b0d2f6a6dcf508108ff90783f6e0d556401ca76b1a178f759f85d0a91b"
+    },
+    {
+      "id": "pug",
+      "name": "Pug",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/pug-v2.webp",
+      "width": 256,
+      "height": 256,
+      "sha256": "c16a914b8049c37ee87cbdbffc8ee09f041014144bbe8d03e7e9b1839570deb0"
+    },
+    {
+      "id": "dachshund",
+      "name": "Dachshund",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/dachshund-v2.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": "7f50417b88de17f65e2698397420146306a2274a104447f13dbe7d7b87f8dafb"
+    },
+    {
+      "id": "dalmatian",
+      "name": "Dalmatian",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/dalmatian-v2.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": "68612cdd8563ad9f2ca47846485e413d20703399206e365acc0ed63ac8a69cfc"
+    },
+    {
+      "id": "samoyed",
+      "name": "Samoyed",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/samoyed-v2.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": "4f231fda1d0a0c6aa67bf5c710b65ef3bd49281e8a4f69105cd2f3ac8f15fc48"
+    },
+    {
+      "id": "poodle",
+      "name": "Poodle",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/poodle-v2.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": "fb6cf015b1bd09e3fe0270a4408ce5a0290f08516bdf7ba81b3702bcabffaa49"
+    },
+    {
+      "id": "schnauzer",
+      "name": "Schnauzer",
+      "chosen_version": "v2",
+      "file": "art/approved/dog-roster-v003/schnauzer-v2.webp",
+      "width": 128,
+      "height": 128,
+      "sha256": "d87d53e22f710bfaa1edad8eedf9aee63191b731294962f964f477e890f50dde"
+    }
+  ]
+}

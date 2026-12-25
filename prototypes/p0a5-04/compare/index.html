@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103e39">
+<title>OverDogs · So sánh bàn cờ</title>
+<link rel="stylesheet" href="../ui/type.css">
+<link rel="stylesheet" href="compare.css">
+<script defer src="../battle/idle-catalog.js"></script>
+<script defer src="../battle/idle-renderer.js"></script>
+<script defer src="../campaign/battle.js"></script>
+<script defer src="compare.js"></script>
+</head>
+<body>
+<main class="ab-shell">
+  <div class="ab-measure" aria-hidden="true"></div>
+  <header class="ab-head"><a class="ab-btn" id="back" href="../index.html">← Về sân</a><h1>Thử bàn cờ <small>Giữ sân phơi · 5 cún vs 5 quái</small></h1><span class="ab-test">P0B · A/B</span></header>
+  <section class="ab-scene" aria-label="Chiến trường mẫu">
+    <div id="board" role="group" aria-label="Bàn cờ xếp đội"></div>
+  </section>
+  <section class="ab-controls" aria-label="Thử điều khiển">
+    <div class="ab-line ab-hold" aria-label="Thời gian giữ cọc">
+      <span aria-label="Đồng minh giữ cọc">◆ <output id="ours">8/20</output>s</span>
+      <span aria-label="Quái giữ cọc">▲ <output id="theirs">4/20</output>s</span>
+      <output id="timer" aria-label="Thời gian trận">0,0s</output>
+    </div>
+    <div id="squad" class="ab-line ab-squad" role="group" aria-label="Chọn cún"></div>
+    <div id="status" role="status" aria-live="polite">Chạm cún rồi chạm ô đích nửa dưới.</div>
+    <div class="ab-line ab-settings">
+      <button type="button" class="ab-btn" data-layout="5" aria-pressed="true">5×6</button>
+      <button type="button" class="ab-btn" data-layout="6" aria-pressed="false">6×7</button>
+      <button type="button" class="ab-btn" id="reset">Đặt lại</button>
+      <button type="button" class="ab-btn ab-gold" id="start">Bắt đầu</button>
+    </div>
+    <div class="ab-line ab-play">
+      <button type="button" class="ab-btn" data-speed="1" aria-pressed="true" disabled>×1</button>
+      <button type="button" class="ab-btn" data-speed="2" aria-pressed="false" disabled>×2</button>
+      <button type="button" class="ab-btn" data-speed="4" aria-pressed="false" disabled>×4</button>
+      <button type="button" class="ab-btn" id="pause" disabled>Tạm dừng</button>
+    </div>
+  </section>
+  <details class="ab-info">
+    <summary>Cách thử và ghi kết quả</summary>
+    <p id="dimensions"></p>
+    <ol>
+      <li>Không phóng to, cầm một tay. Tìm cún được chọn, cún ít máu và cọc do quái giữ (▲).</li>
+      <li>Chọn Vàng, chuyển sang ô trống. Chọn Vàng lại, chạm Mực để đổi chỗ. Bấm Bắt đầu một lần và chờ tới Kết quả mẫu.</li>
+      <li>Đặt lại, chạy lại để thử ×2, Tạm dừng, Tiếp tục, ×4. Đổi lưới và lặp lại cùng thao tác.</li>
+    </ol>
+    <p>Ở mỗi lưới, ghi thời gian xếp đội, số lần chạm nhầm, chỗ phải đổi tay, cọc hoặc cún khó nhìn. Nếu có người thứ hai, thử thứ tự lưới ngược lại.</p>
+    <p>Hai lưới dùng cùng cảnh, cún, quái và diễn biến HUD mẫu. Đổi chỗ để thử thao tác, không thay đổi kết quả mẫu. Không chạy AI, tốn cơm hay ghi tiến độ.</p>
+  </details>
+  <noscript>Bật JavaScript để mở bản so sánh. Tiến độ trong sân không bị thay đổi.</noscript>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+#nativeAudit {box-sizing:border-box;width:min(760px,96vw);max-height:88vh;padding:0;border:1px solid #8b9f91;border-radius:12px;color:#193829;background:#fcfdf9;font:14px/1.5 var(--ui,sans-serif);overflow:auto}
+#nativeAudit::backdrop{background:#10251dcc}
+#nativeAudit header{position:sticky;top:0;background:#203c30;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;z-index:2}
+#nativeAudit h2,#nativeAudit h3{margin:0}#nativeAudit header small{color:#c1debe;letter-spacing:.09em;font-size:10px}
+#nativeAudit header button{color:white;border:1px solid #a5beb1}#nativeAudit header button:hover{background:#41644c}
+.audit-content{padding:6px 18px 18px}.audit-content nav{display:flex;flex-wrap:wrap;gap:8px 16px}.audit-content section{border-top:1px solid #c7d6ca;margin-top:16px;padding-top:14px;scroll-margin-top:85px}
+.audit-content a{color:#245d43;text-decoration:underline}.audit-content details{border:1px solid #c6d4ca;padding:10px;margin:8px 0;border-radius:7px}.audit-content summary,.audit-content button{cursor:pointer}.audit-content button,.audit-content select{font:inherit}
+.audit-content table{width:100%;border-collapse:collapse}.audit-content th,.audit-content td{padding:6px;text-align:left;border-bottom:1px solid #d9e0da}
+.audit-content caption{text-align:left;color:#53645a;font-size:12px;margin:8px 0}.audit-content li{margin:4px 0}.audit-content img{image-rendering:pixelated;object-fit:contain}
+#auditDogHeading{display:flex;align-items:center;gap:10px;margin-top:6px}.audit-badge{color:#774b15}.audit-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.audit-pair label{min-width:0}.audit-pair img,.audit-pair input{display:block;max-width:100%}.audit-pair img[hidden]{display:none}
+@media(max-width:450px){.audit-content{padding:4px 10px 12px}#nativeAudit{width:98vw}.audit-content table{font-size:12px}.audit-content th,.audit-content td{padding:4px}}
+.audit-baseline,.audit-open {overflow-wrap:anywhere}
+.audit-baseline{border-left:3px solid #8b9f91;padding:8px 12px;background:#f0f4ed;border-radius:5px}
+.audit-chip{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700;border:1px solid}
+.audit-chip.integrated{color:#245641;background:#e4f0e7;border-color:#9ab5a2}
+.audit-chip.candidate{color:#78511c;background:#faf0d8;border-color:#d8bb78}
+.audit-open{color:#67471f;background:#fbf3e5;border-radius:5px;padding:8px}

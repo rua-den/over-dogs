@@ -1,0 +1,39 @@
+{
+  "referenceCommit": "96e602712fa921050628a1995422856ca11f1c15",
+  "referenceFiles": {
+    "idle": [
+      "prototypes/p0a5-04/art/battle-idle-v1/vang-battle.png",
+      "60ad067222fd527abb522c2d67f03cead0e6239c2dd93cc1542c6a34daed203d"
+    ],
+    "starter": [
+      "prototypes/p0a5-04/battle/assets/dog-vang.png",
+      "0a006c4c249ddbc5bc601ebd5baa9e2f7afa8ca75ef6c1b3c5919093cb72ed52"
+    ]
+  },
+  "outputs": {
+    "down": {
+      "fullSizeOriginalSha256": "b0e46b80c285d22b08421839ebf6b738d106c5786602e326b106d37ea13e0e6b",
+      "sourceBoardFile": "down.png",
+      "retainedMaster": "down.webp",
+      "retainedMasterSha256": "b234feda3d6486075c7936c9d7f0a0a1bc076718e20c89893651a8a967df03d2"
+    },
+    "left": {
+      "fullSizeOriginalSha256": "8fe0538069e7fd3b62b67ac49d2c89ebc7da6a96b83deab3d240da80fa222d35",
+      "sourceBoardFile": "left.png",
+      "retainedMaster": "left.webp",
+      "retainedMasterSha256": "2e1739a395c280ff76f9d63014408f496a4551def408d6c2c08acdf9c57e6f93"
+    },
+    "right": {
+      "fullSizeOriginalSha256": "316cb242f2b89ffccbc57bbc6de573f2732d5efde070b18d24fcb25de1457afe",
+      "sourceBoardFile": "right.png",
+      "retainedMaster": "right.webp",
+      "retainedMasterSha256": "7b60a4bfffcc7e59283d6c6560dc34365e4f8cb6774f3636c41a0859586cf6af"
+    },
+    "up": {
+      "fullSizeOriginalSha256": "25757eb38f5b2936ae841abefcdc8580b5f3e5d7af2cd7346dca741f6f52a400",
+      "sourceBoardFile": "up-v2.png",
+      "retainedMaster": "up.webp",
+      "retainedMasterSha256": "b323837dc2a642f30b1767c603d52e1ac1b6219331ab42b9f63a4351c81c5424"
+    }
+  }
+}

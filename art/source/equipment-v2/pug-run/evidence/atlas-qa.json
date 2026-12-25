@@ -1,0 +1,215 @@
+{
+  "frames": 16,
+  "layerFits": 160,
+  "bodySHA256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+  "minimumChangedAt44": 2,
+  "viewport": "44px native crop; pixel delta >20 per channel",
+  "changedAt44": {
+    "down": [
+      {
+        "red-collar": 20,
+        "reed-collar": 20,
+        "tin-collar": 21,
+        "cloth-band": 20,
+        "blue-band": 23,
+        "guard-band": 20,
+        "soft-paws": 31,
+        "leather-paws": 30,
+        "runner-paws": 33,
+        "field-vest": 44
+      },
+      {
+        "red-collar": 21,
+        "reed-collar": 21,
+        "tin-collar": 22,
+        "cloth-band": 26,
+        "blue-band": 27,
+        "guard-band": 23,
+        "soft-paws": 24,
+        "leather-paws": 22,
+        "runner-paws": 30,
+        "field-vest": 34
+      },
+      {
+        "red-collar": 26,
+        "reed-collar": 25,
+        "tin-collar": 26,
+        "cloth-band": 26,
+        "blue-band": 26,
+        "guard-band": 25,
+        "soft-paws": 24,
+        "leather-paws": 23,
+        "runner-paws": 27,
+        "field-vest": 46
+      },
+      {
+        "red-collar": 22,
+        "reed-collar": 22,
+        "tin-collar": 23,
+        "cloth-band": 24,
+        "blue-band": 25,
+        "guard-band": 24,
+        "soft-paws": 24,
+        "leather-paws": 23,
+        "runner-paws": 26,
+        "field-vest": 37
+      }
+    ],
+    "left": [
+      {
+        "red-collar": 3,
+        "reed-collar": 3,
+        "tin-collar": 6,
+        "cloth-band": 15,
+        "blue-band": 19,
+        "guard-band": 20,
+        "soft-paws": 62,
+        "leather-paws": 59,
+        "runner-paws": 63,
+        "field-vest": 70
+      },
+      {
+        "red-collar": 3,
+        "reed-collar": 4,
+        "tin-collar": 8,
+        "cloth-band": 20,
+        "blue-band": 22,
+        "guard-band": 21,
+        "soft-paws": 64,
+        "leather-paws": 62,
+        "runner-paws": 67,
+        "field-vest": 75
+      },
+      {
+        "red-collar": 3,
+        "reed-collar": 4,
+        "tin-collar": 8,
+        "cloth-band": 17,
+        "blue-band": 19,
+        "guard-band": 20,
+        "soft-paws": 42,
+        "leather-paws": 41,
+        "runner-paws": 44,
+        "field-vest": 67
+      },
+      {
+        "red-collar": 5,
+        "reed-collar": 4,
+        "tin-collar": 7,
+        "cloth-band": 13,
+        "blue-band": 18,
+        "guard-band": 17,
+        "soft-paws": 42,
+        "leather-paws": 37,
+        "runner-paws": 42,
+        "field-vest": 69
+      }
+    ],
+    "right": [
+      {
+        "red-collar": 11,
+        "reed-collar": 9,
+        "tin-collar": 14,
+        "cloth-band": 16,
+        "blue-band": 18,
+        "guard-band": 17,
+        "soft-paws": 56,
+        "leather-paws": 54,
+        "runner-paws": 58,
+        "field-vest": 66
+      },
+      {
+        "red-collar": 11,
+        "reed-collar": 7,
+        "tin-collar": 15,
+        "cloth-band": 17,
+        "blue-band": 17,
+        "guard-band": 19,
+        "soft-paws": 60,
+        "leather-paws": 55,
+        "runner-paws": 61,
+        "field-vest": 74
+      },
+      {
+        "red-collar": 9,
+        "reed-collar": 9,
+        "tin-collar": 12,
+        "cloth-band": 12,
+        "blue-band": 15,
+        "guard-band": 18,
+        "soft-paws": 37,
+        "leather-paws": 33,
+        "runner-paws": 37,
+        "field-vest": 69
+      },
+      {
+        "red-collar": 8,
+        "reed-collar": 9,
+        "tin-collar": 9,
+        "cloth-band": 18,
+        "blue-band": 16,
+        "guard-band": 20,
+        "soft-paws": 44,
+        "leather-paws": 44,
+        "runner-paws": 48,
+        "field-vest": 66
+      }
+    ],
+    "up": [
+      {
+        "red-collar": 22,
+        "reed-collar": 22,
+        "tin-collar": 23,
+        "cloth-band": 3,
+        "blue-band": 3,
+        "guard-band": 2,
+        "soft-paws": 21,
+        "leather-paws": 20,
+        "runner-paws": 21,
+        "field-vest": 23
+      },
+      {
+        "red-collar": 23,
+        "reed-collar": 23,
+        "tin-collar": 23,
+        "cloth-band": 6,
+        "blue-band": 8,
+        "guard-band": 6,
+        "soft-paws": 21,
+        "leather-paws": 17,
+        "runner-paws": 21,
+        "field-vest": 29
+      },
+      {
+        "red-collar": 25,
+        "reed-collar": 25,
+        "tin-collar": 25,
+        "cloth-band": 3,
+        "blue-band": 3,
+        "guard-band": 3,
+        "soft-paws": 23,
+        "leather-paws": 23,
+        "runner-paws": 23,
+        "field-vest": 25
+      },
+      {
+        "red-collar": 24,
+        "reed-collar": 24,
+        "tin-collar": 24,
+        "cloth-band": 9,
+        "blue-band": 9,
+        "guard-band": 8,
+        "soft-paws": 22,
+        "leather-paws": 21,
+        "runner-paws": 22,
+        "field-vest": 30
+      }
+    ]
+  },
+  "cadenceMs": [
+    95,
+    95,
+    105,
+    105
+  ]
+}

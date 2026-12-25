@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "id": "cardigan",
+  "action": "run",
+  "loop": true,
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "asset": {
+    "file": "cardigan.png",
+    "sha256": "23a4647545af1cce8d584f43c56058de24f8bedf624c178fdeb12a464a344cd0"
+  },
+  "cellPx": 128,
+  "framesPerDirection": 4,
+  "frames": [
+    {
+      "direction": "down",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 90,
+      "event": null,
+      "pose": "extended-air"
+    },
+    {
+      "direction": "down",
+      "index": 1,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 95,
+      "event": "foot-contact",
+      "pose": "forepaw-contact"
+    },
+    {
+      "direction": "down",
+      "index": 2,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 80,
+      "event": null,
+      "pose": "tucked-air"
+    },
+    {
+      "direction": "down",
+      "index": 3,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 95,
+      "event": "foot-contact",
+      "pose": "hindpaw-push"
+    },
+    {
+      "direction": "left",
+      "index": 0,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 90,
+      "event": null,
+      "pose": "extended-air"
+    },
+    {
+      "direction": "left",
+      "index": 1,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 95,
+      "event": "foot-contact",
+      "pose": "forepaw-contact"
+    },
+    {
+      "direction": "left",
+      "index": 2,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 80,
+      "event": null,
+      "pose": "tucked-air"
+    },
+    {
+      "direction": "left",
+      "index": 3,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 95,
+      "event": "foot-contact",
+      "pose": "hindpaw-push"
+    },
+    {
+      "direction": "right",
+      "index": 0,
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 90,
+      "event": null,
+      "pose": "extended-air"
+    },
+    {
+      "direction": "right",
+      "index": 1,
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 95,
+      "event": "foot-contact",
+      "pose": "forepaw-contact"
+    },
+    {
+      "direction": "right",
+      "index": 2,
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 80,
+      "event": null,
+      "pose": "tucked-air"
+    },
+    {
+      "direction": "right",
+      "index": 3,
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 95,
+      "event": "foot-contact",
+      "pose": "hindpaw-push"
+    },
+    {
+      "direction": "up",
+      "index": 0,
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 90,
+      "event": null,
+      "pose": "extended-air"
+    },
+    {
+      "direction": "up",
+      "index": 1,
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 95,
+      "event": "foot-contact",
+      "pose": "forepaw-contact"
+    },
+    {
+      "direction": "up",
+      "index": 2,
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 80,
+      "event": null,
+      "pose": "tucked-air"
+    },
+    {
+      "direction": "up",
+      "index": 3,
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 95,
+      "event": "foot-contact",
+      "pose": "hindpaw-push"
+    }
+  ]
+}

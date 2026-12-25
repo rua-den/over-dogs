@@ -1,0 +1,541 @@
+{
+  "sourceSHA256": "94b96989c775cc6f0e57f2f60e0dcaa786740b5c0060ea80abee1bc98939b43b",
+  "testBody": "pug",
+  "differentPuppySHA256": "60ad067222fd527abb522c2d67f03cead0e6239c2dd93cc1542c6a34daed203d",
+  "layersChecked": 80,
+  "fullOutfitsChecked": 8,
+  "nativeCell": 128,
+  "viewCell": 44,
+  "minChanged44": 11,
+  "perFrame": {
+    "down:0": {
+      "red-collar": {
+        "changedNative": 254,
+        "changed44": 26,
+        "headProtectedPixels": 11040,
+        "tailProtectedPixels": 0
+      },
+      "reed-collar": {
+        "changedNative": 243,
+        "changed44": 25,
+        "headProtectedPixels": 11040,
+        "tailProtectedPixels": 0
+      },
+      "tin-collar": {
+        "changedNative": 248,
+        "changed44": 26,
+        "headProtectedPixels": 11040,
+        "tailProtectedPixels": 0
+      },
+      "cloth-band": {
+        "changedNative": 391,
+        "changed44": 44,
+        "headProtectedPixels": 11040,
+        "tailProtectedPixels": 0
+      },
+      "blue-band": {
+        "changedNative": 398,
+        "changed44": 44,
+        "headProtectedPixels": 11040,
+        "tailProtectedPixels": 0
+      },
+      "guard-band": {
+        "changedNative": 386,
+        "changed44": 44,
+        "headProtectedPixels": 11040,
+        "tailProtectedPixels": 0
+      },
+      "soft-paws": {
+        "changedNative": 325,
+        "changed44": 44,
+        "headProtectedPixels": 11040,
+        "tailProtectedPixels": 0
+      },
+      "leather-paws": {
+        "changedNative": 313,
+        "changed44": 41,
+        "headProtectedPixels": 11040,
+        "tailProtectedPixels": 0
+      },
+      "runner-paws": {
+        "changedNative": 337,
+        "changed44": 45,
+        "headProtectedPixels": 11040,
+        "tailProtectedPixels": 0
+      },
+      "field-vest": {
+        "changedNative": 553,
+        "changed44": 62,
+        "headProtectedPixels": 11040,
+        "tailProtectedPixels": 0
+      },
+      "kit": {
+        "changedNative": 982,
+        "changed44": 116
+      }
+    },
+    "down:1": {
+      "red-collar": {
+        "changedNative": 260,
+        "changed44": 28,
+        "headProtectedPixels": 11050,
+        "tailProtectedPixels": 0
+      },
+      "reed-collar": {
+        "changedNative": 246,
+        "changed44": 27,
+        "headProtectedPixels": 11050,
+        "tailProtectedPixels": 0
+      },
+      "tin-collar": {
+        "changedNative": 253,
+        "changed44": 28,
+        "headProtectedPixels": 11050,
+        "tailProtectedPixels": 0
+      },
+      "cloth-band": {
+        "changedNative": 392,
+        "changed44": 43,
+        "headProtectedPixels": 11050,
+        "tailProtectedPixels": 0
+      },
+      "blue-band": {
+        "changedNative": 398,
+        "changed44": 44,
+        "headProtectedPixels": 11050,
+        "tailProtectedPixels": 0
+      },
+      "guard-band": {
+        "changedNative": 388,
+        "changed44": 44,
+        "headProtectedPixels": 11050,
+        "tailProtectedPixels": 0
+      },
+      "soft-paws": {
+        "changedNative": 325,
+        "changed44": 44,
+        "headProtectedPixels": 11050,
+        "tailProtectedPixels": 0
+      },
+      "leather-paws": {
+        "changedNative": 304,
+        "changed44": 42,
+        "headProtectedPixels": 11050,
+        "tailProtectedPixels": 0
+      },
+      "runner-paws": {
+        "changedNative": 334,
+        "changed44": 45,
+        "headProtectedPixels": 11050,
+        "tailProtectedPixels": 0
+      },
+      "field-vest": {
+        "changedNative": 550,
+        "changed44": 63,
+        "headProtectedPixels": 11050,
+        "tailProtectedPixels": 0
+      },
+      "kit": {
+        "changedNative": 974,
+        "changed44": 115
+      }
+    },
+    "left:0": {
+      "red-collar": {
+        "changedNative": 98,
+        "changed44": 14,
+        "headProtectedPixels": 10180,
+        "tailProtectedPixels": 411
+      },
+      "reed-collar": {
+        "changedNative": 91,
+        "changed44": 11,
+        "headProtectedPixels": 10180,
+        "tailProtectedPixels": 411
+      },
+      "tin-collar": {
+        "changedNative": 132,
+        "changed44": 15,
+        "headProtectedPixels": 10180,
+        "tailProtectedPixels": 411
+      },
+      "cloth-band": {
+        "changedNative": 123,
+        "changed44": 12,
+        "headProtectedPixels": 10180,
+        "tailProtectedPixels": 411
+      },
+      "blue-band": {
+        "changedNative": 127,
+        "changed44": 14,
+        "headProtectedPixels": 10180,
+        "tailProtectedPixels": 411
+      },
+      "guard-band": {
+        "changedNative": 130,
+        "changed44": 12,
+        "headProtectedPixels": 10180,
+        "tailProtectedPixels": 411
+      },
+      "soft-paws": {
+        "changedNative": 358,
+        "changed44": 41,
+        "headProtectedPixels": 10180,
+        "tailProtectedPixels": 411
+      },
+      "leather-paws": {
+        "changedNative": 375,
+        "changed44": 44,
+        "headProtectedPixels": 10180,
+        "tailProtectedPixels": 411
+      },
+      "runner-paws": {
+        "changedNative": 377,
+        "changed44": 43,
+        "headProtectedPixels": 10180,
+        "tailProtectedPixels": 411
+      },
+      "field-vest": {
+        "changedNative": 513,
+        "changed44": 56,
+        "headProtectedPixels": 10180,
+        "tailProtectedPixels": 411
+      },
+      "kit": {
+        "changedNative": 1076,
+        "changed44": 124
+      }
+    },
+    "left:1": {
+      "red-collar": {
+        "changedNative": 113,
+        "changed44": 14,
+        "headProtectedPixels": 10187,
+        "tailProtectedPixels": 406
+      },
+      "reed-collar": {
+        "changedNative": 102,
+        "changed44": 14,
+        "headProtectedPixels": 10187,
+        "tailProtectedPixels": 406
+      },
+      "tin-collar": {
+        "changedNative": 151,
+        "changed44": 18,
+        "headProtectedPixels": 10187,
+        "tailProtectedPixels": 406
+      },
+      "cloth-band": {
+        "changedNative": 132,
+        "changed44": 14,
+        "headProtectedPixels": 10187,
+        "tailProtectedPixels": 406
+      },
+      "blue-band": {
+        "changedNative": 135,
+        "changed44": 15,
+        "headProtectedPixels": 10187,
+        "tailProtectedPixels": 406
+      },
+      "guard-band": {
+        "changedNative": 142,
+        "changed44": 16,
+        "headProtectedPixels": 10187,
+        "tailProtectedPixels": 406
+      },
+      "soft-paws": {
+        "changedNative": 369,
+        "changed44": 41,
+        "headProtectedPixels": 10187,
+        "tailProtectedPixels": 406
+      },
+      "leather-paws": {
+        "changedNative": 388,
+        "changed44": 42,
+        "headProtectedPixels": 10187,
+        "tailProtectedPixels": 406
+      },
+      "runner-paws": {
+        "changedNative": 381,
+        "changed44": 43,
+        "headProtectedPixels": 10187,
+        "tailProtectedPixels": 406
+      },
+      "field-vest": {
+        "changedNative": 522,
+        "changed44": 58,
+        "headProtectedPixels": 10187,
+        "tailProtectedPixels": 406
+      },
+      "kit": {
+        "changedNative": 1104,
+        "changed44": 125
+      }
+    },
+    "right:0": {
+      "red-collar": {
+        "changedNative": 100,
+        "changed44": 13,
+        "headProtectedPixels": 10147,
+        "tailProtectedPixels": 397
+      },
+      "reed-collar": {
+        "changedNative": 93,
+        "changed44": 12,
+        "headProtectedPixels": 10147,
+        "tailProtectedPixels": 397
+      },
+      "tin-collar": {
+        "changedNative": 134,
+        "changed44": 18,
+        "headProtectedPixels": 10147,
+        "tailProtectedPixels": 397
+      },
+      "cloth-band": {
+        "changedNative": 132,
+        "changed44": 14,
+        "headProtectedPixels": 10147,
+        "tailProtectedPixels": 397
+      },
+      "blue-band": {
+        "changedNative": 141,
+        "changed44": 16,
+        "headProtectedPixels": 10147,
+        "tailProtectedPixels": 397
+      },
+      "guard-band": {
+        "changedNative": 145,
+        "changed44": 19,
+        "headProtectedPixels": 10147,
+        "tailProtectedPixels": 397
+      },
+      "soft-paws": {
+        "changedNative": 357,
+        "changed44": 48,
+        "headProtectedPixels": 10147,
+        "tailProtectedPixels": 397
+      },
+      "leather-paws": {
+        "changedNative": 377,
+        "changed44": 51,
+        "headProtectedPixels": 10147,
+        "tailProtectedPixels": 397
+      },
+      "runner-paws": {
+        "changedNative": 374,
+        "changed44": 50,
+        "headProtectedPixels": 10147,
+        "tailProtectedPixels": 397
+      },
+      "field-vest": {
+        "changedNative": 538,
+        "changed44": 61,
+        "headProtectedPixels": 10147,
+        "tailProtectedPixels": 397
+      },
+      "kit": {
+        "changedNative": 1116,
+        "changed44": 135
+      }
+    },
+    "right:1": {
+      "red-collar": {
+        "changedNative": 103,
+        "changed44": 12,
+        "headProtectedPixels": 10254,
+        "tailProtectedPixels": 405
+      },
+      "reed-collar": {
+        "changedNative": 92,
+        "changed44": 11,
+        "headProtectedPixels": 10254,
+        "tailProtectedPixels": 405
+      },
+      "tin-collar": {
+        "changedNative": 138,
+        "changed44": 15,
+        "headProtectedPixels": 10254,
+        "tailProtectedPixels": 405
+      },
+      "cloth-band": {
+        "changedNative": 127,
+        "changed44": 15,
+        "headProtectedPixels": 10254,
+        "tailProtectedPixels": 405
+      },
+      "blue-band": {
+        "changedNative": 133,
+        "changed44": 17,
+        "headProtectedPixels": 10254,
+        "tailProtectedPixels": 405
+      },
+      "guard-band": {
+        "changedNative": 140,
+        "changed44": 19,
+        "headProtectedPixels": 10254,
+        "tailProtectedPixels": 405
+      },
+      "soft-paws": {
+        "changedNative": 349,
+        "changed44": 42,
+        "headProtectedPixels": 10254,
+        "tailProtectedPixels": 405
+      },
+      "leather-paws": {
+        "changedNative": 370,
+        "changed44": 45,
+        "headProtectedPixels": 10254,
+        "tailProtectedPixels": 405
+      },
+      "runner-paws": {
+        "changedNative": 365,
+        "changed44": 46,
+        "headProtectedPixels": 10254,
+        "tailProtectedPixels": 405
+      },
+      "field-vest": {
+        "changedNative": 522,
+        "changed44": 60,
+        "headProtectedPixels": 10254,
+        "tailProtectedPixels": 405
+      },
+      "kit": {
+        "changedNative": 1091,
+        "changed44": 129
+      }
+    },
+    "up:0": {
+      "red-collar": {
+        "changedNative": 195,
+        "changed44": 26,
+        "headProtectedPixels": 7761,
+        "tailProtectedPixels": 395
+      },
+      "reed-collar": {
+        "changedNative": 194,
+        "changed44": 26,
+        "headProtectedPixels": 7761,
+        "tailProtectedPixels": 395
+      },
+      "tin-collar": {
+        "changedNative": 194,
+        "changed44": 26,
+        "headProtectedPixels": 7761,
+        "tailProtectedPixels": 395
+      },
+      "cloth-band": {
+        "changedNative": 183,
+        "changed44": 22,
+        "headProtectedPixels": 7761,
+        "tailProtectedPixels": 395
+      },
+      "blue-band": {
+        "changedNative": 190,
+        "changed44": 23,
+        "headProtectedPixels": 7761,
+        "tailProtectedPixels": 395
+      },
+      "guard-band": {
+        "changedNative": 181,
+        "changed44": 22,
+        "headProtectedPixels": 7761,
+        "tailProtectedPixels": 395
+      },
+      "soft-paws": {
+        "changedNative": 266,
+        "changed44": 31,
+        "headProtectedPixels": 7761,
+        "tailProtectedPixels": 395
+      },
+      "leather-paws": {
+        "changedNative": 262,
+        "changed44": 31,
+        "headProtectedPixels": 7761,
+        "tailProtectedPixels": 395
+      },
+      "runner-paws": {
+        "changedNative": 271,
+        "changed44": 31,
+        "headProtectedPixels": 7761,
+        "tailProtectedPixels": 395
+      },
+      "field-vest": {
+        "changedNative": 977,
+        "changed44": 119,
+        "headProtectedPixels": 7761,
+        "tailProtectedPixels": 395
+      },
+      "kit": {
+        "changedNative": 1555,
+        "changed44": 191
+      }
+    },
+    "up:1": {
+      "red-collar": {
+        "changedNative": 198,
+        "changed44": 26,
+        "headProtectedPixels": 7776,
+        "tailProtectedPixels": 437
+      },
+      "reed-collar": {
+        "changedNative": 198,
+        "changed44": 26,
+        "headProtectedPixels": 7776,
+        "tailProtectedPixels": 437
+      },
+      "tin-collar": {
+        "changedNative": 199,
+        "changed44": 26,
+        "headProtectedPixels": 7776,
+        "tailProtectedPixels": 437
+      },
+      "cloth-band": {
+        "changedNative": 180,
+        "changed44": 22,
+        "headProtectedPixels": 7776,
+        "tailProtectedPixels": 437
+      },
+      "blue-band": {
+        "changedNative": 186,
+        "changed44": 22,
+        "headProtectedPixels": 7776,
+        "tailProtectedPixels": 437
+      },
+      "guard-band": {
+        "changedNative": 180,
+        "changed44": 20,
+        "headProtectedPixels": 7776,
+        "tailProtectedPixels": 437
+      },
+      "soft-paws": {
+        "changedNative": 262,
+        "changed44": 32,
+        "headProtectedPixels": 7776,
+        "tailProtectedPixels": 437
+      },
+      "leather-paws": {
+        "changedNative": 257,
+        "changed44": 32,
+        "headProtectedPixels": 7776,
+        "tailProtectedPixels": 437
+      },
+      "runner-paws": {
+        "changedNative": 270,
+        "changed44": 32,
+        "headProtectedPixels": 7776,
+        "tailProtectedPixels": 437
+      },
+      "field-vest": {
+        "changedNative": 943,
+        "changed44": 116,
+        "headProtectedPixels": 7776,
+        "tailProtectedPixels": 437
+      },
+      "kit": {
+        "changedNative": 1525,
+        "changed44": 189
+      }
+    }
+  },
+  "phaseNote": "Pug's 160ms blink can have the exact same clothing placement; the original facial pixels differ. Rear tail and heel fits differ when the pose moves."
+}

@@ -1,0 +1,71 @@
+{
+  "engine": "158.0.8127.0",
+  "platform": "headless Linux Chromium",
+  "viewport": [
+    390,
+    844
+  ],
+  "served_repo_root_gallery": true,
+  "served_independent_prototype_root": true,
+  "five_atlas_sizes": [
+    [
+      "idle",
+      512,
+      1024
+    ],
+    [
+      "walk",
+      1024,
+      1024
+    ],
+    [
+      "run",
+      1024,
+      1024
+    ],
+    [
+      "bite",
+      1024,
+      1024
+    ],
+    [
+      "mark",
+      1024,
+      1024
+    ]
+  ],
+  "all_frames_seen_in_browser_gallery": [
+    2,
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4
+  ],
+  "single_step_events_checked": 100,
+  "actual_demo_headings": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "milo_idle_atlas": true,
+  "na_unchanged_atlas": true,
+  "page_errors": [],
+  "http_failures": [],
+  "physical_phone_performance": "NOT RUN"
+}

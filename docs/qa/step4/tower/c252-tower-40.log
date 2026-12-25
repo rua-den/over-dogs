@@ -1,0 +1,38 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+TOWER 1 rush won tick=40 firstcoins=5 on_home_save=40
+TOWER 2 rush won tick=38 firstcoins=6 on_home_save=40
+TOWER 3 rush won tick=40 firstcoins=7 on_home_save=40
+TOWER 4 rush won tick=38 firstcoins=8 on_home_save=40
+TOWER 5 rush won tick=43 firstcoins=9 on_home_save=40
+TOWER 6 stakes won tick=96 firstcoins=10 on_home_save=40
+TOWER 7 stakes won tick=96 firstcoins=11 on_home_save=40
+TOWER 8 stakes won tick=96 firstcoins=12 on_home_save=40
+TOWER 9 stakes won tick=96 firstcoins=13 on_home_save=40
+TOWER 10 stakes won tick=96 firstcoins=14 on_home_save=40
+TOWER 11 armor won tick=43 firstcoins=15 on_home_save=40
+TOWER 12 armor won tick=43 firstcoins=16 on_home_save=40
+TOWER 13 armor won tick=50 firstcoins=17 on_home_save=40
+TOWER 14 armor won tick=43 firstcoins=18 on_home_save=40
+TOWER 15 armor won tick=52 firstcoins=19 on_home_save=40
+TOWER 16 hunt won tick=45 firstcoins=20 on_home_save=40
+TOWER 17 hunt won tick=41 firstcoins=21 on_home_save=40
+TOWER 18 hunt won tick=45 firstcoins=22 on_home_save=40
+TOWER 19 hunt won tick=41 firstcoins=23 on_home_save=40
+TOWER 20 hunt won tick=45 firstcoins=24 on_home_save=40
+TOWER 21 dusk won tick=50 firstcoins=25 on_home_save=40
+TOWER 22 dusk won tick=60 firstcoins=26 on_home_save=40
+TOWER 23 dusk won tick=50 firstcoins=27 on_home_save=40
+TOWER 24 dusk won tick=60 firstcoins=28 on_home_save=40
+TOWER 25 dusk won tick=66 firstcoins=29 on_home_save=40
+TOWER 26 sweep won tick=63 firstcoins=30 on_home_save=40
+TOWER 27 sweep won tick=66 firstcoins=31 on_home_save=40
+TOWER 28 sweep won tick=67 firstcoins=32 on_home_save=40
+TOWER 29 sweep won tick=66 firstcoins=33 on_home_save=40
+TOWER 30 sweep won tick=85 firstcoins=34 on_home_save=40
+TOWER_RUN real baseline=40.0 floors won=30/30 first unbeaten=[] checks=551 fails=0
+PASS TOWER_NATIVE
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
