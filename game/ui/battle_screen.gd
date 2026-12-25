@@ -640,7 +640,11 @@ func _show_result() -> void:
 	result_panel = ResultPanel.new()
 	result_panel.build(sim, stage_name, _start_squad, _start_cells, result_route)
 	if _practice:
-		result_panel.reason_label.text = OdLocale.text("Tập xong! Đội hình và tiến độ của bạn không thay đổi.")
+		var note := OdLocale.text("Tập xong! Đội hình và tiến độ của bạn không thay đổi.")
+		if sim.outcome == "lost":
+			result_panel.reason_label.text += "\n" + note
+		else:
+			result_panel.reason_label.text = note
 	if coach_step >= 0 and sim.outcome == "won":
 		coach_step = -1
 	result_panel.replay_pressed.connect(start)

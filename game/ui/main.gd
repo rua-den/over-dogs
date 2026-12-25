@@ -80,6 +80,9 @@ var _toast_tween: Tween
 var _toast_left: float = 0.0
 ## Thưởng chờ hiện sau khi rời trận.
 var _pending: Array[Dictionary] = []
+## Display-only receipts deferred from a completed campaign battle. Keep these
+## across new fights/modes until the player views them; never grant them again.
+var _yard_receipts: Array[Dictionary] = []
 var _tower_pending: Dictionary = {}
 var _weekly_result: Dictionary = {}
 var _weekly_ids: Array[String] = []
@@ -140,6 +143,10 @@ func _ready() -> void:
 
 
 func _load() -> void:
+	# Session receipts describe the current in-memory run only. The saved wallet,
+	# inventory and unread story flags remain authoritative after a reload.
+	_pending.clear()
+	_yard_receipts.clear()
 	state = store.load_state()
 	player = Player.new(state.player, today)
 	player.acted.connect(func(kind: String, detail: Dictionary) -> void: play_log.event(kind, detail))
@@ -428,13 +435,13 @@ func open_lesson_setup() -> void:
 func open_stage(n: int) -> void:
 	if n < 1 or n > max_open_stage():
 		return
-	_pending.clear()
+	_shelve_campaign_receipts()
 	_tower_pending.clear()
 	_show_battle(Progression.stage_for_battle(n), player.squad_for_stage(n), Progression.foe_pm(n))
 	if n == 1 and player.state.claimed == 0:
 		battle.enable_first_fight_coach()
 	battle.left.connect(_leave_battle.bind(n))
-	battle.result_home.connect(go.bind("home"))
+	battle.result_home.connect(_campaign_result_home)
 	battle.choose_team.connect(func() -> void:
 		if _pending.is_empty():
 			go("team", {"stage": n})
@@ -481,7 +488,7 @@ func open_tower(floor_n: int) -> void:
 	var source_stage := Challenges.tower_stage(player.state.claimed, player.state.tower_cleared, floor_n)
 	if source_stage.is_empty():
 		return
-	_pending.clear()
+	_shelve_campaign_receipts()
 	_tower_pending.clear()
 	_show_battle(source_stage, player.tower_squad(), int(source_stage.foe_pm))
 	battle.result_route = "tower"
@@ -536,7 +543,7 @@ func open_weekly(week: int, ids: Array[String]) -> void:
 	var squad := Challenges.weekly_squad(ids)
 	if source_stage.is_empty() or squad.is_empty():
 		return
-	_pending.clear()
+	_shelve_campaign_receipts()
 	_tower_pending.clear()
 	_weekly_result = {}
 	_weekly_ids.assign(ids)
@@ -654,6 +661,7 @@ func new_player() -> void:
 		show_toast("Chưa cất được bản lưu cũ, chưa đổi người chơi.")
 		return
 	_pending.clear()
+	_yard_receipts.clear()
 	_tower_pending.clear()
 	_weekly_result.clear()
 	_weekly_ids.clear()
@@ -671,15 +679,26 @@ func _leave_battle(n: int) -> void:
 	show_pending_rewards()
 
 
+func _shelve_campaign_receipts() -> void:
+	_yard_receipts.append_array(_pending)
+	_pending.clear()
+
+
+func _campaign_result_home() -> void:
+	_shelve_campaign_receipts()
+	go("home")
+
+
 func has_pending_rewards() -> bool:
-	return not _pending.is_empty()
+	return not _yard_receipts.is_empty() or not _pending.is_empty()
 
 
 func show_pending_rewards() -> void:
-	if _pending.is_empty():
+	if not has_pending_rewards():
 		return
-	var results := _pending.duplicate()
-	_pending.clear()
+	_shelve_campaign_receipts()
+	var results := _yard_receipts.duplicate()
+	_yard_receipts.clear()
 	go("reward", {"results": results})
 
 

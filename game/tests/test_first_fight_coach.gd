@@ -120,9 +120,35 @@ func run() -> void:
 			ck(not panel.stats_scroll.visible and b.mode == Battle.Mode.RESULT, lang + " back collapses stats")
 			await click(panel.home_button.get_global_rect().get_center())
 			ck(app.screen_name == "home" and app.screen.reward_button != null and app.has_pending_rewards(), lang + " actual yard with reward rediscovery")
+			if lang == "vi":
+				# Ignore the receipt, select the next stage via the actual map,
+				# complete its actual fight, then open the original receipt.
+				var first_receipt: Dictionary = app._yard_receipts[0].duplicate(true)
+				await click(app.screen.map_button.get_global_rect().get_center())
+				ck(app.screen_name == "map" and app._yard_receipts == [first_receipt], "map preserves deferred first receipt")
+				await click(app.screen.stage_buttons[2].get_global_rect().get_center())
+				await click(app.screen.fight_button.get_global_rect().get_center())
+				ck(app.screen_name == "battle" and app._yard_receipts == [first_receipt], "launching next campaign fight does not discard first receipt")
+				var second: Battle = app.battle
+				second.finish_loading()
+				second.set_process(false)
+				await click(second.start_button.get_global_rect().get_center())
+				second.skip_intro()
+				second.set_speed(4)
+				for tick: int in 8000:
+					if second.mode == Battle.Mode.RESULT:
+						break
+					second._process(0.125)
+				await frames()
+				ck(second.mode == Battle.Mode.RESULT, "second actual campaign result")
+				credited = app.player.state.rice
+				await click(second.result_panel.home_button.get_global_rect().get_center())
+				ck(app.screen_name == "home" and app._yard_receipts[0] == first_receipt and app.screen.reward_button.is_visible_in_tree(), "deferred receipt survives next battle and Home")
+			var progress: int = app.player.state.claimed
+			var receipt_count: int = app._yard_receipts.size()
 			await click(app.screen.reward_button.get_global_rect().get_center())
-			ck(app.screen_name == "reward", lang + " actual view reward route")
-			ck(app.player.state.claimed == 1 and app.player.state.rice == credited and not app.has_pending_rewards(), lang + " viewing does not claim twice")
+			ck(app.screen_name == "reward" and app.screen.results.size() == receipt_count and app.screen.results[0].stage == 1, lang + " actual original reward route")
+			ck(app.player.state.claimed == progress and app.player.state.rice == credited and not app.has_pending_rewards(), lang + " viewing does not claim twice")
 		var saved: int = app.player.state.claimed
 		app.queue_free()
 		await frames()
