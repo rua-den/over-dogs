@@ -1,0 +1,123 @@
+Shared front-column reach 10
+[
+  {
+    "direction": "S",
+    "size": [
+      82,
+      109
+    ],
+    "gross_height": 109,
+    "gross_width": 82,
+    "feet": [
+      34.0,
+      108.0
+    ],
+    "body_column_height": 99,
+    "reach": 10
+  },
+  {
+    "direction": "E",
+    "size": [
+      108,
+      81
+    ],
+    "gross_height": 81,
+    "gross_width": 108,
+    "feet": [
+      44.0,
+      80.0
+    ],
+    "body_column_height": 41,
+    "reach": 10
+  },
+  {
+    "direction": "N",
+    "size": [
+      60,
+      109
+    ],
+    "gross_height": 109,
+    "gross_width": 60,
+    "feet": [
+      28.0,
+      108.0
+    ],
+    "body_column_height": 103,
+    "reach": 10
+  },
+  {
+    "direction": "W",
+    "size": [
+      107,
+      82
+    ],
+    "gross_height": 82,
+    "gross_width": 107,
+    "feet": [
+      40.0,
+      81.0
+    ],
+    "body_column_height": 82,
+    "reach": 10
+  },
+  {
+    "direction": "SE",
+    "size": [
+      83,
+      109
+    ],
+    "gross_height": 109,
+    "gross_width": 83,
+    "feet": [
+      39.5,
+      108.0
+    ],
+    "body_column_height": 107,
+    "reach": 10
+  },
+  {
+    "direction": "NE",
+    "size": [
+      79,
+      109
+    ],
+    "gross_height": 109,
+    "gross_width": 79,
+    "feet": [
+      17.0,
+      108.0
+    ],
+    "body_column_height": 60,
+    "reach": 10
+  },
+  {
+    "direction": "SW",
+    "size": [
+      82,
+      104
+    ],
+    "gross_height": 104,
+    "gross_width": 82,
+    "feet": [
+      32.5,
+      103.0
+    ],
+    "body_column_height": 104,
+    "reach": 10
+  },
+  {
+    "direction": "NW",
+    "size": [
+      73,
+      109
+    ],
+    "gross_height": 109,
+    "gross_width": 73,
+    "feet": [
+      43.0,
+      108.0
+    ],
+    "body_column_height": 109,
+    "reach": 10
+  }
+]
