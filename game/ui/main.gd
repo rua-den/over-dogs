@@ -418,6 +418,7 @@ func open_lesson_setup() -> void:
 		return
 	_show_battle(Progression.stage_for_battle(1), player.squad_for_stage(1), Progression.foe_pm(1))
 	battle.enable_first_fight_coach(true)
+	battle.result_route = "practice"
 	battle.team_button.hide()
 	battle.left.connect(go.bind("home"))
 	# Do not connect campaign speed, formation, quest, telemetry or reward handlers.
@@ -433,6 +434,7 @@ func open_stage(n: int) -> void:
 	if n == 1 and player.state.claimed == 0:
 		battle.enable_first_fight_coach()
 	battle.left.connect(_leave_battle.bind(n))
+	battle.result_home.connect(go.bind("home"))
 	battle.choose_team.connect(func() -> void:
 		if _pending.is_empty():
 			go("team", {"stage": n})
@@ -482,6 +484,7 @@ func open_tower(floor_n: int) -> void:
 	_pending.clear()
 	_tower_pending.clear()
 	_show_battle(source_stage, player.tower_squad(), int(source_stage.foe_pm))
+	battle.result_route = "tower"
 	battle.left.connect(_leave_tower.bind(floor_n))
 	battle.fight_started.connect(func() -> void: play_log.event("tower_start", {"floor": floor_n}))
 	battle.fight_finished.connect(_on_tower_finished.bind(floor_n))
@@ -538,6 +541,7 @@ func open_weekly(week: int, ids: Array[String]) -> void:
 	_weekly_result = {}
 	_weekly_ids.assign(ids)
 	_show_battle(source_stage, squad, int(source_stage.foe_pm))
+	battle.result_route = "weekly"
 	battle.left.connect(_leave_weekly)
 	battle.fight_started.connect(func() -> void: play_log.event("weekly_start", {"week": current}))
 	battle.fight_finished.connect(_on_weekly_finished.bind(current))
@@ -663,6 +667,16 @@ func new_player() -> void:
 func _leave_battle(n: int) -> void:
 	if _pending.is_empty():
 		go("map", {"stage": n}) if player.state.claimed > 0 else go("home")
+		return
+	show_pending_rewards()
+
+
+func has_pending_rewards() -> bool:
+	return not _pending.is_empty()
+
+
+func show_pending_rewards() -> void:
+	if _pending.is_empty():
 		return
 	var results := _pending.duplicate()
 	_pending.clear()
@@ -841,7 +855,7 @@ func main_button() -> Button:
 				return battle.pause_button
 			BattleScreen.Mode.RESULT:
 				var panel := battle.result_panel
-				return panel.list_button if battle.sim.outcome == "won" else panel.replay_button
+				return panel.stats_button if panel.stats_scroll.visible else panel.home_button
 		return null
 	return screen.primary_button if screen != null else null
 

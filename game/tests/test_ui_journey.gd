@@ -105,7 +105,8 @@ func _fight(n: int) -> void:
 		seconds += 0.25
 	_check(battle.result_panel != null and battle.sim.outcome == "won", "thắng màn %d" % n)
 	await _frames()
-	await _press(battle.result_panel.list_button, "Về")
+	await _press(battle.result_panel.stats_button, "Thống kê")
+	await _press(battle.result_panel.list_button, "Xem phần thưởng")
 
 
 func _rewards(n: int, new_dog: String) -> void:

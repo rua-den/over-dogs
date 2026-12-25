@@ -18,6 +18,7 @@ var goal_button: Button
 var chest_button: Button
 var photo_button: Button
 var lesson_button: Button
+var reward_button: Button
 var settings_button: Button
 var dogs_button: Button
 var bag_button: Button
@@ -169,6 +170,12 @@ func _item(kind: String, text: String, action: Callable) -> Button:
 
 
 func _build_bottom() -> void:
+	if app.has_pending_rewards() and not app.practice_lesson:
+		reward_button = button(OdLocale.text("Xem phần thưởng"), app.show_pending_rewards, 64, 52)
+		reward_button.accessibility_name = reward_button.text
+		reward_button.tooltip_text = reward_button.text
+		UiTheme.decorate(reward_button, "chest")
+		_bottom.add_child(reward_button)
 	var goal := player.next_goal()
 	var text: String = YardDisplay.goal(player, goal)
 	text = text.left(1).to_upper() + text.substr(1)

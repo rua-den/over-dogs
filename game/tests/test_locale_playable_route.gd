@@ -86,7 +86,7 @@ func _run() -> void:
 		check(b.result_panel.title_label.tr(b.result_panel.title_label.text) == "VICTORY"
 			and b.result_panel.title_label.get_total_character_count() == "VICTORY".length(), "English title actually shaped")
 		check(b.result_panel.replay_button.tr(b.result_panel.replay_button.text) == "Replay" and
-			b.result_panel.formation_button.accessibility_name == "Change formation" and b.result_panel.formation_button.text.is_empty()
+			b.result_panel.formation_button.accessibility_name == "Change formation" and not b.result_panel.formation_button.is_visible_in_tree()
 			and b.result_panel.list_button.accessibility_name == "View rewards" and b.result_panel.list_button.text == "View rewards", "native result CTA resolved English")
 		check(main.player.state.claimed == 1 and main.player.state.name == "Cún của tôi","progress/id/name preserved")
 		b.result_panel.list_button.pressed.emit()

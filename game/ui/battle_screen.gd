@@ -3,6 +3,7 @@ extends VBoxContainer
 ## cách xem, không đổi kết quả.
 
 signal left
+signal result_home
 signal choose_team
 signal formation_changed(formation: Array[int])
 signal speed_changed(speed: int)
@@ -42,6 +43,7 @@ var paused: bool = false
 var sim: DogBattle
 var sfx: Sfx
 var result_panel: ResultPanel
+var result_route := "campaign"
 
 var board: Board
 var back_button: Button
@@ -71,6 +73,7 @@ var _requested: bool = false
 var _frames_waited: int = 0
 var _seen_events: int = 0
 var _start_cells: Array[int] = []
+var _start_squad: Array[Dictionary] = []
 var _end_left: float = 0.0
 var _count_label: Label
 var _hold_box: VBoxContainer
@@ -461,6 +464,7 @@ func start() -> void:
 	_queue.clear()
 	_seen_events = 0
 	_start_cells = formation.duplicate()
+	_start_squad = squad.duplicate(true)
 	set_paused(false)
 	set_speed(speed)
 	_setup_bar.visible = false
@@ -634,23 +638,23 @@ func _update_status() -> void:
 func _show_result() -> void:
 	mode = Mode.RESULT
 	result_panel = ResultPanel.new()
-	result_panel.build(sim, stage_name, squad, _start_cells)
+	result_panel.build(sim, stage_name, _start_squad, _start_cells, result_route)
+	if _practice:
+		result_panel.reason_label.text = OdLocale.text("Tập xong! Đội hình và tiến độ của bạn không thay đổi.")
 	if coach_step >= 0 and sim.outcome == "won":
-		if _practice:
-			# No reward was earned in the replay.
-			result_panel.reason_label.text = OdLocale.text("Tập xong! Đội hình và tiến độ của bạn không thay đổi.")
-			result_panel.list_button.text = OdLocale.text("Về sân")
-			result_panel.list_button.accessibility_name = result_panel.list_button.text
-			result_panel.list_button.tooltip_text = result_panel.list_button.text
-			UiTheme.set_gold(result_panel.list_button, true)
-			UiTheme.set_gold(result_panel.replay_button, false)
-		else:
-			result_panel.show_first_win_coach()
 		coach_step = -1
 	result_panel.replay_pressed.connect(start)
 	result_panel.formation_pressed.connect(enter_setup)
 	result_panel.list_pressed.connect(func() -> void: left.emit())
+	result_panel.home_pressed.connect(_leave_result)
 	_overlay_host.add_child(result_panel)
+
+
+func _leave_result() -> void:
+	if result_route == "campaign" and not result_home.get_connections().is_empty():
+		result_home.emit()
+	else:
+		left.emit()
 
 
 ## Nút lùi Android hoặc nút trên đầu màn: lùi đúng một bước.
@@ -661,6 +665,11 @@ func go_back() -> void:
 		_ask_leave()
 	elif mode == Mode.ENDING:
 		_show_result()
+	elif mode == Mode.RESULT:
+		if result_panel.stats_scroll.visible:
+			result_panel.set_stats_open(false)
+		else:
+			_leave_result()
 	else:
 		left.emit()
 

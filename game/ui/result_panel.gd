@@ -4,6 +4,7 @@ extends Control
 signal replay_pressed
 signal formation_pressed
 signal list_pressed
+signal home_pressed
 signal hint_pressed
 
 const UiTheme := preload("res://ui/ui_theme.gd")
@@ -19,11 +20,17 @@ var rows: Array[Label] = []
 var replay_button: Button
 var formation_button: Button
 var list_button: Button
+var home_button: Button
+var stats_button: Button
+var stats_scroll: ScrollContainer
+var stats_actions: HBoxContainer
+var receipt_note: Label
 ## Gợi ý đã được thử, do màn gốc đưa vào sau khi thua.
 var hint_label: Label
 var hint_button: Button
 
 var _column: VBoxContainer
+var _hint_slot: VBoxContainer
 
 
 func _badge(id: String, side: int) -> TextureRect:
@@ -36,7 +43,7 @@ func _badge(id: String, side: int) -> TextureRect:
 	return badge
 
 
-func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_cells: Array[int]) -> void:
+func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_cells: Array[int], route: String = "campaign") -> void:
 	shown = sim.result()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var shade := ColorRect.new()
@@ -78,6 +85,16 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 		winner.add_child(_badge("star", 24))
 		winner.add_child(UiTheme.label("MVP  ·  " + sim.units[mvp_id].name, 15, UiTheme.GOLD, true))
 		column.add_child(winner)
+	# Keep the initial result focused: two obvious choices, not a combat setup menu.
+	stats_scroll = ScrollContainer.new()
+	stats_scroll.custom_minimum_size = Vector2(0, 174)
+	stats_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	stats_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	stats_scroll.follow_focus = true
+	column.add_child(stats_scroll)
+	var stats_column := VBoxContainer.new()
+	stats_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stats_scroll.add_child(stats_column)
 	for i: int in shown.stats.size():
 		var stat: Dictionary = shown.stats[i]
 		var unit := sim.units[int(stat.unit)]
@@ -101,54 +118,80 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 			icon = "bolt"
 		row.add_child(_badge(icon, 19))
 		row.add_child(what)
-		column.add_child(row)
+		stats_column.add_child(row)
 		rows.append(what)
-	replay_button = UiTheme.button("Đánh lại", func() -> void: replay_pressed.emit(), Vector2(64, 52))
-	UiTheme.set_gold(replay_button, true)
-	formation_button = UiTheme.button("Đổi đội hình", func() -> void: formation_pressed.emit(), Vector2(64, 52))
-	list_button = UiTheme.button("Về", func() -> void: list_pressed.emit(), Vector2(64, 52))
-	UiTheme.decorate(replay_button, "sword", 20)
-	UiTheme.icon_only(formation_button, "team", "Đổi đội hình")
-	UiTheme.icon_only(list_button, "back", "Về")
-	column.add_child(replay_button)
-	var pair := HBoxContainer.new()
-	pair.add_theme_constant_override("separation", 8)
-	for node: Button in [formation_button, list_button]:
+	_hint_slot = VBoxContainer.new()
+	column.add_child(_hint_slot)
+	var choices := HBoxContainer.new()
+	choices.add_theme_constant_override("separation", 6)
+	column.add_child(choices)
+	var label := OdLocale.text("Về tháp" if route == "tower" else ("Về trang trùm tuần" if route == "weekly" else "Về sân"))
+	home_button = UiTheme.button(label, func() -> void: home_pressed.emit(), Vector2(64, 52))
+	home_button.accessibility_name = label
+	home_button.tooltip_text = label
+	UiTheme.decorate(home_button, "back" if route in ["tower", "weekly"] else "home", 22)
+	UiTheme.set_gold(home_button, true)
+	stats_button = UiTheme.button(OdLocale.text("Thống kê"), _toggle_stats, Vector2(64, 52))
+	stats_button.accessibility_name = stats_button.text
+	stats_button.tooltip_text = stats_button.text
+	UiTheme.decorate(stats_button, "log", 22)
+	for node: Button in [home_button, stats_button]:
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		pair.add_child(node)
-	column.add_child(pair)
+		choices.add_child(node)
+
+	# Campaign reward is already credited by Main. The optional receipt stays
+	# discoverable here and at the yard; it is not a second claim.
+	if route == "campaign" and shown.outcome == "won":
+		list_button = UiTheme.button(OdLocale.text("Xem phần thưởng"), func() -> void: list_pressed.emit(), Vector2(64, 52))
+		list_button.accessibility_name = list_button.text
+		list_button.tooltip_text = list_button.text
+		UiTheme.decorate(list_button, "chest", 22)
+		column.add_child(list_button)
+		receipt_note = UiTheme.label(OdLocale.text("Xem phần thưởng tại sân."), 13, UiTheme.MUTED)
+		receipt_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		column.add_child(receipt_note)
+	else:
+		list_button = home_button
+
+	stats_actions = HBoxContainer.new()
+	stats_actions.add_theme_constant_override("separation", 6)
+	replay_button = UiTheme.button(OdLocale.text("Đánh lại"), func() -> void: replay_pressed.emit(), Vector2(64, 52))
+	formation_button = UiTheme.button(OdLocale.text("Đổi đội hình"), func() -> void: formation_pressed.emit(), Vector2(64, 52))
+	for node: Button in [formation_button, replay_button]:
+		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		node.accessibility_name = node.text
+		node.tooltip_text = node.text
+		stats_actions.add_child(node)
+	formation_button.add_theme_font_size_override("font_size", 13)
+	UiTheme.decorate(replay_button, "sword", 16)
+	UiTheme.decorate(formation_button, "team", 16)
+	column.add_child(stats_actions)
+	set_stats_open(false)
 
 
-## Dòng gợi ý và nút làm theo, nằm ngay trên "Đánh lại".
+func _toggle_stats() -> void:
+	set_stats_open(not stats_scroll.visible)
+
+
+func set_stats_open(value: bool) -> void:
+	stats_scroll.visible = value
+	stats_actions.visible = value
+	if list_button != home_button:
+		list_button.visible = value
+		receipt_note.visible = not value
+	stats_button.text = OdLocale.text("Thu gọn" if value else "Thống kê")
+	stats_button.accessibility_name = stats_button.text
+	stats_button.tooltip_text = stats_button.text
+	UiTheme.decorate(stats_button, "back" if value else "log", 22)
+
+
+## Keep the reason and verified recommendation visible on the result.
 func show_hint(text: String, action: String) -> void:
-	# Giữ nguyên nguyên nhân thua bên cạnh lời khuyên đã thử.
 	reason_label.visible = true
 	hint_label = UiTheme.label(text + ".", 14, UiTheme.HP, true)
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_label.custom_minimum_size = Vector2(300, 0)
 	hint_button = UiTheme.button(action, func() -> void: hint_pressed.emit(), Vector2(64, 52))
-	_column.add_child(hint_label)
-	_column.add_child(hint_button)
-	_column.move_child(hint_label, replay_button.get_index())
-	_column.move_child(hint_button, replay_button.get_index())
-
-
-## The reward was credited at victory. Preserve the original route, but make
-## inspecting that reward the one primary action on the guided first clear.
-func show_first_win_coach() -> void:
-	var secondary := list_button.get_parent()
-	var row := replay_button.get_index()
-	list_button.reparent(_column, false)
-	_column.move_child(list_button, row)
-	replay_button.reparent(secondary, false)
-	secondary.move_child(replay_button, 0)
-	replay_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UiTheme.set_gold(replay_button, false)
-	var label := OdLocale.text("Xem phần thưởng")
-	UiTheme.decorate(list_button, "chest", 24)
-	list_button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	list_button.text = label
-	list_button.tooltip_text = label
-	list_button.accessibility_name = label
-	UiTheme.set_gold(list_button, true)
+	_hint_slot.add_child(hint_label)
+	_hint_slot.add_child(hint_button)

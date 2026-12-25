@@ -117,6 +117,8 @@ func build() -> void:
 
 	_info = card(body, UiTheme.GOLD)
 	fight_button = primary("", _enter_selected)
+	# Keep the main map action prominent; compact sizing applies to secondary navigation.
+	fight_button.custom_minimum_size.y = 56
 	UiTheme.decorate(fight_button, "sword")
 	_show_chapter()
 
@@ -208,7 +210,7 @@ func _show_chapter() -> void:
 	_trail.custom_minimum_size.y = STEP * ids.size() + 64.0
 	for n: int in ids:
 		stage_buttons[n] = _node(n)
-	if app.max_open_stage() > player.state.claimed and stage_buttons.has(player.state.claimed + 1):
+	if not lesson and app.max_open_stage() > player.state.claimed and stage_buttons.has(player.state.claimed + 1):
 		head_marker = TextureRect.new()
 		var lead: String = GameData.dog(player.state.team[0]).art
 		head_marker.texture = load("res://assets/portraits/%s.webp" % lead)
@@ -263,6 +265,9 @@ func _style(node: Button, n: int) -> void:
 	elif _boss(n):
 		fill = Color("#7a3b30")
 	var border := Color.WHITE if n == selected else (UiTheme.GOLD if done else Color("#4d8570"))
+	if lesson and n == 1:
+		fill = UiTheme.PANEL
+		border = UiTheme.GOLD
 	var style := UiTheme.box(fill, border, 4 if n == selected else 3)
 	style.set_corner_radius_all(int(node.size.x / 2.0))
 	style.set_content_margin_all(2)

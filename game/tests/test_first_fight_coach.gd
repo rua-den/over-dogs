@@ -103,20 +103,26 @@ func run() -> void:
 		await frames()
 		ck(b.mode == Battle.Mode.RESULT and b.sim.outcome == "won" and app.player.state.claimed == 1, lang + " actual first win")
 		if b.mode == Battle.Mode.RESULT:
-			var reward_button := b.result_panel.list_button
+			var panel := b.result_panel
+			var reward_button := panel.list_button
 			var label := "View rewards" if lang == "en" else "Xem phần thưởng"
 			ck(reward_button.text == label and reward_button.accessibility_name == label and reward_button.tooltip_text == label and reward_button.icon == Battle.UiTheme.icon("chest"), lang + " localized truthful reward action")
-			ck(reward_button.has_theme_stylebox_override("normal") and not b.result_panel.formation_button.has_theme_stylebox_override("normal") and not b.result_panel.replay_button.has_theme_stylebox_override("normal"), lang + " rewards alone has primary style")
-			var reward_rect := reward_button.get_global_rect()
-			var replay_rect := b.result_panel.replay_button.get_global_rect()
-			ck(reward_rect.end.y <= replay_rect.position.y and reward_rect.size.x > replay_rect.size.x, lang + " full-width primary before secondary actions")
+			ck(panel.home_button.has_theme_stylebox_override("normal") and not panel.stats_button.has_theme_stylebox_override("normal") and not panel.replay_button.is_visible_in_tree() and not panel.formation_button.is_visible_in_tree() and not panel.stats_scroll.visible, lang + " easy yard/stats first; replay only in stats")
 			var rect := get_root().get_visible_rect()
-			for btn: Button in [b.result_panel.list_button, b.result_panel.replay_button, b.result_panel.formation_button]:
+			ck(not reward_button.is_visible_in_tree() and panel.receipt_note.visible, lang + " rewards noted without a third default action")
+			for btn: Button in [panel.home_button, panel.stats_button]:
 				ck(rect.encloses(btn.get_global_rect()) and btn.size.x >= 52 and btn.size.y >= 52, lang + " result CTA inside viewport")
 			var credited: int = app.player.state.rice
-			await click(b.result_panel.list_button.get_global_rect().get_center())
+			await click(panel.stats_button.get_global_rect().get_center())
+			ck(panel.stats_scroll.visible and reward_button.is_visible_in_tree() and panel.rows.size() == b._start_squad.size(), lang + " stats opens real fight contributions")
+			b.go_back()
+			await frames()
+			ck(not panel.stats_scroll.visible and b.mode == Battle.Mode.RESULT, lang + " back collapses stats")
+			await click(panel.home_button.get_global_rect().get_center())
+			ck(app.screen_name == "home" and app.screen.reward_button != null and app.has_pending_rewards(), lang + " actual yard with reward rediscovery")
+			await click(app.screen.reward_button.get_global_rect().get_center())
 			ck(app.screen_name == "reward", lang + " actual view reward route")
-			ck(app.player.state.claimed == 1 and app.player.state.rice == credited, lang + " viewing does not claim twice")
+			ck(app.player.state.claimed == 1 and app.player.state.rice == credited and not app.has_pending_rewards(), lang + " viewing does not claim twice")
 		var saved: int = app.player.state.claimed
 		app.queue_free()
 		await frames()
@@ -130,7 +136,7 @@ func run() -> void:
 		restored.open_stage(1)
 		await frames()
 		ck(restored.battle.coach_step == -1, lang + " progressed replay not coached")
-		# Ordinary result keeps its Back action and Replay really starts a new fight.
+		# Ordinary result also defaults to yard/stats; secondary replay really starts a new fight.
 		var again: Battle = restored.battle
 		again.finish_loading()
 		again.set_process(false)
@@ -142,8 +148,9 @@ func run() -> void:
 				break
 			again._process(0.125)
 		await frames()
-		ck(again.mode == Battle.Mode.RESULT and again.result_panel.list_button.text.is_empty() and again.result_panel.list_button.accessibility_name == OdLocale.text("Về") and again.result_panel.replay_button.has_theme_stylebox_override("normal"), lang + " normal result unchanged")
+		ck(again.mode == Battle.Mode.RESULT and again.result_panel.home_button.accessibility_name == OdLocale.text("Về sân") and again.result_panel.home_button.has_theme_stylebox_override("normal") and not again.result_panel.replay_button.is_visible_in_tree(), lang + " ordinary result defaults to yard/stats")
 		if again.mode == Battle.Mode.RESULT:
+			await click(again.result_panel.stats_button.get_global_rect().get_center())
 			await click(again.result_panel.replay_button.get_global_rect().get_center())
 			ck(again.mode == Battle.Mode.FIGHT and not is_instance_valid(again.result_panel), lang + " actual replay callback")
 		restored.queue_free()
@@ -208,6 +215,7 @@ func run() -> void:
 			await frames()
 			ck(other.mode == Battle.Mode.RESULT and other.sim.outcome == "won" and choice.player.state.claimed == 1, lang + " " + starter + " no-reset guided win")
 			if other.mode == Battle.Mode.RESULT:
+				await click(other.result_panel.stats_button.get_global_rect().get_center())
 				await click(other.result_panel.list_button.get_global_rect().get_center())
 				ck(choice.screen_name == "reward", lang + " " + starter + " real rewards opened")
 			choice.queue_free()
@@ -245,12 +253,14 @@ func run() -> void:
 			ck(false, "skipped tutorial reaches real result")
 			break
 		if round_index == 0:
+			await click(skipped.result_panel.stats_button.get_global_rect().get_center())
 			await click(skipped.result_panel.replay_button.get_global_rect().get_center())
 			ck(skipped.mode == Battle.Mode.FIGHT and bypass.player.state.claimed == 1, "secondary replay after first win remains functional")
 			skipped.skip_intro()
 		else:
+			await click(skipped.result_panel.stats_button.get_global_rect().get_center())
 			var back := skipped.result_panel.list_button
-			ck(back.text.is_empty() and back.accessibility_name == OdLocale.text("Về"), "ordinary results keep semantic Back")
+			ck(back.text == OdLocale.text("Xem phần thưởng"), "ordinary victory retains receipt")
 			await click(back.get_global_rect().get_center())
 			ck(bypass.screen_name == "reward" and bypass.player.state.claimed == 1, "ordinary Back routes pending results without advancing twice")
 	bypass.queue_free()
