@@ -72,6 +72,8 @@ func run() -> void:
 			await frames()
 			for i: int in 3:
 				await click(app.screen.primary_button.get_global_rect().get_center())
+			await click(app.screen.stage_buttons[1].get_global_rect().get_center())
+			await click(app.screen.fight_button.get_global_rect().get_center())
 			var b: Battle = app.battle
 			b.finish_loading()
 			b.set_process(false)

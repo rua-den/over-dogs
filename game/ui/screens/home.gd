@@ -17,6 +17,7 @@ var dogs: Array = []
 var goal_button: Button
 var chest_button: Button
 var photo_button: Button
+var lesson_button: Button
 var settings_button: Button
 var dogs_button: Button
 var bag_button: Button
@@ -60,11 +61,10 @@ func build() -> void:
 	pack.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	words.add_child(pack)
 	build_resource_strip(words)
-	var help := button("?", _guide.bind(0), 52, 52)
-	help.add_theme_font_size_override("font_size", 24)
-	help.tooltip_text = OdLocale.text("Hướng dẫn")
-	help.accessibility_name = help.tooltip_text
-	strip.add_child(help)
+	lesson_button = button("Học chơi", func() -> void: app.open_lesson_map(player.state.claimed > 0), 72, 52)
+	lesson_button.add_theme_font_size_override("font_size", 14)
+	lesson_button.accessibility_name = OdLocale.text("Học chơi")
+	strip.add_child(lesson_button)
 	settings_button = GearButton.new()
 	settings_button.tooltip_text = OdLocale.text("Cài đặt")
 	settings_button.accessibility_name = settings_button.tooltip_text
@@ -114,6 +114,8 @@ func build() -> void:
 				chest_button.hide()
 	if app.unlocked("photo"):
 		photo_button = _item("photo", OdLocale.text("Ảnh đàn"), func() -> void: app.go("photo"))
+	if args.get("handbook", false):
+		_guide.call_deferred(0)
 	resized.connect(_layout)
 	_layout.call_deferred()
 
@@ -192,7 +194,11 @@ func _build_bottom() -> void:
 		primary_button = button(OdLocale.text("Đọc đoạn kết"), func() -> void: app.go("reward", {"epilogue_only": true}))
 	else:
 		primary_button = button(OdLocale.text("Chơi lại màn %d" if all_done or next <= player.state.claimed else "Đi tiếp: Màn %d", next),
-				func() -> void: app.open_stage(next))
+				func() -> void:
+					if player.state.claimed == 0:
+						app.open_lesson_map(false)
+					else:
+						app.open_stage(next))
 	UiTheme.decorate(primary_button, "sword")
 	UiTheme.set_gold(primary_button, true)
 	primary_button.add_theme_font_size_override("font_size", 19)

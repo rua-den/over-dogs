@@ -9,6 +9,8 @@ const TEMP_MAP := preload("res://assets/bg/map-2.webp")
 ## Vị trí ngang (0..1) của từng màn, đi từ dưới lên.
 const SWAY: Array[float] = [0.12, 0.44, 0.76, 0.92, 0.62, 0.28, 0.06, 0.34, 0.68, 0.48]
 
+var lesson := false
+var _lesson_node_picked := false
 var selected: int = 1
 var chapter: int = 1
 var stage_buttons: Dictionary = {}
@@ -36,7 +38,8 @@ var _chapters: Dictionary = {}
 
 
 func build() -> void:
-	frame("Bản đồ", false)
+	lesson = args.get("lesson", false) or (player.state.claimed == 0 and player.state.seen.has("fed"))
+	frame("Học chơi · Bản đồ" if lesson else "Bản đồ", false)
 	var next: int = app.max_open_stage()
 	selected = clampi(int(args.get("stage", next)), 1, next)
 	chapter = int(GameData.stage(selected).chapter)
@@ -65,8 +68,10 @@ func build() -> void:
 		tab.disabled = int(_routes[id].front()) > next
 		tabs.add_child(tab)
 		chapter_buttons.append(tab)
-	route_status = wrapped("", 14, UiTheme.MUTED, true)
-	if app.unlocked("tower"):
+	if lesson:
+		(tabs if chapter_scroll == null else chapter_scroll).hide()
+	route_status = wrapped("", 16 if lesson else 14, UiTheme.GOLD if lesson else UiTheme.MUTED, true)
+	if not lesson and app.unlocked("tower"):
 		var links := row(body, 4)
 		links.add_child(route_status)
 		tower_button = button("Tháp đèn", func() -> void: app.go("tower"), 94, 52)
@@ -111,9 +116,17 @@ func build() -> void:
 	trail_scroll.add_child(_trail)
 
 	_info = card(body, UiTheme.GOLD)
-	fight_button = primary("", func() -> void: app.open_stage(selected))
+	fight_button = primary("", _enter_selected)
 	UiTheme.decorate(fight_button, "sword")
 	_show_chapter()
+
+
+func _enter_selected() -> void:
+	if lesson:
+		if _lesson_node_picked and selected == 1:
+			app.open_lesson_setup()
+	else:
+		app.open_stage(selected)
 
 
 func _resize_field() -> void:
@@ -227,7 +240,7 @@ func _node(n: int) -> Button:
 		node = tile(_pick.bind(n), Vector2(side, side), [face, words])
 	else:
 		node = button(label, _pick.bind(n), side, side)
-	node.disabled = n > app.max_open_stage()
+	node.disabled = n > app.max_open_stage() or (lesson and n != 1)
 	if not _boss(n):
 		node.add_theme_font_size_override("font_size", 17)
 		if node.disabled:
@@ -347,6 +360,8 @@ func _pick(n: int) -> void:
 	if not stage_buttons.has(n) or stage_buttons[n].disabled:
 		return
 	selected = n
+	if lesson and n == 1:
+		_lesson_node_picked = true
 	var picked: Button = stage_buttons[n]
 	picked.pivot_offset = picked.size / 2
 	picked.create_tween().tween_property(picked, "scale", Vector2.ONE, 0.25).from(Vector2.ONE * 0.87).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -390,6 +405,14 @@ func _show_info() -> void:
 		foes.add_child(group)
 	if player.lends_may(selected):
 		_info.add_child(wrapped("Mây sang giúp trận này.", 14, UiTheme.HP, true))
+	if lesson:
+		route_status.text = OdLocale.text("Chạm màn 1 có viền vàng trên đường mòn." if not _lesson_node_picked else "Đây là đối thủ. Xem mục tiêu rồi vào xếp cún.")
+		fight_button.disabled = not _lesson_node_picked
+		fight_button.text = OdLocale.text("Xếp cún")
+		UiTheme.set_gold(fight_button, _lesson_node_picked)
+		if app.practice_lesson:
+			_info.add_child(wrapped(OdLocale.text("Sân tập · Không tốn bữa ăn, không tính thưởng."), 14, UiTheme.GOLD, true))
+		return
 	_info.add_child(wrapped(_reward_text(selected), 14, UiTheme.GOLD, true))
 	fight_button.text = OdLocale.text("Đánh lại màn %d" if selected <= player.state.claimed else "Đánh màn %d", selected)
 

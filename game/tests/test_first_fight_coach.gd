@@ -28,6 +28,14 @@ func click(at: Vector2) -> void:
 	root.push_input(event, true)
 	await frames()
 
+func learn_map(app: Control) -> void:
+	ck(app.screen_name == "map" and app.screen.lesson and app.screen.fight_button.disabled, "real map waits for stage selection")
+	await click(app.screen.fight_button.get_global_rect().get_center())
+	ck(app.battle == null, "disabled map button never starts")
+	await click(app.screen.stage_buttons[1].get_global_rect().get_center())
+	ck(not app.screen.fight_button.disabled, "real stage selected")
+	await click(app.screen.fight_button.get_global_rect().get_center())
+
 func drag(at: Vector2, to: Vector2) -> void:
 	var press := InputEventMouseButton.new()
 	press.button_index = MOUSE_BUTTON_LEFT
@@ -60,6 +68,7 @@ func run() -> void:
 		await click(app.screen.primary_button.get_global_rect().get_center())
 		await click(app.screen.primary_button.get_global_rect().get_center())
 		await click(app.screen.primary_button.get_global_rect().get_center())
+		await learn_map(app)
 		ck(app.screen_name == "battle", lang + " battle from real onboarding")
 		if app.screen_name != "battle":
 			app.free()
@@ -148,6 +157,7 @@ func run() -> void:
 		await frames()
 		for i: int in 3:
 			await click(alt.screen.primary_button.get_global_rect().get_center())
+		await learn_map(alt)
 		var d: Battle = alt.battle
 		d.finish_loading()
 		d.set_process(false)
@@ -156,7 +166,7 @@ func run() -> void:
 		var to := d.board.global_position + d.board.centre(before[1])
 		await drag(from, to)
 		ck(d.formation[0] == before[1] and d.formation[1] == before[0] and not d.board.card.visible and d.coach_step == 0, lang + " drag-first swap counts placement, not skill")
-		ck(d._text_label.text == OdLocale.text("Đã xếp đội! Chạm cún để xem kỹ năng.") and not d.start_button.disabled, lang + " optional skill cue after drag")
+		ck(d._text_label.text == OdLocale.text("Đã xếp đội! Chạm cún để xem kỹ năng.") and d.start_button.disabled, lang + " skill view still required after drag")
 		await click(to)
 		ck(d.coach_step == 2 and d.board.card.visible and d.board._card_text.text.contains(skill_name), lang + " inspecting after a drag completes both actions")
 		await click(d.reset_button.get_global_rect().get_center())
@@ -180,6 +190,7 @@ func run() -> void:
 			await click(choice.screen._choices[starter].get_global_rect().get_center())
 			for i: int in 3:
 				await click(choice.screen.primary_button.get_global_rect().get_center())
+			await learn_map(choice)
 			var other: Battle = choice.battle
 			other.finish_loading()
 			other.set_process(false)
@@ -201,7 +212,7 @@ func run() -> void:
 				ck(choice.screen_name == "reward", lang + " " + starter + " real rewards opened")
 			choice.queue_free()
 			await frames()
-	# A fresh player can deliberately bypass the coach with Start immediately.
+	# A fresh player can deliberately skip the lesson, then explicitly press Start.
 	var bypass: Control = MAIN.instantiate()
 	bypass.save_directory = "user://first_coach_skip_%d" % OS.get_process_id()
 	bypass.playtest_enabled = false
@@ -210,7 +221,13 @@ func run() -> void:
 	await frames()
 	for i: int in 3:
 		await click(bypass.screen.primary_button.get_global_rect().get_center())
-	ck(bypass.battle.coach_step == 0 and not bypass.battle.start_button.disabled, "fresh direct Start available")
+	await learn_map(bypass)
+	ck(bypass.battle.coach_step == 0 and bypass.battle.start_button.disabled, "fresh Start is disabled")
+	await click(bypass.battle.start_button.get_global_rect().get_center())
+	bypass.battle.start()
+	ck(bypass.battle.mode == Battle.Mode.SETUP, "early touch or direct start cannot accidentally fight")
+	await click(bypass.battle.coach_skip.get_global_rect().get_center())
+	ck(bypass.battle.mode == Battle.Mode.SETUP and not bypass.battle.start_button.disabled, "skip unlocks Start without launching")
 	bypass.battle.finish_loading()
 	bypass.battle.set_process(false)
 	await click(bypass.battle.start_button.get_global_rect().get_center())

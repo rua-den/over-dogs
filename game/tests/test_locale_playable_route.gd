@@ -49,6 +49,10 @@ func _run() -> void:
 	check(intro.prompt_label.text.ends_with("Cún của tôi."), "English intro message")
 	intro.primary_button.pressed.emit()
 	await frames()
+	check(main.screen_name == "map" and main.screen.fight_button.text == "Place pups", "English instructional map")
+	main.screen.stage_buttons[1].pressed.emit()
+	main.screen.fight_button.pressed.emit()
+	await frames()
 	var b: Screen = main.battle
 	check(b != null and b.stage_name == "Bamboo Lane","actual English battle title")
 	if b != null:
@@ -63,6 +67,7 @@ func _run() -> void:
 			check(icon_button.text.is_empty() and icon_button.icon != null and icon_button.accessibility_name == pair[1]
 				and icon_button.tooltip_text == pair[1] and icon_button.icon_alignment == HORIZONTAL_ALIGNMENT_CENTER
 				and icon_button.custom_minimum_size.x >= 52 and icon_button.custom_minimum_size.y >= 52, "icon-first " + String(pair[1]))
+		b.tap_cell(b.board.coach_cell)
 		b.start_button.pressed.emit()
 		b.skip_intro()
 		check(b.pause_button.text.is_empty() and b.pause_button.accessibility_name == "Pause" and b.pause_button.icon != null, "pause icon semantics")

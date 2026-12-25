@@ -48,6 +48,8 @@ var state: Dictionary
 var player: Player
 var screen: Control
 var screen_name: String = ""
+## A replay is presentation only: no campaign signals, save writes or telemetry.
+var practice_lesson := false
 var battle: BattleScreen
 var bench: BenchScreen
 var overlay: Control
@@ -335,13 +337,17 @@ func go(name: String, args: Dictionary = {}) -> void:
 	_clear_screen()
 	# App có thể vẫn mở qua ngày mới. Cập nhật đàn trước khi dựng sân/bản đồ;
 	# không đợi người chơi mở rương hay đánh lại mới lưu ngày chơi mới.
-	if name in ["home", "map"]:
+	var quiet_lesson := practice_lesson
+	if name == "home":
+		practice_lesson = false
+	if not quiet_lesson and name in ["home", "map"]:
 		var previous_day: String = player.state.day
 		player.refresh_day()
 		if player.state.day != previous_day and player.state.claimed > 0:
 			save_now()
 	screen_name = name
-	play_log.event("screen", {"name": name})
+	if not quiet_lesson:
+		play_log.event("screen", {"name": name})
 	screen = SCREENS[name].new()
 	_host.add_child(screen)
 	screen.setup(self, args)
@@ -398,6 +404,23 @@ func open_bench() -> void:
 func max_open_stage() -> int:
 	var next := player.max_open_stage()
 	return mini(next, Player.CORE_STAGE_COUNT) if unsaved != "" and player.state.claimed <= Player.CORE_STAGE_COUNT else next
+
+
+## The first lesson opens the actual map. A replay is never a campaign attempt.
+func open_lesson_map(replay: bool) -> void:
+	practice_lesson = replay
+	go("map", {"stage": 1, "lesson": true})
+
+
+func open_lesson_setup() -> void:
+	if not practice_lesson:
+		open_stage(1)
+		return
+	_show_battle(Progression.stage_for_battle(1), player.squad_for_stage(1), Progression.foe_pm(1))
+	battle.enable_first_fight_coach(true)
+	battle.team_button.hide()
+	battle.left.connect(go.bind("home"))
+	# Do not connect campaign speed, formation, quest, telemetry or reward handlers.
 
 
 ## Vào trận màn n (đã mở khóa).
@@ -774,8 +797,9 @@ func go_back() -> void:
 
 ## Lưu, dừng mọi bộ phát, chờ máy âm thanh buông playback rồi mới thoát.
 func quit_game() -> void:
-	save_now()
-	if not _quit_logged:
+	if not practice_lesson:
+		save_now()
+	if not _quit_logged and not practice_lesson:
 		_quit_logged = true
 		play_log.event("quit")
 	for node: Node in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
@@ -829,7 +853,8 @@ func _notification(what: int) -> void:
 		NOTIFICATION_APPLICATION_PAUSED:
 			if battle != null and battle.mode == BattleScreen.Mode.FIGHT:
 				battle.set_paused(true)
-			save_now()
+			if not practice_lesson:
+				save_now()
 		NOTIFICATION_WM_CLOSE_REQUEST:
 			quit_game()
 		NOTIFICATION_WM_GO_BACK_REQUEST:

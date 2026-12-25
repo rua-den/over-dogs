@@ -1,6 +1,19 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"Sổ tay": "Field guide",
+	"Bạn chọn đường và xếp cún. Cún chỉ tự đánh sau khi bạn bấm Bắt đầu.": "You choose the stage and place your pups. They only fight after you press Start.",
+	"3/3 · Học chơi": "3/3 · Learn to play",
+	"Học chơi": "Learn to play",
+	"Học chơi · Bản đồ": "Learn to play · Map",
+	"Chạm màn 1 có viền vàng trên đường mòn.": "Tap Stage 1, the gold ring on the trail.",
+	"Đây là đối thủ. Xem mục tiêu rồi vào xếp cún.": "These are your foes. Check the goal, then place your pups.",
+	"Xếp cún": "Place pups",
+	"Sân tập · Không tốn bữa ăn, không tính thưởng.": "Practice only: no meals spent or rewards earned.",
+	"Bỏ hướng dẫn": "Skip lesson",
+	"Tập xong! Đội hình và tiến độ của bạn không thay đổi.": "Practice complete! Your formation and progress are unchanged.",
+	"Về sân": "Back to yard",
+
 	"Chạm chân cún, chọn một bạn rồi chạm tên chiêu để xem sức mạnh.": "Tap the paw, pick a pup, then tap the skill to see its power.",
 	"Chọn cún và ô đồ. Xem chỉ số thay đổi trước khi mặc.": "Pick a pup and a gear slot. Compare stats before equipping.",
 	"Chọn đủ 5 cún. Nếu đàn còn ít, hàng xóm sẽ tự sang giúp.": "Choose five pups. Neighbors fill empty slots if you have fewer than five.",
