@@ -106,6 +106,23 @@ func run() -> void:
 		b.set_process(false)
 		await frames()
 		fit(b)
+		# Legal short teams: inspect actual simulator assignments, not a five-pup assumption.
+		for sample: Array in [[2,0],[4,2],[5,1]]:
+			var count: int = sample[0]
+			var actors: Array[Dictionary] = b.squad.slice(0,count)
+			var cells: Array[int] = b.formation.slice(0,count)
+			var partial := DogBattle.create(b.stage,cells,actors,b.foe_pm)
+			var assigned := Cue.center_assignments(partial)
+			ck(assigned.size()==sample[1], "actual center count for %d-pup team" % count)
+			var actual := Cue.message(8,partial)
+			if assigned.is_empty():
+				ck(actual==OdLocale.text("Cọc giữa: chưa có cún nhận"), "no static tank fallback for actual no-center team")
+			else:
+				for u: DogUnit in assigned:
+					ck(actual.contains(u.name), "all real center assignees named")
+		for counter_stage: int in [6,9,11]:
+			var actual := Cue.message(counter_stage)
+			ck(not actual.contains("+") and not actual.contains("%"), "visible counter is qualitative, not final damage")
 		var old := center_dog(b.sim)
 		ck(old != null and old.role != "do", "fixture actual wrong-role center")
 		var old_name := old.name
