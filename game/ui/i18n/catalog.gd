@@ -13,6 +13,7 @@ const EN := {
 	"Hồi %d": "Heal %d",
 	"Đòn %d": "Hit %d",
 	"Cài đặt": "Settings",
+	"Phiên bản %s": "Version %s",
 	"Ngôn ngữ": "Language",
 	"Tiếng Việt": "Tiếng Việt",
 	"English": "English",

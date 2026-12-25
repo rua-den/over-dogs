@@ -9,10 +9,19 @@ var bench_button: Button
 var log_button: Button
 var clear_log_button: Button
 var new_player_button: Button
+var version_label: Label
 
 
 func build() -> void:
 	frame("Cài đặt")
+	# Keep the build identifier pinned beside Back, even above a long scroll.
+	version_label = UiTheme.label("", 14, UiTheme.MUTED)
+	version_label.name = "BuildVersion"
+	version_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	version_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	version_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	version_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.add_child(version_label)
 	body.alignment = BoxContainer.ALIGNMENT_CENTER
 	var pup := DogView.make(GameData.dog(player.starter_id()).art, 104, player.state.dogs[player.starter_id()].gear, "down")
 	pup.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -97,6 +106,7 @@ func _ask_new_player_again() -> void:
 
 
 func _refresh() -> void:
+	version_label.text = OdLocale.text("Phiên bản %s", str(ProjectSettings.get_setting("application/config/version")))
 	# The tooltip is not auto-translated when the current screen switches locale.
 	if back_button != null:
 		UiTheme.icon_only(back_button, "back", "Lùi")

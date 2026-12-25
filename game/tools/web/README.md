@@ -16,7 +16,7 @@ Khi kiểm tra, chọn cún, cho ăn, đổi vị trí rồi hoàn tất một t
 
 Nếu chỉ đổi màn hình khởi động của một **bản Web đã đóng gói** bằng script này, chạy
 `python3 game/tools/web/package_web.py --bootstrap-only build/web`.
-Lệnh này chỉ sửa `index.html`; không xuất lại game, không thay JS/PCK/engine và có thể chạy lại.
+Lệnh này chỉ sửa `index.html`, `index.png` (ảnh cún sẵn có ở `game/assets/icon.png`) và `milo-run.png` (atlas gốc của Milo), không xuất lại game, không thay JS/PCK/engine, favicon hoặc Apple touch icon, và có thể chạy lại. URL ảnh dùng mã băm nội dung để tránh lấy lại logo cũ từ bộ nhớ đệm. Bản native dùng hình cún này làm ảnh khởi động và cho Godot co giãn theo tỉ lệ để không bị cắt trên màn hình nhỏ; bản web giới hạn kích thước trong CSS.
 Khi đổi gameplay vẫn phải xuất đúng `index.pck` từ commit cần phát hành, đối chiếu phiên bản Godot và preset.
 
 Nếu trình duyệt không khởi động được, người chơi có thể thử lại hoặc tự sao chép trạng thái hỗ trợ WebGL 2, WebAssembly và bộ giải nén. Không gửi chẩn đoán tự động; nội dung không chứa đường dẫn, thông tin thiết bị hay dữ liệu người chơi.
@@ -24,3 +24,5 @@ Chạy test hai luồng đóng gói: `python3 -m unittest discover -s game/tools
 Kiểm tra luồng JavaScript trên HTML đã đóng gói bằng Node 18+:
 `node game/tools/web/smoke_packaged_shell.cjs build/web/index.html`.
 Đây là test shell với DOM/engine giả, không thay cho chạy Godot trong trình duyệt thật.
+
+Milo chạy từ trái sang phải dựa trên callback tải thật của Godot; nếu chưa biết tổng dữ liệu, Milo chạy tại chỗ và thanh tiến độ không có phần trăm. Atlas được sao chép nguyên byte (hàng 2, khung 0–3, 100ms/khung), dùng URL theo băm nội dung. Giảm chuyển động trong hệ điều hành sẽ tắt animation. Bản xuất mới dùng cùng icon dự án cho favicon/Apple touch; chế độ cập nhật splash không đổi các icon đó.
