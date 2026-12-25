@@ -70,7 +70,11 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	title_label = UiTheme.label(TITLES.get(shown.outcome, ""), 34, UiTheme.PRIMARY if shown.outcome == "won" else UiTheme.LOSS, true)
 	seconds_label = UiTheme.label(OdLocale.text("%s · %s giây", [stage_name,
 			UiTheme.seconds(int(shown.ticks) * DogBattle.TICK_MS)]), 14, UiTheme.MUTED)
-	reason_label = UiTheme.label(Report.reason_text(sim, start_cells), 14)
+	# When the first-loss lesson has a measured stage-relevant HP-only observation,
+	# keep time/first fall but avoid the old unqualified HP+shield total beside it.
+	var observation := Report.first_loss_insight(sim) if first_loss and route == "campaign" and shown.outcome == "lost" else ""
+	var include_top: bool = observation.is_empty() or not sim.stage.get("id") in [6,9,11]
+	reason_label = UiTheme.label(Report.reason_text(sim, start_cells, include_top), 14)
 	var heading := HBoxContainer.new()
 	heading.alignment = BoxContainer.ALIGNMENT_CENTER
 	heading.add_child(_badge("check" if shown.outcome == "won" else "paw", 32))
@@ -81,16 +85,14 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		line.custom_minimum_size = Vector2(300, 0)
 		column.add_child(line)
-	if first_loss and route == "campaign" and shown.outcome == "lost":
-		var observation := Report.first_loss_insight(sim)
-		if not observation.is_empty():
-			learning_label = UiTheme.label(observation, 13, UiTheme.PRIMARY, true)
-			learning_label.name = "FirstLossObservation"
-			learning_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			learning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			learning_label.custom_minimum_size = Vector2(300, 0)
-			learning_label.accessibility_name = observation
-			column.add_child(learning_label)
+	if not observation.is_empty():
+		learning_label = UiTheme.label(observation, 13, UiTheme.PRIMARY, true)
+		learning_label.name = "FirstLossObservation"
+		learning_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		learning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		learning_label.custom_minimum_size = Vector2(300, 0)
+		learning_label.accessibility_name = observation
+		column.add_child(learning_label)
 	mvp_id = Report.mvp(sim, shown.stats)
 	if mvp_id >= 0:
 		var winner := HBoxContainer.new()

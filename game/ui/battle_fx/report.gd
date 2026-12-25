@@ -32,7 +32,7 @@ static func top_foe(sim: DogBattle) -> Dictionary:
 
 
 ## Chỉ kể chuyện đã xảy ra. Lời khuyên là việc của gợi ý đã được thử (ResultPanel.show_hint).
-static func reason_text(sim: DogBattle, _start_cells: Array[int]) -> String:
+static func reason_text(sim: DogBattle, _start_cells: Array[int], include_top_foe: bool = true) -> String:
 	var foes_left := 0
 	for unit: DogUnit in sim.units:
 		if unit.is_foe and unit.hp > 0:
@@ -50,7 +50,7 @@ static func reason_text(sim: DogBattle, _start_cells: Array[int]) -> String:
 	if not fall.is_empty():
 		lines.append(OdLocale.text("%s gục sớm nhất (giây %s) vì %s.", [fall.victim.name,
 				UiTheme.seconds(int(fall.tick) * DogBattle.TICK_MS), OdLocale.text("gạch nóng") if fall.source == "kiln" else (OdLocale.text(fall.killer.name) if fall.killer.is_foe else fall.killer.name)]))
-	if top.amount > 0:
+	if include_top_foe and top.amount > 0:
 		lines.append(OdLocale.text("Gây đau nhất: %s (%d).", [OdLocale.text(top.name), top.amount]))
 	return " ".join(lines)
 
