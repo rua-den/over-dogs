@@ -106,6 +106,7 @@ func _show_story(dog: String) -> void:
 	_clear()
 	var yard := TextureRect.new()
 	yard.texture = YARD
+	yard.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	yard.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	yard.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	yard.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

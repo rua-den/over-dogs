@@ -67,6 +67,8 @@ var _card_at_top := true
 
 
 func _init() -> void:
+	# Background is a continuous raster; battle tokens retain their own sampling.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	if OS.has_feature("web"):
 		reduce_contact_motion = JavaScriptBridge.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches") == true
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -83,6 +85,7 @@ func _init() -> void:
 	_terrain_marks.draw.connect(_draw_terrain_marks)
 	add_child(_terrain_marks)
 	_fx_layer = Node2D.new()
+	_fx_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_fx_layer)
 	_buttons_layer = Control.new()
 	_buttons_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE

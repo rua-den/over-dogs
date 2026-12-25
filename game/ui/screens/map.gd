@@ -5,6 +5,8 @@ const PER_CHAPTER := 10
 const NODE := 58.0
 const BOSS := 96.0
 const STEP := 80.0
+const FoePreview := preload("res://ui/screens/foe_preview.gd")
+const FLAG_ICON: Texture2D = preload("res://ui/icons/flag.svg")
 const TEMP_MAP := preload("res://assets/bg/map-2.webp")
 ## Vị trí ngang (0..1) của từng màn, đi từ dưới lên.
 const SWAY: Array[float] = [0.12, 0.44, 0.76, 0.92, 0.62, 0.28, 0.06, 0.34, 0.68, 0.48]
@@ -90,6 +92,7 @@ func build() -> void:
 	window.clip_contents = true
 	body.add_child(window)
 	_field = TextureRect.new()
+	_field.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_field.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_field.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_field.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -337,7 +340,7 @@ func _draw_trail() -> void:
 						end - Vector2(6 * wing, 0), end + Vector2(0, 10), start + Vector2(0, 13)]), Color("#b53b26"))
 				_trail.draw_line(start, end, UiTheme.GOLD, 2.5)
 		elif GameData.stage(id).goal == "hold":
-			_trail.draw_texture_rect(UiTheme.icon("flag"), Rect2(center + Vector2(22, -26), Vector2(22, 22)), false)
+			_trail.draw_texture_rect(FLAG_ICON, Rect2(center + Vector2(22, -26), Vector2(22, 22)), false)
 	if stage_buttons.has(selected):
 		var focus: Button = stage_buttons[selected]
 		var center := focus.position + focus.size / 2
@@ -405,7 +408,10 @@ func _show_info() -> void:
 	for id: String in counts:
 		var group := HBoxContainer.new()
 		group.add_theme_constant_override("separation", 0)
-		group.add_child(DogView.make(GameData.foe(id).art, 46, {}, "down"))
+		var foe := GameData.foe(id)
+		group.add_child(FoePreview.make(foe.art))
+		group.accessibility_name = "%s ×%d" % [OdLocale.text(foe.name), counts[id]]
+		group.tooltip_text = group.accessibility_name
 		group.add_child(UiTheme.label("×%d" % counts[id], 13, UiTheme.INK, true))
 		foes.add_child(group)
 	if player.lends_may(selected):

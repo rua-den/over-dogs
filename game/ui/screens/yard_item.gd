@@ -1,9 +1,16 @@
 extends Button
-## Đồ vật chạm được trong sân: nhãn nhỏ bên dưới. Rương và máy ảnh vẽ bằng nét,
-## bát đã có sẵn trong tranh sân.
+## Đồ vật chạm được trong sân. Dùng chính SVG chuẩn của giao diện, với
+## texture giữ sống qua các khung vẽ (không nạp file tạm trong _draw).
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const SIDE := Vector2(72, 72)
+const ITEM_ART := {
+	"bowl": preload("res://ui/icons/rice.svg"),
+	"quest": preload("res://ui/icons/flag.svg"),
+	"clock": preload("res://ui/icons/clock.svg"),
+	"chest": preload("res://ui/icons/chest.svg"),
+	"photo": preload("res://ui/icons/camera.svg"),
+}
 
 var kind: String = ""
 ## Rương đang có quà: nảy nhẹ.
@@ -47,37 +54,17 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var lift := -absf(sin(_time * 4.0)) * 7.0 if ready_bounce else 0.0
 	var centre := Vector2(SIDE.x / 2.0, 30.0 + lift)
-	var dark := Color("#3a2500")
-	match kind:
-		"bowl", "quest", "clock":
-			draw_circle(centre + Vector2(0, 3), 25, Color("#50261a"))
-			draw_circle(centre, 25, UiTheme.GOLD)
-			draw_circle(centre, 22, UiTheme.BG)
-			var icon_key := "rice" if kind == "bowl" else ("clock" if kind == "clock" else "flag")
-			draw_texture_rect(UiTheme.icon(icon_key), Rect2(centre - Vector2(21, 21), Vector2(42, 42)), false)
-		"chest":
-			draw_circle(Vector2(SIDE.x / 2.0, 46), 16, Color(0, 0, 0, 0.18))
-			var body := Rect2(centre + Vector2(-19, -4), Vector2(38, 20))
-			draw_rect(body, Color("#9a5b2b"))
-			draw_rect(body, dark, false, 2.0)
-			var lid := Rect2(centre + Vector2(-21, -17), Vector2(42, 14))
-			draw_rect(lid, Color("#b97534"))
-			draw_rect(lid, dark, false, 2.0)
-			for x: float in [-12.0, 9.0]:
-				draw_rect(Rect2(centre + Vector2(x, -17), Vector2(4, 33)), UiTheme.GOLD)
-			draw_rect(Rect2(centre + Vector2(-4, -6), Vector2(8, 9)), UiTheme.GOLD)
-			draw_rect(Rect2(centre + Vector2(-4, -6), Vector2(8, 9)), dark, false, 1.0)
-			if ready_bounce:
-				for offset: Vector2 in [Vector2(-27, -16), Vector2(27, -12), Vector2(0, -26)]:
-					draw_line(centre + offset + Vector2(-4, 0), centre + offset + Vector2(4, 0), Color.WHITE, 2.0)
-					draw_line(centre + offset + Vector2(0, -4), centre + offset + Vector2(0, 4), Color.WHITE, 2.0)
-		"photo":
-			draw_circle(Vector2(SIDE.x / 2.0, 46), 15, Color(0, 0, 0, 0.18))
-			var body := Rect2(centre + Vector2(-20, -11), Vector2(40, 27))
-			draw_rect(Rect2(centre + Vector2(-9, -18), Vector2(18, 8)), Color("#40505a"))
-			draw_rect(body, Color("#5b6f7c"))
-			draw_rect(body, dark, false, 2.0)
-			draw_circle(centre + Vector2(0, 2), 10, Color("#20303a"))
-			draw_circle(centre + Vector2(0, 2), 6, Color("#8fd0ff"))
-			draw_circle(centre + Vector2(-2, 0), 2, Color.WHITE)
-			draw_rect(Rect2(centre + Vector2(11, -7), Vector2(5, 4)), UiTheme.GOLD)
+	var icon: Texture2D = ITEM_ART.get(kind)
+	if icon == null:
+		return
+	draw_circle(centre + Vector2(0, 2), 18.5, Color(0, 0, 0, 0.22), true, -1, true)
+	draw_circle(centre, 18.0, UiTheme.GOLD, true, -1, true)
+	draw_circle(centre, 16.0, UiTheme.BG, true, -1, true)
+	# Keep intrinsic aspect: the asymmetric rice bowl is never stretched square.
+	var art_size := icon.get_size()
+	var extent := art_size * (27.0 / maxf(art_size.x, art_size.y))
+	draw_texture_rect(icon, Rect2(centre - extent * 0.5, extent), false)
+	if kind == "chest" and ready_bounce:
+		for offset: Vector2 in [Vector2(-21, -13), Vector2(21, -10), Vector2(0, -22)]:
+			draw_line(centre + offset + Vector2(-3, 0), centre + offset + Vector2(3, 0), Color.WHITE, 1.5, true)
+			draw_line(centre + offset + Vector2(0, -3), centre + offset + Vector2(0, 3), Color.WHITE, 1.5, true)

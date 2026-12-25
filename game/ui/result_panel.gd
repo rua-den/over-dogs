@@ -36,6 +36,7 @@ var _hint_slot: VBoxContainer
 func _badge(id: String, side: int) -> TextureRect:
 	var badge := TextureRect.new()
 	badge.texture = UiTheme.icon(id)
+	badge.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	badge.custom_minimum_size = Vector2(side, side)
 	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED

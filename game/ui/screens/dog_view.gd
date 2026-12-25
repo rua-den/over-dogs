@@ -36,6 +36,7 @@ var _run_layers: Array[Texture2D] = []
 static func yard_backdrop(parent: Control) -> void:
 	var picture := TextureRect.new()
 	picture.texture = preload("res://assets/bg/san-nha.png")
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -63,6 +64,8 @@ static func has_item_art(art_id: String, item_id: String) -> bool:
 
 
 func setup(art_id: String, worn: Dictionary = {}) -> void:
+	# Body and registered wear layers share the same pixel sampling/pivot.
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	art = art_id
 	gear = worn
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

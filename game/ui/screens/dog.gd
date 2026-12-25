@@ -114,6 +114,7 @@ func _build_skill(data: Dictionary, dog: Dictionary) -> void:
 	details.set_meta("skill_focus_accept", true)
 	details.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
 	details.icon = SkillArt.BY_KIND[kind]
+	details.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	details.expand_icon = true
 	details.add_theme_constant_override("icon_max_width", 40)
 	details.accessibility_name = OdLocale.text("Xem mốc kỹ năng: %s", title)
@@ -135,6 +136,7 @@ func _skill_steps(data: Dictionary, dog: Dictionary) -> void:
 	var badge := TextureRect.new()
 	badge.name = "InspectedSkillIcon"
 	badge.texture = SkillArt.BY_KIND[data.skill.kind]
+	badge.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	badge.custom_minimum_size = Vector2(52, 52)
 	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -171,6 +173,7 @@ func _skill_steps(data: Dictionary, dog: Dictionary) -> void:
 		tab.button_group = group
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tab.icon = UiTheme.icon("check") if reached else SkillArt.LOCK
+		tab.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		tab.expand_icon = true
 		tab.add_theme_constant_override("icon_max_width", 18)
 		tab.add_theme_constant_override("h_separation", 3)

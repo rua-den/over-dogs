@@ -39,6 +39,8 @@ static func icon(key: String) -> Texture2D:
 
 static func decorate(node: Button, key: String, width: int = 22) -> void:
 	node.icon = icon(key)
+	# Raster import resolution must not control touch-button minimum size.
+	node.expand_icon = true
 	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	node.set_meta("single_ink", key in SINGLE_INK)
 	_apply_icon_ink(node)

@@ -22,6 +22,8 @@ var toast_label: Label
 
 
 func setup(host: Node, arguments: Dictionary) -> void:
+	# Smooth static UI images at fractional device scales; animated pixel art opts out.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	app = host
 	args = arguments
 	player = host.player
@@ -189,6 +191,8 @@ func row(parent: Control, separation: int = 8) -> HBoxContainer:
 
 func portrait(art: String, side: float) -> TextureRect:
 	var node := TextureRect.new()
+	# Preserve authored pixel edges in full-size portraits, soften small thumbnails only.
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if side >= 128.0 else CanvasItem.TEXTURE_FILTER_LINEAR
 	var path := "res://assets/portraits/%s.webp" % art
 	if ResourceLoader.exists(path):
 		node.texture = load(path)
@@ -207,6 +211,7 @@ func gear_icon(item: String, side: float) -> Control:
 	if item != "" and ResourceLoader.exists(path):
 		var node := TextureRect.new()
 		node.texture = load(path)
+		node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		node.custom_minimum_size = Vector2(side, side)
