@@ -83,6 +83,9 @@ func _build_tracks() -> void:
 	var line := row(tracks, 6)
 	var icon := TextureRect.new()
 	icon.texture = UiTheme.icon(key)
+	icon.name = "UpgradeCategoryIcon"
+	# Gold line art is intended for forest panels; darken only this paper-card icon.
+	icon.modulate = Color("#315346")
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.custom_minimum_size = Vector2(28, 28)

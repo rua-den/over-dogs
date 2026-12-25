@@ -7,5 +7,5 @@ Design baseline: `prototypes/game-map/index.html` with `screens.js` and `screens
 | D2/D4 | Pinned dressed dog portrait, cream stat and skill cards, level/star progression. Per owner's latest direction, no four gear shortcuts, equipment list, or Quick Equip on profile (deliberate deviation from D2 mock). |
 | D5 | One inventory route: choose a dog and category, compare equipped item and stock, accurate tier border, quantity on every stock item, intrinsic % and actual signed net prediction separately. Confirm empty inventory and already worn duplicate items; keep wearing/cởi callbacks. |
 | D6 | Upgrade *only* the category selected: before→next, next intrinsic percentage-point increment calculated using the existing slot formula and per-slot factors, stone cost and available balance, one upgrade CTA. At cap, no false next level. Shared across pack. One Quick Equip in warehouse remains. |
- 
+
 The cream paper/green ink, gold selected/equipped states and tier borders use the checked-in canvas color system. Gear unlock is unchanged: before acquisition, no spending/callback effect. No new resources, monetization or arbitrary inventory stats; no changes to saves, economy, progression calculations, story, or combat. Native Godot headless interaction and geometry are not a rendered Android/WebGL2 visual acceptance test.
