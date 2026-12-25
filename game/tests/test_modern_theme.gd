@@ -23,6 +23,17 @@ func skin_contrast(style: StyleBoxTexture, ink: Color) -> bool:
 		ok = ok and contrast(ink,bitmap.get_pixel(bitmap.get_width()/2,int(bitmap.get_height()*y))) >= 4.5
 	return ok
 
+## Count actual transparent coverage in all four 12x12 corner regions.
+func corner_cutouts(pixels: Image) -> int:
+	var cutouts := 0
+	for x: int in pixels.get_width():
+		for y: int in pixels.get_height():
+			var near_x := mini(x, pixels.get_width() - 1 - x)
+			var near_y := mini(y, pixels.get_height() - 1 - y)
+			if near_x < 12 and near_y < 12 and pixels.get_pixel(x,y).a < .10:
+				cutouts += 1
+	return cutouts
+
 func run() -> void:
 	var host := Control.new()
 	host.theme = ThemeKit.make()
@@ -65,7 +76,25 @@ func run() -> void:
 		var edge := img.get_pixel(img.get_width()/2, 1)
 		ck(actual.texture == ThemeKit.HUD_SKINS[semantic[1]] and edge.is_equal_approx(semantic[0]), "explicit danger or reward border survives in actual texture " + semantic[1])
 	ck(ThemeKit.panel_box(ThemeKit.INK, ThemeKit.GOLD).texture == ThemeKit.HUD_SKINS.paper_reward, "photo reward-gold frame")
-	ck(ThemeKit.HUD_METER.resource_path.ends_with("/meter.svg"), "combat texture uses retained exact Kenney source")
+	ck(ThemeKit.HUD_METER.resource_path.ends_with("/meter_soft.svg"), "combat uses rounded meter derivative")
+	ck(ResourceLoader.exists("res://assets/hud/kenney-ui-pack/meter.svg"), "original meter source retained")
+	for key: String in ThemeKit.HUD_SKINS:
+		var skin := ThemeKit.hud_skin(key)
+		var pixels := skin.texture.get_image()
+		ck(pixels.get_pixel(3,3).a < 0.10 and pixels.get_pixel(60,3).a < 0.10
+			and pixels.get_pixel(3,60).a < 0.10 and pixels.get_pixel(60,60).a < 0.10,
+			key + " actually rounded all four corners (not only style name)")
+		var original_name := "panel" if key.begins_with("panel") or key.begins_with("paper") or key == "header" else ("button_pressed" if "pressed" in key else "button_depth")
+		var original: Texture2D = load("res://assets/hud/kenney-ui-pack/%s.svg" % original_name)
+		var actual_cut := corner_cutouts(pixels)
+		var old_cut := corner_cutouts(original.get_image())
+		ck(actual_cut >= old_cut + 60, "%s substantial rounded transparent coverage %d vs %d" % [key, actual_cut, old_cut])
+		ck(pixels.get_pixel(32,32).a > .98 and skin.get_texture_margin(SIDE_LEFT) == 18.0
+			and skin.get_texture_margin(SIDE_TOP) == 18.0 and skin.get_texture_margin(SIDE_BOTTOM) == 18.0,
+			key + " protected nine-slice radius and opaque center")
+	var meter := ThemeKit.HUD_METER.get_image()
+	ck(meter.get_pixel(1,1).a < .05 and meter.get_pixel(meter.get_width()/2,meter.get_height()/2).a > .98,
+		"meter has truly transparent soft capsule ends")
 	host.free()
 	print("%s modern theme: %d/%d" % ["PASS" if failures == 0 else "FAIL", checks-failures, checks])
 	quit(int(failures != 0))

@@ -1,4 +1,7 @@
-"""Reproducible jade/graphite skins from exact original CC0 vector paths."""
+"""Rounded OC009 adaptation of the verified Kenney UI Pack jade/graphite skins.
+Original CC0 source SVGs and license stay byte-identical; this revision rebuilds
+only the frame silhouettes with broad radii and fewer border bands.
+"""
 from pathlib import Path
 P=Path(__file__).resolve().parents[2]/"game/assets/hud/kenney-ui-pack"
 # Outer border, beveled highlight, gradient top/bottom, raised bottom shade.
@@ -12,16 +15,25 @@ PALETTES={
     'primary_hover': ('#b6f4e5','#c2f7e9','#c1fff0','#79e2cd','#397f75'),
     'primary_pressed': ('#91d8cc','#98e0d3','#83dbc9','#52b8aa','#215e59'),
 }
+# Use the existing jade/graphite state palette, but a wider soft radius and
+# one fine outline. The raised depth is a small shadow, not a second hard rim.
 for name,(edge,glint,top,bottom,shadow) in PALETTES.items():
-    original='button_pressed' if 'pressed' in name else 'button_depth'
-    s=(P/f'{original}.svg').read_text()
-    s=s.replace('stop-color="#FFFFFF"',f'stop-color="{top}"')
-    s=s.replace('stop-color="#DADCE7"',f'stop-color="{bottom}"')
-    s=s.replace('fill="#FFFFFF"',f'fill="{glint}"')
-    s=s.replace('fill="#989AAF"',f'fill="{edge}"')
-    s=s.replace('fill="#666880"',f'fill="{shadow}"')
-    s=s.replace('fill="#FF0000"',f'fill="{edge}"') # two tiny upstream edge triangles
-    (P/f'skin_{name}.svg').write_text(s)
+    pressed = 'pressed' in name
+    if name == 'primary':
+        top,bottom='#9aefde','#6de2ce'
+    if name == 'normal':
+        top,bottom='#36535b','#28454d'
+    if name == 'disabled':
+        top,bottom='#2c3f47','#24363e'
+    body_h=62.4 if pressed else 60.0
+    depth='' if pressed else f'<rect x="0.8" y="3.1" width="62.4" height="60.1" rx="15.0" fill="{shadow}"/>'
+    svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
+         f'<defs><linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%">'
+         f'<stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/>'
+         f'</linearGradient></defs>{depth}'
+         f'<rect x="0.8" y="0.8" width="62.4" height="{body_h}" rx="14.5" fill="url(#g)" stroke="{edge}" stroke-width="1.6"/>'
+         f'</svg>\n')
+    (P/f'skin_{name}.svg').write_text(svg)
 for name,edge,glint,fill in [
     ('panel','#779299','#385960','#1b353b'),
     ('panel_active','#5cbeaf','#335b62','#1b353b'),
@@ -32,5 +44,17 @@ for name,edge,glint,fill in [
     ('paper_active','#39998b','#b4ded3','#dbf4ed'),
     ('header','#779299','#29474e','#13272d'),
 ]:
-    s=(P/'panel.svg').read_text().replace('fill="#FFFFFF"',f'fill="{fill}"').replace('fill="#989AAF"',f'fill="{edge}"').replace('fill="#DADCE7"',f'fill="{glint}"')
-    (P/f'skin_{name}.svg').write_text(s)
+    # Keep danger/reward edge colors exactly. One rounded border replaces
+    # the hard double frame; panel fill stays the old accessible color.
+    svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
+         f'<rect x="1" y="1" width="62" height="62" rx="16" fill="{fill}" stroke="{edge}" stroke-width="2"/>'
+         f'</svg>\n')
+    (P/f'skin_{name}.svg').write_text(svg)
+# Rounded capsule manufactured from the same grayscale meter palette. Original
+# meter.svg remains archived. A narrow fill or zero still uses its true width.
+(P/'meter_soft.svg').write_text(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="32" viewBox="0 0 64 20">'
+    '<defs><linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%">'
+    '<stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DADCE7"/>'
+    '</linearGradient></defs><rect x="0.8" y="0.8" width="62.4" height="18.4" rx="9.2" fill="url(#g)" stroke="#989AAF" stroke-width="1.6"/>'
+    '</svg>\n')
