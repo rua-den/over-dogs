@@ -51,6 +51,7 @@ func bag(slot: String, key: String) -> void:
 	var button: Button=app.screen.item_buttons[key]
 	ck(button.is_visible_in_tree() and not button.disabled, "usable bag item " + key)
 	button.pressed.emit()
+	app.screen.selected_action.pressed.emit()
 	await settle()
 
 func layers(plan: Dictionary) -> Array:

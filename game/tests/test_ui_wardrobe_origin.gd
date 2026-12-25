@@ -49,7 +49,9 @@ func run() -> void:
 			app.screen.tab_buttons.collar.pressed.emit()
 			if app.player.state.dogs.milo.gear.has("collar"):
 				app.screen.item_buttons["tin-collar:1:worn"].pressed.emit()
+				app.screen.selected_action.pressed.emit()
 			app.screen.item_buttons["tin-collar:1"].pressed.emit()
+			app.screen.selected_action.pressed.emit()
 			ck(app.player.state.dogs.milo.gear.collar.item=="tin-collar","equip targets selected Milo, not Vàng")
 			app.go_back()
 			ck(app.screen_name=="dog" and app.screen.dog_id=="vang",

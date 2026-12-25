@@ -59,6 +59,7 @@ func _select_in_bag(dog: String, key: String) -> void:
 		"native Bag has usable %s for %s" % [key, dog])
 	if button != null and not button.disabled:
 		button.pressed.emit()
+		app.screen.selected_action.pressed.emit()
 		await _frames()
 
 

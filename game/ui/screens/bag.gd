@@ -12,7 +12,17 @@ var dog_buttons: Dictionary = {}
 var _keyboard_pick := false
 var track_buttons: Dictionary = {}
 var tab_buttons: Dictionary = {}
+const PAGE_CELLS := 100
+var _focus_ring: StyleBoxFlat
+const TIER_INK := [Color("#959b91"), Color("#76c47e"), Color("#81b8ef")]
 var item_buttons: Dictionary = {}
+var selected_action: Button
+var detail_card: VBoxContainer
+var grid: GridContainer
+var owned_count := 0
+var worn_count := 0
+var page := 0
+var page_count := 1
 
 
 func back() -> void:
@@ -27,6 +37,7 @@ func build() -> void:
 	return_dog = args.get("return_dog", args.get("dog", ""))
 	dog_id = args.get("dog", player.state.team[0])
 	slot = args.get("slot", "collar")
+	page = maxi(0, int(args.get("page", 0)))
 	frame(OdLocale.text("Kho đồ"))
 	_build_worn_preview()
 
@@ -39,6 +50,7 @@ func build() -> void:
 	var ring := UiTheme.box(Color.TRANSPARENT, UiTheme.INK, 2)
 	ring.draw_center = false
 	ring.set_expand_margin_all(-3)
+	_focus_ring = ring
 	for id: String in player.state.dogs:
 		var node := tile(_show.bind(id, slot), Vector2(58, 58), [portrait(GameData.dog(id).art, 48)], id == dog_id)
 		var pup_name: String = player.dog_name(id)
@@ -61,6 +73,8 @@ func build() -> void:
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		UiTheme.set_gold(tab, key == slot)
 		tabs.add_child(tab)
+		tab.focus_mode = Control.FOCUS_ALL
+		tab.add_theme_stylebox_override("focus", _focus_ring)
 		tab_buttons[key] = tab
 	_build_tracks()
 	_build_items()
@@ -72,6 +86,8 @@ func build() -> void:
 	quick_ring.border_color = UiTheme.GOLD_INK
 	quick.add_theme_stylebox_override("focus", quick_ring)
 	paper_cards()
+	if args.has("scroll_y"):
+		(body.get_parent() as ScrollContainer).set_deferred("scroll_vertical", int(args.scroll_y))
 
 
 func _build_tracks() -> void:
@@ -120,6 +136,8 @@ func _build_tracks() -> void:
 		text.add_child(wrapped(OdLocale.text("Đá rèn %s/%s", [Player.group(player.state.stone), Player.group(cost)]), 12, UiTheme.MUTED))
 	if not app.unlocked("gear"):
 		text.add_child(wrapped("Trang bị chưa mở.", 12, UiTheme.MUTED))
+	node.focus_mode = Control.FOCUS_ALL
+	node.add_theme_stylebox_override("focus", _focus_ring)
 	track_buttons[key] = node
 
 
@@ -128,7 +146,7 @@ func _build_worn_preview() -> void:
 	var head := pinned_row(10)
 	var art: String = GameData.dog(dog_id).art
 	var gear: Dictionary = player.state.dogs[dog_id].gear
-	var view := DogView.make(art, 112, gear, "right")
+	var view := DogView.make(art, 72, gear, "right")
 	view.name = "WornDogPreview"
 	head.add_child(view)
 	if args.get("changed", false):
@@ -196,24 +214,24 @@ func _bonus_row(box: Control, heading: String, identity: String) -> HFlowContain
 
 # Keep the item bonus separate from the full-build prediction when equipped,
 # replaced or removed. Neither the comparison nor own-item stats change Player.
-func _compare(box: Control, item: String, tier: int, wearing: bool) -> void:
-	var dog: Dictionary = player.state.dogs[dog_id]
+func _compare(box: Control, item: String, tier: int, wearing: bool, actor: String, category: String) -> void:
+	var dog: Dictionary = player.state.dogs[actor]
 	var trial := dog.duplicate(true)
 	var one := {}
-	one[slot] = {"item": item, "tier": tier}
+	one[category] = {"item": item, "tier": tier}
 	var intrinsic := Progression.gear_bonus(one, player.state.slots)
 	var base := _bonus_row(box, "Món này:", "GearBase")
 	for stat: String in intrinsic:
 		if intrinsic[stat] != 0:
 			_stat_badge(base, stat, _signed_percent(intrinsic[stat]), UiTheme.INK)
 
-	var replacing: bool = trial.gear.has(slot) and not wearing
+	var replacing: bool = trial.gear.has(category) and not wearing
 	if wearing:
-		trial.gear.erase(slot)
+		trial.gear.erase(category)
 	else:
-		trial.gear[slot] = one[slot]
-	var before := Progression.stats(dog_id, dog, player.state.slots, player.state.team)
-	var after := Progression.stats(dog_id, trial, player.state.slots, player.state.team)
+		trial.gear[category] = one[category]
+	var before := Progression.stats(actor, dog, player.state.slots, player.state.team)
+	var after := Progression.stats(actor, trial, player.state.slots, player.state.team)
 	var diff := {"hp": after.hp - before.hp, "power": Fx.points(after.power_m) - Fx.points(before.power_m),
 			"speed": after.speed - before.speed}
 	var net := _bonus_row(box, "Khi cởi:" if wearing else ("Khi thay:" if replacing else "Khi mặc:"), "GearDelta")
@@ -239,56 +257,188 @@ func _compare(box: Control, item: String, tier: int, wearing: bool) -> void:
 			box.add_child(wrapped(("+ " if gain else "− ") + OdLocale.text(entry.name) + " 4/4", 13, UiTheme.HP if gain else UiTheme.HP_LOW, true, true))
 
 
+# Emit compact runs, not an array per copy: large legacy stacks have bounded
+# memory and keep precise counts. Worn tiles are first, including benched pups.
 func _build_items() -> void:
-	var worn: Dictionary = player.state.dogs[dog_id].gear.get(slot, {})
-	body.add_child(wrapped("Đang mặc", 14, UiTheme.GOLD, true))
-	if not worn.is_empty():
-		_item_row(worn.item, worn.tier, 1, true)
-	else:
-		body.add_child(wrapped("Ô này đang trống.", 13, UiTheme.MUTED))
-	body.add_child(wrapped("Trong kho", 14, UiTheme.GOLD, true))
-	var found := false
+	var runs: Array[Dictionary] = []
+	var extras: Array[Dictionary] = []
+	for owner: String in player.state.dogs:
+		for category: String in GameData.SLOTS:
+			var piece: Dictionary = player.state.dogs[owner].gear.get(category, {})
+			if not piece.is_empty():
+				runs.append({"item": piece.item, "tier": piece.tier, "owner": owner, "amount": 1})
+				worn_count += 1
+	owned_count = worn_count
 	for entry: Dictionary in GameData.gear().items:
-		if entry.slot != slot:
-			continue
 		for tier: int in [3, 2, 1]:
 			var count: int = player.state.bag.get("%s:%d" % [entry.id, tier], 0)
 			if count > 0:
-				found = true
-				_item_row(entry.id, tier, count, false, worn.get("item") == entry.id and worn.get("tier") == tier)
-	if not found:
-		body.add_child(wrapped(OdLocale.text("Chưa có %s nào. Qua màn mới sẽ có thêm.", OdLocale.text(SLOT_NAMES[slot]).to_lower()), 14,
-				UiTheme.MUTED, false, true))
+				# Present every distinct spare before the rest of a large stack:
+				# a billion collars must not bury the first pair of boots.
+				runs.append({"item": entry.id, "tier": tier, "owner": "", "amount": 1, "stack": count})
+				if count > 1:
+					extras.append({"item": entry.id, "tier": tier, "owner": "", "amount": count - 1, "stack": count})
+				owned_count += count
+	runs.append_array(extras)
+	@warning_ignore("integer_division")
+	page_count = maxi(1, (owned_count + PAGE_CELLS - 1) / PAGE_CELLS)
+	page = clampi(page, 0, page_count - 1)
+
+	var head := row(body, 4)
+	var total := wrapped(OdLocale.text("%s món · %s đang mặc", [Player.group(owned_count), Player.group(worn_count)]), 15, UiTheme.GOLD, true)
+	total.name = "InventoryCount"
+	total.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(total)
+	if page_count > 1:
+		_page_controls(head, "")
+
+	grid = GridContainer.new()
+	(body.get_parent() as ScrollContainer).follow_focus = true
+	grid.name = "InventoryGrid"
+	grid.columns = 5
+	grid.add_theme_constant_override("h_separation", 3)
+	grid.add_theme_constant_override("v_separation", 3)
+	body.add_child(grid)
+	var start := page * PAGE_CELLS
+	var end := start + PAGE_CELLS
+	var cursor := 0
+	for run: Dictionary in runs:
+		var following := cursor + int(run.amount)
+		for _copy: int in range(maxi(cursor, start), mini(following, end)):
+			_gear_tile(run)
+		cursor = following
+		if cursor >= end:
+			break
+	var empty_style := UiTheme.box(Color("#213c33"), Color("#486052"), 1)
+	for i in range(grid.get_child_count(), PAGE_CELLS):
+		var empty := Panel.new()
+		empty.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		empty.custom_minimum_size = Vector2(48, 52)
+		empty.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		empty.add_theme_stylebox_override("panel", empty_style)
+		grid.add_child(empty)
+	if page_count > 1:
+		var foot := row(body, 4)
+		foot.alignment = BoxContainer.ALIGNMENT_CENTER
+		_page_controls(foot, "Bottom")
 
 
-func _item_row(item: String, tier: int, count: int, wearing: bool, same_as_worn: bool = false) -> void:
+func _page_controls(head: Control, suffix: String) -> void:
+	var before := button("", _page.bind(page - 1), 50, 50)
+	UiTheme.icon_only(before, "back", OdLocale.text("Trang trước"), 20)
+	before.name = "PreviousPage" + suffix
+	before.focus_mode = Control.FOCUS_ALL
+	before.add_theme_stylebox_override("focus", _focus_ring)
+	before.disabled = page <= 0
+	head.add_child(before)
+	head.add_child(UiTheme.label(str(page + 1), 14, UiTheme.INK, true))
+	var after := button("", _page.bind(page + 1), 50, 50)
+	UiTheme.icon_only(after, "skip", OdLocale.text("Trang sau"), 20)
+	after.name = "NextPage" + suffix
+	after.focus_mode = Control.FOCUS_ALL
+	after.add_theme_stylebox_override("focus", _focus_ring)
+	after.disabled = page >= page_count - 1
+	head.add_child(after)
+
+
+func _page(number: int) -> void:
+	app.go("bag", {"dog": dog_id, "slot": slot, "return_dog": return_dog, "page": clampi(number, 0, page_count - 1)})
+
+
+func _gear_tile(run: Dictionary) -> void:
+	var item: String = run.item
+	var tier: int = run.tier
+	var owner: String = run.owner
+	var tile_node := tile(_inspect.bind(item, tier, owner, int(run.get("stack", 1))), Vector2(48, 52), [gear_icon(item, 37)])
+	tile_node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tile_node.focus_mode = Control.FOCUS_ALL
+	tile_node.add_theme_stylebox_override("focus", _focus_ring)
+	tile_node.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.PANEL, TIER_INK[tier - 1], 2))
+	var key := "%s:%d" % [item, tier]
+	if owner != "":
+		key += ":worn" if owner == dog_id else ":worn:" + owner
+	var desc := "%s · %s" % [OdLocale.text(GameData.item(item).name), OdLocale.text(TIER_NAMES[tier])]
+	if owner != "":
+		desc += " · " + OdLocale.text("Cún đang mặc: %s", player.dog_name(owner))
+		var badge := Panel.new()
+		badge.name = "WearerBadge"
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		badge.add_theme_stylebox_override("panel", UiTheme.box(Color("#fff0c4"), UiTheme.GOLD, 1))
+		badge.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		badge.offset_left = -23
+		badge.offset_top = -23
+		badge.offset_right = -2
+		badge.offset_bottom = -2
+		tile_node.add_child(badge)
+		var face := portrait(GameData.dog(owner).art, 19)
+		badge.add_child(face)
+		face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var rank := UiTheme.label(["I","II","III"][tier - 1], 10, UiTheme.INK, true)
+	rank.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rank.position = Vector2(4, 1)
+	tile_node.add_child(rank)
+	tile_node.tooltip_text = desc
+	tile_node.accessibility_name = desc
+	tile_node.set_meta("wearer", owner)
+	tile_node.set_meta("item_key", key)
+	grid.add_child(tile_node)
+	if not item_buttons.has(key):
+		item_buttons[key] = tile_node
+
+
+func _inspect(item: String, tier: int, owner: String, stack_count: int) -> void:
 	var data := GameData.item(item)
-	var box := card(body, UiTheme.GOLD if wearing else [Color("#8b8f7a"), Color("#3f9a5b"), Color("#3a7fc4")][tier - 1])
-	var line := row(box)
+	var category: String = data.slot
+	var actor := dog_id if owner.is_empty() else owner
+	var wearing := not owner.is_empty()
+	var current: Dictionary = player.state.dogs[actor].gear.get(category, {})
+	var same: bool = not wearing and current.get("item") == item and current.get("tier") == tier
+	var sheet := VBoxContainer.new()
+	sheet.name = "GearDetail"
+	sheet.add_theme_constant_override("separation", 5)
+	detail_card = sheet
+	var line := row(sheet, 7)
 	line.add_child(gear_icon(item, 48))
 	var words := VBoxContainer.new()
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(words)
-	words.add_child(wrapped("%s%s" % [OdLocale.text(data.name), "" if wearing else " ×%d" % count], 15, UiTheme.INK, true))
-	var about := OdLocale.text(TIER_NAMES[tier])
+	var header := OdLocale.text(TIER_NAMES[tier]) + " · " + OdLocale.text(SLOT_NAMES[category])
+	words.add_child(wrapped(header, 14, UiTheme.GOLD, true))
+	var hint := OdLocale.text("Cún đang mặc: %s", player.dog_name(owner)) if wearing else OdLocale.text("Trong kho: %s · Cho %s", [Player.group(stack_count), player.dog_name(actor)])
+	words.add_child(wrapped(hint, 14, UiTheme.INK))
+	_compare(sheet, item, tier, wearing, actor, category)
 	if app.unlocked("sets"):
-		for entry: Dictionary in GameData.gear().sets:
-			if entry.id == data.set:
-				about += OdLocale.text(" · bộ ") + OdLocale.text(entry.name)
-	words.add_child(wrapped(about, 13, UiTheme.MUTED))
-	var node := button(OdLocale.text("Cởi" if wearing else "Mặc"), _wear.bind("" if wearing else item, tier), 72, 52)
-	UiTheme.icon_only(node, "remove" if wearing else ("check" if same_as_worn else "plus"), OdLocale.text("Cởi" if wearing else ("Đang mặc món này rồi." if same_as_worn else "Mặc")), 28)
-	node.disabled = same_as_worn
-	line.add_child(node)
-	_compare(box, item, tier, wearing)
-	if wearing and app.unlocked("sets"):
-		var counts := Progression.set_counts(player.state.dogs[dog_id].gear)
+		var counts := Progression.set_counts(player.state.dogs[actor].gear)
 		for entry: Dictionary in GameData.gear().sets:
 			if entry.id == data.set:
 				var have: int = counts.get(entry.id, 0)
-				box.add_child(wrapped("%s %d/4 · %s" % [OdLocale.text(entry.name), have, set_text(entry, have)], 13,
-					UiTheme.GOLD if have >= 2 else UiTheme.MUTED))
-	item_buttons["%s:%d%s" % [item, tier, ":worn" if wearing else ""]] = node
+				sheet.add_child(wrapped("%s %d/4 · %s" % [OdLocale.text(entry.name), have, set_text(entry, have)], 13, UiTheme.MUTED))
+	var other := wearing and owner != dog_id
+	var verb := OdLocale.text("Xem %s", player.dog_name(owner)) if other else OdLocale.text("Cởi" if wearing else ("Đang mặc món này rồi." if same else "Mặc"))
+	selected_action = button(verb, func() -> void:
+		app.close_popup()
+		if other:
+			_show(owner, category)
+		else:
+			_wear("" if wearing else item, tier, category), 80, 52)
+	UiTheme.decorate(selected_action, "team" if other else ("remove" if wearing else ("check" if same else "plus")), 22)
+	selected_action.accessibility_name = verb
+	selected_action.tooltip_text = verb
+	selected_action.disabled = not other and (same or not app.unlocked("gear"))
+	sheet.add_child(selected_action)
+	var dialog: Control = app.popup(OdLocale.text(data.name), [sheet], [["Đóng", func() -> void: pass]])
+	var buttons := dialog.find_children("*", "Button", true, false)
+	# Keyboard focus must stay inside the sheet; opening it never equips an item.
+	var first: Button = selected_action if not selected_action.disabled else buttons.back()
+	var close: Button = buttons.back()
+	for action: Button in buttons:
+		action.focus_mode = Control.FOCUS_ALL
+		action.add_theme_stylebox_override("focus", _focus_ring)
+	first.focus_previous = close.get_path()
+	first.focus_next = close.get_path()
+	close.focus_previous = first.get_path()
+	close.focus_next = first.get_path()
+	close.grab_focus()
 
 
 static func set_text(entry: Dictionary, count: int) -> String:
@@ -305,15 +455,18 @@ func _input(event: InputEvent) -> void:
 	if app == null or app.overlay != null or not event.is_action_pressed("ui_accept"):
 		return
 	var focused := get_viewport().gui_get_focus_owner() as Button
-	if focused == null or not dog_buttons.values().has(focused):
+	if focused == null or focused.disabled or not is_ancestor_of(focused):
 		return
 	get_viewport().set_input_as_handled()
-	_keyboard_pick = true
+	_keyboard_pick = dog_buttons.values().has(focused)
 	focused.pressed.emit()
 
 
 func _show(id: String, key: String, changed: bool = false) -> void:
 	var next := {"changed": changed, "dog": id, "slot": key, "return_dog": return_dog}
+	if changed:
+		next.page = page
+		next.scroll_y = (body.get_parent() as ScrollContainer).scroll_vertical
 	if _keyboard_pick:
 		next["focus_pup"] = id
 	app.go("bag", next)
@@ -326,11 +479,11 @@ func _upgrade(key: String) -> void:
 		_show(dog_id, slot, true)
 
 
-func _wear(item: String, tier: int) -> void:
+func _wear(item: String, tier: int, category: String) -> void:
 	if not app.unlocked("gear"):
 		return
-	if app.done(player.equip(dog_id, slot, item, tier), "equip"):
-		_show(dog_id, slot, true)
+	if app.done(player.equip(dog_id, category, item, tier), "equip"):
+		_show(dog_id, category, true)
 
 
 func _best() -> void:
