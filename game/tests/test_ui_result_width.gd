@@ -59,8 +59,16 @@ func run() -> void:
 			var panel:ResultPanel=battle.result_panel
 			var bounds:=panel.get_global_rect()
 			var px_per_unit:=float(dims.x)/root.get_visible_rect().size.x
-			check(not panel.stats_scroll.visible and not panel.replay_button.is_visible_in_tree() and not panel.formation_button.is_visible_in_tree(),"initial summary hides secondary controls")
-			for btn:Button in [panel.home_button,panel.stats_button]:
+			var defeat: bool = scenario[2] == "lost"
+			check(not panel.stats_scroll.visible and not panel.replay_button.is_visible_in_tree()
+				and panel.formation_button.is_visible_in_tree() == defeat,"summary keeps formation visible only on defeat")
+			var summary: Array[Button] = [panel.home_button, panel.stats_button]
+			if defeat:
+				summary.append(panel.formation_button)
+				panel.show_hint("Thử đổi chỗ: Mực sang phải một ô.","Đổi giúp")
+				summary.append(panel.hint_button)
+				await frames()
+			for btn:Button in summary:
 				check(btn.is_visible_in_tree(),"summary action visible")
 				check(bounds.encloses(btn.get_global_rect()),"summary action within bounds")
 			panel.stats_button.pressed.emit()

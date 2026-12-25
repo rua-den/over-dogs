@@ -85,6 +85,8 @@ func run() -> void:
 		ck(b.coach_step == 1 and b.board.card.visible and b.board.coach_cell >= 15, lang + " actual tap reveals skill and destination")
 		var skill_name := OdLocale.text(Battle.Texts.SKILLS[b.sim.units[0].skill][0])
 		ck(not skill_name.is_empty() and b.board._card_text.text.contains(skill_name), lang + " actual skill name in card")
+		ck(b.board.coach_cell == 17 and b.board.coach_cell < b.formation[0],
+			lang + " tank lesson suggests the free tile in front, aligned with map tip")
 		var target := b.board.global_position + b.board.centre(b.board.coach_cell)
 		ck(not b.board.card.get_global_rect().has_point(target), lang + " skill card leaves suggested tile visible")
 		var old := b.formation.duplicate()
