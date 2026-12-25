@@ -22,6 +22,7 @@ func run() -> void:
 	var app: Control = load("res://ui/main.tscn").instantiate()
 	app.save_directory = "user://grid_pages_" + str(OS.get_process_id())
 	root.add_child(app)
+	app.player.state.sound = false
 	app.player.set_dog_name("Bơ Đậu Phộng")
 	for i in range(1,9):
 		app.player.claim_stage(i)
@@ -47,7 +48,14 @@ func run() -> void:
 			check(last.global_position.x + last.size.x <= bag.get_global_rect().end.x + 1, "five columns fit")
 			check(bag.grid.get_child(0).size.y >= 50, "usable touch target")
 			var scroll: ScrollContainer = bag.body.get_parent()
-			check(bag.grid.global_position.y < scroll.get_global_rect().end.y - 48, "first row visible on entrance")
+			check(bag.grid.get_child(19).get_global_rect().end.y <= scroll.get_global_rect().end.y + 1, "first four full rows on entrance")
+			var summary: Label = bag.find_child("InventoryCount",true,false)
+			check(not scroll.is_ancestor_of(summary) and summary.global_position.y < scroll.global_position.y, "counts pinned above inventory")
+			check(not bag.track_buttons.collar.is_visible_in_tree(), "upgrade detail collapsed on entry")
+			bag.find_child("UpgradeToggle",true,false).pressed.emit()
+			check(bag.track_buttons.collar.is_visible_in_tree(), "one tap opens active upgrade")
+			bag.find_child("UpgradeToggle",true,false).pressed.emit()
+			print("Grid entry logical: ", size, " ",lang," count y=",summary.global_position.y," grid y=",bag.grid.global_position.y," fourth row end=",bag.grid.get_child(19).get_global_rect().end.y," viewport bottom=",scroll.get_global_rect().end.y)
 			var worn: Button = bag.item_buttons["red-collar:1:worn:milo"]
 			var spare: Button = bag.item_buttons["red-collar:1"]
 			check(worn.get_meta("wearer") == "milo" and worn.find_child("WearerBadge", true, false) != null and worn.accessibility_name.contains("Milo"), "equipped dog identity")
@@ -81,6 +89,10 @@ func run() -> void:
 			check(slots.get_node("Slot_collar").accessibility_name.contains(OdLocale.text(GameData.item("red-collar").name)), "worn item name resolved")
 			check(slots.get_node("Slot_paws").accessibility_name.contains(OdLocale.text("Ô này đang trống.")), "empty slot status localized")
 			check(app.player.state == unchanged, "all browse interactions leave save untouched")
+	for player: Node in app.find_children("*", "AudioStreamPlayer", true, false):
+		player.stop()
+		player.stream = null
+	await create_timer(0.25, true, false, true).timeout
 	app.free()
 	await frames()
 	print(("%s grid pages %d/%d" % ["PASS" if failed==0 else "FAIL", good, good+failed]))

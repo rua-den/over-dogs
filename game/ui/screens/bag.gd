@@ -13,8 +13,9 @@ var _keyboard_pick := false
 var track_buttons: Dictionary = {}
 var tab_buttons: Dictionary = {}
 const PAGE_CELLS := 100
-var _focus_ring: StyleBoxFlat
 const TIER_INK := [Color("#959b91"), Color("#76c47e"), Color("#81b8ef")]
+var _focus_ring: StyleBoxFlat
+var _track_panel: Control
 var item_buttons: Dictionary = {}
 var selected_action: Button
 var detail_card: VBoxContainer
@@ -68,7 +69,7 @@ func build() -> void:
 
 	var tabs := row(body, 6)
 	for key: String in GameData.SLOTS:
-		var tab := button(OdLocale.text(SLOT_NAMES[key]), _show.bind(dog_id, key), 56, 52)
+		var tab := button(OdLocale.text(SLOT_NAMES[key]), _select_track.bind(key), 56, 52)
 		UiTheme.icon_only(tab, key, OdLocale.text(SLOT_NAMES[key]), 30)
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		UiTheme.set_gold(tab, key == slot)
@@ -76,6 +77,12 @@ func build() -> void:
 		tab.focus_mode = Control.FOCUS_ALL
 		tab.add_theme_stylebox_override("focus", _focus_ring)
 		tab_buttons[key] = tab
+	var expander := button("", _toggle_track, 52, 52)
+	expander.name = "UpgradeToggle"
+	UiTheme.icon_only(expander, "upgrade", OdLocale.text("Nâng rãnh trang bị"), 27)
+	expander.focus_mode = Control.FOCUS_ALL
+	expander.add_theme_stylebox_override("focus", _focus_ring)
+	tabs.add_child(expander)
 	_build_tracks()
 	_build_items()
 	var quick := primary(OdLocale.text("Mặc nhanh cho %s", player.dog_name(dog_id)), _best)
@@ -90,8 +97,19 @@ func build() -> void:
 		(body.get_parent() as ScrollContainer).set_deferred("scroll_vertical", int(args.scroll_y))
 
 
+func _toggle_track() -> void:
+	_track_panel.visible = not _track_panel.visible
+
+
+func _select_track(key: String) -> void:
+	var show_info := key != slot or not _track_panel.visible
+	app.go("bag", {"dog": dog_id, "slot": key, "return_dog": return_dog, "page": page, "track_open": show_info})
+
+
 func _build_tracks() -> void:
 	var tracks := card(body)
+	_track_panel = tracks.get_parent()
+	_track_panel.visible = bool(args.get("track_open", false))
 	var key := slot
 	var level: int = player.state.slots[key]
 	var top: bool = level >= GameData.economy().growth.max_slot
@@ -284,7 +302,7 @@ func _build_items() -> void:
 	page_count = maxi(1, (owned_count + PAGE_CELLS - 1) / PAGE_CELLS)
 	page = clampi(page, 0, page_count - 1)
 
-	var head := row(body, 4)
+	var head := pinned_row(4)
 	var total := wrapped(OdLocale.text("%s món · %s đang mặc", [Player.group(owned_count), Player.group(worn_count)]), 15, UiTheme.GOLD, true)
 	total.name = "InventoryCount"
 	total.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -465,6 +483,7 @@ func _input(event: InputEvent) -> void:
 func _show(id: String, key: String, changed: bool = false) -> void:
 	var next := {"changed": changed, "dog": id, "slot": key, "return_dog": return_dog}
 	if changed:
+		next.track_open = _track_panel.visible
 		next.page = page
 		next.scroll_y = (body.get_parent() as ScrollContainer).scroll_vertical
 	if _keyboard_pick:

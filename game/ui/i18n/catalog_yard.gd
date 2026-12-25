@@ -15,6 +15,7 @@ const EN := {
 	"Xem %s": "View %s",
 	"Trang trước": "Previous page",
 	"Trang sau": "Next page",
+	"Nâng rãnh trang bị": "Upgrade equipment slot",
 	"Ô này đang trống.": "This slot is empty.",
 	"Trong kho": "In stock",
 	"1/3 · Chạm cún dưới mũi tên để xem chiêu.": "1/3 · Tap the pup under the arrow to see its skill.",

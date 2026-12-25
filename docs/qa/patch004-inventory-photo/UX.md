@@ -15,7 +15,7 @@ Người chơi mở **Kho** cần trả lời ngay: *có mấy món, bao nhiêu 
 
 ## Quy tắc triển khai
 
-- **Năm ô mỗi hàng; tối thiểu 20 hàng cuộn dọc.** 100 là số vị trí để trình bày ban đầu, không phải giới hạn chứa đồ. Khi có món 101, mở hàng 21; không cắt danh sách, bán, gom mất bản sao hay hiện cảnh báo “kho đầy”.
+- **Năm ô mỗi hàng; tối thiểu 20 hàng cuộn dọc.** 100 là số vị trí để trình bày ban đầu, không phải giới hạn chứa đồ. Khi có món 101, mở trang kế tiếp (mỗi trang 20 hàng), với nút chuyển ở cả đầu lẫn cuối lưới; không cắt danh sách, bán, gom mất bản sao hay hiện cảnh báo “kho đầy”.
 - **Đếm bản thật, không đếm số mẫu hay số ô trống.** Patch003 [đọc kho rảnh từ bag và đọc trang bị riêng từ dog.gear](https://github.com/rua-den/over-dogs/blob/fd2fa2b0be519ff366d9d617c5b5e2e2fab4331e/game/ui/screens/bag.gd#L242-L261). Tổng sở hữu = số bản rảnh + số ô đang mặc của toàn đàn. Ví dụ có ba vòng cổ cùng bậc, Mực và Milo mỗi con đeo một: **3 món · Đang mặc 2**; ba ô hiện hai huy hiệu khác nhau và một ô không huy hiệu. Đổi vòng từ Milo sang cún khác không thể sinh thêm một bản.
 - **Ưu tiên tranh, không giấu nghĩa.** Khung khác phẩm, tên phẩm/ô/hiệu ứng đọc được khi chọn; số trên món nếu là phẩm thì ghi phẩm ở chi tiết. Không biến cấp nâng ô dùng chung thành cấp riêng của món, không lấy màu viền làm thông tin duy nhất. Dùng icon có sẵn của game thay ký tự Unicode dễ rớt glyph.
 - **Giữ nhịp thao tác.** Mở Kho từ sân thấy toàn bộ danh mục, không chỉ vòng cổ của cún đang chọn. Quản lý một ô thì chỉ hiện thao tác liên quan ô đó. Khi đi từ hồ sơ, giữ ngữ cảnh đúng cún; thao tác chọn/xem không tự mặc hay tiêu tài nguyên. Nếu phải kéo xuống đáy lưới mới thấy món vừa chọn hoặc thao tác của nó, cần chỉnh lại vị trí vùng chi tiết.
