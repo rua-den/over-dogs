@@ -38,7 +38,7 @@ func run() -> void:
 		if style != null:
 			ck(skin_contrast(style, ThemeKit.INK), "normal ink on " + state)
 	ThemeKit.set_gold(glyph, true)
-	ck(glyph.get_theme_color("icon_normal_color") == ThemeKit.PRIMARY_INK, "selected monochrome ink")
+	ck(not glyph.has_theme_color_override("icon_normal_color") and glyph.icon == ThemeKit.BACK_ICON, "selected illustrated ink preserved")
 	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
 		var style := glyph.get_theme_stylebox(state) as StyleBoxTexture
 		var key := "primary_hover" if state == "hover" else ("primary_pressed" if state in ["pressed","hover_pressed"] else "primary")
@@ -46,7 +46,7 @@ func run() -> void:
 		if style != null:
 			ck(skin_contrast(style, ThemeKit.PRIMARY_INK), "primary contrast " + state)
 	ThemeKit.set_gold(glyph, false)
-	ck(not glyph.has_theme_stylebox_override("normal") and glyph.get_theme_color("icon_normal_color") == ThemeKit.INK, "deselection restores normal palette")
+	ck(not glyph.has_theme_stylebox_override("normal") and not glyph.has_theme_color_override("icon_normal_color"), "deselection restores skin without flattening illustration")
 	var meal := ThemeKit.button("Food", func() -> void: pass)
 	host.add_child(meal)
 	ThemeKit.decorate(meal, "meal_chao", 46)

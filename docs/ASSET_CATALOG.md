@@ -61,4 +61,8 @@ Project Godot dùng cùng `res://assets/icon.png` cho icon và ảnh khởi đ�
 
 ### Hồ sơ kỹ năng cún
 
-[12 biểu tượng hiệu ứng và khóa mốc cấp](visual/DOG_SKILL_ICON_SOURCES.md) dùng lại tài nguyên VOID REBIRTH; ô mốc chỉ xem, không mua kỹ năng.
+[12 biểu tượng hiệu ứng kỹ năng](visual/DOG_SKILL_ICON_SOURCES.md) dùng lại tài nguyên VOID REBIRTH; OC008 dùng khóa mốc OverDogs mới, giữ tệp khóa Void gốc để đối chiếu nguồn. Ô mốc chỉ xem, không mua kỹ năng.
+
+### OC008 Illustrated UI pictograms
+
+[Original 45-icon family](visual/OC008_ICON_ART.md): replacement vector shapes, no third-party paths, intentional original Kenney HUD and Void special skill art retained.
