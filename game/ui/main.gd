@@ -596,6 +596,7 @@ func _on_fight_finished(result: Dictionary, n: int) -> void:
 	_lost_stage = n
 	if result.outcome != "won":
 		_losses += 1
+	battle.result_first_loss = result.outcome == "lost" and _losses == 1 and n > player.state.claimed
 	var receipt_label := ""
 	if result.outcome == "won":
 		var first: bool = n > player.state.claimed
