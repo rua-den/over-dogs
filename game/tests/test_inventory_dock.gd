@@ -61,7 +61,7 @@ func run():
 				await settle()
 				ck(app.screen.track_buttons.keys()==[key] and app.screen.slot==key,"one selected-slot enhancement "+key)
 				var pic:TextureRect=app.screen.find_child("UpgradeCategoryIcon",true,false)
-				ck(pic!=null and pic.texture.resource_path.ends_with("/"+key+".svg") and pic.modulate==ThemeKit.PAPER_INK,"category-specific dark ink on porcelain")
+				ck(pic!=null and pic.texture.resource_path.ends_with("/"+key+".svg") and pic.modulate==Color.WHITE,"category-specific illustrated art stays full-color on porcelain")
 				var upgrade:Button=app.screen.track_buttons[key]
 				var prev:Dictionary=app.player.state.slots.duplicate()
 				var stone:int=app.player.state.stone

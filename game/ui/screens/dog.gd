@@ -82,7 +82,7 @@ func _equipped_strip(gear: Dictionary) -> void:
 			outline.custom_minimum_size = Vector2(34,34)
 			outline.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			outline.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			outline.modulate = Color("#557269")
+			outline.modulate = Color(1, 1, 1, 0.82)
 			art = outline
 		art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
