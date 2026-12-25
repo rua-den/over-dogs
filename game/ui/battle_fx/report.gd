@@ -81,7 +81,7 @@ static func first_loss_insight(sim: DogBattle) -> String:
 			var touched := {}
 			for effect: Dictionary in event.effects:
 				var target: int = effect.unit
-				if not sim.units[target].is_foe and effect.kind in ["damage", "blocked"] and int(effect.amount) > 0:
+				if not sim.units[target].is_foe and effect.kind in ["damage", "blocked"] and int(effect.amount) > 0 and effect.get("source", "") != "kiln":
 					touched[target] = true
 			if touched.size() >= 2:
 				return OdLocale.text("Quét giây %s trúng %d cún (máu/khiên).", [UiTheme.seconds(int(event.tick) * DogBattle.TICK_MS), touched.size()])

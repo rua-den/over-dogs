@@ -47,24 +47,38 @@ static func describe(n: int, encounter: Dictionary = {}) -> Dictionary:
 	return rule
 
 
+## A real current assignment can have zero, one or multiple center pups (team size 1..5).
+static func center_assignments(sim: DogBattle) -> Array[DogUnit]:
+	var assigned: Array[DogUnit] = []
+	if sim != null:
+		for unit: DogUnit in sim.units:
+			if not unit.is_foe and unit.stake == DogBattle.STAKE_CELLS[1]:
+				assigned.append(unit)
+	return assigned
+
+
 static func message(n: int, sim: DogBattle = null) -> String:
-	@warning_ignore("integer_division")
-	var bonus := (DogBattle.COUNTER_PM - 1000) / 10
 	match n:
 		6:
-			return OdLocale.text("Sủa xa +%d%% với quạ/lửa ma", bonus)
+			return OdLocale.text("Sủa xa khắc quạ/lửa ma")
 		8:
-			if sim != null:
-				for unit: DogUnit in sim.units:
-					if not unit.is_foe and unit.stake == DogBattle.STAKE_CELLS[1]:
-						return OdLocale.text("Cọc giữa: %s · %s", [unit.name, OdLocale.text(Texts.ROLES.get(unit.role, ""))])
-			return OdLocale.text("Cọc giữa · Đỡ đòn")
+			if sim == null:
+				return OdLocale.text("Cọc giữa · Đỡ đòn")
+			var assigned := center_assignments(sim)
+			if assigned.is_empty():
+				return OdLocale.text("Cọc giữa: chưa có cún nhận")
+			if assigned.size() == 1:
+				return OdLocale.text("Cọc giữa: %s · %s", [assigned[0].name, OdLocale.text(Texts.ROLES.get(assigned[0].role, ""))])
+			var names: Array[String] = []
+			for unit: DogUnit in assigned:
+				names.append(unit.name)
+			return OdLocale.text("Cọc giữa (%d): %s", [assigned.size(), ", ".join(names)])
 		9:
-			return OdLocale.text("Sủa xa +%d%% với quạ", bonus)
+			return OdLocale.text("Sủa xa khắc quạ")
 		10:
 			return OdLocale.text("Quét lan cún ở 4 ô kề mục tiêu")
 		11:
-			return OdLocale.text("Cắn +%d%% với cóc", bonus)
+			return OdLocale.text("Cắn khắc cóc")
 	return ""
 
 
@@ -108,6 +122,15 @@ static func make(n: int, sim: DogBattle = null, portrait: bool = true) -> HBoxCo
 	row.add_child(label)
 	row.tooltip_text = label.text + " · " + OdLocale.text(rule.tip)
 	if rule.has("role"):
-		row.tooltip_text += " · " + OdLocale.text("Trước các hệ số sát thương khác.")
+		@warning_ignore("integer_division")
+		var bonus := (DogBattle.COUNTER_PM - 1000) / 10
+		# Visible copy is qualitative; exact bonus is explicitly pre-modifier, not final HP.
+		row.tooltip_text += " · " + OdLocale.text("Khắc chế +%d%% trước các hệ số sát thương khác.", bonus)
+	elif n == 8 and sim != null:
+		var people: Array[String] = []
+		for unit: DogUnit in center_assignments(sim):
+			people.append(unit.name + " · " + OdLocale.text(Texts.ROLES.get(unit.role, "")))
+		if not people.is_empty():
+			row.tooltip_text += " · " + "; ".join(people)
 	row.accessibility_name = row.tooltip_text
 	return row
