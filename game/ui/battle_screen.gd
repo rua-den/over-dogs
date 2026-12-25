@@ -134,6 +134,8 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	board.cell_dropped.connect(_drop_cell)
 	board.skipped.connect(skip_intro)
 	add_child(board)
+	# Selection details are a sibling, never an overlay on enemy or ally cells.
+	board.mount_card(self)
 
 	_text_label = UiTheme.label("", 14)
 	_text_label.custom_minimum_size = Vector2(0, 40)
@@ -229,6 +231,8 @@ func _bar() -> HBoxContainer:
 func enter_setup() -> void:
 	_close_overlays()
 	mode = Mode.SETUP
+	# Compact spacing keeps the full grid and skill dock readable on short phones.
+	add_theme_constant_override("separation", 4)
 	paused = false
 	_selected = -1
 	_setup_bar.visible = true
@@ -258,8 +262,7 @@ func _refresh_coach() -> void:
 				_text_label.text = OdLocale.text("2/3 · Chọn cún rồi chạm ô khác.")
 				board.coach_cell = formation[0]
 			elif _selected >= 0:
-				# The skill card sits above the board and may wrap in translation.
-				# Start at the far end so its suggested destination stays visible.
+				# Practice with a free allied tile; any legal move or swap works.
 				for cell: int in range(29, 14, -1):
 					if not formation.has(cell) and cell not in stage.get("blocked_cells", []):
 						board.coach_cell = cell
@@ -405,6 +408,7 @@ func reset_formation() -> void:
 
 
 func start() -> void:
+	add_theme_constant_override("separation", 6)
 	BattleMusic.begin(self)
 	if is_loading():
 		finish_loading()
