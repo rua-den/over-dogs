@@ -177,7 +177,7 @@ func _skill_steps(data: Dictionary, dog: Dictionary) -> void:
 		tab.expand_icon = true
 		tab.add_theme_constant_override("icon_max_width", 18)
 		tab.add_theme_constant_override("h_separation", 3)
-		tab.add_theme_stylebox_override("pressed", UiTheme.box(UiTheme.SELECTION, UiTheme.PRIMARY, 2))
+		tab.add_theme_stylebox_override("pressed", UiTheme.hud_skin("selected_tile"))
 		tab.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
 		rail.add_child(tab)
 	var active := rail.get_child(active_index) as Button

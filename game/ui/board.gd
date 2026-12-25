@@ -110,7 +110,7 @@ func _init() -> void:
 	add_child(banner)
 
 	card = PanelContainer.new()
-	var card_style := UiTheme.box(Color(UiTheme.BG, 0.94), UiTheme.PRIMARY, 2)
+	var card_style := UiTheme.panel_box(UiTheme.PANEL, UiTheme.PRIMARY)
 	card_style.set_content_margin_all(4)
 	card.add_theme_stylebox_override("panel", card_style)
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
