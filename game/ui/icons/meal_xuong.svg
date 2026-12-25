@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="96" viewBox="0 0 60 48">
+  <!-- Clay soup pot, bone and an impact burst for the stronger first skill. -->
+  <g stroke="#432f2a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 24H4v7h5m28-7h6v7h-5" fill="#b96945"/>
+    <path d="M8 24c-1 6-1 11 4 14 6 4 18 4 24 0 4-3 5-9 3-14Z" fill="#c4714b"/>
+    <ellipse cx="23" cy="24" rx="16.5" ry="5.7" fill="#eeb762"/>
+    <path d="m22 22 9-13c-3-6 3-9 7-5 5-1 8 6 1 8l-11 13Z" fill="#ffebbf"/>
+    <path d="m12 31 3 4 6 2" fill="none" stroke="#f4b17c"/>
+    <path d="m46 18 2 9 8-4-4 9 6 3-8 2-1 7-5-6-9 2 4-8-5-4 9-1Z" fill="#ff935a"/>
+    <path d="m45 30 2-3 1 5 3 1-4 2-4 1Z" fill="#fff0a1" stroke="none"/>
+  </g>
+</svg>

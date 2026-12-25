@@ -72,6 +72,8 @@ func run() -> void:
 			await frames()
 			for i: int in 3:
 				await click(app.screen.primary_button.get_global_rect().get_center())
+			await click(app.screen.stage_buttons[1].get_global_rect().get_center())
+			await click(app.screen.fight_button.get_global_rect().get_center())
 			var b: Battle = app.battle
 			b.finish_loading()
 			b.set_process(false)
@@ -105,6 +107,7 @@ func run() -> void:
 			await frames()
 			ck(b.mode == Battle.Mode.RESULT and b.sim.outcome == "won", prefix + " actual win")
 			if b.mode == Battle.Mode.RESULT:
+				await click(b.result_panel.stats_button.get_global_rect().get_center())
 				await click(b.result_panel.list_button.get_global_rect().get_center())
 				ck(app.screen_name == "reward" and app.player.state.claimed == 1, prefix + " actual reward")
 			# Exercise the extra hold timer and a long enemy description in a later

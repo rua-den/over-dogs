@@ -64,6 +64,8 @@ class BootstrapTest(unittest.TestCase):
         version = hashlib.sha256(web.SPLASH_ART.read_bytes()).hexdigest()[:12]
         self.assertIn(f'src="index.png?v={version}" alt="OverDogs"', html)
         self.assertIn('<title>OverDogs</title>', html)
+        self.assertEqual(html.count(web.RECEIPT_MARK), 1)
+        self.assertEqual(html.count('Bản tải web: '), 2)
         self.assertIn('fullsize--false use-filter--false', html)
         self.assertIn(SHELL[SHELL.index('	const missing'):].replace(web.PROGRESS_CALLBACK, web.PROGRESS_UPDATE), html)
         self.assertEqual(html.count(web.RUNNER_MARK), 1)
@@ -131,6 +133,21 @@ class BootstrapTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             web.package(self.dist)
         self.assertEqual(before, self.files())
+
+    def test_bootstrap_receipt_uses_existing_version_or_unknown(self):
+        web.package(self.dist)
+        for marker, expected in [('', 'unknown'),
+                                  ('<meta name="overdogs-version" content="20.12.2026-patch010">', '20.12.2026-patch010')]:
+            self.page.write_text(SHELL.replace('<title>OverDogs</title>', '<title>OverDogs</title>' + marker))
+            web.package(self.dist, bootstrap_only=True)
+            html = self.page.read_text()
+            self.assertIn('loader=' + expected + ' | phase=', html)
+            self.assertEqual(html.count('Bản tải web: ' + expected), 2)
+            web.package(self.dist, bootstrap_only=True)
+            self.assertEqual(html, self.page.read_text())
+        self.page.write_text(SHELL.replace('<title>OverDogs</title>', '<title>OverDogs</title><meta name="overdogs-version" content="bad">'))
+        with self.assertRaises(ValueError):
+            web.package(self.dist, bootstrap_only=True)
 
     def test_incompatible_modes_refused(self):
         before = self.files()

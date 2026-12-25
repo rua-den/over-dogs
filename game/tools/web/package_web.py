@@ -118,6 +118,39 @@ def runner_shell(html, atlas):
     html = once(html, PROGRESS_CALLBACK, PROGRESS_UPDATE)
     return once(html, '</style>', (TOOLS / 'startup_runner.css').read_text(encoding='utf-8') + '\n</style>')
 
+VERSION_FORMAT = r"[0-9]{2}\.[0-9]{2}\.[0-9]{4}-patch[0-9]{3}"
+VERSION_META = r'<meta name="overdogs-version" content="([^"]+)">'
+RECEIPT_MARK = '<!-- overdogs-loader-receipt:v1 -->'
+
+
+def shell_receipt(html, bootstrap_only):
+    """Identify the loader, not a game that has not necessarily finished booting."""
+    matches = re.findall(VERSION_META, html)
+    if len(matches) > 1 or (matches and matches[0] != 'unknown' and not re.fullmatch(VERSION_FORMAT, matches[0])):
+        raise ValueError('Unexpected packaged OverDogs version marker')
+    if bootstrap_only:
+        version = matches[0] if matches else 'unknown'
+    else:
+        project = (TOOLS.parents[1] / 'project.godot').read_text(encoding='utf-8')
+        settings = re.search(r'^\[application\]\s*$(.*?)(?=^\[|\Z)', project, re.M | re.S)
+        versions = re.findall(r'^config/version="(' + VERSION_FORMAT + r')"$', settings[1], re.M) if settings else []
+        if len(versions) != 1 or (matches and matches[0] != versions[0]):
+            raise ValueError('No single matching game release version')
+        version = versions[0]
+    # A bootstrap refresh may wrap an older PCK. Only its own existing marker
+    # can identify that release; never claim the current checkout for it.
+    if not matches:
+        html = once(html, '<title>OverDogs</title>', '<title>OverDogs</title>\n' +
+                    f'<meta name="overdogs-version" content="{version}">')
+    if RECEIPT_MARK in html:
+        return html
+    receipt = f'<small class="od-version">Bản tải web: {version}</small>'
+    html = once(html, '<div id="od-load-label">Đang tải…</div>', '<div id="od-load-label">Đang tải…</div>' + receipt)
+    html = once(html, '<p id="od-fail-reason"></p>', '<p id="od-fail-reason"></p>' + receipt)
+    html = once(html, "'OverDogs Web | phase='", f"'OverDogs Web | loader={version} | phase='")
+    return once(html, '</style>', '.od-version{display:block;color:#e7e9cc;font:12px system-ui,sans-serif;text-align:center}\n</style>' + RECEIPT_MARK)
+
+
 def package(dist, *, bootstrap_only=False):
     page, loader, wasm, packed = (dist / n for n in ('index.html','index.js','index.wasm','engine.bin'))
     old = page.read_text(encoding='utf-8')
@@ -128,7 +161,7 @@ def package(dist, *, bootstrap_only=False):
     if not atlas.startswith(b'\x89PNG\r\n\x1a\n') or atlas[16:24] != b'\x00\x00\x04\x00' * 2:
         raise ValueError('Expected canonical 1024 x 1024 Milo run atlas')
     splash = dist / 'index.png'
-    html = runner_shell(branded_splash(startup_shell(old), art), atlas)
+    html = shell_receipt(runner_shell(branded_splash(startup_shell(old), art), atlas), bootstrap_only)
     js = loader.read_text(encoding='utf-8')
     if bootstrap_only:
         if wasm.exists() or not packed.is_file() or js.count(PACKED_LOADER) != 1:

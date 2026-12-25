@@ -3,6 +3,7 @@ extends VBoxContainer
 ## cách xem, không đổi kết quả.
 
 signal left
+signal result_home
 signal choose_team
 signal formation_changed(formation: Array[int])
 signal speed_changed(speed: int)
@@ -42,6 +43,7 @@ var paused: bool = false
 var sim: DogBattle
 var sfx: Sfx
 var result_panel: ResultPanel
+var result_route := "campaign"
 
 var board: Board
 var back_button: Button
@@ -53,7 +55,9 @@ var speed_buttons: Dictionary = {}
 var confirm: Control
 
 var _selected: int = -1
-## Presentation-only first-fight coach; no save flags or mandatory gates.
+## The first campaign fight and opt-in practice require actual inspection and placement.
+var coach_skip: Button
+var _practice := false
 var coach_step: int = -1
 var _coach_moved := false
 var _accumulator: float = 0.0
@@ -69,6 +73,7 @@ var _requested: bool = false
 var _frames_waited: int = 0
 var _seen_events: int = 0
 var _start_cells: Array[int] = []
+var _start_squad: Array[Dictionary] = []
 var _end_left: float = 0.0
 var _count_label: Label
 var _hold_box: VBoxContainer
@@ -230,6 +235,10 @@ func _bar() -> HBoxContainer:
 
 func enter_setup() -> void:
 	_close_overlays()
+	if coach_step < 0:
+		start_button.disabled = false
+		reset_button.show()
+		team_button.visible = not _practice and stage.get("mode", "") not in ["tower", "weekly"]
 	mode = Mode.SETUP
 	# Compact spacing keeps the full grid and skill dock readable on short phones.
 	add_theme_constant_override("separation", 4)
@@ -240,24 +249,46 @@ func enter_setup() -> void:
 	_refresh_setup()
 
 
-## Called only by campaign stage 1 before its first clear.
-func enable_first_fight_coach() -> void:
+## Used for an actual first attempt or a campaign-independent practice replay.
+func enable_first_fight_coach(practice: bool = false) -> void:
+	_practice = practice
+	coach_skip = UiTheme.button("Bỏ hướng dẫn", _skip_coach, Vector2(0, 52))
+	coach_skip.add_theme_font_size_override("font_size", 13)
+	_setup_bar.add_child(coach_skip)
+	_setup_bar.move_child(coach_skip, start_button.get_index())
 	coach_step = 0
 	_coach_moved = false
 	_refresh_coach()
+
+
+func _skip_coach() -> void:
+	# A deliberate skip only unlocks the start button. It never starts the simulation.
+	if mode != Mode.SETUP or coach_step < 0:
+		return
+	coach_step = 2
+	_selected = -1
+	_refresh_setup()
 
 
 func _refresh_coach() -> void:
 	if coach_step < 0:
 		return
 	board.coach_cell = -1
+	start_button.disabled = coach_step < 2
+	UiTheme.set_gold(start_button, not start_button.disabled)
+	if coach_skip != null:
+		coach_skip.visible = coach_step < 2
+	team_button.visible = false
+	reset_button.visible = coach_step == 2
+	_text_label.add_theme_color_override("font_color", UiTheme.GOLD)
+	_text_label.add_theme_font_size_override("font_size", 16)
 	match coach_step:
 		0:
-			_text_label.text = OdLocale.text("Đã xếp đội! Chạm cún để xem kỹ năng." if _coach_moved else "1/3 · Chạm cún để xem kỹ năng.")
+			_text_label.text = OdLocale.text("Đã xếp đội! Chạm cún để xem kỹ năng." if _coach_moved else "1/3 · Chạm cún dưới mũi tên để xem chiêu.")
 			if not formation.is_empty():
 				board.coach_cell = formation[0]
 		1:
-			_text_label.text = OdLocale.text("2/3 · Chạm ô khác để đổi chỗ.")
+			_text_label.text = OdLocale.text("2/3 · Chạm ô có mũi tên để dời cún.")
 			if _selected < 0 and not formation.is_empty():
 				_text_label.text = OdLocale.text("2/3 · Chọn cún rồi chạm ô khác.")
 				board.coach_cell = formation[0]
@@ -268,7 +299,7 @@ func _refresh_coach() -> void:
 						board.coach_cell = cell
 						break
 		2:
-			_text_label.text = OdLocale.text("3/3 · Bấm Bắt đầu. Cún tự đánh!")
+			_text_label.text = OdLocale.text("3/3 · Bạn xếp đội, cún tự đánh. Bấm Bắt đầu!")
 	board.refresh_coach()
 
 
@@ -408,6 +439,10 @@ func reset_formation() -> void:
 
 
 func start() -> void:
+	if coach_step >= 0 and coach_step < 2:
+		return
+	_text_label.remove_theme_color_override("font_color")
+	_text_label.remove_theme_font_size_override("font_size")
 	add_theme_constant_override("separation", 6)
 	BattleMusic.begin(self)
 	if is_loading():
@@ -429,6 +464,7 @@ func start() -> void:
 	_queue.clear()
 	_seen_events = 0
 	_start_cells = formation.duplicate()
+	_start_squad = squad.duplicate(true)
 	set_paused(false)
 	set_speed(speed)
 	_setup_bar.visible = false
@@ -602,14 +638,27 @@ func _update_status() -> void:
 func _show_result() -> void:
 	mode = Mode.RESULT
 	result_panel = ResultPanel.new()
-	result_panel.build(sim, stage_name, squad, _start_cells)
+	result_panel.build(sim, stage_name, _start_squad, _start_cells, result_route)
+	if _practice:
+		var note := OdLocale.text("Tập xong! Đội hình và tiến độ của bạn không thay đổi.")
+		if sim.outcome == "lost":
+			result_panel.reason_label.text += "\n" + note
+		else:
+			result_panel.reason_label.text = note
 	if coach_step >= 0 and sim.outcome == "won":
-		result_panel.show_first_win_coach()
 		coach_step = -1
 	result_panel.replay_pressed.connect(start)
 	result_panel.formation_pressed.connect(enter_setup)
 	result_panel.list_pressed.connect(func() -> void: left.emit())
+	result_panel.home_pressed.connect(_leave_result)
 	_overlay_host.add_child(result_panel)
+
+
+func _leave_result() -> void:
+	if result_route == "campaign" and not result_home.get_connections().is_empty():
+		result_home.emit()
+	else:
+		left.emit()
 
 
 ## Nút lùi Android hoặc nút trên đầu màn: lùi đúng một bước.
@@ -620,6 +669,11 @@ func go_back() -> void:
 		_ask_leave()
 	elif mode == Mode.ENDING:
 		_show_result()
+	elif mode == Mode.RESULT:
+		if result_panel.stats_scroll.visible:
+			result_panel.set_stats_open(false)
+		else:
+			_leave_result()
 	else:
 		left.emit()
 

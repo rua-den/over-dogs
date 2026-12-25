@@ -105,7 +105,8 @@ func _fight(n: int) -> void:
 		seconds += 0.25
 	_check(battle.result_panel != null and battle.sim.outcome == "won", "thắng màn %d" % n)
 	await _frames()
-	await _press(battle.result_panel.list_button, "Về")
+	await _press(battle.result_panel.stats_button, "Thống kê")
+	await _press(battle.result_panel.list_button, "Xem phần thưởng")
 
 
 func _rewards(n: int, new_dog: String) -> void:
@@ -142,7 +143,10 @@ func _journey() -> void:
 	_screen().name_edit.text = "Bơ"
 	await _press(_screen().primary_button, "Đón về")
 	await _press(_screen().primary_button, "Cho ăn")
-	await _press(_screen().primary_button, "Ra đuổi chuột")
+	await _press(_screen().primary_button, "Học chơi")
+	await _press(_screen().stage_buttons[1], "Chọn màn 1")
+	await _press(_screen().fight_button, "Xếp cún")
+	await _press(_main.battle.coach_skip, "Bỏ hướng dẫn")
 	_check(_main.battle != null and _main.battle.squad.size() == 5 and _main.battle.squad[0].name == "Bơ", "đội mượn, tên đã đặt")
 	await _fight(1)
 	await _rewards(1, "muc")

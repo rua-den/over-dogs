@@ -139,9 +139,9 @@ func _show_rats() -> void:
 	_clear_box()
 	prompt_label = wrapped(OdLocale.text("Lũ chuột kéo tới ngõ! Bốn bạn hàng xóm sang giúp %s.", player.dog_name(player.starter_id())), 17, UiTheme.INK, true, true)
 	_box.add_child(prompt_label)
-	_box.add_child(wrapped("Cùng học cách xếp đội!", 15, UiTheme.MUTED, false, true))
-	primary_button = button("3/3 · Xếp đội", func() -> void: app.open_stage(1))
-	UiTheme.decorate(primary_button, "sword")
+	_box.add_child(wrapped(OdLocale.text("Bạn chọn đường và xếp cún. Cún chỉ tự đánh sau khi bạn bấm Bắt đầu."), 15, UiTheme.INK, false, true))
+	primary_button = button("3/3 · Học chơi", func() -> void: app.open_lesson_map(false))
+	UiTheme.decorate(primary_button, "map")
 	UiTheme.set_gold(primary_button, true)
 	_box.add_child(primary_button)
 

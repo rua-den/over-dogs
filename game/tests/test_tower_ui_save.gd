@@ -232,6 +232,36 @@ func _test_dusk() -> void:
 	_check(battle.sim.tick > 0 and battle._clock_label.text == "Đèn tắt sau %s giây" % UiTheme.seconds(remaining), "HUD đèn đếm theo đúng nhịp chiến đấu")
 
 
+## Deferred campaign receipt and actual Tower reward are independent.
+func _test_deferred_campaign_receipt() -> void:
+	var path := _dir.path_join("deferred")
+	_write_v2(path, _fixture(20, true))
+	await _mount(path)
+	_app.open_stage(1)
+	await _frames()
+	await _finish(_app.battle, "won")
+	var receipt: Dictionary = _app._pending[0].duplicate(true)
+	_app.battle.result_panel.home_button.pressed.emit()
+	await _frames()
+	_check(_app.screen_name == "home" and _app._yard_receipts == [receipt] and _app._pending.is_empty(), "campaign result home shelves exactly once")
+	_app.screen.tower_button.pressed.emit()
+	await _frames()
+	_app.screen.primary_button.pressed.emit()
+	await _frames()
+	_check(_app._yard_receipts == [receipt] and _app._pending.is_empty(), "tower launch retains campaign receipt")
+	await _finish(_app.battle, "won")
+	_app.battle.result_panel.home_button.pressed.emit()
+	await _frames()
+	_check(_app.screen_name == "tower_reward" and _app.screen.args.receipt.coins == 5, "tower keeps its own valid receipt route")
+	var wallet: Dictionary = _app.player.state.duplicate(true)
+	_app.go("home")
+	await _frames()
+	_check(_app.screen.reward_button != null and _app._yard_receipts == [receipt], "yard still offers campaign receipt after tower")
+	_app.screen.reward_button.pressed.emit()
+	await _frames()
+	_check(_app.screen_name == "reward" and _app.screen.results == [receipt] and not _app.has_pending_rewards(), "deferred campaign receipt exactly once")
+	_check(_app.player.state == wallet, "viewing deferred campaign receipt grants neither campaign nor tower rewards again")
+
 func _run() -> void:
 	root.size = Vector2i(320, 568)
 	var invalid := Player.sanitize({"claimed": 0, "tower_cleared": 30, "coins": 500, "treats": 50})
@@ -245,6 +275,7 @@ func _run() -> void:
 	await _test_first_floor()
 	await _test_final_floor()
 	await _test_dusk()
+	await _test_deferred_campaign_receipt()
 	if _app != null:
 		_app.free()
 	print("PASS test_tower_ui_save: %d checks, actual Godot battle/UI/save" % _checks if _failures == 0 			else "FAIL test_tower_ui_save: %d/%d" % [_failures, _checks])

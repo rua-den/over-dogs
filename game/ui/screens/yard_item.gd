@@ -14,6 +14,7 @@ var _time: float = 0.0
 
 
 func setup(item_kind: String, text: String) -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	kind = item_kind
 	flat = true
 	focus_mode = Control.FOCUS_NONE

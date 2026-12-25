@@ -57,6 +57,7 @@ func build() -> void:
 		body.add_child(bench_button)
 	if app.playtest_enabled:
 		_playtest()
+	body.add_child(button("Sổ tay", func() -> void: app.go("home", {"handbook": true})))
 	var danger := card(body, UiTheme.FOE)
 	danger.add_child(wrapped("Xóa bản lưu thì mất cả đàn và tiến trình. Ảnh đã chụp vẫn còn.", 14, UiTheme.MUTED))
 	erase_button = button("Xóa bản lưu", _ask)

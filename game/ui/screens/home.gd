@@ -17,6 +17,8 @@ var dogs: Array = []
 var goal_button: Button
 var chest_button: Button
 var photo_button: Button
+var lesson_button: Button
+var reward_button: Button
 var settings_button: Button
 var dogs_button: Button
 var bag_button: Button
@@ -60,11 +62,10 @@ func build() -> void:
 	pack.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	words.add_child(pack)
 	build_resource_strip(words)
-	var help := button("?", _guide.bind(0), 52, 52)
-	help.add_theme_font_size_override("font_size", 24)
-	help.tooltip_text = OdLocale.text("Hướng dẫn")
-	help.accessibility_name = help.tooltip_text
-	strip.add_child(help)
+	lesson_button = button("Học chơi", func() -> void: app.open_lesson_map(player.state.claimed > 0), 72, 52)
+	lesson_button.add_theme_font_size_override("font_size", 14)
+	lesson_button.accessibility_name = OdLocale.text("Học chơi")
+	strip.add_child(lesson_button)
 	settings_button = GearButton.new()
 	settings_button.tooltip_text = OdLocale.text("Cài đặt")
 	settings_button.accessibility_name = settings_button.tooltip_text
@@ -114,6 +115,8 @@ func build() -> void:
 				chest_button.hide()
 	if app.unlocked("photo"):
 		photo_button = _item("photo", OdLocale.text("Ảnh đàn"), func() -> void: app.go("photo"))
+	if args.get("handbook", false):
+		_guide.call_deferred(0)
 	resized.connect(_layout)
 	_layout.call_deferred()
 
@@ -130,6 +133,8 @@ func _guide(index: int) -> void:
 	var step: Array = steps[index]
 	var pic := TextureRect.new()
 	pic.texture = UiTheme.icon(step[0])
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.custom_minimum_size = Vector2(0, 54)
 	var actions := []
@@ -165,16 +170,24 @@ func _item(kind: String, text: String, action: Callable) -> Button:
 
 
 func _build_bottom() -> void:
+	if app.has_pending_rewards() and not app.practice_lesson:
+		reward_button = button(OdLocale.text("Xem phần thưởng"), app.show_pending_rewards, 64, 52)
+		reward_button.accessibility_name = reward_button.text
+		reward_button.tooltip_text = reward_button.text
+		UiTheme.decorate(reward_button, "chest")
+		_bottom.add_child(reward_button)
 	var goal := player.next_goal()
 	var text: String = YardDisplay.goal(player, goal)
 	text = text.left(1).to_upper() + text.substr(1)
 	if app.unlocked("level"):
-		goal_button = button("◎ " + text, _go_goal, 56, 52)
+		goal_button = button(text, _go_goal, 52, 52)
+		UiTheme.decorate(goal_button, "flag", 20)
 		goal_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		goal_button.add_theme_font_size_override("font_size", 14)
 		_bottom.add_child(goal_button)
 
 	var nav := row(_bottom, 6)
+	nav.alignment = BoxContainer.ALIGNMENT_CENTER
 	if app.unlocked("level"):
 		dogs_button = _nav(nav, OdLocale.text("Đàn chó"), func() -> void: app.go("dogs"))
 	if app.unlocked("gear"):
@@ -192,7 +205,11 @@ func _build_bottom() -> void:
 		primary_button = button(OdLocale.text("Đọc đoạn kết"), func() -> void: app.go("reward", {"epilogue_only": true}))
 	else:
 		primary_button = button(OdLocale.text("Chơi lại màn %d" if all_done or next <= player.state.claimed else "Đi tiếp: Màn %d", next),
-				func() -> void: app.open_stage(next))
+				func() -> void:
+					if player.state.claimed == 0:
+						app.open_lesson_map(false)
+					else:
+						app.open_stage(next))
 	UiTheme.decorate(primary_button, "sword")
 	UiTheme.set_gold(primary_button, true)
 	primary_button.add_theme_font_size_override("font_size", 19)
@@ -218,8 +235,8 @@ func _go_goal() -> void:
 
 
 func _nav(parent: Control, text: String, action: Callable) -> Button:
-	var node := button(text, action, 56, 52)
-	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var node := button(text, action, 52, 52)
+	node.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	node.add_theme_font_size_override("font_size", 14)
 	parent.add_child(node)
 	return node
@@ -311,13 +328,28 @@ func show_meals() -> void:
 	var choices: Array = []
 	for id: String in Player.MEALS:
 		var meal: Dictionary = Player.MEALS[id]
-		var mark: String = "✓ " if player.state.meal.id == id else ""
-		choices.append([mark + "%s · %s" % [OdLocale.text(meal.name), OdLocale.text(meal.text)], _eat.bind(id), player.state.meal.id == id])
+		var active: bool = player.state.meal.id == id and player.state.meal.left > 0
+		choices.append(["%s%s\n%s" % [OdLocale.text(meal.name), "  ✓" if active else "", OdLocale.text(meal.text)], _eat.bind(id), active])
 	choices.append(["Đóng", func() -> void: pass])
 	var box: Control = app.popup("Bát cơm", parts, choices)
-	for node: Node in box.find_children("*", "Button", true, false):
+	var buttons := box.find_children("*", "Button", true, false)
+	for i: int in Player.MEALS.size():
+		var id: String = Player.MEALS.keys()[i]
+		var node: Button = buttons[i]
+		node.name = "Meal_" + id
+		node.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		node.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		node.custom_minimum_size.y = 52
 		node.add_theme_font_size_override("font_size", 14)
+		node.add_theme_constant_override("h_separation", 10)
+		UiTheme.decorate(node, "meal_" + id, 46)
+		node.accessibility_name = node.text.replace("\n", ". ")
+		node.tooltip_text = node.accessibility_name
+	var close: Button = buttons.back()
+	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	close.custom_minimum_size = Vector2(52, 52)
+	UiTheme.icon_only(close, "close", "Đóng", 22)
 
 
 func _eat(id: String) -> void:

@@ -95,6 +95,7 @@ func run()->void:
 	await press(app.screen.fight_button)
 	await fight()
 	ck(app.player.state.claimed==3 and app.player.daily_status().finished,"valid stage 3 settled/quest ready")
+	await press(app.battle.result_panel.stats_button)
 	await press(app.battle.result_panel.list_button)
 	# Complete/leave the native stage-reward page, then return to the same yard chest.
 	if app.screen_name=="reward":

@@ -48,6 +48,8 @@ var state: Dictionary
 var player: Player
 var screen: Control
 var screen_name: String = ""
+## A replay is presentation only: no campaign signals, save writes or telemetry.
+var practice_lesson := false
 var battle: BattleScreen
 var bench: BenchScreen
 var overlay: Control
@@ -78,6 +80,9 @@ var _toast_tween: Tween
 var _toast_left: float = 0.0
 ## Thưởng chờ hiện sau khi rời trận.
 var _pending: Array[Dictionary] = []
+## Display-only receipts deferred from a completed campaign battle. Keep these
+## across new fights/modes until the player views them; never grant them again.
+var _yard_receipts: Array[Dictionary] = []
 var _tower_pending: Dictionary = {}
 var _weekly_result: Dictionary = {}
 var _weekly_ids: Array[String] = []
@@ -138,6 +143,10 @@ func _ready() -> void:
 
 
 func _load() -> void:
+	# Session receipts describe the current in-memory run only. The saved wallet,
+	# inventory and unread story flags remain authoritative after a reload.
+	_pending.clear()
+	_yard_receipts.clear()
 	state = store.load_state()
 	player = Player.new(state.player, today)
 	player.acted.connect(func(kind: String, detail: Dictionary) -> void: play_log.event(kind, detail))
@@ -335,13 +344,17 @@ func go(name: String, args: Dictionary = {}) -> void:
 	_clear_screen()
 	# App có thể vẫn mở qua ngày mới. Cập nhật đàn trước khi dựng sân/bản đồ;
 	# không đợi người chơi mở rương hay đánh lại mới lưu ngày chơi mới.
-	if name in ["home", "map"]:
+	var quiet_lesson := practice_lesson
+	if name == "home":
+		practice_lesson = false
+	if not quiet_lesson and name in ["home", "map"]:
 		var previous_day: String = player.state.day
 		player.refresh_day()
 		if player.state.day != previous_day and player.state.claimed > 0:
 			save_now()
 	screen_name = name
-	play_log.event("screen", {"name": name})
+	if not quiet_lesson:
+		play_log.event("screen", {"name": name})
 	screen = SCREENS[name].new()
 	_host.add_child(screen)
 	screen.setup(self, args)
@@ -400,16 +413,35 @@ func max_open_stage() -> int:
 	return mini(next, Player.CORE_STAGE_COUNT) if unsaved != "" and player.state.claimed <= Player.CORE_STAGE_COUNT else next
 
 
+## The first lesson opens the actual map. A replay is never a campaign attempt.
+func open_lesson_map(replay: bool) -> void:
+	practice_lesson = replay
+	go("map", {"stage": 1, "lesson": true})
+
+
+func open_lesson_setup() -> void:
+	if not practice_lesson:
+		open_stage(1)
+		return
+	_show_battle(Progression.stage_for_battle(1), player.squad_for_stage(1), Progression.foe_pm(1))
+	battle.enable_first_fight_coach(true)
+	battle.result_route = "practice"
+	battle.team_button.hide()
+	battle.left.connect(go.bind("home"))
+	# Do not connect campaign speed, formation, quest, telemetry or reward handlers.
+
+
 ## Vào trận màn n (đã mở khóa).
 func open_stage(n: int) -> void:
 	if n < 1 or n > max_open_stage():
 		return
-	_pending.clear()
+	_shelve_campaign_receipts()
 	_tower_pending.clear()
 	_show_battle(Progression.stage_for_battle(n), player.squad_for_stage(n), Progression.foe_pm(n))
 	if n == 1 and player.state.claimed == 0:
 		battle.enable_first_fight_coach()
 	battle.left.connect(_leave_battle.bind(n))
+	battle.result_home.connect(_campaign_result_home)
 	battle.choose_team.connect(func() -> void:
 		if _pending.is_empty():
 			go("team", {"stage": n})
@@ -456,9 +488,10 @@ func open_tower(floor_n: int) -> void:
 	var source_stage := Challenges.tower_stage(player.state.claimed, player.state.tower_cleared, floor_n)
 	if source_stage.is_empty():
 		return
-	_pending.clear()
+	_shelve_campaign_receipts()
 	_tower_pending.clear()
 	_show_battle(source_stage, player.tower_squad(), int(source_stage.foe_pm))
+	battle.result_route = "tower"
 	battle.left.connect(_leave_tower.bind(floor_n))
 	battle.fight_started.connect(func() -> void: play_log.event("tower_start", {"floor": floor_n}))
 	battle.fight_finished.connect(_on_tower_finished.bind(floor_n))
@@ -510,11 +543,12 @@ func open_weekly(week: int, ids: Array[String]) -> void:
 	var squad := Challenges.weekly_squad(ids)
 	if source_stage.is_empty() or squad.is_empty():
 		return
-	_pending.clear()
+	_shelve_campaign_receipts()
 	_tower_pending.clear()
 	_weekly_result = {}
 	_weekly_ids.assign(ids)
 	_show_battle(source_stage, squad, int(source_stage.foe_pm))
+	battle.result_route = "weekly"
 	battle.left.connect(_leave_weekly)
 	battle.fight_started.connect(func() -> void: play_log.event("weekly_start", {"week": current}))
 	battle.fight_finished.connect(_on_weekly_finished.bind(current))
@@ -627,6 +661,7 @@ func new_player() -> void:
 		show_toast("Chưa cất được bản lưu cũ, chưa đổi người chơi.")
 		return
 	_pending.clear()
+	_yard_receipts.clear()
 	_tower_pending.clear()
 	_weekly_result.clear()
 	_weekly_ids.clear()
@@ -641,8 +676,29 @@ func _leave_battle(n: int) -> void:
 	if _pending.is_empty():
 		go("map", {"stage": n}) if player.state.claimed > 0 else go("home")
 		return
-	var results := _pending.duplicate()
+	show_pending_rewards()
+
+
+func _shelve_campaign_receipts() -> void:
+	_yard_receipts.append_array(_pending)
 	_pending.clear()
+
+
+func _campaign_result_home() -> void:
+	_shelve_campaign_receipts()
+	go("home")
+
+
+func has_pending_rewards() -> bool:
+	return not _yard_receipts.is_empty() or not _pending.is_empty()
+
+
+func show_pending_rewards() -> void:
+	if not has_pending_rewards():
+		return
+	_shelve_campaign_receipts()
+	var results := _yard_receipts.duplicate()
+	_yard_receipts.clear()
 	go("reward", {"results": results})
 
 
@@ -774,8 +830,9 @@ func go_back() -> void:
 
 ## Lưu, dừng mọi bộ phát, chờ máy âm thanh buông playback rồi mới thoát.
 func quit_game() -> void:
-	save_now()
-	if not _quit_logged:
+	if not practice_lesson:
+		save_now()
+	if not _quit_logged and not practice_lesson:
 		_quit_logged = true
 		play_log.event("quit")
 	for node: Node in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
@@ -817,7 +874,7 @@ func main_button() -> Button:
 				return battle.pause_button
 			BattleScreen.Mode.RESULT:
 				var panel := battle.result_panel
-				return panel.list_button if battle.sim.outcome == "won" else panel.replay_button
+				return panel.stats_button if panel.stats_scroll.visible else panel.home_button
 		return null
 	return screen.primary_button if screen != null else null
 
@@ -829,7 +886,8 @@ func _notification(what: int) -> void:
 		NOTIFICATION_APPLICATION_PAUSED:
 			if battle != null and battle.mode == BattleScreen.Mode.FIGHT:
 				battle.set_paused(true)
-			save_now()
+			if not practice_lesson:
+				save_now()
 		NOTIFICATION_WM_CLOSE_REQUEST:
 			quit_game()
 		NOTIFICATION_WM_GO_BACK_REQUEST:

@@ -3,6 +3,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const page = fs.readFileSync(process.argv[2], 'utf8');
+const version = page.match(/<meta name="overdogs-version" content="([0-9]{2}\.[0-9]{2}\.[0-9]{4}-patch[0-9]{3}|unknown)">/)[1];
+assert.equal(page.split('Bản tải web: ' + version).length - 1, 2);
 const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map(x => x[1]).filter(x => x.includes('new Engine(GODOT_CONFIG)'));
 assert.equal(scripts.length, 1);
@@ -54,7 +56,7 @@ async function run(mode) {
     assert.equal(el('od-loading').hidden,true);assert.equal(active,'od-fail-title');assert.equal(el('status-notice').style.display,'block');
     assert.match(el('od-fail-reason').textContent,mode==='missing' ? /WebGL 2/ : /Không tải/);
     await el('od-copy').onclick();
-    assert.equal(copied,'OverDogs Web | phase='+(mode==='missing'?'features':'start')
+    assert.equal(copied,'OverDogs Web | loader='+version+' | phase='+(mode==='missing'?'features':'start')
       +' | WebGL2='+(mode==='missing'?'unavailable':'not-reported-missing')
       +' | WebAssembly=present | gzip-stream=present');
     env.navigator.clipboard=undefined;

@@ -59,13 +59,23 @@ func run() -> void:
 			var panel:ResultPanel=battle.result_panel
 			var bounds:=panel.get_global_rect()
 			var px_per_unit:=float(dims.x)/root.get_visible_rect().size.x
-			for btn:Button in [panel.replay_button,panel.formation_button,panel.list_button]:
+			check(not panel.stats_scroll.visible and not panel.replay_button.is_visible_in_tree() and not panel.formation_button.is_visible_in_tree(),"initial summary hides secondary controls")
+			for btn:Button in [panel.home_button,panel.stats_button]:
+				check(btn.is_visible_in_tree(),"summary action visible")
+				check(bounds.encloses(btn.get_global_rect()),"summary action within bounds")
+			panel.stats_button.pressed.emit()
+			await frames()
+			check(panel.stats_scroll.visible and panel.stats_actions.visible,"stats reveals current fight contributions, secondary actions")
+			for btn:Button in [panel.home_button,panel.stats_button,panel.replay_button,panel.formation_button,panel.list_button]:
 				check(bounds.encloses(btn.get_global_rect()),"%s %s button '%s' fully visible" % [dims,scenario[2],btn.text])
 				check(minf(btn.size.x,btn.size.y)*px_per_unit>=44.0,"target at least 44 px")
 			for label:Label in panel.find_children("*","Label",true,false):
 				if not label.is_visible_in_tree():
 					continue
-				check(bounds.encloses(label.get_global_rect()),"%s %s label within viewport '%s'" % [dims,scenario[2],label.text])
+				if not panel.stats_scroll.is_ancestor_of(label):
+					check(bounds.encloses(label.get_global_rect()),"%s %s label within viewport '%s'" % [dims,scenario[2],label.text])
+				else:
+					check(label.get_global_rect().position.x >= panel.stats_scroll.global_position.x and label.get_global_rect().end.x <= panel.stats_scroll.get_global_rect().end.x, "stats row within horizontal scroll viewport")
 				if label.autowrap_mode!=TextServer.AUTOWRAP_OFF:
 					check(label.get_visible_line_count()>=label.get_line_count(),"wrapped label not clipped")
 			var who:Label=panel.rows[0].get_parent().get_child(0)
