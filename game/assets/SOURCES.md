@@ -115,3 +115,7 @@ Kenney UI Pack 2.0 (CC0-1.0), four verified original SVGs and color-only derivat
 ## OC008 illustrated controls
 
 45 original OverDogs vector pictograms under `ui/icons`, not generated from third-party glyphs. [Art and source change report](../../docs/visual/OC008_ICON_ART.md) and exact SHA-256 [ledger](../data/ui-icon-art-v2.json).
+
+## OC009 rounded HUD
+
+The OC007 CC0 original asset files/notice remain exact. Current skin shapes and rounded meter are the project-authored curves documented in [OC009](../../docs/visual/OC009_SOFT_ROUNDED_HUD.md); no additional art pack imported.

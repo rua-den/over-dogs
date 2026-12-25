@@ -66,3 +66,7 @@ Project Godot dùng cùng `res://assets/icon.png` cho icon và ảnh khởi đ�
 ### OC008 Illustrated UI pictograms
 
 [Original 45-icon family](visual/OC008_ICON_ART.md): replacement vector shapes, no third-party paths, intentional original Kenney HUD and Void special skill art retained.
+
+### OC009 Soft rounded HUD
+
+[Rounded HUD adaptations](visual/OC009_SOFT_ROUNDED_HUD.md): curved button/card outlines, softer state panels and rounded HP/ATB backing; same source license, icons, hit targets and gameplay.
