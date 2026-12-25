@@ -134,13 +134,21 @@ func show_hint(text: String, action: String) -> void:
 	_column.move_child(hint_button, replay_button.get_index())
 
 
-## One short next action, only after the guided first win.
+## The reward was credited at victory. Preserve the original route, but make
+## inspecting that reward the one primary action on the guided first clear.
 func show_first_win_coach() -> void:
-	var next := UiTheme.label(OdLocale.text("Thắng rồi! Chạm mũi tên để nhận thưởng."), 15, UiTheme.GOLD, true)
-	next.name = "FirstWinCoach"
-	next.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	next.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	next.custom_minimum_size = Vector2(300, 0)
-	_column.add_child(next)
-	_column.move_child(next, replay_button.get_index())
+	var secondary := list_button.get_parent()
+	var row := replay_button.get_index()
+	list_button.reparent(_column, false)
+	_column.move_child(list_button, row)
+	replay_button.reparent(secondary, false)
+	secondary.move_child(replay_button, 0)
+	replay_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UiTheme.set_gold(replay_button, false)
+	var label := OdLocale.text("Xem phần thưởng")
+	UiTheme.decorate(list_button, "chest", 24)
+	list_button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	list_button.text = label
+	list_button.tooltip_text = label
+	list_button.accessibility_name = label
 	UiTheme.set_gold(list_button, true)

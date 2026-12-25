@@ -59,7 +59,8 @@ var _buttons_layer: Control
 var _banner_left: float = 0.0
 var _card_text: Label
 var _card_title: Label
-var _card_at_top: bool = true
+var _card_external := false
+var _card_at_top := true
 
 
 func _init() -> void:
@@ -101,13 +102,16 @@ func _init() -> void:
 	add_child(banner)
 
 	card = PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiTheme.box(Color(0.08, 0.17, 0.13, 0.94), UiTheme.GOLD, 2))
+	var card_style := UiTheme.box(Color(0.08, 0.17, 0.13, 0.94), UiTheme.GOLD, 2)
+	card_style.set_content_margin_all(4)
+	card.add_theme_stylebox_override("panel", card_style)
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.visible = false
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 0)
 	card.add_child(column)
 	_card_title = UiTheme.label("", 15, UiTheme.GOLD, true)
+	_card_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_card_title)
 	_card_text = UiTheme.label("", 13)
 	_card_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -505,6 +509,14 @@ func walk_home(ms: float) -> void:
 			token.go_home(Vector2(lerpf(start.x, middle, 0.45), size.y + cell_px * 0.2), ms)
 
 
+## Put setup details in the battle screen's layout, outside the playable grid.
+func mount_card(host: Container) -> void:
+	card.reparent(host, false)
+	_card_external = true
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_vertical = Control.SIZE_FILL
+
+
 func show_card(title: String, text: String, at_top: bool) -> void:
 	_card_title.text = title
 	_card_text.text = text
@@ -514,9 +526,9 @@ func show_card(title: String, text: String, at_top: bool) -> void:
 
 
 func _place_card() -> void:
-	if not card.visible:
+	if not card.visible or _card_external:
 		return
-	# Cho dòng chữ đúng bề rộng trước, không thì thẻ cao theo lúc còn hẹp.
+	# Standalone Board fallback; BattleScreen always mounts a sibling inspector.
 	_card_text.custom_minimum_size.x = size.x - 40
 	card.size = Vector2(size.x - 12, 0)
 	card.position = Vector2(6, 6 if _card_at_top else size.y - card.get_combined_minimum_size().y - 6)
@@ -548,9 +560,10 @@ func _layout() -> void:
 	_cancel_drag()
 	var old_origin := origin
 	var old_cell := cell_px
-	cell_px = floorf(minf(size.x / COLS, (size.y - BANNER_STRIP) / ROWS))
+	var strip := BANNER_STRIP if fighting else 0.0
+	cell_px = maxf(1.0, floorf(minf(size.x / COLS, (size.y - strip) / ROWS)))
 	origin = ((size - Vector2(COLS, ROWS) * cell_px) * 0.5).floor()
-	origin.y = maxf(origin.y, BANNER_STRIP)
+	origin.y = maxf(origin.y, strip)
 	for cell: int in cell_buttons:
 		var node: Button = cell_buttons[cell]
 		node.position = cell_position(cell)

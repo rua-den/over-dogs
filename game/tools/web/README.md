@@ -13,3 +13,14 @@ Phục vụ toàn bộ thư mục build/web qua HTTPS. Bản này dùng WebGL2, 
 Bản Web Playtest bật nhật ký ban đầu. Chọn Cài đặt → Tải log CSV để lấy overdogs-log.csv. Có thể tắt hoặc xóa nhật ký tại đó. Dữ liệu nằm trong trình duyệt của thiết bị đang chơi, cùng nguồn với bản lưu. Chế độ riêng tư hoặc xóa dữ liệu trang có thể làm mất nhật ký. Game không gửi log tự động.
 
 Khi kiểm tra, chọn cún, cho ăn, đổi vị trí rồi hoàn tất một trận. Kiểm tra starter, feed_intro, stage_start và win hoặc loss. Cột seconds ghi số giây từ đầu phiên. Cột detail dùng mã cún, không dùng tên tự đặt.
+
+Nếu chỉ đổi màn hình khởi động của một **bản Web đã đóng gói** bằng script này, chạy
+`python3 game/tools/web/package_web.py --bootstrap-only build/web`.
+Lệnh này chỉ sửa `index.html`; không xuất lại game, không thay JS/PCK/engine và có thể chạy lại.
+Khi đổi gameplay vẫn phải xuất đúng `index.pck` từ commit cần phát hành, đối chiếu phiên bản Godot và preset.
+
+Nếu trình duyệt không khởi động được, người chơi có thể thử lại hoặc tự sao chép trạng thái hỗ trợ WebGL 2, WebAssembly và bộ giải nén. Không gửi chẩn đoán tự động; nội dung không chứa đường dẫn, thông tin thiết bị hay dữ liệu người chơi.
+Chạy test hai luồng đóng gói: `python3 -m unittest discover -s game/tools/web -v`.
+Kiểm tra luồng JavaScript trên HTML đã đóng gói bằng Node 18+:
+`node game/tools/web/smoke_packaged_shell.cjs build/web/index.html`.
+Đây là test shell với DOM/engine giả, không thay cho chạy Godot trong trình duyệt thật.
