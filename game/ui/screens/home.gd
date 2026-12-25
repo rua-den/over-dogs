@@ -50,7 +50,7 @@ func build() -> void:
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin_box(self).add_child(column)
 	var hud := PanelContainer.new()
-	hud.add_theme_stylebox_override("panel", UiTheme.box(Color(UiTheme.BG, 0.94), UiTheme.GOLD, 2))
+	hud.add_theme_stylebox_override("panel", UiTheme.box(Color(UiTheme.BG, 0.94), UiTheme.BORDER, 1))
 	column.add_child(hud)
 	var strip := row(hud)
 	var words := VBoxContainer.new()
@@ -230,7 +230,7 @@ func _build_bottom() -> void:
 			continue
 		nav_button.custom_minimum_size.x = 76
 		nav_button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		nav_button.add_theme_constant_override("icon_max_width", 24)
+		nav_button.add_theme_constant_override("icon_max_width", 20)
 		var label := UiTheme.label(OdLocale.text(entry[1]), 12, UiTheme.INK, true)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		nav_button.add_child(label)

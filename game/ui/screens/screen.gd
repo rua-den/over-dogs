@@ -100,8 +100,8 @@ func pinned_row(gap: int = 8) -> HBoxContainer:
 
 
 func toast_slot(_parent: Control) -> void:
-	toast_label = wrapped("", 14, UiTheme.GOLD_INK, true, true)
-	toast_label.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.GOLD))
+	toast_label = wrapped("", 14, UiTheme.PRIMARY_INK, true, true)
+	toast_label.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.PRIMARY))
 	toast_label.visible = false
 	add_child(toast_label)
 	toast_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE, Control.PRESET_MODE_MINSIZE, 12)
@@ -169,7 +169,7 @@ func wrapped(text: String, font_size: int = 15, color: Color = UiTheme.INK, bold
 	return node
 
 
-func card(parent: Control, border: Color = Color("#4d8570")) -> VBoxContainer:
+func card(parent: Control, border: Color = UiTheme.BORDER) -> VBoxContainer:
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", UiTheme.panel_box(UiTheme.PANEL, border))
 	panel.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -234,8 +234,8 @@ func tile(action: Callable, min_size: Vector2, content: Array, gold: bool = fals
 		part.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		column.add_child(part)
 	if gold:
-		node.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.PANEL_HI, UiTheme.GOLD, 3))
-		node.add_theme_stylebox_override("hover", UiTheme.box(UiTheme.PANEL_HI, UiTheme.GOLD, 3))
+		node.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.PANEL_HI, UiTheme.PRIMARY, 3))
+		node.add_theme_stylebox_override("hover", UiTheme.box(UiTheme.PANEL_HI, UiTheme.PRIMARY, 3))
 	return node
 
 
@@ -257,20 +257,18 @@ static func stars(count: int) -> String:
 	return "★".repeat(count) + "☆".repeat(5 - count)
 
 
-## D2–D6 in prototypes/game-map/screens.css use cream book/card paper under
-## a forest/gold navigation shell. Scope this to the native profile & inventory;
-## other screens and buttons retain their existing rendering and color tokens.
+## D2–D6 keep the light book/card contrast from the board in a cool porcelain palette.
 func paper_cards() -> void:
 	for panel: PanelContainer in body.find_children("*", "PanelContainer", true, false):
 		var old := panel.get_theme_stylebox("panel") as StyleBoxFlat
 		if old == null:
 			continue
-		var paper := UiTheme.panel_box(Color("#fbf4d6"), old.border_color if old.border_color != Color("#4d8570") else Color("#b9bb96"))
+		var paper := UiTheme.panel_box(UiTheme.PAPER, old.border_color if old.border_color != UiTheme.BORDER else UiTheme.PAPER_BORDER)
 		paper.set_corner_radius_all(10)
 		paper.set_content_margin_all(10)
-		if old.border_color == UiTheme.GOLD:
-			paper.bg_color = Color("#fff0bd")
-			paper.border_color = Color("#d18e1c")
+		if old.border_color in [UiTheme.GOLD, UiTheme.PRIMARY]:
+			paper.bg_color = UiTheme.PAPER_SELECTED
+			paper.border_color = UiTheme.PAPER_ACCENT
 		panel.add_theme_stylebox_override("panel", paper)
 		for label: Label in panel.find_children("*", "Label", true, false):
 			var ink := label.get_theme_color("font_color")
@@ -279,9 +277,11 @@ func paper_cards() -> void:
 			elif ink == UiTheme.HP_LOW:
 				ink = Color("#a33e24")
 			elif ink == UiTheme.GOLD:
-				ink = Color("#75480c")
+				ink = Color("#795216")
+			elif ink == UiTheme.PRIMARY:
+				ink = Color("#175b55")
 			elif ink == UiTheme.MUTED:
-				ink = Color("#526451")
+				ink = UiTheme.PAPER_MUTED
 			else:
-				ink = Color("#254238")
+				ink = UiTheme.PAPER_INK
 			label.add_theme_color_override("font_color", ink)

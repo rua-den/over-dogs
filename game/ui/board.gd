@@ -107,7 +107,7 @@ func _init() -> void:
 	add_child(banner)
 
 	card = PanelContainer.new()
-	var card_style := UiTheme.box(Color(0.08, 0.17, 0.13, 0.94), UiTheme.GOLD, 2)
+	var card_style := UiTheme.box(Color(UiTheme.BG, 0.94), UiTheme.PRIMARY, 2)
 	card_style.set_content_margin_all(4)
 	card.add_theme_stylebox_override("panel", card_style)
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -115,7 +115,7 @@ func _init() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 0)
 	card.add_child(column)
-	_card_title = UiTheme.label("", 15, UiTheme.GOLD, true)
+	_card_title = UiTheme.label("", 15, UiTheme.PRIMARY, true)
 	_card_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_card_title)
 	_card_text = UiTheme.label("", 13)

@@ -70,7 +70,7 @@ func build() -> void:
 		chapter_buttons.append(tab)
 	if lesson:
 		(tabs if chapter_scroll == null else chapter_scroll).hide()
-	route_status = wrapped("", 16 if lesson else 14, UiTheme.GOLD if lesson else UiTheme.MUTED, true)
+	route_status = wrapped("", 16 if lesson else 14, UiTheme.PRIMARY if lesson else UiTheme.MUTED, true)
 	if not lesson and app.unlocked("tower"):
 		var links := row(body, 4)
 		links.add_child(route_status)
@@ -115,7 +115,7 @@ func build() -> void:
 	_trail.resized.connect(_place)
 	trail_scroll.add_child(_trail)
 
-	_info = card(body, UiTheme.GOLD)
+	_info = card(body, UiTheme.PRIMARY)
 	fight_button = primary("", _enter_selected)
 	# Keep the main map action prominent; compact sizing applies to secondary navigation.
 	fight_button.custom_minimum_size.y = 56
@@ -259,15 +259,15 @@ func _style(node: Button, n: int) -> void:
 	var done: bool = n <= player.state.claimed
 	var fill := UiTheme.PANEL_HI
 	if n > app.max_open_stage():
-		fill = Color("#1b3a30")
+		fill = UiTheme.BG
 	elif not done:
-		fill = UiTheme.GOLD
+		fill = UiTheme.PRIMARY
 	elif _boss(n):
 		fill = Color("#7a3b30")
-	var border := Color.WHITE if n == selected else (UiTheme.GOLD if done else Color("#4d8570"))
+	var border := Color.WHITE if n == selected else (UiTheme.PRIMARY if done else UiTheme.BORDER)
 	if lesson and n == 1:
 		fill = UiTheme.PANEL
-		border = UiTheme.GOLD
+		border = UiTheme.PRIMARY
 	var style := UiTheme.box(fill, border, 4 if n == selected else 3)
 	style.set_corner_radius_all(int(node.size.x / 2.0))
 	style.set_content_margin_all(2)
@@ -276,7 +276,7 @@ func _style(node: Button, n: int) -> void:
 	style.shadow_size = 3
 	for state: String in ["normal", "hover", "pressed", "disabled"]:
 		node.add_theme_stylebox_override(state, style)
-	var ink := UiTheme.GOLD_INK if fill == UiTheme.GOLD else UiTheme.INK
+	var ink := UiTheme.PRIMARY_INK if fill == UiTheme.PRIMARY else UiTheme.INK
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
 		node.add_theme_color_override(state, ink)
 	for words: Node in node.find_children("*", "Label", true, false):
@@ -341,8 +341,8 @@ func _draw_trail() -> void:
 	if stage_buttons.has(selected):
 		var focus: Button = stage_buttons[selected]
 		var center := focus.position + focus.size / 2
-		_trail.draw_circle(center, focus.size.x * 0.5 + 10, Color("#ffca4c55"))
-		_trail.draw_arc(center, focus.size.x * 0.5 + 6, 0, TAU, 48, UiTheme.GOLD, 3.0, true)
+		_trail.draw_circle(center, focus.size.x * 0.5 + 10, Color(UiTheme.PRIMARY, 0.32))
+		_trail.draw_arc(center, focus.size.x * 0.5 + 6, 0, TAU, 48, UiTheme.PRIMARY, 3.0, true)
 
 
 func _scroll_to_current() -> void:

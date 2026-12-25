@@ -33,7 +33,7 @@ func build() -> void:
 		view.celebrate()
 
 	var status_row := row(body, 4)
-	status_row.add_child(wrapped(OdLocale.text("%s · tầm %d", [OdLocale.text(Texts.ROLES[data.role]), data.range]), 14, UiTheme.GOLD, true))
+	status_row.add_child(wrapped(OdLocale.text("%s · tầm %d", [OdLocale.text(Texts.ROLES[data.role]), data.range]), 14, UiTheme.PRIMARY, true))
 
 	_build_skill(data, dog)
 	_equipped_strip(dog.gear)
@@ -61,7 +61,7 @@ func build() -> void:
 # Character sheet is read-only. All swaps, upgrades and Quick Equip stay in Bag.
 func _equipped_strip(gear: Dictionary) -> void:
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.PANEL, Color("#4d8570"), 1))
+	panel.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.PANEL, UiTheme.BORDER, 1))
 	body.add_child(panel)
 	var strip := row(panel, 3)
 	strip.name = "ProfileLoadout"
@@ -107,7 +107,7 @@ func _build_skill(data: Dictionary, dog: Dictionary) -> void:
 	var kind := String(data.skill.kind)
 	var skill: Array = Texts.SKILLS[kind]
 	var title := OdLocale.text(skill[0])
-	var box := card(body, UiTheme.GOLD)
+	var box := card(body, UiTheme.PRIMARY)
 	var details := button(title + "   ›", _skill_steps.bind(data, dog), 56, 56)
 	details.name = "SkillDetails"
 	details.focus_mode = Control.FOCUS_ALL
@@ -115,13 +115,13 @@ func _build_skill(data: Dictionary, dog: Dictionary) -> void:
 	details.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
 	details.icon = SkillArt.BY_KIND[kind]
 	details.expand_icon = true
-	details.add_theme_constant_override("icon_max_width", 40)
+	details.add_theme_constant_override("icon_max_width", 34)
 	details.accessibility_name = OdLocale.text("Xem mốc kỹ năng: %s", title)
 	details.tooltip_text = details.accessibility_name
 	box.add_child(details)
 	box.add_child(wrapped(OdLocale.text(skill[1]), 15, UiTheme.INK))
 	var now := Progression.build_unit(dog_id, dog, player.state.slots, player.state.team)
-	var preview := wrapped(DogBattle.skill_preview(now), 14, UiTheme.GOLD, true)
+	var preview := wrapped(DogBattle.skill_preview(now), 14, UiTheme.PRIMARY, true)
 	preview.name = "SkillPreview"
 	box.add_child(preview)
 
@@ -147,7 +147,7 @@ func _skill_steps(data: Dictionary, dog: Dictionary) -> void:
 	var rail := HBoxContainer.new()
 	rail.name = "SkillMilestones"
 	rail.add_theme_constant_override("separation", 6)
-	var selected_title := wrapped("", 16, UiTheme.GOLD, true)
+	var selected_title := wrapped("", 16, UiTheme.PRIMARY, true)
 	selected_title.name = "TierStatus"
 	var stats := wrapped("", 16, UiTheme.INK, true)
 	stats.name = "TierEffect"
@@ -174,7 +174,7 @@ func _skill_steps(data: Dictionary, dog: Dictionary) -> void:
 		tab.expand_icon = true
 		tab.add_theme_constant_override("icon_max_width", 18)
 		tab.add_theme_constant_override("h_separation", 3)
-		tab.add_theme_stylebox_override("pressed", UiTheme.box(Color("#315c45"), UiTheme.GOLD, 2))
+		tab.add_theme_stylebox_override("pressed", UiTheme.box(UiTheme.SELECTION, UiTheme.PRIMARY, 2))
 		tab.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
 		rail.add_child(tab)
 	var active := rail.get_child(active_index) as Button
