@@ -16,6 +16,8 @@ Repo chưa có tệp LICENSE chung. [Ghi chú của bản HTML](../prototypes/p0
 
 ## Hình ảnh
 
+HUD OC007: Kenney UI Pack 2.0, CC0-1.0, bốn vector gốc có SHA khớp hai bản sao độc lập; [hồ sơ nguồn + giấy phép](visual/OC007_FREE_HUD.md). Chỉ tài nguyên này thuộc CC0, không thay quyền các asset khác.
+
 Biểu tượng kỹ năng mượn từ VOID REBIRTH theo yêu cầu chủ dự án: [nguồn, phiên bản, đăng ký và SHA-256 từng tệp](visual/DOG_SKILL_ICON_SOURCES.md). Không áp dụng một giấy phép chung cho tài nguyên khác.
 
 | Nhóm | Tệp | Nguồn tìm thấy | Bằng chứng | Dùng thương mại | Cần làm |

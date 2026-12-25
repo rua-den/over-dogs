@@ -239,8 +239,8 @@ func tile(action: Callable, min_size: Vector2, content: Array, gold: bool = fals
 		part.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		column.add_child(part)
 	if gold:
-		node.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.PANEL_HI, UiTheme.PRIMARY, 3))
-		node.add_theme_stylebox_override("hover", UiTheme.box(UiTheme.PANEL_HI, UiTheme.PRIMARY, 3))
+		node.add_theme_stylebox_override("normal", UiTheme.hud_skin("selected_tile"))
+		node.add_theme_stylebox_override("hover", UiTheme.hud_skin("selected_tile"))
 	return node
 
 
@@ -265,15 +265,13 @@ static func stars(count: int) -> String:
 ## D2–D6 keep the light book/card contrast from the board in a cool porcelain palette.
 func paper_cards() -> void:
 	for panel: PanelContainer in body.find_children("*", "PanelContainer", true, false):
-		var old := panel.get_theme_stylebox("panel") as StyleBoxFlat
+		var old := panel.get_theme_stylebox("panel")
 		if old == null:
 			continue
-		var paper := UiTheme.panel_box(UiTheme.PAPER, old.border_color if old.border_color != UiTheme.BORDER else UiTheme.PAPER_BORDER)
-		paper.set_corner_radius_all(10)
-		paper.set_content_margin_all(10)
-		if old.border_color in [UiTheme.GOLD, UiTheme.PRIMARY]:
-			paper.bg_color = UiTheme.PAPER_SELECTED
-			paper.border_color = UiTheme.PAPER_ACCENT
+		var border: Color = old.border_color if old is StyleBoxFlat else old.get_meta("hud_border", UiTheme.BORDER)
+		var selected := border in [UiTheme.GOLD, UiTheme.PRIMARY]
+		var paper := UiTheme.panel_box(UiTheme.PAPER_SELECTED if selected else UiTheme.PAPER,
+			UiTheme.PAPER_ACCENT if selected else UiTheme.PAPER_BORDER)
 		panel.add_theme_stylebox_override("panel", paper)
 		for label: Label in panel.find_children("*", "Label", true, false):
 			var ink := label.get_theme_color("font_color")

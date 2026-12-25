@@ -46,6 +46,38 @@ static func box(color: Color, border: Color = Color.TRANSPARENT, width: int = 0)
 	return style
 
 
+const HUD_SKINS := {
+	"normal": preload("res://assets/hud/kenney-ui-pack/skin_normal.svg"),
+	"hover": preload("res://assets/hud/kenney-ui-pack/skin_hover.svg"),
+	"pressed": preload("res://assets/hud/kenney-ui-pack/skin_pressed.svg"),
+	"disabled": preload("res://assets/hud/kenney-ui-pack/skin_disabled.svg"),
+	"selected_tile": preload("res://assets/hud/kenney-ui-pack/skin_selected_tile.svg"),
+	"primary": preload("res://assets/hud/kenney-ui-pack/skin_primary.svg"),
+	"primary_hover": preload("res://assets/hud/kenney-ui-pack/skin_primary_hover.svg"),
+	"primary_pressed": preload("res://assets/hud/kenney-ui-pack/skin_primary_pressed.svg"),
+	"panel": preload("res://assets/hud/kenney-ui-pack/skin_panel.svg"),
+	"panel_active": preload("res://assets/hud/kenney-ui-pack/skin_panel_active.svg"),
+	"panel_danger": preload("res://assets/hud/kenney-ui-pack/skin_panel_danger.svg"),
+	"panel_reward": preload("res://assets/hud/kenney-ui-pack/skin_panel_reward.svg"),
+	"paper_reward": preload("res://assets/hud/kenney-ui-pack/skin_paper_reward.svg"),
+	"paper": preload("res://assets/hud/kenney-ui-pack/skin_paper.svg"),
+	"paper_active": preload("res://assets/hud/kenney-ui-pack/skin_paper_active.svg"),
+	"header": preload("res://assets/hud/kenney-ui-pack/skin_header.svg"),
+}
+const HUD_METER: Texture2D = preload("res://assets/hud/kenney-ui-pack/meter.svg")
+
+## The underlying Kenney vector paths retain their authored corner radius, bevel
+## and recessed panel lines; palette-only derivatives create readable states.
+static func hud_skin(key: String, margin: float = 6.0) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = HUD_SKINS[key]
+	style.set_texture_margin_all(8.0)
+	if key in ["normal", "hover", "disabled", "selected_tile", "primary", "primary_hover"]:
+		style.set_texture_margin(SIDE_BOTTOM, 12.0)
+	style.set_content_margin_all(margin)
+	return style
+
+
 static func icon(key: String) -> Texture2D:
 	if key == "back":
 		return BACK_ICON
@@ -94,11 +126,12 @@ static func make() -> Theme:
 	theme.set_font("font", "Button", BOLD)
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		theme.set_color(state, "Button", INK)
-	theme.set_stylebox("normal", "Button", box(PANEL_HI, BORDER, 1))
-	theme.set_stylebox("hover", "Button", box(SELECTION, PRIMARY, 1))
-	theme.set_stylebox("pressed", "Button", box(SELECTION, PRIMARY, 2))
+	theme.set_stylebox("normal", "Button", hud_skin("normal"))
+	theme.set_stylebox("hover", "Button", hud_skin("hover"))
+	theme.set_stylebox("pressed", "Button", hud_skin("pressed"))
+	theme.set_stylebox("hover_pressed", "Button", hud_skin("pressed"))
 	theme.set_stylebox("focus", "Button", StyleBoxEmpty.new())
-	theme.set_stylebox("disabled", "Button", box(Color("#203138"), Color("#415963"), 1))
+	theme.set_stylebox("disabled", "Button", hud_skin("disabled"))
 	theme.set_color("font_disabled_color", "Button", Color("#90a4aa"))
 	theme.set_stylebox("panel", "PanelContainer", panel_box())
 	theme.set_stylebox("normal", "LineEdit", box(Color("#142a30"), PRIMARY, 2))
@@ -117,9 +150,21 @@ static func make() -> Theme:
 	return theme
 
 
-static func panel_box(color: Color = PANEL, border: Color = BORDER) -> StyleBoxFlat:
-	var style := box(color, border, 2)
-	style.set_content_margin_all(10)
+static func panel_box(color: Color = PANEL, border: Color = BORDER) -> StyleBoxTexture:
+	var selected := border in [PRIMARY, PAPER_ACCENT]
+	var key: String
+	if border == FOE:
+		key = "panel_danger"
+	elif border == GOLD:
+		key = "paper_reward" if color in [PAPER, PAPER_SELECTED, INK] else "panel_reward"
+	elif color in [PAPER, PAPER_SELECTED, INK]:
+		key = "paper_active" if selected or color == PAPER_SELECTED else "paper"
+	elif color.r < PANEL.r and color.g < PANEL.g:
+		key = "header"
+	else:
+		key = "panel_active" if selected else "panel"
+	var style := hud_skin(key, 10.0)
+	style.set_meta("hud_border", border)
 	return style
 
 
@@ -149,8 +194,8 @@ static func set_gold(node: Button, gold: bool) -> void:
 	_apply_icon_ink(node)
 	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
 		if gold:
-			var fill := PRIMARY_HOVER if state == "hover" else (PRIMARY_PRESSED if state in ["pressed", "hover_pressed"] else PRIMARY)
-			node.add_theme_stylebox_override(state, box(fill, PRIMARY_EDGE, 1))
+			var skin := "primary_hover" if state == "hover" else ("primary_pressed" if state in ["pressed", "hover_pressed"] else "primary")
+			node.add_theme_stylebox_override(state, hud_skin(skin))
 		else:
 			node.remove_theme_stylebox_override(state)
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:

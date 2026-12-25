@@ -637,10 +637,15 @@ func _draw_bars() -> void:
 	var x := s * 0.08
 	var w := s * 0.84
 	var y := s - 14.0
-	draw_rect(Rect2(x - 1, y - 1, w + 2, 14), Color(0.08, 0.06, 0.04, 0.92))
+	# Actual source vector is sampled at the existing 14px combined HUD footprint.
+	draw_texture_rect(UiTheme.HUD_METER, Rect2(x - 1, y - 1, w + 2, 14), false, Color("#263840"))
+	# Distinct recessed HP/ATB tracks stay visible even at zero fill.
+	draw_rect(Rect2(x, y, w, 6), Color("#17252a"))
+	draw_rect(Rect2(x, y + 7, w, 5), Color("#17252a"))
 	var ratio := clampf(_bar_hp / unit.max_hp, 0.0, 1.0)
 	var hp_color := UiTheme.HP_LOW if ratio <= 0.3 else (UiTheme.FOE if unit.is_foe else UiTheme.HP)
-	draw_rect(Rect2(x, y, w * ratio, 6), hp_color)
+	if ratio > 0.0:
+		draw_texture_rect(UiTheme.HUD_METER, Rect2(x, y, w * ratio, 6), false, hp_color)
 	var real := clampf(float(shown_hp) / unit.max_hp, 0.0, 1.0)
 	if ratio > real:
 		draw_rect(Rect2(x + w * real, y, w * (ratio - real), 6), Color(1, 1, 1, 0.85))
@@ -652,4 +657,6 @@ func _draw_bars() -> void:
 		gauge_color = Color(0.35, 1.0, 1.0) if _flash_up else Color(1.0, 0.4, 0.95)
 		height = 6.0
 		draw_rect(Rect2(x - 2, y + 5, w + 4, 10), gauge_color, false, 1.5)
-	draw_rect(Rect2(x, y + 7, w * clampf(_bar_gauge / 1000.0, 0.0, 1.0), height), gauge_color)
+	var gauge_ratio := clampf(_bar_gauge / 1000.0, 0.0, 1.0)
+	if gauge_ratio > 0.0:
+		draw_texture_rect(UiTheme.HUD_METER, Rect2(x, y + 7, w * gauge_ratio, height), false, gauge_color)
