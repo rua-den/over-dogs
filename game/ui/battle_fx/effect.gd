@@ -4,6 +4,13 @@ extends Node2D
 const UiTheme := preload("res://ui/ui_theme.gd")
 const UnitToken := preload("res://ui/unit_token.gd")
 
+## First-party VOID REBIRTH contact atlas, 3 independently drawn 128px frames.
+## Pinned registration / provenance: game/assets/SOURCES.md.
+const VOID_CONTACT := preload("res://assets/vfx/void_gloves_contact.png")
+const VOID_CELL := 128.0
+const CONTACT_END_MS := 200.0
+
+var contact_art := false
 var fx_kind: String = ""
 var from: Vector2
 var to: Vector2
@@ -36,6 +43,8 @@ func _draw() -> void:
 	var fade := 1.0 - clampf((t - 0.7) / 0.3, 0.0, 1.0)
 	match fx_kind:
 		"num_damage":
+			if contact_art:
+				_draw_contact()
 			_label("-" + text, Color.WHITE, Color("#a5140a"), fade, 0.0)
 		"num_heal":
 			_plus(Vector2(rect.position.x + s * 0.10, rect.get_center().y), s * 0.09, Color(UiTheme.HP, fade))
@@ -51,8 +60,8 @@ func _draw() -> void:
 			var up := fx_kind == "gauge_up"
 			var color := Color(0.35, 1.0, 1.0, fade) if up else Color(1.0, 0.4, 0.95, fade)
 			var dir := -1.0 if up else 1.0
-			for i: int in 3:
-				var y := s * 0.30 + dir * (i - 1) * s * 0.14 + dir * t * s * 0.18
+			for i: int in 2:
+				var y := s * 0.30 + dir * (i - 0.5) * s * 0.14 + dir * t * s * 0.18
 				var c := to + Vector2(s * 0.30, y - s * 0.2)
 				draw_polyline(PackedVector2Array([c + Vector2(-s * 0.13, -dir * s * 0.07), c,
 						c + Vector2(s * 0.13, -dir * s * 0.07)]), Color(0.05, 0, 0.08, fade), 6.0)
@@ -92,13 +101,10 @@ func _draw() -> void:
 		"bubble":
 			var shield_at := to + Vector2(s * 0.32, s * (0.19 - t * 0.22))
 			_shield_icon(shield_at, s * 0.115, Color(0.31, 0.85, 1, fade), false)
-			for i: int in 3:
-				var angle := t * 1.4 + TAU * i / 3
-				draw_arc(to, s * (0.37 + 0.21 * t), angle, angle + 0.8, 14, Color(0.42, 0.9, 1.0, fade), 2.0, true)
-			var r := s * (0.30 + 0.22 * minf(1.0, t * 3.0))
-			draw_circle(to, r, Color(0.45, 0.8, 1.0, 0.10 * fade))
-			draw_arc(to, r, 0, TAU, 32, Color(0.8, 0.96, 1.0, fade), 3.0, true)
-			draw_arc(to, r * 0.75, PI * 1.05, PI * 1.45, 10, Color(1, 1, 1, fade), 3.0, true)
+			# Short flanking arcs leave the face, HP/ATB bars and post visible.
+			for angle: float in [0.15, PI - 1.0]:
+				draw_arc(to, s * (0.30 + 0.08 * t), angle, angle + 0.85, 8,
+						Color(0.65, 0.93, 1.0, fade), 2.5, true)
 		"alert":
 			var at := rect.get_center()
 			var r := rect.size.x * 0.5
@@ -139,15 +145,10 @@ func _draw() -> void:
 				draw_circle(to, s * (0.6 + i * 0.35) * grow, Color(1.0, 0.82, 0.25, 0.22 * fade))
 			draw_arc(to, s * 1.3 * grow, 0, TAU, 40, Color(1.0, 0.9, 0.45, fade), 4.0, true)
 		"heart":
-			for i: int in 4:
-				var origin := to + Vector2((i - 1.5) * s * 0.2, s * (0.34 - t * 0.62 - 0.12 * (i % 2)))
-				_plus(origin, s * 0.052, Color(0.54, 1.0, 0.63, sin(PI * t)))
-			for side: float in [-1.0, 1.0]:
-				var at := to + Vector2(side * s * 0.40, -s * 0.12 - t * s * 0.25 - side * s * 0.05)
-				_heart(at, s * 0.06, Color(1.0, 0.35, 0.55, fade))
+			var lift := s * (0.20 - t * 0.23)
+			_heart(to + Vector2(-s * 0.27, lift), s * 0.092, Color(1.0, 0.40, 0.58, fade))
+			_plus(to + Vector2(s * 0.27, lift), s * 0.075, Color(0.59, 1.0, 0.70, fade))
 		"bite":
-			if t > 0.35:
-				_burst((t - 0.35) / 0.65, (to - from).angle(), Color("#ff855d"))
 			var gap := s * 0.16 * (1.0 - minf(1.0, t * 2.5))
 			for half: float in [-1.0, 1.0]:
 				var base := to + Vector2(0, half * (gap + s * 0.11))
@@ -179,10 +180,11 @@ func _draw() -> void:
 				draw_polyline(points, Color(1, 0.9, 0.4, fade), 3.0, true)
 				_star(points[-1], s * 0.13, Color(1, 0.99, 0.81, fade))
 		"impact":
-			_burst(t, (to - from).angle(), Color("#ffac3b"))
+			# Movement/landing cue only. Actual HP loss draws the separate contact sprite.
+			var feet := to + Vector2(0, s * 0.24)
+			draw_arc(feet, s * (0.10 + t * 0.18), 0.15, PI - 0.15, 10,
+					Color(0.96, 0.83, 0.58, (1.0 - t) * 0.80), 2.0, true)
 		"bark_ring":
-			if t > 0.46:
-				_burst((t - 0.46) / 0.54, (to - from).angle(), Color("#ffcd60"))
 			var dir := (to - from).angle()
 			for i: int in 3:
 				var k := t * 1.4 - i * 0.18
@@ -364,16 +366,31 @@ func _mound(at: Vector2, r: float, alpha: float) -> void:
 	draw_polyline(points, Color(0.2, 0.11, 0.03, alpha), 2.0, true)
 
 
-## A short directional flash stays local to the contact cell.
-func _burst(t: float, direction: float, tint: Color) -> void:
-	var travel := 1.0 - (1.0 - t) * (1.0 - t)
-	var alpha := 1.0 - t
-	draw_circle(to, s * 0.31 * alpha, Color(1, 0.98, 0.78, alpha))
-	draw_arc(to, s * (0.14 + travel * 0.31), direction - 1.8, direction + 1.8, 18, Color(tint, alpha), 3.0, true)
-	for i: int in 7:
-		var ray := Vector2.from_angle(direction + TAU * i / 7.0)
-		var base := to + ray * s * (0.12 + travel * 0.32)
-		var side := ray.orthogonal() * s * (0.048 * alpha + 0.005)
-		var tip := base + ray * s * (0.12 if i % 2 else 0.26)
-		draw_colored_polygon(PackedVector2Array([base - side, tip, base + side]), Color(tint, alpha))
-		draw_line(base, tip, Color(1.0, 1.0, 0.84, alpha), 1.5, true)
+## Atlas registration from Void: pivot (64,64), x=0/128/256, durations 40/80/80 ms.
+## Never interpreted as simulation time. At x4 the event label still has its normal lifetime.
+static func contact_frame(local_ms: float) -> int:
+	if local_ms < 0.0 or local_ms >= CONTACT_END_MS:
+		return -1
+	if local_ms < 40.0:
+		return 0
+	return 1 if local_ms < 120.0 else 2
+
+
+func _draw_contact() -> void:
+	var local_ms := age - delay
+	var frame := contact_frame(local_ms)
+	if frame < 0:
+		return
+	# Place the registered marker on the target's flank; even its largest painted
+	# frame ends above the fixed 15px HP/ATB strip on the shortest phone board.
+	var dest := contact_rect(to, s)
+	var alpha := 0.9 * clampf((CONTACT_END_MS - local_ms) / 55.0, 0.0, 1.0)
+	draw_texture_rect_region(VOID_CONTACT, dest,
+			Rect2(frame * VOID_CELL, 0, VOID_CELL, VOID_CELL), Color(1, 1, 1, alpha))
+
+static func contact_rect(centre: Vector2, cell: float) -> Rect2:
+	var side := cell * 0.67
+	# The largest non-transparent bottom across all frames is source y=91.
+	var bottom_limit := centre.y + cell * 0.5 - 16.0
+	var anchor := Vector2(centre.x + cell * 0.19, minf(centre.y + cell * 0.11, bottom_limit - side * 27.0 / VOID_CELL))
+	return Rect2(anchor - Vector2.ONE * side * 0.5, Vector2.ONE * side)
