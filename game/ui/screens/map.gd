@@ -10,6 +10,7 @@ const TRAIL_TOP := 46.0
 const TRAIL_BOTTOM := 24.0
 const SELECT_PAD := 11.0
 const FoePreview := preload("res://ui/screens/foe_preview.gd")
+const TacticalCue := preload("res://ui/battle_fx/tactical_cue.gd")
 const FLAG_ICON: Texture2D = preload("res://ui/icons/flag.svg")
 const TEMP_MAP := preload("res://assets/bg/map-2.webp")
 ## Vị trí ngang (0..1) của từng màn, đi từ dưới lên.
@@ -453,6 +454,8 @@ func _show_info() -> void:
 		group.tooltip_text = group.accessibility_name
 		group.add_child(UiTheme.label("×%d" % counts[id], 13, UiTheme.INK, true))
 		foes.add_child(group)
+	if not lesson and not TacticalCue.describe(selected).is_empty():
+		_info.add_child(TacticalCue.make(selected))
 	if player.lends_may(selected):
 		_info.add_child(wrapped("Mây sang giúp trận này.", 14, UiTheme.HP, true))
 	if lesson:
