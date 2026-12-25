@@ -2,6 +2,7 @@ extends Control
 ## Vẽ một con từ sheet Idle hoặc Run, điểm chân ở giữa cạnh dưới. Không bắt chạm.
 
 const SpriteDb := preload("res://ui/sprite_db.gd")
+const Octant := preload("res://ui/octant_clip.gd")
 const SLOT_ORDER: Array[String] = ["vest", "paws", "band", "collar"]
 const ROWS := {"down": 0, "left": 1, "right": 2, "up": 3}
 const LEGACY_VANG_BODY_SHA := "7a289e147e1007d434aa2dc47d52a3daa3d700364d8de8ac89ef6b7c085f2384"
@@ -170,7 +171,7 @@ func _load_run_layers() -> void:
 	if not ResourceLoader.exists(directory + "manifest.json"):
 		return
 	var metadata := load(directory + "manifest.json") as JSON
-	var clip: Dictionary = SpriteDb.get_art(art).get("run", {})
+	var clip: Dictionary = SpriteDb.visual_art(art, gear).get("run", {})
 	if metadata == null or not metadata.data is Dictionary:
 		return
 	var manifest: Dictionary = metadata.data
@@ -209,8 +210,21 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
+func has_octant(action: String) -> bool:
+	return Octant.enabled(SpriteDb.visual_art(art, gear).get(action, {}))
+
+
+func face_movement(way: Vector2) -> void:
+	if has_octant("run"):
+		facing = Octant.choose(way, facing)
+	elif absf(way.x) > absf(way.y):
+		facing = "right" if way.x > 0 else "left"
+	else:
+		facing = "down" if way.y > 0 else "up"
+
+
 func _clip() -> Dictionary:
-	var sheets: Dictionary = SpriteDb.get_art(art)
+	var sheets: Dictionary = SpriteDb.visual_art(art, gear)
 	if sheets.is_empty():
 		return {}
 	return sheets.run if running and sheets.has("run") else sheets.idle
@@ -235,16 +249,16 @@ func _draw_plan() -> Dictionary:
 	if clip.is_empty():
 		return {}
 	var cell: int = clip.cell
-	var row: int = clip.rows.find(facing)
+	var actual_face := Octant.heading(clip, facing)
+	var row: int = clip.rows.find(actual_face)
 	var column := _frame_at(clip)
 	var region := Rect2(column * cell, maxi(row, 0) * cell, cell, cell)
 	var scale_by := size.x / cell
-	if facing == "down":
-		scale_by *= float(SpriteDb.get_art(art).get("down_scale", 1.0))
+	scale_by *= Octant.scale_for(clip, actual_face, float(SpriteDb.visual_art(art, gear).get("down_scale", 1.0)))
 	var pivot: Vector2 = clip.pivot
 	var target := Rect2(Vector2(size.x / 2.0, size.y * 0.96) - pivot * scale_by, Vector2(cell, cell) * scale_by)
 	# Running with no native Run falls back to the actual Idle pose and its own layers.
-	var uses_run: bool = running and SpriteDb.get_art(art).has("run")
+	var uses_run: bool = running and SpriteDb.visual_art(art, gear).has("run")
 	return {"body": clip.texture, "target": target, "region": region,
 		"layers": _run_layers if uses_run else _layers}
 

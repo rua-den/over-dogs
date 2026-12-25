@@ -193,9 +193,9 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 				if effect.get("source") == "magnet":
 					token.face(board.cell_vector(to)-board.cell_vector(int(effect.from)))
 				elif effect.get("source") == "gust":
-					token.direction = "right" if int(effect.to) > int(effect.from) else "left"
+					token.force_direction("right" if int(effect.to) > int(effect.from) else "left")
 				else:
-					token.direction = "up" if effect.get("source") == "current" else ("down" if token.unit.is_foe else "up")
+					token.force_direction("up" if effect.get("source") == "current" else ("down" if token.unit.is_foe else "up"))
 			"shell_crack":
 				board.spawn("note", at, at, length, arrive, "Vỡ vỏ!" if int(effect.to) == 0 else "Rạn vỏ")
 			"damage":
@@ -293,7 +293,8 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 			actor.act("lunge", length * 0.6, toward)
 			board.spawn("bark_ring", start, hit_at, length)
 		"mark":
-			actor.act("lunge", length * 0.5, toward)
+			# length is >=240ms; preserve its existing 0.5 window and arrive cue.
+			actor.act("lunge", length * 0.5, toward, 0.0, "mark", arrive / (length * 0.5))
 			board.spawn("sniff", start, hit_at, length)
 		"trick":
 			actor.act("spin", length)

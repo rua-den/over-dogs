@@ -89,17 +89,16 @@ func _process(delta: float) -> void:
 
 func run_toward(at: Vector2) -> void:
 	var way := at - position
-	if absf(way.x) > absf(way.y):
-		view.facing = "right" if way.x > 0 else "left"
-	else:
-		view.facing = "down" if way.y > 0 else "up"
+	view.face_movement(way)
 	view.running = true
 	view.queue_redraw()
 
 
 func _stand() -> void:
 	view.running = false
-	view.facing = ["down", "left", "right"].pick_random()
+	if not view.has_octant("run") and not view.has_octant("idle"):
+		# Retain the exact legacy random stand behaviour for existing families.
+		view.facing = ["down", "left", "right"].pick_random()
 	view.queue_redraw()
 
 

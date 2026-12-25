@@ -2,6 +2,11 @@ extends RefCounted
 ## Đọc khung, thứ tự hướng và điểm neo từ catalog đã chép, không tự đoán.
 
 const DIR := "res://assets/sprites/"
+const Octant := preload("res://ui/octant_clip.gd")
+# An explicit reviewed code registry, NOT a scan of source art or a manifest flag.
+# EMPTY until an approved Milo family passes native QC. Keep source WIP out of game/.
+# Future entry: "milo": "milo-octant.json", with flat, exported *.json + *.png.
+const OCTANT_MANIFESTS: Dictionary = {}
 ## Tên art trong dữ liệu sim có thể là tên ngắn, giống bản web.
 const ALIASES := {
 	"vang": "vang-battle", "collie": "border-collie", "golden": "golden-retriever",
@@ -22,6 +27,54 @@ static func _json(file: String) -> Dictionary:
 	return resource.data
 
 
+static func _octant_manifest(id: String) -> Dictionary:
+	if not OCTANT_MANIFESTS.has(id):
+		return {}
+	var path := DIR + String(OCTANT_MANIFESTS[id])
+	if not ResourceLoader.exists(path, "JSON"):
+		return {}
+	var resource := load(path) as JSON
+	return resource.data if resource != null and resource.data is Dictionary else {}
+
+
+static func _octant_names(id: String, manifest: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	var specs: Variant = manifest.get("clips")
+	if manifest.get("schema") != 1 or manifest.get("art") != id or not specs is Dictionary:
+		return out
+	for action: Variant in specs:
+		if action not in Octant.ACTIONS or not specs[action] is Dictionary:
+			return []
+		# Fixed local asset basename derived from reviewed art id and action. No
+		# paths from outside resources, save data, or source pack directories.
+		var filename := "%s-octant-%s.png" % [id, action]
+		if specs[action].get("atlas") != filename:
+			return []
+		out.append(filename)
+	return out
+
+
+static func _octant_pack(id: String) -> Dictionary:
+	var manifest := _octant_manifest(id)
+	var files_for_pack := _octant_names(id, manifest)
+	if files_for_pack.is_empty():
+		return {}
+	var textures := {}
+	for action: String in manifest.clips:
+		var path := DIR + String(manifest.clips[action].atlas)
+		if not ResourceLoader.exists(path, "Texture2D"):
+			return {}
+		textures[action] = load(path)
+	return Octant.validate_pack(id, manifest, textures)
+
+
+static func visual_art(art: String, worn: Dictionary = {}) -> Dictionary:
+	var sheets := get_art(art)
+	# Whole legacy package for worn dogs until an explicit per-action gear
+	# registration exists. Never put cardinal overlays on octant bodies.
+	return sheets.legacy if not worn.is_empty() and sheets.has("legacy") else sheets
+
+
 static func is_ready(art: String) -> bool:
 	return _cache.has(ALIASES.get(art, art))
 
@@ -39,6 +92,10 @@ static func files(art: String) -> Array[String]:
 		names.append(id + "_run.webp")
 	elif id == "milo":
 		names.append_array(["roster-manifest.json", "milo_run.png", "milo_bite.png"])
+	if OCTANT_MANIFESTS.has(id):
+		var manifest := _octant_manifest(id)
+		names.append(String(OCTANT_MANIFESTS[id]))
+		names.append_array(_octant_names(id, manifest))
 	for file: String in names:
 		if ResourceLoader.exists(DIR + file):
 			out.append(DIR + file)
@@ -72,6 +129,15 @@ static func get_art(art: String) -> Dictionary:
 	elif id == "milo":
 		out["run"] = _milo_clip("milo-run", "milo_run.png")
 		out["bite"] = _milo_clip("milo-bite", "milo_bite.png")
+	if OCTANT_MANIFESTS.has(id):
+		var clips := _octant_pack(id)
+		if not clips.is_empty():
+			var legacy := out.duplicate()
+			out.merge(clips, true)
+			out["legacy"] = legacy
+			out["octant_pack"] = true
+		else:
+			push_warning("Octant pack rejected; retaining legacy art: " + id)
 	_cache[id] = out
 	return out
 

@@ -4,6 +4,7 @@ extends Control
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const SpriteDb := preload("res://ui/sprite_db.gd")
+const Octant := preload("res://ui/octant_clip.gd")
 ## Đòn thường: mọi kiểu đều chạm đích đúng giữa thời lượng.
 const CONTACT := 0.5
 ## Cún gục: choáng, ngồi thở có sao, rồi lon ton rời sân. Quái: tan thành bụi. Đơn vị ms ở ×1.
@@ -29,6 +30,9 @@ var unit: DogUnit
 var art: Dictionary = {}
 var cell_px: float = 64.0
 var direction: String = "down"
+# direction remains cardinal for legacy simulation presentation / signs / burrow.
+# A private bearing is only used to index a validated octant atlas.
+var _octant_direction: String = "down"
 var show_bars: bool = false
 var selected: bool = false
 
@@ -153,10 +157,13 @@ func move_to(at: Vector2, ms: float, style: String, delay: float = 0.0, via: Vec
 
 
 ## style: lunge, heel, circle, spin, howl, sleep, hop, tremble, snap. Quay mặt khi cử động bắt đầu.
-func act(style: String, ms: float, toward: Vector2 = Vector2.ZERO, delay: float = 0.0) -> void:
+func act(style: String, ms: float, toward: Vector2 = Vector2.ZERO, delay: float = 0.0, authored_action: String = "", contact_phase: float = -1.0) -> void:
 	if delay <= 0.0:
 		face(toward)
 	_act = {"style": style, "t": -delay, "ms": ms, "dir": toward.normalized(), "len": toward.length(), "face": toward}
+	if authored_action != "":
+		_act["authored_action"] = authored_action
+		_act["contact_phase"] = contact_phase
 
 
 func face(delta_cells: Vector2) -> void:
@@ -166,6 +173,13 @@ func face(delta_cells: Vector2) -> void:
 		direction = "right" if delta_cells.x > 0 else "left"
 	else:
 		direction = "down" if delta_cells.y > 0 else "up"
+	_octant_direction = Octant.choose(delta_cells, _octant_direction)
+
+
+func force_direction(cardinal: String) -> void:
+	# Explicit existing script cue takes precedence over old movement bearing.
+	direction = cardinal
+	_octant_direction = cardinal
 
 
 ## away: hướng từ kẻ đánh tới mình; power 0..1 theo phần máu mất.
@@ -360,8 +374,18 @@ func _burrow() -> float:
 
 
 func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
-	if art.is_empty():
+	var plan := _sprite_plan(feet, alpha, burrow)
+	if plan.is_empty():
 		return
+	draw_set_transform(plan.origin, plan.turn, plan.scale)
+	draw_texture_rect_region(plan.texture, plan.target, plan.source, plan.tint)
+	draw_set_transform(Vector2.ZERO)
+
+
+## Keep the tested source rect, transform and atlas selection shared with draw.
+func _sprite_plan(feet: Vector2, alpha: float, burrow: float) -> Dictionary:
+	if art.is_empty():
+		return {}
 	var s := cell_px
 	var clip: Dictionary = art.idle
 	var frame := -1
@@ -369,8 +393,11 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 	var stretch := Vector2.ONE
 	var turn := 0.0
 	var facing := direction
+	var use_bearing := true
 	if not _move.is_empty() and _move.t >= 0.0 and art.has("run") and not (_move.style == "rescue" and _move.t > _move.ms * 0.55 and _move.t < _move.ms * 0.8):
 		clip = art.run
+		if _move.style == "walk" and Octant.enabled(art.get("walk", {})):
+			clip = art.walk
 	if _fall >= 0.0 and not unit.is_foe:
 		if _fall < DIZZY_MS:
 			turn = sin(_fall * 0.025) * 0.22
@@ -378,8 +405,14 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 			# Ngồi bệt xuống thở.
 			stretch = Vector2(1.14, 0.70)
 			facing = "down"
+			use_bearing = false
+			if Octant.enabled(art.get("sit", {})):
+				clip = art.sit
+				frame = Octant.phase_frame(clip, (_fall - DIZZY_MS) / (SIT_MS - DIZZY_MS))
+				stretch = Vector2.ONE
 		else:
 			facing = "left" if position.x + s * 0.5 < get_parent_area_size().x * 0.5 else "right"
+			use_bearing = false
 			offset.y = -absf(sin(_fall * 0.02)) * s * 0.1
 			if art.has("run"):
 				clip = art.run
@@ -389,7 +422,7 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 		stretch = Vector2(1.0 + 0.14 * pulse, 1.0 + 0.06 * pulse)
 		offset.x = sin(_clock * 0.07) * s * 0.03
 	var flicker := 1.0
-	if not _act.is_empty() and _act.t >= 0.0:
+	if not _act.is_empty() and _act.t >= 0.0 and (_fall < 0.0 or not bool(art.get("octant_pack", false))):
 		var k: float = _act.t / _act.ms
 		var wave := sin(PI * k)
 		var dir: Vector2 = _act.dir
@@ -463,12 +496,15 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 				offset.y = -absf(sin(k * PI * 4.0)) * s * 0.34
 			"cheer_spin":
 				facing = ["down", "left", "up", "right"][int(k * 12.0) % 4]
+				use_bearing = false
 			"cheer_howl":
 				var right := facing != "left"
 				facing = "right" if right else "left"
+				use_bearing = false
 				turn = (-0.5 if right else 0.5) * minf(1.0, sin(PI * k) * 2.0)
 			"cheer_wag":
 				facing = "up"
+				use_bearing = false
 				offset.x = sin(k * PI * 12.0) * s * 0.10
 				turn = sin(k * PI * 12.0) * 0.14
 			"cheer_roll":
@@ -482,20 +518,24 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 				var centre: Vector2 = dir * _act.len * s
 				offset = centre - centre.rotated(k * TAU)
 				facing = ["right", "down", "left", "up"][int(k * 4.0 + 0.5) % 4]
+				use_bearing = false
 			"heel":
 				# Vòng ra sau gót, nhìn ngang để thấy đúng khung cắn, rồi về.
 				var reach := minf(1.0, wave * 1.6)
 				offset = (dir * _act.len * s + Vector2(-s * 0.48, s * 0.22)) * reach
 				facing = "right"
+				use_bearing = false
 				if art.has("bite"):
 					clip = art.bite
 					frame = mini(int(k * clip.ms.size()), clip.ms.size() - 1)
 			"spin":
 				facing = ["down", "left", "up", "right"][int(k * 10.0) % 4]
+				use_bearing = false
 				offset.y = -wave * s * 0.18
 			"howl":
 				var right := facing != "left"
 				facing = "right" if right else "left"
+				use_bearing = false
 				turn = (-0.55 if right else 0.55) * minf(1.0, wave * 1.8)
 			"sleep":
 				stretch = Vector2(1.0 + 0.16 * wave, 1.0 - 0.34 * minf(1.0, wave * 2.0) + 0.05 * sin(k * 20.0))
@@ -507,6 +547,22 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 			"snap":
 				offset.y = -wave * s * 0.20
 				stretch = Vector2(1.0 - 0.12 * wave, 1.0 + 0.14 * wave)
+		# Authored action family overrides only body pose, not the existing world
+		# offsets or visual event time. No generic lunge is mistaken for Mark.
+		var action: String = _act.get("authored_action", {"bite": "bite", "heel": "bite", "sleep": "sleep"}.get(_act.style, ""))
+		var candidate: Dictionary = art.get(action, {})
+		if _fall < 0.0 and Octant.enabled(candidate):
+			clip = candidate
+			var contact: float = _act.get("contact_phase", CONTACT if _act.style == "bite" else (0.45 if _act.style == "heel" else -1.0))
+			frame = Octant.phase_frame(clip, k, contact)
+			# An authored body silhouette should not also be procedurally squashed.
+			stretch = Vector2.ONE
+			if action == "bite":
+				facing = direction
+				use_bearing = true
+	if Octant.enabled(clip) and use_bearing:
+		facing = _octant_direction
+	facing = Octant.heading(clip, facing)
 	if frame < 0:
 		var saved := direction
 		direction = facing
@@ -515,8 +571,7 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 	var cell: int = clip.cell
 	var look: Array = FOE_LOOKS.get(unit.roster_id, [1.0, Color.WHITE]) if unit.is_foe else [1.0, Color.WHITE]
 	var scale_to: float = s * 1.2 * look[0] / cell
-	if facing == "down":
-		scale_to *= float(art.down_scale)
+	scale_to *= Octant.scale_for(clip, facing, float(art.down_scale))
 	if not _move.is_empty() and _move.style == "arc":
 		scale_to *= 1.0 + 0.3 * sin(PI * clampf(_move.t / _move.ms, 0.0, 1.0))
 	var tint: Color = look[1]
@@ -544,9 +599,9 @@ func _draw_sprite(feet: Vector2, alpha: float, burrow: float) -> void:
 		target.size.x = keep
 		turn = (-1.0 if facing == "left" else 1.0) * 0.7 * minf(1.0, burrow * 2.0)
 		offset.y += burrow * s * 0.2
-	draw_set_transform(feet + offset, turn, stretch * scale_to)
-	draw_texture_rect_region(clip.texture, target, source, tint)
-	draw_set_transform(Vector2.ZERO)
+	return {"texture": clip.texture, "target": target, "source": source,
+		"origin": feet + offset, "turn": turn, "scale": stretch * scale_to,
+		"tint": tint, "facing": facing, "action": clip.get("action", "legacy")}
 
 
 ## Vị trí dọc theo hướng đánh: lùi lấy đà tới -back, chạm ở reach đúng lúc CONTACT, rồi về.
