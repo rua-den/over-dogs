@@ -1,0 +1,140 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+SHOT intro (320, 568)
+SHOT map-first (320, 568)
+SHOT coach-1 (320, 568)
+SHOT coach-2-skill (320, 568)
+OBS Patched coach highlighted 17; exercised alternative user-chosen legal rear cell28 for comparable loss route.
+OBS Pause actual button freeze=true
+SHOT m1-combat (320, 568)
+BOUT {"assists":2,"attempt":1,"formation":[28,16,18,25,29],"meal":{"id":"","left":0},"mvp":2,"outcome":"won","reason":"Đàn đã đuổi hết quái.","rice":120,"route_ms":562,"seconds":14.4,"skills":4,"stage":1,"stone":10,"team":["vang","muc","milo","bap","lap"]}
+SHOT m1-a1-result (320, 568)
+SHOT m1-stats (320, 568)
+SHOT m1-recruit (320, 568)
+SHOT m1-reward (320, 568)
+OBS CLEAR M1 claimed=1 dogs=["vang", "muc"] rice=120 stone=10
+SHOT dog-profile (320, 568)
+SHOT skill-milestones (320, 568)
+OBS Training Vàng 1→2 rice 120→80
+OBS M2 visible tip: Chuột lẻn tìm cún yếu. Đừng để cún yếu đứng một mình ngoài rìa.
+BOUT {"assists":0,"attempt":1,"formation":[28,16,18,25,29],"meal":{"id":"","left":0},"mvp":2,"outcome":"won","reason":"Đàn đã đuổi hết quái.","rice":220,"route_ms":189,"seconds":20.4,"skills":8,"stage":2,"stone":20,"team":["vang","muc","milo","bap","lap"]}
+SHOT m2-recruit (320, 568)
+OBS CLEAR M2 claimed=2 dogs=["vang", "muc", "milo"] rice=220 stone=20
+SHOT inventory (320, 568)
+OBS Gear after quick equip {"collar":{"item":"tin-collar","tier":1},"vest":{"item":"field-vest","tier":1}}
+OBS M3 visible tip: Quạ núp phía sau. Cho cún cắn đứng cùng phía để áp sát.
+BOUT {"assists":2,"attempt":1,"formation":[28,16,18,25,29],"meal":{"id":"","left":0},"mvp":4,"outcome":"won","reason":"Đàn đã đuổi hết quái.","rice":380,"route_ms":179,"seconds":34.8,"skills":12,"stage":3,"stone":30,"team":["vang","muc","milo","bap","lap"]}
+SHOT m3-recruit (320, 568)
+SHOT m3-reward (320, 568)
+OBS CLEAR M3 claimed=3 dogs=["vang", "muc", "milo", "bap"] rice=380 stone=30
+SHOT meal-menu (320, 568)
+OBS Meal selected via yard: {"id":"xuong","left":5}
+OBS M4 visible tip: Giữ cọc: đứng lên ít nhất 2 trong 3 cọc.
+SHOT m4-combat (320, 568)
+BOUT {"assists":0,"attempt":1,"formation":[28,16,18,25,29],"meal":{"id":"xuong","left":4},"mvp":0,"outcome":"won","reason":"Đàn giữ cọc 20,0 giây, quái 2,4 giây.","rice":560,"route_ms":296,"seconds":54.6,"skills":15,"stage":4,"stone":40,"team":["vang","muc","milo","bap","lap"]}
+SHOT m4-recruit (320, 568)
+OBS CLEAR M4 claimed=4 dogs=["vang", "muc", "milo", "bap", "lap"] rice=560 stone=40
+OBS M5 visible tip: Chuột đầu đàn đánh đau. Để cún máu dày chặn nó.
+BOUT {"assists":1,"attempt":1,"formation":[28,16,18,25,29],"meal":{"id":"xuong","left":3},"mvp":2,"outcome":"won","reason":"Đàn đã đuổi hết quái.","rice":760,"route_ms":191,"seconds":23.1,"skills":8,"stage":5,"stone":50,"team":["vang","muc","milo","bap","lap"]}
+OBS CLEAR M5 claimed=5 dogs=["vang", "muc", "milo", "bap", "lap"] rice=760 stone=50
+OBS M6 visible tip: Thua thì đổi chỗ trước, chưa cần nâng cấp.
+BOUT {"assists":0,"attempt":1,"formation":[28,16,18,25,29],"meal":{"id":"xuong","left":2},"mvp":3,"outcome":"lost","reason":"Milo gục sớm nhất (giây 6,3) vì Quạ đen. Gây đau nhất: Quạ xám (427).","rice":760,"route_ms":258,"seconds":38.4,"skills":8,"stage":6,"stone":50,"team":["vang","muc","milo","bap","lap"]}
+SHOT m6-direct-formation-loss (320, 568)
+OBS Direct loss formation pointer M6 A1
+BOUT {"assists":0,"attempt":2,"formation":[28,16,18,25,29],"meal":{"id":"xuong","left":1},"mvp":3,"outcome":"lost","reason":"Milo gục sớm nhất (giây 6,3) vì Quạ đen. Gây đau nhất: Quạ xám (427).","rice":760,"route_ms":201,"seconds":38.4,"skills":8,"stage":6,"stone":50,"team":["vang","muc","milo","bap","lap"]}
+SHOT m6-a2-result (320, 568)
+OBS LOSS M6 A2 verified hint=Thử đổi chỗ: Milo lùi một hàng.; reason=Milo gục sớm nhất (giây 6,3) vì Quạ đen. Gây đau nhất: Quạ xám (427).
+SHOT m6-a2-hint (320, 568)
+BOUT {"assists":3,"attempt":3,"formation":[28,16,23,25,29],"meal":{"id":"","left":0},"mvp":0,"outcome":"won","reason":"Đàn đã đuổi hết quái.","rice":980,"route_ms":205,"seconds":51.0,"skills":16,"stage":6,"stone":60,"team":["vang","muc","milo","bap","lap"]}
+OBS CLEAR M6 claimed=6 dogs=["vang", "muc", "milo", "bap", "lap"] rice=980 stone=60
+OBS M7 visible tip: Bọ có vỏ, chiêu đánh vào đau hơn đòn thường.
+BOUT {"assists":1,"attempt":1,"formation":[28,16,23,25,29],"meal":{"id":"","left":0},"mvp":0,"outcome":"won","reason":"Đàn đã đuổi hết quái.","rice":1220,"route_ms":207,"seconds":36.9,"skills":14,"stage":7,"stone":70,"team":["vang","muc","milo","bap","lap"]}
+SHOT m7-to-m8-preview (320, 568)
+OBS CLEAR M7 claimed=7 dogs=["vang", "muc", "milo", "bap", "lap"] rice=1220 stone=70
+OBS M8 visible tip: Cún đỡ đòn giữ cọc giữa, hai cún khác giữ hai bên.
+SHOT m8-combat (320, 568)
+BOUT {"assists":0,"attempt":1,"formation":[28,16,23,25,29],"meal":{"id":"","left":0},"mvp":0,"outcome":"won","reason":"Đàn giữ cọc 20,0 giây, quái 12,3 giây.","rice":1480,"route_ms":328,"seconds":63.3,"skills":16,"stage":8,"stone":80,"team":["vang","muc","milo","bap","lap"]}
+SHOT m8-stats (320, 568)
+SHOT m8-recruit (320, 568)
+OBS CLEAR M8 claimed=8 dogs=["vang", "muc", "milo", "bap", "lap", "bao"] rice=1480 stone=80
+SHOT meal-menu (320, 568)
+OBS Meal selected via yard: {"id":"xuong","left":5}
+SHOT team-before-choice (320, 568)
+OBS Team tactical swap Milo→Bảo ["vang", "muc", "bao", "bap", "lap"]
+OBS M9 visible tip: Che cún sủa xa để chúng kịp hạ quạ.
+BOUT {"assists":0,"attempt":1,"formation":[28,16,23,25,29],"meal":{"id":"xuong","left":4},"mvp":4,"outcome":"lost","reason":"Mực gục sớm nhất (giây 10,5) vì Bọ sừng. Gây đau nhất: Quạ đen (391).","rice":1480,"route_ms":230,"seconds":36.9,"skills":11,"stage":9,"stone":80,"team":["vang","muc","bao","bap","lap"]}
+SHOT m9-direct-formation-loss (320, 568)
+OBS Direct loss formation pointer M9 A1
+BOUT {"assists":0,"attempt":2,"formation":[28,16,23,25,29],"meal":{"id":"xuong","left":3},"mvp":4,"outcome":"lost","reason":"Mực gục sớm nhất (giây 10,5) vì Bọ sừng. Gây đau nhất: Quạ đen (391).","rice":1480,"route_ms":218,"seconds":36.9,"skills":11,"stage":9,"stone":80,"team":["vang","muc","bao","bap","lap"]}
+SHOT m9-a2-result (320, 568)
+OBS LOSS M9 A2 verified hint=Thử đổi chỗ: Bánh Bao sang phải một ô.; reason=Mực gục sớm nhất (giây 10,5) vì Bọ sừng. Gây đau nhất: Quạ đen (391).
+SHOT m9-a2-hint (320, 568)
+BOUT {"assists":2,"attempt":3,"formation":[28,16,24,25,29],"meal":{"id":"xuong","left":2},"mvp":0,"outcome":"won","reason":"Đàn đã đuổi hết quái.","rice":1760,"route_ms":224,"seconds":56.7,"skills":18,"stage":9,"stone":90,"team":["vang","muc","bao","bap","lap"]}
+OBS CLEAR M9 claimed=9 dogs=["vang", "muc", "milo", "bap", "lap", "bao"] rice=1760 stone=90
+OBS M10 visible tip: Hộ Vệ lấy đà rồi quét ngang. Đừng đứng sát nhau.
+SHOT m10-combat (320, 568)
+BOUT {"assists":1,"attempt":1,"formation":[28,16,24,25,29],"meal":{"id":"xuong","left":1},"mvp":3,"outcome":"lost","reason":"Mực gục sớm nhất (giây 12,6) vì Hộ Vệ Đa Cổ. Gây đau nhất: Hộ Vệ Đa Cổ (637).","rice":1760,"route_ms":405,"seconds":53.4,"skills":12,"stage":10,"stone":90,"team":["vang","muc","bao","bap","lap"]}
+SHOT m10-a1-result (320, 568)
+OBS Direct loss formation pointer M10 A1
+BOUT {"assists":1,"attempt":2,"formation":[28,16,24,25,29],"meal":{"id":"","left":0},"mvp":3,"outcome":"lost","reason":"Mực gục sớm nhất (giây 12,6) vì Hộ Vệ Đa Cổ. Gây đau nhất: Hộ Vệ Đa Cổ (637).","rice":1760,"route_ms":318,"seconds":53.4,"skills":12,"stage":10,"stone":90,"team":["vang","muc","bao","bap","lap"]}
+SHOT m10-a2-result (320, 568)
+OBS Direct loss formation pointer M10 A2
+OBS Manual positional swap [28, 16, 24, 25, 29]→[28, 16, 29, 25, 24]
+BOUT {"assists":2,"attempt":3,"formation":[28,16,29,25,24],"meal":{"id":"","left":0},"mvp":4,"outcome":"lost","reason":"Mực gục sớm nhất (giây 12,6) vì Hộ Vệ Đa Cổ. Gây đau nhất: Hộ Vệ Đa Cổ (692).","rice":1760,"route_ms":242,"seconds":43.8,"skills":12,"stage":10,"stone":90,"team":["vang","muc","bao","bap","lap"]}
+SHOT m10-a3-result (320, 568)
+OBS Direct loss formation pointer M10 A3
+OBS Manual positional swap [28, 16, 29, 25, 24]→[25, 16, 29, 28, 24]
+BOUT {"assists":1,"attempt":4,"formation":[25,16,29,28,24],"meal":{"id":"","left":0},"mvp":3,"outcome":"lost","reason":"Mực gục sớm nhất (giây 12,6) vì Hộ Vệ Đa Cổ. Gây đau nhất: Hộ Vệ Đa Cổ (521).","rice":1760,"route_ms":240,"seconds":43.8,"skills":12,"stage":10,"stone":90,"team":["vang","muc","bao","bap","lap"]}
+SHOT m10-a4-result (320, 568)
+OBS Direct loss formation pointer M10 A4
+OBS Manual positional swap [25, 16, 29, 28, 24]→[25, 24, 29, 28, 16]
+BOUT {"assists":1,"attempt":5,"formation":[25,24,29,28,16],"meal":{"id":"","left":0},"mvp":3,"outcome":"lost","reason":"Lạp Xưởng gục sớm nhất (giây 6,3) vì Hộ Vệ Đa Cổ. Gây đau nhất: Chuột đồng (465).","rice":1760,"route_ms":356,"seconds":33.0,"skills":9,"stage":10,"stone":90,"team":["vang","muc","bao","bap","lap"]}
+SHOT m10-a5-result (320, 568)
+OBS Direct loss formation pointer M10 A5
+OBS Manual positional swap [25, 24, 29, 28, 16]→[29, 24, 25, 28, 16]
+BOUT {"assists":1,"attempt":6,"formation":[29,24,25,28,16],"meal":{"id":"","left":0},"mvp":3,"outcome":"lost","reason":"Lạp Xưởng gục sớm nhất (giây 6,3) vì Hộ Vệ Đa Cổ. Gây đau nhất: Hộ Vệ Đa Cổ (500).","rice":1760,"route_ms":235,"seconds":32.7,"skills":8,"stage":10,"stone":90,"team":["vang","muc","bao","bap","lap"]}
+SHOT m10-a6-result (320, 568)
+OBS Direct loss formation pointer M10 A6
+OBS Manual positional swap [29, 24, 25, 28, 16]→[29, 28, 25, 24, 16]
+BOUT {"assists":0,"attempt":7,"formation":[29,28,25,24,16],"meal":{"id":"","left":0},"mvp":3,"outcome":"lost","reason":"Lạp Xưởng gục sớm nhất (giây 6,3) vì Hộ Vệ Đa Cổ. Gây đau nhất: Chuột đồng (472).","rice":1760,"route_ms":193,"seconds":31.5,"skills":8,"stage":10,"stone":90,"team":["vang","muc","bao","bap","lap"]}
+SHOT m10-a7-result (320, 568)
+OBS LOSS M10 A7 verified hint=Thử đổi chỗ: Lạp Xưởng sang phải ba ô.; reason=Lạp Xưởng gục sớm nhất (giây 6,3) vì Hộ Vệ Đa Cổ. Gây đau nhất: Chuột đồng (472).
+SHOT m10-a7-hint (320, 568)
+BOUT {"assists":0,"attempt":8,"formation":[29,28,25,24,19],"meal":{"id":"","left":0},"mvp":2,"outcome":"won","reason":"Đàn đã đuổi hết quái.","rice":2060,"route_ms":170,"seconds":65.1,"skills":24,"stage":10,"stone":100,"team":["vang","muc","bao","bap","lap"]}
+SHOT m10-a8-result (320, 568)
+SHOT m10-stats (320, 568)
+SHOT m10-reward (320, 568)
+OBS CLEAR M10 claimed=10 dogs=["vang", "muc", "milo", "bap", "lap", "bao"] rice=2060 stone=100
+OBS M11 visible tip: Cóc trâu máu. Cún cắn đánh cóc đau hơn.
+SHOT m11-combat (320, 568)
+BOUT {"assists":0,"attempt":1,"formation":[29,28,25,24,19],"meal":{"id":"","left":0},"mvp":3,"outcome":"lost","reason":"Lạp Xưởng gục sớm nhất (giây 16,5) vì Quạ xám. Gây đau nhất: Cóc bùn (597).","rice":2060,"route_ms":249,"seconds":31.5,"skills":8,"stage":11,"stone":100,"team":["vang","muc","bao","bap","lap"]}
+OBS Direct loss formation pointer M11 A1
+BOUT {"assists":0,"attempt":2,"formation":[29,28,25,24,19],"meal":{"id":"","left":0},"mvp":3,"outcome":"lost","reason":"Lạp Xưởng gục sớm nhất (giây 16,5) vì Quạ xám. Gây đau nhất: Cóc bùn (597).","rice":2060,"route_ms":209,"seconds":31.5,"skills":8,"stage":11,"stone":100,"team":["vang","muc","bao","bap","lap"]}
+SHOT m11-a2-result (320, 568)
+OBS Direct loss formation pointer M11 A2
+OBS Manual positional swap [29, 28, 25, 24, 19]→[29, 28, 19, 24, 25]
+BOUT {"assists":1,"attempt":3,"formation":[29,28,19,24,25],"meal":{"id":"","left":0},"mvp":4,"outcome":"lost","reason":"Bánh Bao gục sớm nhất (giây 16,5) vì Quạ xám. Gây đau nhất: Cóc bùn (767).","rice":2060,"route_ms":214,"seconds":45.6,"skills":13,"stage":11,"stone":100,"team":["vang","muc","bao","bap","lap"]}
+OBS LOSS M11 A3 verified hint=Đổi chỗ chưa đủ. Thử nâng Mực lên cấp 10.; reason=Bánh Bao gục sớm nhất (giây 16,5) vì Quạ xám. Gây đau nhất: Cóc bùn (767).
+SHOT m11-a3-hint (320, 568)
+OBS Hint level trained muc 1→2
+OBS M11 visible tip: Cóc trâu máu. Cún cắn đánh cóc đau hơn.
+BOUT {"assists":1,"attempt":4,"formation":[29,28,19,24,25],"meal":{"id":"","left":0},"mvp":4,"outcome":"lost","reason":"Bánh Bao gục sớm nhất (giây 16,5) vì Quạ xám. Gây đau nhất: Cóc bùn (777).","rice":2020,"route_ms":208,"seconds":45.6,"skills":13,"stage":11,"stone":100,"team":["vang","muc","bao","bap","lap"]}
+OBS LOSS M11 A4 verified hint=Đổi chỗ chưa đủ. Thử nâng Mực lên cấp 10.; reason=Bánh Bao gục sớm nhất (giây 16,5) vì Quạ xám. Gây đau nhất: Cóc bùn (777).
+SHOT m11-a4-hint (320, 568)
+OBS Hint level trained muc 2→3
+OBS M11 visible tip: Cóc trâu máu. Cún cắn đánh cóc đau hơn.
+BOUT {"assists":1,"attempt":5,"formation":[29,28,19,24,25],"meal":{"id":"","left":0},"mvp":4,"outcome":"lost","reason":"Bánh Bao gục sớm nhất (giây 16,5) vì Quạ xám. Gây đau nhất: Cóc bùn (787).","rice":1940,"route_ms":243,"seconds":45.6,"skills":13,"stage":11,"stone":100,"team":["vang","muc","bao","bap","lap"]}
+OBS LOSS M11 A5 verified hint=Thử đổi chỗ: Vàng với Bắp.; reason=Bánh Bao gục sớm nhất (giây 16,5) vì Quạ xám. Gây đau nhất: Cóc bùn (787).
+SHOT m11-a5-hint (320, 568)
+BOUT {"assists":1,"attempt":6,"formation":[24,28,19,29,25],"meal":{"id":"","left":0},"mvp":4,"outcome":"won","reason":"Đàn đã đuổi hết quái.","rice":2260,"route_ms":343,"seconds":46.8,"skills":16,"stage":11,"stone":110,"team":["vang","muc","bao","bap","lap"]}
+OBS CLEAR M11 claimed=11 dogs=["vang", "muc", "milo", "bap", "lap", "bao"] rice=2260 stone=110
+SHOT yard-return (320, 568)
+OBS RELOAD screen=home claimed=11 rice=2260 stone=110 dogs=["vang", "muc", "milo", "lap", "bap", "bao"] preserved=true
+ROUTE SUMMARY claimed=11 bouts=27 pointer=238 frameshots=48 native=true failed=false
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
