@@ -407,6 +407,8 @@ func open_stage(n: int) -> void:
 	_pending.clear()
 	_tower_pending.clear()
 	_show_battle(Progression.stage_for_battle(n), player.squad_for_stage(n), Progression.foe_pm(n))
+	if n == 1 and player.state.claimed == 0:
+		battle.enable_first_fight_coach()
 	battle.left.connect(_leave_battle.bind(n))
 	battle.choose_team.connect(func() -> void:
 		if _pending.is_empty():
