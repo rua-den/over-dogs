@@ -14,7 +14,7 @@ func build() -> void:
 	frame(OdLocale.text("Đội ra trận"))
 	picked = player.state.team.duplicate()
 	_focus = picked[0]
-	_detail = card(pinned_row(), UiTheme.GOLD)
+	_detail = card(pinned_row(), UiTheme.PRIMARY)
 	_detail.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if _need() < Player.TEAM_SIZE:
 		var guests: Array[String] = []
@@ -91,7 +91,7 @@ func _refresh() -> void:
 		name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		name.text = player.dog_name(id)
 		var role := UiTheme.label(OdLocale.text(Texts.ROLES[GameData.dog(id).role]), 13,
-				UiTheme.GOLD if at >= 0 else UiTheme.MUTED, at >= 0)
+				UiTheme.PRIMARY if at >= 0 else UiTheme.MUTED, at >= 0)
 		var node := tile(toggle.bind(id), Vector2(108, 142), [portrait(GameData.dog(id).art, 68), name, role], at >= 0)
 		fit_card_name(name, node)
 		node.accessibility_name = name.text + " · " + role.text + OdLocale.text(" · Trong đàn") + (" · " + OdLocale.text("Đội") if at >= 0 else "")
@@ -147,7 +147,7 @@ func _show_detail() -> void:
 	var skill: Array = Texts.SKILLS[unit.skill.kind]
 	var title := row(_detail)
 	title.add_child(portrait(unit.art, 44))
-	title.add_child(wrapped("%s · %s\n%s" % [player.dog_name(_focus), OdLocale.text(skill[0]), DogBattle.skill_preview(unit)], 14, UiTheme.GOLD, true))
+	title.add_child(wrapped("%s · %s\n%s" % [player.dog_name(_focus), OdLocale.text(skill[0]), DogBattle.skill_preview(unit)], 14, UiTheme.PRIMARY, true))
 	var stats := row(_detail, 5)
 	var values := {"heart": unit.hp, "sword": roundi(unit.power_m / 1000.0), "bolt": unit.speed}
 	for key: String in values:

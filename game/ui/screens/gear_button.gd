@@ -13,6 +13,6 @@ func _draw() -> void:
 	var centre := size / 2.0
 	for i: int in 8:
 		var way := Vector2.from_angle(TAU * i / 8.0)
-		draw_line(centre + way * 8.0, centre + way * 15.0, UiTheme.INK, 6.0)
-	draw_circle(centre, 11.0, UiTheme.INK)
-	draw_circle(centre, 5.0, UiTheme.PANEL)
+		draw_line(centre + way * 6.0, centre + way * 10.5, UiTheme.INK, 4.0)
+	draw_circle(centre, 8.0, UiTheme.INK)
+	draw_circle(centre, 3.5, UiTheme.PANEL_HI)

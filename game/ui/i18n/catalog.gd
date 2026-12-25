@@ -254,7 +254,7 @@ const EN := {
 	"Săn Đêm thêm %d": "Night Hunter added %d",
 	"Chạy Đồng +%d%% thanh đầu": "Field Runner +%d%% starting gauge",
 	"Cấp %d%s": "Lv. %d%s",
-	"Viền vàng là đội đang ra trận.": "Gold borders mark your active team.",
+	"Viền xanh ngọc đánh dấu đội đang ra trận.": "Jade borders mark your active team.",
 	" Còn %d cún đang đợi trên đường.": " %d more pups await along the route.",
 	"Túi đồ": "Inventory",
 	"Vòng cổ": "Collar",

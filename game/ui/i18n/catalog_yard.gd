@@ -33,7 +33,7 @@ const EN := {
 	"3/3 · Học chơi": "3/3 · Learn to play",
 	"Học chơi": "Learn to play",
 	"Học chơi · Bản đồ": "Learn to play · Map",
-	"Chạm màn 1 có viền vàng trên đường mòn.": "Tap Stage 1, the gold ring on the trail.",
+	"Chạm màn 1 có viền xanh ngọc trên đường mòn.": "Tap Stage 1, the jade ring on the trail.",
 	"Đây là đối thủ. Xem mục tiêu rồi vào xếp cún.": "These are your foes. Check the goal, then place your pups.",
 	"Xếp cún": "Place pups",
 	"Sân tập · Không tốn bữa ăn, không tính thưởng.": "Practice only: no meals spent or rewards earned.",
