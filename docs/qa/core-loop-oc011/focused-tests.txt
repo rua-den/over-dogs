@@ -1,0 +1,112 @@
+
+--- oc011-core-special-guard/test.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: Không ghi được bản lưu: Skip
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:802)
+         [1] _see (res://ui/screens/reward.gd:157)
+         [2] _next_story (res://ui/screens/reward.gd:161)
+         [3] click (res://tests/test_engagement_route.gd:32)
+         [4] press (res://tests/test_engagement_route.gd:41)
+         [5] run (res://tests/test_engagement_route.gd:171)
+         [6] frames (res://tests/test_engagement_route.gd:21)
+PASS engagement route 222/222
+
+--- oc011-core-native-final-guarded/test.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+WARNING: Không ghi được bản lưu: Skip
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:802)
+         [1] _see (res://ui/screens/reward.gd:157)
+         [2] _next_story (res://ui/screens/reward.gd:161)
+         [3] click (res://tests/test_engagement_route.gd:32)
+         [4] press (res://tests/test_engagement_route.gd:41)
+         [5] run (res://tests/test_engagement_route.gd:171)
+         [6] frames (res://tests/test_engagement_route.gd:21)
+PASS engagement route 232/232
+
+--- oc011-core-final-focused/test_campaign_epilogue_ui.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Native stage60 final outcome=won ticks=58
+Native stage60 final outcome=won ticks=58
+Native stage60 final outcome=won ticks=58
+PASS test_campaign_epilogue_ui: 31 checks, actual boss60 and saved once story
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+--- oc011-core-final-focused/test_first_fight_coach.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS 118/118 first-fight coach checks
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+--- oc011-core-final-focused/test_locale_playable_route.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS locale playable route 69/69
+
+--- oc011-core-final-focused/test_locale_yard_route.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS locale yard route: 539 checks
+WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+--- oc011-core-final-focused/test_ui_journey.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS test_ui_journey: 6295 kiểm tra
+
+--- oc011-core-evidence/test_battle_inspector_layout.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Inspector: min logical cell 50.0, min physical cell 44.4444447755814, max card height 111.0
+PASS 1098/1098 inspector layout checks
+
+--- oc011-core-evidence/test_ui_result_width.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RESULT (320, 568) stage=20 lost row name width=104.0 viewport=360.0
+RESULT (320, 568) stage=10 won row name width=104.0 viewport=360.0
+RESULT (390, 844) stage=20 lost row name width=104.0 viewport=360.0
+RESULT (390, 844) stage=10 won row name width=104.0 viewport=360.0
+RESULT (412, 915) stage=20 lost row name width=104.0 viewport=360.0
+RESULT (412, 915) stage=10 won row name width=104.0 viewport=360.0
+RESULT (1100, 700) stage=20 lost row name width=104.0 viewport=1005.0
+RESULT (1100, 700) stage=10 won row name width=104.0 viewport=1005.0
+PASS result layout: 408 checks; 0 failures
+
+--- oc011-core-evidence/test_campaign_attempt_log.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+attempt 0: 1,0,stage_start,stage=1;speed=1;team=vang+muc+milo+bap+lap;moves=1 | 1,0,win,stage=1;speed=1;team=vang+muc+milo+bap+lap;moves=1
+attempt 1: 1,0,stage_start,stage=1;speed=1;team=vang+muc+milo+bap+lap;moves=0 | 1,0,win,stage=1;speed=1;team=vang+muc+milo+bap+lap;moves=0
+attempt 2: 1,0,stage_start,stage=1;speed=1;team=vang+muc+milo+bap+lap;moves=2 | 1,0,win,stage=1;speed=1;team=vang+muc+milo+bap+lap;moves=2
+attempt 3: 1,0,stage_start,stage=6;speed=1;team=vang+muc+milo+bap+lap;moves=1 | 1,0,loss,stage=6;speed=1;team=vang+muc+milo+bap+lap;moves=1
+attempt 4: 1,0,stage_start,stage=6;speed=1;team=vang+muc+milo+bap+lap;moves=1 | 1,0,loss,stage=6;speed=1;team=vang+muc+milo+bap+lap;moves=1
+PASS campaign_attempt_log: 39/39
+WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+--- oc011-core-evidence/test_sim_parity.log ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Bao phủ (đếm ở bản web): { "target-unit-0": 3478, "target-on-cell-0": 199, "step-into-cell-0": 21, "both-sides-advance-same-tick": 0, "hold-target-draw": 0, "hold-timeout-draw": 5, "hold-timeout-90s": 11, "duration-guard-600": 40, "boss-windup": 218, "windup-kept-out-of-range": 10, "splash": 206, "splash-after-kept-windup": 7, "death-mid-tick": 1821, "ready-turn-lost-to-death": 109 }
+PASS 361 trận, 45761 nhịp khớp trạng thái (22 trận so từng sự kiện, 339 so hash) kết cục={ "won/elimination": 211, "lost/elimination": 49, "draw/duration-guard": 40, "won/hold-target": 42, "lost/hold-target": 8, "draw/hold-timeout": 5, "lost/hold-timeout": 5, "won/hold-timeout": 1 } sự kiện={ "move": 4511, "hit": 24244, "wait": 111, "mark": 732, "guard": 4996, "windup": 218, "splash": 206 }
