@@ -2,7 +2,7 @@
 # Processing only. No image generation. Run only when real requested ImageGen raw exists.
 set -euo pipefail
 cd "$(dirname "$0")"
-UPSTREAM=../sprite-forge-sheets
+UPSTREAM="${FORGE_SHEETS_DIR:?Set FORGE_SHEETS_DIR to checkout of official pinned Sprite Forge revision}"
 test "$(git -C "$UPSTREAM" rev-parse HEAD)" = 64fd0b57d3f2ae117ef0a95e4c2decc25b4c9dd2
 test -s raw-sheet.png || { echo 'HOLD: No real ImageGen image available.'; exit 2; }
 # Shared fit: raw envelope padding is bigger than game-cell padding. .86 => max≈220px,
