@@ -36,6 +36,7 @@ var _hint_slot: VBoxContainer
 func _badge(id: String, side: int) -> TextureRect:
 	var badge := TextureRect.new()
 	badge.texture = UiTheme.icon(id)
+	badge.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	badge.custom_minimum_size = Vector2(side, side)
 	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -47,14 +48,14 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	shown = sim.result()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.08, 0.06, 0.72)
+	shade.color = Color(0.03, 0.08, 0.1, 0.72)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 	var panel := PanelContainer.new()
-	var style := UiTheme.box(UiTheme.PANEL, UiTheme.GOLD, 3)
+	var style := UiTheme.box(UiTheme.PANEL, UiTheme.BORDER, 2)
 	style.set_content_margin_all(12)
 	panel.add_theme_stylebox_override("panel", style)
 	panel.custom_minimum_size = Vector2(336, 0)
@@ -63,7 +64,7 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	column.add_theme_constant_override("separation", 5)
 	panel.add_child(column)
 	_column = column
-	title_label = UiTheme.label(TITLES.get(shown.outcome, ""), 34, UiTheme.GOLD, true)
+	title_label = UiTheme.label(TITLES.get(shown.outcome, ""), 34, UiTheme.PRIMARY if shown.outcome == "won" else UiTheme.LOSS, true)
 	seconds_label = UiTheme.label(OdLocale.text("%s · %s giây", [stage_name,
 			UiTheme.seconds(int(shown.ticks) * DogBattle.TICK_MS)]), 14, UiTheme.MUTED)
 	reason_label = UiTheme.label(Report.reason_text(sim, start_cells), 14)

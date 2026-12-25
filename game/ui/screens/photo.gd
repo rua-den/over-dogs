@@ -109,6 +109,7 @@ func _arrange() -> void:
 	crop.atlas = YARD
 	crop.region = Rect2(0, 60, YARD.get_width(), YARD.get_width() * 0.75)
 	ground.texture = crop
+	ground.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	ground.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ground.size = Vector2(SHOT)
 	_stage.add_child(ground)

@@ -67,6 +67,8 @@ var _card_at_top := true
 
 
 func _init() -> void:
+	# Background is a continuous raster; battle tokens retain their own sampling.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	if OS.has_feature("web"):
 		reduce_contact_motion = JavaScriptBridge.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches") == true
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -83,6 +85,7 @@ func _init() -> void:
 	_terrain_marks.draw.connect(_draw_terrain_marks)
 	add_child(_terrain_marks)
 	_fx_layer = Node2D.new()
+	_fx_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_fx_layer)
 	_buttons_layer = Control.new()
 	_buttons_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -107,7 +110,7 @@ func _init() -> void:
 	add_child(banner)
 
 	card = PanelContainer.new()
-	var card_style := UiTheme.box(Color(0.08, 0.17, 0.13, 0.94), UiTheme.GOLD, 2)
+	var card_style := UiTheme.box(Color(UiTheme.BG, 0.94), UiTheme.PRIMARY, 2)
 	card_style.set_content_margin_all(4)
 	card.add_theme_stylebox_override("panel", card_style)
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -115,7 +118,7 @@ func _init() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 0)
 	card.add_child(column)
-	_card_title = UiTheme.label("", 15, UiTheme.GOLD, true)
+	_card_title = UiTheme.label("", 15, UiTheme.PRIMARY, true)
 	_card_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_card_title)
 	_card_text = UiTheme.label("", 13)

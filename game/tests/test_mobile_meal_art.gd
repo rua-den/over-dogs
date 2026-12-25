@@ -83,7 +83,7 @@ func run() -> void:
 			await settle()
 			var tab: Button = app.screen.tab_buttons.collar
 			var alt: Button = app.screen.tab_buttons.vest
-			ck(tab.get_theme_color("icon_normal_color").is_equal_approx(Color("#36270f")) and not alt.has_theme_color_override("icon_normal_color"), "selected gold tab has dark ink only")
+			ck(tab.get_theme_color("icon_normal_color").is_equal_approx(ThemeKit.PRIMARY_INK) and alt.get_theme_color("icon_normal_color").is_equal_approx(ThemeKit.INK), "selected jade tab has dark ink; unselected has light ink")
 			var back: Button = app.screen.back_button
 			ck(back.text=="" and back.icon==ThemeKit.BACK_ICON and back.icon.get_width()>=64 and back.accessibility_name==OdLocale.text("Lùi"), "real Back graphic")
 			await tap(back)

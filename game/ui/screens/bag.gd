@@ -90,7 +90,7 @@ func build() -> void:
 	quick.focus_mode = Control.FOCUS_ALL
 	quick.disabled = not app.unlocked("gear")
 	var quick_ring := ring.duplicate() as StyleBoxFlat
-	quick_ring.border_color = UiTheme.GOLD_INK
+	quick_ring.border_color = UiTheme.PRIMARY_INK
 	quick.add_theme_stylebox_override("focus", quick_ring)
 	paper_cards()
 	if args.has("scroll_y"):
@@ -118,8 +118,8 @@ func _build_tracks() -> void:
 	var icon := TextureRect.new()
 	icon.texture = UiTheme.icon(key)
 	icon.name = "UpgradeCategoryIcon"
-	# Gold line art is intended for forest panels; darken only this paper-card icon.
-	icon.modulate = Color("#315346")
+	# Monochrome line art: dark ink is required on this porcelain card.
+	icon.modulate = UiTheme.PAPER_INK
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.custom_minimum_size = Vector2(28, 28)
@@ -303,7 +303,7 @@ func _build_items() -> void:
 	page = clampi(page, 0, page_count - 1)
 
 	var head := pinned_row(4)
-	var total := wrapped(OdLocale.text("%s món · %s đang mặc", [Player.group(owned_count), Player.group(worn_count)]), 15, UiTheme.GOLD, true)
+	var total := wrapped(OdLocale.text("%s món · %s đang mặc", [Player.group(owned_count), Player.group(worn_count)]), 15, UiTheme.PRIMARY, true)
 	total.name = "InventoryCount"
 	total.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(total)
@@ -327,7 +327,7 @@ func _build_items() -> void:
 		cursor = following
 		if cursor >= end:
 			break
-	var empty_style := UiTheme.box(Color("#213c33"), Color("#486052"), 1)
+	var empty_style := UiTheme.box(UiTheme.PANEL, UiTheme.BORDER.darkened(0.25), 1)
 	for i in range(grid.get_child_count(), PAGE_CELLS):
 		var empty := Panel.new()
 		empty.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -381,7 +381,7 @@ func _gear_tile(run: Dictionary) -> void:
 		var badge := Panel.new()
 		badge.name = "WearerBadge"
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		badge.add_theme_stylebox_override("panel", UiTheme.box(Color("#fff0c4"), UiTheme.GOLD, 1))
+		badge.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.PAPER_SELECTED, UiTheme.PAPER_ACCENT, 1))
 		badge.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 		badge.offset_left = -23
 		badge.offset_top = -23
@@ -421,7 +421,7 @@ func _inspect(item: String, tier: int, owner: String, stack_count: int) -> void:
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(words)
 	var header := OdLocale.text(TIER_NAMES[tier]) + " · " + OdLocale.text(SLOT_NAMES[category])
-	words.add_child(wrapped(header, 14, UiTheme.GOLD, true))
+	words.add_child(wrapped(header, 14, UiTheme.PRIMARY, true))
 	var hint := OdLocale.text("Cún đang mặc: %s", player.dog_name(owner)) if wearing else OdLocale.text("Trong kho: %s · Cho %s", [Player.group(stack_count), player.dog_name(actor)])
 	words.add_child(wrapped(hint, 14, UiTheme.INK))
 	_compare(sheet, item, tier, wearing, actor, category)

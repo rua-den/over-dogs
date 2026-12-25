@@ -5,6 +5,8 @@ const PER_CHAPTER := 10
 const NODE := 58.0
 const BOSS := 96.0
 const STEP := 80.0
+const FoePreview := preload("res://ui/screens/foe_preview.gd")
+const FLAG_ICON: Texture2D = preload("res://ui/icons/flag.svg")
 const TEMP_MAP := preload("res://assets/bg/map-2.webp")
 ## Vị trí ngang (0..1) của từng màn, đi từ dưới lên.
 const SWAY: Array[float] = [0.12, 0.44, 0.76, 0.92, 0.62, 0.28, 0.06, 0.34, 0.68, 0.48]
@@ -70,7 +72,7 @@ func build() -> void:
 		chapter_buttons.append(tab)
 	if lesson:
 		(tabs if chapter_scroll == null else chapter_scroll).hide()
-	route_status = wrapped("", 16 if lesson else 14, UiTheme.GOLD if lesson else UiTheme.MUTED, true)
+	route_status = wrapped("", 16 if lesson else 14, UiTheme.PRIMARY if lesson else UiTheme.MUTED, true)
 	if not lesson and app.unlocked("tower"):
 		var links := row(body, 4)
 		links.add_child(route_status)
@@ -90,6 +92,7 @@ func build() -> void:
 	window.clip_contents = true
 	body.add_child(window)
 	_field = TextureRect.new()
+	_field.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_field.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_field.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_field.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -115,7 +118,7 @@ func build() -> void:
 	_trail.resized.connect(_place)
 	trail_scroll.add_child(_trail)
 
-	_info = card(body, UiTheme.GOLD)
+	_info = card(body, UiTheme.PRIMARY)
 	fight_button = primary("", _enter_selected)
 	# Keep the main map action prominent; compact sizing applies to secondary navigation.
 	fight_button.custom_minimum_size.y = 56
@@ -259,15 +262,15 @@ func _style(node: Button, n: int) -> void:
 	var done: bool = n <= player.state.claimed
 	var fill := UiTheme.PANEL_HI
 	if n > app.max_open_stage():
-		fill = Color("#1b3a30")
+		fill = UiTheme.BG
 	elif not done:
-		fill = UiTheme.GOLD
+		fill = UiTheme.PRIMARY
 	elif _boss(n):
 		fill = Color("#7a3b30")
-	var border := Color.WHITE if n == selected else (UiTheme.GOLD if done else Color("#4d8570"))
+	var border := Color.WHITE if n == selected else (UiTheme.PRIMARY if done else UiTheme.BORDER)
 	if lesson and n == 1:
 		fill = UiTheme.PANEL
-		border = UiTheme.GOLD
+		border = UiTheme.PRIMARY
 	var style := UiTheme.box(fill, border, 4 if n == selected else 3)
 	style.set_corner_radius_all(int(node.size.x / 2.0))
 	style.set_content_margin_all(2)
@@ -276,7 +279,7 @@ func _style(node: Button, n: int) -> void:
 	style.shadow_size = 3
 	for state: String in ["normal", "hover", "pressed", "disabled"]:
 		node.add_theme_stylebox_override(state, style)
-	var ink := UiTheme.GOLD_INK if fill == UiTheme.GOLD else UiTheme.INK
+	var ink := UiTheme.PRIMARY_INK if fill == UiTheme.PRIMARY else UiTheme.INK
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
 		node.add_theme_color_override(state, ink)
 	for words: Node in node.find_children("*", "Label", true, false):
@@ -337,12 +340,12 @@ func _draw_trail() -> void:
 						end - Vector2(6 * wing, 0), end + Vector2(0, 10), start + Vector2(0, 13)]), Color("#b53b26"))
 				_trail.draw_line(start, end, UiTheme.GOLD, 2.5)
 		elif GameData.stage(id).goal == "hold":
-			_trail.draw_texture_rect(UiTheme.icon("flag"), Rect2(center + Vector2(22, -26), Vector2(22, 22)), false)
+			_trail.draw_texture_rect(FLAG_ICON, Rect2(center + Vector2(22, -26), Vector2(22, 22)), false)
 	if stage_buttons.has(selected):
 		var focus: Button = stage_buttons[selected]
 		var center := focus.position + focus.size / 2
-		_trail.draw_circle(center, focus.size.x * 0.5 + 10, Color("#ffca4c55"))
-		_trail.draw_arc(center, focus.size.x * 0.5 + 6, 0, TAU, 48, UiTheme.GOLD, 3.0, true)
+		_trail.draw_circle(center, focus.size.x * 0.5 + 10, Color(UiTheme.PRIMARY, 0.32))
+		_trail.draw_arc(center, focus.size.x * 0.5 + 6, 0, TAU, 48, UiTheme.PRIMARY, 3.0, true)
 
 
 func _scroll_to_current() -> void:
@@ -405,13 +408,16 @@ func _show_info() -> void:
 	for id: String in counts:
 		var group := HBoxContainer.new()
 		group.add_theme_constant_override("separation", 0)
-		group.add_child(DogView.make(GameData.foe(id).art, 46, {}, "down"))
+		var foe := GameData.foe(id)
+		group.add_child(FoePreview.make(foe.art))
+		group.accessibility_name = "%s ×%d" % [OdLocale.text(foe.name), counts[id]]
+		group.tooltip_text = group.accessibility_name
 		group.add_child(UiTheme.label("×%d" % counts[id], 13, UiTheme.INK, true))
 		foes.add_child(group)
 	if player.lends_may(selected):
 		_info.add_child(wrapped("Mây sang giúp trận này.", 14, UiTheme.HP, true))
 	if lesson:
-		route_status.text = OdLocale.text("Chạm màn 1 có viền vàng trên đường mòn." if not _lesson_node_picked else "Đây là đối thủ. Xem mục tiêu rồi vào xếp cún.")
+		route_status.text = OdLocale.text("Chạm màn 1 có viền xanh ngọc trên đường mòn." if not _lesson_node_picked else "Đây là đối thủ. Xem mục tiêu rồi vào xếp cún.")
 		fight_button.disabled = not _lesson_node_picked
 		fight_button.text = OdLocale.text("Xếp cún")
 		UiTheme.set_gold(fight_button, _lesson_node_picked)

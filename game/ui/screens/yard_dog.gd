@@ -36,8 +36,8 @@ func setup(id: String, worn: Dictionary) -> void:
 	view = DogView.make(GameData.dog(id).art, SIDE, worn, "down")
 	view.pivot_offset = Vector2(SIDE / 2, SIDE * 0.96)
 	add_child(view)
-	_bubble = UiTheme.label("", 14, UiTheme.GOLD_INK, true)
-	_bubble.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.GOLD))
+	_bubble = UiTheme.label("", 14, UiTheme.PRIMARY_INK, true)
+	_bubble.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.PRIMARY))
 	_bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bubble.visible = false
 	add_child(_bubble)

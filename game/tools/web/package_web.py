@@ -120,6 +120,20 @@ def runner_shell(html, atlas):
 
 VERSION_FORMAT = r"[0-9]{2}\.[0-9]{2}\.[0-9]{4}-patch[0-9]{3}"
 VERSION_META = r'<meta name="overdogs-version" content="([^"]+)">'
+PALETTE_MARK = '/* overdogs-startup-palette:oc006 */'
+
+
+def startup_palette(html):
+    # Last CSS layer: refresh earlier packaged HTML without replacing its
+    # progress callback, recovery handler, or version receipt.
+    if PALETTE_MARK in html:
+        return html
+    palette = (TOOLS / 'startup_palette.css').read_text(encoding='utf-8')
+    if palette.count(PALETTE_MARK) != 1:
+        raise ValueError('Missing startup palette marker')
+    return once(html, '</style>', palette + '\n</style>')
+
+
 RECEIPT_MARK = '<!-- overdogs-loader-receipt:v1 -->'
 
 
@@ -161,7 +175,7 @@ def package(dist, *, bootstrap_only=False):
     if not atlas.startswith(b'\x89PNG\r\n\x1a\n') or atlas[16:24] != b'\x00\x00\x04\x00' * 2:
         raise ValueError('Expected canonical 1024 x 1024 Milo run atlas')
     splash = dist / 'index.png'
-    html = shell_receipt(runner_shell(branded_splash(startup_shell(old), art), atlas), bootstrap_only)
+    html = startup_palette(shell_receipt(runner_shell(branded_splash(startup_shell(old), art), atlas), bootstrap_only))
     js = loader.read_text(encoding='utf-8')
     if bootstrap_only:
         if wasm.exists() or not packed.is_file() or js.count(PACKED_LOADER) != 1:

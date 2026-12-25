@@ -35,7 +35,7 @@ func build() -> void:
 		UiTheme.decorate(weekly_button, "flag", 24)
 		body.add_child(weekly_button)
 	body.add_child(wrapped("Dùng đội đã nuôi. Không dùng bữa ăn chiến dịch, không tốn cơm khi thua. Quà lần đầu mỗi tầng.", 14, UiTheme.MUTED))
-	_detail = card(body, UiTheme.GOLD)
+	_detail = card(body, UiTheme.PRIMARY)
 	_floor_status = wrapped("", 17, UiTheme.INK, true)
 	_detail.add_child(_floor_status)
 	var grid := GridContainer.new()

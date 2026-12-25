@@ -682,7 +682,7 @@ func _ask_leave() -> void:
 	confirm = Control.new()
 	confirm.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.08, 0.06, 0.75)
+	shade.color = Color(0.03, 0.08, 0.1, 0.75)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	confirm.add_child(shade)
 	var center := CenterContainer.new()

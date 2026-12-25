@@ -109,8 +109,8 @@ func _ready() -> void:
 	add_child(_music)
 	_sound = AudioStreamPlayer.new()
 	add_child(_sound)
-	toast = UiTheme.label("", 14, UiTheme.GOLD_INK, true)
-	toast.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.GOLD))
+	toast = UiTheme.label("", 14, UiTheme.PRIMARY_INK, true)
+	toast.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.PRIMARY))
 	toast.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE, Control.PRESET_MODE_MINSIZE, 8)
 	toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -714,20 +714,20 @@ func popup(title: String, content: Array, buttons: Array) -> Control:
 	overlay.z_index = 100
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.08, 0.06, 0.78)
+	shade.color = Color(0.03, 0.08, 0.1, 0.78)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(shade)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.add_child(center)
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiTheme.panel_box(UiTheme.PANEL, UiTheme.GOLD))
+	panel.add_theme_stylebox_override("panel", UiTheme.panel_box(UiTheme.PANEL, UiTheme.PRIMARY))
 	panel.custom_minimum_size = Vector2(312, 0)
 	center.add_child(panel)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 8)
 	panel.add_child(column)
-	var head := UiTheme.label(OdLocale.text(title), 20, UiTheme.GOLD, true)
+	var head := UiTheme.label(OdLocale.text(title), 20, UiTheme.PRIMARY, true)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	head.custom_minimum_size = Vector2(280, 0)

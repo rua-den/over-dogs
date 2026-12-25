@@ -36,6 +36,7 @@ var _speaker: Button
 func build() -> void:
 	var picture := TextureRect.new()
 	picture.texture = YARD
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -50,7 +51,7 @@ func build() -> void:
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin_box(self).add_child(column)
 	var hud := PanelContainer.new()
-	hud.add_theme_stylebox_override("panel", UiTheme.box(Color(UiTheme.BG, 0.94), UiTheme.GOLD, 2))
+	hud.add_theme_stylebox_override("panel", UiTheme.box(Color(UiTheme.BG, 0.94), UiTheme.BORDER, 1))
 	column.add_child(hud)
 	var strip := row(hud)
 	var words := VBoxContainer.new()
@@ -63,7 +64,7 @@ func build() -> void:
 	pack.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	words.add_child(pack)
 	build_resource_strip(words)
-	# On a fresh save the gold button already opens the first real lesson.
+	# On a fresh save the primary button already opens the first real lesson.
 	# Returning packs get a separate one-tap practice replay.
 	if player.state.claimed > 0:
 		lesson_button = button("", func() -> void: app.open_lesson_map(true), 52, 52)
@@ -230,7 +231,7 @@ func _build_bottom() -> void:
 			continue
 		nav_button.custom_minimum_size.x = 76
 		nav_button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		nav_button.add_theme_constant_override("icon_max_width", 24)
+		nav_button.add_theme_constant_override("icon_max_width", 20)
 		var label := UiTheme.label(OdLocale.text(entry[1]), 12, UiTheme.INK, true)
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		nav_button.add_child(label)

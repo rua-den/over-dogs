@@ -15,6 +15,7 @@ var _box: VBoxContainer
 func build() -> void:
 	var yard := TextureRect.new()
 	yard.texture = load("res://assets/bg/san-nha.png")
+	yard.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	yard.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	yard.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	yard.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -67,6 +68,7 @@ func _show_name() -> void:
 		var option := button(dog.name, _select.bind(id), 56, 58)
 		option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		option.icon = load("res://assets/portraits/%s.webp" % dog.art)
+		option.expand_icon = true
 		option.add_theme_constant_override("icon_max_width", 32)
 		choices.add_child(option)
 		_choices[id] = option
