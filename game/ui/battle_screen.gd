@@ -55,6 +55,7 @@ var confirm: Control
 var _selected: int = -1
 ## Presentation-only first-fight coach; no save flags or mandatory gates.
 var coach_step: int = -1
+var _coach_moved := false
 var _accumulator: float = 0.0
 ## Sự kiện đã tính nhưng chưa phát, và thời gian còn dừng cho chiêu đang xem.
 var _queue: Array[Dictionary] = []
@@ -238,6 +239,7 @@ func enter_setup() -> void:
 ## Called only by campaign stage 1 before its first clear.
 func enable_first_fight_coach() -> void:
 	coach_step = 0
+	_coach_moved = false
 	_refresh_coach()
 
 
@@ -247,7 +249,7 @@ func _refresh_coach() -> void:
 	board.coach_cell = -1
 	match coach_step:
 		0:
-			_text_label.text = OdLocale.text("1/3 · Chạm cún để xem kỹ năng.")
+			_text_label.text = OdLocale.text("Đã xếp đội! Chạm cún để xem kỹ năng." if _coach_moved else "1/3 · Chạm cún để xem kỹ năng.")
 			if not formation.is_empty():
 				board.coach_cell = formation[0]
 		1:
@@ -256,8 +258,9 @@ func _refresh_coach() -> void:
 				_text_label.text = OdLocale.text("2/3 · Chọn cún rồi chạm ô khác.")
 				board.coach_cell = formation[0]
 			elif _selected >= 0:
-				# Outline one free allied cell; any legal move or swap works.
-				for cell: int in range(15, 30):
+				# The skill card sits above the board and may wrap in translation.
+				# Start at the far end so its suggested destination stays visible.
+				for cell: int in range(29, 14, -1):
 					if not formation.has(cell) and cell not in stage.get("blocked_cells", []):
 						board.coach_cell = cell
 						break
@@ -386,9 +389,11 @@ func tap_cell(cell: int) -> void:
 		formation_changed.emit(formation)
 	if coach_step >= 0 and coach_step < 2:
 		if previous != formation:
-			coach_step = 2
+			_coach_moved = true
+			if coach_step == 1:
+				coach_step = 2
 		elif _selected >= 0:
-			coach_step = 1
+			coach_step = 2 if _coach_moved else 1
 	_refresh_setup()
 
 
