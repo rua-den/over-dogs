@@ -43,3 +43,17 @@ Xem [bằng chứng chạy](../prototypes/p0a5-04/tests/CLASSIC_MVP.md). Việc 
 ### Nhạc và phản hồi bản thử
 
 [Ngân hàng âm thanh Xóm nhỏ v001](../tools/original-media-v1/README.md): ba vòng nhạc gốc (sân, đường đi, trận), bảy âm báo và hiệu ứng điểm ảnh nhỏ tại nhân vật. Có nguồn dựng, Ogg dùng lại cho Godot và biên bản kiểm trên Linux. **Bản thử, chưa duyệt cảm nhận âm thanh trên điện thoại thật.**
+
+## Biểu tượng ứng dụng OverDogs · Milo
+
+Logo dùng chính Milo Welsh Corgi Cardigan vện đã nhập vào game, không dùng Vàng, ảnh vẽ lại hay tài nguyên ngoài. Nguồn `game/assets/sprites/milo_idle.png`, SHA-256 `3cde1b5cee9eacb7e53a74ae522d117c52a6f1777fd43e4c23d478d69106934d`; catalog Idle xác định khung down đầu ở (0, 0), ô 256×256. Crop viền trong suốt của ô, scale nearest-neighbor vừa 352×352, căn giữa nền xanh thương hiệu cũ `#2f6b55` trên canvas RGB 432×432. Giữ cả tai, vệt trắng, chân và đuôi Milo; không đổi pixel art gốc.
+
+Tái tạo từ thư mục gốc repo (ImageMagick 7):
+
+```sh
+magick game/assets/sprites/milo_idle.png -crop 256x256+0+0 +repage -trim +repage \
+  -filter point -resize 352x352 -background '#2f6b55' -gravity center \
+  -extent 432x432 -alpha remove -alpha off -define png:color-type=2 game/assets/icon.png
+```
+
+Project Godot dùng cùng `res://assets/icon.png` cho icon và ảnh khởi động; Web export sinh favicon và Apple touch icon từ nguồn này. Không đổi ảnh hay chuyển động của Milo trong trận.

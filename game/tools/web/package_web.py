@@ -1,9 +1,14 @@
 """Package a fresh Godot 4.8 export, or update only a previously packaged shell."""
 import argparse
 import gzip
+import hashlib
+import re
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
+SPLASH_ART = TOOLS.parents[1] / 'assets' / 'icon.png'
+RUNNER_ART = TOOLS.parents[1] / 'assets' / 'sprites' / 'milo_run.png'
+RUNNER_MARK = '<!-- overdogs-milo-runner:v1 -->'
 MARK = '<!-- overdogs-startup-help:v1 -->'
 LOADER_ANCHOR = 'return fetch(file).then(function (response) {'
 PACKED_LOADER = """const resource = file.endsWith('.wasm')
@@ -49,10 +54,81 @@ def startup_shell(html):
     css = (TOOLS / 'startup_help.css').read_text(encoding='utf-8')
     return once(html, '</style>', ('' if SPLASH.strip() in html else SPLASH) + css + '\n</style>')
 
+def branded_splash(html, art):
+    # Independent of the recovery-panel marker: old packaged V4 HTML still has
+    # the Godot image. Use the same existing dog artwork as the native boot.
+    if html.count('<title>OverDogs</title>') != 1:
+        raise ValueError('Unexpected Godot page title')
+    version = hashlib.sha256(art).hexdigest()[:12]
+    pattern = (r'<img id="status-splash" class="show-image--(?:true|false) '
+               r'fullsize--(?:true|false) use-filter--(?:true|false)" '
+               r'src="index\.png(?:\?v=[0-9a-f]{12})?" alt="(?:OverDogs)?">')
+    markup = ('<img id="status-splash" class="show-image--true fullsize--false use-filter--false" '
+              f'src="index.png?v={version}" alt="OverDogs">')
+    if len(re.findall(pattern, html)) != 1:
+        raise ValueError('Unexpected Godot splash image markup')
+    return re.sub(pattern, lambda _: markup, html, count=1)
+
+PROGRESS_CALLBACK = """if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}"""
+PROGRESS_UPDATE = """const track = document.getElementById('od-track');
+				const label = document.getElementById('od-load-label');
+				const known = Number.isFinite(current) && Number.isFinite(total) && total > 0 && current >= 0;
+				if (known) {
+					const loaded = Math.max(0, Math.min(current, total));
+					const ratio = loaded / total;
+					statusProgress.max = total;
+					statusProgress.value = loaded;
+					track.style.setProperty('--od-ratio', String(ratio));
+					label.textContent = ratio === 1 ? 'Đang vào sân… (100%)' : 'Đang tải… ' + Math.floor(ratio * 100) + '%';
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+					track.style.setProperty('--od-ratio', '0');
+					label.textContent = 'Đang tải…';
+				}"""
+
+def runner_shell(html, atlas):
+    version = hashlib.sha256(atlas).hexdigest()[:12]
+    url = f'milo-run.png?v={version}'
+    if RUNNER_MARK in html:
+        anchor = r'milo-run\.png\?v=[0-9a-f]{12}'
+        if len(re.findall(anchor, html)) != 1:
+            raise ValueError('Unexpected Milo runner asset reference')
+        return re.sub(anchor, url, html, count=1)
+    # Place a real progress element and decorative runner together. The whole
+    # loading panel follows the engine's actual status mode.
+    pattern = r'(<img id="status-splash"[^>]*>)\s*<progress id="status-progress"></progress>'
+    if len(re.findall(pattern, html)) != 1:
+        raise ValueError('Unexpected splash/progress markup')
+    def markup(match):
+        return (RUNNER_MARK + '\n<div id="od-loading" hidden style="--od-milo-art:url(\'' + url + '\')">'
+                + match.group(1) + '<div>OverDogs</div>'
+                + '<div id="od-track"><span id="od-milo-runner" aria-hidden="true"></span>'
+                + '<progress id="status-progress" aria-label="Tiến độ tải trò chơi"></progress></div>'
+                + '<div id="od-load-label">Đang tải…</div></div>')
+    html = re.sub(pattern, markup, html, count=1)
+    mode = "statusProgress.style.display = mode === 'progress' ? 'block' : 'none';"
+    html = once(html, mode, mode + "\n\t\tdocument.getElementById('od-loading').hidden = mode !== 'progress';")
+    html = once(html, PROGRESS_CALLBACK, PROGRESS_UPDATE)
+    return once(html, '</style>', (TOOLS / 'startup_runner.css').read_text(encoding='utf-8') + '\n</style>')
+
 def package(dist, *, bootstrap_only=False):
     page, loader, wasm, packed = (dist / n for n in ('index.html','index.js','index.wasm','engine.bin'))
     old = page.read_text(encoding='utf-8')
-    html = startup_shell(old)
+    art = SPLASH_ART.read_bytes()
+    if not art.startswith(b'\x89PNG\r\n\x1a\n'):
+        raise ValueError('Expected approved OverDogs PNG')
+    atlas = RUNNER_ART.read_bytes()
+    if not atlas.startswith(b'\x89PNG\r\n\x1a\n') or atlas[16:24] != b'\x00\x00\x04\x00' * 2:
+        raise ValueError('Expected canonical 1024 x 1024 Milo run atlas')
+    splash = dist / 'index.png'
+    html = runner_shell(branded_splash(startup_shell(old), art), atlas)
     js = loader.read_text(encoding='utf-8')
     if bootstrap_only:
         if wasm.exists() or not packed.is_file() or js.count(PACKED_LOADER) != 1:
@@ -62,6 +138,11 @@ def package(dist, *, bootstrap_only=False):
         compressed = gzip.compress(wasm.read_bytes(), compresslevel=6, mtime=0)
         packed.write_bytes(compressed)
         loader.write_text(patched_js, encoding='utf-8')
+    if not splash.is_file() or splash.read_bytes() != art:
+        splash.write_bytes(art)
+    destination = dist / 'milo-run.png'
+    if not destination.is_file() or destination.read_bytes() != atlas:
+        destination.write_bytes(atlas)
     if html != old:
         page.write_text(html, encoding='utf-8')
     if not bootstrap_only:
@@ -70,6 +151,6 @@ def package(dist, *, bootstrap_only=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dist', type=Path)
-    parser.add_argument('--bootstrap-only', action='store_true', help='update index.html only')
+    parser.add_argument('--bootstrap-only', action='store_true', help='update startup HTML, approved splash and Milo run atlas only')
     args = parser.parse_args()
     package(args.dist, bootstrap_only=args.bootstrap_only)

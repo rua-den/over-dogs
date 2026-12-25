@@ -8,10 +8,10 @@ const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
 assert.equal(scripts.length, 1);
 async function run(mode) {
   const ui = new Map();
-  let starts = 0, reloads = 0, copied = '', active = '';
+  let starts = 0, reloads = 0, copied = '', active = '', tick, settle;
   const doc = {getElementById(id) {
     if (!ui.has(id)) ui.set(id, {
-      hidden:true, style:{}, classList:{add(){}}, remove(){this.removed = true;},
+      hidden:true, style:{setProperty(k,v){this[k]=v;}}, removeAttribute(k){delete this[k];}, classList:{add(){}}, remove(){this.removed = true;},
       focus(){active = id;}, select(){this.selected = true;}
     });
     return ui.get(id);
@@ -21,17 +21,37 @@ async function run(mode) {
     window:{location:{reload(){++reloads;}}},
     Engine:class {
       static getMissingFeatures() {return mode === 'missing' ? ['WebGL2 test'] : [];}
-      startGame() {++starts; return mode === 'startfail' ? Promise.reject(new Error('SECRET_TOKEN')) : Promise.resolve();}
+      startGame(options) {
+        ++starts; tick=options.onProgress;
+        return new Promise((resolve,reject)=>{settle = mode==='startfail' ? ()=>reject(new Error('SECRET_TOKEN')) : resolve;});
+      }
     }};
   vm.runInNewContext(scripts[0],env);
-  await new Promise(setImmediate);
   const el = id => doc.getElementById(id);
+  if (mode !== 'missing') {
+    assert.equal(el('od-loading').hidden,false);
+    const track=el('od-track'), bar=el('status-progress'), label=el('od-load-label');
+    for (const [current,total,ratio] of [[0,0,0],[0,100,0],[15,100,.15],[NaN,100,0],[50,100,.5],[100,100,1],[120,100,1]]) {
+      tick(current,total);
+      assert.equal(track.style['--od-ratio'],String(ratio));
+      if(total<=0 || !Number.isFinite(current)) {
+        assert.equal(bar.value,undefined); assert.equal(bar.max,undefined);
+        assert.equal(label.textContent,'Đang tải…');
+      } else {
+        assert.equal(bar.value,Math.min(current,total));assert.equal(bar.max,total);
+        assert.match(label.textContent,new RegExp(Math.floor(ratio*100)+'%'));
+      }
+    }
+    console.log(mode+': real callback unknown→0→15→50→100/clamp PASS');
+    settle();
+  }
+  await new Promise(setImmediate);
   if (mode === 'success') {
     assert.equal(starts,1);assert.equal(el('status').removed,true);
     assert.equal(el('od-copy').onclick,undefined);
   } else {
     assert.equal(starts,mode === 'missing' ? 0 : 1);
-    assert.equal(active,'od-fail-title');assert.equal(el('status-notice').style.display,'block');
+    assert.equal(el('od-loading').hidden,true);assert.equal(active,'od-fail-title');assert.equal(el('status-notice').style.display,'block');
     assert.match(el('od-fail-reason').textContent,mode==='missing' ? /WebGL 2/ : /Không tải/);
     await el('od-copy').onclick();
     assert.equal(copied,'OverDogs Web | phase='+(mode==='missing'?'features':'start')

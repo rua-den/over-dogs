@@ -1,13 +1,17 @@
 """Run with: python3 -m unittest discover -s game/tools/web"""
 import gzip
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
 import package_web as web
 
 # Pinned 4.8 seam; a changed loader/HTML template must fail instead of guessing.
-SHELL = """<html lang="en"><style>#status {color:#242424}</style><div id="status-notice"></div>
+SHELL = """<html lang="en"><title>OverDogs</title><img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt=""><progress id="status-progress"></progress><style>#status {color:#242424}</style><div id="status-notice"></div>
 <script>
+	function setStatusMode(mode) {
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+	}
 	function setStatusNotice(text) {
 	}
 	function displayFailureNotice(err) {
@@ -17,7 +21,11 @@ SHELL = """<html lang="en"><style>#status {color:#242424}</style><div id="status
 	if (missing.length) {
 		displayFailureNotice(missingMsg + missing.join('\\n'));
 	} else {
-		engine.startGame({}).then(() => {
+		engine.startGame({
+			'onProgress': function (current, total) {
+				""" + web.PROGRESS_CALLBACK + """
+			},
+		}).then(() => {
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}
@@ -34,6 +42,10 @@ class BootstrapTest(unittest.TestCase):
         self.raw = self.dist / 'index.wasm'
         self.packed = self.dist / 'engine.bin'
         self.page.write_text(SHELL)
+        self.splash = self.dist / 'index.png'
+        self.splash.write_bytes(b'old Godot logo fixture')
+        (self.dist / 'index.icon.png').write_bytes(b'favicon untouched')
+        (self.dist / 'index.apple-touch-icon.png').write_bytes(b'Apple icon untouched')
         self.loader.write_text('function fetchResource(file) {' + web.LOADER_ANCHOR + '});}')
         self.raw.write_bytes(SENTINEL)
         (self.dist / 'index.pck').write_bytes(b'unchanged game')
@@ -48,7 +60,16 @@ class BootstrapTest(unittest.TestCase):
         self.assertEqual(self.loader.read_text().count(web.PACKED_LOADER), 1)
         html = self.page.read_text()
         self.assertEqual(html.count(web.MARK), 1)
-        self.assertIn(SHELL[SHELL.index('	const missing'):], html)
+        self.assertEqual(self.splash.read_bytes(), web.SPLASH_ART.read_bytes())
+        version = hashlib.sha256(web.SPLASH_ART.read_bytes()).hexdigest()[:12]
+        self.assertIn(f'src="index.png?v={version}" alt="OverDogs"', html)
+        self.assertIn('<title>OverDogs</title>', html)
+        self.assertIn('fullsize--false use-filter--false', html)
+        self.assertIn(SHELL[SHELL.index('	const missing'):].replace(web.PROGRESS_CALLBACK, web.PROGRESS_UPDATE), html)
+        self.assertEqual(html.count(web.RUNNER_MARK), 1)
+        self.assertEqual((self.dist / 'milo-run.png').read_bytes(), web.RUNNER_ART.read_bytes())
+        self.assertIn('aria-label="Tiến độ tải trò chơi"', html)
+        self.assertIn('prefers-reduced-motion:reduce', html)
         self.assertIn('id="od-retry"', html)
         self.assertIn('id="od-copy"', html)
         self.assertIn('role="status"', html)
@@ -65,6 +86,36 @@ class BootstrapTest(unittest.TestCase):
         self.assertEqual(self.page.read_text().count(web.SPLASH.strip()), 1)
         self.assertNotIn(web.LEGACY_NOTICE, self.page.read_text())
         self.assertIn(web.GODOT_NOTICE, self.page.read_text())
+        web.package(self.dist, bootstrap_only=True)
+        self.assertEqual(after, self.files())
+
+    def test_v4_old_logo_replaced_without_changing_engine_pck_or_icons(self):
+        web.package(self.dist)
+        # Previously packed with the recovery panel, but before branding fix.
+        self.page.write_text(web.startup_shell(SHELL))
+        self.splash.write_bytes(b'old Godot logo fixture')
+        before = self.files()
+        web.package(self.dist, bootstrap_only=True)
+        after = self.files()
+        self.assertEqual({k for k in before if before[k] != after[k]}, {'index.html', 'index.png'})
+        self.assertEqual(self.splash.read_bytes(), web.SPLASH_ART.read_bytes())
+        self.assertIn('<title>OverDogs</title>', self.page.read_text())
+        self.assertEqual(self.page.read_text().count(web.MARK), 1)
+        web.package(self.dist, bootstrap_only=True)
+        self.assertEqual(after, self.files())
+
+    def test_existing_brand_before_runner(self):
+        web.package(self.dist)
+        self.page.write_text(web.branded_splash(web.startup_shell(SHELL), web.SPLASH_ART.read_bytes()))
+        atlas = self.dist / 'milo-run.png'
+        atlas.unlink()
+        before = self.files()
+        web.package(self.dist, bootstrap_only=True)
+        after = self.files()
+        self.assertEqual({k for k in after if k not in before or before[k] != after[k]}, {'index.html', 'milo-run.png'})
+        version = hashlib.sha256(web.RUNNER_ART.read_bytes()).hexdigest()[:12]
+        self.assertIn(f'milo-run.png?v={version}', self.page.read_text())
+        self.assertEqual(atlas.read_bytes(), web.RUNNER_ART.read_bytes())
         web.package(self.dist, bootstrap_only=True)
         self.assertEqual(after, self.files())
 
