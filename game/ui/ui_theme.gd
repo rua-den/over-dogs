@@ -14,8 +14,11 @@ const HP := Color("#7be05a")
 const HP_LOW := Color("#ffb02e")
 const GAUGE := Color("#ffe66b")
 
-const REGULAR: FontFile = preload("res://assets/fonts/regular.woff")
-const BOLD: FontFile = preload("res://assets/fonts/bold.woff")
+# Bundle the tiny status alphabet: Web exports cannot rely on the OS's emoji/symbol fonts.
+const BACK_ICON: Texture2D = preload("res://ui/icons/back.svg")
+const SINGLE_INK := ["back", "close", "check", "bag", "band", "camera", "collar", "download", "flag", "gear", "home", "loan", "lock", "log", "log_off", "map", "mute", "pause", "paw", "paws", "play", "plus", "pose", "remove", "reset", "skip", "team", "upgrade", "vest", "volume"]
+const REGULAR: Font = preload("res://assets/fonts/regular-ui.tres")
+const BOLD: Font = preload("res://assets/fonts/bold-ui.tres")
 
 
 static func box(color: Color, border: Color = Color.TRANSPARENT, width: int = 0) -> StyleBoxFlat:
@@ -29,11 +32,16 @@ static func box(color: Color, border: Color = Color.TRANSPARENT, width: int = 0)
 
 
 static func icon(key: String) -> Texture2D:
+	if key == "back":
+		return BACK_ICON
 	return load("res://ui/icons/%s.svg" % key)
 
 
 static func decorate(node: Button, key: String, width: int = 22) -> void:
 	node.icon = icon(key)
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	node.set_meta("single_ink", key in SINGLE_INK)
+	_apply_icon_ink(node)
 	node.add_theme_constant_override("icon_max_width", width)
 
 
@@ -42,7 +50,7 @@ static func decorate(node: Button, key: String, width: int = 22) -> void:
 static func icon_only(node: Button, key: String, localized_semantic_name: String, size: int = 28) -> void:
 	var label := OdLocale.text(localized_semantic_name)
 	var path := "res://ui/icons/%s.svg" % key
-	var texture: Texture2D = icon(key) if ResourceLoader.exists(path) else null
+	var texture: Texture2D = BACK_ICON if key == "back" else (icon(key) if ResourceLoader.exists(path) else null)
 	node.tooltip_text = label
 	node.accessibility_name = label
 	node.custom_minimum_size = node.custom_minimum_size.max(Vector2(52, 52))
@@ -51,6 +59,9 @@ static func icon_only(node: Button, key: String, localized_semantic_name: String
 		node.text = label
 		return
 	node.icon = texture
+	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	node.set_meta("single_ink", key in SINGLE_INK)
+	_apply_icon_ink(node)
 	node.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	node.expand_icon = true
 	node.add_theme_constant_override("icon_max_width", size)
@@ -115,6 +126,8 @@ static func label(text: String, size: int = 15, color: Color = INK, bold: bool =
 
 ## Nút vàng cho hành động chính, hoặc nút đang được chọn.
 static func set_gold(node: Button, gold: bool) -> void:
+	node.set_meta("gold_surface", gold)
+	_apply_icon_ink(node)
 	for state: String in ["normal", "hover", "pressed"]:
 		if gold:
 			node.add_theme_stylebox_override(state, box(GOLD, Color("#fff0b8"), 2))
@@ -123,6 +136,16 @@ static func set_gold(node: Button, gold: bool) -> void:
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
 		if gold:
 			node.add_theme_color_override(state, GOLD_INK)
+		else:
+			node.remove_theme_color_override(state)
+
+
+# Recolor line icons only. Preserve skin/food/portrait colors on selected controls.
+static func _apply_icon_ink(node: Button) -> void:
+	var dark: bool = node.get_meta("gold_surface", false) and node.get_meta("single_ink", false)
+	for state: String in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color", "icon_hover_pressed_color"]:
+		if dark:
+			node.add_theme_color_override(state, Color("#36270f"))
 		else:
 			node.remove_theme_color_override(state)
 

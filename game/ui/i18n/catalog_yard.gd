@@ -1,6 +1,9 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"1/3 · Chạm cún dưới mũi tên để xem chiêu.": "1/3 · Tap the pup under the arrow to see its skill.",
+	"2/3 · Chạm ô có mũi tên để dời cún.": "2/3 · Tap the marked tile to move your pup.",
+	"3/3 · Bạn xếp đội, cún tự đánh. Bấm Bắt đầu!": "3/3 · You place them; they fight. Press Start!",
 	"Sổ tay": "Field guide",
 	"Bạn chọn đường và xếp cún. Cún chỉ tự đánh sau khi bạn bấm Bắt đầu.": "You choose the stage and place your pups. They only fight after you press Start.",
 	"3/3 · Học chơi": "3/3 · Learn to play",

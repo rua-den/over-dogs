@@ -639,6 +639,15 @@ func _draw() -> void:
 func _draw_terrain_marks() -> void:
 	if sim == null:
 		return
+	# This pointer is above the pup rather than painted under the sprite. Its
+	# dark outline and down-pointing shape still work without color or motion.
+	if not fighting and coach_cell >= PLAYER_FIRST_CELL:
+		var tip := cell_position(coach_cell) + Vector2(.5, .26) * cell_px
+		var r := clampf(cell_px * .16, 7.0, 13.0)
+		var triangle := PackedVector2Array([tip + Vector2(-r, -r), tip + Vector2(r, -r), tip])
+		_terrain_marks.draw_colored_polygon(triangle, UiTheme.GOLD)
+		triangle.append(triangle[0])
+		_terrain_marks.draw_polyline(triangle, UiTheme.GOLD_INK, 2.5, true)
 	for cell: int in sim.stage.get("light_cells", []):
 		var at := cell_position(cell) + Vector2(.50,.18) * cell_px
 		var radius := clampf(cell_px * .067, 3.0, 6.0)
@@ -733,6 +742,7 @@ func _draw_terrain_marks() -> void:
 func refresh_coach() -> void:
 	if _overlay != null:
 		_overlay.queue_redraw()
+		_terrain_marks.queue_redraw()
 
 
 func _draw_overlay() -> void:

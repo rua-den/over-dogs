@@ -246,7 +246,7 @@ func enter_setup() -> void:
 	_refresh_setup()
 
 
-## Called only by campaign stage 1 before its first clear.
+## Used for an actual first attempt or a campaign-independent practice replay.
 func enable_first_fight_coach(practice: bool = false) -> void:
 	_practice = practice
 	coach_skip = UiTheme.button("Bỏ hướng dẫn", _skip_coach, Vector2(0, 52))
@@ -281,11 +281,11 @@ func _refresh_coach() -> void:
 	_text_label.add_theme_font_size_override("font_size", 16)
 	match coach_step:
 		0:
-			_text_label.text = OdLocale.text("Đã xếp đội! Chạm cún để xem kỹ năng." if _coach_moved else "1/3 · Chạm cún để xem kỹ năng.")
+			_text_label.text = OdLocale.text("Đã xếp đội! Chạm cún để xem kỹ năng." if _coach_moved else "1/3 · Chạm cún dưới mũi tên để xem chiêu.")
 			if not formation.is_empty():
 				board.coach_cell = formation[0]
 		1:
-			_text_label.text = OdLocale.text("2/3 · Chạm ô khác để đổi chỗ.")
+			_text_label.text = OdLocale.text("2/3 · Chạm ô có mũi tên để dời cún.")
 			if _selected < 0 and not formation.is_empty():
 				_text_label.text = OdLocale.text("2/3 · Chọn cún rồi chạm ô khác.")
 				board.coach_cell = formation[0]
@@ -296,7 +296,7 @@ func _refresh_coach() -> void:
 						board.coach_cell = cell
 						break
 		2:
-			_text_label.text = OdLocale.text("3/3 · Bấm Bắt đầu. Cún tự đánh!")
+			_text_label.text = OdLocale.text("3/3 · Bạn xếp đội, cún tự đánh. Bấm Bắt đầu!")
 	board.refresh_coach()
 
 

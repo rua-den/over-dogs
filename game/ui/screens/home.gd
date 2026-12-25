@@ -132,6 +132,8 @@ func _guide(index: int) -> void:
 	var step: Array = steps[index]
 	var pic := TextureRect.new()
 	pic.texture = UiTheme.icon(step[0])
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.custom_minimum_size = Vector2(0, 54)
 	var actions := []
@@ -171,12 +173,14 @@ func _build_bottom() -> void:
 	var text: String = YardDisplay.goal(player, goal)
 	text = text.left(1).to_upper() + text.substr(1)
 	if app.unlocked("level"):
-		goal_button = button("◎ " + text, _go_goal, 56, 52)
+		goal_button = button(text, _go_goal, 52, 52)
+		UiTheme.decorate(goal_button, "flag", 20)
 		goal_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		goal_button.add_theme_font_size_override("font_size", 14)
 		_bottom.add_child(goal_button)
 
 	var nav := row(_bottom, 6)
+	nav.alignment = BoxContainer.ALIGNMENT_CENTER
 	if app.unlocked("level"):
 		dogs_button = _nav(nav, OdLocale.text("Đàn chó"), func() -> void: app.go("dogs"))
 	if app.unlocked("gear"):
@@ -224,8 +228,8 @@ func _go_goal() -> void:
 
 
 func _nav(parent: Control, text: String, action: Callable) -> Button:
-	var node := button(text, action, 56, 52)
-	node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var node := button(text, action, 52, 52)
+	node.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	node.add_theme_font_size_override("font_size", 14)
 	parent.add_child(node)
 	return node
@@ -317,13 +321,28 @@ func show_meals() -> void:
 	var choices: Array = []
 	for id: String in Player.MEALS:
 		var meal: Dictionary = Player.MEALS[id]
-		var mark: String = "✓ " if player.state.meal.id == id else ""
-		choices.append([mark + "%s · %s" % [OdLocale.text(meal.name), OdLocale.text(meal.text)], _eat.bind(id), player.state.meal.id == id])
+		var active: bool = player.state.meal.id == id and player.state.meal.left > 0
+		choices.append(["%s%s\n%s" % [OdLocale.text(meal.name), "  ✓" if active else "", OdLocale.text(meal.text)], _eat.bind(id), active])
 	choices.append(["Đóng", func() -> void: pass])
 	var box: Control = app.popup("Bát cơm", parts, choices)
-	for node: Node in box.find_children("*", "Button", true, false):
+	var buttons := box.find_children("*", "Button", true, false)
+	for i: int in Player.MEALS.size():
+		var id: String = Player.MEALS.keys()[i]
+		var node: Button = buttons[i]
+		node.name = "Meal_" + id
+		node.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		node.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		node.custom_minimum_size.y = 52
 		node.add_theme_font_size_override("font_size", 14)
+		node.add_theme_constant_override("h_separation", 10)
+		UiTheme.decorate(node, "meal_" + id, 46)
+		node.accessibility_name = node.text.replace("\n", ". ")
+		node.tooltip_text = node.accessibility_name
+	var close: Button = buttons.back()
+	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	close.custom_minimum_size = Vector2(52, 52)
+	UiTheme.icon_only(close, "close", "Đóng", 22)
 
 
 func _eat(id: String) -> void:

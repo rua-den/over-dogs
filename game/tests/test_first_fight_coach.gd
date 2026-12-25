@@ -77,7 +77,7 @@ func run() -> void:
 		b.finish_loading()
 		b.set_process(false)
 		ck(b.coach_step == 0 and b.board.coach_cell == b.formation[0], lang + " step 1 highlights pup")
-		ck(b._text_label.text == OdLocale.text("1/3 · Chạm cún để xem kỹ năng."), lang + " first instruction")
+		ck(b._text_label.text == OdLocale.text("1/3 · Chạm cún dưới mũi tên để xem chiêu."), lang + " first instruction")
 		# Wrong side must not advance onboarding.
 		await click(b.board.global_position + b.board.centre(0))
 		ck(b.coach_step == 0, lang + " wrong tile cannot complete a lesson")
@@ -90,7 +90,7 @@ func run() -> void:
 		var old := b.formation.duplicate()
 		await click(b.board.global_position + b.board.centre(b.board.coach_cell))
 		ck(b.coach_step == 2 and b.board.coach_cell == -1 and b.formation != old, lang + " actual legal move advances coach")
-		ck(b._text_label.text == OdLocale.text("3/3 · Bấm Bắt đầu. Cún tự đánh!"), lang + " start cue")
+		ck(b._text_label.text == OdLocale.text("3/3 · Bạn xếp đội, cún tự đánh. Bấm Bắt đầu!"), lang + " start cue")
 		# Play exactly the move the guide suggested (do not reset to a known win).
 		await click(b.start_button.get_global_rect().get_center())
 		b.skip_intro()
