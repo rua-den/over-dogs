@@ -1,0 +1,12 @@
+{
+  "direction": "E",
+  "intervals": {
+    "0": [
+      {
+        "file": "pose-1.png",
+        "authored_from": "Pinned Forge ImageGen direct edit, midpoint/raw.png SHA256 0b918729ed4369b35924edf4363e6171bf2955989c360a9bd39f52ef57028d21; raw git blob 766d150640c5b890f63c9e1bd6681e53392f5202; normalize.py fixed inverse canvas, official magenta removal, boundary chroma cleanup; authored whole-cell t50 (no canon replacement/interpolation/warp)",
+        "file_sha256": "28fcc1264c9ab81bae8595180f53fb325ae4ec593f5474c5e34d42ffa3277683"
+      }
+    ]
+  }
+}
