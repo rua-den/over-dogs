@@ -18,8 +18,8 @@
   "stages": [
     {
       "id": 61,
-      "map": "res://assets/bg/ground-ben-nuoc.webp",
-      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "map": "res://assets/bg/map-dong-nuoc.webp",
+      "board": "res://assets/bg/ground-dong-nuoc.webp",
       "temporary": true,
       "cues": [
         "current"
@@ -27,8 +27,8 @@
     },
     {
       "id": 62,
-      "map": "res://assets/bg/ground-ben-nuoc.webp",
-      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "map": "res://assets/bg/map-dong-nuoc.webp",
+      "board": "res://assets/bg/ground-dong-nuoc.webp",
       "temporary": true,
       "cues": [
         "current"
@@ -36,8 +36,8 @@
     },
     {
       "id": 63,
-      "map": "res://assets/bg/ground-ben-nuoc.webp",
-      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "map": "res://assets/bg/map-dong-nuoc.webp",
+      "board": "res://assets/bg/ground-dong-nuoc.webp",
       "temporary": true,
       "cues": [
         "net_warn",
