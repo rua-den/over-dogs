@@ -1,0 +1,38 @@
+{
+  "status": "DERIVED_AWAITING_ACTUAL_M74_BOARD_REVIEW",
+  "generated_via": "one genuine native ImageGen distinct satellite ring plate after corrected C11 chapter Map/default visual GO, no additional call",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1612291,
+    "sha256": "a49ae2d0a9d5d3a66703b2098200385b9a370fc1e2446ff29dbf9043cf2fda7c",
+    "git_blob": "70915aa26a69e9781ef15560d305a7a2c65d31cd",
+    "archive": "67b37e85be70f0d192729a0e9786c581b5e98aac"
+  },
+  "board": {
+    "path": "ground-quy-dao-vanh-dai.webp",
+    "runtime": "game/assets/bg/ground-quy-dao-vanh-dai.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 296022,
+    "sha256": "3607e2ca8fcd485ba95683f7c1411e4d756d51437032ffadc1fd5bf72ba93ad3",
+    "git_blob": "4af7915bb405ae63517e620dede83b226928c1b1",
+    "operation": "full original 1254² uniform RGB Lanczos lossless WebP method6; native mipmaps true; Board-only, no map",
+    "status": "PENDING_ACTUAL_M74_BOARD_VISUAL"
+  },
+  "chapter": 11,
+  "stage_override_stages": [
+    74
+  ],
+  "baseline_override": "san-lo-gom",
+  "chapter_base_approval": "cfeeeb0d0ab84d1d73c3e57eec591114eea4ce84",
+  "map_unchanged": "game/assets/bg/map-phong-tuyen-quy-dao.webp",
+  "default_unchanged": "game/assets/bg/ground-phong-tuyen-quy-dao.webp",
+  "art_temporary": true,
+  "native_qualification": "PENDING"
+}

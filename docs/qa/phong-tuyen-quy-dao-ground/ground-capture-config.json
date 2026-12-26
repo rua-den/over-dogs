@@ -29,7 +29,7 @@
     {
       "id": 74,
       "map": "res://assets/bg/map-phong-tuyen-quy-dao.webp",
-      "board": "res://assets/bg/san-lo-gom.webp",
+      "board": "res://assets/bg/ground-quy-dao-vanh-dai.webp",
       "temporary": true,
       "cues": [
         "magnet_warn",

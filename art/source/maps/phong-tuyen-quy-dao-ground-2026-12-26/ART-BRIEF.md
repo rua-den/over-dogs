@@ -13,3 +13,5 @@ Exact one-call original [GENERATION.md](GENERATION.md), two actual source deriva
 
 
 First native preview [51924938420](https://github.com/rua-den/over-dogs/actions/runs/51924938420), exact `1362e488`, 757 checks / 30 actual X11 PNGs, Board M73/M75 GO (M74 retained old). Design saw a bright early Earth limb, but independent Advisor was not satisfied with giant ambiguous pillar/rail at first M73. Preserve `held-map-crop1.webp`; crop corrected to (580,0,740,160) from same original before renewed actual review, no new generator, no board or tint/layout change. C11 still temporary.
+
+Corrected C11 base independently GO by all three reviewers on exact cfeeeb0d0ab84d1d73c3e57eec591114eea4ce84 [native run 51925559940](https://github.com/rua-den/over-dogs/actions/runs/51925559940), 757/757, 30 true PNGs, six actual routes. Central cloud/atmospheric limb now clear in first 320 M73; all M73/M75 prior Board paths/geometry preserved. Actual M74 old override not included in that admission. Distinct ring original now archived separately; temp true pending native review.

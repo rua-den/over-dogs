@@ -1,5 +1,5 @@
 {
-  "status": "DERIVED_AWAITING_NATIVE_BASE_AND_MAP_REVIEW",
+  "status": "BASE_CORRECTED_MAP_AND_M73_M75_VISUAL_GO_RING_PENDING",
   "generated_via": "one genuine native ImageGen call exact C11 base prompt after C10 all actual roles GO and C10 late batch seal",
   "raw": {
     "path": "imagegen-master.png",
@@ -22,7 +22,8 @@
     "bytes": 322792,
     "sha256": "88027a3bbf88a5747bf637f49fc90e8be2ba5741c61e0dda2fee253f31c9bb51",
     "git_blob": "7399b969a80220960cac2ef88ea799eca0ea2be3",
-    "operation": "full original1254² uniform RGB Lanczos lossless WebP method6, native mipmaps true"
+    "operation": "full original1254² uniform RGB Lanczos lossless WebP method6, native mipmaps true",
+    "status": "ACTUAL_NATIVE_M73_M75_BOARD_VISUAL_GO"
   },
   "map": {
     "path": "map-phong-tuyen-quy-dao.webp",
@@ -41,7 +42,7 @@
     "sha256": "61cae49bcaa0c48663dad3592377842d7442c8e034c46e5012db5dc25893bb73",
     "git_blob": "1afec942992dc74a69a1614b981fc59d56ba9e27",
     "operation": "Same original central Earth+cloud crop 160² excluding giant pillar; uniform RGB Lanczos lossless WebP method6; mipmaps true, normal tint/parallax unchanged",
-    "status": "PENDING_NATIVE_MAP_REVIEW"
+    "status": "ACTUAL_NATIVE_CORRECTED_MAP_VISUAL_GO"
   },
   "baseline": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
   "baseline_actual_commit": "19d62146e8da9fef78b180eaa43b7c87ad7cca58",
@@ -63,8 +64,24 @@
   },
   "prior_art": "san-phoi",
   "art_temporary": true,
-  "native_qualification": "PENDING",
-  "required_satellite_ring_override": "PENDING distinct stage74 Board source and actual review",
+  "native_qualification": {
+    "status": "SCOPED_BASE_CORRECTED_GO",
+    "preview": "cfeeeb0d0ab84d1d73c3e57eec591114eea4ce84",
+    "run": 51925559940,
+    "frames": 30,
+    "checks": 757,
+    "approved_map_frames": 6,
+    "approved_M73_M75_board_frames": 16,
+    "retained_old_M74_board_frames": 8,
+    "route_witnesses": 6,
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ],
+    "note": "First crop held; exact corrected Earth/cloud crop removes oversized pillar, Board unchanged. M74 not yet qualified."
+  },
+  "required_satellite_ring_override": "PENDING actual M74 Board review from distinct archived raw, not yet temp false",
   "held_map_derivatives": [
     {
       "path": "held-map-crop1.webp",
