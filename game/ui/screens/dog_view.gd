@@ -15,6 +15,11 @@ const LEGACY_RECOVERED := {
 	"pug": {"sha": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480", "pivot": 113,
 		"bank": "pug", "manifest_sha": "2dfbb1c8a6db4b0aa945e8cf811323a62c905fd74214aabb6b5a255fe28df780"},
 }
+# Separate, explicitly approved source-fit pilot; never treats Milo Classic as v002.
+const MILO_V002_BODY_SHA := "22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d"
+const MILO_V002_LAYER_SHA := "58f6d1622253aa80e2f620fa9d059a659e78faa93833b9f19c4d0b4ba475c680"
+const MILO_V002_FIT_SHA := "fbcc13565693ec28e6b04e0803ea828aa7cfba781288fc4b2ba5d512e93d40ea"
+const MILO_V002_FIT_PATH := "art/source/equipment-v2/milo-v002-run-red-collar/fit-v1/manifest.json"
 const LEGACY_RUN_ITEMS := ["red-collar","reed-collar","tin-collar","field-vest","cloth-band","blue-band",
 	"guard-band","soft-paws","leather-paws","runner-paws"]
 
@@ -96,7 +101,12 @@ func setup(art_id: String, worn: Dictionary = {}) -> void:
 ## Source hashes are checked in the import tests; use shipped metadata (not raw
 ## texture FileAccess) for the same fail-closed contract in an exported PCK.
 static func matches_run_manifest(manifest: Dictionary, source: Dictionary, clip: Dictionary) -> bool:
-	var art_id: String = manifest.get("art", "")
+	var art_value: Variant = manifest.get("art", "")
+	if not art_value is String:
+		return false
+	var art_id: String = art_value
+	if art_id == "milo":
+		return _matches_milo_run_manifest(manifest, source, clip)
 	var golden := art_id == "golden-retriever"
 	var recovered: Dictionary = LEGACY_RECOVERED.get(art_id, {})
 	var webp := golden or not recovered.is_empty()
@@ -159,11 +169,99 @@ static func matches_run_manifest(manifest: Dictionary, source: Dictionary, clip:
 	return true
 
 
+## JSON imports represent whole numbers as floats. Compare recursively only
+## numeric values across those two types; never coerce strings or malformed shapes.
+static func _milo_equal(actual: Variant, expected: Variant) -> bool:
+	var t := typeof(actual)
+	var e := typeof(expected)
+	if t in [TYPE_INT, TYPE_FLOAT] and e in [TYPE_INT, TYPE_FLOAT]:
+		return float(actual) == float(expected)
+	if t != e:
+		return false
+	if actual is Array:
+		if actual.size() != expected.size():
+			return false
+		for i: int in actual.size():
+			if not _milo_equal(actual[i], expected[i]):
+				return false
+		return true
+	if actual is Dictionary:
+		if actual.size() != expected.size():
+			return false
+		for key: Variant in expected:
+			if not actual.has(key) or not _milo_equal(actual[key], expected[key]):
+				return false
+		return true
+	return actual == expected
+
+
+## Milo v002 has a different 256px native cell and 400ms gait. Admit only
+## the exact one-item fit approved against its real shipped 16-frame atlas.
+static func _matches_milo_run_manifest(manifest: Dictionary, source: Dictionary, clip: Dictionary) -> bool:
+	var item := {"slot":"collar", "file":"red-collar.png", "sha256":MILO_V002_LAYER_SHA}
+	var expected_path := "res://assets/sprites/milo_run.png"
+	var directions := ["down","left","right","up"]
+	var manifest_fields := {"schema":1, "art":"milo", "action":"run", "scope":"milo-v002-red-collar-only",
+		"items":{"red-collar":item}, "sourceManifest":MILO_V002_FIT_PATH, "sourceManifestSHA256":MILO_V002_FIT_SHA,
+		"bodyFile":expected_path, "bodySHA256":MILO_V002_BODY_SHA, "frameDefinitions":"res://assets/sprites/roster-manifest.json",
+		"sourceClip":"milo-run", "directions":directions, "cell":256, "pivot":[128,238], "origin":[0,0], "facingScale":{"down":0.82}}
+	for key: String in manifest_fields:
+		if not _milo_equal(manifest.get(key), manifest_fields[key]):
+			return false
+	var source_fields := {"id":"milo-run", "action":"run", "scope":"milo-v002", "loop":true,
+		"directions":directions, "cellPx":256, "framesPerDirection":4}
+	for key: String in source_fields:
+		if not _milo_equal(source.get(key), source_fields[key]):
+			return false
+	var asset: Variant = source.get("asset")
+	if not asset is Dictionary:
+		return false
+	var asset_fields := {"sha256":MILO_V002_BODY_SHA, "file":"atlas/milo/run.png", "size":[1024,1024], "bytes":793830}
+	for key: String in asset_fields:
+		if not _milo_equal(asset.get(key), asset_fields[key]):
+			return false
+	var origin: Variant = asset.get("source")
+	if not _milo_equal(origin, {"path":"assets/milo/v002/run.png", "gitBlob":"85eec06bb70a795face96f1095e26865925427d4", "commit":"9c5671c51994b79ee4f465a27f39a81467d01612"}):
+		return false
+	var body: Variant = clip.get("texture")
+	if not body is Texture2D or body.resource_path != expected_path or body.get_size() != Vector2(1024,1024):
+		return false
+	var clip_fields := {"rows":directions, "cell":256, "pivot":Vector2(128,238), "ms":[100,100,100,100], "facing_ms":{}}
+	for key: String in clip_fields:
+		if not _milo_equal(clip.get(key), clip_fields[key]):
+			return false
+	var registered: Variant = manifest.get("frames")
+	var canonical: Variant = source.get("frames")
+	if not registered is Array or not canonical is Array or registered.size() != 16 or canonical.size() != 16 or not _milo_equal(registered, canonical):
+		return false
+	for row: int in 4:
+		for col: int in 4:
+			var frame: Variant = registered[row*4+col]
+			if not frame is Dictionary:
+				return false
+			var frame_fields := {"direction":directions[row], "index":col, "rect":[col*256,row*256,256,256], "pivot":[128,238], "ms":100}
+			for key: String in frame_fields:
+				if not _milo_equal(frame.get(key), frame_fields[key]):
+					return false
+	return true
+
+
 static func _run_source(art_id: String) -> Dictionary:
 	if art_id == "vang-battle":
 		var source := load("res://assets/sprites/vang-battle_run.json") as JSON
 		if source != null and source.data is Dictionary:
 			return source.data
+	elif art_id == "milo":
+		if _webp_sources.has(art_id):
+			return _webp_sources[art_id]
+		var roster := load("res://assets/sprites/roster-manifest.json") as JSON
+		if roster != null and roster.data is Dictionary:
+			for dog: Dictionary in roster.data.get("roster", []):
+				if dog.get("id") == art_id:
+					for clip: Dictionary in dog.get("clips", []):
+						if clip.get("id") == "milo-run":
+							_webp_sources[art_id] = clip
+							return clip
 	elif art_id == "golden-retriever" or LEGACY_RECOVERED.has(art_id):
 		if _webp_sources.has(art_id):
 			return _webp_sources[art_id]
@@ -179,13 +277,16 @@ static func _run_source(art_id: String) -> Dictionary:
 
 
 func _load_run_layers() -> void:
-	if art not in ["vang-battle", "golden-retriever"] and not LEGACY_RECOVERED.has(art):
+	if art not in ["vang-battle", "golden-retriever", "milo"] and not LEGACY_RECOVERED.has(art):
 		return
 	var directory := "res://assets/gear/%s/run/" % art
 	if not ResourceLoader.exists(directory + "manifest.json"):
 		return
 	var metadata := load(directory + "manifest.json") as JSON
-	var clip: Dictionary = SpriteDb.get_art(art).get("run", {})
+	var sheets: Dictionary = SpriteDb.get_art(art)
+	var clip: Dictionary = sheets.get("run", {})
+	if art == "milo" and sheets.get("down_scale") != 0.82:
+		return
 	if metadata == null or not metadata.data is Dictionary:
 		return
 	var manifest: Dictionary = metadata.data
@@ -195,7 +296,10 @@ func _load_run_layers() -> void:
 		if not gear.has(slot):
 			continue
 		var item: String = gear[slot].item
-		if item not in LEGACY_RUN_ITEMS:
+		if art == "milo":
+			if slot != "collar" or item != "red-collar":
+				continue
+		elif item not in LEGACY_RUN_ITEMS:
 			continue
 		var entry: Dictionary = manifest.items.get(item, {})
 		if entry.get("slot") != slot or entry.get("file") != item + ".png":

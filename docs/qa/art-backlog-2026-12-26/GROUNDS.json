@@ -901,16 +901,58 @@
     }
   ],
   "current_main": {
-    "version": "26.12.2026-patch011",
-    "main": "68aaf399d8b9c3980294297a5da2ac322d965d97",
+    "version": "26.12.2026-patch013",
+    "main": "bd3f7dc9d0f308956ab7fbc339f1f448e1520f94",
     "chapters_temporary": 0,
     "stages_temporary": 0,
     "tower": "MERGED_GO",
-    "weekly": "PRESERVED_FALLBACK"
+    "weekly": "PRESERVED_FALLBACK",
+    "publish": "Root maintains verified deployment; source exact merged."
   },
   "pending_batch": {
-    "version": "26.12.2026-patch012",
-    "scope": "One regular bat Idle pilot; no ground changes",
-    "status": "FINAL_CANDIDATE_PENDING"
+    "version": "26.12.2026-patch014",
+    "scope": "C1/C2 exact-byte terrain aliases only, Web-only filter; no other art or mechanics",
+    "status": "RECONCILED_FINAL_PENDING"
+  },
+  "lossless_alias_migration": {
+    "status": "PREVIEW_GO_RECONCILED_FINAL_PENDING",
+    "source_preview": {
+      "head": "ae70e86f881e61289ed4022fd9a707d2fd0dd5f9",
+      "base": "c96238ca49968fe0a48f0d8e93062add96589b7e",
+      "run": 51940123366,
+      "artifact": 17908861923,
+      "checks_per_mode": 281,
+      "routes_per_mode": 8,
+      "genuine_pngs_per_mode": 18,
+      "focused": "227/227 (96 actual Map bindings), art36, campaign66, Tower1714",
+      "trace_20_sha256": "d50a527077a646d5809da273bb30ccf92ac8f12274d3d9957c2ecaac12507ecc",
+      "identical_imports": [
+        {
+          "original": "map-1.webp",
+          "canonical": "ground-ngo-tre.webp",
+          "source_sha256": "dbe7dc1f72be4f9d60be053ab95cafe6592e650e9d9371398918b5f036a84ea7",
+          "ctex_sha256": "23902c8c5ec117ad733e914769bff531704d63bc6be991adbe44ecfee633431b",
+          "ctex_bytes": 370900
+        },
+        {
+          "original": "map-2.webp",
+          "canonical": "ground-bo-muong.webp",
+          "source_sha256": "9a53e44172edfc74c2e90237dd0b2e7c545eee4fd152048393538a56863b6a81",
+          "ctex_sha256": "2886c7c575e68c906059ad2dae449ce6bdaf75cf27f01487eb49667d602ec841",
+          "ctex_bytes": 395564
+        }
+      ],
+      "visual": "all three independent GO; paired9/18 whole RGB equal, other differences only actual actor idle/route pulse; native decoded texture/tint/layout exact, fallback status truthful"
+    },
+    "base_main": "bd3f7dc9d0f308956ab7fbc339f1f448e1520f94",
+    "version": "26.12.2026-patch014",
+    "preserve_all_original_sources": true,
+    "web_only_literal_exclusions": [
+      "assets/bg/map-1.webp",
+      "assets/bg/map-2.webp"
+    ],
+    "projected_texture_payload_savings": 766464,
+    "actual_package": "PENDING",
+    "native_browser_transport": "HOLD: authentic managed preview lacked WebGL2; no workaround."
   }
 }

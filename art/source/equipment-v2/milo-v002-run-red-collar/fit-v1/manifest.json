@@ -1,0 +1,520 @@
+{
+  "identity": "milo",
+  "item": "red-collar",
+  "slot": "collar",
+  "action": "run",
+  "directionOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "framesPerDirection": 4,
+  "atlas": [
+    1024,
+    1024
+  ],
+  "cell": [
+    256,
+    256
+  ],
+  "pivot": [
+    128,
+    238
+  ],
+  "attachmentOrigin": [
+    0,
+    0
+  ],
+  "frameMs": [
+    100,
+    100,
+    100,
+    100
+  ],
+  "facingScale": {
+    "down": 0.82
+  },
+  "filter": "nearest",
+  "runtimeOrigin": "existing body frame only; no independent garment timer",
+  "bodySHA256": "22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d",
+  "bodyGitBlob": "85eec06b",
+  "sourceMaterial": {
+    "masterSHA256": "dbc6290c495dc983947142878cc8aada5eb3207041a71f8bbbb57580f39b3028",
+    "masterGitBlob": "e747860cd805229e9afea27c1a76da2a9a64dec9",
+    "approvedIdleAtlasSHA256": "6e9a80f5af6680b110c81120a7a73a4c1a0f705d07c3e7a1af2e70291d51b991",
+    "sourceExtract": "source/export.py source_item('red-collar') (crop x1512..2172,y0..724, remove_back)",
+    "frontRear": "source/milo-idle/export.py cardinal red-collar, matching approved idle color and pendant",
+    "side": "source/milo-idle/export.py side_fit original red material, mirrored ONLY for directional projection"
+  },
+  "alpha": "all source-only projected collar; per-pose protect polygons exact, body distance <2px. No dog pixels rewritten.",
+  "atlasSHA256": "58f6d1622253aa80e2f620fa9d059a659e78faa93833b9f19c4d0b4ba475c680",
+  "sourceScriptSHA256": "36d5d0f0cf3d3caba7c827d72ed56759ac6ce3cb7f328100b71b3faf76609561",
+  "frames": [
+    {
+      "face": "down",
+      "frame": 0,
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "0390a89a51c6da6aea9b56ab073aeae23e27ca3a0434d39b9474541137e55efc",
+      "layerRGBA": "9ce0d90d664aa6747c5dea2e8bb7de07827f4221db778971ed1fa6a6600c43d5",
+      "alpha_bbox": [
+        77,
+        148,
+        163,
+        195
+      ],
+      "alpha_nonzero": 1177,
+      "changed_native": 1177,
+      "changed_44": 21,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "down",
+      "frame": 1,
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "afbb174861740f9412c58ab95387e5fbdcb809f0957c9b5ee330dc99b485731e",
+      "layerRGBA": "10c5cb88b541e6bd31471149c916c5d20e7dbb3600e203b909eedd4c63a2b15a",
+      "alpha_bbox": [
+        78,
+        158,
+        165,
+        205
+      ],
+      "alpha_nonzero": 1163,
+      "changed_native": 1163,
+      "changed_44": 26,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "down",
+      "frame": 2,
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "8171707ca5d8f7cd5d1a2caa267a2bfad49770b0ac2763a66cefb453def615e4",
+      "layerRGBA": "2d6f7c4f137080daa1755f1c35400afbe28c9fcd460e2add90459ae9fb18b970",
+      "alpha_bbox": [
+        75,
+        148,
+        163,
+        195
+      ],
+      "alpha_nonzero": 1155,
+      "changed_native": 1155,
+      "changed_44": 20,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "down",
+      "frame": 3,
+      "rect": [
+        768,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "1934ab3e9f79d5667c04dec6018c0081080890574138fc3b3ad37e9c09f86a89",
+      "layerRGBA": "6b9bb7457b5384689e801d218d5a887d845e4d37d6c26e511f86aeaf9106960d",
+      "alpha_bbox": [
+        76,
+        165,
+        165,
+        213
+      ],
+      "alpha_nonzero": 1181,
+      "changed_native": 1181,
+      "changed_44": 24,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "left",
+      "frame": 0,
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "09004758182218b3dbdda829cfe29c59ecd409b68a6454969f486bef1d614701",
+      "layerRGBA": "bba46da22903f70997cb621e0b4dff6c3fd6e5b6ac8b8b14570c7734f3ba6811",
+      "alpha_bbox": [
+        72,
+        146,
+        112,
+        184
+      ],
+      "alpha_nonzero": 285,
+      "changed_native": 285,
+      "changed_44": 11,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "left",
+      "frame": 1,
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "9ab01f0342e693c11c0983b85ff404e36ff3482b14514b10b2505e1cd83ddc37",
+      "layerRGBA": "8d1cd2d5d67998ef26322448699547160da2074c97f1582b18b191a300f6e594",
+      "alpha_bbox": [
+        74,
+        143,
+        112,
+        182
+      ],
+      "alpha_nonzero": 355,
+      "changed_native": 355,
+      "changed_44": 9,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "left",
+      "frame": 2,
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "342ae941ea19fe99f170ee056c122fbb2b9891151c085ec8e729e3cb08bd8c4f",
+      "layerRGBA": "ce6701e92e6cb98adcf13bd7ef72fbc018b7ddb7087a6206586f4791209971e3",
+      "alpha_bbox": [
+        72,
+        144,
+        114,
+        182
+      ],
+      "alpha_nonzero": 322,
+      "changed_native": 322,
+      "changed_44": 9,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "left",
+      "frame": 3,
+      "rect": [
+        768,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "74c571d9f3184c2b49d17265ec34f7c1fed49b5d2a5ba96a9222406ffeacbac6",
+      "layerRGBA": "52a49bbfe59130e35f78bcf27fd3f6e69b28d85abdf455d04e0203cf70d92b80",
+      "alpha_bbox": [
+        74,
+        146,
+        114,
+        184
+      ],
+      "alpha_nonzero": 355,
+      "changed_native": 355,
+      "changed_44": 11,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "right",
+      "frame": 0,
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "413348678972a3242b395f9beb50e0258178e1a5ea7e426bedc1f2191674aa52",
+      "layerRGBA": "ea8ed725e0d274939b55654a55cade6b39ddb86fc815eae851e0d3b6f91b1b14",
+      "alpha_bbox": [
+        144,
+        146,
+        190,
+        186
+      ],
+      "alpha_nonzero": 532,
+      "changed_native": 532,
+      "changed_44": 15,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "right",
+      "frame": 1,
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "4b216cafe04d97f1a71a6293b47e4c0a9c9501c9af9c4e9cffd6078e30495a9a",
+      "layerRGBA": "22ee137c30424ba03f91e317d6cfd0be9877deade869fc85ee7dd87f23a5cc5d",
+      "alpha_bbox": [
+        146,
+        144,
+        190,
+        184
+      ],
+      "alpha_nonzero": 532,
+      "changed_native": 532,
+      "changed_44": 17,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "right",
+      "frame": 2,
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "e245aeb3eaada6f754e506213506c84fd2585296e2e0d3c352cf2ae853446882",
+      "layerRGBA": "0b58e03a9cbf24f5e746d13aeffa5b5eb9b3cf882ae1dfbfe0f521ccef97b823",
+      "alpha_bbox": [
+        146,
+        142,
+        192,
+        186
+      ],
+      "alpha_nonzero": 604,
+      "changed_native": 604,
+      "changed_44": 18,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "right",
+      "frame": 3,
+      "rect": [
+        768,
+        512,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "cb5efe10b9d4bf278c8588620167f25ceae7e3d72e72ede292e1f014bf72851e",
+      "layerRGBA": "693f129519d092179b7ec95e186b881523bb4d63323093b31485952b457ea415",
+      "alpha_bbox": [
+        148,
+        144,
+        192,
+        190
+      ],
+      "alpha_nonzero": 596,
+      "changed_native": 596,
+      "changed_44": 19,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "up",
+      "frame": 0,
+      "rect": [
+        0,
+        768,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "a02f4525a518c47b848e070a0b521cd1f4e113e62f8fa3d45fcb4fcc9cd5313d",
+      "layerRGBA": "d5c396e91c0893bb3de861bf34973fe7f11f2c3c3f9461b7f02e54586c4dfaa9",
+      "alpha_bbox": [
+        86,
+        109,
+        166,
+        127
+      ],
+      "alpha_nonzero": 761,
+      "changed_native": 760,
+      "changed_44": 23,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "up",
+      "frame": 1,
+      "rect": [
+        256,
+        768,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "3301249e2f1785e8f3d06bd8b26b0ae03b4822ecefea76eb4df2010d28bb7a64",
+      "layerRGBA": "e3b02c2828d947c24a1e47753c60f563e0e57aa2849246c8d608700b40414c66",
+      "alpha_bbox": [
+        86,
+        113,
+        166,
+        131
+      ],
+      "alpha_nonzero": 761,
+      "changed_native": 761,
+      "changed_44": 21,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "up",
+      "frame": 2,
+      "rect": [
+        512,
+        768,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "4124c45f147f9dab6439cb9ac9f1133c07c4d4e3ce992027b2b348f7d4934fee",
+      "layerRGBA": "2e51e5b0f94eb634400ccc7db946350a384668b2670b373e60ac458e8241ae50",
+      "alpha_bbox": [
+        84,
+        109,
+        166,
+        127
+      ],
+      "alpha_nonzero": 785,
+      "changed_native": 785,
+      "changed_44": 23,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    },
+    {
+      "face": "up",
+      "frame": 3,
+      "rect": [
+        768,
+        768,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        238
+      ],
+      "ms": 100,
+      "dogRGBA": "a1e94c56074f7a48021c15e8013219828f7b033386b85cceed3e4fd0472cdea1",
+      "layerRGBA": "77dd5f604990f3946d10e20c13f9163af19d9890c58c926ca91d6978b8a1c4c8",
+      "alpha_bbox": [
+        84,
+        123,
+        168,
+        143
+      ],
+      "alpha_nonzero": 820,
+      "changed_native": 820,
+      "changed_44": 22,
+      "protected_overlap": 0,
+      "fur_distance_max_px": 0.0,
+      "outside_layer_rgb_changes": 0
+    }
+  ],
+  "limits": "asset-only, composites are proof images not Godot framebuffer; no gameplay/native integration, no generated motion, no other item or pose; actual runtime QA pending"
+}

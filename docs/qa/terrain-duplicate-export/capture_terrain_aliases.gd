@@ -64,7 +64,7 @@ func fixture(n:int)->Dictionary:
 		ck(p.claim_stage(k).ok,"canonical valid prior claim "+str(k))
 		for e:Dictionary in p.unseen_epilogues():p.see("epilogue:"+e.id)
 	for id:String in p.unseen_stories():p.see("story:"+id)
-	p.state.name="Terrain QA";p.state.imported=true;p.state.sound=false;p.refresh_day()
+	p.state.name=GameData.dog(p.starter_id()).name;p.state.imported=true;p.state.sound=false;p.refresh_day()
 	s.speed=1
 	return s
 func mount(s:Dictionary,tag:String):

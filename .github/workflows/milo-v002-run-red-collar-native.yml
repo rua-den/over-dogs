@@ -1,0 +1,78 @@
+name: Milo v002 single red collar native Run
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/milo-v002-run-red-collar-fit']
+    paths:
+      - 'game/assets/gear/milo/run/**'
+      - 'game/ui/screens/dog_view.gd'
+      - 'game/tests/test_milo_v002_red_collar.gd'
+      - 'game/tests/test_vang_yard_run_layers.gd'
+      - 'docs/qa/milo-v002-run-red-collar/**'
+      - '.github/workflows/milo-v002-run-red-collar-native.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            game
+            docs/qa/milo-v002-run-red-collar
+            art/source/equipment-v2/milo-v002-run-red-collar/fit-v1
+            prototypes/p0a5-04/art/gear-collie-run-v1
+            prototypes/p0a5-04/art/gear-dachshund-run-v1
+            prototypes/p0a5-04/art/gear-pug-run-v1
+            prototypes/p0a5-04/art/gear-vang-run-v1
+            prototypes/p0a5-04/art/gear-golden-run-v1
+      - name: Pinned official native engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --show-error --silent --location --retry 2 --output "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | grep -F '4.8.stable.official.6b1d9928d'
+      - name: Exact source and real Bag Yard Run regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/milo-collar-native"; mkdir -p "$out"
+          printf '%s\n' "$GITHUB_SHA" > "$out/source-commit.txt"
+          printf '%s  %s\n' 58f6d1622253aa80e2f620fa9d059a659e78faa93833b9f19c4d0b4ba475c680 game/assets/gear/milo/run/red-collar.png 22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d game/assets/sprites/milo_run.png fbcc13565693ec28e6b04e0803ea828aa7cfba781288fc4b2ba5d512e93d40ea art/source/equipment-v2/milo-v002-run-red-collar/fit-v1/manifest.json | sha256sum --check | tee "$out/source-sha.log"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/milo-collar-tests-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path game --editor --import 2>&1 | tee "$out/import.log"
+          for t in test_milo_v002_red_collar test_vang_yard_run_layers test_golden_yard_run_layers test_recovered_run_wardrobe; do
+            "$RUNNER_TEMP/godot" --headless --path game --script "res://tests/$t.gd" 2>&1 | tee "$out/$t.log"
+            grep -q '^PASS' "$out/$t.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|^FAIL' "$out/$t.log"; then exit 1; fi
+          done
+      - name: Actual Godot native Yard framebuffer in VI and EN
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/milo-collar-native"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/milo-run-collar-capture-XXXXXX")"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/milo-v002-run-red-collar/capture_milo_collar.gd" -- "$out" 2>&1 | tee "$out/capture.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL MILO CAPTURE' "$out/capture.log"; then exit 1; fi
+          grep -E 'MILO_COLLAR_CAPTURE NATIVE_FRAMEBUFFER .*failures=0 routes=2 captures=46' "$out/capture.log"
+          test "$(find "$out" -maxdepth 1 -name '*.png' | wc -l)" -eq 46
+          (cd "$out" && sha256sum *.png > SHA256SUMS)
+      - name: Preserve exact native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-milo-collar-${{ github.sha }}
+          path: ${{ runner.temp }}/milo-collar-native
+          retention-days: 7
+          if-no-files-found: error

@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      BASELINE: c96238ca49968fe0a48f0d8e93062add96589b7e
+      BASELINE: bd3f7dc9d0f308956ab7fbc339f1f448e1520f94
       GODOT_VERSION: 4.8-stable
       GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
       LIBGL_ALWAYS_SOFTWARE: '1'
