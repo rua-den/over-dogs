@@ -1,0 +1,20 @@
+{
+  "game/ui/main.gd": {
+    "before_blob": "0f69d78fba0931dd9636c62b5a2f88c4143b9ab9",
+    "after_blob": "17146744e279874fb2150988e1f62f44cf835f52",
+    "markers": 35,
+    "exact_recovery_after_marker_removal": true
+  },
+  "game/ui/battle_screen.gd": {
+    "before_blob": "e7b6db203aaae90addc7f8f71e52f3495305145e",
+    "after_blob": "55cfd06a64fb8ae1330869bf40eff4261e9e2193",
+    "markers": 178,
+    "exact_recovery_after_marker_removal": true
+  },
+  "game/ui/board.gd": {
+    "before_blob": "dff40b3a8b6145b7487c6c6072375e576b3f730f",
+    "after_blob": "c206361fb4a6e501c2c6820c9165f52669e287b7",
+    "markers": 107,
+    "exact_recovery_after_marker_removal": true
+  }
+}

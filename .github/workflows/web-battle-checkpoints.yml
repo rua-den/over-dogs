@@ -1,0 +1,226 @@
+name: P056 DIAGNOSTIC ONLY actual Godot Web checkpoint release and debug
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/p0-web-battle-checkpoints-20261226']
+    paths:
+      - 'game/ui/board.gd'
+      - 'game/ui/battle_screen.gd'
+      - 'game/ui/main.gd'
+      - 'docs/qa/web-battle-checkpoints/**'
+      - '.github/workflows/web-battle-checkpoints.yml'
+permissions:
+  contents: read
+jobs:
+  actual-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GODOT_VERSION: 4.8-stable
+      BASE_COMMIT: dcf8813933af1986593d8d67c3b3ce1b0dac28a3
+      BASE_GAME_TREE: 334041c5d803f5b24d48940c57862bfeea29fb20
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      WEB_TEMPLATE_SHA256: db4f4b1b66353f7e33e0f190dc2e608e50970a1995e8ad9628e8d2852e57105a
+      RAW_WASM_SHA256: ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            game
+            docs/qa/web-battle-checkpoints
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.BASE_COMMIT }}
+          path: _qa_baseline_checkout
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            game
+      - name: Verify exact source and official engine/template bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/web-checkpoints-ab"; mkdir -p "$out"
+          test "$(git rev-parse "$BASE_COMMIT:game")" = "$BASE_GAME_TREE"
+          test "$(git -C _qa_baseline_checkout rev-parse HEAD)" = "$BASE_COMMIT"
+          test "$(git -C _qa_baseline_checkout rev-parse HEAD:game)" = "$BASE_GAME_TREE"
+          test -z "$(git -C _qa_baseline_checkout status --porcelain -- game)"
+          test -z "$(git status --porcelain -- game)"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$BASE_COMMIT" HEAD
+          git diff --name-only "$BASE_COMMIT" HEAD -- game > "$out/product-paths.txt"
+          while IFS= read -r p; do
+            case "$p" in
+              game/ui/board.gd|game/ui/battle_screen.gd|game/ui/main.gd) ;;
+              *) echo "Unexpected game path: $p" >&2; exit 1;;
+            esac
+          done < "$out/product-paths.txt"
+          grep -Fx 'game/ui/board.gd' "$out/product-paths.txt"
+          grep -Fx 'game/ui/battle_screen.gd' "$out/product-paths.txt"
+          grep -Fx 'game/ui/main.gd' "$out/product-paths.txt"
+          git diff --no-color -U0 "$BASE_COMMIT" HEAD -- game > "$out/trace-source.diff"
+          if grep '^-' "$out/trace-source.diff" | grep -v '^--- '; then echo 'No product deletions allowed'; exit 1; fi
+          if grep '^+' "$out/trace-source.diff" | grep -v '^+++ ' | grep -vE '^\+[[:space:]]*print\("WEB_BATTLE_CP'; then echo 'Only literal diagnostic prints allowed'; exit 1; fi
+          printf '%s\n' "$BASE_COMMIT" > "$out/baseline-commit.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$out/candidate-commit.txt"
+          git rev-parse "$BASE_COMMIT:game" > "$out/baseline-tree.txt"
+          git rev-parse HEAD:game > "$out/candidate-tree.txt"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,re,json,os
+          root=Path('.')
+          out=Path(os.environ['RUNNER_TEMP'])/'web-checkpoints-ab'
+          def blob(b):return hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
+          fixed=re.compile(rb'[\t ]*print\("WEB_BATTLE_CP [^"\r\n]*"\)\r?\n')
+          original_trace={
+              'game/ui/main.gd':('17146744e279874fb2150988e1f62f44cf835f52',35),
+              'game/ui/battle_screen.gd':('55cfd06a64fb8ae1330869bf40eff4261e9e2193',178),
+              'game/ui/board.gd':('c206361fb4a6e501c2c6820c9165f52669e287b7',107),
+          }
+          direct_trace={
+              'battle_screen.gd':('aafa9a7b8967fe90bf2f1a2bee625f72f1babc74','8da23a29971ca02fb2bd2981079a73a09d9fb081',178),
+              'board.gd':('2846e61c796912a86f8a1df3dfb9648c8500a024','60c4a0d96f47b01fe0e5fc60a202c91c6f601038',106),
+          }
+          evidence={}
+          def recover(raw):
+              lines=raw.splitlines(keepends=True)
+              markers=[x for x in lines if b'WEB_BATTLE_CP' in x]
+              assert all(fixed.fullmatch(x) for x in markers)
+              return b''.join(x for x in lines if not fixed.fullmatch(x)),len(markers)
+          for path,(want,n) in original_trace.items():
+              raw=(root/path).read_bytes();rest,count=recover(raw)
+              assert blob(raw)==want and count==n
+              assert rest==(root/'_qa_baseline_checkout'/path).read_bytes()
+              evidence[path]={'instrumented_blob':blob(raw),'recovered_original_blob':blob(rest),'literal_prints':count}
+          for name,(want,prior,n) in direct_trace.items():
+              path=root/'docs/qa/web-battle-checkpoints/direct-overlay'/name
+              raw=path.read_bytes();rest,count=recover(raw)
+              assert blob(raw)==want and blob(rest)==prior and count==n
+              evidence[str(path)]={'instrumented_blob':blob(raw),'recovered_rejected_direct_blob':blob(rest),'literal_prints':count}
+          (out/'exact-literal-trace-source.json').write_text(json.dumps(evidence,indent=2)+'\n')
+          print('PASS exact original and separately rejected direct source recovery',json.dumps(evidence))
+          PY
+          url="https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION"
+          curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/godot.zip" "$url/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/godot-version.txt" | grep -F '4.8.stable.official.6b1d9928d'
+          curl -fsSL --retry 2 --max-time 600 -o "$RUNNER_TEMP/godot-templates.tpz" "$url/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          template="$RUNNER_TEMP/web_nothreads_release.zip"
+          unzip -p "$RUNNER_TEMP/godot-templates.tpz" templates/web_nothreads_release.zip > "$template"
+          printf '%s  %s\n' "$WEB_TEMPLATE_SHA256" "$template" | sha256sum --check
+          test "$(unzip -p "$template" godot.wasm | sha256sum | cut -d ' ' -f1)" = "$RAW_WASM_SHA256"
+          sha256sum "$RUNNER_TEMP/godot-templates.tpz" > "$out/official-template-container.sha256"
+          debug_template="$RUNNER_TEMP/web_nothreads_debug.zip"
+          # The exact counterpart from the same pinned official release, separate
+          # measured digest. Do not invent a previously unknown debug fingerprint.
+          unzip -p "$RUNNER_TEMP/godot-templates.tpz" templates/web_nothreads_debug.zip > "$debug_template"
+          test -s "$debug_template"
+          sha256sum "$template" "$debug_template" > "$out/template-zip.sha256"
+          unzip -p "$debug_template" godot.wasm | sha256sum | cut -d ' ' -f1 > "$out/debug-template-wasm.sha256"
+          rm "$RUNNER_TEMP/godot-templates.tpz"
+      - name: Export actual exact baseline and traced release with native production Web preset
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/web-checkpoints-ab"
+          dist="$RUNNER_TEMP/web-checkpoints-dist"; mkdir -p "$dist"
+          for variant in baseline trace-release trace-direct; do
+            sha="$BASE_COMMIT"; if test "$variant" != baseline; then sha="$GITHUB_SHA"; fi
+            src="$RUNNER_TEMP/od-web-src-$variant"; mkdir -p "$src" "$dist/$variant"
+            # Dedicated exact checkout for each ref: avoid a lazy historical
+            # fetch after credentials were intentionally removed.
+            checkout="$GITHUB_WORKSPACE"
+            if test "$variant" = baseline; then checkout="$GITHUB_WORKSPACE/_qa_baseline_checkout"; fi
+            test "$(git -C "$checkout" rev-parse HEAD)" = "$sha"
+            cp -a "$checkout/game" "$src/game"
+            if test "$variant" = trace-direct; then
+              # Explicit diagnostic case only: exact rejected behavior restored
+              # by stripping literal checkpoints above, never merged or published.
+              cp "$GITHUB_WORKSPACE/docs/qa/web-battle-checkpoints/direct-overlay/board.gd" "$src/game/ui/board.gd"
+              cp "$GITHUB_WORKSPACE/docs/qa/web-battle-checkpoints/direct-overlay/battle_screen.gd" "$src/game/ui/battle_screen.gd"
+              test "$(git hash-object "$src/game/ui/board.gd")" = 2846e61c796912a86f8a1df3dfb9648c8500a024
+              test "$(git hash-object "$src/game/ui/battle_screen.gd")" = aafa9a7b8967fe90bf2f1a2bee625f72f1babc74
+            fi
+            export XDG_DATA_HOME="$src/data"; export XDG_CACHE_HOME="$src/cache"; export XDG_CONFIG_HOME="$src/config"
+            mkdir -p "$XDG_DATA_HOME/godot/export_templates/4.8.stable" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+            cp "$RUNNER_TEMP/web_nothreads_release.zip" "$XDG_DATA_HOME/godot/export_templates/4.8.stable/"
+            "$RUNNER_TEMP/godot" --headless --path "$src/game" --editor --import > "$out/$variant-import.log" 2>&1
+            "$RUNNER_TEMP/godot" --headless --path "$src/game" --export-release 'Web Playtest' "$dist/$variant/index.html" > "$out/$variant-export.log" 2>&1
+            test "$(sha256sum "$dist/$variant/index.wasm" | cut -d ' ' -f1)" = "$RAW_WASM_SHA256"
+            raw_pck="$(sha256sum "$dist/$variant/index.pck" | cut -d ' ' -f1)"
+            (cd "$src" && python3 game/tools/web/package_web.py "$dist/$variant" --site-release) | tee "$out/$variant-package.log"
+            test "$(sha256sum "$dist/$variant/index.pck" | cut -d ' ' -f1)" = "$raw_pck"
+            test "$(gzip -dc "$dist/$variant/engine.bin" | sha256sum | cut -d ' ' -f1)" = "$RAW_WASM_SHA256"
+            (cd "$dist/$variant" && sha256sum *) > "$out/$variant-package.sha256"
+            node "$src/game/tools/web/smoke_packaged_shell.cjs" "$dist/$variant/index.html" | tee "$out/$variant-shell.log"
+          done
+      - name: Verify actual release compiled payloads and exact trace-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 docs/qa/web-battle-checkpoints/verify-checkpoints-pack.py "$RUNNER_TEMP/web-checkpoints-dist" "$RUNNER_TEMP/web-checkpoints-ab/pck-differential.json" | tee "$RUNNER_TEMP/web-checkpoints-ab/pck-differential.log"
+      - name: Export official debug template with exactly the same trace source (diagnostic only)
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/web-checkpoints-ab"
+          dist="$RUNNER_TEMP/web-checkpoints-dist"
+          src="$RUNNER_TEMP/od-web-debug-source"; mkdir -p "$src" "$dist/trace-debug-staging"
+          trap 'echo DEBUG_EXPORT_INCOMPLETE > "$out/debug-status.txt"' ERR
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cp -a "$GITHUB_WORKSPACE/game" "$src/game"
+          export XDG_DATA_HOME="$src/data"; export XDG_CACHE_HOME="$src/cache"; export XDG_CONFIG_HOME="$src/config"
+          mkdir -p "$XDG_DATA_HOME/godot/export_templates/4.8.stable" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+          cp "$RUNNER_TEMP/web_nothreads_debug.zip" "$XDG_DATA_HOME/godot/export_templates/4.8.stable/"
+          "$RUNNER_TEMP/godot" --headless --path "$src/game" --editor --import > "$out/debug-import.log" 2>&1
+          dest="$dist/trace-debug-staging"
+          "$RUNNER_TEMP/godot" --headless --path "$src/game" --export-debug 'Web Playtest' "$dest/index.html" > "$out/debug-export.log" 2>&1
+          expected_debug_wasm="$(cat "$out/debug-template-wasm.sha256")"
+          test "$(sha256sum "$dest/index.wasm" | cut -d ' ' -f1)" = "$expected_debug_wasm"
+          raw_pck="$(sha256sum "$dest/index.pck" | cut -d ' ' -f1)"
+          (cd "$dest" && sha256sum *) > "$out/debug-raw-package.sha256"
+          # Debug is loopback only. Prefer the genuine existing packaging
+          # transform, without any Site publication size waiver. If its
+          # authentic debug loader is structurally different, test the
+          # untouched official raw debug shell and record that distinction.
+          cp -a "$dest" "$RUNNER_TEMP/od-web-debug-raw"
+          if (cd "$src" && python3 game/tools/web/package_web.py "$dest") > "$out/debug-package.log" 2>&1; then
+            test "$(gzip -dc "$dest/engine.bin" | sha256sum | cut -d ' ' -f1)" = "$expected_debug_wasm"
+            echo OFFICIAL_DEBUG_PACKAGED_FOR_LOOPBACK > "$out/debug-status.txt"
+          else
+            mv "$dest" "$RUNNER_TEMP/od-web-debug-package-failed"
+            cp -a "$RUNNER_TEMP/od-web-debug-raw" "$dest"
+            test "$(sha256sum "$dest/index.wasm" | cut -d ' ' -f1)" = "$expected_debug_wasm"
+            echo OFFICIAL_DEBUG_RAW_SHELL_FOR_LOOPBACK > "$out/debug-status.txt"
+          fi
+          test "$(sha256sum "$dest/index.pck" | cut -d ' ' -f1)" = "$raw_pck"
+          python3 docs/qa/web-battle-checkpoints/verify-checkpoints-pack.py "$dist" "$out/debug-pck-integrity.json" --debug | tee "$out/debug-pck-integrity.log"
+          (cd "$dest" && sha256sum *) > "$out/debug-final-package.sha256"
+          mv "$dest" "$dist/trace-debug"
+      - name: Install pinned standard Playwright browser for isolated loopback QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/web-checkpoints-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/web-checkpoints-npm/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/web-checkpoints-npm/node_modules/.bin/playwright" --version | tee "$RUNNER_TEMP/web-checkpoints-ab/playwright-version.txt"
+      - name: Run real Chromium WebGL2 input route for actual baseline and trace release/debug
+        shell: bash
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/web-checkpoints-npm/node_modules"
+          node docs/qa/web-battle-checkpoints/browser-checkpoints.cjs "$RUNNER_TEMP/web-checkpoints-dist" "$RUNNER_TEMP/web-checkpoints-ab/browser" | tee "$RUNNER_TEMP/web-checkpoints-ab/browser.log"
+      - name: Preserve exact actual browser evidence, including all failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-web-battle-checkpoints-diagnostic-${{ github.sha }}
+          path: ${{ runner.temp }}/web-checkpoints-ab
+          retention-days: 7
+          if-no-files-found: error

@@ -96,6 +96,8 @@ var _overlay_host: Control
 
 func build(source_stage: Dictionary, source_formation: Array[int], source_squad: Array[Dictionary],
 		source_foe_pm: int, source_speed: int, overlay_host: Control) -> void:
+	print("WEB_BATTLE_CP battle.build L0098 after enter")
+	print("WEB_BATTLE_CP battle.build L0099 before encounter-formation")
 	stage = source_stage
 	squad = source_squad
 	foe_pm = source_foe_pm
@@ -104,23 +106,37 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	if DogBattle.check(stage, formation, squad, foe_pm) != "":
 		formation = DEFAULT_CELLS.slice(0, squad.size())
 	speed = source_speed if source_speed in SPEEDS else 1
+	print("WEB_BATTLE_CP battle.build L0106 after encounter-formation")
 	_overlay_host = overlay_host
+	print("WEB_BATTLE_CP battle.build L0108 before preload-art")
 	_preload_art()
+	print("WEB_BATTLE_CP battle.build L0108 after preload-art")
+	print("WEB_BATTLE_CP battle.build L0109 before sfx-new")
 	sfx = Sfx.new()
+	print("WEB_BATTLE_CP battle.build L0109 after sfx-new")
+	print("WEB_BATTLE_CP battle.build L0110 before sfx-add")
 	add_child(sfx, false, Node.INTERNAL_MODE_BACK)
+	print("WEB_BATTLE_CP battle.build L0110 after sfx-add")
 	add_theme_constant_override("separation", 6)
 
+	print("WEB_BATTLE_CP battle.build L0113 before header")
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
 	add_child(head)
+	print("WEB_BATTLE_CP battle.build L0115 after header")
+	print("WEB_BATTLE_CP battle.build L0116 before back-button")
 	back_button = UiTheme.button("Lùi", func() -> void: go_back(), Vector2(56, 52))
 	UiTheme.icon_only(back_button, "back", "Lùi")
 	head.add_child(back_button)
+	print("WEB_BATTLE_CP battle.build L0118 after back-button")
+	print("WEB_BATTLE_CP battle.build L0119 before title")
 	var title := UiTheme.label(stage_name, 18, UiTheme.INK, true)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	head.add_child(title)
+	print("WEB_BATTLE_CP battle.build L0123 after title")
+	print("WEB_BATTLE_CP battle.build L0124 before counts")
 	_count_label = UiTheme.label("", 14, UiTheme.MUTED, true)
 	_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var top_counts := VBoxContainer.new()
@@ -128,10 +144,14 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	top_counts.add_theme_constant_override("separation", 0)
 	head.add_child(top_counts)
 	top_counts.add_child(_count_label)
+	print("WEB_BATTLE_CP battle.build L0130 after counts")
+	print("WEB_BATTLE_CP battle.build L0131 before loan-row")
 	_loan_row = HBoxContainer.new()
 	_loan_row.alignment = BoxContainer.ALIGNMENT_END
 	_loan_row.add_theme_constant_override("separation", 4)
 	top_counts.add_child(_loan_row)
+	print("WEB_BATTLE_CP battle.build L0134 after loan-row")
+	print("WEB_BATTLE_CP battle.build L0135 before loan-icon")
 	var loan_icon := TextureRect.new()
 	loan_icon.texture = UiTheme.icon("loan")
 	loan_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -139,20 +159,30 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	loan_icon.custom_minimum_size = Vector2(16, 16)
 	loan_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_loan_row.add_child(loan_icon)
+	print("WEB_BATTLE_CP battle.build L0141 after loan-icon")
+	print("WEB_BATTLE_CP battle.build L0142 before loan-count")
 	_loan_count = UiTheme.label("", 13, UiTheme.PRIMARY, true)
 	_loan_count.name = "LiveLoanCount"
 	_loan_row.add_child(_loan_count)
 	_loan_row.hide()
+	print("WEB_BATTLE_CP battle.build L0145 after loan-count")
 
+	print("WEB_BATTLE_CP battle.build L0147 before hold-box")
 	_hold_box = VBoxContainer.new()
 	_hold_box.visible = stage.goal == "hold" or _tower_deadline()
 	_hold_box.add_theme_constant_override("separation", 0)
 	add_child(_hold_box)
+	print("WEB_BATTLE_CP battle.build L0150 after hold-box")
+	print("WEB_BATTLE_CP battle.build L0151 before clock-label")
 	_clock_label = UiTheme.label("", 13, UiTheme.GOLD, true)
 	_clock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hold_box.add_child(_clock_label)
+	print("WEB_BATTLE_CP battle.build L0153 after clock-label")
+	print("WEB_BATTLE_CP battle.build L0154 before clocks-add")
 	var clocks := HBoxContainer.new()
 	_hold_box.add_child(clocks)
+	print("WEB_BATTLE_CP battle.build L0155 after clocks-add")
+	print("WEB_BATTLE_CP battle.build L0156 before side-counts")
 	_ally_label = UiTheme.label("", 15, UiTheme.ALLY, true)
 	_foe_label = UiTheme.label("", 15, UiTheme.FOE, true)
 	_foe_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -160,50 +190,87 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	for line: Label in [_ally_label, _foe_label]:
 		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		clocks.add_child(line)
+	print("WEB_BATTLE_CP battle.build L0162 after side-counts")
 
+	print("WEB_BATTLE_CP battle.build L0164 before board-new")
 	board = Board.new()
+	print("WEB_BATTLE_CP battle.build L0164 after board-new")
+	print("WEB_BATTLE_CP battle.build L0165 before board-connect")
 	board.cell_tapped.connect(tap_cell)
 	board.cell_dropped.connect(_drop_cell)
 	board.skipped.connect(skip_intro)
+	print("WEB_BATTLE_CP battle.build L0167 after board-connect")
+	print("WEB_BATTLE_CP battle.build L0168 before board-add")
 	add_child(board)
+	print("WEB_BATTLE_CP battle.build L0168 after board-add")
 	# Selection details are a sibling, never an overlay on enemy or ally cells.
+	print("WEB_BATTLE_CP battle.build L0170 before board-mount-card")
 	board.mount_card(self)
+	print("WEB_BATTLE_CP battle.build L0170 after board-mount-card")
 
+	print("WEB_BATTLE_CP battle.build L0172 before text-add")
 	_text_label = UiTheme.label("", 14)
 	_text_label.custom_minimum_size = Vector2(0, 40)
 	_text_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_text_label)
+	print("WEB_BATTLE_CP battle.build L0177 after text-add")
+	print("WEB_BATTLE_CP battle.build L0178 before learning-row-add")
 	_learning_row = HBoxContainer.new()
 	_learning_row.hide()
 	add_child(_learning_row)
+	print("WEB_BATTLE_CP battle.build L0180 after learning-row-add")
 
+	print("WEB_BATTLE_CP battle.build L0182 before setup-bar")
 	_setup_bar = _bar()
+	print("WEB_BATTLE_CP battle.build L0182 after setup-bar")
+	print("WEB_BATTLE_CP battle.build L0183 before team-add")
 	team_button = UiTheme.button("Đội", choose_team.emit, Vector2(54, 54))
 	UiTheme.icon_only(team_button, "team", "Đội")
 	team_button.visible = stage.get("mode", "") not in ["tower", "weekly"]
 	_setup_bar.add_child(team_button)
+	print("WEB_BATTLE_CP battle.build L0186 after team-add")
+	print("WEB_BATTLE_CP battle.build L0187 before reset-add")
 	reset_button = UiTheme.button("Xếp lại", reset_formation, Vector2(54, 54))
 	UiTheme.icon_only(reset_button, "reset", "Xếp lại")
 	_setup_bar.add_child(reset_button)
+	print("WEB_BATTLE_CP battle.build L0189 after reset-add")
+	print("WEB_BATTLE_CP battle.build L0190 before start-create-style")
 	start_button = UiTheme.button("Bắt đầu", func() -> void: start(), Vector2(0, 54))
 	UiTheme.decorate(start_button, "sword")
 	start_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiTheme.set_gold(start_button, true)
+	print("WEB_BATTLE_CP battle.build L0193 after start-create-style")
+	print("WEB_BATTLE_CP battle.build L0194 before start-add")
 	_setup_bar.add_child(start_button)
+	print("WEB_BATTLE_CP battle.build L0194 after start-add")
 
+	print("WEB_BATTLE_CP battle.build L0196 before fight-bar")
 	_fight_bar = _bar()
+	print("WEB_BATTLE_CP battle.build L0196 after fight-bar")
 	for value: int in SPEEDS:
+		print("WEB_BATTLE_CP battle.build L0198 before speed-button-new")
 		var node := UiTheme.button("×%d" % value, set_speed.bind(value), Vector2(64, 54))
+		print("WEB_BATTLE_CP battle.build L0198 after speed-button-new")
+		print("WEB_BATTLE_CP battle.build L0199 before speed-register")
 		speed_buttons[value] = node
+		print("WEB_BATTLE_CP battle.build L0199 after speed-register")
+		print("WEB_BATTLE_CP battle.build L0200 before speed-add")
 		_fight_bar.add_child(node)
+		print("WEB_BATTLE_CP battle.build L0200 after speed-add")
+	print("WEB_BATTLE_CP battle.build L0201 before pause-create-style")
 	pause_button = UiTheme.button("Tạm dừng", func() -> void: set_paused(not paused), Vector2(0, 54))
 	UiTheme.icon_only(pause_button, "pause", "Tạm dừng")
 	pause_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	print("WEB_BATTLE_CP battle.build L0203 after pause-create-style")
+	print("WEB_BATTLE_CP battle.build L0204 before pause-add")
 	_fight_bar.add_child(pause_button)
+	print("WEB_BATTLE_CP battle.build L0204 after pause-add")
 
+	print("WEB_BATTLE_CP battle.build L0206 before enter-setup")
 	enter_setup()
+	print("WEB_BATTLE_CP battle.build L0206 after enter-setup")
 
 
 ## Ghi lại các tệp hình cần nạp. Chưa nạp ngay: để khung đầu (bàn, thanh, nút) vẽ xong đã,
@@ -259,18 +326,29 @@ func _poll_loading() -> void:
 
 
 func _bar() -> HBoxContainer:
+	print("WEB_BATTLE_CP battle.bar L0261 after enter")
+	print("WEB_BATTLE_CP battle.bar L0262 before bar-create")
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 8)
+	print("WEB_BATTLE_CP battle.bar L0263 after bar-create")
+	print("WEB_BATTLE_CP battle.bar L0264 before bar-add")
 	add_child(bar)
+	print("WEB_BATTLE_CP battle.bar L0264 after bar-add")
 	return bar
 
 
 func enter_setup() -> void:
+	print("WEB_BATTLE_CP battle.setup L0268 after enter")
+	print("WEB_BATTLE_CP battle.setup L0269 before close-overlays")
 	_close_overlays()
+	print("WEB_BATTLE_CP battle.setup L0269 after close-overlays")
 	if coach_step < 0:
+		print("WEB_BATTLE_CP battle.setup L0271 before coach-unset-controls")
 		start_button.disabled = false
 		reset_button.show()
 		team_button.visible = not _practice and stage.get("mode", "") not in ["tower", "weekly"]
+		print("WEB_BATTLE_CP battle.setup L0273 after coach-unset-controls")
+	print("WEB_BATTLE_CP battle.setup L0274 before setup-state")
 	mode = Mode.SETUP
 	# Compact spacing keeps the full grid and skill dock readable on short phones.
 	add_theme_constant_override("separation", 4)
@@ -278,19 +356,31 @@ func enter_setup() -> void:
 	_selected = -1
 	_setup_bar.visible = true
 	_fight_bar.visible = false
+	print("WEB_BATTLE_CP battle.setup L0280 after setup-state")
+	print("WEB_BATTLE_CP battle.setup L0281 before refresh-setup")
 	_refresh_setup()
+	print("WEB_BATTLE_CP battle.setup L0281 after refresh-setup")
 
 
 ## Used for an actual first attempt or a campaign-independent practice replay.
 func enable_first_fight_coach(practice: bool = false) -> void:
+	print("WEB_BATTLE_CP battle.coach L0285 after enter")
+	print("WEB_BATTLE_CP battle.coach L0286 before coach-create")
 	_practice = practice
 	coach_skip = UiTheme.button("Bỏ hướng dẫn", _skip_coach, Vector2(0, 52))
 	coach_skip.add_theme_font_size_override("font_size", 13)
+	print("WEB_BATTLE_CP battle.coach L0288 after coach-create")
+	print("WEB_BATTLE_CP battle.coach L0289 before coach-add")
 	_setup_bar.add_child(coach_skip)
+	print("WEB_BATTLE_CP battle.coach L0289 after coach-add")
+	print("WEB_BATTLE_CP battle.coach L0290 before coach-move")
 	_setup_bar.move_child(coach_skip, start_button.get_index())
+	print("WEB_BATTLE_CP battle.coach L0290 after coach-move")
+	print("WEB_BATTLE_CP battle.coach L0291 before coach-refresh")
 	coach_step = 0
 	_coach_moved = false
 	_refresh_coach()
+	print("WEB_BATTLE_CP battle.coach L0293 after coach-refresh")
 
 
 func _skip_coach() -> void:
@@ -393,93 +483,181 @@ static func has_campaign_setup_tip(encounter: Dictionary) -> bool:
 
 
 func _refresh_setup() -> void:
+	print("WEB_BATTLE_CP battle.refresh L0395 after enter")
+	print("WEB_BATTLE_CP battle.refresh L0396 before battle-music-begin")
 	BattleMusic.begin(self)
+	print("WEB_BATTLE_CP battle.refresh L0396 after battle-music-begin")
+	print("WEB_BATTLE_CP battle.refresh L0397 before simulation-create")
 	sim = DogBattle.create(stage, formation, squad, foe_pm)
+	print("WEB_BATTLE_CP battle.refresh L0397 after simulation-create")
+	print("WEB_BATTLE_CP battle.refresh L0398 before selection-reset")
 	board.selected_id = _selected
 	board.range_id = _selected
 	board.card.visible = false
 	_text_label.tooltip_text = ""
 	_text_label.accessibility_name = ""
+	print("WEB_BATTLE_CP battle.refresh L0402 after selection-reset")
+	print("WEB_BATTLE_CP battle.refresh L0403 before board-show-sim")
 	board.show_sim(sim, false, squad)
+	print("WEB_BATTLE_CP battle.refresh L0403 after board-show-sim")
+	print("WEB_BATTLE_CP battle.refresh L0404 before update-status")
 	_update_status()
+	print("WEB_BATTLE_CP battle.refresh L0404 after update-status")
 	if _selected >= 0:
+		print("WEB_BATTLE_CP battle.refresh L0406 before selected-inspector")
 		_text_label.text = OdLocale.text("Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ.")
 		_show_unit_card(_selected)
+		print("WEB_BATTLE_CP battle.refresh L0407 after selected-inspector")
 	elif stage.has("split_actor"):
+		print("WEB_BATTLE_CP battle.refresh L0409 before split-tip")
 		_text_label.text = OdLocale.text("Giáp gương: ngoặc che, ba chấm báo sườn. Nửa máu: bỏ giáp rồi tách ở ô hình thoi.") if LateTerrain.final_split(stage) else OdLocale.text("Bào tử: hình thoi đánh dấu ô sẽ tách; con mới chỉ xuất hiện nếu ô còn trống.")
+		print("WEB_BATTLE_CP battle.refresh L0409 after split-tip")
 		if stage.goal == "hold":
+			print("WEB_BATTLE_CP battle.refresh L0411 before split-hold-tip")
 			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
+			print("WEB_BATTLE_CP battle.refresh L0411 after split-hold-tip")
 	elif stage.has("magnet_actor"):
+		print("WEB_BATTLE_CP battle.refresh L0413 before magnet-tip")
 		_text_label.text = OdLocale.text("Từ trường: vòng đánh dấu cọc neo; mũi tên báo vùng sẽ bị kéo trước một lượt.")
+		print("WEB_BATTLE_CP battle.refresh L0413 after magnet-tip")
 		if stage.has("conceal_cells"):
+			print("WEB_BATTLE_CP battle.refresh L0415 before magnet-conceal-tip")
 			_text_label.text += OdLocale.text(" Vùng che: chỉ kẻ địch ở ô kề mới nhắm được quân trong vùng.")
+			print("WEB_BATTLE_CP battle.refresh L0415 after magnet-conceal-tip")
 		if stage.goal == "hold":
+			print("WEB_BATTLE_CP battle.refresh L0417 before magnet-hold-tip")
 			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
+			print("WEB_BATTLE_CP battle.refresh L0417 after magnet-hold-tip")
 	elif stage.has("mirror_actor"):
+		print("WEB_BATTLE_CP battle.refresh L0419 before mirror-tip")
 		_text_label.text = OdLocale.text("Giáp gương: ngoặc liền là sườn được che; ba chấm báo sườn kế tiếp.")
+		print("WEB_BATTLE_CP battle.refresh L0419 after mirror-tip")
 		if stage.goal == "hold":
+			print("WEB_BATTLE_CP battle.refresh L0421 before mirror-hold-tip")
 			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
+			print("WEB_BATTLE_CP battle.refresh L0421 after mirror-hold-tip")
 	elif stage.has("gust_pattern"):
+		print("WEB_BATTLE_CP battle.refresh L0423 before gust-tip")
 		_text_label.text = OdLocale.text("Gió: mũi tên báo hàng và hướng đẩy trước một lượt của quái.")
+		print("WEB_BATTLE_CP battle.refresh L0423 after gust-tip")
 		if stage.goal == "hold":
+			print("WEB_BATTLE_CP battle.refresh L0425 before gust-hold-tip")
 			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
+			print("WEB_BATTLE_CP battle.refresh L0425 after gust-hold-tip")
 	elif stage.has("cable_poles"):
+		print("WEB_BATTLE_CP battle.refresh L0427 before cable-tip")
 		_text_label.text = OdLocale.text("Dây cáp: hai cột đánh dấu đoạn phóng điện. Dây không chạm hai mép bàn.")
+		print("WEB_BATTLE_CP battle.refresh L0427 after cable-tip")
 	elif stage.has("light_cells"):
+		print("WEB_BATTLE_CP battle.refresh L0429 before light-tip")
 		_text_label.text = OdLocale.text("Đèn: Bướm Đèn ưu tiên đường ngắn qua ô sáng hoặc ô kề đèn.")
+		print("WEB_BATTLE_CP battle.refresh L0429 after light-tip")
 		if stage.goal == "hold":
+			print("WEB_BATTLE_CP battle.refresh L0431 before light-hold-tip")
 			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
+			print("WEB_BATTLE_CP battle.refresh L0431 after light-hold-tip")
 	elif stage.has("current_cells"):
+		print("WEB_BATTLE_CP battle.refresh L0433 before current-tip")
 		_text_label.text = OdLocale.text("Ô mũi tên: cuối lượt trôi lên một ô nếu ô đến trống.")
+		print("WEB_BATTLE_CP battle.refresh L0433 after current-tip")
 		if stage.goal == "hold":
+			print("WEB_BATTLE_CP battle.refresh L0435 before current-hold-tip")
 			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
+			print("WEB_BATTLE_CP battle.refresh L0435 after current-hold-tip")
 		elif stage.has("net_charge_actor"):
+			print("WEB_BATTLE_CP battle.refresh L0437 before net-tip")
 			_text_label.text += OdLocale.text(" Tách cột khi vây chữ V xuất hiện.")
+			print("WEB_BATTLE_CP battle.refresh L0437 after net-tip")
 	elif stage.has("blocked_cells"):
+		print("WEB_BATTLE_CP battle.refresh L0439 before blocked-tip")
 		_text_label.text = "Bao thóc chặn đường; đòn đánh xa vẫn tới mục tiêu. Giữ 2/3 cọc." if stage.goal == "hold" else "Bao thóc chặn đường và điểm đáp; không chặn đòn đánh xa."
+		print("WEB_BATTLE_CP battle.refresh L0439 after blocked-tip")
 	elif stage.has("hot_cells"):
+		print("WEB_BATTLE_CP battle.refresh L0441 before hot-tip")
 		_text_label.text = "Giữ 2/3 cọc đủ 20 giây. Ô gạch cam đốt cả hai phe sau mỗi lượt." if stage.goal == "hold" else "Ô gạch cam: kết lượt trên đó mất 5% máu tối đa, trừ khiên trước."
+		print("WEB_BATTLE_CP battle.refresh L0441 after hot-tip")
 	elif stage.has("conceal_cells"):
+		print("WEB_BATTLE_CP battle.refresh L0443 before conceal-tip")
 		_text_label.text = OdLocale.text("Bụi ngô gạch xanh: chỉ địch kề bên mới nhắm được quân trong bụi.")
+		print("WEB_BATTLE_CP battle.refresh L0443 after conceal-tip")
 		if stage.goal == "hold":
+			print("WEB_BATTLE_CP battle.refresh L0445 before conceal-hold-tip")
 			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
+			print("WEB_BATTLE_CP battle.refresh L0445 after conceal-hold-tip")
 	elif int(stage.get("range_penalty", 0)) > 0:
+		print("WEB_BATTLE_CP battle.refresh L0447 before range-tip")
 		_text_label.text = OdLocale.text("Giếng tối: tầm đánh thường ngắn 1 ô (tối thiểu 1).")
+		print("WEB_BATTLE_CP battle.refresh L0447 after range-tip")
 		if stage.goal == "hold":
+			print("WEB_BATTLE_CP battle.refresh L0449 before range-hold-tip")
 			_text_label.text += OdLocale.text(" Giữ 2/3 cọc đủ 20 giây.")
+			print("WEB_BATTLE_CP battle.refresh L0449 after range-hold-tip")
 	elif stage.goal == "hold":
+		print("WEB_BATTLE_CP battle.refresh L0451 before hold-tip")
 		_text_label.text = "Giữ 2/3 cọc đủ 20 giây để thắng, tối đa 90 giây. Chạm cún hoặc quái để xem."
+		print("WEB_BATTLE_CP battle.refresh L0451 after hold-tip")
 	else:
 		# A direct reward→setup route keeps the exact tactical clue formerly on Map.
+		print("WEB_BATTLE_CP battle.refresh L0454 before default-tip-read")
 		var tip := String(stage.get("tip", ""))
+		print("WEB_BATTLE_CP battle.refresh L0454 after default-tip-read")
 		if tip.is_empty() and stage.id is int and stage.get("mode", "") == "":
+			print("WEB_BATTLE_CP battle.refresh L0456 before default-tip-fallback")
 			tip = String(GameData.stage(stage.id).get("tip", ""))
+			print("WEB_BATTLE_CP battle.refresh L0456 after default-tip-fallback")
+		print("WEB_BATTLE_CP battle.refresh L0457 before default-tip-display")
 		_text_label.text = OdLocale.text(tip) if not tip.is_empty() else OdLocale.text("Kéo để xếp đội · Chạm để xem chiêu")
+		print("WEB_BATTLE_CP battle.refresh L0457 after default-tip-display")
 
 	# Luật của các mode riêng có trong dữ liệu, không đánh đổi hướng dẫn chiến dịch.
 	if _selected < 0 and stage.get("mode", "") in ["tower", "weekly"]:
+		print("WEB_BATTLE_CP battle.refresh L0461 before mode-tip")
 		_text_label.text = str(stage.get("tip", _text_label.text))
+		print("WEB_BATTLE_CP battle.refresh L0461 after mode-tip")
+	print("WEB_BATTLE_CP battle.refresh L0462 before refresh-coach")
 	_refresh_coach()
+	print("WEB_BATTLE_CP battle.refresh L0462 after refresh-coach")
+	print("WEB_BATTLE_CP battle.refresh L0463 before sync-learning-cue")
 	_sync_learning_cue()
+	print("WEB_BATTLE_CP battle.refresh L0463 after sync-learning-cue")
 
 
 ## Only a passive setup cue; no legal-cell/coach overlay is changed.
 func _sync_learning_cue() -> void:
+	print("WEB_BATTLE_CP battle.cue L0467 after enter")
 	if not is_instance_valid(_learning_row):
+		print("WEB_BATTLE_CP battle.cue L0469 before missing-row-return")
 		return
+	print("WEB_BATTLE_CP battle.cue L0470 before hide-learning-row")
 	_learning_row.hide()
+	print("WEB_BATTLE_CP battle.cue L0470 after hide-learning-row")
 	if mode != Mode.SETUP or _practice or coach_step >= 0 or _selected >= 0 or board.card.visible \
 			or not stage.get("id") is int or TacticalCue.describe(stage.id, stage).is_empty():
+		print("WEB_BATTLE_CP battle.cue L0473 before inactive-cue-return")
 		return
 	if stage.id == 8:
 		# Existing hold clock already shows the goal and target duration. Retain exact authored tip.
+		print("WEB_BATTLE_CP battle.cue L0476 before hold-text")
 		_text_label.text = OdLocale.text(GameData.stage(8).tip)
+		print("WEB_BATTLE_CP battle.cue L0476 after hold-text")
+	print("WEB_BATTLE_CP battle.cue L0477 before learning-index")
 	var at := _learning_row.get_index()
+	print("WEB_BATTLE_CP battle.cue L0477 after learning-index")
+	print("WEB_BATTLE_CP battle.cue L0478 before learning-remove-child")
 	remove_child(_learning_row)
+	print("WEB_BATTLE_CP battle.cue L0478 after learning-remove-child")
+	print("WEB_BATTLE_CP battle.cue L0479 before learning-queue-free")
 	_learning_row.queue_free()
+	print("WEB_BATTLE_CP battle.cue L0479 after learning-queue-free")
+	print("WEB_BATTLE_CP battle.cue L0480 before learning-create")
 	_learning_row = TacticalCue.make(stage.id, sim)
+	print("WEB_BATTLE_CP battle.cue L0480 after learning-create")
+	print("WEB_BATTLE_CP battle.cue L0481 before learning-add-child")
 	add_child(_learning_row)
+	print("WEB_BATTLE_CP battle.cue L0481 after learning-add-child")
+	print("WEB_BATTLE_CP battle.cue L0482 before learning-move-child")
 	move_child(_learning_row, at)
+	print("WEB_BATTLE_CP battle.cue L0482 after learning-move-child")
 
 
 ## Thẻ nhỏ: vai, tập tính một dòng. Cún thì thẻ ở trên, quái thì thẻ ở dưới.

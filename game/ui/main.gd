@@ -439,11 +439,18 @@ func open_lesson_map(replay: bool) -> void:
 
 
 func open_lesson_setup() -> void:
+	print("WEB_BATTLE_CP main.lesson L0441 after enter")
 	if not practice_lesson:
+		print("WEB_BATTLE_CP main.lesson L0443 before campaign-entry")
 		open_stage(1)
+		print("WEB_BATTLE_CP main.lesson L0443 after campaign-entry")
 		return
+	print("WEB_BATTLE_CP main.lesson L0445 before practice-entry")
 	_show_battle(Progression.stage_for_battle(1), player.squad_for_stage(1), Progression.foe_pm(1))
+	print("WEB_BATTLE_CP main.lesson L0445 after practice-entry")
+	print("WEB_BATTLE_CP main.lesson L0446 before practice-coach")
 	battle.enable_first_fight_coach(true)
+	print("WEB_BATTLE_CP main.lesson L0446 after practice-coach")
 	battle.result_route = "practice"
 	battle.team_button.hide()
 	battle.left.connect(go.bind("home"))
@@ -452,13 +459,21 @@ func open_lesson_setup() -> void:
 
 ## Vào trận màn n (đã mở khóa).
 func open_stage(n: int) -> void:
+	print("WEB_BATTLE_CP main.stage L0454 after enter")
 	if n < 1 or n > max_open_stage():
 		return
+	print("WEB_BATTLE_CP main.stage L0457 before receipt-shelf")
 	_shelve_campaign_receipts()
 	_tower_pending.clear()
+	print("WEB_BATTLE_CP main.stage L0458 after receipt-shelf")
+	print("WEB_BATTLE_CP main.stage L0459 before show-battle")
 	_show_battle(Progression.stage_for_battle(n), player.squad_for_stage(n), Progression.foe_pm(n))
+	print("WEB_BATTLE_CP main.stage L0459 after show-battle")
 	if n == 1 and player.state.claimed == 0:
+		print("WEB_BATTLE_CP main.stage L0461 before enable-coach")
 		battle.enable_first_fight_coach()
+		print("WEB_BATTLE_CP main.stage L0461 after enable-coach")
+	print("WEB_BATTLE_CP main.stage L0462 before connect-battle-handlers")
 	battle.left.connect(_leave_battle.bind(n))
 	battle.result_home.connect(_campaign_result_home)
 	battle.choose_team.connect(func() -> void:
@@ -482,26 +497,46 @@ func open_stage(n: int) -> void:
 		play_log.event("stage_start", _fight_detail(n)))
 	battle.speed_changed.connect(func(value: int) -> void: state.speed = value)
 	battle.fight_finished.connect(_on_fight_finished.bind(n))
+	print("WEB_BATTLE_CP main.stage L0484 after connect-battle-handlers")
 
 
 ## Hai mode dùng cùng bộ dựng trận, mỗi mode có đường thưởng riêng.
 func _show_battle(source_stage: Dictionary, squad: Array[Dictionary], foe_pm: int) -> void:
+	print("WEB_BATTLE_CP main.show L0488 after enter")
+	print("WEB_BATTLE_CP main.show L0489 before recovery-clear")
 	_recovery.clear()
+	print("WEB_BATTLE_CP main.show L0489 after recovery-clear")
+	print("WEB_BATTLE_CP main.show L0490 before clear-screen")
 	_clear_screen()
+	print("WEB_BATTLE_CP main.show L0490 after clear-screen")
+	print("WEB_BATTLE_CP main.show L0491 before music")
 	music("")
+	print("WEB_BATTLE_CP main.show L0491 after music")
+	print("WEB_BATTLE_CP main.show L0492 before margin-create-configure")
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var names := ["margin_left", "margin_top", "margin_right", "margin_bottom"]
 	var edges := insets()
 	for i: int in 4:
 		margin.add_theme_constant_override(names[i], int(edges[i]))
+	print("WEB_BATTLE_CP main.show L0497 after margin-create-configure")
+	print("WEB_BATTLE_CP main.show L0498 before host-add-margin")
 	_host.add_child(margin)
+	print("WEB_BATTLE_CP main.show L0498 after host-add-margin")
 	screen_name = "battle"
+	print("WEB_BATTLE_CP main.show L0500 before battle-new")
 	battle = BattleScreen.new()
+	print("WEB_BATTLE_CP main.show L0500 after battle-new")
+	print("WEB_BATTLE_CP main.show L0501 before margin-add-battle")
 	margin.add_child(battle)
+	print("WEB_BATTLE_CP main.show L0501 after margin-add-battle")
+	print("WEB_BATTLE_CP main.show L0502 before formation-copy")
 	var formation: Array[int] = []
 	formation.assign(state.formation)
+	print("WEB_BATTLE_CP main.show L0503 after formation-copy")
+	print("WEB_BATTLE_CP main.show L0504 before battle-build")
 	battle.build(source_stage, formation, squad, foe_pm, int(state.speed), self)
+	print("WEB_BATTLE_CP main.show L0504 after battle-build")
 
 
 func open_tower(floor_n: int) -> void:

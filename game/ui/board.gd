@@ -69,67 +69,116 @@ var _card_at_top := true
 
 
 func _init() -> void:
+	print("WEB_BATTLE_CP board.init L0071 after enter")
 	# Background is a continuous raster; battle tokens retain their own sampling.
+	print("WEB_BATTLE_CP board.init L0073 before texture-filter")
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	print("WEB_BATTLE_CP board.init L0073 after texture-filter")
 	if OS.has_feature("web"):
+		print("WEB_BATTLE_CP board.init L0075 before web-media-query")
 		reduce_contact_motion = JavaScriptBridge.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches") == true
+		print("WEB_BATTLE_CP board.init L0075 after web-media-query")
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	clip_contents = true
+	print("WEB_BATTLE_CP board.init L0078 before overlay-create-connect")
 	_overlay = Control.new()
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.draw.connect(_draw_overlay)
+	print("WEB_BATTLE_CP board.init L0080 after overlay-create-connect")
+	print("WEB_BATTLE_CP board.init L0081 before overlay-add-child")
 	add_child(_overlay)
+	print("WEB_BATTLE_CP board.init L0081 after overlay-add-child")
+	print("WEB_BATTLE_CP board.init L0082 before units-create")
 	_units_layer = Control.new()
 	_units_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	print("WEB_BATTLE_CP board.init L0083 after units-create")
+	print("WEB_BATTLE_CP board.init L0084 before units-add-child")
 	add_child(_units_layer)
+	print("WEB_BATTLE_CP board.init L0084 after units-add-child")
+	print("WEB_BATTLE_CP board.init L0085 before terrain-create-connect")
 	_terrain_marks = Control.new()
 	_terrain_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_terrain_marks.draw.connect(_draw_terrain_marks)
+	print("WEB_BATTLE_CP board.init L0087 after terrain-create-connect")
+	print("WEB_BATTLE_CP board.init L0088 before terrain-add-child")
 	add_child(_terrain_marks)
+	print("WEB_BATTLE_CP board.init L0088 after terrain-add-child")
+	print("WEB_BATTLE_CP board.init L0089 before fx-create")
 	_fx_layer = Node2D.new()
 	_fx_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	print("WEB_BATTLE_CP board.init L0090 after fx-create")
+	print("WEB_BATTLE_CP board.init L0091 before fx-add-child")
 	add_child(_fx_layer)
+	print("WEB_BATTLE_CP board.init L0091 after fx-add-child")
+	print("WEB_BATTLE_CP board.init L0092 before buttons-create")
 	_buttons_layer = Control.new()
 	_buttons_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	print("WEB_BATTLE_CP board.init L0093 after buttons-create")
+	print("WEB_BATTLE_CP board.init L0094 before buttons-add-child")
 	add_child(_buttons_layer)
+	print("WEB_BATTLE_CP board.init L0094 after buttons-add-child")
 	for cell: int in COLS * ROWS:
+		print("WEB_BATTLE_CP board.init L0096 before cell-button-new")
 		var node := Button.new()
+		print("WEB_BATTLE_CP board.init L0096 after cell-button-new")
 		node.flat = true
 		# Bàn nhận cả cử chỉ. Giữ nút để kích hoạt ô bằng mã.
 		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		node.focus_mode = Control.FOCUS_NONE
 		for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
 			node.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+		print("WEB_BATTLE_CP board.init L0103 before cell-button-connect")
 		node.pressed.connect(func() -> void: cell_tapped.emit(cell))
+		print("WEB_BATTLE_CP board.init L0103 after cell-button-connect")
+		print("WEB_BATTLE_CP board.init L0104 before cell-button-add-child")
 		_buttons_layer.add_child(node)
+		print("WEB_BATTLE_CP board.init L0104 after cell-button-add-child")
+		print("WEB_BATTLE_CP board.init L0105 before cell-register")
 		cell_buttons[cell] = node
+		print("WEB_BATTLE_CP board.init L0105 after cell-register")
 
+	print("WEB_BATTLE_CP board.init L0107 before banner-create-style")
 	banner = UiTheme.label("", 17, UiTheme.GOLD_INK, true)
 	banner.add_theme_stylebox_override("normal", UiTheme.box(UiTheme.GOLD, Color("#fff0b8"), 2))
 	banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	banner.visible = false
+	print("WEB_BATTLE_CP board.init L0111 after banner-create-style")
+	print("WEB_BATTLE_CP board.init L0112 before banner-add-child")
 	add_child(banner)
+	print("WEB_BATTLE_CP board.init L0112 after banner-add-child")
 
+	print("WEB_BATTLE_CP board.init L0114 before card-create-style")
 	card = PanelContainer.new()
 	var card_style := UiTheme.panel_box(UiTheme.PANEL, UiTheme.PRIMARY)
 	card_style.set_content_margin_all(4)
 	card.add_theme_stylebox_override("panel", card_style)
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.visible = false
+	print("WEB_BATTLE_CP board.init L0119 after card-create-style")
+	print("WEB_BATTLE_CP board.init L0120 before card-column-add-child")
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 0)
 	card.add_child(column)
+	print("WEB_BATTLE_CP board.init L0122 after card-column-add-child")
+	print("WEB_BATTLE_CP board.init L0123 before card-title-add-child")
 	_card_title = UiTheme.label("", 15, UiTheme.PRIMARY, true)
 	_card_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_card_title)
+	print("WEB_BATTLE_CP board.init L0125 after card-title-add-child")
+	print("WEB_BATTLE_CP board.init L0126 before card-text-add-child")
 	_card_text = UiTheme.label("", 13)
 	_card_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_card_text.custom_minimum_size = Vector2(100, 0)
 	column.add_child(_card_text)
+	print("WEB_BATTLE_CP board.init L0129 after card-text-add-child")
+	print("WEB_BATTLE_CP board.init L0130 before card-add-child")
 	add_child(card)
+	print("WEB_BATTLE_CP board.init L0130 after card-add-child")
+	print("WEB_BATTLE_CP board.init L0131 before board-signals")
 	resized.connect(_layout)
 	gui_input.connect(_on_input)
+	print("WEB_BATTLE_CP board.init L0132 after board-signals")
 
 
 func _on_input(event: InputEvent) -> void:
@@ -215,35 +264,64 @@ func _notification(what: int) -> void:
 
 ## Dựng quân mới cho một trận (hoặc bản xem trước khi xếp đội).
 func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = []) -> void:
+	print("WEB_BATTLE_CP board.show L0217 after enter")
+	print("WEB_BATTLE_CP board.show L0218 before cancel-drag-set-sim")
 	_cancel_drag()
 	sim = source
 	fighting = in_fight
 	_split_display_finished = false
+	print("WEB_BATTLE_CP board.show L0221 after cancel-drag-set-sim")
 	# Only the explicitly namespaced Tower mode gains its own arena. Numeric
 	# campaign and weekly/other string IDs retain their original paths.
+	print("WEB_BATTLE_CP board.show L0224 before background-load")
 	background = load("res://assets/bg/ground-thap-den.webp") if source.stage.get("mode") == "tower" else background_for(int(source.stage.id) if source.stage.id is int or source.stage.id is float else 0)
+	print("WEB_BATTLE_CP board.show L0224 after background-load")
+	print("WEB_BATTLE_CP board.show L0225 before redraw-clear-effects")
 	queue_redraw()
 	clear_effects()
 	_sweep_left.clear()
+	print("WEB_BATTLE_CP board.show L0227 after redraw-clear-effects")
 	for token: UnitToken in tokens:
+		print("WEB_BATTLE_CP board.show L0229 before old-token-remove")
 		_units_layer.remove_child(token)
+		print("WEB_BATTLE_CP board.show L0229 after old-token-remove")
+		print("WEB_BATTLE_CP board.show L0230 before old-token-queue-free")
 		token.queue_free()
+		print("WEB_BATTLE_CP board.show L0230 after old-token-queue-free")
+	print("WEB_BATTLE_CP board.show L0231 before clear-token-list")
 	tokens.clear()
+	print("WEB_BATTLE_CP board.show L0231 after clear-token-list")
 	for unit: DogUnit in sim.units:
+		print("WEB_BATTLE_CP board.show L0233 before token-new")
 		var token := UnitToken.new()
+		print("WEB_BATTLE_CP board.show L0233 after token-new")
+		print("WEB_BATTLE_CP board.show L0234 before token-setup")
 		token.setup(unit)
+		print("WEB_BATTLE_CP board.show L0234 after token-setup")
+		print("WEB_BATTLE_CP board.show L0235 before token-properties")
 		token.loaned = not unit.is_foe and unit.id < roster.size() and bool(roster[unit.id].get("loaned", false))
 		token.show_bars = in_fight
 		token.selected = unit.id == selected_id
 		token.size = Vector2.ZERO
+		print("WEB_BATTLE_CP board.show L0238 after token-properties")
+		print("WEB_BATTLE_CP board.show L0239 before token-add-child")
 		_units_layer.add_child(token)
+		print("WEB_BATTLE_CP board.show L0239 after token-add-child")
+		print("WEB_BATTLE_CP board.show L0240 before token-register")
 		tokens.append(token)
+		print("WEB_BATTLE_CP board.show L0240 after token-register")
+	print("WEB_BATTLE_CP board.show L0241 before setup-visibility")
 	_buttons_layer.visible = not in_fight
 	setup_preview = {}
+	print("WEB_BATTLE_CP board.show L0242 after setup-visibility")
 	if in_fight:
+		print("WEB_BATTLE_CP board.show L0244 before fight-card-hide")
 		card.visible = false
 		range_id = -1
+		print("WEB_BATTLE_CP board.show L0245 after fight-card-hide")
+	print("WEB_BATTLE_CP board.show L0246 before layout")
 	_layout()
+	print("WEB_BATTLE_CP board.show L0246 after layout")
 
 
 ## Tạo token đúng thứ tự sự kiện. Không dựng trước quân tiếp viện bị chặn hoặc không sinh.
@@ -543,10 +621,15 @@ func set_setup_preview(preview: Dictionary) -> void:
 
 
 func mount_card(host: Container) -> void:
+	print("WEB_BATTLE_CP board.mount L0545 after enter")
+	print("WEB_BATTLE_CP board.mount L0546 before card-reparent")
 	card.reparent(host, false)
+	print("WEB_BATTLE_CP board.mount L0546 after card-reparent")
+	print("WEB_BATTLE_CP board.mount L0547 before external-card-flags")
 	_card_external = true
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.size_flags_vertical = Control.SIZE_FILL
+	print("WEB_BATTLE_CP board.mount L0549 after external-card-flags")
 
 
 func show_card(title: String, text: String, at_top: bool) -> void:
@@ -559,11 +642,14 @@ func show_card(title: String, text: String, at_top: bool) -> void:
 
 func _place_card() -> void:
 	if not card.visible or _card_external:
+		print("WEB_BATTLE_CP board.place-card L0562 before hidden-or-external-return")
 		return
 	# Standalone Board fallback; BattleScreen always mounts a sibling inspector.
+	print("WEB_BATTLE_CP board.place-card L0564 before standalone-card-layout")
 	_card_text.custom_minimum_size.x = size.x - 40
 	card.size = Vector2(size.x - 12, 0)
 	card.position = Vector2(6, 6 if _card_at_top else size.y - card.get_combined_minimum_size().y - 6)
+	print("WEB_BATTLE_CP board.place-card L0566 after standalone-card-layout")
 
 
 ## Mỗi nhịp mọi con còn sống được cộng speed, như luật trận.
@@ -589,30 +675,49 @@ func mismatch() -> String:
 
 
 func _layout() -> void:
+	print("WEB_BATTLE_CP board.layout L0591 after enter")
+	print("WEB_BATTLE_CP board.layout L0592 before cancel-drag")
 	_cancel_drag()
+	print("WEB_BATTLE_CP board.layout L0592 after cancel-drag")
+	print("WEB_BATTLE_CP board.layout L0593 before layout-origin")
 	var old_origin := origin
 	var old_cell := cell_px
 	var strip := BANNER_STRIP if fighting else 0.0
 	cell_px = maxf(1.0, floorf(minf(size.x / COLS, (size.y - strip) / ROWS)))
 	origin = ((size - Vector2(COLS, ROWS) * cell_px) * 0.5).floor()
 	origin.y = maxf(origin.y, strip)
+	print("WEB_BATTLE_CP board.layout L0598 after layout-origin")
+	print("WEB_BATTLE_CP board.layout L0599 before cell-layout-loop")
 	for cell: int in cell_buttons:
 		var node: Button = cell_buttons[cell]
 		node.position = cell_position(cell)
 		node.size = Vector2(cell_px, cell_px)
+	print("WEB_BATTLE_CP board.layout L0602 after cell-layout-loop")
 	for token: UnitToken in tokens:
+		print("WEB_BATTLE_CP board.layout L0604 before token-size")
 		token.cell_px = cell_px
 		var fresh := token.size.x <= 0.0
 		token.size = Vector2(cell_px, cell_px)
+		print("WEB_BATTLE_CP board.layout L0606 after token-size")
 		if fresh:
+			print("WEB_BATTLE_CP board.layout L0608 before token-place")
 			token.place(cell_position(token.shown_cell))
+			print("WEB_BATTLE_CP board.layout L0608 after token-place")
 		else:
+			print("WEB_BATTLE_CP board.layout L0610 before token-relayout")
 			token.relayout(old_origin, old_cell, origin)
+			print("WEB_BATTLE_CP board.layout L0610 after token-relayout")
+	print("WEB_BATTLE_CP board.layout L0611 before sort")
 	_sort()
+	print("WEB_BATTLE_CP board.layout L0611 after sort")
+	print("WEB_BATTLE_CP board.layout L0612 before place-card")
 	_place_card()
+	print("WEB_BATTLE_CP board.layout L0612 after place-card")
+	print("WEB_BATTLE_CP board.layout L0613 before redraw")
 	queue_redraw()
 	_overlay.queue_redraw()
 	_terrain_marks.queue_redraw()
+	print("WEB_BATTLE_CP board.layout L0615 after redraw")
 
 
 static func background_for(stage_id: int) -> Texture2D:
@@ -634,7 +739,9 @@ func _sort() -> void:
 		return a.position.y < b.position.y if a.position.y != b.position.y else a.unit.id < b.unit.id)
 	for i: int in ordered.size():
 		if ordered[i].get_index() != i:
+			print("WEB_BATTLE_CP board.sort L0637 before units-move-child")
 			_units_layer.move_child(ordered[i], i)
+			print("WEB_BATTLE_CP board.sort L0637 after units-move-child")
 
 
 func advance(ms: float, speed: int) -> void:

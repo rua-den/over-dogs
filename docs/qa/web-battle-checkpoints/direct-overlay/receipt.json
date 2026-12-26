@@ -1,0 +1,16 @@
+{
+  "game/ui/battle_screen.gd": {
+    "rejected_direct_blob": "8da23a29971ca02fb2bd2981079a73a09d9fb081",
+    "instrumented_blob": "aafa9a7b8967fe90bf2f1a2bee625f72f1babc74",
+    "markers": 178,
+    "overlay": "docs/qa/web-battle-diagnostic/direct-overlay/battle_screen.gd",
+    "exact_recovery_after_marker_removal": true
+  },
+  "game/ui/board.gd": {
+    "rejected_direct_blob": "60c4a0d96f47b01fe0e5fc60a202c91c6f601038",
+    "instrumented_blob": "2846e61c796912a86f8a1df3dfb9648c8500a024",
+    "markers": 106,
+    "overlay": "docs/qa/web-battle-diagnostic/direct-overlay/board.gd",
+    "exact_recovery_after_marker_removal": true
+  }
+}
