@@ -148,4 +148,8 @@ One genuine native ImageGen call from existing authorized project refs; [raw, pr
 
 ## C10 M71 Trạm băng · distinct ice station Board preview, 26/12/2026
 
-One genuine native ImageGen call, separate authorized [raw/prompt/manifest](../../art/source/maps/tiep-suc-tram-bang-ground-2026-12-26/ART-BRIEF.md), full 1254² →640² uniform RGB Lanczos lossless WebP `bg/ground-tiep-suc-tram-bang.webp` SHA256 `c3c8d639e6b0af74de2d63c50eeb24d20646d427bc8335dfeca24362308edafb`. Only authored existing STAGE_BACKGROUND M71 mapping changes. Preview needs actual both sizes; C10 Map/M70 exact approved unchanged, M72 retained old san-phoi. True mirror/hold markers and combat/economy/input/save untouched. Temp true.
+One genuine native ImageGen call, separate authorized [raw/prompt/manifest](../../art/source/maps/tiep-suc-tram-bang-ground-2026-12-26/ART-BRIEF.md), full 1254² →640² uniform RGB Lanczos lossless WebP `bg/ground-tiep-suc-tram-bang.webp` SHA256 `c3c8d639e6b0af74de2d63c50eeb24d20646d427bc8335dfeca24362308edafb`. Only authored existing STAGE_BACKGROUND M71 mapping changes. M71 independently actual Board GO at both sizes; C10 Map/M70 exact approved unchanged, M72 distinct signal candidate now previewed below. True mirror/hold markers and combat/economy/input/save untouched. Temp true.
+
+## C10 M72 Đài tín hiệu · distinct signal station Board preview, 26/12/2026
+
+One separate genuine native ImageGen call [raw/prompt/manifest](../../art/source/maps/tiep-suc-dai-tin-hieu-ground-2026-12-26/ART-BRIEF.md), full1254² →640² uniform RGB Lanczos lossless WebP `bg/ground-tiep-suc-dai-tin-hieu.webp` SHA256 `914001911e2db72785eb20f677620001d4e2976ea4be0bbd6475331e43951a71`. Only existing STAGE_BACKGROUND M72 mapping changes. Actual signal-station mast/dish and gameplay cues must qualify both widths; approved C10 Map, M70 and M71 exact unchanged. Temp true until all roles visual GO, no mechanics/save/economy/input changes.

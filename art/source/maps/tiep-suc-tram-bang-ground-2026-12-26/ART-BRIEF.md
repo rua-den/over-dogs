@@ -10,3 +10,6 @@ Exact prompt.txt trimEnd, ordered existing authorized RGB PNG decodes; one genui
 | 3 ground-ngo-tre | a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5 | 400cc3826b19152f3acab83e88d761e0d0c562e8c345e0cd25ef8dacd2680495 |
 
 Exact one-call original [GENERATION.md](GENERATION.md), actual full-board derived texture [manifest.json](manifest.json). Only existing M71 override candidate. Chapter Map and default M70 unchanged; old M72 override intact. Native review both sizes for winter landmark, readable actual mirror guard/warn/rotate/hold and no fake terrain. C10 temp true until both overrides independently GO.
+
+## Scoped frost admission
+Exact 8529319d3cfadad1737643388c0b05af4ae9979d, [run 51923186396](https://github.com/rua-den/over-dogs/actions/runs/51923186396),30 actual SHA-verified native originals/739 checks, six true route witnesses. Eight new M71 Board frames Design+independent QA+Advisor GO; winter landmark survives both native sizes, real mirror and hold cues distinct. All22 other records preserved and old M72 not yet qualified. Separate M72 signal native source now previewed, C10 temp=true. No extra frost gen.

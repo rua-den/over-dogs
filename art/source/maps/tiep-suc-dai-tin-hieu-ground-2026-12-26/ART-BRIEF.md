@@ -8,3 +8,5 @@ Exact prompt.txt trimEnd, ordered existing authorized RGB PNG decodes; one genui
 | 1 san-phoi | 7d96b2dd31d01712097990bc9b9e8e38a1bdec30 | 6efe7553f557b1d26e2d34825b82082a06e68f4f5531db49db880b33699329a0 |
 | 2 san-lo-gom | aa4856a33df757168c9a6c2957f5382f924d5c39 | f5bce3ca768e46c087f00d094c7467e56b00bce91675bdd4bd568ecfcc43b49e |
 | 3 ground-dau-lang | ba8b778a8a5c0f7fc7c37579a928a9e5b765c2f4 | 888d6f427f5e8f518db5a32b72b402bd5a6d7a5c4fa2e7c2a52dedf65c513743 |
+
+Exact one-call original [GENERATION.md](GENERATION.md); actual full Board derivative [manifest.json](manifest.json). Only existing M72 override candidate. Map/default M70/frost M71 already actual GO remain exact unchanged. Require native M72 setup/fight/mirror warn/rotate at 320 VI/412 EN, mast/dish identity, no baked hazards or gameplay changes. Entire chapter temporary remains true pending actual independent Board GO.

@@ -39,7 +39,7 @@
     {
       "id": 72,
       "map": "res://assets/bg/map-mang-tiep-suc.webp",
-      "board": "res://assets/bg/san-phoi.webp",
+      "board": "res://assets/bg/ground-tiep-suc-dai-tin-hieu.webp",
       "temporary": true,
       "cues": [
         "mirror_warn",
