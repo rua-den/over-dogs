@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FIRST [[&"@Button@370", "Change formation", "Change formation"], [&"@Button@368", "Back to yard", "Back to yard"], [&"@Button@369", "Stats", "Stats"]]
+EMPTY SOLVER tried 65 visible=[[&"@Button@527", "Change formation", "Change formation"], [&"RecoveryPrepare", "Prepare", "Prepare"], [&"@Button@525", "Back to yard", "Back to yard"], [&"@Button@526", "Stats", "Stats"]]
+RECOVERY MODE GATE QA 48 checks 0 failures

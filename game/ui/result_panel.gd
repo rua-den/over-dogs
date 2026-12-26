@@ -6,6 +6,7 @@ signal formation_pressed
 signal list_pressed
 signal home_pressed
 signal hint_pressed
+signal recovery_pressed
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const Report := preload("res://ui/battle_fx/report.gd")
@@ -29,6 +30,8 @@ var receipt_note: Label
 ## Gợi ý đã được thử, do màn gốc đưa vào sau khi thua.
 var hint_label: Label
 var hint_button: Button
+var recovery_button: Button
+var recovery_label: Label
 
 var _column: VBoxContainer
 var _hint_slot: VBoxContainer
@@ -240,3 +243,22 @@ func show_hint(text: String, action: String) -> void:
 		_loss_actions.add_child(hint_button)
 	else:
 		_hint_slot.add_child(hint_button)
+
+
+## A bounded no-win solver result is not proof the fight is impossible.
+func show_recovery() -> void:
+	if _loss_actions == null or recovery_button != null or hint_button != null:
+		return
+	recovery_label = UiTheme.label(OdLocale.text("Chưa tìm thấy cách thắng trong các cách đã thử."), 14, UiTheme.MUTED, true)
+	recovery_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	recovery_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	recovery_label.custom_minimum_size = Vector2(280, 0)
+	_hint_slot.add_child(recovery_label)
+	recovery_button = UiTheme.button(OdLocale.text("Chuẩn bị"), func() -> void: recovery_pressed.emit(), Vector2(64, 52))
+	recovery_button.name = "RecoveryPrepare"
+	recovery_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	recovery_button.add_theme_font_size_override("font_size", 13)
+	recovery_button.accessibility_name = recovery_button.text
+	recovery_button.tooltip_text = recovery_button.text
+	UiTheme.decorate(recovery_button, "bag", 16)
+	_loss_actions.add_child(recovery_button)

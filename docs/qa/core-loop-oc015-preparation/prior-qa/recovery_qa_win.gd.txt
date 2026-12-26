@@ -1,0 +1,339 @@
+extends SceneTree
+## Actual pointer route, no resource injection. Native screenshot optional via OD_ENGAGEMENT_OUT.
+const MAIN := preload("res://ui/main.tscn")
+const Battle := preload("res://ui/battle_screen.gd")
+const Report := preload("res://ui/battle_fx/report.gd")
+var checks := 0
+var failures := 0
+var screenshot_dir := ""
+var scenario_day := "2026-12-01"
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func ck(value: bool, why: String) -> void:
+	checks += 1
+	if not value:
+		failures += 1
+		printerr("FAIL engagement ", why)
+
+func frames(n: int=5) -> void:
+	for i: int in n: await process_frame
+
+func click(at: Vector2) -> void:
+	ck(root.get_visible_rect().has_point(at), "pointer in viewport")
+	var e := InputEventMouseButton.new()
+	e.position=at
+	e.button_index=MOUSE_BUTTON_LEFT
+	e.pressed=true
+	root.push_input(e,true)
+	e = e.duplicate()
+	e.pressed=false
+	root.push_input(e,true)
+	await frames()
+
+func press(b: Button) -> void:
+	if not is_instance_valid(b):
+		ck(false,"missing button")
+		return
+	ck(b.is_visible_in_tree() and not b.disabled, "actual button enabled "+b.accessibility_name)
+	ck(root.get_visible_rect().encloses(b.get_global_rect()), "entire button visible "+b.accessibility_name)
+	await click(b.get_global_rect().get_center())
+
+func cell(b: Battle, at: int) -> void:
+	await click(b.board.global_position+b.board.centre(at))
+
+func shot(name_: String) -> void:
+	if screenshot_dir.is_empty() or DisplayServer.get_name()=="headless":return
+	await frames(3)
+	await RenderingServer.frame_post_draw
+	var im:=root.get_texture().get_image()
+	ck(im.save_png(screenshot_dir.path_join(name_+".png"))==OK,"real framebuffer "+name_)
+
+
+
+
+var app:Control
+var case_id:=0
+var baseline:=false
+const FIXTURE: String="/tmp/od-recovery-independent/user/godot/app_userdata/OverDogs/qa_gameplay_fresh_7/save.json"
+func tap(b:Button)->void:
+	if not is_instance_valid(b):
+		ck(false,"missing control");return
+	var parent=b.get_parent()
+	while is_instance_valid(parent):
+		if parent is ScrollContainer: parent.ensure_control_visible(b)
+		parent=parent.get_parent()
+	await frames()
+	await press(b)
+func launch(spec:Array) -> void:
+	case_id+=1
+	root.size=spec[0]
+	OdLocale.preference_path="user://recovery_qa_locale_%s.cfg"%case_id
+	OdLocale.change(spec[1])
+	scenario_day="2026-12-01"
+	app=MAIN.instantiate()
+	app.save_directory="user://recovery_qa_%s_%d"%[str(Time.get_ticks_usec()),case_id]
+	var folder:=ProjectSettings.globalize_path(app.save_directory)
+	DirAccess.make_dir_recursive_absolute(folder)
+	ck(DirAccess.copy_absolute(FIXTURE,folder.path_join("save.json"))==OK,"copy exact disposable earned profile")
+	ck(FileAccess.get_sha256(FIXTURE)==FileAccess.get_sha256(folder.path_join("save.json")),"exact source copy")
+	app.today=func()->String:return scenario_day
+	app.playtest_enabled=false;app.bench_enabled=false
+	root.add_child(app);await frames()
+	ck(app.screen_name=="home" and app.player.state.claimed==8 and app.player.state.rice==1520,"actual earned fresh profile")
+	await tap(app.screen.map_button)
+	ck(app.screen_name=="map" and app.screen.selected==9,"frontier M9")
+	await tap(app.screen.fight_button)
+	setup_battle()
+	await frames()
+func setup_battle()->void:
+	app.battle.finish_loading(); app.battle.set_process(false)
+func press_bout()->Dictionary:
+	var b:Battle=app.battle
+	setup_battle()
+	await frames()
+	ck(b.mode==Battle.Mode.SETUP and b.sim.tick==0,"manual setup before retry")
+	await tap(b.start_button);b.skip_intro()
+	await tap(b.speed_buttons[4])
+	for j:int in 8000:
+		if b.mode==Battle.Mode.RESULT:break
+		b._process(.125)
+	await frames()
+	ck(b.mode==Battle.Mode.RESULT,"actual battle result")
+	return b.sim.result()
+func solve()->void:
+	for i in range(4000):
+		if app.hint==null or app.hint.done:break
+		app._run_hint()
+	await frames()
+func clear_app()->void:
+	for node:Node in root.find_children("*","AudioStreamPlayer",true,false):
+		node.stop();node.stream=null
+	app.free();await frames()
+func visible_labels(control:Node)->Array:
+	var out:Array=[]
+	for child:Node in control.find_children("*","Button",true,false):
+		var b:=child as Button
+		if b.visible and b.is_visible_in_tree():out.append([b.name,b.text,b.accessibility_name])
+	return out
+func state_sig()->String:
+	return JSON.stringify(app.state)
+func focus_loss(expected_tried:int=65)->void:
+	var got:=await press_bout()
+	ck(got.outcome=="lost" and got.ticks==92,"exact first loss")
+	var p=app.battle.result_panel
+	ck(app.hint==null,"first loss no solver")
+	print("FIRST ",visible_labels(p))
+	if not baseline: ck(not is_instance_valid(p.get("recovery_button")) or not p.get("recovery_button").visible,"first loss no recovery")
+	await tap(p.formation_button)
+	got=await press_bout()
+	ck(got.outcome=="lost" and got.ticks==92,"exact second loss")
+	var before:=state_sig()
+	var save_before:=FileAccess.get_sha256(app.save_directory.path_join("save.json"))
+	await solve()
+	ck(app.hint!=null and app.hint.done and app.hint.result.is_empty(),"empty no winning tested options")
+	ck(app.hint.tried>0 and app.hint.tried<=expected_tried,"bounded completed-or-budget candidate count")
+	ck(state_sig()==before and FileAccess.get_sha256(app.save_directory.path_join("save.json"))==save_before,"show recovery no save or state side effect")
+	print("EMPTY SOLVER tried ",app.hint.tried," visible=",visible_labels(app.battle.result_panel))
+
+func lookup(name_:String)->Button:
+	return root.find_child(name_,true,false) as Button
+func route_button(name_:String)->Button:
+	var b:=lookup(name_)
+	ck(is_instance_valid(b),"button exists "+name_)
+	if is_instance_valid(b):
+		ck(b.is_visible_in_tree() and not b.disabled and minf(b.size.x,b.size.y)>=44,"visible legal touch target "+name_)
+	return b
+func open_recovery()->void:
+	var before:=state_sig()
+	var save_before:=FileAccess.get_sha256(app.save_directory.path_join("save.json"))
+	var panel=app.battle.result_panel
+	var b:Button=panel.get("recovery_button")
+	ck(is_instance_valid(b) and b.visible and minf(b.size.x,b.size.y)>=44,"real repeated-loss recovery CTA visible")
+	await tap(b)
+	ck(app.screen_name=="recovery","actual recovery page")
+	ck(state_sig()==before and FileAccess.get_sha256(app.save_directory.path_join("save.json"))==save_before,"opening read-only; state/save unchanged")
+	print("RECOVERY PAGE buttons ",visible_labels(app.screen))
+	ck(app.recovery_valid() and app.recovery_stage()==9,"valid exact snapshot")
+func assert_manual_setup(before:String,form:Array)->void:
+	ck(app.screen_name=="battle" and app.battle!=null,"recovery return battle")
+	if app.battle==null:return
+	setup_battle()
+	await frames()
+	ck(app.battle.stage.id==9 and app.battle.formation==form,"same exact frontier/formation")
+	ck(app.battle.mode==Battle.Mode.SETUP and app.battle.sim.tick==0,"never auto-start")
+	ck(state_sig()==before,"return doesn't mutate earned state")
+func navigate_destination(kind:String)->void:
+	var initial:=state_sig()
+	await tap(route_button("Recovery"+kind))
+	print("DESTINATION ",kind," screen ",app.screen_name," args ",app.screen.args if app.screen!=null else {})
+	ck(state_sig()==initial,"opening destination read-only")
+	match kind:
+		"Train":
+			ck(app.screen_name=="dogs","training existing roster")
+			ck(app.screen.dog_buttons.keys().size()==5 and not app.screen.dog_buttons.has("bao"),"only affordable active owned dogs, not bench")
+			await tap(app.screen.dog_buttons["milo"])
+			ck(app.screen_name=="dog" and app.screen.dog_id=="milo","actual existing profile")
+		"Gear":
+			ck(app.screen_name=="bag","gear existing screen")
+			ck(app.screen.dog_id in app.player.state.team and app.player.state.dogs.has(app.screen.dog_id),"real owned participant")
+		"Meal":
+			ck(app.screen_name=="recovery" and app.overlay!=null,"existing meal picker")
+			ck(is_instance_valid(lookup("Meal_chao")) and is_instance_valid(lookup("Meal_comnam")) and is_instance_valid(lookup("Meal_xuong")),"all real meal options")
+	# Close an opened meal dialog as a no-op, if any. Existing back mechanisms.
+	if app.overlay!=null:
+		var choices:Array=app.overlay.find_children("*","Button",true,false)
+		await tap(choices.back())
+	for i in range(4):
+		if app.screen_name=="recovery":break
+		ck(app.screen!=null and is_instance_valid(app.screen.back_button),"available manual back")
+		if not is_instance_valid(app.screen.back_button):break
+		await tap(app.screen.back_button)
+	ck(app.screen_name=="recovery","back to recovery from "+kind)
+	ck(state_sig()==initial,"destination back didn't consume resources or progress")
+func run()->void:
+	baseline="--baseline" in OS.get_cmdline_user_args()
+	if "--win-route" in OS.get_cmdline_user_args():
+		await winning_route()
+		print("ACTUAL EARNED RECOVERY QA ",checks," checks ",failures," failures")
+		quit(int(failures>0));return
+	if baseline:
+		await launch([Vector2i(320,568),"vi"])
+		await focus_loss()
+		ck(not is_instance_valid(app.battle.result_panel.hint_button),"no guaranteed hint")
+		await clear_app()
+		print("RECOVERY BASELINE ",checks," checks ",failures," failures")
+		quit(int(failures>0))
+		return
+	for spec:Array in [[Vector2i(320,568),"vi"],[Vector2i(320,568),"en"],[Vector2i(390,844),"vi"],[Vector2i(390,844),"en"],[Vector2i(412,915),"vi"],[Vector2i(412,915),"en"]]:
+		await launch(spec)
+		await focus_loss()
+		await open_recovery()
+		for kind:String in ["Train","Gear","Meal"]:
+			await navigate_destination(kind)
+		var before:=state_sig()
+		var form:Array=app.state.formation.duplicate()
+		var ret:=route_button("RecoveryReturn")
+		ck(not ret.accessibility_name.is_empty() and ret.tooltip_text==ret.accessibility_name,"return accessible caption")
+		await tap(ret)
+		await assert_manual_setup(before,form)
+		await clear_app()
+	await guard_cases()
+	print("RECOVERY QA ",checks," checks ",failures," failures")
+	quit(int(failures>0))
+
+
+func guard_cases()->void:
+	# Actual repeated no-resource losses: synthetic fixture changes only resources,
+	# not unit stats/formation. Still the same M9 event result.
+	await launch([Vector2i(320,568),"vi"])
+	app.player.state.rice=0
+	app.player.state.bag={}
+	app.player.state.stone=0
+	ck(app.save_now()==OK,"isolated no-resource fixture saved")
+	await focus_loss(60)
+	await open_recovery()
+	ck(not app.screen.recovery_buttons.has("train") and not app.screen.recovery_buttons.has("gear") and app.screen.recovery_buttons.has("meal"),"no unavailable paid prep buttons")
+	await clear_app()
+	# Exact expired context must not silently start/reset a stage on return.
+	# Actual M9 borrowed fixture: same five ordered units at Lv1 and exactly
+	# same stats, but Bắp/Lạp ownership intentionally removed from a disposable copy.
+	await launch([Vector2i(390,844),"vi"])
+	app.player.state.dogs.erase("bap");app.player.state.dogs.erase("lap")
+	app.player.state.team=["milo","muc","vang"]
+	ck(app.save_now()==OK,"synthetic borrowed fixture save")
+	app.open_stage(9);setup_battle();await frames()
+	ck(app.battle.squad.size()==5 and app.battle.squad[3].loaned and app.battle.squad[4].loaned,"actual borrowed flags")
+	await focus_loss(63)
+	await open_recovery()
+	await tap(route_button("RecoveryTrain"))
+	ck(app.screen_name=="dogs" and app.screen.dog_buttons.keys().size()==3 and not app.screen.dog_buttons.has("bap") and not app.screen.dog_buttons.has("lap") and not app.screen.dog_buttons.has("bao"),"owned affordable active only, no borrowed/bench train")
+	await tap(app.screen.back_button)
+	# Synchronous duplicate callback from a queued old screen: only current
+	# recovery page is allowed to return. Does not emulate double tap on new UI.
+	var form:Array= app.state.formation.duplicate()
+	var sig:=state_sig()
+	var ret:Button=route_button("RecoveryReturn")
+	ret.pressed.emit()
+	ret.pressed.emit()
+	await assert_manual_setup(sig,form)
+	await clear_app()
+	for kind:String in ["day","formation","team","reload","save"]:
+		await launch([Vector2i(390,844),"en"])
+		if kind=="save":
+			await press_bout()
+			await tap(app.battle.result_panel.formation_button)
+			app.store.stop_after="tmp_written"
+			var got:=await press_bout()
+			await solve()
+			ck(got.outcome=="lost" and app.unsaved!="","actual loss save failure fixture")
+			ck(not is_instance_valid(app.battle.result_panel.recovery_button),"no recovery CTA on failed save")
+			await clear_app()
+			continue
+		await focus_loss()
+		await open_recovery()
+		if kind=="reload":
+			var folder:String=app.save_directory
+			await clear_app()
+			app=MAIN.instantiate();app.save_directory=folder;app.today=func()->String:return scenario_day;app.playtest_enabled=false;app.bench_enabled=false
+			root.add_child(app);await frames()
+			ck(app.screen_name=="home" and not app.recovery_valid(),"reload clears transient recovery")
+			await clear_app();continue
+		if kind=="day":scenario_day="2026-12-02"
+		if kind=="formation":
+			app.state.formation[0]=20
+		if kind=="team":
+			var team:Array=app.player.state.team.duplicate()
+			team[4]="bao"
+			ck(app.player.set_team(team).ok,"legal synthetic external team change")
+		ck(not app.recovery_valid(),"expired context "+kind)
+		var before:Array=app.state.formation.duplicate()
+		await tap(route_button("RecoveryReturn"))
+		ck(app.screen_name=="map" and app.battle==null,"invalid context safe map "+kind)
+		ck(app.state.formation==before,"doesn't restore stale formation "+kind)
+		await clear_app()
+
+
+func winning_route()->void:
+	await launch([Vector2i(390,844),"vi"])
+	await focus_loss()
+	await open_recovery()
+	await tap(route_button("RecoveryTrain"))
+	for id:String in ["milo","muc","vang","bap","lap"]:
+		ck(app.screen_name=="dogs","training route roster stays active")
+		await tap(app.screen.dog_buttons[id])
+		for i:int in 3: await tap(app.screen.primary_button)
+		ck(app.player.state.dogs[id].level==4,"actual three voluntary +1 for "+id)
+		await tap(app.screen.back_button)
+	ck(app.player.state.rice==320,"1200 rice actual lawful spend")
+	await tap(app.screen.back_button)
+	await tap(route_button("RecoveryGear"))
+	var sets:Array=[["vang","tin-collar"],["vang","field-vest"],["vang","guard-band"],["vang","leather-paws"],["milo","red-collar"],["milo","cloth-band"],["muc","reed-collar"],["muc","blue-band"]]
+	for item_pair:Array in sets:
+		var dog:String=item_pair[0]
+		var item:String=item_pair[1]
+		var slot:String=GameData.item(item).slot
+		if app.screen.dog_id!=dog:await tap(app.screen.dog_buttons[dog])
+		if app.screen.slot!=slot:await tap(app.screen.tab_buttons[slot])
+		ck(app.screen.item_buttons.has(item+":1"),"actually earned stack")
+		if app.screen.item_buttons.has(item+":1"):
+			await tap(app.screen.item_buttons[item+":1"])
+			await tap(app.screen.selected_action)
+		ck(app.player.state.dogs[dog].gear.get(slot,{}).get("item","")==item,"earned worn "+item)
+	await tap(app.screen.back_button)
+	ck(app.screen_name=="recovery" and not app.screen.recovery_buttons.has("gear"),"bag emptied; availability recomputed")
+	await tap(route_button("RecoveryMeal"))
+	await tap(lookup("Meal_chao"))
+	ck(app.screen_name=="recovery" and app.player.state.meal.id=="chao","same free existing meal action")
+	var before:=state_sig()
+	var form:Array=app.state.formation.duplicate()
+	await tap(route_button("RecoveryReturn"))
+	await assert_manual_setup(before,form)
+	var got:=await press_bout()
+	ck(got.outcome=="won" and got.ticks==142 and app.player.state.claimed==9,"exact winning manual M9 with earned choices")
+	var trace:=JSON.stringify(app.battle.sim.events).sha256_text()
+	ck(trace=="30732abe8df15656576aa8e6d8d499ccabb046d1c75dfda2bae4f16441ee9531","exact prior actual full event trace")
+	ck(app.player.state.rice==600,"exact original 280 win reward")
+	print("ACTUAL RECOVERY WIN ",got.ticks," trace ",trace," rice ",app.player.state.rice," claimed ",app.player.state.claimed)
+	await clear_app()

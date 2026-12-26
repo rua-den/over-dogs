@@ -1,0 +1,69 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FIRST [[&"@Button@370", "Đổi đội hình", "Đổi đội hình"], [&"@Button@368", "Về sân", "Về sân"], [&"@Button@369", "Thống kê", "Thống kê"]]
+EMPTY SOLVER tried 65 visible=[[&"@Button@527", "Đổi đội hình", "Đổi đội hình"], [&"RecoveryPrepare", "Chuẩn bị", "Chuẩn bị"], [&"@Button@525", "Về sân", "Về sân"], [&"@Button@526", "Thống kê", "Thống kê"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Nâng cấp · 5 cún đủ cơm", "Nâng cấp · 5 cún đủ cơm"], [&"RecoveryGear", "Kho · Có đồ phù hợp chưa mặc", "Kho · Có đồ phù hợp chưa mặc"], [&"RecoveryMeal", "Bát cơm · Miễn phí", "Bát cơm · Miễn phí"], [&"@Button@549", "", "Lùi"], [&"RecoveryReturn", "Về màn 9", "Về màn 9"]]
+DESTINATION Train screen dogs args { "recovery_train": true }
+DESTINATION Gear screen bag args { "dog": "milo", "slot": "band", "return_dog": "" }
+DESTINATION Meal screen recovery args {  }
+FIRST [[&"@Button@1407", "Change formation", "Change formation"], [&"@Button@1405", "Back to yard", "Back to yard"], [&"@Button@1406", "Stats", "Stats"]]
+EMPTY SOLVER tried 65 visible=[[&"@Button@1564", "Change formation", "Change formation"], [&"RecoveryPrepare", "Prepare", "Prepare"], [&"@Button@1562", "Back to yard", "Back to yard"], [&"@Button@1563", "Stats", "Stats"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Train · 5 pups can afford a level", "Train · 5 pups can afford a level"], [&"RecoveryGear", "Bag · Compatible unworn gear", "Bag · Compatible unworn gear"], [&"RecoveryMeal", "Meal · Free", "Meal · Free"], [&"@Button@1586", "", "Back"], [&"RecoveryReturn", "Return to stage 9", "Return to stage 9"]]
+DESTINATION Train screen dogs args { "recovery_train": true }
+DESTINATION Gear screen bag args { "dog": "milo", "slot": "band", "return_dog": "" }
+DESTINATION Meal screen recovery args {  }
+FIRST [[&"@Button@2444", "Đổi đội hình", "Đổi đội hình"], [&"@Button@2442", "Về sân", "Về sân"], [&"@Button@2443", "Thống kê", "Thống kê"]]
+EMPTY SOLVER tried 46 visible=[[&"@Button@2601", "Đổi đội hình", "Đổi đội hình"], [&"RecoveryPrepare", "Chuẩn bị", "Chuẩn bị"], [&"@Button@2599", "Về sân", "Về sân"], [&"@Button@2600", "Thống kê", "Thống kê"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Nâng cấp · 5 cún đủ cơm", "Nâng cấp · 5 cún đủ cơm"], [&"RecoveryGear", "Kho · Có đồ phù hợp chưa mặc", "Kho · Có đồ phù hợp chưa mặc"], [&"RecoveryMeal", "Bát cơm · Miễn phí", "Bát cơm · Miễn phí"], [&"@Button@2623", "", "Lùi"], [&"RecoveryReturn", "Về màn 9", "Về màn 9"]]
+DESTINATION Train screen dogs args { "recovery_train": true }
+DESTINATION Gear screen bag args { "dog": "milo", "slot": "band", "return_dog": "" }
+DESTINATION Meal screen recovery args {  }
+FIRST [[&"@Button@3481", "Change formation", "Change formation"], [&"@Button@3479", "Back to yard", "Back to yard"], [&"@Button@3480", "Stats", "Stats"]]
+EMPTY SOLVER tried 34 visible=[[&"@Button@3638", "Change formation", "Change formation"], [&"RecoveryPrepare", "Prepare", "Prepare"], [&"@Button@3636", "Back to yard", "Back to yard"], [&"@Button@3637", "Stats", "Stats"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Train · 5 pups can afford a level", "Train · 5 pups can afford a level"], [&"RecoveryGear", "Bag · Compatible unworn gear", "Bag · Compatible unworn gear"], [&"RecoveryMeal", "Meal · Free", "Meal · Free"], [&"@Button@3660", "", "Back"], [&"RecoveryReturn", "Return to stage 9", "Return to stage 9"]]
+DESTINATION Train screen dogs args { "recovery_train": true }
+DESTINATION Gear screen bag args { "dog": "milo", "slot": "band", "return_dog": "" }
+DESTINATION Meal screen recovery args {  }
+FIRST [[&"@Button@4518", "Đổi đội hình", "Đổi đội hình"], [&"@Button@4516", "Về sân", "Về sân"], [&"@Button@4517", "Thống kê", "Thống kê"]]
+EMPTY SOLVER tried 37 visible=[[&"@Button@4675", "Đổi đội hình", "Đổi đội hình"], [&"RecoveryPrepare", "Chuẩn bị", "Chuẩn bị"], [&"@Button@4673", "Về sân", "Về sân"], [&"@Button@4674", "Thống kê", "Thống kê"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Nâng cấp · 5 cún đủ cơm", "Nâng cấp · 5 cún đủ cơm"], [&"RecoveryGear", "Kho · Có đồ phù hợp chưa mặc", "Kho · Có đồ phù hợp chưa mặc"], [&"RecoveryMeal", "Bát cơm · Miễn phí", "Bát cơm · Miễn phí"], [&"@Button@4697", "", "Lùi"], [&"RecoveryReturn", "Về màn 9", "Về màn 9"]]
+DESTINATION Train screen dogs args { "recovery_train": true }
+DESTINATION Gear screen bag args { "dog": "milo", "slot": "band", "return_dog": "" }
+DESTINATION Meal screen recovery args {  }
+FIRST [[&"@Button@5555", "Change formation", "Change formation"], [&"@Button@5553", "Back to yard", "Back to yard"], [&"@Button@5554", "Stats", "Stats"]]
+EMPTY SOLVER tried 65 visible=[[&"@Button@5712", "Change formation", "Change formation"], [&"RecoveryPrepare", "Prepare", "Prepare"], [&"@Button@5710", "Back to yard", "Back to yard"], [&"@Button@5711", "Stats", "Stats"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Train · 5 pups can afford a level", "Train · 5 pups can afford a level"], [&"RecoveryGear", "Bag · Compatible unworn gear", "Bag · Compatible unworn gear"], [&"RecoveryMeal", "Meal · Free", "Meal · Free"], [&"@Button@5734", "", "Back"], [&"RecoveryReturn", "Return to stage 9", "Return to stage 9"]]
+DESTINATION Train screen dogs args { "recovery_train": true }
+DESTINATION Gear screen bag args { "dog": "milo", "slot": "band", "return_dog": "" }
+DESTINATION Meal screen recovery args {  }
+FIRST [[&"@Button@6592", "Đổi đội hình", "Đổi đội hình"], [&"@Button@6590", "Về sân", "Về sân"], [&"@Button@6591", "Thống kê", "Thống kê"]]
+EMPTY SOLVER tried 60 visible=[[&"@Button@6749", "Đổi đội hình", "Đổi đội hình"], [&"RecoveryPrepare", "Chuẩn bị", "Chuẩn bị"], [&"@Button@6747", "Về sân", "Về sân"], [&"@Button@6748", "Thống kê", "Thống kê"]]
+RECOVERY PAGE buttons [[&"RecoveryMeal", "Bát cơm · Miễn phí", "Bát cơm · Miễn phí"], [&"@Button@6771", "", "Lùi"], [&"RecoveryReturn", "Về màn 9", "Về màn 9"]]
+FIRST [[&"@Button@7231", "Đổi đội hình", "Đổi đội hình"], [&"@Button@7229", "Về sân", "Về sân"], [&"@Button@7230", "Thống kê", "Thống kê"]]
+EMPTY SOLVER tried 63 visible=[[&"@Button@7388", "Đổi đội hình", "Đổi đội hình"], [&"RecoveryPrepare", "Chuẩn bị", "Chuẩn bị"], [&"@Button@7386", "Về sân", "Về sân"], [&"@Button@7387", "Thống kê", "Thống kê"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Nâng cấp · 3 cún đủ cơm", "Nâng cấp · 3 cún đủ cơm"], [&"RecoveryGear", "Kho · Có đồ phù hợp chưa mặc", "Kho · Có đồ phù hợp chưa mặc"], [&"RecoveryMeal", "Bát cơm · Miễn phí", "Bát cơm · Miễn phí"], [&"@Button@7410", "", "Lùi"], [&"RecoveryReturn", "Về màn 9", "Về màn 9"]]
+FIRST [[&"@Button@7929", "Change formation", "Change formation"], [&"@Button@7927", "Back to yard", "Back to yard"], [&"@Button@7928", "Stats", "Stats"]]
+EMPTY SOLVER tried 59 visible=[[&"@Button@8086", "Change formation", "Change formation"], [&"RecoveryPrepare", "Prepare", "Prepare"], [&"@Button@8084", "Back to yard", "Back to yard"], [&"@Button@8085", "Stats", "Stats"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Train · 5 pups can afford a level", "Train · 5 pups can afford a level"], [&"RecoveryGear", "Bag · Compatible unworn gear", "Bag · Compatible unworn gear"], [&"RecoveryMeal", "Meal · Free", "Meal · Free"], [&"@Button@8108", "", "Back"], [&"RecoveryReturn", "Return to stage 9", "Return to stage 9"]]
+FIRST [[&"@Button@8559", "Change formation", "Change formation"], [&"@Button@8557", "Back to yard", "Back to yard"], [&"@Button@8558", "Stats", "Stats"]]
+EMPTY SOLVER tried 59 visible=[[&"@Button@8716", "Change formation", "Change formation"], [&"RecoveryPrepare", "Prepare", "Prepare"], [&"@Button@8714", "Back to yard", "Back to yard"], [&"@Button@8715", "Stats", "Stats"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Train · 5 pups can afford a level", "Train · 5 pups can afford a level"], [&"RecoveryGear", "Bag · Compatible unworn gear", "Bag · Compatible unworn gear"], [&"RecoveryMeal", "Meal · Free", "Meal · Free"], [&"@Button@8738", "", "Back"], [&"RecoveryReturn", "Return to stage 9", "Return to stage 9"]]
+FIRST [[&"@Button@9189", "Change formation", "Change formation"], [&"@Button@9187", "Back to yard", "Back to yard"], [&"@Button@9188", "Stats", "Stats"]]
+EMPTY SOLVER tried 65 visible=[[&"@Button@9346", "Change formation", "Change formation"], [&"RecoveryPrepare", "Prepare", "Prepare"], [&"@Button@9344", "Back to yard", "Back to yard"], [&"@Button@9345", "Stats", "Stats"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Train · 5 pups can afford a level", "Train · 5 pups can afford a level"], [&"RecoveryGear", "Bag · Compatible unworn gear", "Bag · Compatible unworn gear"], [&"RecoveryMeal", "Meal · Free", "Meal · Free"], [&"@Button@9368", "", "Back"], [&"RecoveryReturn", "Return to stage 9", "Return to stage 9"]]
+FIRST [[&"@Button@9819", "Change formation", "Change formation"], [&"@Button@9817", "Back to yard", "Back to yard"], [&"@Button@9818", "Stats", "Stats"]]
+EMPTY SOLVER tried 65 visible=[[&"@Button@9976", "Change formation", "Change formation"], [&"RecoveryPrepare", "Prepare", "Prepare"], [&"@Button@9974", "Back to yard", "Back to yard"], [&"@Button@9975", "Stats", "Stats"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Train · 5 pups can afford a level", "Train · 5 pups can afford a level"], [&"RecoveryGear", "Bag · Compatible unworn gear", "Bag · Compatible unworn gear"], [&"RecoveryMeal", "Meal · Free", "Meal · Free"], [&"@Button@9998", "", "Back"], [&"RecoveryReturn", "Return to stage 9", "Return to stage 9"]]
+WARNING: Không ghi được bản lưu: Skip
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:937)
+         [1] _on_fight_finished (res://ui/main.gd:636)
+         [2] _end_fight (res://ui/battle_screen.gd:753)
+         [3] _process (res://ui/battle_screen.gd:701)
+         [4] press_bout (/tmp/od-recovery-independent/recovery_qa.gd:101)
+         [5] tap (/tmp/od-recovery-independent/recovery_qa.gd:68)
+         [6] press (/tmp/od-recovery-independent/recovery_qa.gd:41)
+         [7] click (/tmp/od-recovery-independent/recovery_qa.gd:33)
+         [8] frames (/tmp/od-recovery-independent/recovery_qa.gd:21)
+RECOVERY QA 946 checks 0 failures

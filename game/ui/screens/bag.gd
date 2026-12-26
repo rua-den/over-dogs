@@ -27,6 +27,8 @@ var page_count := 1
 
 
 func back() -> void:
+	if app.recovery_back():
+		return
 	if return_dog != "":
 		app.go("dog", {"dog": return_dog})
 	else:

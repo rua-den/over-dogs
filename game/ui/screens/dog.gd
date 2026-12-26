@@ -21,6 +21,8 @@ var hint_shortage: Label
 
 
 func back() -> void:
+	if app.recovery_back(true):
+		return
 	app.go("dogs")
 
 

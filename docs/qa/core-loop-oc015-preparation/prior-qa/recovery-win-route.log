@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FIRST [[&"@Button@370", "Đổi đội hình", "Đổi đội hình"], [&"@Button@368", "Về sân", "Về sân"], [&"@Button@369", "Thống kê", "Thống kê"]]
+EMPTY SOLVER tried 65 visible=[[&"@Button@527", "Đổi đội hình", "Đổi đội hình"], [&"RecoveryPrepare", "Chuẩn bị", "Chuẩn bị"], [&"@Button@525", "Về sân", "Về sân"], [&"@Button@526", "Thống kê", "Thống kê"]]
+RECOVERY PAGE buttons [[&"RecoveryTrain", "Nâng cấp · 5 cún đủ cơm", "Nâng cấp · 5 cún đủ cơm"], [&"RecoveryGear", "Kho · Có đồ phù hợp chưa mặc", "Kho · Có đồ phù hợp chưa mặc"], [&"RecoveryMeal", "Bát cơm · Miễn phí", "Bát cơm · Miễn phí"], [&"@Button@549", "", "Lùi"], [&"RecoveryReturn", "Về màn 9", "Về màn 9"]]
+ACTUAL RECOVERY WIN 142 trace 30732abe8df15656576aa8e6d8d499ccabb046d1c75dfda2bae4f16441ee9531 rice 600 claimed 9
+ACTUAL EARNED RECOVERY QA 272 checks 0 failures
