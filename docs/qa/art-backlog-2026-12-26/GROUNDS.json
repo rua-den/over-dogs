@@ -69,8 +69,18 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "QUOTA_BLOCKED",
-      "result": null
+      "status": "PIXEL_QA",
+      "result": {
+        "raw_archive": "8112f3ac3d2a7dfc1a844bd16c5971f32011a752",
+        "raw_sha256": "0e15649165dd9e1d42801f4e06bc4a89296f353e1f9a7d47b485cf359eae1a88",
+        "board_webp_sha256": "7e1908f2c168c8dc4c3b2a2411eb41b33f8718c27f84e9c4afcb7081ddd430f7",
+        "map_webp_sha256": "76305c4d8ee60ba6cb04a313b075e5ea2e53761dc58979b02afa795d0385f57b",
+        "map_runtime": "game/assets/bg/map-khong-gian-sau.webp",
+        "corrected_native_preview": "ff62d602e3c7b9b4867b272291eb5f087012eaf5",
+        "actual_frame_run": 51911461373,
+        "visual": "Board and Map GO by Design and independent QA; final gate pending",
+        "remaining_temporary_after_qualified": 8
+      }
     },
     {
       "id": "od-bg-kho-thoc",
