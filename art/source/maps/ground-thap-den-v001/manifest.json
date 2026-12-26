@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_DERIVED_RUNTIME_PREVIEW_PENDING",
+  "generated_via": "Exactly one genuine native ImageGen call after immutable campaign patch009 freeze with authorized existing refs",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1783322,
+    "sha256": "a3b7cdade4a6879045024db9fde8db11408d780a2214b6adf3ad24f706288e00",
+    "git_blob": "12e3f81bdde33893b32d3f10ef4e3a6e84973489",
+    "archive": "99818ef78e236572cff720b79eedd7bc211d3a7f"
+  },
+  "board": {
+    "path": "ground-thap-den.webp",
+    "runtime": "game/assets/bg/ground-thap-den.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 364636,
+    "sha256": "22d3dd73d513cd43f4403f9e776f167e575224118215770fcc00a388c9accd59",
+    "git_blob": "7b056bbb00494d7142b8f007e677b4145a689688",
+    "operation": "Full original square1254² to 640² uniform RGB Lanczos lossless WebP method6",
+    "status": "PENDING_ACTUAL_NATIVE_BOARD_AND_IMPORT"
+  },
+  "scope": "Tower mode all30 only; Weekly and 78 campaign paths unchanged",
+  "legacy_board": "ground-ngo-tre",
+  "temporary_tower_label": "Retain until actual Design+QA+Advisor GO",
+  "native_qualification": "PENDING",
+  "campaign_frozen": "11656ec1e2806606e72abbb9dacd61bdce8b60ce"
+}
