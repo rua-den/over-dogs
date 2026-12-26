@@ -1,0 +1,50 @@
+{
+  "surfaces": [
+    {
+      "lang": "vi",
+      "px": [
+        320,
+        568
+      ]
+    },
+    {
+      "lang": "en",
+      "px": [
+        412,
+        915
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": 41,
+      "map": "res://assets/bg/map-ruong-ngo.webp",
+      "board": "res://assets/bg/ground-ruong-ngo.webp",
+      "temporary": true,
+      "cues": []
+    },
+    {
+      "id": 43,
+      "map": "res://assets/bg/map-ruong-ngo.webp",
+      "board": "res://assets/bg/ground-ruong-ngo.webp",
+      "temporary": true,
+      "cues": []
+    },
+    {
+      "id": 47,
+      "map": "res://assets/bg/map-ruong-ngo.webp",
+      "board": "res://assets/bg/ground-ruong-ngo.webp",
+      "temporary": true,
+      "cues": []
+    },
+    {
+      "id": 50,
+      "map": "res://assets/bg/map-ruong-ngo.webp",
+      "board": "res://assets/bg/ground-ruong-ngo.webp",
+      "temporary": true,
+      "cues": [
+        "scare"
+      ]
+    }
+  ]
+}
