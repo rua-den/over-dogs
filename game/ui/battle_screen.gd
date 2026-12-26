@@ -725,9 +725,9 @@ func _play_next() -> void:
 	_hold_left = played.beat
 	if played.skill != "":
 		board.show_skill(int(event.actor), played.skill, maxf(700.0 / speed, 350.0))
-		_text_label.text = OdLocale.text(Texts.SKILLS[played.skill][1])
+		_text_label.text = Texts.live_description(played.skill)
 	if event.kind == "scare":
-		_text_label.text = "Bù Nhìn Rơm dọa cún lùi!"
+		_text_label.text = OdLocale.text("Cú dọa làm cún lùi!")
 	if played.sound != "":
 		sfx.play(played.sound, played.sound_delay)
 	if played.stop_in >= 0.0:

@@ -1,6 +1,9 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"Cắn mạnh, lùi nửa thanh; quái quay sang đánh cún vừa cắn.": "A hard bite cuts half the turn bar and draws the foe to the biter.",
+	"Bạn gần được thêm thanh; quái gần nhắm vào cún vừa hú.": "Nearby allies gain turn gauge; nearby foes target the howler.",
+	"Cú dọa làm cún lùi!": "The scare drives the pups back!",
 	"Dấu đôi: đích đánh thường.": "Double mark: basic target.",
 	"Trùm xuất hiện!": "Boss incoming!",
 	"Cọc giữa (%d)": "Center stake (%d)",
