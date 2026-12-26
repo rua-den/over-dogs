@@ -133,14 +133,20 @@ func _run() -> void:
 func _two_windows() -> void:
 	await _fresh(10)
 	var first := _main
+	# Close a real stale window, not the still-open stale window used to test reload.
+	# If kept alive its deferred engine quit can terminate this whole test process.
+	var closing := _window()
 	var second := _window()
 	await _frames()
 	second.player.claim_stage(11)
 	second.player.claim_stage(12)
 	second.save_now()
-	first.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	closing.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	_check(closing._quit_logged, "genuine WM close path reached")
+	closing.free()
 	_check(_saved().claimed == 12, "cửa sổ cũ đóng lại không đè: còn %d" % _saved().claimed)
 	second.free()
+	first.save_now()  # A separate still-open stale window enters the real reload flow.
 	await _frames()
 	_check("cửa sổ khác" in _texts(), "báo game đang mở ở nơi khác")
 	await _press("Game đang mở")
