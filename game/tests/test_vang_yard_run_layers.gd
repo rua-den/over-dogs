@@ -144,8 +144,16 @@ func run() -> void:
 	absent_during_run(dog,"","vang-battle")
 	await gear_click("milo","collar","red-collar:1")
 	var milo:=await open_home("milo")
-	absent_during_run(milo,"red-collar","milo")
+	ck(paths(milo.view._draw_plan())==[layer_path("milo","red-collar",false)],"Milo unchanged red-collar Idle")
+	milo.run_toward(milo.position+Vector2(60,0))
+	ck(milo.view.running and paths(milo.view._draw_plan())==[layer_path("milo","red-collar",true)],"explicit admitted v002 red-collar Run")
+	milo._stand()
+	ck(paths(milo.view._draw_plan())==[layer_path("milo","red-collar",false)],"Milo returns to its own Idle")
 	await gear_click("milo","collar","red-collar:1:worn")
+	await gear_click("milo","collar","reed-collar:1")
+	milo=await open_home("milo")
+	absent_during_run(milo,"reed-collar","milo")
+	await gear_click("milo","collar","reed-collar:1:worn")
 
 	# All four slots render in the established order, not multiple clocks.
 	var kit:=["field-vest","soft-paws","cloth-band","red-collar"]
