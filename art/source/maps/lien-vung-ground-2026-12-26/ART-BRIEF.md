@@ -1,0 +1,10 @@
+# Liên vùng Việt Nam C9 chapter ground v001 · 26/12/2026
+
+One isolated art-source slot, wait until current C8 actual independent Board+Map admission GO before authorized serial native ImageGen call. Reuse authorized exact references in order; no blind retries. Original source and derived exact 640² textures archived.
+Scope: new Map art across M67–69 and Board C9 default M67. Existing M68/M69 stage override paths remain untouched and art_temporary remains true until their separately generated single coastal plate proves both stages. Actual 320 VI/412 EN first/mid/end and real gust warning/release, hold/boss proof. No changes to mechanics/save/economy/input, no Windows/controller/physical Android.
+
+| order/PNG | Existing native WebP blob | SHA256 decoded PNG |
+|---|---|---|
+| 1 ground-dau-lang | ba8b778a8a5c0f7fc7c37579a928a9e5b765c2f4 | 888d6f427f5e8f518db5a32b72b402bd5a6d7a5c4fa2e7c2a52dedf65c513743 |
+| 2 ground-ngo-tre | a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5 | 400cc3826b19152f3acab83e88d761e0d0c562e8c345e0cd25ef8dacd2680495 |
+| 3 ground-ben-nuoc | faf81d144d55fdaf779ae92b22ce10f8ba170c81 | 08eba72ad51dcc3f67ef2cb2044b62488229d35d97d101af31d0295e6a10b02d |
