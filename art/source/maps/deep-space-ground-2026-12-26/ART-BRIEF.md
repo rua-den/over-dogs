@@ -1,5 +1,5 @@
 # Chapter 12 – Không gian sâu ground
-Status: BLOCKED · ImageGen quota. No new bitmap, no production modifications. Owner asked genuine ImageGen; do not substitute another provider. 
+Status: GENERATED_RAW · First actual native ImageGen call succeeded after reset at 13:38 ICT. Raw image committed; artistic/runtime approval pending. Original quota failure below retained as history. No production modifications yet. Owner asked genuine ImageGen; do not substitute another provider. 
 ## Why
 Main 0bc30ca723c50f9ea79d2858c3aaa7d80c8e86db has authored stages 76 Vườn bào tử, 77 Cổng bụi sao, 78 Tổ mẹ. All use the rural kiln background, unrelated to the actual chapter theme. Chapter12 art_temporary=true and map_art=res://assets/bg/san-lo-gom.webp. Board.CHAPTER_BACKGROUND[12]="san-lo-gom". Reuse of stages/game balance unchanged; no new chapter/content gate or mechanics.
 ## References pinned to main
@@ -19,3 +19,6 @@ HTTP 429 Too Many Requests
 {"error":{"type":"usage_limit_reached","message":"The usage limit has been reached","plan_type":"team","resets_at":1798267014,"eligible_promo":null,"limit_window_minutes":300,"resets_in_seconds":15082}}
 ```
 Reset reported 2026-12-26 06:36:54 UTC (13:36:54 ICT). No repeat generation, no produced visual. Keep prompt/brief as source only, do not mark as art done.
+
+## Successful native request after reset
+One call only. Exact prompt: [imagegen-call-prompt.txt](imagegen-call-prompt.txt) (original prompt + one appended crop refinement). Ordered RGB refs: san-lo-gom.png, ground-ben-nuoc.png, ground-ngo-tre.png (hashes above), transparent_background=false. Result native PNG data URI, no output_hint. [Raw master](imagegen-master.png) 1254×1254, 1,610,862 bytes, raw SHA-256 `0e15649165dd9e1d42801f4e06bc4a89296f353e1f9a7d47b485cf359eae1a88`, Git blob `b826a8a325805fda17ef458fe893c731a6d35a9d`; archived at `8112f3ac3d2a7dfc1a844bd16c5971f32011a752`. No claim of native frame approval until actual map/board preview accepted.
