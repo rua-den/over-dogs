@@ -543,7 +543,11 @@ func set_setup_preview(preview: Dictionary) -> void:
 
 
 func mount_card(host: Container) -> void:
-	card.reparent(host, false)
+	# Keep the original inspector and its local transform, as reparent(false)
+	# did, without the Node.reparent wrapper implicated by the Web stack.
+	# This card is constructed here without a scene owner and mounts once.
+	remove_child(card)
+	host.add_child(card)
 	_card_external = true
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.size_flags_vertical = Control.SIZE_FILL
