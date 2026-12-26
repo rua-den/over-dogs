@@ -1,7 +1,7 @@
 {
   "chapters": [
-    {"id": 1, "name": "Xóm nhỏ"},
-    {"id": 2, "name": "Bờ mương"},
+    {"id": 1, "name": "Xóm nhỏ", "map_art": "res://assets/bg/ground-ngo-tre.webp"},
+    {"id": 2, "name": "Bờ mương", "map_art": "res://assets/bg/ground-bo-muong.webp"},
     {"id": 3, "name": "Sân lò gốm", "map_art": "res://assets/bg/san-lo-gom.webp"},
     {"id": 4, "name": "Kho thóc", "map_art": "res://assets/bg/map-kho-thoc.webp", "art_temporary": false},
     {"id": 5, "name": "Ruộng ngô", "map_art": "res://assets/bg/map-ruong-ngo.webp", "art_temporary": false},

@@ -13,7 +13,9 @@ const FoePreview := preload("res://ui/screens/foe_preview.gd")
 const TacticalCue := preload("res://ui/battle_fx/tactical_cue.gd")
 const RecruitRelay := preload("res://ui/story/recruit_relay.gd")
 const FLAG_ICON: Texture2D = preload("res://ui/icons/flag.svg")
-const TEMP_MAP := preload("res://assets/bg/map-2.webp")
+const TEMP_MAP := preload("res://assets/bg/ground-bo-muong.webp")
+# Preserve historical first two defaults without referring to Web-excluded aliases.
+const DEFAULT_MAP_ART := {1:"res://assets/bg/ground-ngo-tre.webp", 2:"res://assets/bg/ground-bo-muong.webp"}
 ## Vị trí ngang (0..1) của từng màn, đi từ dưới lên.
 const SWAY: Array[float] = [0.12, 0.44, 0.76, 0.92, 0.62, 0.28, 0.06, 0.34, 0.68, 0.48]
 
@@ -211,7 +213,7 @@ func _show_chapter() -> void:
 	for tab: Button in chapter_buttons:
 		UiTheme.set_gold(tab, int(tab.get_meta("chapter_id")) == chapter)
 	var meta: Dictionary = _chapters.get(chapter, {})
-	var path := String(meta.get("map_art", "res://assets/bg/map-%d.webp" % chapter))
+	var path := String(meta.get("map_art", DEFAULT_MAP_ART.get(chapter, "res://assets/bg/map-%d.webp" % chapter)))
 	var background := load(path) as Texture2D if ResourceLoader.exists(path, "Texture2D") else null
 	_field.texture = background if background != null else TEMP_MAP
 	_field.modulate = Color(TINT[(chapter - 1) % TINT.size()])
