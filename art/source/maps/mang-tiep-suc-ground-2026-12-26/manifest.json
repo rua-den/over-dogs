@@ -1,0 +1,71 @@
+{
+  "status": "DERIVED_AWAITING_NATIVE_BASE_AND_MAP_REVIEW",
+  "generated_via": "one genuine native ImageGen call exact C10 base prompt after C9 both-stage visual GO",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1855025,
+    "sha256": "29f3c722a7919a0bf852f03451cfd8a8f04ffbaf2b96e26d0d38bd7be12fcdd8",
+    "git_blob": "512396c60423d553409f27836f28934dda89dc1f",
+    "archive": "35dc28135cd48f943c01c8ede1acc13f6720aeb0"
+  },
+  "board": {
+    "path": "ground-mang-tiep-suc.webp",
+    "runtime": "game/assets/bg/ground-mang-tiep-suc.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 365566,
+    "sha256": "962516c279272be6632577a0687081210aef0597bf828729002ce840564ea3b6",
+    "git_blob": "f859c2a60afc4a0278e952b2576fd2cac47290aa",
+    "operation": "full original square 1254² uniform RGB Lanczos lossless WebP method6; native mipmaps true"
+  },
+  "map": {
+    "path": "map-mang-tiep-suc.webp",
+    "runtime": "game/assets/bg/map-mang-tiep-suc.webp",
+    "crop_box": [
+      974,
+      0,
+      1254,
+      280
+    ],
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 278388,
+    "sha256": "4bf159954a4153927f52a72ba43dcea7916ee19deb4d4d69d486f645f4d61059",
+    "git_blob": "46ad71d748bc71723322031b852ffdab4145c5d6",
+    "operation": "Design-chosen exact upper-right 280² same-master crop to preserve dock bollard/rope and loading crate even initial native map; uniform RGB Lanczos lossless WebP method6 mipmaps true",
+    "status": "PENDING_NATIVE_MAP_REVIEW"
+  },
+  "baseline": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+  "baseline_actual_commit": "00e715c07ea56786c206177ffd497c3f7886c7cd",
+  "baseline_actual_frame_run": 51920948227,
+  "baseline_checks": 739,
+  "baseline_frames": 30,
+  "chapter": 10,
+  "stages": [
+    70,
+    71,
+    72
+  ],
+  "board_default_stages": [
+    70
+  ],
+  "retained_overrides": {
+    "71": "san-lo-gom",
+    "72": "san-phoi"
+  },
+  "prior_art": "ground-ben-nuoc",
+  "art_temporary": true,
+  "native_qualification": "PENDING",
+  "required_overrides": {
+    "71": "PENDING distinct ice station plate",
+    "72": "PENDING distinct signal station plate"
+  }
+}

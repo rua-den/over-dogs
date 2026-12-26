@@ -18,8 +18,8 @@
   "stages": [
     {
       "id": 70,
-      "map": "res://assets/bg/ground-ben-nuoc.webp",
-      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "map": "res://assets/bg/map-mang-tiep-suc.webp",
+      "board": "res://assets/bg/ground-mang-tiep-suc.webp",
       "temporary": true,
       "cues": [
         "mirror_warn",
@@ -28,7 +28,7 @@
     },
     {
       "id": 71,
-      "map": "res://assets/bg/ground-ben-nuoc.webp",
+      "map": "res://assets/bg/map-mang-tiep-suc.webp",
       "board": "res://assets/bg/san-lo-gom.webp",
       "temporary": true,
       "cues": [
@@ -38,7 +38,7 @@
     },
     {
       "id": 72,
-      "map": "res://assets/bg/ground-ben-nuoc.webp",
+      "map": "res://assets/bg/map-mang-tiep-suc.webp",
       "board": "res://assets/bg/san-phoi.webp",
       "temporary": true,
       "cues": [
