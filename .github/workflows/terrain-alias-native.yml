@@ -1,0 +1,97 @@
+name: Lossless C1 C2 terrain aliases native parity
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/web-terrain-lossless-dedup']
+    paths:
+      - 'game/data/campaign.json'
+      - 'game/ui/screens/map.gd'
+      - 'game/export_presets.cfg'
+      - 'game/tests/test_terrain_duplicate_export.gd'
+      - 'docs/qa/terrain-duplicate-export/**'
+      - '.github/workflows/terrain-alias-native.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      BASELINE: bd3f7dc9d0f308956ab7fbc339f1f448e1520f94
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            game
+            docs/qa/terrain-duplicate-export
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.BASELINE }}
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Pinned official native engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --show-error --silent --location --retry 2 --output "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | grep -F '4.8.stable.official.6b1d9928d'
+      - name: Native duplicate bytes and lossless actual route/domain parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/terrain-alias-native"
+          mkdir -p "$out"
+          printf '%s\n' "$GITHUB_SHA" > "$out/source-commit.txt"
+          printf '%s\n' "$BASELINE" > "$out/base-commit.txt"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/terrain-tests-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path game --editor --import 2>&1 | tee "$out/import.log"
+          "$RUNNER_TEMP/godot" --headless --path baseline/game --editor --import 2>&1 | tee "$out/base-import.log"
+          for t in test_terrain_duplicate_export test_ui_art_sampling test_campaign_route_save test_tower_ground_binding; do
+            "$RUNNER_TEMP/godot" --headless --path game --script "res://tests/$t.gd" 2>&1 | tee "$out/$t.log"
+            grep -q '^PASS' "$out/$t.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|^FAIL' "$out/$t.log"; then exit 1; fi
+          done
+          for mode in baseline candidate; do
+            path=game
+            if [ "$mode" = baseline ]; then path=baseline/game; fi
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/terrain-trace-$mode-XXXXXX")"
+            "$RUNNER_TEMP/godot" --headless --path "$path" --script "$GITHUB_WORKSPACE/docs/qa/terrain-duplicate-export/trace_c1c2.gd" -- "$out/$mode-trace.json" 2>&1 | tee "$out/$mode-trace.log"
+            grep -q '^PASS Terrain C1/C2 trace: 20 actual bouts; 0 failures' "$out/$mode-trace.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|^FAIL' "$out/$mode-trace.log"; then exit 1; fi
+          done
+          cmp "$out/baseline-trace.json" "$out/candidate-trace.json"
+          sha256sum "$out/"*-trace.json > "$out/trace-sha256.txt"
+      - name: Actual native paired VI320 EN412 Map and Board framebuffers
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/terrain-alias-native"
+          for mode in baseline candidate; do
+            path=game
+            if [ "$mode" = baseline ]; then path=baseline/game; fi
+            mkdir -p "$out/$mode"
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/terrain-alias-capture-$mode-XXXXXX")"
+            xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path "$path" --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/terrain-duplicate-export/capture_terrain_aliases.gd" -- "$out/$mode" "$mode" 2>&1 | tee "$out/$mode-capture.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|FAIL TERRAIN CAPTURE' "$out/$mode-capture.log"; then exit 1; fi
+            grep -E 'TERRAIN_CAPTURE NATIVE_FRAMEBUFFER .*failures=0 routes=8 captures=18' "$out/$mode-capture.log"
+            test "$(find "$out/$mode" -maxdepth 1 -name '*.png' | wc -l)" -eq 18
+            (cd "$out/$mode" && sha256sum *.png > SHA256SUMS)
+          done
+          python "$GITHUB_WORKSPACE/docs/qa/terrain-duplicate-export/compare_native_reports.py" "$out/baseline" "$out/candidate" > "$out/paired-native-report.json"
+      - name: Preserve exact native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-terrain-alias-${{ github.sha }}
+          path: ${{ runner.temp }}/terrain-alias-native
+          retention-days: 7
+          if-no-files-found: error

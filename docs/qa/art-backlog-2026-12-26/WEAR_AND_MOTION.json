@@ -11,8 +11,8 @@
   "gear_pairs": 144,
   "idle_layers_present": 64,
   "idle_layer_gaps": 80,
-  "run_layers_present": 50,
-  "run_layer_gaps": 94,
+  "run_layers_present": 51,
+  "run_layer_gaps": 93,
   "recovery_run_pairs_assigned": 30,
   "note": "Do not treat missing combination count as new ImageGen calls. Exact authored recovery, validated clothing fitting for same body, and separately verified deliberate reuse are preferred. Twenty run8 art/source expansion breeds are source-only and not extra playable dogs; Vang current art/source candidate contains 96 authored frames, not integrated nor approved wear. Milo one pilot after existing canonical source and Sprite Forge backend capability verified. Existing authored 4-direction Milo 5 action source72 frames, native only Idle/Run/Bite; new motion remains pending controlled I2V or genuine authored playback before scale-up.",
   "recovery_branch": "work/art-recover-run-wear-20261226",
@@ -1483,7 +1483,7 @@
         "target": "game/assets/gear/milo/red-collar.png"
       },
       "run": {
-        "status": "ACTUAL_NATIVE_SINGLE_SOURCE_FIT_PREVIEW_GO_PENDING_RELEASE",
+        "status": "NATIVE_PRESENT_MERGED_QUALIFIED",
         "target": "game/assets/gear/milo/run/red-collar.png",
         "note": "Classic body incompatible; exact v002 source-fit existing actual material and Idle Brush, one red collar only, no new body or motion."
       },
@@ -1531,6 +1531,17 @@
             "sha256": "43b9eb8ba1e3195475b2a1c85eeca5ac78e96fd12683ce5fb99ab1d94baeb0e8",
             "lossless": true
           }
+        },
+        "final": {
+          "version": "26.12.2026-patch013",
+          "main": "bd3f7dc9d0f308956ab7fbc339f1f448e1520f94",
+          "qualified_head": "7c684977e9efd0176b59b3f2c1d525b773fbed43",
+          "qualification_comment": 8092082335,
+          "pck_sha256": "666b86710296aa8eb78c2b54a26865009d443e5fedb60adcef91c97f3e2986a6",
+          "pck_bytes": 23880608,
+          "native": "118/118 first pass",
+          "independent_qa_sha256": "75386754863ac62eacf5af5e09907734e67425aadd1747cdc1483b59d30ccbcc",
+          "publish": "Root maintains verified deployment; source merge qualified"
         }
       }
     },
@@ -5978,14 +5989,6 @@
   },
   "run_native_qualified_baseline": 20,
   "run_compat_candidate_additions": 30,
-  "run_remaining_if_qualified": 94,
-  "run_native_qualified_main": "44d7a4d59e2302a679be123d143065131f5343c2",
-  "candidate_RUN_layers_present": 51,
-  "candidate_RUN_layer_gaps": 93,
-  "candidate_pending_release": {
-    "base": "c96238ca49968fe0a48f0d8e93062add96589b7e",
-    "version": "26.12.2026-patch013",
-    "scope": "one Milo exact v002 Red Collar Run layer; old native50/144 and original baseline remain historical, candidate 51/144. No claim new action/motion.",
-    "status": "PREVIEW_GO_FINAL_EXACT_PENDING"
-  }
+  "run_remaining_if_qualified": 93,
+  "run_native_qualified_main": "bd3f7dc9d0f308956ab7fbc339f1f448e1520f94"
 }
