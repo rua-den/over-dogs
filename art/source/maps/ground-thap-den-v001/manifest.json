@@ -1,0 +1,70 @@
+{
+  "status": "ACTUAL_PREVIEW_ALL_GO_FINAL_SEAL_PENDING",
+  "generated_via": "Exactly one genuine native ImageGen call after immutable campaign patch009 freeze with authorized existing refs",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1783322,
+    "sha256": "a3b7cdade4a6879045024db9fde8db11408d780a2214b6adf3ad24f706288e00",
+    "git_blob": "12e3f81bdde33893b32d3f10ef4e3a6e84973489",
+    "archive": "99818ef78e236572cff720b79eedd7bc211d3a7f"
+  },
+  "board": {
+    "path": "ground-thap-den.webp",
+    "runtime": "game/assets/bg/ground-thap-den.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 364636,
+    "sha256": "22d3dd73d513cd43f4403f9e776f167e575224118215770fcc00a388c9accd59",
+    "git_blob": "7b056bbb00494d7142b8f007e677b4145a689688",
+    "operation": "Full original 1254² uniform64​0² RGB Lanczos lossless source WebP preserved; actual Godot4.8 import Lossy WebP mode1 quality1.0, mipmaps unchanged",
+    "status": "ACTUAL_NATIVE_46_PREVIEW_GO_QUALITY1_FINAL_PENDING"
+  },
+  "scope": "Tower mode all30 only; Weekly and 78 campaign paths unchanged",
+  "legacy_board": "ground-ngo-tre",
+  "temporary_tower_label": "Retain until actual Design+QA+Advisor GO",
+  "native_qualification": {
+    "preview": "3dd8bbb3734f898be9e31e3aee9dbd601627a479",
+    "run": 51928842105,
+    "frames": 46,
+    "checks": 1115,
+    "routes": 14,
+    "targeted_scripts": {
+      "binding": 1714,
+      "challenges": 417,
+      "tower_ui_save": 55,
+      "weekly_main_save": 74,
+      "weekly_ui": 69
+    },
+    "exact_same_input_rows": 33,
+    "trace_sha256": "b9d09da7af3fe17c211fadd79e05cc08d08aa173a37d787b2c90e1a1134be1b8",
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ],
+    "status": "VISUAL_AND_TARGETED_PREVIEW_GO"
+  },
+  "campaign_frozen": "11656ec1e2806606e72abbb9dacd61bdce8b60ce",
+  "verification": {
+    "expected_native_qa": "all30 Tower,78 campaign,3 weekly x setup/fight x two sizes; exactly 33 same-input side engine trace rows and 5 focused suites",
+    "expected_framebuffer": "real14 routes,46 native originals 320VI/412EN; exact source, genuine hold/dusk/sweep, no forged outcomes",
+    "status": "PENDING_HOSTED_RUN"
+  },
+  "final_gate": {
+    "preview_temp_label_removed": true,
+    "post_label_native_frames_expected": 60,
+    "c6_board_native_frames_expected": 28,
+    "pck_target": 24000000,
+    "projected_pre_code_index_bytes": 23764556,
+    "actual_tower_native_import_bytes": 183250,
+    "c6_import_savings": 299782,
+    "strict_rgb_metrics": "NOT_PASS_CONSERVATIVE_SSIM",
+    "status": "PENDING_ACTUAL_FINAL_GATE"
+  }
+}
