@@ -18,29 +18,29 @@
   "stages": [
     {
       "id": 31,
-      "map": "res://assets/bg/san-phoi.webp",
-      "board": "res://assets/bg/san-phoi.webp",
+      "map": "res://assets/bg/map-kho-thoc.webp",
+      "board": "res://assets/bg/ground-kho-thoc.webp",
       "temporary": true,
       "cues": []
     },
     {
       "id": 33,
-      "map": "res://assets/bg/san-phoi.webp",
-      "board": "res://assets/bg/san-phoi.webp",
+      "map": "res://assets/bg/map-kho-thoc.webp",
+      "board": "res://assets/bg/ground-kho-thoc.webp",
       "temporary": true,
       "cues": []
     },
     {
       "id": 38,
-      "map": "res://assets/bg/san-phoi.webp",
-      "board": "res://assets/bg/san-phoi.webp",
+      "map": "res://assets/bg/map-kho-thoc.webp",
+      "board": "res://assets/bg/ground-kho-thoc.webp",
       "temporary": true,
       "cues": []
     },
     {
       "id": 40,
-      "map": "res://assets/bg/san-phoi.webp",
-      "board": "res://assets/bg/san-phoi.webp",
+      "map": "res://assets/bg/map-kho-thoc.webp",
+      "board": "res://assets/bg/ground-kho-thoc.webp",
       "temporary": true,
       "cues": [
         "summon"
