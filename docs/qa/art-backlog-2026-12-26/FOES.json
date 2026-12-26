@@ -17,7 +17,7 @@
       "vi_name": "Dơi kho",
       "baseline_runtime_art": "crow",
       "source_reason": "Tạm dùng atlas quạ; chưa có tranh dơi",
-      "source_status": "REUSE_VERIFY",
+      "source_status": "NO_ELIGIBLE_NATIVE_ATLAS_FOUND_BOUNDED_RECOVERY_AUDIT_NEW_AUTHORED",
       "source_refs": [
         "art/source/battle-foes-v1/README.md",
         "art/source/battle-foes-v1/rat.webp",
@@ -38,8 +38,38 @@
         "actual time-step loop checked; no claim of additional attack motion",
         "unchanged same-input battle, full native gate + exact web build"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "ACTUAL_NATIVE_PREVIEW_GO_PENDING_FINAL_RELEASE",
+      "result": {
+        "raw_blob": "50590ead5c783b2d2b2bc9e4a70644af74e67859",
+        "raw_sha256": "2f42da24055fa64ef32604f613bd568a9a96225e5682818ec1aab5faf26eae8a",
+        "derived_sha256": "df132177d93ebbcd7c898e0a5dc9762318aa22f7b3ec52d715421170823b589f",
+        "native_preflight": {
+          "head": "b991e4d0b179d4dd3197176f731d41bbcbede0a8",
+          "run": 51934948609,
+          "artifact": 17907440339,
+          "test_idle": "161/161 genuine 4 directions ×2 frames + 480/420ms loop with existing stagger; preview capture only down in actual bouts",
+          "art_sampling": "36/36",
+          "focused": "Granary233, Corn172, Well285 PASS",
+          "same_input": {
+            "stages": 16,
+            "trace_sha256": "e2f82ce27342f472868b850d34432529521bc6f52029249b2a0d04a552f21318",
+            "equal": true
+          },
+          "framebuffer": {
+            "screens": 34,
+            "checks": 683,
+            "routes": 8,
+            "sha_sum_manifest": "2a28f403a7df890ca1ee01dce0e71379cc37818cff0917b8f0b14f35863f6d61",
+            "report": "aac4fcd3f08a016fb846ace7fb793768a752955082db11a3b1afac11398f0123"
+          },
+          "review": {
+            "design": "GO",
+            "advisor": "GO",
+            "qa": "GO",
+            "scope": "Regular Dơi kho only. Lead Bat still former crow placeholder. No 8dir, dedicated attack or Run/Bite claim."
+          }
+        }
+      }
     },
     {
       "id": "vua-chuot",
@@ -941,5 +971,12 @@
       "status": "PLANNED",
       "result": null
     }
-  ]
+  ],
+  "candidate_runtime_foe_art_keys": 9,
+  "candidate_explicit_provisional_ids": 30,
+  "candidate_pending_release": {
+    "version": "26.12.2026-patch012",
+    "base": "68aaf399d8b9c3980294297a5da2ac322d965d97",
+    "scope": "One regular Doi kho 4-facing Idle sprite, no dedicated action motion. Original baseline inventory remains historical."
+  }
 }

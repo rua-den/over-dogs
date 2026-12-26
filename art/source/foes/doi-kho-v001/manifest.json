@@ -1,5 +1,5 @@
 {
-  "status": "NATIVE_TEST_FIXTURE_CLOCK_CORRECTED_PENDING",
+  "status": "PREVIEW_NATIVE_AND_INDEPENDENT_ART_GO_FINAL_EXACT_PENDING",
   "raw": {
     "sha": "50590ead5c783b2d2b2bc9e4a70644af74e67859",
     "sha256": "2f42da24055fa64ef32604f613bd568a9a96225e5682818ec1aab5faf26eae8a",
@@ -57,14 +57,40 @@
     "scope": "Only art and truthful note; existing tag and all game values exact, 41 other foe refs unchanged"
   },
   "expected_native": "actual UnitToken four-facing timed 480/420 loop + 16 same-input stage starts, actual native visible named Map/Board and mixed M40 real summon/swoop at both 320VI/412EN",
-  "technical_qualification": "PENDING",
-  "visual_qualification": "PENDING_ACTUAL_RUNTIME",
-  "package": "PENDING",
+  "technical_qualification": "Preview GO; final exact native 117, trace parity and broad coverage pending",
+  "visual_qualification": "Independent preview GO; genuine final exact framebuffer pending",
+  "package": "Final genuine Site cap <=24,000,000 target pending. No other compression/transport changes.",
   "first_native_failure": {
     "candidate": "a3b7480405d32aedf3f6c94121584b5461993f83",
     "run": 51934275799,
     "artifact_zip_sha256": "302e8808a8d48ed43a2ae31e70066458948afb9f150fa8e050862deb062ef6fa",
     "result": "141/153,12 failures; actual initial token _clock = source.id*137, test wrongly assumed zero; no trace/screenshot stage invoked",
     "corrected_test_git": "8c5ab7d3de40d7c1ad357ff30dd1ff6af871c9ea"
+  },
+  "preview_qualification": {
+    "head": "b991e4d0b179d4dd3197176f731d41bbcbede0a8",
+    "run": 51934948609,
+    "artifact": 17907440339,
+    "test_idle": "161/161 genuine 4 directions ×2 frames + 480/420ms loop with existing stagger; preview capture only down in actual bouts",
+    "art_sampling": "36/36",
+    "focused": "Granary233, Corn172, Well285 PASS",
+    "same_input": {
+      "stages": 16,
+      "trace_sha256": "e2f82ce27342f472868b850d34432529521bc6f52029249b2a0d04a552f21318",
+      "equal": true
+    },
+    "framebuffer": {
+      "screens": 34,
+      "checks": 683,
+      "routes": 8,
+      "sha_sum_manifest": "2a28f403a7df890ca1ee01dce0e71379cc37818cff0917b8f0b14f35863f6d61",
+      "report": "aac4fcd3f08a016fb846ace7fb793768a752955082db11a3b1afac11398f0123"
+    },
+    "review": {
+      "design": "GO",
+      "advisor": "GO",
+      "qa": "GO",
+      "scope": "Regular Dơi kho only. Lead Bat still former crow placeholder. No 8dir, dedicated attack or Run/Bite claim."
+    }
   }
 }

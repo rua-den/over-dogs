@@ -806,7 +806,7 @@
         "unchanged combat, payout and challenge identity",
         "no campaign ref changes"
       ],
-      "status": "ALL_NATIVE_PREVIEW_ROLES_GO_FINAL_SEAL_PENDING",
+      "status": "MERGED_NATIVE_AND_PACKAGE_QUALIFIED",
       "result": {
         "raw_archive": "99818ef78e236572cff720b79eedd7bc211d3a7f",
         "raw_sha256": "a3b7cdade4a6879045024db9fde8db11408d780a2214b6adf3ad24f706288e00",
@@ -816,8 +816,18 @@
         "frames": 46,
         "checks": 1115,
         "targeted": "1714 actual Board mode bindings / five focused scripts /33 exact traces",
-        "final_gate": "PENDING",
-        "projected_budget": 23764556
+        "final_gate": "PASS116/116 first-run; 33 side traces and130 C6 traces/19061 ticks; broad1405; 88 real X11 PNG/2055/22 routes",
+        "projected_budget": 23764556,
+        "candidate": "2fc3504ba9d45fb529f9974f886ab50d37d1364b",
+        "main": "68aaf399d8b9c3980294297a5da2ac322d965d97",
+        "qualification_comment": 8090759231,
+        "actual_pck": {
+          "bytes": 23764852,
+          "original_approved_sha256": "ebb780655c9462951354c390a8d7d497987e40063eb353aff2767a0963f292d9",
+          "restored_export_sha256": "cb9216cd864af7bc49fe03b838735c9db4ca54a61db6b19ba134e45446385fb8",
+          "restored_independent_qa_sha256": "81863ce82b959310b2bacd690d36c2cd2ee00649565ba76c16c6557363d508a1",
+          "note": "Workspace overlay reset. Fresh official export exact source independently verified; in-memory only generated root node_id plus derived directory MD5 returned entire prior approval hash. Actual restored authentic pack unchanged."
+        }
       }
     }
   ],
@@ -873,22 +883,34 @@
       "qualification_comment": 8090224755,
       "pck_bytes": 23881088,
       "pck_sha256": "8528cb7d14c3dd637805a1763840dfbc0c5d718065e7ee13816cbfaf759fa86c"
+    },
+    {
+      "version": "26.12.2026-patch011",
+      "main": "68aaf399d8b9c3980294297a5da2ac322d965d97",
+      "qualified_candidate": "2fc3504ba9d45fb529f9974f886ab50d37d1364b",
+      "status": "MERGED_PACKAGE_QUALIFIED",
+      "mode": "Tower all30 floors; Weekly unchanged",
+      "qualification_comment": 8090759231,
+      "package": {
+        "bytes": 23764852,
+        "original_approved_sha256": "ebb780655c9462951354c390a8d7d497987e40063eb353aff2767a0963f292d9",
+        "restored_export_sha256": "cb9216cd864af7bc49fe03b838735c9db4ca54a61db6b19ba134e45446385fb8",
+        "restored_independent_qa_sha256": "81863ce82b959310b2bacd690d36c2cd2ee00649565ba76c16c6557363d508a1",
+        "note": "Workspace overlay reset. Fresh official export exact source independently verified; in-memory only generated root node_id plus derived directory MD5 returned entire prior approval hash. Actual restored authentic pack unchanged."
+      }
     }
   ],
   "current_main": {
-    "version": "26.12.2026-patch010",
-    "main": "6e50d98b88d9c37004441dbdb374d1f46cafb78e",
-    "live_game_main": "d45a5afb9338ef05ec453440c823d54f2cbaf4e4",
+    "version": "26.12.2026-patch011",
+    "main": "68aaf399d8b9c3980294297a5da2ac322d965d97",
     "chapters_temporary": 0,
     "stages_temporary": 0,
-    "publish": "Root verified live; docs-only PR51 game bytes exact"
+    "tower": "MERGED_GO",
+    "weekly": "PRESERVED_FALLBACK"
   },
   "pending_batch": {
-    "version": "26.12.2026-patch011",
-    "scope": "Tower mode Board only plus C6 Board max quality1.0 cap support; existing 78 campaign paths and weekly unchanged, optional separately admitted bat pilot before exact final freeze",
-    "tower_preview": "3dd8bbb3734f898be9e31e3aee9dbd601627a479",
-    "status": "FINAL_TOWER_CANDIDATE_PENDING",
-    "expected_capture_pngs": 88,
-    "pck_target": 24000000
+    "version": "26.12.2026-patch012",
+    "scope": "One regular bat Idle pilot; no ground changes",
+    "status": "FINAL_CANDIDATE_PENDING"
   }
 }

@@ -75,7 +75,7 @@ func fixture(n:int)->Dictionary:
 		ck(p.claim_stage(i).ok,"synthetic valid prior claim "+str(i))
 		for e:Dictionary in p.unseen_epilogues():p.see("epilogue:"+e.id)
 	for id:String in p.unseen_stories():p.see("story:"+id)
-	p.state.name="Bat art QA";p.state.sound=false;p.state.imported=true;p.refresh_day()
+	p.state.name=GameData.dog(p.starter_id()).name;p.state.sound=false;p.state.imported=true;p.refresh_day()
 	state.speed=1
 	return state
 
