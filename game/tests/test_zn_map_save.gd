@@ -120,6 +120,9 @@ func win_stage(n: int) -> bool:
 	if battle == null:
 		return false
 	battle.finish_loading()
+	if n in [67,68,69]:
+		var qualified := "res://assets/bg/ground-lien-vung.webp" if n == 67 else "res://assets/bg/ground-lien-vung-ven-bien.webp"
+		ck(battle.board.background != null and battle.board.background.resource_path == qualified, "actual qualified C9 default/override Board %d" % n)
 	battle.set_process(false)
 	var cells := winning_formation(battle)
 	ck(not cells.is_empty(), "deterministic QA formation wins %d" % n)
@@ -178,7 +181,8 @@ func check_unlocked_regions() -> void:
 			var expected:= "Chương 9 · Đã qua 0/%d màn" % nodes.size() if code == "vi" else "Chapter 9 · 0/%d cleared" % nodes.size()
 			ck(regional != null and not regional.disabled and regional.text == ("Liên vùng Việt Nam" if code == "vi" else "Vietnam regions")
 				and regional.size.y >= 44 and map.selected == 67 and expected in map.route_status.text
-				and (("Nền tạm" if code == "vi" else "Temporary art") in map.route_status.text), "%s %s chapter9 count and temp art truthful" % [code, dims])
+				and not (("Nền tạm" if code == "vi" else "Temporary art") in map.route_status.text)
+				and map._field.texture.resource_path == "res://assets/bg/map-lien-vung.webp", "%s %s chapter9 count and qualified map art truthful" % [code, dims])
 			ck(map.stage_buttons.size() == nodes.size() and map.stage_buttons[67].size.is_equal_approx(Vector2(58, 58)) and map.fight_button.size.y >= 44,
 				"%s %s complete actual buttons, ordinary 67 marker and touch heights" % [code, dims])
 			var map_rect: Rect2 = map.get_global_rect().grow(1.0)

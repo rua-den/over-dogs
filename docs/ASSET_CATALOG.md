@@ -94,3 +94,7 @@ C12 patch007 đã hợp nhất và live; C4/C5/C6 là bản đề cử patch008.
 ## C8 Đô thị · in-review art candidate
 
 [Source and manifest](../art/source/maps/do-thi-ground-2026-12-26/ART-BRIEF.md): M64–66 Board and Map distinct urban shutter/awning, independently approved [22 real native frames](https://github.com/rua-den/over-dogs/actions/runs/51919714571), final isolated flag/CTA reflow and exact late-batch gate pending. C7 isolated final actual [26 frames](https://github.com/rua-den/over-dogs/actions/runs/51918890978) and [strict EN320 first/replay CTA](https://github.com/rua-den/over-dogs/actions/runs/51918890987) passed without UI code change. Not yet shipping combined late batch.
+
+## C9 Liên vùng · in-review candidate
+
+[Chapter base](../art/source/maps/lien-vung-ground-2026-12-26/ART-BRIEF.md): approved mountain Map M67–69 + default Board M67. [Distinct coastal override](../art/source/maps/lien-vung-ven-bien-ground-2026-12-26/ART-BRIEF.md): separately generated shared Board M68 lagoon/M69 lighthouse, both native crops independently GO with actual [30-frame proof](https://github.com/rua-den/over-dogs/actions/runs/51921493836), mapping existing override IDs preserved. C9 flag false candidate only; final reflow/native exact gate pending. C7+C8 final targeted QA already GO; full late-batch gate remains pending.

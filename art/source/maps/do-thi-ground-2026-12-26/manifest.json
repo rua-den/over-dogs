@@ -1,5 +1,5 @@
 {
-  "status": "PIXEL_QA_GO_FINAL_FLAG_PENDING",
+  "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
   "generated_via": "one genuine native ImageGen call exact prompt.txt after C7 final true EN320 CTA and dual-role GO",
   "raw": {
     "path": "imagegen-master.png",
@@ -58,12 +58,20 @@
   "prior_art": "san-phoi",
   "art_temporary": false,
   "native_qualification": {
-    "status": "PREVIEW_GO_PENDING_FINAL",
+    "status": "FINAL_ISOLATED_GO",
     "preview": "98d3e3491b9ca506164399899afb6a91adea4f72",
-    "run": 51919714571,
+    "final": "421aba569b15743ddb09df4c8a4478f3f9afe6bf",
+    "final_run": 51920247648,
+    "frame_count": 22,
     "checks": 671,
-    "frames": 22,
     "route_witnesses": 6,
+    "target_native": {
+      "combined_cases": 78,
+      "ticks": 10753,
+      "checks": 617,
+      "route_test_zu_checks": 168,
+      "broad": 1405
+    },
     "reviewers": [
       "Design",
       "independent QA",

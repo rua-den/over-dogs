@@ -366,7 +366,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PIXEL_QA_GO_FINAL_FLAG_PENDING",
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
       "result": {
         "raw_archive": "c00b36cfd8a59fcb307c2ee58d2554b33a06c349",
         "raw_sha256": "fc34d15607e14612e968b909440c6a2e01c2e507e9e46d2e49a3d293f14dd2f8",
@@ -377,7 +377,10 @@
         "actual_frame_run": 51919714571,
         "frames": 22,
         "checks": 671,
-        "visual": "Design+QA+Advisor preview Board/Map GO; final isolated flag/reflow and targeted native pending"
+        "visual": "Design+QA+Advisor preview Board/Map GO; final isolated flag/reflow and targeted native pending",
+        "final_candidate": "421aba569b15743ddb09df4c8a4478f3f9afe6bf",
+        "final_run": 51920247648,
+        "targeted_native": "C7+C8 78 exact traces10753 ticks, zu168/168, broad1405"
       }
     },
     {
@@ -407,7 +410,7 @@
       ],
       "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Cool weathered mountain/coastal relay stone, misty ridge silhouette beyond top edge, sparse subdued lichen. Continuous calm surface; no road lines. Stage-specific 68/69 remain separately verified.",
       "intended_runtime": "game/assets/bg/ground-lien-vung.webp",
-      "source_archive": "art/source/maps/ground-lien-vung-v001",
+      "source_archive": "art/source/maps/lien-vung-ground-2026-12-26",
       "mapping": "campaign.json chapter 9 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
       "acceptance": [
         "native real map and board crops approved",
@@ -416,8 +419,19 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "BASE_AND_OVERRIDES_PIXEL_QA_GO_FINAL_FLAG_PENDING",
+      "result": {
+        "raw_archive": "e1ac3924e2f075ca99853e36817b600ee33c6364",
+        "raw_sha256": "d7757a960be44d57b0bf6023c6a244f980d92a818ee1a0db400708854bb09bb3",
+        "board_webp_sha256": "107b7662a88d610614132fba90c8392f95e30c3a8004f970c7ef13d6829ea554",
+        "map_webp_sha256": "b2cb19f5e339d01d5abd93f8e34724e01fcc006708ec61bbdd916fcb07e23050",
+        "map_runtime": "game/assets/bg/map-lien-vung.webp",
+        "actual_native_preview": "434844b426d8818b5ee3ac5ab750ceb3522339dc",
+        "actual_frame_run": 51920681356,
+        "base_roles": "C9 map M67–69 and M67 default only GO",
+        "coastal_preview": "c9160594d332b327d7c49eda54616d2bc525cb35",
+        "status": "Final reflow/native pending"
+      }
     },
     {
       "id": "od-bg-mang-tiep-suc",
@@ -523,7 +537,7 @@
       ],
       "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Coastal lagoon or lighthouse apron, pale slate-grey brackish stone, aged stone/salt side edges, weathered pier/ledge outside top. Same coastal plate only if both M68 Đầm phá and M69 Hải đăng actually fit; otherwise split. No beam or water across cells.",
       "intended_runtime": "game/assets/bg/ground-lien-vung-ven-bien.webp",
-      "source_archive": "art/source/maps/ground-lien-vung-ven-bien-v001",
+      "source_archive": "art/source/maps/lien-vung-ven-bien-ground-2026-12-26",
       "mapping": "Board.STAGE_BACKGROUND only",
       "acceptance": [
         "native real map and board crops approved",
@@ -532,8 +546,17 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "BOTH_OVERRIDE_BOARD_PIXEL_QA_GO_FINAL_GATE_PENDING",
+      "result": {
+        "raw_archive": "5e0a39600db8db63003254ecfb7f44049e44ef20",
+        "raw_sha256": "3a694ff0e91fe776064c0d9296b53e5cf34bd9c025ad5d38c3f64349648b230e",
+        "board_webp_sha256": "9d4abd84c13de0defbc0fb188a2d6d6b03a33b8d6498e10ac59b4cac0f8671cd",
+        "actual_native_preview": "c9160594d332b327d7c49eda54616d2bc525cb35",
+        "actual_frame_run": 51921493836,
+        "frames": 30,
+        "checks": 721,
+        "visual": "actual M68 and M69 both independent Board GO; final reflow and combined native gate pending"
+      }
     },
     {
       "id": "od-bg-tiep-suc-tram-bang",
@@ -721,14 +744,13 @@
     "scope": "C7–11 and exact applicable stage overrides after each individually passes independent review",
     "qualified_preview_chapters": [
       7,
-      8
+      8,
+      9
     ],
-    "seal_status": "C7_FINAL_ISOLATED_QA_GO_C8_PREVIEW_GO_FINAL_FLAG_NATIVE_PENDING",
+    "seal_status": "C7_C8_FINAL_ISOLATED_QA_GO_C9_BASE_AND_BOTH_COASTAL_PREVIEW_GO_FINAL_PENDING",
     "base": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
     "temporary_chapters_after_all_qualified": 0,
     "remaining_stage_overrides": [
-      68,
-      69,
       71,
       72,
       74
