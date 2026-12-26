@@ -18,22 +18,22 @@
   "stages": [
     {
       "id": 64,
-      "map": "res://assets/bg/san-phoi.webp",
-      "board": "res://assets/bg/san-phoi.webp",
+      "map": "res://assets/bg/map-do-thi.webp",
+      "board": "res://assets/bg/ground-do-thi.webp",
       "temporary": true,
       "cues": []
     },
     {
       "id": 65,
-      "map": "res://assets/bg/san-phoi.webp",
-      "board": "res://assets/bg/san-phoi.webp",
+      "map": "res://assets/bg/map-do-thi.webp",
+      "board": "res://assets/bg/ground-do-thi.webp",
       "temporary": true,
       "cues": []
     },
     {
       "id": 66,
-      "map": "res://assets/bg/san-phoi.webp",
-      "board": "res://assets/bg/san-phoi.webp",
+      "map": "res://assets/bg/map-do-thi.webp",
+      "board": "res://assets/bg/ground-do-thi.webp",
       "temporary": true,
       "cues": [
         "cable_warn",
