@@ -1,0 +1,13 @@
+# Anchored E-run V004: first 100 ms only
+
+**Decision: keep for comparison; HOLD for game.** This is an east-facing source experiment, not another integrated direction. Production remains the original four-direction set. No combat, save, runtime resource or web change.
+
+**How to compare:** [400 ms loop](final/out/ab-1x-duration.gif), [four times slower](final/out/ab-4x-duration.gif), and [four poses side by side](attempt-01/final-board.png). The comparator is an authored-source preview, not captured gameplay. GIF centiseconds quantize the first interval to 30 + 40 + 30 ms; Godot and the manifest use 33 + 34 + 33 ms.
+
+**Art verdict.** The four original frames remain the original RGBA bytes. Two new drawings keep the nose, ears and brindle coat intact. Rear-foot release to a brief airborne phase (bottom 233 vs. standing baseline 238) and front-foot contact now reads in the intended order. First pass had a sharp line protruding from the near forepaw and a pink fringe. The localized second pass removes the spur and most high-chroma edge pixels (145/137 → 6/2 for the two inbetweens; anchors 0–1 by the same screen). No visible doubled limb or fringe at 32 and 48 px in the review.
+
+**Why not ship it:** a lot of the original shoulder/torso transition is compressed into 33→67 ms. At nearest 32 px, α≥96, 21→55→11 silhouette pixels change across the first three segments; at 48 px the distribution is 39→130→29 (unchanged canonical step = 134). This diagnostic is not a universal smoothness score; independent visual review also identified the central snap. Last 300 ms intentionally unchanged. No second batch of dogs or diagonal motion was inferred from this result.
+
+**Native test.** Godot 4.8 official 6b1d9928d ran actual AnimatedSprite2D headlessly on the six-frame final atlas. All frames distinct, the four canon hashes exact, the anchor schedule is 0/100/200/300 ms; loop wraps at 400 and 800 ms, failures 0. A corrupt-hash negative control fails. [Final native log](technical-smoke/v004-final-headless.log) and [first-pass native log](technical-smoke/v004-headless.log). Atlas final SHA-256 `44aa582c0de675c52e89cde84a8b7b36117d01d6ddff851a2e5c7471719dee87`. Framebuffer, mobile hardware, full-game integration and human play-test: NOT_RUN.
+
+**Provenance.** Raw ImageGen output, endpoint guide, intermediate poses/atlas, polished poses/atlas, process and exact prompt are retained. The generation used the historical Sprite Forge image-edit workflow; this is not the current v1 i2v/video2dsprite model. No ComfyUI inference or alternate paid silently substituted provider. Role separation: Art drew and defringed, Builder preserved timing and pixels, QA verified engine playback, independent Art reviewer inspected at 32/48 px.
