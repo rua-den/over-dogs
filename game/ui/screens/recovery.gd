@@ -27,6 +27,8 @@ func build() -> void:
 		body.add_child(wrapped(OdLocale.text("Chưa có lựa chọn chuẩn bị này."), 14, UiTheme.MUTED, false, true))
 	return_button = primary(OdLocale.text("Về màn %d", n), func() -> void: app.return_recovery(self))
 	return_button.name = "RecoveryReturn"
+	return_button.accessibility_name = return_button.text
+	return_button.tooltip_text = return_button.text
 	UiTheme.decorate(return_button, "sword", 20)
 	return_button.disabled = app.unsaved != ""
 
