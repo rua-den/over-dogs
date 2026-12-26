@@ -1,0 +1,4 @@
+PASS all 1032 tracked candidate source hashes reverified post-export
+PASS 765/765 MD5 entries in both PCKs; 748 unchanged payloads, 15 approved ctex, version-only project, one proven generated scene ID
+PASS Node WebAssembly.validate 32012415
+PASS verify-only package fe012e94ae6251d4c25490341a3f36c9b305a197: 23,881,088 PCK bytes, 10 files; no bytes rewritten
