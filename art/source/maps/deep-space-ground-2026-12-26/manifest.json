@@ -1,0 +1,48 @@
+{
+  "status": "DERIVED_AWAITING_NATIVE_REVIEW",
+  "generated_via": "Native ImageGen, one request after actual quota reset",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGB",
+    "bytes": 1610862,
+    "sha256": "0e15649165dd9e1d42801f4e06bc4a89296f353e1f9a7d47b485cf359eae1a88",
+    "git_blob": "b826a8a325805fda17ef458fe893c731a6d35a9d"
+  },
+  "derived": {
+    "path": "ground-khong-gian-sau.webp",
+    "runtime": "game/assets/bg/ground-khong-gian-sau.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "mode": "RGB",
+    "bytes": 307140,
+    "sha256": "7e1908f2c168c8dc4c3b2a2411eb41b33f8718c27f84e9c4afcb7081ddd430f7",
+    "git_blob": "4492962688582b8bcdff159146ae72b7813fef2a",
+    "operation": "uniform full-square resize 1254→640 with Pillow LANCZOS, RGB lossless WebP, method=6, no crop or edits"
+  },
+  "prompt": "imagegen-call-prompt.txt",
+  "references": [
+    "san-lo-gom.png",
+    "ground-ben-nuoc.png",
+    "ground-ngo-tre.png"
+  ],
+  "prior_bucket": "san-lo-gom.webp",
+  "runtime_preview": {
+    "chapter": 12,
+    "stages": [
+      76,
+      77,
+      78
+    ],
+    "art_temporary_retained": true,
+    "base": "44d7a4d59e2302a679be123d143065131f5343c2"
+  },
+  "baseline_frame_run": 51910350009,
+  "baseline_frame_sha": "791823e3ff28be445955c6be3e55efa4f3ee1141",
+  "native_qualification": "PENDING"
+}
