@@ -18,7 +18,7 @@
   "stages": [
     {
       "id": 76,
-      "map": "res://assets/bg/ground-khong-gian-sau.webp",
+      "map": "res://assets/bg/map-khong-gian-sau.webp",
       "board": "res://assets/bg/ground-khong-gian-sau.webp",
       "temporary": true,
       "cues": [
@@ -27,7 +27,7 @@
     },
     {
       "id": 77,
-      "map": "res://assets/bg/ground-khong-gian-sau.webp",
+      "map": "res://assets/bg/map-khong-gian-sau.webp",
       "board": "res://assets/bg/ground-khong-gian-sau.webp",
       "temporary": true,
       "cues": [
@@ -36,7 +36,7 @@
     },
     {
       "id": 78,
-      "map": "res://assets/bg/ground-khong-gian-sau.webp",
+      "map": "res://assets/bg/map-khong-gian-sau.webp",
       "board": "res://assets/bg/ground-khong-gian-sau.webp",
       "temporary": true,
       "cues": [

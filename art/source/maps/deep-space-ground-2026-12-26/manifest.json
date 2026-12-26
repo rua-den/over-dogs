@@ -44,5 +44,36 @@
   },
   "baseline_frame_run": 51910350009,
   "baseline_frame_sha": "791823e3ff28be445955c6be3e55efa4f3ee1141",
-  "native_qualification": "PENDING"
+  "native_qualification": "PENDING",
+  "preview_v1": {
+    "source_commit": "85dac43b4dd53be8faa39b2293cde705777b8be5",
+    "actual_frame_run": 51910842467,
+    "actual_frame_assertions": 767,
+    "actual_frame_count": 28,
+    "battle": "PASS",
+    "map": "HOLD: existing crop excluded all authored top skyline/planet/mushrooms, actual map showed only flat purple floor and existing runtime speckle."
+  },
+  "map_derivative": {
+    "path": "map-khong-gian-sau.webp",
+    "runtime": "game/assets/bg/map-khong-gian-sau.webp",
+    "crop_box": [
+      994,
+      0,
+      1254,
+      260
+    ],
+    "source_size": [
+      260,
+      260
+    ],
+    "output_size": [
+      640,
+      640
+    ],
+    "bytes": 242668,
+    "sha256": "76305c4d8ee60ba6cb04a313b075e5ea2e53761dc58979b02afa795d0385f57b",
+    "git_blob": "75b54a0f762c3eec3789f22f8a0401f99f9bce3f",
+    "operation": "crop actual authored raw right-side plant and pod, uniform Lanczos lossless RGB WebP, method=6. No new generation or stretching. Normal Map parallax/tint unchanged.",
+    "status": "PENDING_ACTUAL_NATIVE_MAP_REVIEW"
+  }
 }
