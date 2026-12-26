@@ -2,7 +2,7 @@ name: Kho thoc native ground framebuffer
 on:
   workflow_dispatch:
   push:
-    branches: ['work/kho-thoc-ground-imagegen']
+    branches: ['work/kho-thoc-ground-imagegen', 'work/site-pck-size-guard']
 permissions:
   contents: read
 jobs:

@@ -28,3 +28,20 @@ Kiểm tra luồng JavaScript trên HTML đã đóng gói bằng Node 18+:
 Milo chạy từ trái sang phải dựa trên callback tải thật của Godot; nếu chưa biết tổng dữ liệu, Milo chạy tại chỗ và thanh tiến độ không có phần trăm. Atlas được sao chép nguyên byte (hàng 2, khung 0–3, 100ms/khung), dùng URL theo băm nội dung. Giảm chuyển động trong hệ điều hành sẽ tắt animation. Bản xuất mới dùng cùng icon dự án cho favicon/Apple touch; chế độ cập nhật splash không đổi các icon đó.
 
 Bảng màu khởi động OC006 dùng nền lạnh #13272D, panel #1B353B, ngọc #6DE2CE và chữ sứ sáng như UI native. Lớp CSS cuối áp dụng cả gói mới và gói cũ khi chạy bootstrap-only, không nâng phiên bản trò chơi hay thay nội dung tiến độ/thông báo.
+
+### Cổng kiểm dung lượng cho Site playtest
+
+Bản đăng lên Site dùng đúng export Godot mới, với tham số opt-in:
+`python3 game/tools/web/package_web.py build/web --site-release`.
+Giới hạn mỗi tệp tải lên là 25 MiB (26.214.400 byte); riêng `index.pck` phải
+không vượt 24.000.000 byte để còn khoảng trống cho bản sau. Đo tệp PCK thực
+trên đĩa, không dựa kích thước ảnh nguồn. Mọi tệp sau đóng gói (kể cả engine
+gzip, HTML, JS và atlas) phải đạt giới hạn. Lỗi kích thước được phát hiện
+trước khi sửa shell, và toàn bộ tệp được kiểm lại sau khi đóng gói. Không chia
+PCK, không thay logic loader hay game. Với host khác không có giới hạn này,
+lệnh mặc định không thay đổi. Không upload nếu cổng kiểm báo lỗi.
+
+Sau export, giữ SHA-256 của PCK thô và đã đóng gói bằng nhau; kiểm phiên bản
+trong PCK/metadata HTML, gzip giải nén engine đúng WebAssembly từ template
+chính thức, và các checksum resource PCK. Cổng dung lượng chỉ là một kiểm tra
+phát hành, không thay kiểm tra Godot native hoặc hình ảnh.

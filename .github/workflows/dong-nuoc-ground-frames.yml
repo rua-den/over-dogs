@@ -2,7 +2,7 @@ name: Dong nuoc native ground framebuffer
 on:
   workflow_dispatch:
   push:
-    branches: ['work/dong-nuoc-ground-imagegen']
+    branches: ['work/dong-nuoc-ground-imagegen', 'work/site-pck-size-guard']
 permissions:
   contents: read
 jobs:
