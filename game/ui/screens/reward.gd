@@ -3,6 +3,7 @@ extends "res://ui/screens/screen.gd"
 
 const YardDisplay := preload("res://ui/i18n/yard_display.gd")
 const BattleScreen := preload("res://ui/battle_screen.gd")
+const RecruitRelay := preload("res://ui/story/recruit_relay.gd")
 const STORIES := {
 	"muc": ["Một chú chó đen trắng đang lùa vịt lạc về bờ.", "Vịt đủ rồi, Mực ngó quanh: còn thiếu một đàn."],
 	"milo": ["Có tiếng ư ử dưới gầm xe. Một chú chân ngắn kẹt ở đó.", "Kéo ra được, Milo cắn nhẹ gót cảm ơn rồi đi theo luôn."],
@@ -129,7 +130,10 @@ func _show_story(dog: String) -> void:
 	field.add_child(view)
 	_run_in.call_deferred(field, view)
 	var box := card(body, UiTheme.GOLD)
-	for line: String in STORIES.get(dog, ["Một bạn mới tìm tới sân."]):
+	var lines := RecruitRelay.arrival_lines(player, dog)
+	if lines.is_empty():
+		lines.assign(STORIES.get(dog, ["Một bạn mới tìm tới sân."]))
+	for line: String in lines:
 		box.add_child(wrapped(OdLocale.text(line), 16, UiTheme.INK, false, true))
 	skip_button = button(OdLocale.text("Bỏ qua"), _skip, 96)
 	UiTheme.icon_only(skip_button, "skip", "Bỏ qua")
