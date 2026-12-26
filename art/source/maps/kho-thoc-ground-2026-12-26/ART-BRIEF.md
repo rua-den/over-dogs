@@ -1,5 +1,5 @@
 # Kho thóc ground – M31–40 (second asset)
-**Status:** PLANNED · separate source lease, no generated image yet. Baseline main 44d7a4d59e2302a679be123d143065131f5343c2, runtime patch006. This branch contains source only until current Deep Space PR40 sprite/QA accepted; reconcile latest main before any runtime mapping. One genuine native ImageGen request using exact prompt.txt and refs in this order; no duplicate call or alternative provider.
+**Status:** GENERATED_RAW · one genuine native ImageGen request succeeded; source-only archive, no runtime changes yet. Baseline main 44d7a4d59e2302a679be123d143065131f5343c2, runtime patch006. This branch contains source only until current Deep Space PR40 sprite/QA accepted; reconcile latest main before any runtime mapping. One genuine native ImageGen request using exact prompt.txt and refs in this order; no duplicate call or alternative provider.
 | Ref RGB PNG | Repo path and blob | PNG SHA256 |
 |---|---|---|
 | san-phoi | game/assets/bg/san-phoi.webp – 7d96b2dd31d01712097990bc9b9e8e38a1bdec30 | 6efe7553f557b1d26e2d34825b82082a06e68f4f5531db49db880b33699329a0 |
@@ -7,3 +7,6 @@
 | ground-ngo-tre | game/assets/bg/ground-ngo-tre.webp – a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5 | 400cc3826b19152f3acab83e88d761e0d0c562e8c345e0cd25ef8dacd2680495 |
 - Native C4 map + board currently `san-phoi.webp` temp, M31-40 all use same board default with no late override. Keep flag true for preview; effective native M31–40 mapping, map first/end VI320/EN412 and actual board first/end + representative barrier/summon/held cell states. Same combat/economy/save inputs and outputs.
 - Genuine dual-crop lesson from Deep Space: a visually good battle plate can become blank in Map parallax. Preserve raw PNG, true 640² ground and if needed a separately archived map-only crop from same master. No new layout, tint, overlays, or painted obstacles; actual frame review before clear. If initial capture rejected, retain original and exact corrective draft; no automatic regeneration. New version only after previous patch qualified. Physical Android, Windows/controller NOT_RUN.
+
+## Native call receipt
+Exactly one call after Deep Space dual-role pixel acceptance, prompt.txt trimmed trailing newline, no appended edits; refs in listed order, transparent_background=false. Result native PNG data URI without output_hint: [imagegen-master.png](imagegen-master.png), 1254×1254, 1,794,167 bytes; SHA256 `676dd6e96409d612c8fc6fc407e6225bd94b1c31ca8e007fd15052737c2def0f`, Git blob `50c48cebd30e7a7947667446da015d3cf3d6ee14`, raw archive `586e8bfd84a4626e532522d1c0aab83151992efa`. Await independent native board/map, actual stage overlays, exact source-derived hashes and final flag gate. No third call until qualified/declined decision.
