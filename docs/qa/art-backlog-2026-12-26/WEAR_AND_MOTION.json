@@ -1483,9 +1483,9 @@
         "target": "game/assets/gear/milo/red-collar.png"
       },
       "run": {
-        "status": "REUSE_VERIFY",
+        "status": "ACTUAL_NATIVE_SINGLE_SOURCE_FIT_PREVIEW_GO_PENDING_RELEASE",
         "target": "game/assets/gear/milo/run/red-collar.png",
-        "note": "old classic Milo fitting mismatches actual v002 body: no copy"
+        "note": "Classic body incompatible; exact v002 source-fit existing actual material and Idle Brush, one red collar only, no new body or motion."
       },
       "source_refs": [
         "game/assets/sprites/milo_idle.png",
@@ -1494,7 +1494,8 @@
         "game/ui/sprite_db.gd",
         "art/source/native-vang-run-gear-v001/README.md",
         "art/source/native-golden-run-gear-v001/README.md",
-        "trace matching authored gear layer bodies and hashes before new work"
+        "trace matching authored gear layer bodies and hashes before new work",
+        "art/source/equipment-v2/milo-v002-run-red-collar/README.md"
       ],
       "prompt_rule": "If genuine compatible art does not exist, fit only Vòng đỏ (collar) to exact unchanged Milo Corgi Cardigan canonical body frame in each actual direction/pose. Transparent wearable pixel-only layer, correct existing collar/torso/paw anchors and silhouette; no replaced body, duplicated anatomy, altered fur or overdraw of other layers. Proceed with source mask/pose authoring and before/after fit pilot. Do not claim generated replacement body is a garment layer.",
       "acceptance": [
@@ -1503,7 +1504,35 @@
         "all four slots composite without overlap, visible fit at native size",
         "gear/economy/save parity; no gameplay math changes"
       ],
-      "result": null
+      "result": {
+        "layer_sha256": "58f6d1622253aa80e2f620fa9d059a659e78faa93833b9f19c4d0b4ba475c680",
+        "body_sha256": "22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d",
+        "preview": {
+          "head": "68b4e261fb4b4bc2cd21245daddd74d98e0fe1fd",
+          "run": 51939087733,
+          "artifact": 17908304396,
+          "review": {
+            "Design": "GO",
+            "Advisor": "GO",
+            "QA": "GO"
+          },
+          "independent_preview_qa_sha256": "b8a75a73dd8b5b5908a34a7cad98bcf78b7c71db811d132e5ff2439e9568e4cf",
+          "technical": "Milo1017/1017 incl408 real clock, Vang2044, Golden1582, Recovered6249 (480 cells/2376 clocks), broad1416/1416 same paths,16 canonical event/result/reward/save exact SHA e2f82ce...",
+          "framebuffer": {
+            "checks": 323,
+            "routes": 2,
+            "original_pngs": 46,
+            "manifest_sha256": "c5f7feae8b3274239fb75d8b7e57c072b9a1a41994d03b2e258f2d0c6f90830f",
+            "report_sha256": "1ed02538c8fc2c9f2b515a1c09c2b1c07faee5b1686a701aab0ea7a3e01a2d4d",
+            "limits": "actual native two UI routes, staged native 16 body poses per width, all four cardinal directions. Not organic progress/physical device or 8dir, no new authored movement."
+          },
+          "actual_import": {
+            "bytes": 25830,
+            "sha256": "43b9eb8ba1e3195475b2a1c85eeca5ac78e96fd12683ce5fb99ab1d94baeb0e8",
+            "lossless": true
+          }
+        }
+      }
     },
     {
       "dog": "milo",
@@ -5950,5 +5979,13 @@
   "run_native_qualified_baseline": 20,
   "run_compat_candidate_additions": 30,
   "run_remaining_if_qualified": 94,
-  "run_native_qualified_main": "44d7a4d59e2302a679be123d143065131f5343c2"
+  "run_native_qualified_main": "44d7a4d59e2302a679be123d143065131f5343c2",
+  "candidate_RUN_layers_present": 51,
+  "candidate_RUN_layer_gaps": 93,
+  "candidate_pending_release": {
+    "base": "c96238ca49968fe0a48f0d8e93062add96589b7e",
+    "version": "26.12.2026-patch013",
+    "scope": "one Milo exact v002 Red Collar Run layer; old native50/144 and original baseline remain historical, candidate 51/144. No claim new action/motion.",
+    "status": "PREVIEW_GO_FINAL_EXACT_PENDING"
+  }
 }

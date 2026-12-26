@@ -57,7 +57,7 @@ func fixture(tag:String):
 	var state:=SaveStore.default_state();var p:=Player.new(state.player,func():return DAY)
 	for n:int in [1,2]:ck(p.claim_stage(n).ok,"canonical prefix unlock")
 	for id:String in p.unseen_stories():p.see("story:"+id)
-	p.state.name="Milo Run fit QA";p.state.imported=true;p.state.sound=false;p.refresh_day()
+	p.state.name=GameData.dog(p.starter_id()).name;p.state.imported=true;p.state.sound=false;p.refresh_day()
 	ck(p.state.dogs.has("milo"),"canonically owned Milo")
 	p.state.bag["red-collar:1"]=1
 	path="user://milo-run-collar-capture-%d-%s"%[OS.get_process_id(),tag]

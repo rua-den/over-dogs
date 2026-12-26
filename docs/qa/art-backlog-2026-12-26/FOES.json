@@ -38,7 +38,7 @@
         "actual time-step loop checked; no claim of additional attack motion",
         "unchanged same-input battle, full native gate + exact web build"
       ],
-      "status": "ACTUAL_NATIVE_PREVIEW_GO_PENDING_FINAL_RELEASE",
+      "status": "MERGED_LIVE_VERIFIED",
       "result": {
         "raw_blob": "50590ead5c783b2d2b2bc9e4a70644af74e67859",
         "raw_sha256": "2f42da24055fa64ef32604f613bd568a9a96225e5682818ec1aab5faf26eae8a",
@@ -68,6 +68,14 @@
             "qa": "GO",
             "scope": "Regular Dơi kho only. Lead Bat still former crow placeholder. No 8dir, dedicated attack or Run/Bite claim."
           }
+        },
+        "live": {
+          "version": "26.12.2026-patch012",
+          "main": "c96238ca49968fe0a48f0d8e93062add96589b7e",
+          "qualified_candidate": "7d87246b2064a255f2c15d4efc4187d05822a5b9",
+          "qualification_comment": 8091262519,
+          "pck_sha256": "98822412dcadf8392f8477b66d10765b2983515ec17a92d916b06fb5d90dedd6",
+          "native_gate": "117/117 (116 first pass + one restored-fixture exact test retry)"
         }
       }
     },
@@ -974,9 +982,6 @@
   ],
   "candidate_runtime_foe_art_keys": 9,
   "candidate_explicit_provisional_ids": 30,
-  "candidate_pending_release": {
-    "version": "26.12.2026-patch012",
-    "base": "68aaf399d8b9c3980294297a5da2ac322d965d97",
-    "scope": "One regular Doi kho 4-facing Idle sprite, no dedicated action motion. Original baseline inventory remains historical."
-  }
+  "current_live_runtime_foe_art_keys": 9,
+  "current_live_explicit_provisional_ids": 30
 }
