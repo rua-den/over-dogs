@@ -48,6 +48,72 @@ func accept() -> void:
 	e.pressed = false
 	root.push_input(e,true)
 	await frames(1)
+# Synchronous dispatch of two real native events for the rapid window and
+# same-frame exit witness; do not await artificial frames between duplicate
+# input events. Touch input still goes through Godot touchscreen emulation.
+func pointer_now(at: Vector2, double_flag: bool = false) -> int:
+	if touch:
+		var event := InputEventScreenTouch.new()
+		event.index = 0
+		event.position = root.get_final_transform() * at
+		event.pressed = true
+		event.double_tap = double_flag
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+		event = event.duplicate()
+		event.pressed = false
+		var released := Time.get_ticks_usec()
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+		return released
+	var event := InputEventMouseButton.new()
+	event.position = at
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = true
+	event.double_click = double_flag
+	root.push_input(event,true)
+	event = event.duplicate()
+	event.pressed = false
+	var released := Time.get_ticks_usec()
+	root.push_input(event,true)
+	return released
+func accept_now() -> void:
+	var e := InputEventKey.new()
+	e.keycode = KEY_ENTER
+	e.physical_keycode = KEY_ENTER
+	e.pressed = true
+	root.push_input(e,true)
+	e = e.duplicate()
+	e.pressed = false
+	root.push_input(e,true)
+func rapid_gap(released: int, label: String) -> bool:
+	var gap := float(Time.get_ticks_usec()-released)/1000.0
+	print("RAPID WITNESS ",context," ",label," actual_ms=",gap)
+	# If the runner stalled beyond 150ms, the input is not rapid. Fail the
+	# timing witness explicitly BEFORE injecting an unintended deliberate tap.
+	# Do not let late input advance a fixture into a different screen.
+	if gap < 0.0 or gap > 150.0:
+		printerr("INVALID_TIMING intro guard ",context," ",label," gap_ms=",gap)
+		return ck(false,"rapid witness requires actual <=150ms")
+	return ck(true,"actual rapid event <=150ms")
+func rapid_transition(target_step: int, at: Vector2, label: String) -> bool:
+	var released := pointer_now(at)
+	if not ck(app.screen_name=="intro" and app.screen.step==target_step,label+" intentional first tap advances exactly one"):return false
+	if not ck(app.screen.primary_button.disabled,label+" immediately disabled next CTA"):return false
+	if not rapid_gap(released,label+" same-position duplicate"):return false
+	pointer_now(at,true)
+	if not ck(app.screen_name=="intro" and app.screen.step==target_step,label+" actual same-position duplicate blocked"):return false
+	# One actual layout frame yields a current CTA bounding rectangle. A late
+	# runner does not get to claim it tested rapid input.
+	await frames(1)
+	if not rapid_gap(released,label+" new-CTA duplicate"):return false
+	if not ck(app.screen_name=="intro" and app.screen.step==target_step and app.screen.primary_button.disabled,label+" distinct CTA still guarded"):return false
+	pointer_now(app.screen.primary_button.get_global_rect().get_center())
+	if not ck(app.screen_name=="intro" and app.screen.step==target_step,label+" actual distinct CTA duplicate blocked"):return false
+	if not rapid_gap(released,label+" Enter duplicate"):return false
+	accept_now()
+	if not ck(app.screen_name=="intro" and app.screen.step==target_step,label+" actual Enter duplicate blocked"):return false
+	return true
 func scroll_for(c: Control) -> ScrollContainer:
 	var node := c.get_parent()
 	while node != null:
@@ -145,18 +211,7 @@ func route(px: Vector2i, lang: String, starter: String) -> void:
 	if not await tap(app.screen._choices[starter]):return
 	if not await reveal(app.screen.primary_button):return
 	var at: Vector2 = app.screen.primary_button.get_global_rect().get_center()
-	var t0 := Time.get_ticks_msec()
-	await pointer(at)
-	if not ck(app.screen_name=="intro" and app.screen.step==1,"Adopt reaches hungry step only"):return
-	ck(app.screen.primary_button.disabled,"new feed CTA immediately disabled")
-	# Same physical spot as first press, then actual current CTA even if layout
-	# changed. Enter during the guard must also not acknowledge new beat.
-	await pointer(at)
-	if app.screen_name=="intro" and app.screen.step==1:
-		await pointer(app.screen.primary_button.get_global_rect().get_center())
-		await accept()
-	var elapsed := Time.get_ticks_msec()-t0
-	print("GUARD adopt ",context," elapsed_ms=",elapsed," step=",app.screen.step if app.screen_name=="intro" else app.screen_name)
+	if not await rapid_transition(1,at,"Adopt"):return
 	if not ck(app.screen_name=="intro" and app.screen.step==1 and not app.player.state.seen.has("fed"),"duplicate adopt never auto-feeds"):return
 	if not await unlock(app.screen.primary_button):return
 	var clip := scroll_for(app.screen.primary_button)
@@ -164,25 +219,24 @@ func route(px: Vector2i, lang: String, starter: String) -> void:
 	# Feed is separately deliberate. It must not also enter the map.
 	if not await reveal(app.screen.primary_button):return
 	at=app.screen.primary_button.get_global_rect().get_center()
-	t0=Time.get_ticks_msec()
-	await pointer(at)
-	if not ck(app.screen_name=="intro" and app.screen.step==2,"Feed reaches lesson prompt only"):return
-	ck(app.screen.primary_button.disabled,"new lesson CTA immediately disabled")
-	await pointer(at)
-	if app.screen_name=="intro" and app.screen.step==2:
-		await pointer(app.screen.primary_button.get_global_rect().get_center())
-		await accept()
-	elapsed=Time.get_ticks_msec()-t0
-	print("GUARD feed ",context," elapsed_ms=",elapsed," step=",app.screen.step if app.screen_name=="intro" else app.screen_name)
+	if not await rapid_transition(2,at,"Feed"):return
 	if not ck(app.screen_name=="intro" and app.screen.step==2 and app.player.state.seen.count("fed")==1,"duplicate feed never auto-enters map"):return
 	if not await unlock(app.screen.primary_button):return
 	clip = scroll_for(app.screen.primary_button)
 	ck(clip != null and clip.get_global_rect().grow(0.75).encloses(app.screen.primary_button.get_global_rect()),"new Learn auto-revealed by actual UI without test scroll")
 	if not await reveal(app.screen.primary_button):return
-	if touch: await pointer(app.screen.primary_button.get_global_rect().get_center())
-	else: await accept()
+	# True same-frame transition through the real Learn CTA and immediate
+	# native Window resize, before the outgoing Intro's queue_free runs.
+	var outgoing: Control=app.screen
+	if touch: pointer_now(outgoing.primary_button.get_global_rect().get_center())
+	else: accept_now()
+	if not ck(app.screen_name=="map" and is_instance_valid(outgoing) and not outgoing.is_inside_tree(), "real Learn detached Intro before deferred free"):return
+	ck(not root.size_changed.is_connected(Callable(outgoing,"_resize_targets")), "outgoing Intro disconnected from live Window resize")
+	var revised:=Vector2i(360,640) if px!=Vector2i(360,640) else Vector2i(320,568)
+	root.size=revised
+	ck(root.size==revised and app.screen_name=="map","same-frame physical Window resize while old Intro awaits free")
 	await frames()
-	ck(app.screen_name=="map" and app.screen.lesson and app.player.state.claimed==0,"deliberate tap or Enter enters normal lesson")
+	ck(app.screen_name=="map" and app.screen.lesson and app.player.state.claimed==0,"deliberate tap or Enter enters normal lesson after same-frame resize")
 	var state:=SaveStore.new(path).load_state()
 	ck(state.player.starter==starter and state.player.seen.count("fed")==1 and state.player.claimed==0,"same durable progression, no receipt")
 func run() -> void:

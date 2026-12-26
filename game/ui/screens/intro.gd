@@ -13,6 +13,7 @@ var _box: VBoxContainer
 var _role_label: Label
 var _role_icon: TextureRect
 var _scroll: ScrollContainer
+var _resize_window: Window
 var _primary_unlock_ms: int = 0
 var _reveal_after_frame: int = -1
 
@@ -81,8 +82,20 @@ func build() -> void:
 	# The window can change physical size without a corresponding logical
 	# stretch size change (e.g. a same-aspect resize).
 	resized.connect(_resize_targets)
-	get_window().size_changed.connect(_resize_targets)
+	_resize_window = get_window()
+	if is_instance_valid(_resize_window):
+		_resize_window.size_changed.connect(_resize_targets)
 	_resize_targets()
+
+
+func _exit_tree() -> void:
+	# Main removes the current screen immediately and frees it at frame end.
+	# A same-frame Window resize must never call back into this detached UI.
+	if is_instance_valid(_resize_window) and _resize_window.size_changed.is_connected(_resize_targets):
+		_resize_window.size_changed.disconnect(_resize_targets)
+	_resize_window = null
+	if resized.is_connected(_resize_targets):
+		resized.disconnect(_resize_targets)
 
 
 func _flow_row(parent: Control, gap: int) -> HFlowContainer:
@@ -95,6 +108,8 @@ func _flow_row(parent: Control, gap: int) -> HFlowContainer:
 
 
 func _resize_targets() -> void:
+	if not is_inside_tree() or get_viewport() == null:
+		return
 	# Canvas-item scaling is physical/window pixels per logical UI pixel.
 	# Round *up* so fractional scaling never yields a <44px hit rectangle.
 	var scale_px := get_viewport().get_final_transform().get_scale().abs()
