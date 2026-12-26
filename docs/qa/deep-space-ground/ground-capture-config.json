@@ -20,7 +20,7 @@
       "id": 76,
       "map": "res://assets/bg/map-khong-gian-sau.webp",
       "board": "res://assets/bg/ground-khong-gian-sau.webp",
-      "temporary": true,
+      "temporary": false,
       "cues": [
         "split_warn"
       ]
@@ -29,7 +29,7 @@
       "id": 77,
       "map": "res://assets/bg/map-khong-gian-sau.webp",
       "board": "res://assets/bg/ground-khong-gian-sau.webp",
-      "temporary": true,
+      "temporary": false,
       "cues": [
         "split_warn"
       ]
@@ -38,7 +38,7 @@
       "id": 78,
       "map": "res://assets/bg/map-khong-gian-sau.webp",
       "board": "res://assets/bg/ground-khong-gian-sau.webp",
-      "temporary": true,
+      "temporary": false,
       "cues": [
         "mirror_warn",
         "split_warn",

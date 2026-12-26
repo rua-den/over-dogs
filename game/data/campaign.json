@@ -11,7 +11,7 @@
     {"id": 9, "name": "Liên vùng Việt Nam", "map_art": "res://assets/bg/ground-dau-lang.webp", "art_temporary": true},
     {"id": 10, "name": "Mạng tiếp sức thế giới", "map_art": "res://assets/bg/ground-ben-nuoc.webp", "art_temporary": true},
     {"id": 11, "name": "Phòng tuyến quỹ đạo", "map_art": "res://assets/bg/san-phoi.webp", "art_temporary": true},
-    {"id": 12, "name": "Không gian sâu", "map_art": "res://assets/bg/map-khong-gian-sau.webp", "art_temporary": true}
+    {"id": 12, "name": "Không gian sâu", "map_art": "res://assets/bg/map-khong-gian-sau.webp", "art_temporary": false}
   ],
   "stages": [
     {"id": 1, "chapter": 1, "name": "Ngõ tre", "goal": "eliminate", "foes": [{"foe": "chuot", "cell": 11}, {"foe": "chuot", "cell": 13}, {"foe": "chuot", "cell": 6}, {"foe": "chuot", "cell": 8}], "tune_pm": 1200, "tip": "Cún đỡ đòn đứng trước, cún sủa xa đứng sau."},

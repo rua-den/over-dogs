@@ -140,6 +140,8 @@ func win_stage(n: int) -> bool:
 	ck(won and app.player.state.claimed == n, "actual win and durable receipt %d" % n)
 	if won:
 		ck(battle.board.mismatch() == "", "native board matches actual simulation at %d" % n)
+		if n >= 76 and n <= 78:
+			ck(battle.board.background != null and battle.board.background.resource_path == "res://assets/bg/ground-khong-gian-sau.webp", "M%d actual qualified Deep Space board art" % n)
 		print("Deep-space seam actual stage=", n, " outcome=", battle.sim.outcome, " ticks=", battle.sim.tick,
 			" board=", battle.board.mismatch(), " save=", ProjectSettings.globalize_path(app.save_directory.path_join(SaveStore.MAIN)))
 		battle.result_panel.list_button.pressed.emit()
@@ -178,7 +180,8 @@ func check_unlocked_space() -> void:
 			var expected:= "Chương 12 · Đã qua 0/%d màn" % nodes.size() if code == "vi" else "Chapter 12 · 0/%d cleared" % nodes.size()
 			ck(space_tab != null and not space_tab.disabled and space_tab.text == ("Không gian sâu" if code == "vi" else "Deep space")
 				and space_tab.size.y >= 44 and map.selected == 76 and expected in map.route_status.text
-				and (("Nền tạm" if code == "vi" else "Temporary art") in map.route_status.text), "%s %s chapter12 count and temp art truthful" % [code, dims])
+				and not (("Nền tạm" if code == "vi" else "Temporary art") in map.route_status.text)
+				and map._field.texture.resource_path == "res://assets/bg/map-khong-gian-sau.webp", "%s %s chapter12 count and actual qualified map art truthful" % [code, dims])
 			ck(map.stage_buttons.size() == nodes.size() and map.stage_buttons[76].size.is_equal_approx(Vector2(58, 58)) and map.fight_button.size.y >= 44,
 				"%s %s complete actual buttons, ordinary 76 marker and touch heights" % [code, dims])
 			var map_rect: Rect2 = app._host.get_global_rect().grow(1.0)
