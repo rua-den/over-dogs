@@ -12,7 +12,11 @@ func build() -> void:
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	body.add_child(grid)
-	for id: String in player.state.dogs:
+	# Recovery training keeps the existing roster UI, limited to individually
+	# affordable owned participants. Returning recomputes using current rice.
+	var training: bool = bool(args.get("recovery_train",false)) and app.recovery_valid()
+	var shown: Array = app.recovery_options().train if training else player.state.dogs.keys()
+	for id: String in shown:
 		var dog: Dictionary = player.state.dogs[id]
 		var name := UiTheme.label("", 15, UiTheme.INK, true)
 		name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -36,8 +40,16 @@ func build() -> void:
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(node)
 		dog_buttons[id] = node
+	if training:
+		body.add_child(wrapped(OdLocale.text("Mỗi cún ở đây đủ cơm để nâng ít nhất một cấp." if not shown.is_empty() else "Chưa có cún nào đủ cơm nâng cấp."), 14, UiTheme.MUTED, false, true))
+		return
 	var waiting: int = GameData.DOG_IDS.size() - player.state.dogs.size()
 	var note := OdLocale.text("Viền xanh ngọc đánh dấu đội đang ra trận.")
 	if waiting > 0:
 		note += OdLocale.text(" Còn %d cún đang đợi trên đường.", waiting)
 	body.add_child(wrapped(note, 14, UiTheme.MUTED, false, true))
+
+
+func back() -> void:
+	if not app.recovery_back():
+		super.back()

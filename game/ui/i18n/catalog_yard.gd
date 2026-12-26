@@ -1,6 +1,19 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"Mỗi cún ở đây đủ cơm để nâng ít nhất một cấp.": "Each pup here can individually afford at least one level.",
+	"Chưa có cún nào đủ cơm nâng cấp.": "No pup here can afford another level.",
+	"Chuẩn bị": "Prepare",
+	"Chưa tìm thấy cách thắng trong các cách đã thử.": "No winning option found in the tested choices.",
+	"Màn %d · Chuẩn bị đàn": "Stage %d · Prepare the pack",
+	"Tự chọn cách chuẩn bị. Chưa có cách thắng được xác nhận.": "Choose how to prepare. No winning plan has been verified.",
+	"Đội hoặc màn đã đổi. Hãy xếp đội lại trên bản đồ.": "The party or stage changed. Set up again from the map.",
+	"Nâng cấp · %d cún đủ cơm": "Train · %d pups can afford a level",
+	"Kho · Có đồ phù hợp chưa mặc": "Bag · Compatible unworn gear",
+	"Bát cơm · Miễn phí": "Meal · Free",
+	"%s · Còn %d trận": "%s · %d fights left",
+	"Chưa có lựa chọn chuẩn bị này.": "None of these preparations is available.",
+	"Về màn %d": "Return to stage %d",
 	"Ô trắng: tầm theo khoảng cách.": "White: distance range.",
 	"Ô vàng: đổi chỗ.": "Gold: move.",
 	"Dấu góc: mục tiêu hợp lệ tại chỗ. Dấu đôi: đích đánh thường.": "Corner: eligible target here. Double mark: basic pick.",
