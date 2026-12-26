@@ -398,11 +398,13 @@ func _refresh_setup() -> void:
 	board.selected_id = _selected
 	board.range_id = _selected
 	board.card.visible = false
+	_text_label.tooltip_text = ""
+	_text_label.accessibility_name = ""
 	board.show_sim(sim, false, squad)
 	_update_status()
 	if _selected >= 0:
+		_text_label.text = OdLocale.text("Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ.")
 		_show_unit_card(_selected)
-		_text_label.text = "Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ."
 	elif stage.has("split_actor"):
 		_text_label.text = OdLocale.text("Giáp gương: ngoặc che, ba chấm báo sườn. Nửa máu: bỏ giáp rồi tách ở ô hình thoi.") if LateTerrain.final_split(stage) else OdLocale.text("Bào tử: hình thoi đánh dấu ô sẽ tách; con mới chỉ xuất hiện nếu ô còn trống.")
 		if stage.goal == "hold":
@@ -484,6 +486,29 @@ func _sync_learning_cue() -> void:
 func _show_unit_card(id: int) -> void:
 	var unit := sim.units[id]
 	var reach := OdLocale.text("tầm %d", unit.range)
+	if mode == Mode.SETUP and coach_step < 0 and not _practice:
+		var preview: Dictionary = sim.setup_basic_preview(id)
+		if not preview.is_empty():
+			board.set_setup_preview(preview)
+			var target: int = preview.target
+			var target_line := OdLocale.text("Đánh thường tại chỗ: chưa có đích.")
+			if target >= 0:
+				var other: DogUnit = sim.units[target]
+				var name := OdLocale.text(other.name) if other.is_foe else other.name
+				target_line = OdLocale.text("Đánh thường tại chỗ: %s.", name)
+			var meaning := OdLocale.text("Ô trắng: tầm theo khoảng cách.")
+			if not unit.is_foe:
+				if stage.goal == "hold" and unit.stake in DogBattle.STAKE_CELLS:
+					var at: int = DogBattle.STAKE_CELLS.find(unit.stake)
+					meaning = OdLocale.text("Cọc giao: %s", OdLocale.text(Board.STAKE_NAMES[at])) + " · "
+				else:
+					meaning = ""
+				meaning += OdLocale.text("Ô vàng: đổi chỗ.")
+			# Reuse the two-line guidance instead of enlarging the unit card and
+			# squeezing its six-row board below the minimum mobile hit area.
+			_text_label.text = target_line + "\n" + meaning
+			_text_label.tooltip_text = OdLocale.text("Ô trắng: tầm theo khoảng cách.") + " " + OdLocale.text("Dấu góc: mục tiêu hợp lệ tại chỗ. Dấu đôi: đích đánh thường.")
+			_text_label.accessibility_name = _text_label.text + " " + _text_label.tooltip_text
 	if unit.is_foe:
 		var detail: String = Texts.FOES.get(unit.roster_id, "Quái.")
 		if unit.shell_plates > 0:
@@ -559,6 +584,8 @@ func start() -> void:
 	if is_loading():
 		finish_loading()
 	_close_overlays()
+	_text_label.tooltip_text = ""
+	_text_label.accessibility_name = ""
 	result_receipt_label = ""
 	result_first_loss = false
 	_learning_row.hide()

@@ -49,6 +49,8 @@ var selected_id: int = -1
 var coach_cell: int = -1
 ## Con đang xem thẻ: tô các ô trong tầm của nó.
 var range_id: int = -1
+# Cached pure setup inspection; never look ahead during combat.
+var setup_preview: Dictionary = {}
 var fighting: bool = false
 var _split_display_finished := false
 var banner: Label
@@ -189,6 +191,7 @@ func _move_pointer(at: Vector2) -> void:
 		_drag.position = at - Vector2(0.5, 0.65) * cell_px
 		_target = _cell_at(at)
 		_overlay.queue_redraw()
+		_terrain_marks.queue_redraw()
 
 
 func _cancel_drag() -> void:
@@ -199,6 +202,7 @@ func _cancel_drag() -> void:
 		_drag.queue_redraw()
 		_drag = null
 		_overlay.queue_redraw()
+		_terrain_marks.queue_redraw()
 	_pointer = NO_POINTER
 	_source = -1
 	_target = -1
@@ -233,6 +237,7 @@ func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = [])
 		_units_layer.add_child(token)
 		tokens.append(token)
 	_buttons_layer.visible = not in_fight
+	setup_preview = {}
 	if in_fight:
 		card.visible = false
 		range_id = -1
@@ -525,6 +530,12 @@ func walk_home(ms: float) -> void:
 
 
 ## Put setup details in the battle screen's layout, outside the playable grid.
+func set_setup_preview(preview: Dictionary) -> void:
+	setup_preview = preview
+	_terrain_marks.queue_redraw()
+	_overlay.queue_redraw()
+
+
 func mount_card(host: Container) -> void:
 	card.reparent(host, false)
 	_card_external = true
@@ -654,6 +665,21 @@ func _draw() -> void:
 func _draw_terrain_marks() -> void:
 	if sim == null:
 		return
+	# Outlined corner marks identify real attack candidates, a double top mark
+	# distinguishes the current basic pick without covering HP/ATB or the pup.
+	if not fighting and card.visible and _drag == null and not setup_preview.is_empty():
+		for id: int in setup_preview.get("eligible", []):
+			var target: DogUnit = sim.units[id]
+			var rect := Rect2(cell_position(target.cell), Vector2.ONE * cell_px).grow(-5)
+			var corner := minf(10.0, cell_px * .18)
+			var mark := PackedVector2Array([rect.position + Vector2(0, corner), rect.position, rect.position + Vector2(corner, 0)])
+			var colour := UiTheme.PRIMARY if id == setup_preview.target else Color(0.96, 0.97, 1.0)
+			_terrain_marks.draw_polyline(mark, Color("#13232a"), 5.0, true)
+			_terrain_marks.draw_polyline(mark, colour, 2.5, true)
+			if id == setup_preview.target:
+				var start := rect.position + Vector2(corner + 3, 0)
+				_terrain_marks.draw_line(start, start + Vector2(corner, 0), Color("#13232a"), 5.0, true)
+				_terrain_marks.draw_line(start, start + Vector2(corner, 0), colour, 2.5, true)
 	# This pointer is above the pup rather than painted under the sprite. Its
 	# dark outline and down-pointing shape still work without color or motion.
 	if not fighting and coach_cell >= PLAYER_FIRST_CELL:
