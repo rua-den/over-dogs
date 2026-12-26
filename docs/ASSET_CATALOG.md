@@ -90,3 +90,7 @@ C12 patch007 đã hợp nhất và live; C4/C5/C6 là bản đề cử patch008.
 ## C7 Đồng nước · in-review art candidate
 
 [Source and exact correction archive](../art/source/maps/dong-nuoc-ground-2026-12-26/ART-BRIEF.md): board `ground-dong-nuoc.webp` and map `map-dong-nuoc.webp` M61–63. C4–6 are now qualified patch008 main (d56bbf3); C7 corrected preview [native 26 frames/669 checks](https://github.com/rua-den/over-dogs/actions/runs/51918113365) independently GO, final flag/EN320 CTA and combined campaign batch native qualification pending. No new rules or progress claims.
+
+## C8 Đô thị · in-review art candidate
+
+[Source and manifest](../art/source/maps/do-thi-ground-2026-12-26/ART-BRIEF.md): M64–66 Board and Map distinct urban shutter/awning, independently approved [22 real native frames](https://github.com/rua-den/over-dogs/actions/runs/51919714571), final isolated flag/CTA reflow and exact late-batch gate pending. C7 isolated final actual [26 frames](https://github.com/rua-den/over-dogs/actions/runs/51918890978) and [strict EN320 first/replay CTA](https://github.com/rua-den/over-dogs/actions/runs/51918890987) passed without UI code change. Not yet shipping combined late batch.

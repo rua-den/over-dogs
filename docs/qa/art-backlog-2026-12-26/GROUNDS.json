@@ -128,7 +128,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "MERGED",
+      "status": "RELEASED",
       "result": {
         "raw_archive": "586e8bfd84a4626e532522d1c0aab83151992efa",
         "raw_sha256": "676dd6e96409d612c8fc6fc407e6225bd94b1c31ca8e007fd15052737c2def0f",
@@ -144,7 +144,8 @@
         "merged_main": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
         "qualified_candidate": "0f72aee128eccc93c3b64811e93b6539f09457a8",
         "version": "26.12.2026-patch008",
-        "qualification": "115/115 native, 390 exact traces, 1405 broad, 80 actual final frames/2267 checks; 737 PCK resources verified"
+        "qualification": "115/115 native, 390 exact traces, 1405 broad, 80 actual final frames/2267 checks; 737 PCK resources verified",
+        "release": "26.12.2026-patch008"
       }
     },
     {
@@ -190,7 +191,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "MERGED",
+      "status": "RELEASED",
       "result": {
         "raw_archive": "9f7989918a3c0ecd01675f40a79d131b8ebdd794",
         "raw_sha256": "51259ae95fd6b095a5c831e3f72308f6213ca35dcff25678808d6a2f7dd60140",
@@ -206,7 +207,8 @@
         "merged_main": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
         "qualified_candidate": "0f72aee128eccc93c3b64811e93b6539f09457a8",
         "version": "26.12.2026-patch008",
-        "qualification": "115/115 native, 390 exact traces, 1405 broad, 80 actual final frames/2267 checks; 737 PCK resources verified"
+        "qualification": "115/115 native, 390 exact traces, 1405 broad, 80 actual final frames/2267 checks; 737 PCK resources verified",
+        "release": "26.12.2026-patch008"
       }
     },
     {
@@ -252,7 +254,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "MERGED",
+      "status": "RELEASED",
       "result": {
         "raw_archive": "e4aa6922821d73cae7a9bfcd3bfb07898ba317d1",
         "raw_sha256": "a7e6b3178081a675604a378df160c9b90dd639919c3608f1ca2b7873999efdd8",
@@ -268,7 +270,8 @@
         "merged_main": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
         "qualified_candidate": "0f72aee128eccc93c3b64811e93b6539f09457a8",
         "version": "26.12.2026-patch008",
-        "qualification": "115/115 native, 390 exact traces, 1405 broad, 80 actual final frames/2267 checks; 737 PCK resources verified"
+        "qualification": "115/115 native, 390 exact traces, 1405 broad, 80 actual final frames/2267 checks; 737 PCK resources verified",
+        "release": "26.12.2026-patch008"
       }
     },
     {
@@ -307,7 +310,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PIXEL_QA_GO_FINAL_EN320_PENDING",
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
       "result": {
         "raw_archive": "1bab39c0b75c9b04bb0449420d34919df5dd872c",
         "raw_sha256": "b1eef0142d47c9ccd7c08737fc5dd5a0c455d30158fa30eb6e93afc1cbb2c0ed",
@@ -319,7 +322,12 @@
         "frames": 26,
         "checks": 669,
         "visual": "Design+QA+Advisor corrected preview GO. Actual EN320 strict CTA after flag clear pending.",
-        "rejected_first_map": "359e0f4f5b8196db59820db3c5d6767bc00a34267d554391d39fed0b6a5e543c"
+        "rejected_first_map": "359e0f4f5b8196db59820db3c5d6767bc00a34267d554391d39fed0b6a5e543c",
+        "final_candidate": "4511be7d9dcff375931c5f2d62f05955ba83aedb",
+        "final_run": 51918890978,
+        "cta_run": 51918890987,
+        "cta": "strict real frontier/replay fully visible, actual pointer center setup both",
+        "targeted_native": "39 exact traces 5555 ticks, zr39/39, broad1405"
       }
     },
     {
@@ -349,7 +357,7 @@
       ],
       "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Vietnamese market/transit court. Muted brick-neutral concrete, shaded shutters and small shop canopy beyond far top corners; no stalls/streets/letters or high contrast markings on play field.",
       "intended_runtime": "game/assets/bg/ground-do-thi.webp",
-      "source_archive": "art/source/maps/ground-do-thi-v001",
+      "source_archive": "art/source/maps/do-thi-ground-2026-12-26",
       "mapping": "campaign.json chapter 8 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
       "acceptance": [
         "native real map and board crops approved",
@@ -358,8 +366,19 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "PIXEL_QA_GO_FINAL_FLAG_PENDING",
+      "result": {
+        "raw_archive": "c00b36cfd8a59fcb307c2ee58d2554b33a06c349",
+        "raw_sha256": "fc34d15607e14612e968b909440c6a2e01c2e507e9e46d2e49a3d293f14dd2f8",
+        "board_webp_sha256": "a805857b104d7bdde8183f1eb86b7ddb11b8aff24cc9150271e4bbc43a7d799f",
+        "map_webp_sha256": "f867b55605f2846798a8e3ff1d08a8631875aec7b3ec66dfaa1f880913304b1e",
+        "map_runtime": "game/assets/bg/map-do-thi.webp",
+        "actual_native_preview": "98d3e3491b9ca506164399899afb6a91adea4f72",
+        "actual_frame_run": 51919714571,
+        "frames": 22,
+        "checks": 671,
+        "visual": "Design+QA+Advisor preview Board/Map GO; final isolated flag/reflow and targeted native pending"
+      }
     },
     {
       "id": "od-bg-lien-vung",
@@ -666,10 +685,10 @@
   ],
   "comment": "14 initial ground records = 9 temporary chapters + four stage-variant plates for five actual override IDs + one explicit tower-mode placeholder. Split M68/69 or weekly only on actual visual need. Finite planned inputs, not produced images.",
   "current_release": {
-    "version": "26.12.2026-patch007",
-    "main": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
-    "chapters_temporary": 8,
-    "stages_temporary": 45
+    "version": "26.12.2026-patch008",
+    "main": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+    "chapters_temporary": 5,
+    "stages_temporary": 15
   },
   "completed_batches": [
     {
@@ -695,15 +714,16 @@
     "main": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
     "chapters_temporary": 5,
     "stages_temporary": 15,
-    "publish": "Root publication separate"
+    "publish": "Root verified live"
   },
   "pending_batch": {
     "version": "NEXT_AFTER_26.12.2026-patch008",
     "scope": "C7–11 and exact applicable stage overrides after each individually passes independent review",
     "qualified_preview_chapters": [
-      7
+      7,
+      8
     ],
-    "seal_status": "C7_CORRECTED_VISUAL_GO_FINAL_FLAG_EN320_PENDING",
+    "seal_status": "C7_FINAL_ISOLATED_QA_GO_C8_PREVIEW_GO_FINAL_FLAG_NATIVE_PENDING",
     "base": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
     "temporary_chapters_after_all_qualified": 0,
     "remaining_stage_overrides": [

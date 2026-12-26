@@ -120,6 +120,8 @@ func win_stage(n: int) -> bool:
 	if battle == null:
 		return false
 	battle.finish_loading()
+	if n in [64,65,66]:
+		ck(battle.board.background != null and battle.board.background.resource_path == "res://assets/bg/ground-do-thi.webp", "actual qualified C8 Board %d" % n)
 	battle.set_process(false)
 	var cells := winning_formation(battle)
 	ck(not cells.is_empty(), "deterministic QA formation wins %d" % n)
@@ -178,9 +180,12 @@ func check_unlocked_urban() -> void:
 			var expected:= "Chương 8 · Đã qua 0/%d màn" % nodes.size() if code == "vi" else "Chapter 8 · 0/%d cleared" % nodes.size()
 			ck(urban != null and not urban.disabled and urban.text == ("Đô thị" if code == "vi" else "Urban")
 				and urban.size.y >= 44 and map.selected == 64 and expected in map.route_status.text
-				and (("Nền tạm" if code == "vi" else "Temporary art") in map.route_status.text), "%s %s chapter8 count and temp art truthful" % [code, dims])
+				and not (("Nền tạm" if code == "vi" else "Temporary art") in map.route_status.text)
+				and map._field.texture.resource_path == "res://assets/bg/map-do-thi.webp", "%s %s chapter8 count and qualified map art truthful" % [code, dims])
 			ck(map.stage_buttons.size() == nodes.size() and map.stage_buttons[64].size.y >= 44 and map.fight_button.size.y >= 44,
 				"%s %s complete actual buttons and touch heights" % [code, dims])
+			if dims == Vector2i(320, 568):
+				ck(map.fight_button.size.y >= 56 and root.get_visible_rect().encloses(map.fight_button.get_global_rect()), "%s 320 M64 complete primary CTA" % code)
 			ck(not map.stage_buttons.has(GameData.stage_count() + 1) and
 				(not map.stage_buttons.has(65) or map.stage_buttons[65].disabled), "%s %s locked/nonexistent65+" % [code, dims])
 			ck(map.fight_button.text == ("Đánh màn 64" if code == "vi" else "Fight stage 64")

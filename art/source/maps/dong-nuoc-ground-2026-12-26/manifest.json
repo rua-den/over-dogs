@@ -1,5 +1,5 @@
 {
-  "status": "PIXEL_QA_GO_FLAG_SEAL_AND_EN320_GATE_PENDING",
+  "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
   "generated_via": "one genuine native ImageGen call exact prompt.txt after C4–6 preview GO and patch008 candidate freeze; separate isolated C7 lane",
   "raw": {
     "path": "imagegen-master.png",
@@ -58,18 +58,36 @@
   "prior_art": "ground-ben-nuoc",
   "art_temporary": false,
   "native_qualification": {
-    "status": "CORRECTED_PREVIEW_GO_PENDING_FINAL",
+    "status": "FINAL_ISOLATED_GO",
     "preview": "1a7207333e78870baeb77bded2f7b429c1864fda",
-    "run": 51918113365,
+    "final": "4511be7d9dcff375931c5f2d62f05955ba83aedb",
+    "final_run": 51918890978,
+    "frame_count": 26,
     "checks": 669,
-    "frames": 26,
     "route_witnesses": 6,
+    "en320": {
+      "run": 51918890987,
+      "frames": 4,
+      "checks": 170,
+      "frontier_and_replay": true,
+      "before_bottom": 647,
+      "after_bottom": 633,
+      "canvas_bottom": 640,
+      "logical_height": 56,
+      "physical_height": 49.7
+    },
+    "target_native": {
+      "cases": 39,
+      "ticks": 5555,
+      "checks": 305,
+      "test_zr_checks": 39,
+      "broad": 1405
+    },
     "reviewers": [
       "Design",
       "independent QA",
       "Advisor"
     ],
-    "final_en320": "PENDING",
     "full_batch": "PENDING"
   },
   "en320_cta_baseline": {
