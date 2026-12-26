@@ -1,5 +1,5 @@
 {
-  "status": "BOTH_M68_M69_ACTUAL_BOARD_VISUAL_GO_FINAL_FLAG_PENDING",
+  "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
   "generated_via": "one genuine distinct coastal ImageGen call after approved C9 chapter map/default M67 native visual",
   "raw": {
     "path": "imagegen-master.png",
@@ -49,5 +49,26 @@
       "Advisor"
     ],
     "final_batch": "PENDING"
+  },
+  "final_qualification": {
+    "status": "FINAL_ISOLATED_GO",
+    "final": "0f91ce06638dc71854743c138567ae1bcb68d3de",
+    "final_run": 51921932279,
+    "frames": 30,
+    "checks": 721,
+    "route_witnesses": 6,
+    "target_native": {
+      "combined_cases": 117,
+      "ticks": 16272,
+      "checks": 938,
+      "route_test_zn": 195,
+      "broad": 1405
+    },
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ],
+    "full_batch": "PENDING"
   }
 }

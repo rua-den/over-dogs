@@ -1,5 +1,5 @@
 {
-  "status": "BASE_AND_OVERRIDES_PIXEL_QA_GO_FINAL_FLAG_PENDING",
+  "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
   "generated_via": "one genuine native ImageGen call exact chapter base prompt.txt after C8 preview independent dual-role GO",
   "raw": {
     "path": "imagegen-master.png",
@@ -89,5 +89,26 @@
       69
     ],
     "source": "art/source/maps/lien-vung-ven-bien-ground-2026-12-26"
+  },
+  "final_qualification": {
+    "status": "FINAL_ISOLATED_GO",
+    "final": "0f91ce06638dc71854743c138567ae1bcb68d3de",
+    "final_run": 51921932279,
+    "frames": 30,
+    "checks": 721,
+    "route_witnesses": 6,
+    "target_native": {
+      "combined_cases": 117,
+      "ticks": 16272,
+      "checks": 938,
+      "route_test_zn": 195,
+      "broad": 1405
+    },
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ],
+    "full_batch": "PENDING"
   }
 }

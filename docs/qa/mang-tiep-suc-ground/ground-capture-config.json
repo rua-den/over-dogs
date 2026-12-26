@@ -1,0 +1,50 @@
+{
+  "surfaces": [
+    {
+      "lang": "vi",
+      "px": [
+        320,
+        568
+      ]
+    },
+    {
+      "lang": "en",
+      "px": [
+        412,
+        915
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": 70,
+      "map": "res://assets/bg/map-mang-tiep-suc.webp",
+      "board": "res://assets/bg/ground-mang-tiep-suc.webp",
+      "temporary": false,
+      "cues": [
+        "mirror_warn",
+        "mirror_rotate"
+      ]
+    },
+    {
+      "id": 71,
+      "map": "res://assets/bg/map-mang-tiep-suc.webp",
+      "board": "res://assets/bg/ground-tiep-suc-tram-bang.webp",
+      "temporary": false,
+      "cues": [
+        "mirror_warn",
+        "mirror_rotate"
+      ]
+    },
+    {
+      "id": 72,
+      "map": "res://assets/bg/map-mang-tiep-suc.webp",
+      "board": "res://assets/bg/ground-tiep-suc-dai-tin-hieu.webp",
+      "temporary": false,
+      "cues": [
+        "mirror_warn",
+        "mirror_rotate"
+      ]
+    }
+  ]
+}

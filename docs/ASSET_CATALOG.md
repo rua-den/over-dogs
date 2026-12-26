@@ -98,3 +98,7 @@ C12 patch007 đã hợp nhất và live; C4/C5/C6 là bản đề cử patch008.
 ## C9 Liên vùng · in-review candidate
 
 [Chapter base](../art/source/maps/lien-vung-ground-2026-12-26/ART-BRIEF.md): approved mountain Map M67–69 + default Board M67. [Distinct coastal override](../art/source/maps/lien-vung-ven-bien-ground-2026-12-26/ART-BRIEF.md): separately generated shared Board M68 lagoon/M69 lighthouse, both native crops independently GO with actual [30-frame proof](https://github.com/rua-den/over-dogs/actions/runs/51921493836), mapping existing override IDs preserved. C9 flag false candidate only; final reflow/native exact gate pending. C7+C8 final targeted QA already GO; full late-batch gate remains pending.
+
+## C10 Mạng tiếp sức · in-review candidate
+
+[Chapter base](../art/source/maps/mang-tiep-suc-ground-2026-12-26/ART-BRIEF.md): actual approved port depot Map M70–72 and default M70 Board. Distinct [M71 Trạm băng](../art/source/maps/tiep-suc-tram-bang-ground-2026-12-26/ART-BRIEF.md) and [M72 Đài tín hiệu](../art/source/maps/tiep-suc-dai-tin-hieu-ground-2026-12-26/ART-BRIEF.md) Board-only assets, independently actual both widths GO, separate original masters; existing stage override IDs preserved. C10 flag false only in candidate, final actual reflow/native targeted pending. C7–9 targeted/visual fully GO. No mechanics or save changes.

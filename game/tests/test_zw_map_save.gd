@@ -120,6 +120,9 @@ func win_stage(n: int) -> bool:
 	if battle == null:
 		return false
 	battle.finish_loading()
+	if n in [70,71,72]:
+		var qualified: String = {70:"ground-mang-tiep-suc",71:"ground-tiep-suc-tram-bang",72:"ground-tiep-suc-dai-tin-hieu"}[n]
+		ck(battle.board.background != null and battle.board.background.resource_path == "res://assets/bg/%s.webp" % qualified, "actual qualified C10 default/override Board %d" % n)
 	battle.set_process(false)
 	var cells := winning_formation(battle)
 	ck(not cells.is_empty(), "deterministic QA formation wins %d" % n)
@@ -178,7 +181,8 @@ func check_unlocked_world(expected_shards: Dictionary) -> void:
 			var expected:= "Chương 10 · Đã qua 0/%d màn" % nodes.size() if code == "vi" else "Chapter 10 · 0/%d cleared" % nodes.size()
 			ck(network != null and not network.disabled and network.text == ("Mạng tiếp sức thế giới" if code == "vi" else "World relay")
 				and network.size.y >= 44 and map.selected == 70 and expected in map.route_status.text
-				and (("Nền tạm" if code == "vi" else "Temporary art") in map.route_status.text), "%s %s chapter10 count and temp art truthful" % [code, dims])
+				and not (("Nền tạm" if code == "vi" else "Temporary art") in map.route_status.text)
+				and map._field.texture.resource_path == "res://assets/bg/map-mang-tiep-suc.webp", "%s %s chapter10 count and qualified map art truthful" % [code, dims])
 			ck(map.stage_buttons.size() == nodes.size() and map.stage_buttons[70].size.is_equal_approx(Vector2(58, 58)) and map.fight_button.size.y >= 44,
 				"%s %s complete actual buttons, ordinary 70 marker and touch heights" % [code, dims])
 			var map_rect: Rect2 = app._host.get_global_rect().grow(1.0)
