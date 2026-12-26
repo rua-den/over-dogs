@@ -1,6 +1,16 @@
 extends RefCounted
 ## Exact VI source messages, reviewed EN display only; IDs and proper dog names remain unchanged.
 const EN := {
+	"Xoáy nhảy phóc qua bao thóc cuối kho.": "Xoáy clears the last grain sack in one leap.",
+	"Đến cửa, nó ngoái lại. Đủ cả đàn mới đi.": "At the door, Xoáy waits for the whole pack.",
+	"Mái chòi dột. Bông nằm trên ổ rơm khô.": "The hut roof leaks. Bông has a dry patch of straw.",
+	"Nghe tiếng chân ngoài cửa, nó xích vào trong.": "Paws patter outside. Bông scoots over.",
+	"Xù trượt chân trên bậc rêu, liền cúi chào.": "Xù slips on the mossy step and takes a bow.",
+	"Thấy cả đàn vẫy đuôi, nó cúi chào lần nữa.": "Tails start wagging. Xù takes another.",
+	"Xem lại chuyện của %s": "Revisit %s’s story",
+	"Đóng chuyện của %s": "Close %s’s story",
+	"Đổi cún máu dày ra trước khi nhắm chuột đầu đàn.": "Put a high-HP dog in front before targeting the rat leader.",
+	"Dời cún sủa xa lên gần nhưng vẫn che chắn cho nó.": "Move a ranged barker closer, but keep it protected.",
 	"1/3 · Chạm cún để xem kỹ năng.": "1/3 · Tap a pup to see its skill.",
 	"2/3 · Chạm ô khác để đổi chỗ.": "2/3 · Tap another tile to move.",
 	"2/3 · Chọn cún rồi chạm ô khác.": "2/3 · Select a pup, then another tile.",

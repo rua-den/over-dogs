@@ -11,6 +11,7 @@ const TRAIL_BOTTOM := 24.0
 const SELECT_PAD := 11.0
 const FoePreview := preload("res://ui/screens/foe_preview.gd")
 const TacticalCue := preload("res://ui/battle_fx/tactical_cue.gd")
+const RecruitRelay := preload("res://ui/story/recruit_relay.gd")
 const FLAG_ICON: Texture2D = preload("res://ui/icons/flag.svg")
 const TEMP_MAP := preload("res://assets/bg/map-2.webp")
 ## Vị trí ngang (0..1) của từng màn, đi từ dưới lên.
@@ -43,6 +44,7 @@ var _info: VBoxContainer
 var _routes: Dictionary = {}
 var _chapters: Dictionary = {}
 var _reveal_ticket := 0
+var _memory_toggle: Button
 
 
 func build() -> void:
@@ -139,6 +141,13 @@ func _enter_selected() -> void:
 			app.open_lesson_setup()
 	else:
 		app.open_stage(selected)
+
+
+func back() -> void:
+	if is_instance_valid(_memory_toggle) and _memory_toggle.button_pressed:
+		_memory_toggle.button_pressed = false
+		return
+	super.back()
 
 
 func _resize_field() -> void:
@@ -423,11 +432,13 @@ func _pick(n: int) -> void:
 func _fit_map_window() -> void:
 	if not is_instance_valid(_map_window):
 		return
-	var compact: bool = chapter >= 10 and app._host.size.y <= 660.0
+	var needs_room := chapter >= 10 or selected in [40, 47, 52]
+	var compact: bool = needs_room and app._host.size.y <= 660.0
 	_map_window.custom_minimum_size.y = 132.0 if compact else 170.0
 
 
 func _show_info() -> void:
+	_memory_toggle = null
 	_fit_map_window()
 	for n: int in stage_buttons:
 		_style(stage_buttons[n], n)
@@ -436,12 +447,25 @@ func _show_info() -> void:
 		node.queue_free()
 	var stage := GameData.stage(selected)
 	var goal: String = {"hold": "Giữ cọc", "survive": "Sống sót"}.get(stage.goal, "Đuổi hết quái")
-	_info.add_child(wrapped(OdLocale.text("Màn %d · %s", [selected, OdLocale.text(stage.name)]), 18, UiTheme.INK, true))
-	_info.add_child(wrapped("%s. %s" % [OdLocale.text(goal), OdLocale.text(stage.tip)], 14, UiTheme.MUTED))
+	var heading := wrapped(OdLocale.text("Màn %d · %s", [selected, OdLocale.text(stage.name)]), 18, UiTheme.INK, true)
+	var memory: Dictionary = {} if lesson else RecruitRelay.retrospective(player, selected)
+	var details := _info
+	if memory.is_empty():
+		_info.add_child(heading)
+	else:
+		details = _add_recruit_memory(heading, memory)
+	var preview_tip := String(stage.tip)
+	if selected <= player.state.claimed:
+		# These original first-clear tips also promise a recruitment; a replay cannot grant it again.
+		if selected == 47:
+			preview_tip = "Đổi cún máu dày ra trước khi nhắm chuột đầu đàn."
+		elif selected == 52:
+			preview_tip = "Dời cún sủa xa lên gần nhưng vẫn che chắn cho nó."
+	details.add_child(wrapped("%s. %s" % [OdLocale.text(goal), OdLocale.text(preview_tip)], 14, UiTheme.MUTED))
 
 	var foes := HFlowContainer.new()
 	foes.add_theme_constant_override("h_separation", 2)
-	_info.add_child(foes)
+	details.add_child(foes)
 	var counts := {}
 	for placed: Dictionary in stage.foes:
 		counts[placed.foe] = int(counts.get(placed.foe, 0)) + 1
@@ -455,19 +479,63 @@ func _show_info() -> void:
 		group.add_child(UiTheme.label("×%d" % counts[id], 13, UiTheme.INK, true))
 		foes.add_child(group)
 	if not lesson and not TacticalCue.describe(selected).is_empty():
-		_info.add_child(TacticalCue.make(selected))
+		details.add_child(TacticalCue.make(selected))
 	if player.lends_may(selected):
-		_info.add_child(wrapped("Mây sang giúp trận này.", 14, UiTheme.HP, true))
+		details.add_child(wrapped("Mây sang giúp trận này.", 14, UiTheme.HP, true))
 	if lesson:
 		route_status.text = OdLocale.text("Chạm màn 1 có viền xanh ngọc trên đường mòn." if not _lesson_node_picked else "Đây là đối thủ. Xem mục tiêu rồi vào xếp cún.")
 		fight_button.disabled = not _lesson_node_picked
 		fight_button.text = OdLocale.text("Xếp cún")
 		UiTheme.set_gold(fight_button, _lesson_node_picked)
 		if app.practice_lesson:
-			_info.add_child(wrapped(OdLocale.text("Sân tập · Không tốn bữa ăn, không tính thưởng."), 14, UiTheme.GOLD, true))
+			details.add_child(wrapped(OdLocale.text("Sân tập · Không tốn bữa ăn, không tính thưởng."), 14, UiTheme.GOLD, true))
 		return
-	_info.add_child(wrapped(_reward_text(selected), 14, UiTheme.GOLD, true))
+	details.add_child(wrapped(_reward_text(selected), 14, UiTheme.GOLD, true))
 	fight_button.text = OdLocale.text("Đánh lại màn %d" if selected <= player.state.claimed else "Đánh màn %d", selected)
+
+
+## An earned story is optional. The portrait toggles two views of the existing info
+## card; opening it never rebuilds the reward preview or refreshes the player's day.
+func _add_recruit_memory(heading: Label, memory: Dictionary) -> VBoxContainer:
+	var title_row := row(_info, 6)
+	heading.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	title_row.add_child(heading)
+	var toggle := Button.new()
+	_memory_toggle = toggle
+	toggle.name = "RecruitMemoryToggle"
+	toggle.focus_mode = Control.FOCUS_ALL
+	toggle.set_meta("skill_focus_accept", true) # Inspecting by Enter must not start a fight.
+	toggle.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
+	toggle.toggle_mode = true
+	toggle.custom_minimum_size = Vector2(50, 50) # >=44 physical px at the 320px test width.
+	toggle.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	toggle.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toggle.expand_icon = true
+	toggle.add_theme_constant_override("icon_max_width", 30)
+	var dog_id := String(memory.dog)
+	toggle.icon = load("res://assets/portraits/%s.webp" % GameData.dog(dog_id).art)
+	var dog_label := player.dog_name(dog_id)
+	toggle.accessibility_name = OdLocale.text("Xem lại chuyện của %s", dog_label)
+	toggle.tooltip_text = toggle.accessibility_name
+	title_row.add_child(toggle)
+	var story := VBoxContainer.new()
+	story.name = "RecruitMemoryLines"
+	story.add_theme_constant_override("separation", 6)
+	for line: String in memory.lines:
+		story.add_child(wrapped(OdLocale.text(line), 15, UiTheme.INK))
+	story.hide()
+	_info.add_child(story)
+	var details := VBoxContainer.new()
+	details.name = "StageDetails"
+	details.add_theme_constant_override("separation", 6)
+	_info.add_child(details)
+	toggle.toggled.connect(func(open: bool) -> void:
+		details.visible = not open
+		story.visible = open
+		UiTheme.set_gold(toggle, open)
+		toggle.accessibility_name = OdLocale.text("Đóng chuyện của %s" if open else "Xem lại chuyện của %s", dog_label)
+		toggle.tooltip_text = toggle.accessibility_name)
+	return details
 
 
 func _reward_text(n: int) -> String:
