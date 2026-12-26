@@ -18,29 +18,29 @@
   "stages": [
     {
       "id": 51,
-      "map": "res://assets/bg/ground-ben-nuoc.webp",
-      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "map": "res://assets/bg/map-gieng-co.webp",
+      "board": "res://assets/bg/ground-gieng-co.webp",
       "temporary": true,
       "cues": []
     },
     {
       "id": 52,
-      "map": "res://assets/bg/ground-ben-nuoc.webp",
-      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "map": "res://assets/bg/map-gieng-co.webp",
+      "board": "res://assets/bg/ground-gieng-co.webp",
       "temporary": true,
       "cues": []
     },
     {
       "id": 56,
-      "map": "res://assets/bg/ground-ben-nuoc.webp",
-      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "map": "res://assets/bg/map-gieng-co.webp",
+      "board": "res://assets/bg/ground-gieng-co.webp",
       "temporary": true,
       "cues": []
     },
     {
       "id": 60,
-      "map": "res://assets/bg/ground-ben-nuoc.webp",
-      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "map": "res://assets/bg/map-gieng-co.webp",
+      "board": "res://assets/bg/ground-gieng-co.webp",
       "temporary": true,
       "cues": [
         "windup",

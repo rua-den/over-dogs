@@ -1,0 +1,64 @@
+{
+  "status": "DERIVED_AWAITING_NATIVE_REVIEW",
+  "generated_via": "one genuine native ImageGen call exact prompt.txt after C5 dual-role approval",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1707493,
+    "sha256": "a7e6b3178081a675604a378df160c9b90dd639919c3608f1ca2b7873999efdd8",
+    "git_blob": "8f59e1140ead9b91ecb6dc4126cdc266c41dfa46",
+    "archive": "e4aa6922821d73cae7a9bfcd3bfb07898ba317d1"
+  },
+  "board": {
+    "path": "ground-gieng-co.webp",
+    "runtime": "game/assets/bg/ground-gieng-co.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 337656,
+    "sha256": "d3dcb9006bd32aa4ee5b73e94697991a66fb33c75eac9b0c7816c44566aa2304",
+    "git_blob": "f0e905376c3e764f1f9c36c148883081fa63442c",
+    "operation": "full original square 1254² uniform Lanczos lossless WebP method6 RGB; mipmaps true"
+  },
+  "map": {
+    "path": "map-gieng-co.webp",
+    "runtime": "game/assets/bg/map-gieng-co.webp",
+    "crop_box": [
+      934,
+      0,
+      1254,
+      320
+    ],
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 304170,
+    "sha256": "b93ffb2b702339078d61e329fbb923300f3d5e4eb9a93a380b3701e582a46229",
+    "git_blob": "4129f357d5bf7e0e0ea6d1dac2b121d3e57db1ff",
+    "operation": "Design-chosen 320-square crop from authentic right-side old well masonry, uniform Lanczos lossless WebP method6 RGB; mipmaps true; normal Map tint/parallax untouched",
+    "status": "PENDING_ACTUAL_NATIVE_MAP_REVIEW"
+  },
+  "baseline": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
+  "baseline_actual_frame_run": 51915404364,
+  "chapter": 6,
+  "stages": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+  ],
+  "prior_art": "ground-ben-nuoc",
+  "art_temporary": true,
+  "native_qualification": "PENDING"
+}
