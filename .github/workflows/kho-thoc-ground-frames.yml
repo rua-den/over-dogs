@@ -1,0 +1,55 @@
+name: Kho thoc native ground framebuffer
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/kho-thoc-ground-imagegen']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            game
+            docs/qa/kho-thoc-ground
+      - name: Verify official native engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --show-error --silent --location --retry 2 --output "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version
+      - name: Capture map setup fight and genuine cues in two sizes
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/ground-review"
+          export XDG_DATA_HOME="$RUNNER_TEMP/ground-capture-$GITHUB_SHA"
+          mkdir -p "$out"
+          printf '%s\n' "$GITHUB_SHA" > "$out/source-commit.txt"
+          "$RUNNER_TEMP/godot" --headless --path game --editor --import 2>&1 | tee "$out/import.log"
+          xvfb-run -a -s '-screen 0 1200x1200x24 +extension GLX' "$RUNNER_TEMP/godot" --display-driver x11 --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --path game -s "$GITHUB_WORKSPACE/docs/qa/kho-thoc-ground/capture_ground_review.gd" -- "$GITHUB_WORKSPACE/docs/qa/kho-thoc-ground/ground-capture-config.json" "$out" 2>&1 | tee "$out/capture.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL CAPTURE:' "$out/capture.log" "$out/import.log"; then exit 1; fi
+          grep -E 'GROUND_CAPTURE NATIVE_FRAMEBUFFER checks=[0-9]+ failures=0 routes=8 captures=26' "$out/capture.log"
+          test "$(find "$out" -maxdepth 1 -name '*.png' | wc -l)" -eq 26
+          (cd "$out" && sha256sum *.png > SHA256SUMS)
+          test -s "$out/ground-report.json"
+      - name: Preserve actual exact-revision framebuffer evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kho-thoc-ground-${{ github.sha }}
+          path: ${{ runner.temp }}/ground-review
+          retention-days: 7
+          if-no-files-found: error

@@ -69,7 +69,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PIXEL_QA",
+      "status": "RELEASED",
       "result": {
         "raw_archive": "8112f3ac3d2a7dfc1a844bd16c5971f32011a752",
         "raw_sha256": "0e15649165dd9e1d42801f4e06bc4a89296f353e1f9a7d47b485cf359eae1a88",
@@ -78,8 +78,11 @@
         "map_runtime": "game/assets/bg/map-khong-gian-sau.webp",
         "corrected_native_preview": "ff62d602e3c7b9b4867b272291eb5f087012eaf5",
         "actual_frame_run": 51911461373,
-        "visual": "Board and Map GO by Design and independent QA; final gate pending",
-        "remaining_temporary_after_qualified": 8
+        "visual": "Board+Map GO, full native 115/115 and actual final 28 frames GO; 39 traces exact",
+        "remaining_temporary_after_qualified": 8,
+        "merged_main": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
+        "release": "26.12.2026-patch007",
+        "qualified_candidate": "69707bddd088f36228355b7b8272863d18ba4d37"
       }
     },
     {
@@ -125,8 +128,20 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "PIXEL_QA_GO_FINAL_NATIVE_GATE_PENDING",
+      "result": {
+        "raw_archive": "586e8bfd84a4626e532522d1c0aab83151992efa",
+        "raw_sha256": "676dd6e96409d612c8fc6fc407e6225bd94b1c31ca8e007fd15052737c2def0f",
+        "board_webp_sha256": "85d9d0b65c49a6dc6740791faa78d5ecfdee20d7d86f55513434ec9c8821ae37",
+        "map_webp_sha256": "addca9f3f590dea8ad47d478b600c6bcf6c7eb6d5b783b68d69c0914f9b13b1c",
+        "map_runtime": "game/assets/bg/map-kho-thoc.webp",
+        "actual_native_preview": "d37391e7f9cdd2226a3668e73cd2e56f669cc42c",
+        "actual_frame_run": 51912968479,
+        "frames": 26,
+        "checks": 673,
+        "visual": "Design + independent QA Board/Map GO; 8 exact route witnesses; final combined gate pending",
+        "batch": "26.12.2026-patch008"
+      }
     },
     {
       "id": "od-bg-ruong-ngo",
@@ -171,8 +186,20 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "PIXEL_QA_GO_FINAL_NATIVE_GATE_PENDING",
+      "result": {
+        "raw_archive": "9f7989918a3c0ecd01675f40a79d131b8ebdd794",
+        "raw_sha256": "51259ae95fd6b095a5c831e3f72308f6213ca35dcff25678808d6a2f7dd60140",
+        "board_webp_sha256": "4c7cf36aa457d567b5110a36a17e23a079bece2082255bab04443f7525c7f6a8",
+        "map_webp_sha256": "d8eb60861341bc1c4984d75d437944879926d0bb3d923d9bf0dc94faeed1a4d8",
+        "map_runtime": "game/assets/bg/map-ruong-ngo.webp",
+        "actual_native_preview": "02a98d86b2f72d562187c6764bc0238eeb123273",
+        "actual_frame_run": 51914580312,
+        "frames": 26,
+        "checks": 753,
+        "visual": "Design + independent QA Board/Map GO; 8 exact route witnesses; final combined gate pending",
+        "batch": "26.12.2026-patch008"
+      }
     },
     {
       "id": "od-bg-gieng-co",
@@ -217,8 +244,20 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "PIXEL_QA_GO_FINAL_NATIVE_GATE_PENDING",
+      "result": {
+        "raw_archive": "e4aa6922821d73cae7a9bfcd3bfb07898ba317d1",
+        "raw_sha256": "a7e6b3178081a675604a378df160c9b90dd639919c3608f1ca2b7873999efdd8",
+        "board_webp_sha256": "d3dcb9006bd32aa4ee5b73e94697991a66fb33c75eac9b0c7816c44566aa2304",
+        "map_webp_sha256": "b93ffb2b702339078d61e329fbb923300f3d5e4eb9a93a380b3701e582a46229",
+        "map_runtime": "game/assets/bg/map-gieng-co.webp",
+        "actual_native_preview": "a50ed2f5a1541927a5c144bf301e4f0b0073ffd7",
+        "actual_frame_run": 51915726398,
+        "frames": 28,
+        "checks": 841,
+        "visual": "Design + independent QA Board/Map GO; 8 exact route witnesses; final combined gate pending",
+        "batch": "26.12.2026-patch008"
+      }
     },
     {
       "id": "od-bg-dong-nuoc",
@@ -601,5 +640,25 @@
       "result": null
     }
   ],
-  "comment": "14 initial ground records = 9 temporary chapters + four stage-variant plates for five actual override IDs + one explicit tower-mode placeholder. Split M68/69 or weekly only on actual visual need. Finite planned inputs, not produced images."
+  "comment": "14 initial ground records = 9 temporary chapters + four stage-variant plates for five actual override IDs + one explicit tower-mode placeholder. Split M68/69 or weekly only on actual visual need. Finite planned inputs, not produced images.",
+  "current_release": {
+    "version": "26.12.2026-patch007",
+    "main": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
+    "chapters_temporary": 8,
+    "stages_temporary": 45
+  },
+  "pending_batch": {
+    "version": "26.12.2026-patch008",
+    "chapters": [
+      4,
+      5,
+      6
+    ],
+    "stages": 30,
+    "temporary_chapters_after_qualified": 5,
+    "temporary_stages_after_qualified": 15,
+    "status": "PIXEL_QA_GO_FINAL_NATIVE_GATE_PENDING",
+    "baseline": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
+    "note": "Not deployed. Final exact after flag-removal and native full gate required."
+  }
 }

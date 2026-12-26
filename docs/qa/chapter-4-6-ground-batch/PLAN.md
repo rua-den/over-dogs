@@ -1,0 +1,9 @@
+# Chapter 4–6 ground batch · patch008 candidate
+
+Base `9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1` patch007; C12 preserved. Only three chapter map/board assets and their truthful availability flags, version and relevant tests, not combat, rewards, state, or map geometry. Three genuine ImageGen calls; exact native dual-role Design and QA independently GO, no retries. The full raw masters, derived WebPs, exact crop coordinates and provenance are recorded per chapter under `art/source/maps`. Integrated batch branch owns merge. Source PRs 42/43 are not separate release promises.
+
+- C4 Kho thóc: exact preview d37391e7f9cdd2226a3668e73cd2e56f669cc42c, [run 51912968479](https://github.com/rua-den/over-dogs/actions/runs/51912968479), 26 actual PNGs, 673/673, eight identical route witnesses. Board and Map GO.
+- C5 Ruộng ngô: exact preview 02a98d86b2f72d562187c6764bc0238eeb123273, [run 51914580312](https://github.com/rua-den/over-dogs/actions/runs/51914580312), 26 actual PNGs, 753/753, eight identical route witnesses. Board and Map GO.
+- C6 Giếng cổ: exact preview a50ed2f5a1541927a5c144bf301e4f0b0073ffd7, [run 51915726398](https://github.com/rua-den/over-dogs/actions/runs/51915726398), 28 actual PNGs, 841/841, eight identical route witnesses. Board and Map GO.
+
+Prior targeted exact C4/C5 native trace qualification 260 scenarios, 31,547 ticks, every event/result/save/receipt matched base; native broad 1405/1405. Final release MUST repeat combined 390 scenarios, 50,608 ticks expected; native full 115 scripts; broad 1405 plus flag-driven scope; final actual 80 PNGs and reviewer GO for all three after clearing temp labels. Exact real Godot Web export/package verification then join main. No new mechanics, no altered engine/check thresholds. Windows/controller/physical Android/human retention/FPS NOT_RUN.

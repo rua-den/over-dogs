@@ -1,0 +1,85 @@
+{
+  "status": "PIXEL_QA_GO_FINAL_NATIVE_GATE_PENDING",
+  "generated_via": "one genuine native ImageGen call exact prompt.txt after C4 dual-role approval",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1823390,
+    "sha256": "51259ae95fd6b095a5c831e3f72308f6213ca35dcff25678808d6a2f7dd60140",
+    "git_blob": "7940a0eccda1337e93ce7f1ba64aafef8f2b5ba0",
+    "archive": "9f7989918a3c0ecd01675f40a79d131b8ebdd794"
+  },
+  "board": {
+    "path": "ground-ruong-ngo.webp",
+    "runtime": "game/assets/bg/ground-ruong-ngo.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 362076,
+    "sha256": "4c7cf36aa457d567b5110a36a17e23a079bece2082255bab04443f7525c7f6a8",
+    "git_blob": "6f1eaa507c814e3ea5c717863d6b4ed327d674d8",
+    "operation": "full original square 1254² uniform Lanczos lossless WebP method6 RGB; mipmaps true"
+  },
+  "map": {
+    "path": "map-ruong-ngo.webp",
+    "runtime": "game/assets/bg/map-ruong-ngo.webp",
+    "crop_box": [
+      854,
+      0,
+      1254,
+      400
+    ],
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 359336,
+    "sha256": "d8eb60861341bc1c4984d75d437944879926d0bb3d923d9bf0dc94faeed1a4d8",
+    "git_blob": "204e32e0c7c06d986e8f673d8c632587f795eecf",
+    "operation": "400-square raw source crop includes hanging corn+watch hut and quiet foreground, uniform Lanczos lossless WebP method6 RGB; Design approved candidate crop, mipmaps true; normal Map tint/parallax unchanged",
+    "status": "ACTUAL_NATIVE_MAP_VISUAL_GO"
+  },
+  "baseline": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
+  "baseline_actual_frame_run": 51914233933,
+  "chapter": 5,
+  "stages": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "prior_art": "ground-dau-lang",
+  "art_temporary": false,
+  "native_qualification": {
+    "status": "VISUAL_GO_PRIOR_TO_FINAL_SEAL",
+    "preview": "02a98d86b2f72d562187c6764bc0238eeb123273",
+    "run": 51914580312,
+    "frame_count": 26,
+    "checks": 753,
+    "roles": [
+      "Board",
+      "Map"
+    ],
+    "reviewers": [
+      "Design",
+      "independent QA"
+    ],
+    "routing_witnesses": 8,
+    "final_batch": "26.12.2026-patch008",
+    "final_native_suite": "PENDING",
+    "final_frames": "PENDING",
+    "windows": "NOT_RUN",
+    "controller": "NOT_RUN",
+    "physical_android": "NOT_RUN"
+  }
+}

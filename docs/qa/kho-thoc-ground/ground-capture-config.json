@@ -1,0 +1,50 @@
+{
+  "surfaces": [
+    {
+      "lang": "vi",
+      "px": [
+        320,
+        568
+      ]
+    },
+    {
+      "lang": "en",
+      "px": [
+        412,
+        915
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": 31,
+      "map": "res://assets/bg/map-kho-thoc.webp",
+      "board": "res://assets/bg/ground-kho-thoc.webp",
+      "temporary": false,
+      "cues": []
+    },
+    {
+      "id": 33,
+      "map": "res://assets/bg/map-kho-thoc.webp",
+      "board": "res://assets/bg/ground-kho-thoc.webp",
+      "temporary": false,
+      "cues": []
+    },
+    {
+      "id": 38,
+      "map": "res://assets/bg/map-kho-thoc.webp",
+      "board": "res://assets/bg/ground-kho-thoc.webp",
+      "temporary": false,
+      "cues": []
+    },
+    {
+      "id": 40,
+      "map": "res://assets/bg/map-kho-thoc.webp",
+      "board": "res://assets/bg/ground-kho-thoc.webp",
+      "temporary": false,
+      "cues": [
+        "summon"
+      ]
+    }
+  ]
+}
