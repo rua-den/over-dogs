@@ -29,7 +29,7 @@ jobs:
             docs/qa/tower-ground
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 11656ec1e2806606e72abbb9dacd61bdce8b60ce
+          ref: d45a5afb9338ef05ec453440c823d54f2cbaf4e4
           path: baseline
           persist-credentials: false
           sparse-checkout: game
@@ -49,7 +49,7 @@ jobs:
           out="$RUNNER_TEMP/tower-ground"
           mkdir -p "$out"
           printf '%s\n' "$GITHUB_SHA" > "$out/source-commit.txt"
-          printf '%s\n' 11656ec1e2806606e72abbb9dacd61bdce8b60ce > "$out/base-commit.txt"
+          printf '%s\n' d45a5afb9338ef05ec453440c823d54f2cbaf4e4 > "$out/base-commit.txt"
           export XDG_DATA_HOME="$RUNNER_TEMP/tower-ground-capture-ci-tests"
           mkdir -p "$XDG_DATA_HOME"
           "$RUNNER_TEMP/godot" --headless --path game --editor --import 2>&1 | tee "$out/import.log"
@@ -75,8 +75,8 @@ jobs:
           export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/tower-ground-capture-XXXXXX")"
           xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/tower-ground/capture_tower.gd" -- "$out" 2>&1 | tee "$out/capture.log"
           if grep -E 'SCRIPT ERROR|Parse Error|FAIL CAPTURE:' "$out/capture.log"; then exit 1; fi
-          grep -E 'TOWER_CAPTURE NATIVE_FRAMEBUFFER .*failures=0 routes=14 captures=46' "$out/capture.log"
-          test "$(find "$out" -maxdepth 1 -name '*.png' | wc -l)" -eq 46
+          grep -E 'TOWER_CAPTURE NATIVE_FRAMEBUFFER .*failures=0 routes=14 captures=60' "$out/capture.log"
+          test "$(find "$out" -maxdepth 1 -name '*.png' | wc -l)" -eq 60
           (cd "$out" && sha256sum *.png > SHA256SUMS)
       - name: Preserve actual evidence
         if: always()

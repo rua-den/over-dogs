@@ -1,0 +1,134 @@
+{
+  "source_commit": "fe012e94ae6251d4c25490341a3f36c9b305a197",
+  "base_commit": "5754f6c83a64a5a2abee311cbb767ed123f9b1e3",
+  "version": "26.12.2026-patch010",
+  "verification_only": true,
+  "site_size_gate": "PASS",
+  "site_file_cap": 26214400,
+  "site_pck_target": 24000000,
+  "pck_entries": 765,
+  "pck_entry_hashes": "PASS",
+  "pck_resource_differential": "PASS_EXACT_SCENE_ID_ONLY",
+  "pck_changed_resources": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/imported/ground-do-thi.webp-3b4422548ddf49565718bcacab3ec823.ctex",
+    ".godot/imported/ground-dong-nuoc.webp-6eb294888bd08f9b83641c58a1676b8c.ctex",
+    ".godot/imported/ground-kho-thoc.webp-45f1e6c90c2cab5d86f5776192536b87.ctex",
+    ".godot/imported/ground-lien-vung-ven-bien.webp-80b7818860a41b911b098c7a3164f88e.ctex",
+    ".godot/imported/ground-lien-vung.webp-8f766d2de1049e25bc388bdc5caae9a5.ctex",
+    ".godot/imported/ground-mang-tiep-suc.webp-62b00d41ebf6c57422fb2a8a042c9c39.ctex",
+    ".godot/imported/ground-phong-tuyen-quy-dao.webp-eb569663d501af0f6bf6849a510032d7.ctex",
+    ".godot/imported/ground-quy-dao-vanh-dai.webp-fe1259897f120fc949561c56537c0690.ctex",
+    ".godot/imported/ground-ruong-ngo.webp-bc1aa0b481b73841fc88808648a7465c.ctex",
+    ".godot/imported/ground-tiep-suc-dai-tin-hieu.webp-84974cdf7b63ec2019613d22b76f2aa4.ctex",
+    ".godot/imported/ground-tiep-suc-tram-bang.webp-282f6c5f90040f3ca8ec8b856b9a0567.ctex",
+    ".godot/imported/map-do-thi.webp-aac5bc3488ac9ef430b46d4f4bc3e797.ctex",
+    ".godot/imported/map-dong-nuoc.webp-13e07050f46e9a377e1d13d9646f24f7.ctex",
+    ".godot/imported/map-lien-vung.webp-d2abd3e847cb81c3c60a998cd2f37b1c.ctex",
+    ".godot/imported/map-mang-tiep-suc.webp-f4daf3f842fd3017e8eaf97d1b8e4116.ctex",
+    "project.binary"
+  ],
+  "unchanged_payloads": 748,
+  "scene_metadata": {
+    "path": ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    "size_bytes": 861,
+    "field": "_bundled.node_ids PackedInt32Array[0]",
+    "offset": [
+      685,
+      688
+    ],
+    "old_id": 1369416945,
+    "new_id": 193529588,
+    "outside_field_equal": true,
+    "old_sha256": "e2faee014f026a29138de65b247d397d29e13df129ffcd5834e7e53677bf1ebd",
+    "new_sha256": "b72dcf4ed6dc9113efb1def4176497dd1dab2e1b40495f38e18a59de1032cb63",
+    "pinned_engine_source": {
+      "export_repack": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/editor/export/editor_export_platform.cpp#L993-L1019",
+      "text_missing_id": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/scene/resources/resource_format_text.cpp#L185-L205",
+      "generate_id": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/scene/resources/packed_scene.cpp#L1099-L1123",
+      "serialize_id_array": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/scene/resources/packed_scene.cpp#L1781-L1782",
+      "random_id": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/core/io/resource_uid.cpp#L104-L116",
+      "variant_encoding": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/core/io/resource_format_binary.cpp#L479-L487"
+    },
+    "actual_native_scene_state_equal": true,
+    "qa_probe_log_sha256": "880fa4e455a59587cf35bd7f16a31954f69b49832a116001236762d5b4446d37",
+    "explanation": "Exporter repacks the one-node source scene; absent source unique_id becomes unassigned, packing obtains a random positive 31-bit ID and stores it separately. In this exact one-root scene no connections or ID paths exist. Everything except the single typed integer is byte-identical."
+  },
+  "all_tracked_game_files": 1032,
+  "changes_since_previous": [
+    "game/assets/SOURCES.md",
+    "game/assets/bg/ground-do-thi.webp.import",
+    "game/assets/bg/ground-dong-nuoc.webp.import",
+    "game/assets/bg/ground-kho-thoc.webp.import",
+    "game/assets/bg/ground-lien-vung-ven-bien.webp.import",
+    "game/assets/bg/ground-lien-vung.webp.import",
+    "game/assets/bg/ground-mang-tiep-suc.webp.import",
+    "game/assets/bg/ground-phong-tuyen-quy-dao.webp.import",
+    "game/assets/bg/ground-quy-dao-vanh-dai.webp.import",
+    "game/assets/bg/ground-ruong-ngo.webp.import",
+    "game/assets/bg/ground-tiep-suc-dai-tin-hieu.webp.import",
+    "game/assets/bg/ground-tiep-suc-tram-bang.webp.import",
+    "game/assets/bg/map-do-thi.webp.import",
+    "game/assets/bg/map-dong-nuoc.webp.import",
+    "game/assets/bg/map-lien-vung.webp.import",
+    "game/assets/bg/map-mang-tiep-suc.webp.import",
+    "game/project.godot",
+    "game/tools/web/README.md",
+    "game/tools/web/package_web.py",
+    "game/tools/web/test_package_web.py"
+  ],
+  "official_web_zip_sha256": "db4f4b1b66353f7e33e0f190dc2e608e50970a1995e8ad9628e8d2852e57105a",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "engine_binary_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "raw_wasm_sha256": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+  "static_binary_validation": "PASS",
+  "tests_excluded": true,
+  "files": {
+    "index.apple-touch-icon.png": {
+      "sha256": "1d969b73ffc92f8798c19fd3cbd28197d5d28b41262616777736d39c45fa6c02",
+      "size": 28818
+    },
+    "engine.bin": {
+      "sha256": "c69e90b67795bbefcc0346fcf9542fc9182c793ec6c07d0a34333bc53068d486",
+      "size": 9564619
+    },
+    "index.audio.position.worklet.js": {
+      "sha256": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9",
+      "size": 2968
+    },
+    "index.html": {
+      "sha256": "6cc14fd90f8d1424670d43dc06fdae2398a58fcdc2f23a902bdde434c221d157",
+      "size": 12496
+    },
+    "index.pck": {
+      "sha256": "8528cb7d14c3dd637805a1763840dfbc0c5d718065e7ee13816cbfaf759fa86c",
+      "size": 23881088
+    },
+    "index.js": {
+      "sha256": "f33cfbaba74a92b9948978f26cbc5ab1cdf3630704d735c3d68c196086f5319e",
+      "size": 283224
+    },
+    "index.icon.png": {
+      "sha256": "aebb196618478f854db2173b3915871a57b3b1b9b3bd0331753aa91443fe77f9",
+      "size": 70497
+    },
+    "index.audio.worklet.js": {
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "size": 7298
+    },
+    "milo-run.png": {
+      "sha256": "22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d",
+      "size": 793830
+    },
+    "index.png": {
+      "sha256": "939d5d8091785cb41780d43376c0de70d45673a4e47051b66f78ca5912ee648d",
+      "size": 70469
+    }
+  },
+  "total_bytes": 34715307,
+  "original_failed_log_sha256": "0ff3bee4c39dc1de4ffe852deaba5e970d91e33c039a79afdf453df479d4145c",
+  "raw_export_pck_unchanged": true,
+  "browser_playtest": "NOT_RUN",
+  "physical_android": "NOT_RUN",
+  "deployment": "NOT_RUN"
+}

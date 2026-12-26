@@ -1,0 +1,323 @@
+{
+  "thresholds": {
+    "base_psnr": 40.0,
+    "base_ssim": 0.985,
+    "mobile_mip_psnr": 40.0,
+    "mobile_mip_ssim": 0.985,
+    "base_p99_abs": 8.0
+  },
+  "base_pck": 28154208,
+  "target": 24000000,
+  "qualities": {
+    "1.0": [
+      {
+        "name": "ground-thap-den.webp",
+        "raw_sha256": "22d3dd73d513cd43f4403f9e776f167e575224118215770fcc00a388c9accd59",
+        "base_ctex_path": ".godot/imported/ground-thap-den.webp-e246f09bcfb2df34972ddaaed3f9c0ba.ctex",
+        "base_ctex_sha256": "37afe93b7f58b7a51d43eba1f008ee096b095ec937cfdf943e015d7a5a69f3ae",
+        "base_ctex_size": 500626,
+        "quality": "1.0",
+        "candidate_ctex_size": 183250,
+        "candidate_ctex_sha256": "62a32ca2a6c74a6ca9d062dba046806e5b54b7f565d650a4134b1cacd9d0db6a",
+        "saving": 317376,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 43.5624,
+            "ssim": 0.979259,
+            "mae": 1.0661,
+            "p95": 3,
+            "p99": 6,
+            "max": 40,
+            "changed_fraction": 0.669319,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 42.8558,
+            "ssim": 0.977625,
+            "mae": 1.1409,
+            "p95": 3,
+            "p99": 7,
+            "max": 33,
+            "changed_fraction": 0.682259,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 42.9693,
+            "ssim": 0.977716,
+            "mae": 1.1621,
+            "p95": 3,
+            "p99": 7,
+            "max": 29,
+            "changed_fraction": 0.69013,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 41.6215,
+            "ssim": 0.975988,
+            "mae": 1.2989,
+            "p95": 4,
+            "p99": 9,
+            "max": 26,
+            "changed_fraction": 0.705729,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 41.4343,
+            "ssim": 0.97318,
+            "mae": 1.381,
+            "p95": 4,
+            "p99": 8,
+            "max": 24,
+            "changed_fraction": 0.727292,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 39.8313,
+            "ssim": 0.966961,
+            "mae": 1.535,
+            "p95": 5,
+            "p99": 10,
+            "max": 28,
+            "changed_fraction": 0.740833,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 42.6001,
+            "ssim": 0.976112,
+            "mae": 1.3,
+            "p95": 4,
+            "p99": 7,
+            "max": 7,
+            "changed_fraction": 0.71,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 41.5285,
+            "ssim": 0.975402,
+            "mae": 1.48,
+            "p95": 5,
+            "p99": 8,
+            "max": 8,
+            "changed_fraction": 0.706667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 40.5341,
+            "ssim": 0.938176,
+            "mae": 1.75,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "changed_fraction": 0.833333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 49.8917,
+            "ssim": 0.999974,
+            "mae": 0.6667,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.666667,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "ground-gieng-co.webp",
+        "raw_sha256": "d3dcb9006bd32aa4ee5b73e94697991a66fb33c75eac9b0c7816c44566aa2304",
+        "base_ctex_path": ".godot/imported/ground-gieng-co.webp-7dd54d29f169f23691bbf53fceec9336.ctex",
+        "base_ctex_sha256": "0bc44041ef96ae7777fbfbd5994c8dcd4112ce28bffe8bb994790b9b724c286d",
+        "base_ctex_size": 467716,
+        "quality": "1.0",
+        "candidate_ctex_size": 167934,
+        "candidate_ctex_sha256": "dea8af78bcc3b873daf564d82e34596a550c4a0bf0f86c2747b49edd6df0a411",
+        "saving": 299782,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 43.9229,
+            "ssim": 0.979605,
+            "mae": 1.0093,
+            "p95": 3,
+            "p99": 5,
+            "max": 42,
+            "changed_fraction": 0.658133,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 42.5718,
+            "ssim": 0.976986,
+            "mae": 1.1192,
+            "p95": 3,
+            "p99": 7,
+            "max": 41,
+            "changed_fraction": 0.67361,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 42.0959,
+            "ssim": 0.976336,
+            "mae": 1.2191,
+            "p95": 3,
+            "p99": 8,
+            "max": 31,
+            "changed_fraction": 0.699518,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 41.502,
+            "ssim": 0.97574,
+            "mae": 1.3265,
+            "p95": 4,
+            "p99": 8,
+            "max": 28,
+            "changed_fraction": 0.715781,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 40.6504,
+            "ssim": 0.972395,
+            "mae": 1.456,
+            "p95": 4,
+            "p99": 9,
+            "max": 36,
+            "changed_fraction": 0.738958,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 40.1196,
+            "ssim": 0.972684,
+            "mae": 1.5458,
+            "p95": 4,
+            "p99": 11,
+            "max": 20,
+            "changed_fraction": 0.755833,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 40.4568,
+            "ssim": 0.969406,
+            "mae": 1.66,
+            "p95": 5,
+            "p99": 9,
+            "max": 11,
+            "changed_fraction": 0.756667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 41.118,
+            "ssim": 0.973913,
+            "mae": 1.72,
+            "p95": 5,
+            "p99": 8,
+            "max": 8,
+            "changed_fraction": 0.853333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 44.451,
+            "ssim": 0.978963,
+            "mae": 1.1667,
+            "p95": 3,
+            "p99": 3,
+            "max": 3,
+            "changed_fraction": 0.666667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 52.902,
+            "ssim": 0.99998,
+            "mae": 0.3333,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.333333,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+Candidate vs exact main base changed tracked game paths: ['game/assets/SOURCES.md', 'game/assets/bg/ground-do-thi.webp.import', 'game/assets/bg/ground-dong-nuoc.webp.import', 'game/assets/bg/ground-kho-thoc.webp.import', 'game/assets/bg/ground-lien-vung-ven-bien.webp.import', 'game/assets/bg/ground-lien-vung.webp.import', 'game/assets/bg/ground-mang-tiep-suc.webp.import', 'game/assets/bg/ground-phong-tuyen-quy-dao.webp.import', 'game/assets/bg/ground-quy-dao-vanh-dai.webp.import', 'game/assets/bg/ground-ruong-ngo.webp.import', 'game/assets/bg/ground-tiep-suc-dai-tin-hieu.webp.import', 'game/assets/bg/ground-tiep-suc-tram-bang.webp.import', 'game/assets/bg/map-do-thi.webp.import', 'game/assets/bg/map-dong-nuoc.webp.import', 'game/assets/bg/map-lien-vung.webp.import', 'game/assets/bg/map-mang-tiep-suc.webp.import', 'game/project.godot', 'game/tools/web/README.md', 'game/tools/web/package_web.py', 'game/tools/web/test_package_web.py']
+PASS verified all 1032 tracked game files
+RUN ['godot', '--version']
+PASS godot-version.log
+RUN ['godot', '--headless', '--path', 'game', '--editor', '--import']
+PASS import.log
+RUN ['godot', '--headless', '--path', 'game', '--export-release', 'Web Playtest', '/workspace/scratch/2e8273507f97/overdogs-late-art/site-patch010-release/commit-fe012e94ae6251d4c25490341a3f36c9b305a197/web-dist/index.html']
+PASS export.log
+RUN ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', 'game/tools/web/package_web.py', 'web-dist', '--site-release']
+PASS packaging.log
+RUN ['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-m', 'unittest', 'discover', '-s', 'game/tools/web', '-v']
+PASS package-tests.log
+RUN ['node', 'game/tools/web/smoke_packaged_shell.cjs', 'web-dist/index.html']
+PASS shell-tests.log
+Traceback (most recent call last):
+  File "/workspace/scratch/2e8273507f97/packaging-dev/export-site-patch010.py", line 171, in <module>
+    assert required.issubset(diff) and set(diff).issubset(allowed_pck), f'Unexpected PCK resource diff: {diff}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unexpected PCK resource diff: ['.godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn', '.godot/imported/ground-do-thi.webp-3b4422548ddf49565718bcacab3ec823.ctex', '.godot/imported/ground-dong-nuoc.webp-6eb294888bd08f9b83641c58a1676b8c.ctex', '.godot/imported/ground-kho-thoc.webp-45f1e6c90c2cab5d86f5776192536b87.ctex', '.godot/imported/ground-lien-vung-ven-bien.webp-80b7818860a41b911b098c7a3164f88e.ctex', '.godot/imported/ground-lien-vung.webp-8f766d2de1049e25bc388bdc5caae9a5.ctex', '.godot/imported/ground-mang-tiep-suc.webp-62b00d41ebf6c57422fb2a8a042c9c39.ctex', '.godot/imported/ground-phong-tuyen-quy-dao.webp-eb569663d501af0f6bf6849a510032d7.ctex', '.godot/imported/ground-quy-dao-vanh-dai.webp-fe1259897f120fc949561c56537c0690.ctex', '.godot/imported/ground-ruong-ngo.webp-bc1aa0b481b73841fc88808648a7465c.ctex', '.godot/imported/ground-tiep-suc-dai-tin-hieu.webp-84974cdf7b63ec2019613d22b76f2aa4.ctex', '.godot/imported/ground-tiep-suc-tram-bang.webp-282f6c5f90040f3ca8ec8b856b9a0567.ctex', '.godot/imported/map-do-thi.webp-aac5bc3488ac9ef430b46d4f4bc3e797.ctex', '.godot/imported/map-dong-nuoc.webp-13e07050f46e9a377e1d13d9646f24f7.ctex', '.godot/imported/map-lien-vung.webp-d2abd3e847cb81c3c60a998cd2f37b1c.ctex', '.godot/imported/map-mang-tiep-suc.webp-f4daf3f842fd3017e8eaf97d1b8e4116.ctex', 'project.binary']

@@ -1,0 +1,206 @@
+{
+  ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn": {
+    "prior": {
+      "size": 861,
+      "sha256": "e2faee014f026a29138de65b247d397d29e13df129ffcd5834e7e53677bf1ebd",
+      "offset": 27953008
+    },
+    "candidate": {
+      "size": 861,
+      "sha256": "b72dcf4ed6dc9113efb1def4176497dd1dab2e1b40495f38e18a59de1032cb63",
+      "offset": 23679888
+    }
+  },
+  ".godot/imported/ground-do-thi.webp-3b4422548ddf49565718bcacab3ec823.ctex": {
+    "prior": {
+      "size": 499474,
+      "sha256": "4c7a109d56785fb9fc72b6328e3efd9df36671b143ab69a8f96bfef111035d1d",
+      "offset": 1372864
+    },
+    "candidate": {
+      "size": 195514,
+      "sha256": "b3f235ec768d0b3b771e7b66cfbfe0e501b5d7617c9388bf33ba805f52a35436",
+      "offset": 1372864
+    }
+  },
+  ".godot/imported/ground-dong-nuoc.webp-6eb294888bd08f9b83641c58a1676b8c.ctex": {
+    "prior": {
+      "size": 505984,
+      "sha256": "b3186ae1da2396b088762d6f29580cd351d9d8ca8cdbcf63062ddf925d8dc76f",
+      "offset": 1872560
+    },
+    "candidate": {
+      "size": 205174,
+      "sha256": "f30050996595592ee7f2bc2c6a4a18a594095922f7d604f54fd32d5ab51e0f61",
+      "offset": 1568592
+    }
+  },
+  ".godot/imported/ground-kho-thoc.webp-45f1e6c90c2cab5d86f5776192536b87.ctex": {
+    "prior": {
+      "size": 481838,
+      "sha256": "0eb1b68b5370cb64d10f76999082413ca7c38dd0688c76cb87fb0a90696e5037",
+      "offset": 2846688
+    },
+    "candidate": {
+      "size": 196818,
+      "sha256": "8c25988de594db8ae42be3efea2b528d38903fd8d032beda5be0d96d0c5cad0c",
+      "offset": 2241920
+    }
+  },
+  ".godot/imported/ground-lien-vung-ven-bien.webp-80b7818860a41b911b098c7a3164f88e.ctex": {
+    "prior": {
+      "size": 584936,
+      "sha256": "a5fe002a6926a5388e07ddc690a19aae5f1a50af2f7e4d67155526639a32ea31",
+      "offset": 3761056
+    },
+    "candidate": {
+      "size": 288584,
+      "sha256": "bf82825af431b5eec7317754e4bdc862a429297211275122596930ee7c358241",
+      "offset": 2871280
+    }
+  },
+  ".godot/imported/ground-lien-vung.webp-8f766d2de1049e25bc388bdc5caae9a5.ctex": {
+    "prior": {
+      "size": 510262,
+      "sha256": "b8b36a013b4c1b93fc968437cf4ae0b533384d0b91055df2346e4d9e590e0bfc",
+      "offset": 4346224
+    },
+    "candidate": {
+      "size": 201940,
+      "sha256": "9f8279aa92da3c9e1375882c1cd3aed84c3c637a079b0c526bae06189ffd3dc8",
+      "offset": 3160096
+    }
+  },
+  ".godot/imported/ground-mang-tiep-suc.webp-62b00d41ebf6c57422fb2a8a042c9c39.ctex": {
+    "prior": {
+      "size": 503612,
+      "sha256": "38dae0503d0380c3a7392433baeaf1c4bd86e3925b797faa04be1ac72925b2f6",
+      "offset": 4856704
+    },
+    "candidate": {
+      "size": 209784,
+      "sha256": "1b0fafbaba1891ed5e393dc08860aa286c7c81a54b6250eb46adaa943f443d53",
+      "offset": 3362256
+    }
+  },
+  ".godot/imported/ground-phong-tuyen-quy-dao.webp-eb569663d501af0f6bf6849a510032d7.ctex": {
+    "prior": {
+      "size": 443626,
+      "sha256": "b209869babe959e7d9ccff387bef8dae3595b37abc72f44b8fb2a38827cc4733",
+      "offset": 5731664
+    },
+    "candidate": {
+      "size": 144318,
+      "sha256": "249fe9c049eecdf30af01936ffb76b1eaebcd610648dc03b022b85bd2f85a437",
+      "offset": 3943392
+    }
+  },
+  ".godot/imported/ground-quy-dao-vanh-dai.webp-fe1259897f120fc949561c56537c0690.ctex": {
+    "prior": {
+      "size": 413430,
+      "sha256": "06bc03d7f6cb67ee016733f2c3094ad127ae62e038230fa22936e7c33bd2c4f8",
+      "offset": 6175520
+    },
+    "candidate": {
+      "size": 111020,
+      "sha256": "2800a8fb403381105d759c6eecaf41fbdc8c9e1f078061da9fa9771ee924b78f",
+      "offset": 4087936
+    }
+  },
+  ".godot/imported/ground-ruong-ngo.webp-bc1aa0b481b73841fc88808648a7465c.ctex": {
+    "prior": {
+      "size": 501026,
+      "sha256": "3a54051c460040767475df685b5ab6342136210995f7023ad9de8c85dfcf2b69",
+      "offset": 6589184
+    },
+    "candidate": {
+      "size": 206100,
+      "sha256": "8d2f2847c4d280d5a575c7840eb793c641084e2f6703e61c624d352d362db069",
+      "offset": 4199184
+    }
+  },
+  ".godot/imported/ground-tiep-suc-dai-tin-hieu.webp-84974cdf7b63ec2019613d22b76f2aa4.ctex": {
+    "prior": {
+      "size": 497408,
+      "sha256": "fc1ae5f790d5a58a6196875b0fa812a0402b93033324c9c604608c05c4012608",
+      "offset": 7090432
+    },
+    "candidate": {
+      "size": 199286,
+      "sha256": "c67fe6849374bf7cc4912ce834c47533adae31d697599cb124f2797b4154acad",
+      "offset": 4405504
+    }
+  },
+  ".godot/imported/ground-tiep-suc-tram-bang.webp-282f6c5f90040f3ca8ec8b856b9a0567.ctex": {
+    "prior": {
+      "size": 454328,
+      "sha256": "8355880f3a3f9ef9f436a9334d4607faf799266525659442241459284bb1fab4",
+      "offset": 7588064
+    },
+    "candidate": {
+      "size": 157426,
+      "sha256": "a2fba53191784ae2fd4fe660b3d9cbd245cba2769bc667e5a3bbd6cdd9554e58",
+      "offset": 4605024
+    }
+  },
+  ".godot/imported/map-do-thi.webp-aac5bc3488ac9ef430b46d4f4bc3e797.ctex": {
+    "prior": {
+      "size": 424578,
+      "sha256": "95dbf564f600c5930b62b61f409b1eb8789cd97723499a5a6e06e324f2a9953b",
+      "offset": 8809520
+    },
+    "candidate": {
+      "size": 168288,
+      "sha256": "0c2430d5f547d9b4c5cb70a702dbbb93e2caa1c2996e7b73aad802f974dc802e",
+      "offset": 5529584
+    }
+  },
+  ".godot/imported/map-dong-nuoc.webp-13e07050f46e9a377e1d13d9646f24f7.ctex": {
+    "prior": {
+      "size": 404266,
+      "sha256": "787b91e70cf0687519ac883d56a9522896c7b6eb663359c85da988bf3053adae",
+      "offset": 9234320
+    },
+    "candidate": {
+      "size": 163520,
+      "sha256": "049567c438f9aaf48e03103f1d4368699dc1f937a4436df4b4e105d0e17bbc6f",
+      "offset": 5698080
+    }
+  },
+  ".godot/imported/map-lien-vung.webp-d2abd3e847cb81c3c60a998cd2f37b1c.ctex": {
+    "prior": {
+      "size": 340792,
+      "sha256": "13f744a413fdea2d4f2d7f61720febb3c66656c552558eb1b04807b08b329e34",
+      "offset": 11048928
+    },
+    "candidate": {
+      "size": 98396,
+      "sha256": "29f24cd4ed018593fbae26be7daf65f1329594a07365f589bed57466e56c41ee",
+      "offset": 7271936
+    }
+  },
+  ".godot/imported/map-mang-tiep-suc.webp-f4daf3f842fd3017e8eaf97d1b8e4116.ctex": {
+    "prior": {
+      "size": 424298,
+      "sha256": "7840fd104764dac107e52bd80efdcd52b84cb69eba89dccdf49c89ac096bfc26",
+      "offset": 11389936
+    },
+    "candidate": {
+      "size": 170572,
+      "sha256": "781ba89ce2c25922018d60fb81ebba821dbf5895dbb9f15c3a097d626b512dbe",
+      "offset": 7370544
+    }
+  },
+  "project.binary": {
+    "prior": {
+      "size": 1386,
+      "sha256": "fe6d3d690d9d53142bfd4c0422ace1abf7fa2a6f581b6f1a26cf2c567b64c56b",
+      "offset": 28084336
+    },
+    "candidate": {
+      "size": 1386,
+      "sha256": "e2adbf2c0f783e5d36bf193cbd6c4af813c75aef9a79a2bd998d6a85706cc66d",
+      "offset": 23811216
+    }
+  }
+}

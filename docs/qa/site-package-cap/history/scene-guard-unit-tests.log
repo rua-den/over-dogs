@@ -1,0 +1,16 @@
+test_only_explicit_texture_and_version_changes (test_scene_id_guard.PckDifferentialTest.test_only_explicit_texture_and_version_changes) ... ok
+test_resource_md5_tamper_rejected (test_scene_id_guard.PckDifferentialTest.test_resource_md5_tamper_rejected) ... ok
+test_unapproved_payload_or_added_resource_or_project_change_rejected (test_scene_id_guard.PckDifferentialTest.test_unapproved_payload_or_added_resource_or_project_change_rejected) ... ok
+test_actual_two_native_scene_fixtures (test_scene_id_guard.SceneGuardTest.test_actual_two_native_scene_fixtures) ... ok
+test_bad_size_or_missing_type (test_scene_id_guard.SceneGuardTest.test_bad_size_or_missing_type) ... ok
+test_extra_nodes_or_connections_or_paths (test_scene_id_guard.SceneGuardTest.test_extra_nodes_or_connections_or_paths) ... ok
+test_multiple_id_entries_or_fields (test_scene_id_guard.SceneGuardTest.test_multiple_id_entries_or_fields) ... ok
+test_mutation_outside_single_id (test_scene_id_guard.SceneGuardTest.test_mutation_outside_single_id) ... ok
+test_negative_zero_or_out_of_range_id (test_scene_id_guard.SceneGuardTest.test_negative_zero_or_out_of_range_id) ... ok
+test_source_path_remap_or_script_mismatch (test_scene_id_guard.SceneGuardTest.test_source_path_remap_or_script_mismatch) ... ok
+test_unchanged_scene_does_not_need_exception (test_scene_id_guard.SceneGuardTest.test_unchanged_scene_does_not_need_exception) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.015s
+
+OK

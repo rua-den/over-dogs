@@ -2,7 +2,7 @@ name: Gieng co native ground framebuffer
 on:
   workflow_dispatch:
   push:
-    branches: ['work/kho-thoc-ground-imagegen']
+    branches: ['work/kho-thoc-ground-imagegen', 'work/tower-ground-imagegen']
 permissions:
   contents: read
 jobs:

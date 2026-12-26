@@ -132,13 +132,50 @@ func choose_floor(n:int)->bool:
 	if not ck(app.screen_name=="tower","actual Tower screen"):return false
 	var t:Control=app.screen
 	if not await tap(t.floor_buttons.get(n)):return false
-	# UiTheme.label keeps the authored Vietnamese key in Label.text; native
-	# Control auto-translation resolves it only for presentation.
+	# Final approved art: neither the old raw Vietnamese key nor its native
+	# English translation may survive anywhere on the Tower screen.
+	return ck(t.selected==n and t.primary_button.is_visible_in_tree()
+		and root.get_visible_rect().grow(1).encloses(t.primary_button.get_global_rect()),
+		"canonical floor selection and wholly on-screen CTA") and ck(temporary_notice_absent(t),
+		"no stale temporary-arena label (raw or translated) after art approval")
+
+func temporary_notice_absent(t:Control)->bool:
 	var raw:="Sân tháp dùng nền tạm."
-	var expected:="The tower uses temporary art." if OdLocale.language=="en" else raw
-	var notices:Array=t._detail.find_children("*","Label",true,false).filter(func(l):return l.text==raw)
-	var truthful:bool=notices.size()==1 and notices[0].is_visible_in_tree() and notices[0].can_auto_translate() and notices[0].tr(raw)==expected and OdLocale.text(raw)==expected
-	return ck(t.selected==n and t.primary_button.is_visible_in_tree(),"canonical floor selection and visible action") and ck(truthful,"truthful visible temporary label (raw key + translated display) during preview")
+	var en:="The tower uses temporary art."
+	for label:Label in t.find_children("*","Label",true,false):
+		var authored:=label.text
+		var shown:=String(label.tr(authored))
+		if authored.contains(raw) or authored.contains(en) or shown.contains(raw) or shown.contains(en):
+			return false
+	return true
+
+func selection_frame(n:int,lang:String,tag:String)->bool:
+	var t:Control=app.screen
+	if not ck(app.screen_name=="tower" and t.selected==n,"actual selected Tower page before battle"):return false
+	var detail:Control=t._detail
+	var status:Label=t._floor_status
+	var parent:Node=detail.get_parent()
+	var scroll:ScrollContainer
+	while is_instance_valid(parent):
+		if parent is ScrollContainer:
+			scroll=parent
+			break
+		parent=parent.get_parent()
+	if not ck(scroll!=null,"real Tower scroll host"):return false
+	# Show the selected floor status rather than leaving the detail above the
+	# fold after the user taps an older/high floor. The bottom CTA is pinned.
+	scroll.ensure_control_visible(detail)
+	await settle()
+	var primary:Button=t.primary_button
+	var expected:=OdLocale.text("Đánh lại tầng %d" if n<=int(app.player.state.tower_cleared) else "Đánh tầng %d",n)
+	var canvas:=root.get_visible_rect().grow(1)
+	if not ck(status.is_visible_in_tree() and scroll.get_global_rect().grow(1).encloses(status.get_global_rect())
+		and canvas.encloses(status.get_global_rect()) and primary.is_visible_in_tree() and not primary.disabled
+		and canvas.encloses(primary.get_global_rect()) and primary.text==expected
+		and temporary_notice_absent(t),"selected floor detail and whole true CTA visible; no obsolete label"):return false
+	return await snapshot(tag+"-tower",{"floor":n,"lang":lang,"phase":"tower_selection","selected_floor":t.selected,
+		"status":status.text,"status_rect":rect_wire(status.get_global_rect()),"cta":primary.text,
+		"cta_rect":rect_wire(primary.get_global_rect()),"temporary_notice_absent":true})
 
 func open_tower_from_home(n:int)->bool:
 	if not await tap(app.screen.map_button):return false
@@ -244,10 +281,11 @@ func stage_frames(n:int,lang:String,px:Vector2i):
 	await mount(state,tag)
 	var before:=digest();var disk:=save_sha()
 	if not await open_tower_from_home(n):return
+	if not await selection_frame(n,lang,tag):return
 	var battle:=await open_setup(n)
 	if battle==null:return
 	if not setup_contract(battle,n):return
-	if not ck(digest()==before and save_sha()==disk,"preview setup does not mutate save"):return
+	if not ck(digest()==before and save_sha()==disk,"selected Tower and setup do not mutate save"):return
 	await snapshot(tag+"-setup",info(battle,n,lang,"setup"))
 	if not await tap(battle.back_button):return
 	if not ck(app.screen_name=="tower" and app.screen.selected==n and digest()==before and save_sha()==disk,"real setup back to Tower free of state writes"):return
@@ -285,6 +323,7 @@ func run():
 			await stage_frames(n,setting[0],setting[1])
 	if is_instance_valid(app):app.free();await settle(3)
 	ck(routes.size()==14,"seven real room routes at two requested sizes")
+	ck(frames_out.size()==60,"exact 14 selected Tower screens plus 46 real battle/result frames")
 	var report:={"native_framebuffer":not headless_probe,"fixture":"Synthetic valid claim and prior-clear watermark; permitted owned levels/star + deterministic legal formation; actual Godot combat steps, actual win/replay/non-reward return; not organic play or physical phone evidence","checks":checks,"failures":failed,"routes":routes,"screens":frames_out}
 	var f:=FileAccess.open(out_dir.path_join("tower-report.json"),FileAccess.WRITE)
 	if f==null:failed+=1

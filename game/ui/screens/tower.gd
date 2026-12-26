@@ -91,7 +91,5 @@ func _show_floor() -> void:
 			reward += OdLocale.text(" + 1 bánh thưởng")
 		if selected == Challenges.FLOORS:
 			reward += OdLocale.text(" + Tuyết về đàn")
-	# Reuse is identified on screen; no promise of final tower art.
-	_detail.add_child(wrapped("Sân tháp dùng nền tạm.", 13, UiTheme.MUTED))
 	_detail.add_child(wrapped(reward, 14, UiTheme.GOLD, true))
 	primary_button.text = OdLocale.text("Đánh lại tầng %d" if done else "Đánh tầng %d", selected)
