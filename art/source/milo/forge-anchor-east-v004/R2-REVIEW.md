@@ -1,0 +1,14 @@
+# V004 R2: Milo east run, single true contact painting at 50 ms
+
+**Independent decision: HOLD game integration.** Source and both comparisons are retained. Zero new production directions and zero complete new directional action clips. No runtime changes were made on this branch. [Play at normal speed](midpoint/out/ab-1x-duration.gif), [quarter speed](midpoint/out/ab-4x-duration.gif), or [view original → midpoint → original](attempt-02/board.png).
+
+## What improved
+A single authentic full paint between fixed canonical endpoints (no mirrored, warped or generated-by-code pose). The extended forepaw center tracks approximately (201.3, 212.1) → (194.6, 207.2) → (188.9, 201.8). The far paw contacts and all legs remain connected. At real game scales, the first interval's silhouette changes more evenly: 42 then 47 changed mask pixels at 32px, or 85 then 111 at 48px (direct original change 69 or 134). Different pixel measures need not agree.
+
+## Why stop here
+The body does not transition as convincingly as the paws. The top of the head drops to y58 at the midpoint, against y57 then y54 endpoints. The shoulder largely retains the starting pose and snaps to the ending pose. Above y180 at 48px, a composited-RGB>40 difference test records 52 then 256 visibly changed pixels (original direct change: 253). Nearly the whole visual change to the upper body still occurs in the second half. R1 was strongest for exact coat/head identity; R2 gives the better intermediate paw path. Neither is a full east 12-pose animation or a new diagonal. Do not run more blind generations.
+
+## Engine and scope
+Real Godot 4.8.stable.official.6b1d9928d AnimatedSprite2D, isolated headless: five distinct frames. Four byte-identical canonical frames at 0/100/200/300 ms with a single painted slot at 50 ms (seen at tick 51). Wraps at 400 and 800 ms; failures 0. See [native log](technical-smoke/v004-r2-headless.log), [comparison data](technical-smoke/v004-r2-nearest.jsonl) and [source recipe + graphics](attempt-02/REPRO.md). Atlas SHA-256 `60df9d8a9b12b77b2b6cb33a3948b14c4f6792a295d4c6d49909024e23b2ebb9`. Comparison GIFs use real image cells/timing but are not captured gameplay. Windowed framebuffer, physical Android, full-game integration: NOT_RUN. No gameplay/retention score claimed.
+
+Useful next art workflow: hand-plan the shoulder, near/far forelimbs, hindquarters and foot contacts together across the entire east cycle before adding other breeds. Obtain one approved whole cycle and native integration before claiming production. If a rig/reference motion is used, genuinely author a new drawing rather than mirroring or warping existing assets. The last 300 ms of this five-frame study are intentionally untouched.
