@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 		return
 	if position.distance_to(_target) < 2.0:
 		if view.running:
-			_stand()
+			_stand(true)
 			_wait = randf_range(0.8, 3.5)
 		else:
 			_target = area.position + Vector2(randf(), randf()) * (area.size - size)
@@ -97,9 +97,12 @@ func run_toward(at: Vector2) -> void:
 	view.queue_redraw()
 
 
-func _stand() -> void:
+func _stand(keep_facing: bool = false) -> void:
 	view.running = false
-	view.facing = ["down", "left", "right"].pick_random()
+	# Keep the same RNG draw for wander timing. Only a trick turns to the audience.
+	var audience_facing: String = ["down", "left", "right"].pick_random()
+	if not keep_facing:
+		view.facing = audience_facing
 	view.queue_redraw()
 
 

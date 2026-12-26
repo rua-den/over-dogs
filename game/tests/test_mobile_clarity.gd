@@ -227,5 +227,6 @@ func run() -> void:
 	for code: String in ["vi","en"]:
 		for dims: Vector2i in [Vector2i(320,568),Vector2i(390,844)]:
 			await run_case(code,dims)
-	print("MOBILE CLARITY ",checks-failures,"/",checks," pass")
-	quit(1 if failures else 0)
+	var success := checks > 0 and failures == 0
+	print("PASS " if success else "FAIL ", "mobile clarity: ", checks-failures, "/", checks, " checks")
+	quit(0 if success else 1)
