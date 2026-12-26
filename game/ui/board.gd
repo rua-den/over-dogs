@@ -372,11 +372,15 @@ func clear_effects() -> void:
 
 ## Chỉ một dòng tên chiêu trên màn hình: dùng lại đúng một nhãn.
 func show_skill(unit_id: int, skill: String, ms: float) -> void:
-	show_banner("%s: %s" % [tokens[unit_id].unit.name, OdLocale.text(Texts.SKILLS[skill][0])], ms)
+	var actor := tokens[unit_id].unit
+	var title := OdLocale.text(Texts.SKILLS[skill][0])
+	var actor_name := OdLocale.text(actor.name) if actor.is_foe else actor.name
+	show_banner(title, ms, "%s: %s" % [actor_name, title])
 
 
-func show_banner(text: String, ms: float) -> void:
+func show_banner(text: String, ms: float, spoken: String = "") -> void:
 	banner.text = text
+	banner.accessibility_name = spoken if not spoken.is_empty() else text
 	banner.visible = true
 	_banner_left = ms
 	banner.reset_size()

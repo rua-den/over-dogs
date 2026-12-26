@@ -34,7 +34,9 @@ func _run() -> void:
 		var kinds := battle.board.active_fx_kinds()
 		for kind: String in Scenarios.ALL[skill].fx:
 			_check(kind in kinds, "%s: thiếu hiệu ứng %s, có %s" % [skill, kind, kinds])
-		_check(battle.board.banner.visible and battle.board.banner.text.ends_with(Texts.SKILLS[skill][0]), skill + ": tên chiêu")
+		_check(battle.board.banner.visible and battle.board.banner.text == OdLocale.text(Texts.SKILLS[skill][0]), skill + ": tên chiêu")
+		_check(battle._text_label.text == OdLocale.text(Texts.SKILLS[skill][1]), skill + ": không lặp tên cún")
+		_check(battle.board.banner.accessibility_name.begins_with(battle.sim.units[int(event.actor)].name + ": "), skill + ": giữ tên người dùng trình đọc")
 		_check(battle._hold_left == (900.0 if skill == "guard" else 500.0), skill + ": dừng một nhịp ở ×1")
 		_check(battle.board.mismatch() == "", "%s: %s" % [skill, battle.board.mismatch()])
 		_check_labels(battle, skill)

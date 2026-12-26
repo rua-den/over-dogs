@@ -1,0 +1,9 @@
+# Battle UI: icon-first, not name-first
+Patch 26.12.2026-patch003. Base 11945ef. Presentation only; no save, simulation, timing, balance or art changes.
+
+- The two automatic skill labels already prefixed the actor before patch002 (verified on 0bc30ca). Patch002 commit 26488189 added the explicit automatic target-name line in setup. These were not a permanent label drawn over each token.
+- Skills now show the localized skill name and its actual explanation, without repeating the actor. The actor remains in the accessible banner label. User-selected dog/foe cards retain their names, role and skill info. Boss entrance retains its timed cue with the identity in its accessible label.
+- Stationary basic-target guidance uses the existing double mark. The name of the true simulation target remains in accessible text and tooltip. No-target, range, eligible/move cells, HP/ATB and damage feedback are unchanged.
+- M8 center assignment shows the count and current assignee portraits in order. Its full names and roles remain in accessible text and tooltip. Empty means no assigned dog; not a hypothetical tank. The row refreshes on a legal player-led formation swap.
+- Repro: select a dog/foe with another unit in range, inspect its card, start combat and watch any skill event. On M8, move the current center assignee and inspect the updated row. Stats, dog names on intentionally opened detail cards and tutorial explanation are not hidden. A dog name in the content of an authored skill explanation is not an automatic actor prefix.
+- Native Godot regression coverage: test_ui_skills.gd (all twelve skills, their timing and FX), test_tactical_learning.gd (including one through five-member squads and reassignment). Functional QA and package validation are release gates. A headless viewport is not a screenshot or a physical phone test.
