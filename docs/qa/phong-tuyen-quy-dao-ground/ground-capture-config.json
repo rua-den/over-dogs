@@ -1,0 +1,50 @@
+{
+  "surfaces": [
+    {
+      "lang": "vi",
+      "px": [
+        320,
+        568
+      ]
+    },
+    {
+      "lang": "en",
+      "px": [
+        412,
+        915
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": 73,
+      "map": "res://assets/bg/san-phoi.webp",
+      "board": "res://assets/bg/san-phoi.webp",
+      "temporary": true,
+      "cues": [
+        "magnet_warn",
+        "magnet_release"
+      ]
+    },
+    {
+      "id": 74,
+      "map": "res://assets/bg/san-phoi.webp",
+      "board": "res://assets/bg/san-lo-gom.webp",
+      "temporary": true,
+      "cues": [
+        "magnet_warn",
+        "magnet_release"
+      ]
+    },
+    {
+      "id": 75,
+      "map": "res://assets/bg/san-phoi.webp",
+      "board": "res://assets/bg/san-phoi.webp",
+      "temporary": true,
+      "cues": [
+        "magnet_warn",
+        "magnet_release"
+      ]
+    }
+  ]
+}
