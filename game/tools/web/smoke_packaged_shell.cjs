@@ -10,10 +10,17 @@ const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
 assert.equal(scripts.length, 1);
 async function run(mode) {
   const ui = new Map();
-  let starts = 0, reloads = 0, copied = '', active = '', tick, settle;
+  let starts = 0, reloads = 0, copied = '', active = '', tick, settle, lookups = 0, subtreeRemoved = false;
+  const subtreeIds = new Set(['status','status-splash','status-progress','status-notice','od-loading','od-track','od-milo-runner','od-load-label',
+    'od-fail-title','od-fail-reason','od-retry','od-copy','od-copy-status','od-diagnostics']);
   const doc = {getElementById(id) {
+    ++lookups;
+    // A real DOM does not recreate or return detached descendants after
+    // statusOverlay.remove(). Keep retained references only for assertions.
+    if (subtreeRemoved && subtreeIds.has(id)) return null;
     if (!ui.has(id)) ui.set(id, {
-      hidden:true, style:{setProperty(k,v){this[k]=v;}}, removeAttribute(k){delete this[k];}, classList:{add(){}}, remove(){this.removed = true;},
+      hidden:true, style:{setProperty(k,v){this[k]=v;}}, removeAttribute(k){delete this[k];}, classList:{add(){}},
+      remove(){this.removed = true; if (id==='status') subtreeRemoved = true;},
       focus(){active = id;}, select(){this.selected = true;}
     });
     return ui.get(id);
@@ -49,12 +56,33 @@ async function run(mode) {
   }
   await new Promise(setImmediate);
   if (mode === 'success') {
-    assert.equal(starts,1);assert.equal(el('status').removed,true);
-    assert.equal(el('od-copy').onclick,undefined);
+    assert.equal(starts,1);assert.equal(ui.get('status').removed,true);
+    assert.equal(subtreeRemoved,true);
+    assert.equal(el('od-track'),null);
+    assert.equal(el('od-load-label'),null);
+    assert.equal(ui.get('od-copy')?.onclick,undefined);
+    const track=ui.get('od-track'), bar=ui.get('status-progress'), label=ui.get('od-load-label');
+    const state=()=>[track.style['--od-ratio'],bar.value,bar.max,label.textContent];
+    const before=state(), queried=lookups;
+    // Retain and invoke the genuine generated callback after the engine's
+    // startup promise resolved and its status subtree was removed.
+    assert.doesNotThrow(()=>tick(101,100));
+    assert.doesNotThrow(()=>tick(0,0));
+    assert.equal(lookups, queried, 'late progress cannot query detached DOM');
+    assert.deepEqual(state(),before,'late progress cannot mutate retained progress nodes');
+    console.log('success: late actual callback after status subtree removal, zero queries/writes PASS');
   } else {
     assert.equal(starts,mode === 'missing' ? 0 : 1);
     assert.equal(el('od-loading').hidden,true);assert.equal(active,'od-fail-title');assert.equal(el('status-notice').style.display,'block');
     assert.match(el('od-fail-reason').textContent,mode==='missing' ? /WebGL 2/ : /Không tải/);
+    if (mode==='startfail') {
+      const track=ui.get('od-track'), bar=ui.get('status-progress'), label=ui.get('od-load-label');
+      const state=()=>[track.style['--od-ratio'],bar.value,bar.max,label.textContent];
+      const before=state(), queried=lookups;
+      tick(45,100); tick(0,0);
+      assert.equal(lookups,queried);assert.deepEqual(state(),before);
+      console.log('startfail: late actual callback after failure, zero queries/writes PASS');
+    }
     await el('od-copy').onclick();
     assert.equal(copied,'OverDogs Web | loader='+version+' | phase='+(mode==='missing'?'features':'start')
       +' | WebGL2='+(mode==='missing'?'unavailable':'not-reported-missing')
@@ -68,5 +96,5 @@ async function run(mode) {
   }
   console.log(mode+': PASS');
 }
-(async()=>{for(const mode of ['missing','startfail','success'])await run(mode);})()
+(async()=>{for(const mode of process.argv[3] ? [process.argv[3]] : ['missing','startfail','success'])await run(mode);})()
   .catch(err=>{console.error(err);process.exitCode=1;});

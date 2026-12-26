@@ -183,6 +183,30 @@ class BootstrapTest(unittest.TestCase):
         web.package(self.dist, bootstrap_only=True)
         self.assertEqual(after, self.files())
 
+    def test_existing_runner_late_progress_guard_upgrade_is_shell_only(self):
+        web.package(self.dist)
+        fresh = self.page.read_text()
+        self.assertIn("if (!initializing) return;", fresh)
+        self.assertIn("if (!track || !label || !statusProgress) return;", fresh)
+        # A previously packaged runner must be upgraded without rewriting the
+        # PCK, engine, sprites, icons, or existing version receipt.
+        self.page.write_text(fresh.replace(web.PROGRESS_UPDATE, web.PROGRESS_UPDATE_LEGACY, 1))
+        before = self.files()
+        web.package(self.dist, bootstrap_only=True)
+        after = self.files()
+        self.assertEqual([k for k in before if before[k] != after[k]], ['index.html'])
+        self.assertEqual(fresh, self.page.read_text())
+        web.package(self.dist, bootstrap_only=True)
+        self.assertEqual(after, self.files())
+
+    def test_unknown_already_packaged_progress_shape_is_rejected(self):
+        web.package(self.dist)
+        self.page.write_text(self.page.read_text().replace(web.PROGRESS_UPDATE, "unknownProgress(current, total);", 1))
+        before = self.files()
+        with self.assertRaises(ValueError):
+            web.package(self.dist, bootstrap_only=True)
+        self.assertEqual(before, self.files())
+
     def test_existing_brand_before_runner(self):
         web.package(self.dist)
         self.page.write_text(web.branded_splash(web.startup_shell(SHELL), web.SPLASH_ART.read_bytes()))
