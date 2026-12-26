@@ -51,6 +51,50 @@ class TestLocked(unittest.TestCase):
         self.inputs([self.different(1)],i="3")
         _,_,m=mod.assemble(SRC,self.cfg)
         self.assertEqual([r["duration_ms"] for r in m["frames"]],[100,100,100,50,50])
+    def test_midpoint_in_every_interval_round_trip(self):
+        for idx in range(4):
+            with self.subTest(interval=idx):
+                self.inputs([self.different(idx+1)],i=str(idx))
+                out=self.dir/f"midpoint{idx}"
+                m=mod.run(SRC,self.cfg,out)
+                self.assertEqual([r["start_ms"] for r in m["frames"]],
+                                 sorted([0,100,200,300,idx*100+50]))
+                self.assertEqual([(r["start_ms"],r["pixel_sha256"]) for r in m["frames"] if r["kind"]=="anchor"],
+                                 list(zip(range(0,400,100),mod.ANCHORS)))
+                self.assertEqual(m["frames"][idx]["duration_ms"],50)
+                self.assertEqual(m["frames"][idx+1]["duration_ms"],50)
+                self.assertEqual(m["frames"][idx+1]["anchor_index"],idx)
+                with Image.open(out/"atlas.png") as im:
+                    self.assertEqual(im.size,(1280,256))
+                    mod.checksheet(im,m)
+                for speed in (1,4):
+                    with Image.open(out/f"ab-{speed}x-duration.gif") as gif:
+                        self.assertEqual(gif.n_frames,5)
+                        times=[]
+                        for n in range(gif.n_frames):
+                            gif.seek(n);times.append(gif.info["duration"])
+                        self.assertEqual(times,[r["duration_ms"]*speed for r in m["frames"]])
+    def test_mixed_midpoint_thirds_hold_wrap(self):
+        refs=[]
+        for n in range(4):
+            p=self.dir/f"mixed{n}.png"
+            self.different(n+1).save(p)
+            refs.append(dict(file=p.name,authored_from="synthetic test only",file_sha256=mod.digest(p.read_bytes())))
+        self.cfg.write_text(json.dumps({"direction":"E","intervals":{"0":refs[:1],"1":refs[1:3],"3":refs[3:]}}))
+        m=mod.run(SRC,self.cfg,self.out)
+        self.assertEqual([r["start_ms"] for r in m["frames"]],[0,50,100,133,167,200,300,350])
+        self.assertEqual([r["duration_ms"] for r in m["frames"]],[50,50,33,34,33,100,50,50])
+        self.assertEqual([(r["start_ms"],r["pixel_sha256"]) for r in m["frames"] if r["kind"]=="anchor"],
+                         list(zip(range(0,400,100),mod.ANCHORS)))
+    def test_shifted_midpoint_rejected(self):
+        self.inputs([self.different(1)])
+        m=mod.run(SRC,self.cfg,self.out)
+        m["frames"][0]["duration_ms"]-=1
+        m["frames"][1]["start_ms"]-=1
+        m["frames"][1]["duration_ms"]+=1
+        with Image.open(self.out/"atlas.png") as im:
+            with self.assertRaisesRegex(ValueError,"timeline"):
+                mod.checksheet(im,m)
     def test_source_sheet_other_direction_is_not_new(self):
         self.inputs([self.allref[0]]); self.fail("duplicate")
     def test_no_wrong_direction(self):

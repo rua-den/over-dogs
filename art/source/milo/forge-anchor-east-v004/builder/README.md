@@ -10,6 +10,8 @@ Example config (fill in a real PNG hash and locate its original raw image/prompt
   {"file":"poses/late.png","authored_from":"raw sheet path and cell 2","file_sha256":"<64 hex>"}
 ]}}
 ```
+For a single midpoint at t=50ms in the first interval, use a one-element array in key `"0"` (the same provenance fields); output starts are [0,50,100,200,300] and durations [50,50,100,100,100]. This is compatible with two-thirds studies and can be combined independently across intervals.
+
 A leaf slot holds zero, one at 50ms, or two supplied poses at 33/67ms. An omitted interval retains the original for its whole 100ms. For a genuine v002-only baseline use `{"direction":"E","intervals":{}}`. Anchor positions remain 0/100/200/300ms; interval 3 ends back at anchor 0 at 400ms.
 
 ```sh
