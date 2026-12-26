@@ -132,7 +132,13 @@ func choose_floor(n:int)->bool:
 	if not ck(app.screen_name=="tower","actual Tower screen"):return false
 	var t:Control=app.screen
 	if not await tap(t.floor_buttons.get(n)):return false
-	return ck(t.selected==n and t.primary_button.is_visible_in_tree(),"canonical floor selection and visible action") and ck(t._detail.find_children("*","Label",true,false).any(func(l):return l.text==OdLocale.text("Sân tháp dùng nền tạm.")),"truthful temporary label during preview")
+	# UiTheme.label keeps the authored Vietnamese key in Label.text; native
+	# Control auto-translation resolves it only for presentation.
+	var raw:="Sân tháp dùng nền tạm."
+	var expected:="The tower uses temporary art." if OdLocale.language=="en" else raw
+	var notices:Array=t._detail.find_children("*","Label",true,false).filter(func(l):return l.text==raw)
+	var truthful:bool=notices.size()==1 and notices[0].is_visible_in_tree() and notices[0].can_auto_translate() and notices[0].tr(raw)==expected and OdLocale.text(raw)==expected
+	return ck(t.selected==n and t.primary_button.is_visible_in_tree(),"canonical floor selection and visible action") and ck(truthful,"truthful visible temporary label (raw key + translated display) during preview")
 
 func open_tower_from_home(n:int)->bool:
 	if not await tap(app.screen.map_button):return false
@@ -206,7 +212,10 @@ func return_without_reward(battle:Control)->bool:
 		if not ck(battle.confirm!=null,"real leave confirmation"):return false
 		var leave:Button
 		for b:Button in battle.confirm.find_children("*","Button",true,false):
-			if b.text==OdLocale.text("Rời trận"):leave=b;break
+			if b.text=="Rời trận":
+				if ck(b.is_visible_in_tree() and b.can_auto_translate() and b.tr(b.text)==OdLocale.text("Rời trận"),"real visible localized leave control"):
+					leave=b
+				break
 		if not await tap(leave):return false
 		if not ck(battle.mode==BATTLE.Mode.SETUP,"return to setup on abort"):return false
 	if battle.mode==BATTLE.Mode.SETUP:
@@ -227,7 +236,8 @@ func completed_result(battle:Control,n:int,tag:String,lang:String)->bool:
 	return ck(app.screen_name=="tower","actual settlement route back to Tower")
 
 func stage_frames(n:int,lang:String,px:Vector2i):
-	root.size=px;await settle();OdLocale.change(lang)
+	root.size=px;await settle()
+	if not ck(OdLocale.change(lang)==OK and OdLocale.language==lang and TranslationServer.get_locale()==lang,"requested actual native locale "+lang):return
 	var state:=select_fixture(n)
 	if state.is_empty():return
 	var tag:="%s-%dx%d-f%02d"%[lang,px.x,px.y,n]
