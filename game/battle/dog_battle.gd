@@ -821,6 +821,28 @@ func _scare(u: DogUnit) -> void:
 			_move(target, spot, "push")
 
 
+## Inspect the CURRENT starting positions, not a forecast of the next turn/skill.
+## No advancement, effects, random draws, or mutations of the sim's unit arrays.
+func setup_basic_preview(unit_id: int) -> Dictionary:
+	var eligible: Array[int] = []
+	var preview := {"target": -1, "eligible": eligible}
+	if tick != 0 or unit_id < 0 or unit_id >= units.size():
+		return preview
+	var actor: DogUnit = units[unit_id]
+	if actor.hp <= 0:
+		return preview
+	for opponent: DogUnit in (_allies if actor.is_foe else _foes):
+		if opponent.hp <= 0:
+			continue
+		# Exactly the spatial eligibility guard used by _pick. Leave the actual
+		# combat hot loop unchanged; do not duplicate its scoring/tie decisions.
+		if _dist[actor.cell * CELLS + opponent.cell] <= actor.range and _can_see(actor, opponent):
+			eligible.append(opponent.id)
+	var picked := _pick(actor)
+	preview.target = -1 if picked == null else picked.id
+	return preview
+
+
 ## Con trong tầm: gần nhất, ít máu, mã nhỏ. `weak`: ít máu, gần, mã nhỏ.
 func _pick(u: DogUnit) -> DogUnit:
 	var best: DogUnit = null

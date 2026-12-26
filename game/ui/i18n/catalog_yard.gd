@@ -1,6 +1,12 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"Ô trắng: tầm theo khoảng cách.": "White: distance range.",
+	"Ô vàng: đổi chỗ.": "Gold: move.",
+	"Dấu góc: mục tiêu hợp lệ tại chỗ. Dấu đôi: đích đánh thường.": "Corner: eligible target here. Double mark: basic pick.",
+	"Đánh thường tại chỗ: chưa có đích.": "Basic attack here: no target.",
+	"Đánh thường tại chỗ: %s.": "Basic attack here: %s.",
+	"Cọc giao: %s": "Assigned: %s post",
 	"Sủa xa khắc quạ/lửa ma": "Ranged counters crows/wisps",
 	"Cọc giữa: %s · %s": "Center stake: %s · %s",
 	"Cọc giữa · Đỡ đòn": "Center stake · Tank",

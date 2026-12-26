@@ -1,12 +1,19 @@
 extends SceneTree
 ## UX-001: lướt đồ vẫn thấy đúng cún, đúng lớp trang bị; không dùng ảnh chụp giả.
-const SAVE_DIR := "user://test_ui_wardrobe"
+# Three wrappers call the same real equip/remove test on disjoint slices.
+# Keep each native invocation within the normal timeout without skipping pairs.
+const SHARDS := 3
+var save_dir: String
+
+func shard_index() -> int:
+	return 0
 const DogView := preload("res://ui/screens/dog_view.gd")
 var main: Control
 var checks := 0
 var failures := 0
 
 func _initialize() -> void:
+	save_dir = "user://test_ui_wardrobe_%d" % shard_index()
 	call_deferred("_run")
 
 func check(ok: bool, what: String) -> void:
@@ -20,11 +27,11 @@ func frames(n: int = 3) -> void:
 		await process_frame
 
 func _run() -> void:
-	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
-	for file: String in DirAccess.get_files_at(SAVE_DIR):
-		DirAccess.remove_absolute(SAVE_DIR.path_join(file))
+	DirAccess.make_dir_recursive_absolute(save_dir)
+	for file: String in DirAccess.get_files_at(save_dir):
+		DirAccess.remove_absolute(save_dir.path_join(file))
 	main = load("res://ui/main.tscn").instantiate()
-	main.save_directory = SAVE_DIR
+	main.save_directory = save_dir
 	root.add_child(main)
 	await frames()
 	main.player.set_dog_name("Vàng")
@@ -34,7 +41,19 @@ func _run() -> void:
 	for dog: Dictionary in GameData.dogs():
 		if not main.player.state.dogs.has(dog.id):
 			main.player.state.dogs[dog.id] = {"level":1,"star":1,"gear":{}}
-	for size: Vector2i in [Vector2i(320,568), Vector2i(360,640), Vector2i(412,915)]:
+	var shard := shard_index()
+	if shard < 0 or shard >= SHARDS:
+		printerr("FAIL invalid wardrobe test shard: ", shard)
+		quit(1)
+		return
+	var viewports: Array[Vector2i] = [Vector2i(320,568), Vector2i(360,640), Vector2i(412,915)]
+	if shard != 0:
+		# The old three viewport checks remain in shard 1. Every shard still
+		# equips/removes at the same final 412×915 viewport as the old loop.
+		viewports.clear()
+		root.size = Vector2i(412,915)
+		await frames()
+	for size: Vector2i in viewports:
 		root.size = size
 		main.go("bag", {"dog":"vang"})
 		await frames()
@@ -51,7 +70,11 @@ func _run() -> void:
 	if failures == 0:
 		var fitted := 0
 		var total := 0
-		for dog: Dictionary in GameData.dogs():
+		var roster: Array = GameData.dogs()
+		var dog_ids := PackedStringArray()
+		for index: int in range(shard, roster.size(), SHARDS):
+			var dog: Dictionary = roster[index]
+			dog_ids.append(dog.id)
 			for item: Dictionary in GameData.gear().items:
 				total += 1
 				main.player.state.dogs[dog.id].gear = {}
@@ -73,15 +96,16 @@ func _run() -> void:
 				check(bare.layer_count() == 0 and not bare.gear.has(item.slot), "remove clears matched layer")
 				fitted += int(has_layer)
 				await frames(1)
-		print("Coverage: %d/%d dog-item pairs have native Idle fitted PNGs; %d visibly labeled unavailable." % [fitted,total,total-fitted])
+		check(total > 0 and total == range(shard, roster.size(), SHARDS).size() * GameData.gear().items.size(), "complete shard coverage")
+		print("WARDROBE SHARD %d/%d dogs=%s fitted=%d total=%d" % [shard + 1, SHARDS, ",".join(dog_ids), fitted, total])
 	for node: Node in root.find_children("*", "AudioStreamPlayer", true, false):
 		node.stop()
 		node.stream = null
 	await create_timer(0.25, true, false, true).timeout
 	main.free()
 	await frames(3)
-	for file: String in DirAccess.get_files_at(SAVE_DIR):
-		DirAccess.remove_absolute(SAVE_DIR.path_join(file))
-	DirAccess.remove_absolute(SAVE_DIR)
+	for file: String in DirAccess.get_files_at(save_dir):
+		DirAccess.remove_absolute(save_dir.path_join(file))
+	DirAccess.remove_absolute(save_dir)
 	print("%s wardrobe: %d checks, %d failures" % ["PASS" if failures == 0 else "FAIL",checks,failures])
 	quit(int(failures != 0))
