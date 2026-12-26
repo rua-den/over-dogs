@@ -1,0 +1,3 @@
+# Native original ImageGen receipt
+
+Exactly one successful native call, exact plan 00940a1e7ef06a678697a129bc65b46f5bd11470, prompt.txt trimEnd, ordered verified authorized RGB PNG decodes, transparent_background=false. Original PNG data URI no output_hint; 1254×1254, 1938607 bytes, SHA256 ca6a50e10e3d7eea1385b0867a9ccf729347e76a6a324cbbf2e5eed51fd0d466, Git blob 5c43d80d5670f3f991cc21b2cfaa6a3d6722163e. M72 distinct signal station Board-only. Exact already approved C10 Map/default M70/frost M71 preserved; chapter flag still provisional until M72 actual admission. No extra call/fallback and no runtime change.
