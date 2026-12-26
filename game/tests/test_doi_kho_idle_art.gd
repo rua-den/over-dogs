@@ -70,10 +70,18 @@ func run()->void:
 		token.setup(unit)
 		token.face(MOVES[row]) # Native directed component test, not a claimed gameplay action.
 		ck(token.direction==DIRECTIONS[row] and token.art.idle.texture==clip.texture,"actual UnitToken facing/loaded atlas "+DIRECTIONS[row])
+		# setup() deliberately staggers actors by source ID. Preserve and test that
+		# phase, then advance normally to a cycle boundary instead of resetting it.
+		var initial := unit.id * 137.0
+		var phase := fposmod(initial,900.0)
+		ck(is_equal_approx(token._clock,initial) and token._frame(token.art.idle)==(0 if phase<480.0 else 1),"native initial idle phase "+DIRECTIONS[row])
+		token.advance(fposmod(900.0-phase,900.0),1)
+		var start_clock:float=token._clock
+		ck(is_zero_approx(fposmod(start_clock,900.0)) and token._frame(token.art.idle)==0,"native cycle boundary reached by advance "+DIRECTIONS[row])
 		for step:Array in [[0.0,0],[479.0,0],[1.0,1],[419.0,1],[1.0,0],[480.0,1],[420.0,0]]:
 			token.advance(float(step[0]),1)
 			ck(token._frame(token.art.idle)==int(step[1]),"native idle clock boundary "+DIRECTIONS[row]+" "+str(token._clock))
-		ck(is_equal_approx(token._clock,1800.0),"two full original 900ms idle loops")
+		ck(is_equal_approx(token._clock-start_clock,1800.0),"two full original 900ms idle loops")
 		token.free()
 	ck(sim.tick==0 and sim.events.is_empty(),"presentation component never changes real combat clock")
 	finish()

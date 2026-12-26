@@ -1,5 +1,5 @@
 {
-  "status": "DESIGN_PREP_GO_NATIVE_RUNTIME_PREVIEW_PENDING",
+  "status": "NATIVE_TEST_FIXTURE_CLOCK_CORRECTED_PENDING",
   "raw": {
     "sha": "50590ead5c783b2d2b2bc9e4a70644af74e67859",
     "sha256": "2f42da24055fa64ef32604f613bd568a9a96225e5682818ec1aab5faf26eae8a",
@@ -59,5 +59,12 @@
   "expected_native": "actual UnitToken four-facing timed 480/420 loop + 16 same-input stage starts, actual native visible named Map/Board and mixed M40 real summon/swoop at both 320VI/412EN",
   "technical_qualification": "PENDING",
   "visual_qualification": "PENDING_ACTUAL_RUNTIME",
-  "package": "PENDING"
+  "package": "PENDING",
+  "first_native_failure": {
+    "candidate": "a3b7480405d32aedf3f6c94121584b5461993f83",
+    "run": 51934275799,
+    "artifact_zip_sha256": "302e8808a8d48ed43a2ae31e70066458948afb9f150fa8e050862deb062ef6fa",
+    "result": "141/153,12 failures; actual initial token _clock = source.id*137, test wrongly assumed zero; no trace/screenshot stage invoked",
+    "corrected_test_git": "8c5ab7d3de40d7c1ad357ff30dd1ff6af871c9ea"
+  }
 }

@@ -1,0 +1,2 @@
+PASS actual 765-entry PCK differential: 17 changes, 15 approved ctex, version-only project.binary, exact proven main node ID; 748 unchanged
+PASS source/artifact bytes read only; no export/repack/publish
