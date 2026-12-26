@@ -1,0 +1,93 @@
+name: Doi kho authored idle native evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/doi-kho-idle-imagegen']
+    paths:
+      - 'game/data/foes.json'
+      - 'game/assets/sprites/doi-kho_idle.png'
+      - 'game/assets/sprites/doi-kho_idle.png.import'
+      - 'game/assets/sprites/idle-catalog.json'
+      - 'game/ui/screens/foe_preview.gd'
+      - 'game/tests/test_doi_kho_idle_art.gd'
+      - 'game/tests/test_ui_art_sampling.gd'
+      - 'docs/qa/doi-kho-art/**'
+      - '.github/workflows/doi-kho-native-frames.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            game
+            docs/qa/doi-kho-art
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d45a5afb9338ef05ec453440c823d54f2cbaf4e4
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Pinned upstream engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --show-error --silent --location --retry 2 --output "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | grep -F '4.8.stable.official.6b1d9928d'
+      - name: Exact source, real Idle and original artifact regression, native traces
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/doi-kho-native"
+          mkdir -p "$out"
+          printf '%s\n' "$GITHUB_SHA" > "$out/source-commit.txt"
+          printf '%s\n' d45a5afb9338ef05ec453440c823d54f2cbaf4e4 > "$out/base-commit.txt"
+          printf '%s  %s\n' df132177d93ebbcd7c898e0a5dc9762318aa22f7b3ec52d715421170823b589f game/assets/sprites/doi-kho_idle.png | sha256sum --check | tee "$out/source-hash.log"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/bat-trace-tests-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path game --editor --import 2>&1 | tee "$out/import.log"
+          "$RUNNER_TEMP/godot" --headless --path baseline/game --editor --import 2>&1 | tee "$out/base-import.log"
+          for t in test_doi_kho_idle_art test_ui_art_sampling test_campaign_granary test_campaign_corn test_campaign_well; do
+            "$RUNNER_TEMP/godot" --headless --path game --script "res://tests/$t.gd" 2>&1 | tee "$out/$t.log"
+            grep -q '^PASS' "$out/$t.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|^FAIL' "$out/$t.log"; then exit 1; fi
+          done
+          for item in "baseline/game:base:crow" "game:candidate:doi-kho"; do
+            IFS=: read -r path label art <<< "$item"
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/bat-trace-$label-XXXXXX")"
+            "$RUNNER_TEMP/godot" --headless --path "$path" --script "$GITHUB_WORKSPACE/docs/qa/doi-kho-art/trace_bat_campaign.gd" -- "$out/$label-trace.json" "$art" 2>&1 | tee "$out/$label-trace.log"
+            grep -q '^PASS Bat campaign trace: 16 actual bouts; 0 failures' "$out/$label-trace.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|^FAIL' "$out/$label-trace.log"; then exit 1; fi
+          done
+          cmp "$out/base-trace.json" "$out/candidate-trace.json"
+          sha256sum "$out/"*-trace.json > "$out/trace-sha256.txt"
+      - name: Actual 320 VI and 412 EN Map and mixed battle frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/doi-kho-native"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/bat-ground-capture-XXXXXX")"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/doi-kho-art/capture_doi_kho.gd" -- "$out" 2>&1 | tee "$out/capture.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL CAPTURE:' "$out/capture.log"; then exit 1; fi
+          grep -E 'BAT_CAPTURE NATIVE_FRAMEBUFFER .*failures=0 routes=8 captures=34' "$out/capture.log"
+          test "$(find "$out" -maxdepth 1 -name '*.png' | wc -l)" -eq 34
+          (cd "$out" && sha256sum *.png > SHA256SUMS)
+      - name: Preserve exact native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-doi-kho-${{ github.sha }}
+          path: ${{ runner.temp }}/doi-kho-native
+          retention-days: 7
+          if-no-files-found: error
