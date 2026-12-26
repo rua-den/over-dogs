@@ -76,6 +76,16 @@ class TestLocked(unittest.TestCase):
             im.putpixel((120,120),(1,2,3,255))
             m["frames"][0]["pixel_sha256"]=mod.digest(im.crop((0,0,256,256)).tobytes())
             with self.assertRaisesRegex(ValueError,"anchor identity"):mod.checksheet(im,m)
+    def test_shifted_inbetween_with_same_cycle_length(self):
+        self.inputs([self.different(1),self.different(2)]);m=mod.run(SRC,self.cfg,self.out)
+        m["frames"][0]["duration_ms"]-=1; m["frames"][1]["start_ms"]-=1; m["frames"][1]["duration_ms"]+=1
+        with Image.open(self.out/"atlas.png") as im:
+            with self.assertRaisesRegex(ValueError,"timeline"):mod.checksheet(im,m)
+    def test_changed_pivot(self):
+        self.inputs([]);m=mod.run(SRC,self.cfg,self.out)
+        m["pivot"]=[120,240]
+        with Image.open(self.out/"atlas.png") as im:
+            with self.assertRaisesRegex(ValueError,"contract"):mod.checksheet(im,m)
     def test_changed_source(self):
         self.inputs([]);p=self.dir/"wrong.png";p.write_bytes(b"not source")
         with self.assertRaisesRegex(ValueError,"pinned"):mod.assemble(p,self.cfg)

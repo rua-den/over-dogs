@@ -78,11 +78,17 @@ def assemble(source, study):
             "runtime_enrolled":False,"art_verdict":"NOT_ASSESSED","anchor_atlas_sha256":ATLAS_SHA,"frames":rows}
 
 def checksheet(atlas, manifest):
+    check((manifest.get("schema"),manifest.get("direction"),manifest.get("pivot"),manifest.get("cycle_ms"),manifest.get("anchor_atlas_sha256"),manifest.get("runtime_enrolled")) == ("milo-e-anchored-study-v1","E",[128,238],400,ATLAS_SHA,False),"study contract changed")
     rows=manifest["frames"]
+    for i in range(4):
+        interval=[r for r in rows if r["anchor_index"]==i]
+        offsets=[r["start_ms"]-100*i for r in interval]
+        check(offsets in ([0],[0,50],[0,33,67]) and [r["kind"] for r in interval]==["anchor"]+["inbetween"]*(len(interval)-1), "bad timeline assignment or noncanonical interval offsets")
     check(atlas.size==(256*len(rows),256), "atlas size")
     t=0; anchors=[]
     for k,row in enumerate(rows):
         x=k*256
+        check(type(row["anchor_index"]) is int and 0<=row["anchor_index"]<=3,"invalid anchor interval")
         check(row["index"]==k and row["rect"]==[x,0,256,256] and row["start_ms"]==t and row["duration_ms"]>0,"timeline or rect corrupt")
         d=digest(atlas.crop((x,0,x+256,256)).tobytes())
         check(d==row["pixel_sha256"],"changed frame")

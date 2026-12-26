@@ -1,0 +1,16 @@
+[   261.131] _XSERVTransSocketOpenCOTSServer: Unable to open socket for local
+[   261.131] _XSERVTransOpen: transport open failed for local/6f043559c296:97
+[   261.131] _XSERVTransMakeAllCOTSServerListeners: failed to open listener for local
+[   261.131] _XSERVTransSocketOpenCOTSServer: Unable to open socket for unix
+[   261.131] _XSERVTransOpen: transport open failed for unix/6f043559c296:97
+[   261.131] _XSERVTransMakeAllCOTSServerListeners: failed to open listener for unix
+[   261.131] (EE) 
+Fatal server error:
+[   261.131] (EE) Cannot establish any listening sockets - Make sure an X server isn't already running(EE) 
+[   261.131] (EE) 
+Please consult the The X.Org Foundation support 
+	 at http://wiki.x.org
+ for help. 
+[   261.131] (EE) Please also check the log file at "/tmp/milo-e-qa/x.log" for additional information.
+[   261.131] (EE) 
+[   261.131] (EE) Server terminated with error (1). Closing log file.
