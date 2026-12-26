@@ -67,12 +67,7 @@ static func message(n: int, sim: DogBattle = null) -> String:
 			var assigned := center_assignments(sim)
 			if assigned.is_empty():
 				return OdLocale.text("Cọc giữa: chưa có cún nhận")
-			if assigned.size() == 1:
-				return OdLocale.text("Cọc giữa: %s · %s", [assigned[0].name, OdLocale.text(Texts.ROLES.get(assigned[0].role, ""))])
-			var names: Array[String] = []
-			for unit: DogUnit in assigned:
-				names.append(unit.name)
-			return OdLocale.text("Cọc giữa (%d): %s", [assigned.size(), ", ".join(names)])
+			return OdLocale.text("Cọc giữa (%d)", assigned.size())
 		9:
 			return OdLocale.text("Sủa xa khắc quạ")
 		10:
@@ -107,12 +102,20 @@ static func make(n: int, sim: DogBattle = null, portrait: bool = true) -> HBoxCo
 		return row
 	if n == 8:
 		row.add_child(_icon(UiTheme.icon("flag")))
+		# These are the current assignees, never a fixed tank or a guessed portrait.
+		for unit: DogUnit in center_assignments(sim):
+			var path := "res://assets/portraits/%s.webp" % unit.art
+			if ResourceLoader.exists(path):
+				var face := _icon(load(path))
+				face.name = "AssignedPup%d" % unit.id
+				row.add_child(face)
 	elif portrait and rule.has("foe"):
 		var foe := GameData.foe(rule.foe)
 		if SpriteDb.is_ready(String(foe.art)):
 			row.add_child(FoePreview.make(foe.art, 28))
-	var texture: Texture2D = SkillArt.BY_KIND.get(rule.icon, UiTheme.icon("team"))
-	row.add_child(_icon(texture))
+	if n != 8 or sim == null:
+		var texture: Texture2D = SkillArt.BY_KIND.get(rule.icon, UiTheme.icon("team"))
+		row.add_child(_icon(texture))
 	var label := UiTheme.label(message(n, sim), 13, UiTheme.PRIMARY, true)
 	label.name = "TacticalCueText"
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
