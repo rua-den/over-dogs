@@ -4,7 +4,7 @@
     {"id": 2, "name": "Bờ mương"},
     {"id": 3, "name": "Sân lò gốm", "map_art": "res://assets/bg/san-lo-gom.webp"},
     {"id": 4, "name": "Kho thóc", "map_art": "res://assets/bg/san-phoi.webp", "art_temporary": true},
-    {"id": 5, "name": "Ruộng ngô", "map_art": "res://assets/bg/ground-dau-lang.webp", "art_temporary": true},
+    {"id": 5, "name": "Ruộng ngô", "map_art": "res://assets/bg/map-ruong-ngo.webp", "art_temporary": true},
     {"id": 6, "name": "Giếng cổ", "map_art": "res://assets/bg/ground-ben-nuoc.webp", "art_temporary": true},
     {"id": 7, "name": "Đồng nước", "map_art": "res://assets/bg/ground-ben-nuoc.webp", "art_temporary": true},
     {"id": 8, "name": "Đô thị", "map_art": "res://assets/bg/san-phoi.webp", "art_temporary": true},
