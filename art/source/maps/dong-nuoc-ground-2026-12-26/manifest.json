@@ -1,0 +1,125 @@
+{
+  "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
+  "generated_via": "one genuine native ImageGen call exact prompt.txt after C4–6 preview GO and patch008 candidate freeze; separate isolated C7 lane",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1869686,
+    "sha256": "b1eef0142d47c9ccd7c08737fc5dd5a0c455d30158fa30eb6e93afc1cbb2c0ed",
+    "git_blob": "86af6c7b261529c5de67dfe1f26693ad499d59ad",
+    "archive": "1bab39c0b75c9b04bb0449420d34919df5dd872c"
+  },
+  "board": {
+    "path": "ground-dong-nuoc.webp",
+    "runtime": "game/assets/bg/ground-dong-nuoc.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 365346,
+    "sha256": "66246357d004b1af36d812b11227ef5a438c91c8cb4e22cefd56a733bc0459d0",
+    "git_blob": "5478aa83cf3015132506a932fe38a36d6b4c387b",
+    "operation": "full original square 1254² uniform Lanczos lossless WebP method6 RGB; mipmaps true",
+    "status": "ACTUAL_NATIVE_BOARD_VISUAL_GO"
+  },
+  "map": {
+    "path": "map-dong-nuoc.webp",
+    "runtime": "game/assets/bg/map-dong-nuoc.webp",
+    "crop_box": [
+      854,
+      0,
+      1114,
+      260
+    ],
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 264260,
+    "sha256": "fac3889d38215d3fa35e2fcbb55420d54def1e7e0b2d2c62650e905185644ba5",
+    "git_blob": "658be15009bd5a09a0d5fee4d7e24847f37ccbc6",
+    "operation": "Second Design-chosen same-master square (854,0,1114,260) shifts left and tighter to retain water and tied mooring post after initial map parallax; uniform RGB Lanczos lossless WebP method6, existing native mipmaps; no Board/global Map edits",
+    "status": "ACTUAL_NATIVE_CORRECTED_MAP_VISUAL_GO"
+  },
+  "baseline": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
+  "baseline_actual_commit": "59ef88d312c2c55db9263a5f8386526173f8de6d",
+  "baseline_actual_frame_run": 51917116739,
+  "baseline_checks": 669,
+  "baseline_frames": 26,
+  "chapter": 7,
+  "stages": [
+    61,
+    62,
+    63
+  ],
+  "prior_art": "ground-ben-nuoc",
+  "art_temporary": false,
+  "native_qualification": {
+    "status": "FINAL_ISOLATED_GO",
+    "preview": "1a7207333e78870baeb77bded2f7b429c1864fda",
+    "final": "4511be7d9dcff375931c5f2d62f05955ba83aedb",
+    "final_run": 51918890978,
+    "frame_count": 26,
+    "checks": 669,
+    "route_witnesses": 6,
+    "en320": {
+      "run": 51918890987,
+      "frames": 4,
+      "checks": 170,
+      "frontier_and_replay": true,
+      "before_bottom": 647,
+      "after_bottom": 633,
+      "canvas_bottom": 640,
+      "logical_height": 56,
+      "physical_height": 49.7
+    },
+    "target_native": {
+      "cases": 39,
+      "ticks": 5555,
+      "checks": 305,
+      "test_zr_checks": 39,
+      "broad": 1405
+    },
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ],
+    "full_batch": "PENDING"
+  },
+  "en320_cta_baseline": {
+    "commit": "e7243eb01b458191cfaf1ad98dfca2cc56316c04",
+    "run": 51917333818,
+    "checks": 166,
+    "frames": 4,
+    "scope": "M61 actual frontier/replay, 56 logical px CTA rect [68,591,284,56], logical viewport 360×640, bottom647 (7 logical px clipped); center accessible in this witness, real pointer reached setup in both. Existing defect, no claim fixed by art. Final requires entire actual CTA + pointer reachability."
+  },
+  "rejected_map_previews": [
+    {
+      "path": "map-dong-nuoc-preview1-held.webp",
+      "runtime": "game/assets/bg/map-dong-nuoc.webp",
+      "crop_box": [
+        934,
+        0,
+        1254,
+        320
+      ],
+      "dimensions": [
+        640,
+        640
+      ],
+      "bytes": 326162,
+      "sha256": "359e0f4f5b8196db59820db3c5d6767bc00a34267d554391d39fed0b6a5e543c",
+      "git_blob": "0be44cb6bcb91e167ca1348a3d454e455024eefc",
+      "operation": "Design-chosen upper-right 320² crop preserves reed/mooring river horizon; uniform Lanczos lossless WebP method6 RGB; mipmaps true; unchanged normal tint/parallax",
+      "status": "HOLD_NATIVE_CROP",
+      "preview": "4116cb6a47a82828e25e16cc6c091568034c1048",
+      "run": 51917690103,
+      "artifact": 17900445618,
+      "reason": "Both actual M61 initial 320 VI/412 EN views lose distinctive water and mooring rope; only generic foliage/trunk and flat floor remain. Board independently GO. Neither release nor second generator call."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
+  "generated_via": "One distinct native ImageGen M71 frost Board call after independent C10 scoped Base+Map GO",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1687210,
+    "sha256": "369ca3d49f7b544011f8d6641225bd4885bfc8f5d76d629735ac9a2ef2bbec81",
+    "git_blob": "bccf02f092701f6bc5612daec36d06999e574bb2",
+    "archive": "eb7bc1ae64229912b261a87f7a03128943ffb2f7"
+  },
+  "board": {
+    "path": "ground-tiep-suc-tram-bang.webp",
+    "runtime": "game/assets/bg/ground-tiep-suc-tram-bang.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 325310,
+    "sha256": "c3c8d639e6b0af74de2d63c50eeb24d20646d427bc8335dfeca24362308edafb",
+    "git_blob": "14eb7d4cbe347ef1c1c59f3406a310ec67da61a0",
+    "operation": "full original square1254² uniform RGB Lanczos lossless WebP method6, mipmaps true; stage-only Board, no map derivative",
+    "status": "ACTUAL_M71_BOARD_VISUAL_GO"
+  },
+  "chapter": 10,
+  "stage_override_stages": [
+    71
+  ],
+  "baseline_override": "san-lo-gom",
+  "chapter_base_approval": "e9fcf9f97498a958e21abeb178254ab9f55d55e2",
+  "map_unchanged": "game/assets/bg/map-mang-tiep-suc.webp",
+  "other_stage_override_retained": {
+    "72": "san-phoi"
+  },
+  "art_temporary": false,
+  "native_qualification": {
+    "status": "M71_SCOPED_PREVIEW_GO",
+    "preview": "8529319d3cfadad1737643388c0b05af4ae9979d",
+    "run": 51923186396,
+    "frames": 30,
+    "checks": 739,
+    "approved_M71_board_frames": 8,
+    "retained_other_frames": 22,
+    "route_witnesses": 6,
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ]
+  },
+  "isolated_final": {
+    "candidate": "95a661fd2491ff89a40c14451ade3b1978997e62",
+    "run": 51924316238,
+    "frames": 30,
+    "checks": 739,
+    "route_witnesses": 6,
+    "visual": "GO all roles after flag removal; all 24 Board frames exact approved preview",
+    "targeted_native": "C7–10 156 canonical cases/22,615 ticks/1,268 checks, ZW330/330, broad1,405/1,405"
+  }
+}

@@ -86,3 +86,23 @@ C12 patch007 đã hợp nhất và live; C4/C5/C6 là bản đề cử patch008.
 | [4 · Kho thóc](../art/source/maps/kho-thoc-ground-2026-12-26/ART-BRIEF.md) | `ground-kho-thoc.webp` (31–40) | `map-kho-thoc.webp` | [26 ảnh native](https://github.com/rua-den/over-dogs/actions/runs/51912968479); Design/QA visual GO, final gate pending |
 | [5 · Ruộng ngô](../art/source/maps/ruong-ngo-ground-2026-12-26/ART-BRIEF.md) | `ground-ruong-ngo.webp` (41–50) | `map-ruong-ngo.webp` | [26 ảnh native](https://github.com/rua-den/over-dogs/actions/runs/51914580312); Design/QA visual GO, final gate pending |
 | [6 · Giếng cổ](../art/source/maps/gieng-co-ground-2026-12-26/ART-BRIEF.md) | `ground-gieng-co.webp` (51–60) | `map-gieng-co.webp` | [28 ảnh native](https://github.com/rua-den/over-dogs/actions/runs/51915726398); Design/QA visual GO, final gate pending |
+
+## C7 Đồng nước · in-review art candidate
+
+[Source and exact correction archive](../art/source/maps/dong-nuoc-ground-2026-12-26/ART-BRIEF.md): board `ground-dong-nuoc.webp` and map `map-dong-nuoc.webp` M61–63. C4–6 are now qualified patch008 main (d56bbf3); C7 corrected preview [native 26 frames/669 checks](https://github.com/rua-den/over-dogs/actions/runs/51918113365) independently GO, final flag/EN320 CTA and combined campaign batch native qualification pending. No new rules or progress claims.
+
+## C8 Đô thị · in-review art candidate
+
+[Source and manifest](../art/source/maps/do-thi-ground-2026-12-26/ART-BRIEF.md): M64–66 Board and Map distinct urban shutter/awning, independently approved [22 real native frames](https://github.com/rua-den/over-dogs/actions/runs/51919714571), final isolated flag/CTA reflow and exact late-batch gate pending. C7 isolated final actual [26 frames](https://github.com/rua-den/over-dogs/actions/runs/51918890978) and [strict EN320 first/replay CTA](https://github.com/rua-den/over-dogs/actions/runs/51918890987) passed without UI code change. Not yet shipping combined late batch.
+
+## C9 Liên vùng · in-review candidate
+
+[Chapter base](../art/source/maps/lien-vung-ground-2026-12-26/ART-BRIEF.md): approved mountain Map M67–69 + default Board M67. [Distinct coastal override](../art/source/maps/lien-vung-ven-bien-ground-2026-12-26/ART-BRIEF.md): separately generated shared Board M68 lagoon/M69 lighthouse, both native crops independently GO with actual [30-frame proof](https://github.com/rua-den/over-dogs/actions/runs/51921493836), mapping existing override IDs preserved. C9 flag false candidate only; final reflow/native exact gate pending. C7+C8 final targeted QA already GO; full late-batch gate remains pending.
+
+## C10 Mạng tiếp sức · in-review candidate
+
+[Chapter base](../art/source/maps/mang-tiep-suc-ground-2026-12-26/ART-BRIEF.md): actual approved port depot Map M70–72 and default M70 Board. Distinct [M71 Trạm băng](../art/source/maps/tiep-suc-tram-bang-ground-2026-12-26/ART-BRIEF.md) and [M72 Đài tín hiệu](../art/source/maps/tiep-suc-dai-tin-hieu-ground-2026-12-26/ART-BRIEF.md) Board-only assets, independently actual both widths GO, separate original masters; existing stage override IDs preserved. C10 flag false only in candidate, final actual reflow/native targeted pending. C7–9 targeted/visual fully GO. No mechanics or save changes.
+
+## C11 Phòng tuyến quỹ đạo · complete campaign candidate
+
+[Base/Map](../art/source/maps/phong-tuyen-quy-dao-ground-2026-12-26/ART-BRIEF.md) và [cảnh riêng M74 Vành đai vệ tinh](../art/source/maps/quy-dao-vanh-dai-ground-2026-12-26/ART-BRIEF.md): native Map M73–75/default Board M73/M75 và riêng Board M74 đều được Design/QA/Advisor duyệt. Bản map crop đầu HOLD lưu nguyên, sửa bằng chính ảnh gốc. [30 ảnh thật M74/các màn còn lại](https://github.com/rua-den/over-dogs/actions/runs/51926221194). C7–11 candidate patch009 hoàn tất art campaign 78/78 stage paths, 12 chapters have no temporary flags in candidate; full exact QA+reflow+export còn chờ. Tháp đèn, foe sprites and dog motion/wear remain separate backlog.

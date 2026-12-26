@@ -1,0 +1,114 @@
+{
+  "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
+  "generated_via": "one genuine native ImageGen call exact chapter base prompt.txt after C8 preview independent dual-role GO",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1862756,
+    "sha256": "d7757a960be44d57b0bf6023c6a244f980d92a818ee1a0db400708854bb09bb3",
+    "git_blob": "cf86a822ac90deaece646d4ad2e3eb24e37fc023",
+    "archive": "e1ac3924e2f075ca99853e36817b600ee33c6364"
+  },
+  "board": {
+    "path": "ground-lien-vung.webp",
+    "runtime": "game/assets/bg/ground-lien-vung.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 370058,
+    "sha256": "107b7662a88d610614132fba90c8392f95e30c3a8004f970c7ef13d6829ea554",
+    "git_blob": "5dffb52cce254f62462fb393eb401bcf85b7f773",
+    "operation": "full original square 1254² uniform Lanczos lossless WebP method6 RGB; mipmaps true",
+    "status": "ACTUAL_NATIVE_M67_BOARD_VISUAL_GO"
+  },
+  "map": {
+    "path": "map-lien-vung.webp",
+    "runtime": "game/assets/bg/map-lien-vung.webp",
+    "crop_box": [
+      575,
+      0,
+      835,
+      260
+    ],
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 207842,
+    "sha256": "b2cb19f5e339d01d5abd93f8e34724e01fcc006708ec61bbdd916fcb07e23050",
+    "git_blob": "6b7667d5d84c7ae25f7265458679fb508431abea",
+    "operation": "Design-chosen central mountain valley 260² crop retains mist-blue ridge through first map parallax; original cairn remains on full Board, same-source exact uniform RGB Lanczos lossless WebP method6; mipmaps true",
+    "status": "ACTUAL_NATIVE_MAP_VISUAL_GO"
+  },
+  "baseline": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+  "baseline_actual_commit": "1a36521b5d8fc7ccedf0509a8888fa3dfd0a3960",
+  "baseline_actual_frame_run": 51920030473,
+  "baseline_checks": 721,
+  "baseline_frames": 30,
+  "chapter": 9,
+  "stages": [
+    67,
+    68,
+    69
+  ],
+  "board_default_stages": [
+    67
+  ],
+  "retained_overrides": {
+    "68": "ground-ben-nuoc",
+    "69": "ground-ben-nuoc"
+  },
+  "prior_art": "ground-dau-lang",
+  "art_temporary": false,
+  "native_qualification": {
+    "status": "SCOPED_BASE_PREVIEW_GO",
+    "preview": "434844b426d8818b5ee3ac5ab750ceb3522339dc",
+    "run": 51920681356,
+    "frames": 30,
+    "checks": 721,
+    "approved_map_frames": 6,
+    "approved_M67_board_frames": 8,
+    "retained_old_override_board_frames": 16,
+    "route_witnesses": 6,
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ]
+  },
+  "required_coastal_override": {
+    "status": "BOTH_ACTUAL_STAGE_VISUAL_GO",
+    "preview": "c9160594d332b327d7c49eda54616d2bc525cb35",
+    "run": 51921493836,
+    "stages": [
+      68,
+      69
+    ],
+    "source": "art/source/maps/lien-vung-ven-bien-ground-2026-12-26"
+  },
+  "final_qualification": {
+    "status": "FINAL_ISOLATED_GO",
+    "final": "0f91ce06638dc71854743c138567ae1bcb68d3de",
+    "final_run": 51921932279,
+    "frames": 30,
+    "checks": 721,
+    "route_witnesses": 6,
+    "target_native": {
+      "combined_cases": 117,
+      "ticks": 16272,
+      "checks": 938,
+      "route_test_zn": 195,
+      "broad": 1405
+    },
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ],
+    "full_batch": "PENDING"
+  }
+}

@@ -157,12 +157,15 @@ func test_authored_route() -> void:
 			func(stage: Dictionary) -> bool: return int(stage.chapter) == 7).size()
 		var suffix := "%d/%d cleared" % [0, chapter_count]
 		ck(t != null and not t.disabled and t.text == "Floodplain" and t.size.y >= 44
-			and map.selected == 61 and "Temporary art" in map.route_status.text and suffix in map.route_status.text,
+			and map.selected == 61 and not ("Temporary art" in map.route_status.text) and suffix in map.route_status.text
+			and map._field.texture.resource_path == "res://assets/bg/map-dong-nuoc.webp",
 			"%s unlocked chapter7, real map, bounded authored count" % dims)
 		ck(map.fight_button.size.y >= 44 and map.stage_buttons[61].size.y >= 44 and
 			map.fight_button.text == "Fight stage 61" and "[drop]" not in screen_text(map) and
 			"Ferry Landing" in screen_text(map) and "1" in screen_text(map) and "10 stones" in screen_text(map) and
 			"Arrows show the current." in screen_text(map), "%s playable localized title/tip/preview/action" % dims)
+		if dims == Vector2i(320, 568):
+			ck(map.fight_button.size.y >= 56 and root.get_visible_rect().encloses(map.fight_button.get_global_rect()), "EN320 M61 primary CTA fully visible after qualified art")
 		ck(not map.stage_buttons.has(GameData.stage_count() + 1) and
 			(not map.stage_buttons.has(62) or map.stage_buttons[62].disabled), "%s locks next and never fabricates stages" % dims)
 		if GameData.stage_count() >= 63:
@@ -177,6 +180,7 @@ func test_authored_route() -> void:
 	if battle == null:
 		return
 	battle.finish_loading()
+	ck(battle.board.background != null and battle.board.background.resource_path == "res://assets/bg/ground-dong-nuoc.webp", "M61 actual qualified Board background")
 	battle.set_process(false)
 	var trial := DogBattle.create(battle.stage, battle.formation, battle.squad, battle.foe_pm)
 	trial.record_events = false

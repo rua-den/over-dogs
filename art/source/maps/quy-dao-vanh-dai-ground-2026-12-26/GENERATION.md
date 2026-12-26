@@ -1,0 +1,3 @@
+# Native original ImageGen receipt
+
+Exactly one successful native call, exact plan 9458413bcbea665a6abc433ae01ac8348ba3074a, prompt.txt trimEnd, ordered verified authorized RGB PNG decodes, transparent_background=false. Original PNG data URI no output_hint; 1254×1254, 1612291 bytes, SHA256 a49ae2d0a9d5d3a66703b2098200385b9a370fc1e2446ff29dbf9043cf2fda7c, Git blob 70915aa26a69e9781ef15560d305a7a2c65d31cd. M74 Board-only distinct satellite-ring plate, authorized after corrected C11 Map + M73/M75 independent visual GO cfeeeb0d; previous artwork remains mapped until new native candidate. No extra call/fallback and no runtime change.

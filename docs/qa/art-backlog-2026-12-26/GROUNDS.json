@@ -128,7 +128,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PIXEL_QA_GO_FINAL_NATIVE_GATE_PENDING",
+      "status": "RELEASED",
       "result": {
         "raw_archive": "586e8bfd84a4626e532522d1c0aab83151992efa",
         "raw_sha256": "676dd6e96409d612c8fc6fc407e6225bd94b1c31ca8e007fd15052737c2def0f",
@@ -140,7 +140,12 @@
         "frames": 26,
         "checks": 673,
         "visual": "Design + independent QA Board/Map GO; 8 exact route witnesses; final combined gate pending",
-        "batch": "26.12.2026-patch008"
+        "batch": "26.12.2026-patch008",
+        "merged_main": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+        "qualified_candidate": "0f72aee128eccc93c3b64811e93b6539f09457a8",
+        "version": "26.12.2026-patch008",
+        "qualification": "115/115 native, 390 exact traces, 1405 broad, 80 actual final frames/2267 checks; 737 PCK resources verified",
+        "release": "26.12.2026-patch008"
       }
     },
     {
@@ -186,7 +191,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PIXEL_QA_GO_FINAL_NATIVE_GATE_PENDING",
+      "status": "RELEASED",
       "result": {
         "raw_archive": "9f7989918a3c0ecd01675f40a79d131b8ebdd794",
         "raw_sha256": "51259ae95fd6b095a5c831e3f72308f6213ca35dcff25678808d6a2f7dd60140",
@@ -198,7 +203,12 @@
         "frames": 26,
         "checks": 753,
         "visual": "Design + independent QA Board/Map GO; 8 exact route witnesses; final combined gate pending",
-        "batch": "26.12.2026-patch008"
+        "batch": "26.12.2026-patch008",
+        "merged_main": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+        "qualified_candidate": "0f72aee128eccc93c3b64811e93b6539f09457a8",
+        "version": "26.12.2026-patch008",
+        "qualification": "115/115 native, 390 exact traces, 1405 broad, 80 actual final frames/2267 checks; 737 PCK resources verified",
+        "release": "26.12.2026-patch008"
       }
     },
     {
@@ -244,7 +254,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PIXEL_QA_GO_FINAL_NATIVE_GATE_PENDING",
+      "status": "RELEASED",
       "result": {
         "raw_archive": "e4aa6922821d73cae7a9bfcd3bfb07898ba317d1",
         "raw_sha256": "a7e6b3178081a675604a378df160c9b90dd639919c3608f1ca2b7873999efdd8",
@@ -256,7 +266,12 @@
         "frames": 28,
         "checks": 841,
         "visual": "Design + independent QA Board/Map GO; 8 exact route witnesses; final combined gate pending",
-        "batch": "26.12.2026-patch008"
+        "batch": "26.12.2026-patch008",
+        "merged_main": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+        "qualified_candidate": "0f72aee128eccc93c3b64811e93b6539f09457a8",
+        "version": "26.12.2026-patch008",
+        "qualification": "115/115 native, 390 exact traces, 1405 broad, 80 actual final frames/2267 checks; 737 PCK resources verified",
+        "release": "26.12.2026-patch008"
       }
     },
     {
@@ -286,7 +301,7 @@
       ],
       "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Mekong floodplain mud-flat/ferry landing. Pale reed-green waterside/silt texture along sides; tiny mooring rope hints far beyond cells. No diagonally cutting canal or crossing plank.",
       "intended_runtime": "game/assets/bg/ground-dong-nuoc.webp",
-      "source_archive": "art/source/maps/ground-dong-nuoc-v001",
+      "source_archive": "art/source/maps/dong-nuoc-ground-2026-12-26",
       "mapping": "campaign.json chapter 7 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
       "acceptance": [
         "native real map and board crops approved",
@@ -295,8 +310,25 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
+      "result": {
+        "raw_archive": "1bab39c0b75c9b04bb0449420d34919df5dd872c",
+        "raw_sha256": "b1eef0142d47c9ccd7c08737fc5dd5a0c455d30158fa30eb6e93afc1cbb2c0ed",
+        "board_webp_sha256": "66246357d004b1af36d812b11227ef5a438c91c8cb4e22cefd56a733bc0459d0",
+        "map_webp_sha256": "fac3889d38215d3fa35e2fcbb55420d54def1e7e0b2d2c62650e905185644ba5",
+        "map_runtime": "game/assets/bg/map-dong-nuoc.webp",
+        "actual_native_preview": "1a7207333e78870baeb77bded2f7b429c1864fda",
+        "actual_frame_run": 51918113365,
+        "frames": 26,
+        "checks": 669,
+        "visual": "Design+QA+Advisor corrected preview GO. Actual EN320 strict CTA after flag clear pending.",
+        "rejected_first_map": "359e0f4f5b8196db59820db3c5d6767bc00a34267d554391d39fed0b6a5e543c",
+        "final_candidate": "4511be7d9dcff375931c5f2d62f05955ba83aedb",
+        "final_run": 51918890978,
+        "cta_run": 51918890987,
+        "cta": "strict real frontier/replay fully visible, actual pointer center setup both",
+        "targeted_native": "39 exact traces 5555 ticks, zr39/39, broad1405"
+      }
     },
     {
       "id": "od-bg-do-thi",
@@ -325,7 +357,7 @@
       ],
       "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Vietnamese market/transit court. Muted brick-neutral concrete, shaded shutters and small shop canopy beyond far top corners; no stalls/streets/letters or high contrast markings on play field.",
       "intended_runtime": "game/assets/bg/ground-do-thi.webp",
-      "source_archive": "art/source/maps/ground-do-thi-v001",
+      "source_archive": "art/source/maps/do-thi-ground-2026-12-26",
       "mapping": "campaign.json chapter 8 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
       "acceptance": [
         "native real map and board crops approved",
@@ -334,8 +366,22 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
+      "result": {
+        "raw_archive": "c00b36cfd8a59fcb307c2ee58d2554b33a06c349",
+        "raw_sha256": "fc34d15607e14612e968b909440c6a2e01c2e507e9e46d2e49a3d293f14dd2f8",
+        "board_webp_sha256": "a805857b104d7bdde8183f1eb86b7ddb11b8aff24cc9150271e4bbc43a7d799f",
+        "map_webp_sha256": "f867b55605f2846798a8e3ff1d08a8631875aec7b3ec66dfaa1f880913304b1e",
+        "map_runtime": "game/assets/bg/map-do-thi.webp",
+        "actual_native_preview": "98d3e3491b9ca506164399899afb6a91adea4f72",
+        "actual_frame_run": 51919714571,
+        "frames": 22,
+        "checks": 671,
+        "visual": "Design+QA+Advisor preview Board/Map GO; final isolated flag/reflow and targeted native pending",
+        "final_candidate": "421aba569b15743ddb09df4c8a4478f3f9afe6bf",
+        "final_run": 51920247648,
+        "targeted_native": "C7+C8 78 exact traces10753 ticks, zu168/168, broad1405"
+      }
     },
     {
       "id": "od-bg-lien-vung",
@@ -364,7 +410,7 @@
       ],
       "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Cool weathered mountain/coastal relay stone, misty ridge silhouette beyond top edge, sparse subdued lichen. Continuous calm surface; no road lines. Stage-specific 68/69 remain separately verified.",
       "intended_runtime": "game/assets/bg/ground-lien-vung.webp",
-      "source_archive": "art/source/maps/ground-lien-vung-v001",
+      "source_archive": "art/source/maps/lien-vung-ground-2026-12-26",
       "mapping": "campaign.json chapter 9 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
       "acceptance": [
         "native real map and board crops approved",
@@ -373,8 +419,22 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
+      "result": {
+        "raw_archive": "e1ac3924e2f075ca99853e36817b600ee33c6364",
+        "raw_sha256": "d7757a960be44d57b0bf6023c6a244f980d92a818ee1a0db400708854bb09bb3",
+        "board_webp_sha256": "107b7662a88d610614132fba90c8392f95e30c3a8004f970c7ef13d6829ea554",
+        "map_webp_sha256": "b2cb19f5e339d01d5abd93f8e34724e01fcc006708ec61bbdd916fcb07e23050",
+        "map_runtime": "game/assets/bg/map-lien-vung.webp",
+        "actual_native_preview": "434844b426d8818b5ee3ac5ab750ceb3522339dc",
+        "actual_frame_run": 51920681356,
+        "base_roles": "C9 map M67–69 and M67 default only GO",
+        "coastal_preview": "c9160594d332b327d7c49eda54616d2bc525cb35",
+        "status": "Final reflow/native pending",
+        "final_candidate": "0f91ce06638dc71854743c138567ae1bcb68d3de",
+        "final_run": 51921932279,
+        "targeted_native": "C7–9 117 canonical traces16272 ticks, ZN195/195, broad1405"
+      }
     },
     {
       "id": "od-bg-mang-tiep-suc",
@@ -403,7 +463,7 @@
       ],
       "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: International port relay platform, sandy cool concrete. Subdued blue-grey dock details outside center, no loading arrows, letters, container stripes or actual dock gap. Stage-specific 71/72 separately verified.",
       "intended_runtime": "game/assets/bg/ground-mang-tiep-suc.webp",
-      "source_archive": "art/source/maps/ground-mang-tiep-suc-v001",
+      "source_archive": "art/source/maps/mang-tiep-suc-ground-2026-12-26",
       "mapping": "campaign.json chapter 10 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
       "acceptance": [
         "native real map and board crops approved",
@@ -412,8 +472,23 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
+      "result": {
+        "raw_archive": "35dc28135cd48f943c01c8ede1acc13f6720aeb0",
+        "raw_sha256": "29f3c722a7919a0bf852f03451cfd8a8f04ffbaf2b96e26d0d38bd7be12fcdd8",
+        "board_webp_sha256": "962516c279272be6632577a0687081210aef0597bf828729002ce840564ea3b6",
+        "map_webp_sha256": "4bf159954a4153927f52a72ba43dcea7916ee19deb4d4d69d486f645f4d61059",
+        "map_runtime": "game/assets/bg/map-mang-tiep-suc.webp",
+        "actual_native_preview": "e9fcf9f97498a958e21abeb178254ab9f55d55e2",
+        "actual_frame_run": 51922424812,
+        "base_roles": "C10 Map M70–72/default M70 GO",
+        "frost_preview": "8529319d3cfadad1737643388c0b05af4ae9979d",
+        "signal_preview": "4c8b3bb1bd2cab08e1065673340a413b5f1234ef",
+        "final": "PENDING",
+        "final_candidate": "95a661fd2491ff89a40c14451ade3b1978997e62",
+        "final_run": 51924316238,
+        "targeted_native": "C7–10 156 canonical cases/22,615 ticks/1,268 checks, ZW330/330, broad1,405/1,405"
+      }
     },
     {
       "id": "od-bg-phong-tuyen-quy-dao",
@@ -451,8 +526,19 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "ALL_PREVIEWS_VISUAL_GO_FINAL_BATCH_PENDING",
+      "result": {
+        "raw_archive": "59759e280051bff523f93d15876a8a28f2745b23",
+        "raw_sha256": "0f371918fae0ee9596c73b6356a9da1bb4fbb5a288e1f73daa951a015639841a",
+        "board_webp_sha256": "88027a3bbf88a5747bf637f49fc90e8be2ba5741c61e0dda2fee253f31c9bb51",
+        "map_webp_sha256": "61cae49bcaa0c48663dad3592377842d7442c8e034c46e5012db5dc25893bb73",
+        "map_runtime": "game/assets/bg/map-phong-tuyen-quy-dao.webp",
+        "held_first_crop": "4c703bd5c0d25ecfc3fc20255ac2bab5108b189d79d93c9a66709a31d03f8e4d",
+        "actual_native_preview": "cfeeeb0d0ab84d1d73c3e57eec591114eea4ce84",
+        "actual_frame_run": 51925559940,
+        "ring_preview": "b7030ce0790af09244651f1bb003a495830896d9",
+        "visual": "All chapter Map and M73/M75 default scoped GO; M74 distinct independently GO, final exact batch pending."
+      }
     },
     {
       "id": "od-bg-lien-vung-ven-bien",
@@ -480,7 +566,7 @@
       ],
       "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Coastal lagoon or lighthouse apron, pale slate-grey brackish stone, aged stone/salt side edges, weathered pier/ledge outside top. Same coastal plate only if both M68 Đầm phá and M69 Hải đăng actually fit; otherwise split. No beam or water across cells.",
       "intended_runtime": "game/assets/bg/ground-lien-vung-ven-bien.webp",
-      "source_archive": "art/source/maps/ground-lien-vung-ven-bien-v001",
+      "source_archive": "art/source/maps/lien-vung-ven-bien-ground-2026-12-26",
       "mapping": "Board.STAGE_BACKGROUND only",
       "acceptance": [
         "native real map and board crops approved",
@@ -489,8 +575,20 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
+      "result": {
+        "raw_archive": "5e0a39600db8db63003254ecfb7f44049e44ef20",
+        "raw_sha256": "3a694ff0e91fe776064c0d9296b53e5cf34bd9c025ad5d38c3f64349648b230e",
+        "board_webp_sha256": "9d4abd84c13de0defbc0fb188a2d6d6b03a33b8d6498e10ac59b4cac0f8671cd",
+        "actual_native_preview": "c9160594d332b327d7c49eda54616d2bc525cb35",
+        "actual_frame_run": 51921493836,
+        "frames": 30,
+        "checks": 721,
+        "visual": "actual M68 and M69 both independent Board GO; final reflow and combined native gate pending",
+        "final_candidate": "0f91ce06638dc71854743c138567ae1bcb68d3de",
+        "final_run": 51921932279,
+        "targeted_native": "C7–9 117 canonical traces16272 ticks, ZN195/195, broad1405"
+      }
     },
     {
       "id": "od-bg-tiep-suc-tram-bang",
@@ -517,7 +615,7 @@
       ],
       "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Temperate ice station, matte pale grey/gravel safe center, frost confined to top/sides, distant snow berm beyond play area; no crack, slippery-looking glare or reflection.",
       "intended_runtime": "game/assets/bg/ground-tiep-suc-tram-bang.webp",
-      "source_archive": "art/source/maps/ground-tiep-suc-tram-bang-v001",
+      "source_archive": "art/source/maps/tiep-suc-tram-bang-ground-2026-12-26",
       "mapping": "Board.STAGE_BACKGROUND only",
       "acceptance": [
         "native real map and board crops approved",
@@ -526,8 +624,20 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
+      "result": {
+        "raw_archive": "eb7bc1ae64229912b261a87f7a03128943ffb2f7",
+        "raw_sha256": "369ca3d49f7b544011f8d6641225bd4885bfc8f5d76d629735ac9a2ef2bbec81",
+        "board_webp_sha256": "c3c8d639e6b0af74de2d63c50eeb24d20646d427bc8335dfeca24362308edafb",
+        "actual_native_preview": "8529319d3cfadad1737643388c0b05af4ae9979d",
+        "actual_frame_run": 51923186396,
+        "frames": 30,
+        "checks": 739,
+        "visual": "Actual M71 Board native GO, final combined pending.",
+        "final_candidate": "95a661fd2491ff89a40c14451ade3b1978997e62",
+        "final_run": 51924316238,
+        "targeted_native": "C7–10 156 canonical cases/22,615 ticks/1,268 checks, ZW330/330, broad1,405/1,405"
+      }
     },
     {
       "id": "od-bg-tiep-suc-dai-tin-hieu",
@@ -554,7 +664,7 @@
       ],
       "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Muted warm-grey signal-station rooftop apron; far narrow mast silhouettes beyond terrain edge. No radar/target rings or guide lines, no icons or electronic labels.",
       "intended_runtime": "game/assets/bg/ground-tiep-suc-dai-tin-hieu.webp",
-      "source_archive": "art/source/maps/ground-tiep-suc-dai-tin-hieu-v001",
+      "source_archive": "art/source/maps/tiep-suc-dai-tin-hieu-ground-2026-12-26",
       "mapping": "Board.STAGE_BACKGROUND only",
       "acceptance": [
         "native real map and board crops approved",
@@ -563,8 +673,20 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
+      "result": {
+        "raw_archive": "9a88d98d53f73a544dac0fd7e1dc8cfb4c01e169",
+        "raw_sha256": "ca6a50e10e3d7eea1385b0867a9ccf729347e76a6a324cbbf2e5eed51fd0d466",
+        "board_webp_sha256": "914001911e2db72785eb20f677620001d4e2976ea4be0bbd6475331e43951a71",
+        "actual_native_preview": "4c8b3bb1bd2cab08e1065673340a413b5f1234ef",
+        "actual_frame_run": 51923920509,
+        "frames": 30,
+        "checks": 739,
+        "visual": "Actual M72 Board native GO, final combined pending.",
+        "final_candidate": "95a661fd2491ff89a40c14451ade3b1978997e62",
+        "final_run": 51924316238,
+        "targeted_native": "C7–10 156 canonical cases/22,615 ticks/1,268 checks, ZW330/330, broad1,405/1,405"
+      }
     },
     {
       "id": "od-bg-quy-dao-vanh-dai",
@@ -600,8 +722,17 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "ALL_PREVIEWS_VISUAL_GO_FINAL_BATCH_PENDING",
+      "result": {
+        "raw_archive": "67b37e85be70f0d192729a0e9786c581b5e98aac",
+        "raw_sha256": "a49ae2d0a9d5d3a66703b2098200385b9a370fc1e2446ff29dbf9043cf2fda7c",
+        "board_webp_sha256": "3607e2ca8fcd485ba95683f7c1411e4d756d51437032ffadc1fd5bf72ba93ad3",
+        "actual_native_preview": "b7030ce0790af09244651f1bb003a495830896d9",
+        "actual_frame_run": 51926221194,
+        "frames": 30,
+        "checks": 757,
+        "visual": "M74 native Board independent Design/QA/Advisor GO; final batch pending"
+      }
     },
     {
       "id": "od-bg-den-tower",
@@ -642,23 +773,54 @@
   ],
   "comment": "14 initial ground records = 9 temporary chapters + four stage-variant plates for five actual override IDs + one explicit tower-mode placeholder. Split M68/69 or weekly only on actual visual need. Finite planned inputs, not produced images.",
   "current_release": {
-    "version": "26.12.2026-patch007",
-    "main": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
-    "chapters_temporary": 8,
-    "stages_temporary": 45
+    "version": "26.12.2026-patch008",
+    "main": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+    "chapters_temporary": 5,
+    "stages_temporary": 15
+  },
+  "completed_batches": [
+    {
+      "version": "26.12.2026-patch008",
+      "chapters": [
+        4,
+        5,
+        6
+      ],
+      "stages": 30,
+      "temporary_chapters_after_qualified": 5,
+      "temporary_stages_after_qualified": 15,
+      "status": "MERGED",
+      "baseline": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
+      "note": "Not deployed. Final exact after flag-removal and native full gate required.",
+      "main": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+      "qualified_candidate": "0f72aee128eccc93c3b64811e93b6539f09457a8",
+      "qualification_comment": 8088124012
+    }
+  ],
+  "current_main": {
+    "version": "26.12.2026-patch008",
+    "main": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+    "chapters_temporary": 5,
+    "stages_temporary": 15,
+    "publish": "Root verified live"
   },
   "pending_batch": {
-    "version": "26.12.2026-patch008",
-    "chapters": [
-      4,
-      5,
-      6
+    "version": "26.12.2026-patch009",
+    "scope": "C7–11 and exact stage overrides 68/69/71/72/74 only. 15 campaign stages; 5 chapter maps, 5 chapter default Boards, 4 separate Board override plates.",
+    "qualified_preview_chapters": [
+      7,
+      8,
+      9,
+      10,
+      11
     ],
-    "stages": 30,
-    "temporary_chapters_after_qualified": 5,
-    "temporary_stages_after_qualified": 15,
-    "status": "PIXEL_QA_GO_FINAL_NATIVE_GATE_PENDING",
-    "baseline": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
-    "note": "Not deployed. Final exact after flag-removal and native full gate required."
+    "seal_status": "ALL_ART_ROLES_PREVIEW_GO_C7_10_ISOLATED_QA_GO_FINAL_EXACT_GATE_PENDING",
+    "base": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+    "temporary_chapters_after_all_qualified": 0,
+    "remaining_stage_overrides": [],
+    "expected_full_native_scripts": 115,
+    "expected_target_traces": 195,
+    "expected_native_framebuffers": 142,
+    "notes": "Counts are gate requirements, not final results. Tower remains separate, weekly unaffected; no general motion or foe art completion."
   }
 }
