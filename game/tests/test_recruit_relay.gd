@@ -39,5 +39,5 @@ func _initialize() -> void:
 		ck(Relay.retrospective(missing, stage).is_empty(), "unearned despite owned/seen")
 	ck(Relay.retrospective(p, 0).is_empty() and Relay.retrospective(p, 99).is_empty(), "out of range")
 	ck(Relay.arrival_lines(p, "may").is_empty() and Relay.arrival_lines(p, "milo").is_empty(), "other story sources are untouched")
-	print("Recruit relay ",checks-failures,"/",checks)
+	print("PASS " if failures == 0 else "FAIL ", "Recruit relay ", checks - failures, "/", checks)
 	quit(0 if failures == 0 else 1)
