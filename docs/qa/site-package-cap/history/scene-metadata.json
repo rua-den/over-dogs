@@ -1,0 +1,25 @@
+{
+  "path": ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+  "size_bytes": 861,
+  "field": "_bundled.node_ids PackedInt32Array[0]",
+  "offset": [
+    685,
+    688
+  ],
+  "old_id": 1369416945,
+  "new_id": 193529588,
+  "outside_field_equal": true,
+  "old_sha256": "e2faee014f026a29138de65b247d397d29e13df129ffcd5834e7e53677bf1ebd",
+  "new_sha256": "b72dcf4ed6dc9113efb1def4176497dd1dab2e1b40495f38e18a59de1032cb63",
+  "pinned_engine_source": {
+    "export_repack": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/editor/export/editor_export_platform.cpp#L993-L1019",
+    "text_missing_id": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/scene/resources/resource_format_text.cpp#L185-L205",
+    "generate_id": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/scene/resources/packed_scene.cpp#L1099-L1123",
+    "serialize_id_array": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/scene/resources/packed_scene.cpp#L1781-L1782",
+    "random_id": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/core/io/resource_uid.cpp#L104-L116",
+    "variant_encoding": "https://github.com/godotengine/godot/blob/6b1d9928daae3867beddb1110a99468b4b09cf34/core/io/resource_format_binary.cpp#L479-L487"
+  },
+  "actual_native_scene_state_equal": true,
+  "qa_probe_log_sha256": "880fa4e455a59587cf35bd7f16a31954f69b49832a116001236762d5b4446d37",
+  "explanation": "Exporter repacks the one-node source scene; absent source unique_id becomes unassigned, packing obtains a random positive 31-bit ID and stores it separately. In this exact one-root scene no connections or ID paths exist. Everything except the single typed integer is byte-identical."
+}
