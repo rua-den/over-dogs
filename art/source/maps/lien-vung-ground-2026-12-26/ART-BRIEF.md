@@ -8,3 +8,5 @@ Scope: new Map art across M67–69 and Board C9 default M67. Existing M68/M69 st
 | 1 ground-dau-lang | ba8b778a8a5c0f7fc7c37579a928a9e5b765c2f4 | 888d6f427f5e8f518db5a32b72b402bd5a6d7a5c4fa2e7c2a52dedf65c513743 |
 | 2 ground-ngo-tre | a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5 | 400cc3826b19152f3acab83e88d761e0d0c562e8c345e0cd25ef8dacd2680495 |
 | 3 ground-ben-nuoc | faf81d144d55fdaf779ae92b22ce10f8ba170c81 | 08eba72ad51dcc3f67ef2cb2044b62488229d35d97d101af31d0295e6a10b02d |
+
+Exact one-call original [GENERATION.md](GENERATION.md), two exact derivatives and Design central valley 260² map crop in [manifest.json](manifest.json). Native old Board/Map baseline [run 51920030473](https://github.com/rua-den/over-dogs/actions/runs/51920030473), 30 original X11 PNGs,721 checks, six true routes at 320 VI/412 EN, actual gust warning tick11 and release21/21/22. Current preview changes only C9 map all M67–69 and default M67 Board; M68/M69 old override kept exactly and chapter temporary stays true. Actual independent dual-role review required; one separate coastal call only after base admission.
