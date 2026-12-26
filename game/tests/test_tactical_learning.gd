@@ -107,7 +107,7 @@ func run() -> void:
 		await frames()
 		fit(b)
 		# Legal short teams: inspect actual simulator assignments, not a five-pup assumption.
-		for sample: Array in [[2,0],[4,2],[5,1]]:
+		for sample: Array in [[1,1],[2,0],[3,1],[4,2],[5,1]]:
 			var count: int = sample[0]
 			var actors: Array[Dictionary] = b.squad.slice(0,count)
 			var cells: Array[int] = b.formation.slice(0,count)
@@ -118,8 +118,15 @@ func run() -> void:
 			if assigned.is_empty():
 				ck(actual==OdLocale.text("Cọc giữa: chưa có cún nhận"), "no static tank fallback for actual no-center team")
 			else:
+				ck(actual == OdLocale.text("Cọc giữa (%d)",assigned.size()), "visible count matches real center assignment")
+				var row := Cue.make(8,partial)
+				var position := 0
 				for u: DogUnit in assigned:
-					ck(actual.contains(u.name), "all real center assignees named")
+					ck(not actual.contains(u.name) and row.accessibility_name.contains(u.name), "all real center assignees accessible, not printed")
+					var face := row.get_node_or_null("AssignedPup%d" % u.id) as TextureRect
+					position += 1
+					ck(face != null and face.get_index() == position and face.texture.resource_path == "res://assets/portraits/%s.webp" % u.art, "portrait matches actual assignee")
+				row.free()
 		for counter_stage: int in [6,9,11]:
 			var actual := Cue.message(counter_stage)
 			ck(not actual.contains("+") and not actual.contains("%"), "visible counter is qualitative, not final damage")
@@ -142,7 +149,7 @@ func run() -> void:
 		ck(b.formation != before_formation and app.player.state == before_state and b.sim.tick == 0, "user-led legal swap, no player economy or battle change yet")
 		var after := center_dog(b.sim)
 		ck(after != null and after.role == "do", "actual center stake assigned tank after swap")
-		ck(b._learning_row.get_node("TacticalCueText").text == Cue.message(8,b.sim) and not b._learning_row.get_node("TacticalCueText").text.contains(old_name), "center cue updates to different actual pup")
+		ck(b._learning_row.get_node("TacticalCueText").text == Cue.message(8,b.sim) and not b._learning_row.get_node("TacticalCueText").text.contains(old_name) and b._learning_row.accessibility_name.contains(after.name) and b._learning_row.has_node("AssignedPup%d" % after.id) and not b._learning_row.has_node("AssignedPup%d" % old.id), "center cue updates to different actual pup")
 		fit(b)
 		await cell(b,b.stage.foes[0].cell)
 		ck(not b._learning_row.visible and b.board.card.visible, "foe inspection hides cue")
