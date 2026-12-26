@@ -1,0 +1,50 @@
+{
+  "surfaces": [
+    {
+      "lang": "vi",
+      "px": [
+        320,
+        568
+      ]
+    },
+    {
+      "lang": "en",
+      "px": [
+        412,
+        915
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": 73,
+      "map": "res://assets/bg/map-phong-tuyen-quy-dao.webp",
+      "board": "res://assets/bg/ground-phong-tuyen-quy-dao.webp",
+      "temporary": false,
+      "cues": [
+        "magnet_warn",
+        "magnet_release"
+      ]
+    },
+    {
+      "id": 74,
+      "map": "res://assets/bg/map-phong-tuyen-quy-dao.webp",
+      "board": "res://assets/bg/ground-quy-dao-vanh-dai.webp",
+      "temporary": false,
+      "cues": [
+        "magnet_warn",
+        "magnet_release"
+      ]
+    },
+    {
+      "id": 75,
+      "map": "res://assets/bg/map-phong-tuyen-quy-dao.webp",
+      "board": "res://assets/bg/ground-phong-tuyen-quy-dao.webp",
+      "temporary": false,
+      "cues": [
+        "magnet_warn",
+        "magnet_release"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "status": "M72_ACTUAL_BOARD_VISUAL_GO_FINAL_FLAG_PENDING",
+  "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
   "generated_via": "One distinct M72 signal-station native ImageGen call after independent M71 frost actual Board GO",
   "raw": {
     "path": "imagegen-master.png",
@@ -50,5 +50,14 @@
       "Advisor"
     ],
     "final_batch": "PENDING"
+  },
+  "isolated_final": {
+    "candidate": "95a661fd2491ff89a40c14451ade3b1978997e62",
+    "run": 51924316238,
+    "frames": 30,
+    "checks": 739,
+    "route_witnesses": 6,
+    "visual": "GO all roles after flag removal; all 24 Board frames exact approved preview",
+    "targeted_native": "C7–10 156 canonical cases/22,615 ticks/1,268 checks, ZW330/330, broad1,405/1,405"
   }
 }

@@ -472,7 +472,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "BASE_AND_BOTH_OVERRIDES_PIXEL_QA_GO_FINAL_FLAG_PENDING",
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
       "result": {
         "raw_archive": "35dc28135cd48f943c01c8ede1acc13f6720aeb0",
         "raw_sha256": "29f3c722a7919a0bf852f03451cfd8a8f04ffbaf2b96e26d0d38bd7be12fcdd8",
@@ -484,7 +484,10 @@
         "base_roles": "C10 Map M70–72/default M70 GO",
         "frost_preview": "8529319d3cfadad1737643388c0b05af4ae9979d",
         "signal_preview": "4c8b3bb1bd2cab08e1065673340a413b5f1234ef",
-        "final": "PENDING"
+        "final": "PENDING",
+        "final_candidate": "95a661fd2491ff89a40c14451ade3b1978997e62",
+        "final_run": 51924316238,
+        "targeted_native": "C7–10 156 canonical cases/22,615 ticks/1,268 checks, ZW330/330, broad1,405/1,405"
       }
     },
     {
@@ -523,8 +526,19 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "ALL_PREVIEWS_VISUAL_GO_FINAL_BATCH_PENDING",
+      "result": {
+        "raw_archive": "59759e280051bff523f93d15876a8a28f2745b23",
+        "raw_sha256": "0f371918fae0ee9596c73b6356a9da1bb4fbb5a288e1f73daa951a015639841a",
+        "board_webp_sha256": "88027a3bbf88a5747bf637f49fc90e8be2ba5741c61e0dda2fee253f31c9bb51",
+        "map_webp_sha256": "61cae49bcaa0c48663dad3592377842d7442c8e034c46e5012db5dc25893bb73",
+        "map_runtime": "game/assets/bg/map-phong-tuyen-quy-dao.webp",
+        "held_first_crop": "4c703bd5c0d25ecfc3fc20255ac2bab5108b189d79d93c9a66709a31d03f8e4d",
+        "actual_native_preview": "cfeeeb0d0ab84d1d73c3e57eec591114eea4ce84",
+        "actual_frame_run": 51925559940,
+        "ring_preview": "b7030ce0790af09244651f1bb003a495830896d9",
+        "visual": "All chapter Map and M73/M75 default scoped GO; M74 distinct independently GO, final exact batch pending."
+      }
     },
     {
       "id": "od-bg-lien-vung-ven-bien",
@@ -610,7 +624,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "OVERRIDE_BOARD_PIXEL_QA_GO_FINAL_GATE_PENDING",
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
       "result": {
         "raw_archive": "eb7bc1ae64229912b261a87f7a03128943ffb2f7",
         "raw_sha256": "369ca3d49f7b544011f8d6641225bd4885bfc8f5d76d629735ac9a2ef2bbec81",
@@ -619,7 +633,10 @@
         "actual_frame_run": 51923186396,
         "frames": 30,
         "checks": 739,
-        "visual": "Actual M71 Board native GO, final combined pending."
+        "visual": "Actual M71 Board native GO, final combined pending.",
+        "final_candidate": "95a661fd2491ff89a40c14451ade3b1978997e62",
+        "final_run": 51924316238,
+        "targeted_native": "C7–10 156 canonical cases/22,615 ticks/1,268 checks, ZW330/330, broad1,405/1,405"
       }
     },
     {
@@ -656,7 +673,7 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "OVERRIDE_BOARD_PIXEL_QA_GO_FINAL_GATE_PENDING",
+      "status": "QUALIFIED_ISOLATED_CANDIDATE_BATCH_GATE_PENDING",
       "result": {
         "raw_archive": "9a88d98d53f73a544dac0fd7e1dc8cfb4c01e169",
         "raw_sha256": "ca6a50e10e3d7eea1385b0867a9ccf729347e76a6a324cbbf2e5eed51fd0d466",
@@ -665,7 +682,10 @@
         "actual_frame_run": 51923920509,
         "frames": 30,
         "checks": 739,
-        "visual": "Actual M72 Board native GO, final combined pending."
+        "visual": "Actual M72 Board native GO, final combined pending.",
+        "final_candidate": "95a661fd2491ff89a40c14451ade3b1978997e62",
+        "final_run": 51924316238,
+        "targeted_native": "C7–10 156 canonical cases/22,615 ticks/1,268 checks, ZW330/330, broad1,405/1,405"
       }
     },
     {
@@ -702,8 +722,17 @@
         "unchanged mechanics/progression and Linux suite",
         "no physical Android/Windows/controller claim"
       ],
-      "status": "PLANNED",
-      "result": null
+      "status": "ALL_PREVIEWS_VISUAL_GO_FINAL_BATCH_PENDING",
+      "result": {
+        "raw_archive": "67b37e85be70f0d192729a0e9786c581b5e98aac",
+        "raw_sha256": "a49ae2d0a9d5d3a66703b2098200385b9a370fc1e2446ff29dbf9043cf2fda7c",
+        "board_webp_sha256": "3607e2ca8fcd485ba95683f7c1411e4d756d51437032ffadc1fd5bf72ba93ad3",
+        "actual_native_preview": "b7030ce0790af09244651f1bb003a495830896d9",
+        "actual_frame_run": 51926221194,
+        "frames": 30,
+        "checks": 757,
+        "visual": "M74 native Board independent Design/QA/Advisor GO; final batch pending"
+      }
     },
     {
       "id": "od-bg-den-tower",
@@ -776,19 +805,22 @@
     "publish": "Root verified live"
   },
   "pending_batch": {
-    "version": "NEXT_AFTER_26.12.2026-patch008",
-    "scope": "C7–11 and exact applicable stage overrides after each individually passes independent review",
+    "version": "26.12.2026-patch009",
+    "scope": "C7–11 and exact stage overrides 68/69/71/72/74 only. 15 campaign stages; 5 chapter maps, 5 chapter default Boards, 4 separate Board override plates.",
     "qualified_preview_chapters": [
       7,
       8,
       9,
-      10
+      10,
+      11
     ],
-    "seal_status": "C7_C8_C9_FINAL_ISOLATED_QA_GO_C10_ALL_VISUAL_PREVIEW_GO_FINAL_PENDING",
+    "seal_status": "ALL_ART_ROLES_PREVIEW_GO_C7_10_ISOLATED_QA_GO_FINAL_EXACT_GATE_PENDING",
     "base": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
     "temporary_chapters_after_all_qualified": 0,
-    "remaining_stage_overrides": [
-      74
-    ]
+    "remaining_stage_overrides": [],
+    "expected_full_native_scripts": 115,
+    "expected_target_traces": 195,
+    "expected_native_framebuffers": 142,
+    "notes": "Counts are gate requirements, not final results. Tower remains separate, weekly unaffected; no general motion or foe art completion."
   }
 }

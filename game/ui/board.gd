@@ -19,9 +19,9 @@ const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
 const Texts := preload("res://ui/battle_fx/texts.gd")
 ## Nền theo chương; màn có tên khớp với một tấm thì dùng tấm đó.
-const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "ground-kho-thoc", 5: "ground-ruong-ngo", 6: "ground-gieng-co", 7: "ground-dong-nuoc", 8: "ground-do-thi", 9: "ground-lien-vung", 10: "ground-mang-tiep-suc", 11: "san-phoi", 12: "ground-khong-gian-sau"}
+const CHAPTER_BACKGROUND := {1: "ground-ngo-tre", 2: "ground-bo-muong", 3: "san-lo-gom", 4: "ground-kho-thoc", 5: "ground-ruong-ngo", 6: "ground-gieng-co", 7: "ground-dong-nuoc", 8: "ground-do-thi", 9: "ground-lien-vung", 10: "ground-mang-tiep-suc", 11: "ground-phong-tuyen-quy-dao", 12: "ground-khong-gian-sau"}
 ## 4 Sân phơi, 8 Sân đình, 9 Cổng làng, 15 Bến gạch.
-const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc", 68: "ground-lien-vung-ven-bien", 69: "ground-lien-vung-ven-bien", 71: "ground-tiep-suc-tram-bang", 72: "ground-tiep-suc-dai-tin-hieu", 74: "san-lo-gom"}
+const STAGE_BACKGROUND := {4: "san-phoi", 8: "ground-dau-lang", 9: "ground-dau-lang", 15: "ground-ben-nuoc", 68: "ground-lien-vung-ven-bien", 69: "ground-lien-vung-ven-bien", 71: "ground-tiep-suc-tram-bang", 72: "ground-tiep-suc-dai-tin-hieu", 74: "ground-quy-dao-vanh-dai"}
 const COLS := 5
 const ROWS := 6
 const PLAYER_FIRST_CELL := 15

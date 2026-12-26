@@ -1,0 +1,3 @@
+# Native one-call ImageGen result
+
+Exact plan 09c0be915dd9c1637b7225a40ac71a323e72b147, prompt.txt trimEnd, ordered verified authorized native RGB reference PNGs, transparent_background=false. Native original PNG data URI no output_hint/429. 1254×1254, 1,628,058 bytes, SHA256 0f371918fae0ee9596c73b6356a9da1bb4fbb5a288e1f73daa951a015639841a, Git blob eb33cbf2b4ec91f1ec2297e658f129fda8eb64c2. C11 chapter Map and default Board M73/M75 only; M74 stage override retained old until separate orbital ring actual GO. Review vegetation/space identity in native viewport rather than assume. No extra call or runtime change.

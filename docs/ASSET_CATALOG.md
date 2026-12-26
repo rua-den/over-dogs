@@ -102,3 +102,7 @@ C12 patch007 đã hợp nhất và live; C4/C5/C6 là bản đề cử patch008.
 ## C10 Mạng tiếp sức · in-review candidate
 
 [Chapter base](../art/source/maps/mang-tiep-suc-ground-2026-12-26/ART-BRIEF.md): actual approved port depot Map M70–72 and default M70 Board. Distinct [M71 Trạm băng](../art/source/maps/tiep-suc-tram-bang-ground-2026-12-26/ART-BRIEF.md) and [M72 Đài tín hiệu](../art/source/maps/tiep-suc-dai-tin-hieu-ground-2026-12-26/ART-BRIEF.md) Board-only assets, independently actual both widths GO, separate original masters; existing stage override IDs preserved. C10 flag false only in candidate, final actual reflow/native targeted pending. C7–9 targeted/visual fully GO. No mechanics or save changes.
+
+## C11 Phòng tuyến quỹ đạo · complete campaign candidate
+
+[Base/Map](../art/source/maps/phong-tuyen-quy-dao-ground-2026-12-26/ART-BRIEF.md) và [cảnh riêng M74 Vành đai vệ tinh](../art/source/maps/quy-dao-vanh-dai-ground-2026-12-26/ART-BRIEF.md): native Map M73–75/default Board M73/M75 và riêng Board M74 đều được Design/QA/Advisor duyệt. Bản map crop đầu HOLD lưu nguyên, sửa bằng chính ảnh gốc. [30 ảnh thật M74/các màn còn lại](https://github.com/rua-den/over-dogs/actions/runs/51926221194). C7–11 candidate patch009 hoàn tất art campaign 78/78 stage paths, 12 chapters have no temporary flags in candidate; full exact QA+reflow+export còn chờ. Tháp đèn, foe sprites and dog motion/wear remain separate backlog.
