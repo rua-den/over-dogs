@@ -439,7 +439,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/border-collie/run/red-collar.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-collie-run-v1/red-collar.png",
+          "manifest": "prototypes/p0a5-04/art/gear-collie-run-v1/manifest.json",
+          "body": "game/assets/sprites/border-collie_run.webp",
+          "exact_body_sha256": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2",
+          "pivot": [
+            64,
+            115
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/border-collie_idle.png",
@@ -473,7 +489,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/border-collie/run/reed-collar.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-collie-run-v1/reed-collar.png",
+          "manifest": "prototypes/p0a5-04/art/gear-collie-run-v1/manifest.json",
+          "body": "game/assets/sprites/border-collie_run.webp",
+          "exact_body_sha256": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2",
+          "pivot": [
+            64,
+            115
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/border-collie_idle.png",
@@ -507,7 +539,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/border-collie/run/tin-collar.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-collie-run-v1/tin-collar.png",
+          "manifest": "prototypes/p0a5-04/art/gear-collie-run-v1/manifest.json",
+          "body": "game/assets/sprites/border-collie_run.webp",
+          "exact_body_sha256": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2",
+          "pivot": [
+            64,
+            115
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/border-collie_idle.png",
@@ -541,7 +589,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/border-collie/run/field-vest.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-collie-run-v1/field-vest.png",
+          "manifest": "prototypes/p0a5-04/art/gear-collie-run-v1/manifest.json",
+          "body": "game/assets/sprites/border-collie_run.webp",
+          "exact_body_sha256": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2",
+          "pivot": [
+            64,
+            115
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/border-collie_idle.png",
@@ -643,7 +707,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/border-collie/run/guard-band.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-collie-run-v1/guard-band.png",
+          "manifest": "prototypes/p0a5-04/art/gear-collie-run-v1/manifest.json",
+          "body": "game/assets/sprites/border-collie_run.webp",
+          "exact_body_sha256": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2",
+          "pivot": [
+            64,
+            115
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/border-collie_idle.png",
@@ -677,7 +757,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/border-collie/run/blue-band.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-collie-run-v1/blue-band.png",
+          "manifest": "prototypes/p0a5-04/art/gear-collie-run-v1/manifest.json",
+          "body": "game/assets/sprites/border-collie_run.webp",
+          "exact_body_sha256": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2",
+          "pivot": [
+            64,
+            115
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/border-collie_idle.png",
@@ -711,7 +807,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/border-collie/run/cloth-band.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-collie-run-v1/cloth-band.png",
+          "manifest": "prototypes/p0a5-04/art/gear-collie-run-v1/manifest.json",
+          "body": "game/assets/sprites/border-collie_run.webp",
+          "exact_body_sha256": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2",
+          "pivot": [
+            64,
+            115
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/border-collie_idle.png",
@@ -745,7 +857,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/border-collie/run/leather-paws.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-collie-run-v1/leather-paws.png",
+          "manifest": "prototypes/p0a5-04/art/gear-collie-run-v1/manifest.json",
+          "body": "game/assets/sprites/border-collie_run.webp",
+          "exact_body_sha256": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2",
+          "pivot": [
+            64,
+            115
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/border-collie_idle.png",
@@ -779,7 +907,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/border-collie/run/runner-paws.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-collie-run-v1/runner-paws.png",
+          "manifest": "prototypes/p0a5-04/art/gear-collie-run-v1/manifest.json",
+          "body": "game/assets/sprites/border-collie_run.webp",
+          "exact_body_sha256": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2",
+          "pivot": [
+            64,
+            115
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/border-collie_idle.png",
@@ -813,7 +957,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/border-collie/run/soft-paws.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-collie-run-v1/soft-paws.png",
+          "manifest": "prototypes/p0a5-04/art/gear-collie-run-v1/manifest.json",
+          "body": "game/assets/sprites/border-collie_run.webp",
+          "exact_body_sha256": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2",
+          "pivot": [
+            64,
+            115
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/border-collie_idle.png",
@@ -1663,7 +1823,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/dachshund/run/red-collar.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-dachshund-run-v1/red-collar.png",
+          "manifest": "prototypes/p0a5-04/art/gear-dachshund-run-v1/manifest.json",
+          "body": "game/assets/sprites/dachshund_run.webp",
+          "exact_body_sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/dachshund_idle.png",
@@ -1697,7 +1873,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/dachshund/run/reed-collar.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-dachshund-run-v1/reed-collar.png",
+          "manifest": "prototypes/p0a5-04/art/gear-dachshund-run-v1/manifest.json",
+          "body": "game/assets/sprites/dachshund_run.webp",
+          "exact_body_sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/dachshund_idle.png",
@@ -1731,7 +1923,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/dachshund/run/tin-collar.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-dachshund-run-v1/tin-collar.png",
+          "manifest": "prototypes/p0a5-04/art/gear-dachshund-run-v1/manifest.json",
+          "body": "game/assets/sprites/dachshund_run.webp",
+          "exact_body_sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/dachshund_idle.png",
@@ -1765,7 +1973,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/dachshund/run/field-vest.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-dachshund-run-v1/field-vest.png",
+          "manifest": "prototypes/p0a5-04/art/gear-dachshund-run-v1/manifest.json",
+          "body": "game/assets/sprites/dachshund_run.webp",
+          "exact_body_sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/dachshund_idle.png",
@@ -1867,7 +2091,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/dachshund/run/guard-band.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-dachshund-run-v1/guard-band.png",
+          "manifest": "prototypes/p0a5-04/art/gear-dachshund-run-v1/manifest.json",
+          "body": "game/assets/sprites/dachshund_run.webp",
+          "exact_body_sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/dachshund_idle.png",
@@ -1901,7 +2141,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/dachshund/run/blue-band.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-dachshund-run-v1/blue-band.png",
+          "manifest": "prototypes/p0a5-04/art/gear-dachshund-run-v1/manifest.json",
+          "body": "game/assets/sprites/dachshund_run.webp",
+          "exact_body_sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/dachshund_idle.png",
@@ -1935,7 +2191,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/dachshund/run/cloth-band.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-dachshund-run-v1/cloth-band.png",
+          "manifest": "prototypes/p0a5-04/art/gear-dachshund-run-v1/manifest.json",
+          "body": "game/assets/sprites/dachshund_run.webp",
+          "exact_body_sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/dachshund_idle.png",
@@ -1969,7 +2241,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/dachshund/run/leather-paws.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-dachshund-run-v1/leather-paws.png",
+          "manifest": "prototypes/p0a5-04/art/gear-dachshund-run-v1/manifest.json",
+          "body": "game/assets/sprites/dachshund_run.webp",
+          "exact_body_sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/dachshund_idle.png",
@@ -2003,7 +2291,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/dachshund/run/runner-paws.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-dachshund-run-v1/runner-paws.png",
+          "manifest": "prototypes/p0a5-04/art/gear-dachshund-run-v1/manifest.json",
+          "body": "game/assets/sprites/dachshund_run.webp",
+          "exact_body_sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/dachshund_idle.png",
@@ -2037,7 +2341,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/dachshund/run/soft-paws.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-dachshund-run-v1/soft-paws.png",
+          "manifest": "prototypes/p0a5-04/art/gear-dachshund-run-v1/manifest.json",
+          "body": "game/assets/sprites/dachshund_run.webp",
+          "exact_body_sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/dachshund_idle.png",
@@ -4111,7 +4431,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/pug/run/red-collar.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-pug-run-v1/red-collar.png",
+          "manifest": "prototypes/p0a5-04/art/gear-pug-run-v1/manifest.json",
+          "body": "game/assets/sprites/pug_run.webp",
+          "exact_body_sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/pug_idle.png",
@@ -4145,7 +4481,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/pug/run/reed-collar.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-pug-run-v1/reed-collar.png",
+          "manifest": "prototypes/p0a5-04/art/gear-pug-run-v1/manifest.json",
+          "body": "game/assets/sprites/pug_run.webp",
+          "exact_body_sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/pug_idle.png",
@@ -4179,7 +4531,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/pug/run/tin-collar.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-pug-run-v1/tin-collar.png",
+          "manifest": "prototypes/p0a5-04/art/gear-pug-run-v1/manifest.json",
+          "body": "game/assets/sprites/pug_run.webp",
+          "exact_body_sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/pug_idle.png",
@@ -4213,7 +4581,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/pug/run/field-vest.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-pug-run-v1/field-vest.png",
+          "manifest": "prototypes/p0a5-04/art/gear-pug-run-v1/manifest.json",
+          "body": "game/assets/sprites/pug_run.webp",
+          "exact_body_sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/pug_idle.png",
@@ -4315,7 +4699,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/pug/run/guard-band.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-pug-run-v1/guard-band.png",
+          "manifest": "prototypes/p0a5-04/art/gear-pug-run-v1/manifest.json",
+          "body": "game/assets/sprites/pug_run.webp",
+          "exact_body_sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/pug_idle.png",
@@ -4349,7 +4749,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/pug/run/blue-band.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-pug-run-v1/blue-band.png",
+          "manifest": "prototypes/p0a5-04/art/gear-pug-run-v1/manifest.json",
+          "body": "game/assets/sprites/pug_run.webp",
+          "exact_body_sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/pug_idle.png",
@@ -4383,7 +4799,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/pug/run/cloth-band.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-pug-run-v1/cloth-band.png",
+          "manifest": "prototypes/p0a5-04/art/gear-pug-run-v1/manifest.json",
+          "body": "game/assets/sprites/pug_run.webp",
+          "exact_body_sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/pug_idle.png",
@@ -4417,7 +4849,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/pug/run/leather-paws.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-pug-run-v1/leather-paws.png",
+          "manifest": "prototypes/p0a5-04/art/gear-pug-run-v1/manifest.json",
+          "body": "game/assets/sprites/pug_run.webp",
+          "exact_body_sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/pug_idle.png",
@@ -4451,7 +4899,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/pug/run/runner-paws.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-pug-run-v1/runner-paws.png",
+          "manifest": "prototypes/p0a5-04/art/gear-pug-run-v1/manifest.json",
+          "body": "game/assets/sprites/pug_run.webp",
+          "exact_body_sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/pug_idle.png",
@@ -4485,7 +4949,23 @@
       "run": {
         "status": "SOURCE_RECOVERY_ASSIGNED",
         "target": "game/assets/gear/pug/run/soft-paws.png",
-        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane"
+        "note": "exact historical authored source body match already audited, Dev/QA source-only recovery lane",
+        "source": {
+          "layer": "prototypes/p0a5-04/art/gear-pug-run-v1/soft-paws.png",
+          "manifest": "prototypes/p0a5-04/art/gear-pug-run-v1/manifest.json",
+          "body": "game/assets/sprites/pug_run.webp",
+          "exact_body_sha256": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480",
+          "pivot": [
+            64,
+            113
+          ],
+          "native_ms": [
+            95,
+            95,
+            95,
+            95
+          ]
+        }
       },
       "source_refs": [
         "game/assets/sprites/pug_idle.png",
@@ -5251,5 +5731,10 @@
       ],
       "result": null
     }
-  ]
+  ],
+  "motion_gaps": {
+    "native_run8": "0/12, 48 run diagonals if full current cardinal coverage preserved; archived Vang actual 8×12 candidate requires compatibility and runtime integration",
+    "idle8": "0/12, 48 idle diagonals; no claim current gameplay needs diagonal locomotion selectors until user-approved eight-direction goal is qualified",
+    "dedicated_bite": "1/12; 11 non-Milo lack authored bite atlas but generic native battle motion intended, no blanket bite regeneration as missing required feature"
+  }
 }
