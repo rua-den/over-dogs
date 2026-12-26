@@ -1,0 +1,945 @@
+{
+  "baseline": "868cc363bb7a8246ae788da19ba7d7a6cd318ddc",
+  "runtime_foe_ids": 42,
+  "existing_native_foe_art_keys": 8,
+  "explicit_provisional_ids": 31,
+  "existing_art_review_only": "coc-tia (existing distinct native atlas v01)",
+  "intentional_early_family_aliases": [
+    "chuot-lau",
+    "chuot-dau-dan",
+    "qua-den"
+  ],
+  "note": "These 31 explicit provisional IDs express runtime visual debt, not 31 missing files, not necessarily 31 ImageGen calls. Genuine exact compatible sources take precedence. Same-species parent/child/differentiation reuse only after Design+QA; retain an explicitly reviewed early family alias if intended. `bao-tu-con` is a runtime spawned foe, not initial stage roster. One non-canine bat idle pilot before scaling. Keep native gameplay logic unchanged.",
+  "slots": [
+    {
+      "id": "doi-kho",
+      "priority": 1,
+      "vi_name": "Dơi kho",
+      "baseline_runtime_art": "crow",
+      "source_reason": "Tạm dùng atlas quạ; chưa có tranh dơi",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: A small barn bat with distinct angular membrane wings, tiny ears and dark plum-brown body, no feathers or crow beak.",
+      "native_output": "game/assets/sprites/doi-kho_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/doi-kho-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "vua-chuot",
+      "priority": 2,
+      "vi_name": "Vua Chuột",
+      "baseline_runtime_art": "rat",
+      "source_reason": "Tạm dùng atlas chuột; chế độ gọi đàn đi theo màn, không mượn đòn quét",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Larger barn rat monarch, broad muscular body, ragged ear and one recognizable tuft/crownlike straw patch; no external swarm or effects.",
+      "native_output": "game/assets/sprites/vua-chuot_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/vua-chuot-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "bu-nhin-rom",
+      "priority": 3,
+      "vi_name": "Bù Nhìn Rơm",
+      "baseline_runtime_art": "root-guardian",
+      "source_reason": "Tạm dùng atlas Hộ Vệ; dọa lùi thay quét ngang",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Animated straw scarecrow, stitched rice-straw body and floppy straw hat, wooden post-like proportions but independent feet/support; no tree stump or dog fur.",
+      "native_output": "game/assets/sprites/bu-nhin-rom_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/bu-nhin-rom-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "thuong-luong",
+      "priority": 4,
+      "vi_name": "Thuồng Luồng",
+      "baseline_runtime_art": "coc-tia",
+      "source_reason": "Tạm dùng atlas Cóc Tía; chung đánh quét có báo trước theo ruleset hiện tại, chưa có tranh Thuồng Luồng",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Vietnamese folkloric long aquatic serpent spirit: sinuously coiled scaled body and unmistakable head, muted river-jade palette; no toad anatomy or fake water effect.",
+      "native_output": "game/assets/sprites/thuong-luong_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/thuong-luong-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "mau-sao-tinh",
+      "priority": 5,
+      "vi_name": "Mẫu Sào Tinh",
+      "baseline_runtime_art": "root-guardian",
+      "source_reason": "Tạm dùng atlas Hộ Vệ; giáp gương và ô báo tách do bàn chiến đấu hiển thị.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Alien spore-nest mother, distinctive broad organic layered crystalline seed-pod silhouette, dull blue-violet carapace and subtle star-shaped body bloom; no tree roots, spawned offspring or painted split telegraph.",
+      "native_output": "game/assets/sprites/mau-sao-tinh_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/mau-sao-tinh-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "oc-buou",
+      "priority": 6,
+      "vi_name": "Ốc bươu",
+      "baseline_runtime_art": "beetle",
+      "source_reason": "Tạm dùng atlas Bọ sừng cho Ốc bươu, chờ hình riêng.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Apple snail, clearly visible soft foot and spiral brown-green shell, two restrained feelers; no beetle legs.",
+      "native_output": "game/assets/sprites/oc-buou_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/oc-buou-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "oc-me",
+      "priority": 7,
+      "vi_name": "Ốc Mẹ Men Rạn",
+      "baseline_runtime_art": "beetle",
+      "source_reason": "Trùm nhỏ lò gốm: tạm dùng atlas Bọ sừng.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Oversized snail matriarch with distinctive chipped patterned large spiral shell, clear snail foot+feelers; stronger shell silhouette than ordinary apple snail.",
+      "native_output": "game/assets/sprites/oc-me_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/oc-me-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "chau-chau",
+      "priority": 8,
+      "vi_name": "Châu chấu",
+      "baseline_runtime_art": "beetle",
+      "source_reason": "Tạm dùng atlas bọ sừng; chưa có tranh châu chấu",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Leaf-green field grasshopper, narrow segmented body, large folded rear jumping legs, short antennae.",
+      "native_output": "game/assets/sprites/chau-chau_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/chau-chau-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "ran-nuoc",
+      "priority": 9,
+      "vi_name": "Rắn nước",
+      "baseline_runtime_art": "bog-toad",
+      "source_reason": "Tạm dùng atlas cóc; chưa có tranh rắn",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Slender olive freshwater snake, visible long curved body and tail, no legs or frog contours.",
+      "native_output": "game/assets/sprites/ran-nuoc_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/ran-nuoc-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "cua-dong",
+      "priority": 10,
+      "vi_name": "Cua đồng",
+      "baseline_runtime_art": "kiln-crab",
+      "source_reason": "Tạm dùng atlas Cua Gốm; chưa có tranh cua đồng",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Low muddy-green rice-field crab, broad flattened shell and two small clear claws, side-walking silhouette not pottery shards.",
+      "native_output": "game/assets/sprites/cua-dong_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/cua-dong-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "cua-san-ho",
+      "priority": 11,
+      "vi_name": "Cua San Hô",
+      "baseline_runtime_art": "kiln-crab",
+      "source_reason": "Tạm dùng atlas Cua Gốm; chưa có sprite san hô.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Coral-colored aquatic crab with natural scalloped shell and distinct short claws, restrained marine texture; no reef backdrop.",
+      "native_output": "game/assets/sprites/cua-san-ho_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/cua-san-ho-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "co-suong",
+      "priority": 12,
+      "vi_name": "Cò Sương",
+      "baseline_runtime_art": "crow",
+      "source_reason": "Tạm dùng atlas quạ. Mổ con xa nhất trong tầm.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Pale grey heron or egret with readable long neck, thin legs and spear-like natural beak, restrained fog colors without baked mist.",
+      "native_output": "game/assets/sprites/co-suong_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/co-suong-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "luon-mang-luoi",
+      "priority": 13,
+      "vi_name": "Lươn Mang Lưới",
+      "baseline_runtime_art": "coc-tia",
+      "source_reason": "Tạm dùng atlas Cóc Tía; vây V, vệt lưới và cột lướt là dấu trận riêng, không phải sprite hoàn thiện.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Long smooth river eel, tapering elongated fins and a subtle net-like dorsal marking, no frog legs, no actual grid or attached battlefield net.",
+      "native_output": "game/assets/sprites/luon-mang-luoi_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/luon-mang-luoi-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "nhen-cap",
+      "priority": 14,
+      "vi_name": "Nhện Cáp",
+      "baseline_runtime_art": "coc-tia",
+      "source_reason": "Tạm dùng atlas Cóc Tía. Cột và dây cáp là dấu trận; chưa có tranh Nhện Cáp.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Compact industrial cable spider, eight clear natural mechanical legs, muted insulation/cable motifs confined to body; no web/cables crossing its cell.",
+      "native_output": "game/assets/sprites/nhen-cap_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/nhen-cap-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "ca-duoi-mua-gio",
+      "priority": 15,
+      "vi_name": "Cá Đuối Mùa Gió",
+      "baseline_runtime_art": "coc-tia",
+      "source_reason": "Tạm dùng atlas Cóc Tía. Mũi tên và gió lệch là dấu trận thật; chưa có sprite nghiêng cánh.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Broad monsoon ray with two triangular fin wings, tapering tail, bronze slate rain colors; no legs, floating arrow or wind trail.",
+      "native_output": "game/assets/sprites/ca-duoi-mua-gio_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/ca-duoi-mua-gio-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "cu-giap-cuc-quang",
+      "priority": 16,
+      "vi_name": "Cự Giáp Cực Quang",
+      "baseline_runtime_art": "root-guardian",
+      "source_reason": "Tạm dùng atlas Hộ Vệ. Xoay phiến được thể hiện bằng ngoặc và ba chấm trên sườn thực; chưa có sprite cực quang.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Large compact auroral arthropod guardian, layered icy-metal shell plates with muted violet-green accents embedded in shell, no glare or baked directional tell.",
+      "native_output": "game/assets/sprites/cu-giap-cuc-quang_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/cu-giap-cuc-quang-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "ken-nhat-thuc",
+      "priority": 17,
+      "vi_name": "Kén Nhật Thực",
+      "baseline_runtime_art": "root-guardian",
+      "source_reason": "Tạm dùng atlas Hộ Vệ. Cọc từ trường và dải che có dấu riêng, chưa có sprite Kén Nhật Thực.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Dark armored eclipse cocoon, curved compact chrysalis featuring an unmistakable restrained crescent motif in shell, no roots or baked magnetic field.",
+      "native_output": "game/assets/sprites/ken-nhat-thuc_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/ken-nhat-thuc-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "doi-dau-dan",
+      "priority": 18,
+      "vi_name": "Dơi Đầu Đàn",
+      "baseline_runtime_art": "crow",
+      "source_reason": "Trùm nhỏ, tạm dùng atlas quạ",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Large colony-leader bat with wider wing membrane, larger ears and a restrained rust-colored chest pattern; distinct from ordinary bat and crow.",
+      "native_output": "game/assets/sprites/doi-dau-dan_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/doi-dau-dan-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "ran-dau-dan",
+      "priority": 19,
+      "vi_name": "Rắn Đầu Đàn",
+      "baseline_runtime_art": "bog-toad",
+      "source_reason": "Trùm nhỏ, atlas tạm cóc",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Large water-snake leader with heavier curved coil, broadened raised head and striking but subdued banded scale pattern.",
+      "native_output": "game/assets/sprites/ran-dau-dan_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/ran-dau-dan-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "cua-da",
+      "priority": 20,
+      "vi_name": "Cua Đá Cổ",
+      "baseline_runtime_art": "kiln-crab",
+      "source_reason": "Trùm nhỏ; tạm dùng atlas Cua Gốm",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Heavy stone crab with layered mossy stone shell and broad blunt claws distinct from field crab, no fractured tile scenery.",
+      "native_output": "game/assets/sprites/cua-da_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/cua-da-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "bo-beo",
+      "priority": 21,
+      "vi_name": "Bọ bèo",
+      "baseline_runtime_art": "beetle",
+      "source_reason": "Tạm dùng atlas Bọ sừng. Bọ bèo bám chắc khi đứng trực tiếp trên cọc.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Small flattened floating-leaf water beetle with oar-like legs, dark olive body; no external pond or water wake.",
+      "native_output": "game/assets/sprites/bo-beo_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/bo-beo-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "buom-den",
+      "priority": 22,
+      "vi_name": "Bướm Đèn",
+      "baseline_runtime_art": "crow",
+      "source_reason": "Tạm dùng atlas quạ; ưu tiên lối sáng khi chưa thể tấn công.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Broad nocturnal moth, patterned pale amber and charcoal wing silhouette, no bird head/feet and no baked light.",
+      "native_output": "game/assets/sprites/buom-den_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/buom-den-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "cua-sat",
+      "priority": 23,
+      "vi_name": "Cua Sắt",
+      "baseline_runtime_art": "kiln-crab",
+      "source_reason": "Tạm dùng atlas Cua Gốm, chưa có sprite giáp sắt.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Compact iron crab with rugged steel shell and squared, visibly different claws, muted blue-grey material.",
+      "native_output": "game/assets/sprites/cua-sat_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/cua-sat-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "bo-ken-gio",
+      "priority": 24,
+      "vi_name": "Bọ Kèn Gió",
+      "baseline_runtime_art": "beetle",
+      "source_reason": "Tạm dùng atlas Bọ sừng. Mũi tên báo gió thực trên bàn, chưa có sprite phồng bụng.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Bulb-bodied wind beetle with inflated bell-like abdomen and distinct folded wing form, no actual arrow markings or wind effect.",
+      "native_output": "game/assets/sprites/bo-ken-gio_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/bo-ken-gio-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "bo-guong",
+      "priority": 25,
+      "vi_name": "Bọ Gương",
+      "baseline_runtime_art": "beetle",
+      "source_reason": "Tạm dùng atlas Bọ sừng. Phiến gương dùng dấu ngoặc và ba chấm báo đổi sườn trên bàn.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Mirrored-shell beetle with broad faceted silvery dorsal plates, restrained matte reflections, no sector brackets or duplicate reflections.",
+      "native_output": "game/assets/sprites/bo-guong_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/bo-guong-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "sua-den",
+      "priority": 26,
+      "vi_name": "Sứa Đèn",
+      "baseline_runtime_art": "wisp",
+      "source_reason": "Tạm dùng atlas Lửa ma. Hiện đánh xa thường; chưa có chiêu đánh dấu cột riêng.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Floating jellyfish with bulbous lantern-like bell and short visible trailing tendrils, soft amber accents, no glow beyond its authored silhouette.",
+      "native_output": "game/assets/sprites/sua-den_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/sua-den-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "bo-tu",
+      "priority": 27,
+      "vi_name": "Bọ Từ",
+      "baseline_runtime_art": "beetle",
+      "source_reason": "Tạm dùng atlas Bọ sừng. Cọc neo và mũi tên là dấu từ trường thật; chưa có sprite càng từ.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Orbital magnetic beetle with recognizably curved natural metallic claw extensions and subdued graphite violet shell; no floating magnet or magnetic field lines.",
+      "native_output": "game/assets/sprites/bo-tu_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/bo-tu-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "sua-quy-dao",
+      "priority": 28,
+      "vi_name": "Sứa Quỹ Đạo",
+      "baseline_runtime_art": "wisp",
+      "source_reason": "Tạm dùng atlas Lửa ma; chỉ đánh xa thường, chưa có cơ chế quỹ đạo hoặc sprite riêng.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Space jellyfish with pale slate translucent-looking bell and delicate blue-violet tendrils, subtle embedded constellatory body texture, no orbital ring or background.",
+      "native_output": "game/assets/sprites/sua-quy-dao_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/sua-quy-dao-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "bao-tu-sao",
+      "priority": 29,
+      "vi_name": "Bào Tử Sao",
+      "baseline_runtime_art": "wisp",
+      "source_reason": "Tạm dùng atlas Lửa ma. Hình thoi báo đợt tách thật; chưa có sprite bào tử riêng.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Large alien star-spore pod with five asymmetrical soft tips and subdued violet/teal inner clusters, clearly floating organism not ordinary foxfire.",
+      "native_output": "game/assets/sprites/bao-tu-sao_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/bao-tu-sao-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "bao-tu-con",
+      "priority": 30,
+      "vi_name": "Bào Tử Con",
+      "baseline_runtime_art": "wisp",
+      "source_reason": "Tạm dùng atlas Lửa ma cỡ nhỏ. Không tự sinh thêm con.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Small offshoot of approved parent star-spore with matching palette and anatomy, distinct juvenile silhouette, no split flash or extra companions; source reuse only if proven actual independently readable child.",
+      "native_output": "game/assets/sprites/bao-tu-con_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/bao-tu-con-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "bo-vo-trang",
+      "priority": 31,
+      "vi_name": "Bọ Vỏ Trăng",
+      "baseline_runtime_art": "beetle",
+      "source_reason": "Tạm dùng atlas Bọ sừng; dùng luật vỏ thường, chưa có sprite vỏ trăng.",
+      "source_status": "REUSE_VERIFY",
+      "source_refs": [
+        "art/source/battle-foes-v1/README.md",
+        "art/source/battle-foes-v1/rat.webp",
+        "art/source/battle-foes-v1/beetle.webp",
+        "art/source/battle-foes-v1/wisp.webp",
+        "art/source/coc-tia-v01/README.md",
+        "docs/visual/BATTLE_IDLE_SPRITES.md",
+        "art/source/foe-concepts-regions-v01 (historical concept only, not atlas; only exact approved matching motif if available)"
+      ],
+      "prompt": "One truthful four-facing two-pose transparent RGBA master sheet, 2 columns, 4 rows in exact native order down, left, right, up. Same physical subject/identity, scale, elevated top-down camera, consistent pixel clusters and upper-left light across all cells. Left frame alert idle, right frame small plausible breath/ruffle/twitch while keeping supports stable, not attack frames. All extremities contained per cell; no grid, text, alpha leaks, weaponry, UI, external effects or backdrop. Use existing project foe atlases only as style/scale/crop guides, not as the subject/species. Native export 128px cells, pivot(64,119), 480/420ms loop, nearest filter; verify actual dimensions and metadata rather than assume. Frame-aligned art only; no new hit timing, rules, summons or changes to combat.\nIdentity: Lunar armored beetle, chalky cratered ivory shell plates, six smaller dark limbs, discreet crescent-like shell highlight, no moon backdrop.",
+      "native_output": "game/assets/sprites/bo-vo-trang_idle.png",
+      "runtime": "game/data/foes.json art only; game/assets/sprites/idle-catalog.json new foe entry; exact art references in Map/FoePreview/Board UnitToken; metadata not combat",
+      "archive": "art/source/foes/bo-vo-trang-v001",
+      "acceptance": [
+        "actual generated raw or compatible authored master, preserved source+hash and re-export script",
+        "8 legitimate view/idle cells, true alpha, scale/anchor stable, no borrowed wrong species",
+        "real native board/preview/boss map at target scale with ordinary and boss together if applicable",
+        "actual time-step loop checked; no claim of additional attack motion",
+        "unchanged same-input battle, full native gate + exact web build"
+      ],
+      "status": "PLANNED",
+      "result": null
+    }
+  ]
+}

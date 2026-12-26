@@ -1,0 +1,595 @@
+{
+  "baseline": "868cc363bb7a8246ae788da19ba7d7a6cd318ddc",
+  "scope": {
+    "chapters_temporary": 9,
+    "stages_temporary": 48,
+    "current_chapters": 12,
+    "current_stages": 78,
+    "mandatory_stage_override_ids": [
+      68,
+      69,
+      71,
+      72,
+      74
+    ],
+    "old_do_not_change_override_ids": [
+      4,
+      8,
+      9,
+      15
+    ],
+    "gameplay_dogs": 12,
+    "foe_ids": 42,
+    "foe_distinct_native_idle_art": 8,
+    "tower_explicit_temporary_floors": 30,
+    "weekly_mode_neutral_reuse_review": true
+  },
+  "reference_owner": "existing project paths; no private source material",
+  "imagegen": {
+    "single_caller": "art runner",
+    "reset_not_before": "2026-12-26T13:36:54+07:00",
+    "deep_space_branch": "work/deep-space-ground-imagegen",
+    "deep_space_parent": "c45deff3d2001525c6713e00bd5948775cdc27f8",
+    "no_alternate_provider": true
+  },
+  "ground_slots": [
+    {
+      "id": "od-bg-deep-space",
+      "priority": 1,
+      "kind": "chapter",
+      "chapter": 12,
+      "stages": [
+        76,
+        77,
+        78
+      ],
+      "baseline_texture": "game/assets/bg/san-lo-gom.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/san-lo-gom.webp",
+          "blob_sha": "aa4856a33df757168c9a6c2957f5382f924d5c39"
+        },
+        {
+          "path": "game/assets/bg/ground-ben-nuoc.webp",
+          "blob_sha": "faf81d144d55fdaf779ae92b22ce10f8ba170c81"
+        },
+        {
+          "path": "game/assets/bg/ground-ngo-tre.webp",
+          "blob_sha": "a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Continue original existing prompt exactly, with only crop correction: sky strip is optional, not sole identity cue. Dusty slate-lavender alien ground with sparse muted spores in extreme lateral silhouette, subdued biome material hints at left/right in mid-height, never bright dots or fake collision/terrain marks. Quiet central cells. Reference exact prepared PNGs and original source branch; one call once real quota resets.",
+      "intended_runtime": "game/assets/bg/ground-khong-gian-sau.webp",
+      "source_archive": "art/source/maps/deep-space-ground-2026-12-26",
+      "mapping": "campaign.json chapter 12 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "QUOTA_BLOCKED",
+      "result": null
+    },
+    {
+      "id": "od-bg-kho-thoc",
+      "priority": 2,
+      "kind": "chapter",
+      "chapter": 4,
+      "stages": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "baseline_texture": "game/assets/bg/san-phoi.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/san-phoi.webp",
+          "blob_sha": "7d96b2dd31d01712097990bc9b9e8e38a1bdec30"
+        },
+        {
+          "path": "game/assets/bg/san-lo-gom.webp",
+          "blob_sha": "aa4856a33df757168c9a6c2957f5382f924d5c39"
+        },
+        {
+          "path": "game/assets/bg/ground-ngo-tre.webp",
+          "blob_sha": "a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Shaded Vietnamese rice granary entrance, dry warm muted ochre packed dirt, low wooden beam/fiber grain sacks at far top corners, subdued rice-husk specks at sides; no sack on playable floor.",
+      "intended_runtime": "game/assets/bg/ground-kho-thoc.webp",
+      "source_archive": "art/source/maps/ground-kho-thoc-v001",
+      "mapping": "campaign.json chapter 4 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-ruong-ngo",
+      "priority": 3,
+      "kind": "chapter",
+      "chapter": 5,
+      "stages": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "baseline_texture": "game/assets/bg/ground-dau-lang.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/ground-ngo-tre.webp",
+          "blob_sha": "a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5"
+        },
+        {
+          "path": "game/assets/bg/ground-dau-lang.webp",
+          "blob_sha": "ba8b778a8a5c0f7fc7c37579a928a9e5b765c2f4"
+        },
+        {
+          "path": "game/assets/bg/ground-bo-muong.webp",
+          "blob_sha": "bc89376ab4cea9f2d5ce949ff22d14013efe8158"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Wide treaded amber earth maize clearing. Corn leaves frame upper/lateral margins, discreet thatch watch-hut silhouette beyond cells. No long furrows or artificial grid over field. Muted dry straw edges.",
+      "intended_runtime": "game/assets/bg/ground-ruong-ngo.webp",
+      "source_archive": "art/source/maps/ground-ruong-ngo-v001",
+      "mapping": "campaign.json chapter 5 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-gieng-co",
+      "priority": 4,
+      "kind": "chapter",
+      "chapter": 6,
+      "stages": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "baseline_texture": "game/assets/bg/ground-ben-nuoc.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/ground-ben-nuoc.webp",
+          "blob_sha": "faf81d144d55fdaf779ae92b22ce10f8ba170c81"
+        },
+        {
+          "path": "game/assets/bg/san-lo-gom.webp",
+          "blob_sha": "aa4856a33df757168c9a6c2957f5382f924d5c39"
+        },
+        {
+          "path": "game/assets/bg/ground-bo-muong.webp",
+          "blob_sha": "bc89376ab4cea9f2d5ce949ff22d14013efe8158"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Ancient weathered warm-grey brick well landing and soft moss, quiet cool olive stone floor. Partial circular well masonry only at extreme upper edge; faint side dampness, no actual hole, puddle or fake hazard in playable area.",
+      "intended_runtime": "game/assets/bg/ground-gieng-co.webp",
+      "source_archive": "art/source/maps/ground-gieng-co-v001",
+      "mapping": "campaign.json chapter 6 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-dong-nuoc",
+      "priority": 5,
+      "kind": "chapter",
+      "chapter": 7,
+      "stages": [
+        61,
+        62,
+        63
+      ],
+      "baseline_texture": "game/assets/bg/ground-ben-nuoc.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/ground-ben-nuoc.webp",
+          "blob_sha": "faf81d144d55fdaf779ae92b22ce10f8ba170c81"
+        },
+        {
+          "path": "game/assets/bg/ground-bo-muong.webp",
+          "blob_sha": "bc89376ab4cea9f2d5ce949ff22d14013efe8158"
+        },
+        {
+          "path": "game/assets/bg/ground-ngo-tre.webp",
+          "blob_sha": "a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Mekong floodplain mud-flat/ferry landing. Pale reed-green waterside/silt texture along sides; tiny mooring rope hints far beyond cells. No diagonally cutting canal or crossing plank.",
+      "intended_runtime": "game/assets/bg/ground-dong-nuoc.webp",
+      "source_archive": "art/source/maps/ground-dong-nuoc-v001",
+      "mapping": "campaign.json chapter 7 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-do-thi",
+      "priority": 6,
+      "kind": "chapter",
+      "chapter": 8,
+      "stages": [
+        64,
+        65,
+        66
+      ],
+      "baseline_texture": "game/assets/bg/san-phoi.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/san-phoi.webp",
+          "blob_sha": "7d96b2dd31d01712097990bc9b9e8e38a1bdec30"
+        },
+        {
+          "path": "game/assets/bg/san-lo-gom.webp",
+          "blob_sha": "aa4856a33df757168c9a6c2957f5382f924d5c39"
+        },
+        {
+          "path": "game/assets/bg/ground-ngo-tre.webp",
+          "blob_sha": "a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Vietnamese market/transit court. Muted brick-neutral concrete, shaded shutters and small shop canopy beyond far top corners; no stalls/streets/letters or high contrast markings on play field.",
+      "intended_runtime": "game/assets/bg/ground-do-thi.webp",
+      "source_archive": "art/source/maps/ground-do-thi-v001",
+      "mapping": "campaign.json chapter 8 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-lien-vung",
+      "priority": 7,
+      "kind": "chapter",
+      "chapter": 9,
+      "stages": [
+        67,
+        68,
+        69
+      ],
+      "baseline_texture": "game/assets/bg/ground-dau-lang.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/ground-dau-lang.webp",
+          "blob_sha": "ba8b778a8a5c0f7fc7c37579a928a9e5b765c2f4"
+        },
+        {
+          "path": "game/assets/bg/ground-ngo-tre.webp",
+          "blob_sha": "a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5"
+        },
+        {
+          "path": "game/assets/bg/ground-ben-nuoc.webp",
+          "blob_sha": "faf81d144d55fdaf779ae92b22ce10f8ba170c81"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Cool weathered mountain/coastal relay stone, misty ridge silhouette beyond top edge, sparse subdued lichen. Continuous calm surface; no road lines. Stage-specific 68/69 remain separately verified.",
+      "intended_runtime": "game/assets/bg/ground-lien-vung.webp",
+      "source_archive": "art/source/maps/ground-lien-vung-v001",
+      "mapping": "campaign.json chapter 9 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-mang-tiep-suc",
+      "priority": 8,
+      "kind": "chapter",
+      "chapter": 10,
+      "stages": [
+        70,
+        71,
+        72
+      ],
+      "baseline_texture": "game/assets/bg/ground-ben-nuoc.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/ground-ben-nuoc.webp",
+          "blob_sha": "faf81d144d55fdaf779ae92b22ce10f8ba170c81"
+        },
+        {
+          "path": "game/assets/bg/san-phoi.webp",
+          "blob_sha": "7d96b2dd31d01712097990bc9b9e8e38a1bdec30"
+        },
+        {
+          "path": "game/assets/bg/san-lo-gom.webp",
+          "blob_sha": "aa4856a33df757168c9a6c2957f5382f924d5c39"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: International port relay platform, sandy cool concrete. Subdued blue-grey dock details outside center, no loading arrows, letters, container stripes or actual dock gap. Stage-specific 71/72 separately verified.",
+      "intended_runtime": "game/assets/bg/ground-mang-tiep-suc.webp",
+      "source_archive": "art/source/maps/ground-mang-tiep-suc-v001",
+      "mapping": "campaign.json chapter 10 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-phong-tuyen-quy-dao",
+      "priority": 9,
+      "kind": "chapter",
+      "chapter": 11,
+      "stages": [
+        73,
+        74,
+        75
+      ],
+      "baseline_texture": "game/assets/bg/san-phoi.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/san-phoi.webp",
+          "blob_sha": "7d96b2dd31d01712097990bc9b9e8e38a1bdec30"
+        },
+        {
+          "path": "game/assets/bg/san-lo-gom.webp",
+          "blob_sha": "aa4856a33df757168c9a6c2957f5382f924d5c39"
+        },
+        {
+          "path": "game/assets/bg/ground-ben-nuoc.webp",
+          "blob_sha": "faf81d144d55fdaf779ae92b22ce10f8ba170c81"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Orbital launch/guard deck. Dusty muted slate/blue-grey solid nonreflective deck, sparse edge capsule rails and sky strip at extreme top. No floor panel grooves, vent obstacles, landing symbols or glow. Stage 74 separately verified.",
+      "intended_runtime": "game/assets/bg/ground-phong-tuyen-quy-dao.webp",
+      "source_archive": "art/source/maps/ground-phong-tuyen-quy-dao-v001",
+      "mapping": "campaign.json chapter 11 map_art & Board.CHAPTER_BACKGROUND; clear art_temporary only when all associated overrides accepted",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-lien-vung-ven-bien",
+      "priority": 10,
+      "kind": "stage_override",
+      "chapter": 9,
+      "stages": [
+        68,
+        69
+      ],
+      "baseline_texture": "game/assets/bg/ground-ben-nuoc.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/ground-ben-nuoc.webp",
+          "blob_sha": "faf81d144d55fdaf779ae92b22ce10f8ba170c81"
+        },
+        {
+          "path": "game/assets/bg/ground-bo-muong.webp",
+          "blob_sha": "bc89376ab4cea9f2d5ce949ff22d14013efe8158"
+        },
+        {
+          "path": "game/assets/bg/ground-dau-lang.webp",
+          "blob_sha": "ba8b778a8a5c0f7fc7c37579a928a9e5b765c2f4"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Coastal lagoon or lighthouse apron, pale slate-grey brackish stone, aged stone/salt side edges, weathered pier/ledge outside top. Same coastal plate only if both M68 Đầm phá and M69 Hải đăng actually fit; otherwise split. No beam or water across cells.",
+      "intended_runtime": "game/assets/bg/ground-lien-vung-ven-bien.webp",
+      "source_archive": "art/source/maps/ground-lien-vung-ven-bien-v001",
+      "mapping": "Board.STAGE_BACKGROUND only",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-tiep-suc-tram-bang",
+      "priority": 11,
+      "kind": "stage_override",
+      "chapter": 10,
+      "stages": [
+        71
+      ],
+      "baseline_texture": "game/assets/bg/san-lo-gom.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/ground-ben-nuoc.webp",
+          "blob_sha": "faf81d144d55fdaf779ae92b22ce10f8ba170c81"
+        },
+        {
+          "path": "game/assets/bg/san-lo-gom.webp",
+          "blob_sha": "aa4856a33df757168c9a6c2957f5382f924d5c39"
+        },
+        {
+          "path": "game/assets/bg/ground-ngo-tre.webp",
+          "blob_sha": "a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Temperate ice station, matte pale grey/gravel safe center, frost confined to top/sides, distant snow berm beyond play area; no crack, slippery-looking glare or reflection.",
+      "intended_runtime": "game/assets/bg/ground-tiep-suc-tram-bang.webp",
+      "source_archive": "art/source/maps/ground-tiep-suc-tram-bang-v001",
+      "mapping": "Board.STAGE_BACKGROUND only",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-tiep-suc-dai-tin-hieu",
+      "priority": 12,
+      "kind": "stage_override",
+      "chapter": 10,
+      "stages": [
+        72
+      ],
+      "baseline_texture": "game/assets/bg/san-phoi.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/san-phoi.webp",
+          "blob_sha": "7d96b2dd31d01712097990bc9b9e8e38a1bdec30"
+        },
+        {
+          "path": "game/assets/bg/san-lo-gom.webp",
+          "blob_sha": "aa4856a33df757168c9a6c2957f5382f924d5c39"
+        },
+        {
+          "path": "game/assets/bg/ground-dau-lang.webp",
+          "blob_sha": "ba8b778a8a5c0f7fc7c37579a928a9e5b765c2f4"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Muted warm-grey signal-station rooftop apron; far narrow mast silhouettes beyond terrain edge. No radar/target rings or guide lines, no icons or electronic labels.",
+      "intended_runtime": "game/assets/bg/ground-tiep-suc-dai-tin-hieu.webp",
+      "source_archive": "art/source/maps/ground-tiep-suc-dai-tin-hieu-v001",
+      "mapping": "Board.STAGE_BACKGROUND only",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-quy-dao-vanh-dai",
+      "priority": 13,
+      "kind": "stage_override",
+      "chapter": 11,
+      "stages": [
+        74
+      ],
+      "baseline_texture": "game/assets/bg/san-lo-gom.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/ground-ben-nuoc.webp",
+          "blob_sha": "faf81d144d55fdaf779ae92b22ce10f8ba170c81"
+        },
+        {
+          "path": "game/assets/bg/san-lo-gom.webp",
+          "blob_sha": "aa4856a33df757168c9a6c2957f5382f924d5c39"
+        },
+        {
+          "path": "game/assets/bg/ground-dau-lang.webp",
+          "blob_sha": "ba8b778a8a5c0f7fc7c37579a928a9e5b765c2f4"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Neutral cool titanium satellite outer ring; faint external shell curvature/stars only at edge; uninterrupted matte field, no circular floor route or separators inside grid.",
+      "intended_runtime": "game/assets/bg/ground-quy-dao-vanh-dai.webp",
+      "source_archive": "art/source/maps/ground-quy-dao-vanh-dai-v001",
+      "mapping": "Board.STAGE_BACKGROUND only",
+      "acceptance": [
+        "native real map and board crops approved",
+        "correct mapping every listed stage",
+        "source prompt/master/hash + sources/catalog",
+        "unchanged mechanics/progression and Linux suite",
+        "no physical Android/Windows/controller claim"
+      ],
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "od-bg-den-tower",
+      "priority": 14,
+      "kind": "challenge_mode",
+      "chapter": null,
+      "stages": [
+        "tower:01 … tower:30"
+      ],
+      "baseline_texture": "game/assets/bg/ground-ngo-tre.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/san-lo-gom.webp",
+          "blob_sha": "aa4856a33df757168c9a6c2957f5382f924d5c39"
+        },
+        {
+          "path": "game/assets/bg/san-phoi.webp",
+          "blob_sha": "7d96b2dd31d01712097990bc9b9e8e38a1bdec30"
+        },
+        {
+          "path": "game/assets/bg/ground-ngo-tre.webp",
+          "blob_sha": "a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Vietnamese lantern tower weathered stone arena, matte quiet mid-grey flooring with subdued moss and lantern niches beyond far margins. No baked lantern stakes, dusk effects, sweep, hazards or rows on center. Distinct from rural bamboo pathway. Weekly challenge may safely share neutral courtyard plate only if actual modes qualify, otherwise separate weekly pilot.",
+      "intended_runtime": "game/assets/bg/ground-thap-den.webp",
+      "source_archive": "art/source/maps/ground-thap-den-v001",
+      "mapping": "Board mode selector for stage.mode == tower; explicit native weekly reuse only after separate QA; leave all campaign path overrides unchanged",
+      "acceptance": [
+        "all 30 tower mode paths choose intended texture; weekly mode explicitly reviewed (neutral reuse or separate)",
+        "all six floor bands + representative weekly bosses native layout/mark/UI screenshots",
+        "unchanged combat, payout and challenge identity",
+        "no campaign ref changes"
+      ],
+      "status": "PLANNED",
+      "result": null
+    }
+  ],
+  "comment": "14 initial ground records = 9 temporary chapters + four stage-variant plates for five actual override IDs + one explicit tower-mode placeholder. Split M68/69 or weekly only on actual visual need. Finite planned inputs, not produced images."
+}

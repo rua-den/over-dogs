@@ -1,0 +1,90 @@
+{
+  "base_behavior": "same 144 real equip+remove checks \u00d7 4, original 9 viewport checks and 3 explicit shard-completeness checks. No script or test harness timeout changes.",
+  "total_pairs": 144,
+  "fitted": 64,
+  "labeled_unavailable": 80,
+  "all_native_assertions": 588,
+  "parts": [
+    {
+      "script": "test_ui_wardrobe.gd",
+      "dogs": [
+        "vang",
+        "milo",
+        "bap",
+        "may"
+      ],
+      "all_item_ids": [
+        "red-collar",
+        "reed-collar",
+        "tin-collar",
+        "field-vest",
+        "rain-coat",
+        "leather-vest",
+        "guard-band",
+        "blue-band",
+        "cloth-band",
+        "leather-paws",
+        "runner-paws",
+        "soft-paws"
+      ],
+      "total_pairs": 48,
+      "fitted": 34,
+      "assertions": 202,
+      "verified_native_pass": true
+    },
+    {
+      "script": "test_ui_wardrobe_part2.gd",
+      "dogs": [
+        "muc",
+        "lap",
+        "dau",
+        "bao"
+      ],
+      "all_item_ids": [
+        "red-collar",
+        "reed-collar",
+        "tin-collar",
+        "field-vest",
+        "rain-coat",
+        "leather-vest",
+        "guard-band",
+        "blue-band",
+        "cloth-band",
+        "leather-paws",
+        "runner-paws",
+        "soft-paws"
+      ],
+      "total_pairs": 48,
+      "fitted": 30,
+      "assertions": 193,
+      "verified_native_pass": true
+    },
+    {
+      "script": "test_ui_wardrobe_part3.gd",
+      "dogs": [
+        "tuyet",
+        "xoay",
+        "xu",
+        "bong"
+      ],
+      "all_item_ids": [
+        "red-collar",
+        "reed-collar",
+        "tin-collar",
+        "field-vest",
+        "rain-coat",
+        "leather-vest",
+        "guard-band",
+        "blue-band",
+        "cloth-band",
+        "leather-paws",
+        "runner-paws",
+        "soft-paws"
+      ],
+      "total_pairs": 48,
+      "fitted": 0,
+      "assertions": 193,
+      "verified_native_pass": true
+    }
+  ]
+}

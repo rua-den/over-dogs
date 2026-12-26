@@ -6,12 +6,14 @@ const UiTheme := preload("res://ui/ui_theme.gd")
 const BattleScreen := preload("res://ui/battle_screen.gd")
 const BenchScreen := preload("res://ui/bench_screen.gd")
 const LossHint := preload("res://meta/loss_hint.gd")
+const RecoveryGuide := preload("res://meta/recovery_guide.gd")
 const PlayLog := preload("res://meta/play_log.gd")
 const Challenges := preload("res://meta/challenges.gd")
 ## Mỗi khung dành tối đa chừng này cho việc tìm gợi ý.
 const HINT_SLICE := 6000
 const STRIP := 56
 const SCREENS := {
+	"recovery": preload("res://ui/screens/recovery.gd"),
 	"daily": preload("res://ui/screens/daily.gd"),
 	"shop": preload("res://ui/screens/shop.gd"),
 	"intro": preload("res://ui/screens/intro.gd"),
@@ -74,6 +76,9 @@ var hint: LossHint
 var _lost_stage: int = 0
 var _losses: int = 0
 var _hint_shown: bool = false
+var _recovery_losses: int = 0
+## Volatile-only recovery route: never serialized in state.
+var _recovery: Dictionary = {}
 
 var _host: Control
 var _toast_tween: Tween
@@ -143,6 +148,8 @@ func _ready() -> void:
 
 
 func _load() -> void:
+	_recovery.clear()
+	_recovery_losses = 0
 	# Session receipts describe the current in-memory run only. The saved wallet,
 	# inventory and unread story flags remain authoritative after a reload.
 	_pending.clear()
@@ -328,6 +335,14 @@ func _clear_screen() -> void:
 
 
 func go(name: String, args: Dictionary = {}) -> void:
+	var recovery_expired := false
+	if not _recovery.is_empty() and name not in ["recovery","dog","dogs","bag"]:
+		_recovery.clear()
+	if name == "recovery" and not recovery_valid():
+		_recovery.clear()
+		name = "map"
+		args = {}
+		recovery_expired = true
 	if name in ["tower", "tower_reward"] and not unlocked("tower"):
 		return
 	if name == "weekly":
@@ -368,6 +383,8 @@ func go(name: String, args: Dictionary = {}) -> void:
 	# Keep one continuous theme while browsing the yard, its pack, and equipment.
 	# The calmer original yard cue stays on the welcome and photo screens.
 	music("yard" if name in ["intro", "photo"] else "map")
+	if recovery_expired:
+		show_toast("Đội hoặc màn đã đổi. Hãy xếp đội lại trên bản đồ.")
 
 
 func _exchange_from_panel(offer: Dictionary, source: Control) -> void:
@@ -469,6 +486,7 @@ func open_stage(n: int) -> void:
 
 ## Hai mode dùng cùng bộ dựng trận, mỗi mode có đường thưởng riêng.
 func _show_battle(source_stage: Dictionary, squad: Array[Dictionary], foe_pm: int) -> void:
+	_recovery.clear()
 	_clear_screen()
 	music("")
 	var margin := MarginContainer.new()
@@ -591,6 +609,12 @@ func _on_fight_finished(result: Dictionary, n: int) -> void:
 	state.battles = int(state.battles) + 1
 	play_log.event("win" if result.outcome == "won" else "loss", _fight_detail(n))
 	player.meal_fought()
+	# The new fallback counts actual losses only; retain the existing solver's
+	# loss/draw behavior separately so successful hint paths stay unchanged.
+	if n != _lost_stage or result.outcome != "lost":
+		_recovery_losses = 0
+	if result.outcome == "lost":
+		_recovery_losses += 1
 	if result.outcome == "won" or n != _lost_stage:
 		_losses = 0
 	_lost_stage = n
@@ -645,10 +669,120 @@ func _run_hint() -> void:
 	if hint.done and not _hint_shown and battle.result_panel != null:
 		_hint_shown = true
 		if hint.result.is_empty():
+			var snap := _recovery_snapshot()
+			if not snap.is_empty():
+				var panel: Control = battle.result_panel
+				panel.show_recovery()
+				panel.recovery_pressed.connect(_begin_recovery.bind(panel, snap))
 			return
 		play_log.event("hint_shown", {"stage": _lost_stage, "kind": "move" if hint.result.has("cells") else "level"})
 		battle.result_panel.show_hint(YardDisplay.hint(hint.result), OdLocale.text("Đổi giúp" if hint.result.has("cells") else "Tới chỗ nâng"))
 		battle.result_panel.hint_pressed.connect(_apply_hint.bind(hint.result))
+
+
+
+## Exact identity of actually fielded dogs, including a temporary borrowed dog.
+func _recovery_squad_signature(squad: Array[Dictionary]) -> Array:
+	var out := []
+	for unit: Dictionary in squad:
+		out.append([String(unit.id), bool(unit.get("loaned",false))])
+	return out
+
+
+func _recovery_snapshot() -> Dictionary:
+	if battle == null or battle.mode != BattleScreen.Mode.RESULT or battle.result_route != "campaign" or battle.sim.outcome != "lost" or _recovery_losses < 2 or hint == null or not hint.done or not hint.result.is_empty():
+		return {}
+	var snap := {"stage": _lost_stage, "player": player, "day": String(_quest_started_day),
+		"cells": battle._start_cells.duplicate(), "team": _recovery_squad_signature(battle._start_squad)}
+	return snap if battle.stage.id == _lost_stage and _valid_recovery(snap) and unsaved == "" else {}
+
+
+func _valid_recovery(snap: Dictionary) -> bool:
+	if snap.is_empty() or snap.player != player or snap.day != String(today.call()) or snap.day != String(player.state.day):
+		return false
+	var n: int = snap.stage
+	if n < 1 or n != int(player.state.claimed)+1 or n > max_open_stage():
+		return false
+	var cells: Array = snap.cells
+	if cells.is_empty() or cells.size() != snap.team.size() or state.formation.slice(0,cells.size()) != cells:
+		return false
+	var used := {}
+	for cell: Variant in cells:
+		if not cell is int or cell < 15 or cell >= 30 or used.has(cell):
+			return false
+		used[cell] = true
+	return snap.team == _recovery_squad_signature(player.squad_for_stage(n))
+
+
+func _begin_recovery(panel: Control, snap: Dictionary) -> void:
+	if not is_instance_valid(panel) or battle == null or battle.result_panel != panel or unsaved != "":
+		return
+	if snap != _recovery_snapshot():
+		show_toast("Đội hoặc màn đã đổi. Hãy xếp đội lại trên bản đồ.")
+		return
+	_recovery = snap.duplicate()
+	go("recovery")
+
+
+func recovery_valid() -> bool:
+	return _valid_recovery(_recovery)
+
+
+func recovery_stage() -> int:
+	return int(_recovery.stage) if recovery_valid() else 0
+
+
+func recovery_options() -> Dictionary:
+	if not recovery_valid():
+		return {}
+	return RecoveryGuide.inspect(player, recovery_stage(), unlocked("level"), unlocked("gear"), unlocked("meals"))
+
+
+func recovery_action(source: Control, kind: String) -> void:
+	if not is_instance_valid(source) or screen != source or screen_name != "recovery" or unsaved != "":
+		return
+	if not recovery_valid():
+		go("recovery") # Expired context routes to map, with an explanation.
+		return
+	var ready := recovery_options()
+	match kind:
+		"train":
+			if not ready.train.is_empty():
+				go("dogs", {"recovery_train":true})
+		"gear":
+			if not ready.gear.is_empty():
+				go("bag", {"dog":ready.gear.dog,"slot":ready.gear.slot,"return_dog":""})
+		"meal":
+			if ready.meal:
+				source.show_meals()
+
+
+## Called only by Back within existing preparation screens. No save mutation.
+func recovery_back(to_training_list: bool = false) -> bool:
+	if _recovery.is_empty():
+		return false
+	if to_training_list and recovery_valid():
+		go("dogs", {"recovery_train":true})
+	else:
+		go("recovery")
+	return true
+
+
+func cancel_recovery() -> void:
+	_recovery.clear()
+	go("home")
+
+
+func return_recovery(source: Control) -> void:
+	if not is_instance_valid(source) or screen != source or screen_name != "recovery" or unsaved != "":
+		return
+	if not recovery_valid():
+		go("recovery") # Expired context routes to map, with an explanation.
+		return
+	var n: int = _recovery.stage
+	# Current saved formation already equals the exact ordered encounter snapshot.
+	# Never silently restore a different formation, never auto-start.
+	open_stage(n)
 
 
 func _apply_hint(found: Dictionary) -> void:

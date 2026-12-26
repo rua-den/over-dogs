@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+M1 try1 won ticks 48 team ["milo", "muc"] form [17, 16, 18, 25, 29] rice 120 owned ["milo", "muc"] reason=Đàn đã đuổi hết quái.
+M2 try1 won ticks 58 team ["milo", "muc", "vang"] form [17, 16, 18, 25, 29] rice 260 owned ["milo", "muc", "vang"] reason=Đàn đã đuổi hết quái.
+M3 try1 won ticks 95 team ["milo", "muc", "vang", "bap"] form [17, 16, 18, 25, 29] rice 420 owned ["milo", "muc", "vang", "bap"] reason=Đàn đã đuổi hết quái.
+M4 try1 won ticks 182 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 18, 25, 29] rice 600 owned ["milo", "muc", "vang", "bap", "lap"] reason=Đàn giữ cọc 20,0 giây, quái 2,7 giây.
+M5 try1 won ticks 77 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 18, 25, 29] rice 800 owned ["milo", "muc", "vang", "bap", "lap"] reason=Đàn đã đuổi hết quái.
+M6 try1 lost ticks 109 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 18, 25, 29] rice 800 owned ["milo", "muc", "vang", "bap", "lap"] reason=Vàng gục sớm nhất (giây 6,3) vì Quạ đen.
+M6 try2 lost ticks 109 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 18, 25, 29] rice 800 owned ["milo", "muc", "vang", "bap", "lap"] reason=Vàng gục sớm nhất (giây 6,3) vì Quạ đen. Gây đau nhất: Quạ xám (329).
+HINT { "text": "Thử đổi chỗ: Vàng với Bắp", "display": { "kind": "swap", "names": ["Vàng", "Bắp"] }, &"cells": [17, 16, 25, 18, 29] } tried 14
+M6 try3 won ticks 142 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 25, 18, 29] rice 1020 owned ["milo", "muc", "vang", "bap", "lap"] reason=Đàn đã đuổi hết quái.
+M7 try1 lost ticks 131 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 25, 18, 29] rice 1020 owned ["milo", "muc", "vang", "bap", "lap"] reason=Milo gục sớm nhất (giây 13,2) vì Quạ xám. Gây đau nhất: Bọ sừng (461).
+M7 try2 lost ticks 131 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 25, 18, 29] rice 1020 owned ["milo", "muc", "vang", "bap", "lap"] reason=Milo gục sớm nhất (giây 13,2) vì Quạ xám. Gây đau nhất: Bọ sừng (461).
+HINT { "text": "Thử đổi chỗ: Vàng với Bắp", "display": { "kind": "swap", "names": ["Vàng", "Bắp"] }, &"cells": [17, 16, 18, 25, 29] } tried 13
+M7 try3 won ticks 154 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 18, 25, 29] rice 1260 owned ["milo", "muc", "vang", "bap", "lap"] reason=Đàn đã đuổi hết quái.
+M8 try1 lost ticks 111 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 18, 25, 29] rice 1260 owned ["milo", "muc", "vang", "bap", "lap"] reason=Đàn giữ cọc 0,0 giây, quái 20,0 giây.
+M8 try2 lost ticks 111 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 18, 25, 29] rice 1260 owned ["milo", "muc", "vang", "bap", "lap"] reason=Đàn giữ cọc 0,0 giây, quái 20,0 giây.
+HINT { "text": "Thử đổi chỗ: Vàng sang trái ba ô", "display": { "kind": "move", "name": "Vàng", "from": 18, "to": 15 }, &"cells": [17, 16, 15, 25, 29] } tried 44
+M8 try3 won ticks 230 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 15, 25, 29] rice 1520 owned ["milo", "muc", "vang", "bap", "lap", "bao"] reason=Đàn giữ cọc 20,0 giây, quái 10,2 giây.
+M9 try1 lost ticks 92 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 15, 25, 29] rice 1520 owned ["milo", "muc", "vang", "bap", "lap", "bao"] reason=Vàng gục sớm nhất (giây 6,3) vì Quạ đen.
+M9 try2 lost ticks 92 team ["milo", "muc", "vang", "bap", "lap"] form [17, 16, 15, 25, 29] rice 1520 owned ["milo", "muc", "vang", "bap", "lap", "bao"] reason=Vàng gục sớm nhất (giây 6,3) vì Quạ đen. Gây đau nhất: Quạ đen (225).
+HINT {  } tried 30
+FINAL no winning hint after repeated losses claimed 8 checks 206 failures 0 bouts [[1, 1, "won", 48], [2, 1, "won", 58], [3, 1, "won", 95], [4, 1, "won", 182], [5, 1, "won", 77], [6, 1, "lost", 109], [6, 2, "lost", 109], [6, 3, "won", 142], [7, 1, "lost", 131], [7, 2, "lost", 131], [7, 3, "won", 154], [8, 1, "lost", 111], [8, 2, "lost", 111], [8, 3, "won", 230], [9, 1, "lost", 92], [9, 2, "lost", 92]]

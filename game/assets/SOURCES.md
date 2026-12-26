@@ -119,3 +119,7 @@ Kenney UI Pack 2.0 (CC0-1.0), four verified original SVGs and color-only derivat
 ## OC009 rounded HUD
 
 The OC007 CC0 original asset files/notice remain exact. Current skin shapes and rounded meter are the project-authored curves documented in [OC009](../../docs/visual/OC009_SOFT_ROUNDED_HUD.md); no additional art pack imported.
+
+## Recovery of native Run wear layers (Collie, Dachshund, Pug) · 26/12/2026
+
+Thirty authored PNGs are copied byte-for-byte from `prototypes/p0a5-04/art/gear-{collie,dachshund,pug}-run-v1/`; no generated art or replaced dog bodies. Each ten-item bank registration in `gear/{border-collie,dachshund,pug}/run/manifest.json` contains exact source layer hashes, source manifest digest and native body SHA, verified original four faces × four cells. Native 128px cell, anchor (64,115) for Mực, (64,113) for Lạp and Bánh Bao; four 95ms frames unchanged. Historical classic Milo incompatible with v002 and intentionally not used. Existing normal Idle and all gameplay/stat/save behavior unchanged. [Plan, receipt and qualification](../../docs/qa/run-wear-recovery/IMPLEMENTATION.md). Playtest candidate; commercial/physical device approval not asserted.

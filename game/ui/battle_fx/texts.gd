@@ -17,6 +17,16 @@ const SKILLS := {
 	"nap": ["Ngủ khì", "Ngáy hồi máu mọi bạn trong 2 ô."],
 	"zoom": ["Chạy cuồng", "Dựng khiên cho bạn gần rồi vụt sang cánh kia."],
 }
+## Live captions describe the action; the deliberate skill card retains its character copy.
+const LIVE_DESCRIPTIONS := {
+	"nip": "Cắn mạnh, lùi nửa thanh; quái quay sang đánh cún vừa cắn.",
+	"howl": "Bạn gần được thêm thanh; quái gần nhắm vào cún vừa hú.",
+}
+
+static func live_description(skill: String) -> String:
+	return OdLocale.text(LIVE_DESCRIPTIONS.get(skill, SKILLS[skill][1]))
+
+
 const FOES := {
 	"bao-tu-sao": "Báo ô tách trước một lượt; chỉ tách một đợt, tối đa số con của màn.",
 	"bao-tu-con": "Bào tử con chỉ đánh thường; không tự tách.",

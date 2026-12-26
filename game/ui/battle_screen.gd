@@ -398,11 +398,13 @@ func _refresh_setup() -> void:
 	board.selected_id = _selected
 	board.range_id = _selected
 	board.card.visible = false
+	_text_label.tooltip_text = ""
+	_text_label.accessibility_name = ""
 	board.show_sim(sim, false, squad)
 	_update_status()
 	if _selected >= 0:
+		_text_label.text = OdLocale.text("Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ.")
 		_show_unit_card(_selected)
-		_text_label.text = "Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ."
 	elif stage.has("split_actor"):
 		_text_label.text = OdLocale.text("Giáp gương: ngoặc che, ba chấm báo sườn. Nửa máu: bỏ giáp rồi tách ở ô hình thoi.") if LateTerrain.final_split(stage) else OdLocale.text("Bào tử: hình thoi đánh dấu ô sẽ tách; con mới chỉ xuất hiện nếu ô còn trống.")
 		if stage.goal == "hold":
@@ -484,6 +486,31 @@ func _sync_learning_cue() -> void:
 func _show_unit_card(id: int) -> void:
 	var unit := sim.units[id]
 	var reach := OdLocale.text("tầm %d", unit.range)
+	if mode == Mode.SETUP and coach_step < 0 and not _practice:
+		var preview: Dictionary = sim.setup_basic_preview(id)
+		if not preview.is_empty():
+			board.set_setup_preview(preview)
+			var target: int = preview.target
+			var target_line := OdLocale.text("Đánh thường tại chỗ: chưa có đích.")
+			var target_detail := target_line
+			if target >= 0:
+				var other: DogUnit = sim.units[target]
+				var name := OdLocale.text(other.name) if other.is_foe else other.name
+				target_line = OdLocale.text("Dấu đôi: đích đánh thường.")
+				target_detail = OdLocale.text("Đánh thường tại chỗ: %s.", name)
+			var meaning := OdLocale.text("Ô trắng: tầm theo khoảng cách.")
+			if not unit.is_foe:
+				if stage.goal == "hold" and unit.stake in DogBattle.STAKE_CELLS:
+					var at: int = DogBattle.STAKE_CELLS.find(unit.stake)
+					meaning = OdLocale.text("Cọc giao: %s", OdLocale.text(Board.STAKE_NAMES[at])) + " · "
+				else:
+					meaning = ""
+				meaning += OdLocale.text("Ô vàng: đổi chỗ.")
+			# Reuse the two-line guidance instead of enlarging the unit card and
+			# squeezing its six-row board below the minimum mobile hit area.
+			_text_label.text = target_line + "\n" + meaning
+			_text_label.tooltip_text = target_detail + " " + OdLocale.text("Ô trắng: tầm theo khoảng cách.") + " " + OdLocale.text("Dấu góc: mục tiêu hợp lệ tại chỗ. Dấu đôi: đích đánh thường.")
+			_text_label.accessibility_name = _text_label.text + " " + _text_label.tooltip_text
 	if unit.is_foe:
 		var detail: String = Texts.FOES.get(unit.roster_id, "Quái.")
 		if unit.shell_plates > 0:
@@ -559,6 +586,8 @@ func start() -> void:
 	if is_loading():
 		finish_loading()
 	_close_overlays()
+	_text_label.tooltip_text = ""
+	_text_label.accessibility_name = ""
 	result_receipt_label = ""
 	result_first_loss = false
 	_learning_row.hide()
@@ -597,7 +626,8 @@ func start() -> void:
 			var feet := board.centre(token.shown_cell) + Vector2(0, board.cell_px * 0.3)
 			board.spawn("impact", feet, feet, 350.0, 690.0)
 			board.spawn("run_dust", feet - Vector2(board.cell_px, 0), feet + Vector2(board.cell_px, 0), 500.0, 690.0)
-			board.show_banner(OdLocale.text("%s ra sân", OdLocale.text(token.unit.name) if token.unit.is_foe else token.unit.name), BOSS_INTRO_MS)
+			board.show_banner(OdLocale.text("Trùm xuất hiện!"), BOSS_INTRO_MS,
+					OdLocale.text("%s ra sân", OdLocale.text(token.unit.name) if token.unit.is_foe else token.unit.name))
 		else:
 			token.act("snap" if token.unit.is_foe else "hop", INTRO_MS * 0.6, Vector2.ZERO,
 					INTRO_MS * (0.35 if token.unit.is_foe else 0.0))
@@ -695,9 +725,9 @@ func _play_next() -> void:
 	_hold_left = played.beat
 	if played.skill != "":
 		board.show_skill(int(event.actor), played.skill, maxf(700.0 / speed, 350.0))
-		_text_label.text = "%s: %s" % [sim.units[int(event.actor)].name, OdLocale.text(Texts.SKILLS[played.skill][1])]
+		_text_label.text = Texts.live_description(played.skill)
 	if event.kind == "scare":
-		_text_label.text = "Bù Nhìn Rơm dọa cún lùi!"
+		_text_label.text = OdLocale.text("Cú dọa làm cún lùi!")
 	if played.sound != "":
 		sfx.play(played.sound, played.sound_delay)
 	if played.stop_in >= 0.0:

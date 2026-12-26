@@ -288,3 +288,34 @@ func paper_cards() -> void:
 			else:
 				ink = UiTheme.PAPER_INK
 			label.add_theme_color_override("font_color", ink)
+
+
+## Shared existing meal UI for the yard and recovery routing; no cost or choice changes.
+func show_meal_picker(on_eat: Callable) -> void:
+	var parts: Array = [wrapped(OdLocale.text("Cả đàn ăn chung một món, dùng trong %d trận. Miễn phí.", Player.MEAL_FIGHTS),
+			14, UiTheme.MUTED, false, true)]
+	var choices: Array = []
+	for id: String in Player.MEALS:
+		var meal: Dictionary = Player.MEALS[id]
+		var active: bool = player.state.meal.id == id and player.state.meal.left > 0
+		choices.append(["%s%s\n%s" % [OdLocale.text(meal.name), "  ✓" if active else "", OdLocale.text(meal.text)], on_eat.bind(id), active])
+	choices.append(["Đóng", func() -> void: pass])
+	var box: Control = app.popup("Bát cơm", parts, choices)
+	var buttons := box.find_children("*", "Button", true, false)
+	for i: int in Player.MEALS.size():
+		var id: String = Player.MEALS.keys()[i]
+		var node: Button = buttons[i]
+		node.name = "Meal_" + id
+		node.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		node.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		node.custom_minimum_size.y = 52
+		node.add_theme_font_size_override("font_size", 14)
+		node.add_theme_constant_override("h_separation", 10)
+		UiTheme.decorate(node, "meal_" + id, 46)
+		node.accessibility_name = node.text.replace("\n", ". ")
+		node.tooltip_text = node.accessibility_name
+	var close: Button = buttons.back()
+	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	close.custom_minimum_size = Vector2(52, 52)
+	UiTheme.icon_only(close, "close", "Đóng", 22)
