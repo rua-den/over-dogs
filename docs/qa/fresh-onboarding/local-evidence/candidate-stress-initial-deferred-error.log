@@ -1,0 +1,131 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STEP vi-320x568-vang-mouse-tap-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-320x568-vang-mouse-tap-normal name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@27:<LineEdit#101569267484>
+STEP vi-320x568-vang-mouse-tap-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"vang","step":"adopt"}
+STEP vi-320x568-vang-mouse-tap-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"vang","step":"feed"}
+STEP vi-320x568-vang-mouse-tap-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"map"}
+STEP vi-320x568-vang-mouse-tap-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"cold-map"}
+STEP vi-320x568-bap-touch-enter-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-320x568-bap-touch-enter-normal name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@214:<LineEdit#130811955155>
+STEP vi-320x568-bap-touch-enter-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"bap","step":"adopt"}
+STEP vi-320x568-bap-touch-enter-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"bap","step":"feed"}
+STEP vi-320x568-bap-touch-enter-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"map"}
+STEP vi-320x568-bap-touch-enter-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"cold-map"}
+STEP vi-320x568-milo-touch-tap-save-retry fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-320x568-milo-touch-tap-save-retry name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@401:<LineEdit#160809617145>
+WARNING: Không ghi được bản lưu: Skip
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:937)
+         [1] _named (res://ui/screens/intro.gd:228)
+STEP vi-320x568-milo-touch-tap-save-retry adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"milo","step":"adopt"}
+ERROR: Parameter "data.tree" is null.
+   at: get_tree (scene/main/node.h:559)
+   GDScript backtrace (most recent call first):
+       [0] _reveal_current (res://ui/screens/intro.gd:120)
+SCRIPT ERROR: Invalid access to property or key 'process_frame' on a base object of type 'null instance'.
+          at: _reveal_current (res://ui/screens/intro.gd:120)
+          GDScript backtrace (most recent call first):
+              [0] _reveal_current (res://ui/screens/intro.gd:120)
+STEP vi-320x568-milo-touch-tap-save-retry feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"milo","step":"feed"}
+STEP vi-320x568-milo-touch-tap-save-retry map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"map"}
+STEP vi-320x568-milo-touch-tap-save-retry cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"cold-map"}
+STEP en-320x568-vang-mouse-tap-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-320x568-vang-mouse-tap-normal name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@603:<LineEdit#193441302332>
+STEP en-320x568-vang-mouse-tap-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"vang","step":"adopt"}
+STEP en-320x568-vang-mouse-tap-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"vang","step":"feed"}
+STEP en-320x568-vang-mouse-tap-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"map"}
+STEP en-320x568-vang-mouse-tap-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"cold-map"}
+STEP en-320x568-bap-touch-enter-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-320x568-bap-touch-enter-normal name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@790:<LineEdit#220150630073>
+STEP en-320x568-bap-touch-enter-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"bap","step":"adopt"}
+STEP en-320x568-bap-touch-enter-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"bap","step":"feed"}
+STEP en-320x568-bap-touch-enter-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"map"}
+STEP en-320x568-bap-touch-enter-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"cold-map"}
+STEP en-320x568-milo-touch-tap-save-retry fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-320x568-milo-touch-tap-save-retry name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@977:<LineEdit#249158436832>
+WARNING: Không ghi được bản lưu: Skip
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:937)
+         [1] _named (res://ui/screens/intro.gd:228)
+STEP en-320x568-milo-touch-tap-save-retry adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"milo","step":"adopt"}
+ERROR: Parameter "data.tree" is null.
+   at: get_tree (scene/main/node.h:559)
+   GDScript backtrace (most recent call first):
+       [0] _reveal_current (res://ui/screens/intro.gd:120)
+SCRIPT ERROR: Invalid access to property or key 'process_frame' on a base object of type 'null instance'.
+          at: _reveal_current (res://ui/screens/intro.gd:120)
+          GDScript backtrace (most recent call first):
+              [0] _reveal_current (res://ui/screens/intro.gd:120)
+STEP en-320x568-milo-touch-tap-save-retry feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"milo","step":"feed"}
+STEP en-320x568-milo-touch-tap-save-retry map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"map"}
+STEP en-320x568-milo-touch-tap-save-retry cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"cold-map"}
+STEP vi-412x915-vang-mouse-tap-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-412x915-vang-mouse-tap-normal name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@1179:<LineEdit#280296949616>
+STEP vi-412x915-vang-mouse-tap-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"vang","step":"adopt"}
+STEP vi-412x915-vang-mouse-tap-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"vang","step":"feed"}
+STEP vi-412x915-vang-mouse-tap-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"map"}
+STEP vi-412x915-vang-mouse-tap-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"cold-map"}
+STEP vi-412x915-bap-touch-enter-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-412x915-bap-touch-enter-normal name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@1366:<LineEdit#307811583865>
+STEP vi-412x915-bap-touch-enter-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"bap","step":"adopt"}
+STEP vi-412x915-bap-touch-enter-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"bap","step":"feed"}
+STEP vi-412x915-bap-touch-enter-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"map"}
+STEP vi-412x915-bap-touch-enter-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"cold-map"}
+STEP vi-412x915-milo-touch-tap-save-retry fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-412x915-milo-touch-tap-save-retry name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@1553:<LineEdit#337742137008>
+WARNING: Không ghi được bản lưu: Skip
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:937)
+         [1] _named (res://ui/screens/intro.gd:228)
+STEP vi-412x915-milo-touch-tap-save-retry adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"milo","step":"adopt"}
+ERROR: Parameter "data.tree" is null.
+   at: get_tree (scene/main/node.h:559)
+   GDScript backtrace (most recent call first):
+       [0] _reveal_current (res://ui/screens/intro.gd:120)
+SCRIPT ERROR: Invalid access to property or key 'process_frame' on a base object of type 'null instance'.
+          at: _reveal_current (res://ui/screens/intro.gd:120)
+          GDScript backtrace (most recent call first):
+              [0] _reveal_current (res://ui/screens/intro.gd:120)
+STEP vi-412x915-milo-touch-tap-save-retry feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"milo","step":"feed"}
+STEP vi-412x915-milo-touch-tap-save-retry map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"map"}
+STEP vi-412x915-milo-touch-tap-save-retry cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"cold-map"}
+STEP en-412x915-vang-mouse-tap-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-412x915-vang-mouse-tap-normal name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@1755:<LineEdit#369249748710>
+STEP en-412x915-vang-mouse-tap-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"vang","step":"adopt"}
+STEP en-412x915-vang-mouse-tap-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"vang","step":"feed"}
+STEP en-412x915-vang-mouse-tap-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"map"}
+STEP en-412x915-vang-mouse-tap-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"cold-map"}
+STEP en-412x915-bap-touch-enter-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-412x915-bap-touch-enter-normal name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@1942:<LineEdit#396244289207>
+STEP en-412x915-bap-touch-enter-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"bap","step":"adopt"}
+STEP en-412x915-bap-touch-enter-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"bap","step":"feed"}
+STEP en-412x915-bap-touch-enter-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"map"}
+STEP en-412x915-bap-touch-enter-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"cold-map"}
+STEP en-412x915-milo-touch-tap-save-retry fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-412x915-milo-touch-tap-save-retry name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 608.0), S: (316.0, 94.0)] focus=@LineEdit@2129:<LineEdit#425738635168>
+WARNING: Không ghi được bản lưu: Skip
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:937)
+         [1] _named (res://ui/screens/intro.gd:228)
+STEP en-412x915-milo-touch-tap-save-retry adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"milo","step":"adopt"}
+ERROR: Parameter "data.tree" is null.
+   at: get_tree (scene/main/node.h:559)
+   GDScript backtrace (most recent call first):
+       [0] _reveal_current (res://ui/screens/intro.gd:120)
+SCRIPT ERROR: Invalid access to property or key 'process_frame' on a base object of type 'null instance'.
+          at: _reveal_current (res://ui/screens/intro.gd:120)
+          GDScript backtrace (most recent call first):
+              [0] _reveal_current (res://ui/screens/intro.gd:120)
+STEP en-412x915-milo-touch-tap-save-retry feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"milo","step":"feed"}
+STEP en-412x915-milo-touch-tap-save-retry map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"map"}
+STEP en-412x915-milo-touch-tap-save-retry cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"cold-map"}
+FRESH_ONBOARDING CHECKS_ONLY checks=440 failures=0 cases=12 passed=12
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

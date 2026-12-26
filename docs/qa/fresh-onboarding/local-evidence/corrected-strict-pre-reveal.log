@@ -1,0 +1,56 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+GUARD adopt (320, 300) vi vang mouse elapsed_ms=51 step=1
+GUARD feed (320, 300) vi vang mouse elapsed_ms=90 step=2
+GUARD adopt (320, 300) vi bap touch elapsed_ms=50 step=1
+GUARD feed (320, 300) vi bap touch elapsed_ms=89 step=2
+GUARD adopt (320, 300) vi milo touch elapsed_ms=55 step=1
+GUARD feed (320, 300) vi milo touch elapsed_ms=52 step=2
+GUARD adopt (320, 300) en vang mouse elapsed_ms=49 step=1
+GUARD feed (320, 300) en vang mouse elapsed_ms=120 step=2
+GUARD adopt (320, 300) en bap touch elapsed_ms=49 step=1
+GUARD feed (320, 300) en bap touch elapsed_ms=52 step=2
+GUARD adopt (320, 300) en milo touch elapsed_ms=48 step=1
+GUARD feed (320, 300) en milo touch elapsed_ms=71 step=2
+GUARD adopt (320, 380) vi vang mouse elapsed_ms=26 step=1
+GUARD feed (320, 380) vi vang mouse elapsed_ms=39 step=2
+GUARD adopt (320, 380) vi bap touch elapsed_ms=54 step=1
+GUARD feed (320, 380) vi bap touch elapsed_ms=46 step=2
+GUARD adopt (320, 380) vi milo touch elapsed_ms=55 step=1
+GUARD feed (320, 380) vi milo touch elapsed_ms=57 step=2
+GUARD adopt (320, 380) en vang mouse elapsed_ms=26 step=1
+GUARD feed (320, 380) en vang mouse elapsed_ms=43 step=2
+GUARD adopt (320, 380) en bap touch elapsed_ms=57 step=1
+GUARD feed (320, 380) en bap touch elapsed_ms=49 step=2
+GUARD adopt (320, 380) en milo touch elapsed_ms=49 step=1
+GUARD feed (320, 380) en milo touch elapsed_ms=47 step=2
+GUARD adopt (480, 320) vi vang mouse elapsed_ms=27 step=1
+GUARD feed (480, 320) vi vang mouse elapsed_ms=28 step=2
+GUARD adopt (480, 320) vi bap touch elapsed_ms=68 step=1
+GUARD feed (480, 320) vi bap touch elapsed_ms=66 step=2
+GUARD adopt (480, 320) vi milo touch elapsed_ms=48 step=1
+GUARD feed (480, 320) vi milo touch elapsed_ms=51 step=2
+GUARD adopt (480, 320) en vang mouse elapsed_ms=26 step=1
+GUARD feed (480, 320) en vang mouse elapsed_ms=54 step=2
+GUARD adopt (480, 320) en bap touch elapsed_ms=48 step=1
+GUARD feed (480, 320) en bap touch elapsed_ms=49 step=2
+GUARD adopt (480, 320) en milo touch elapsed_ms=78 step=1
+GUARD feed (480, 320) en milo touch elapsed_ms=105 step=2
+GUARD adopt (320, 568) vi vang mouse elapsed_ms=31 step=1
+GUARD feed (320, 568) vi vang mouse elapsed_ms=212 step=2
+GUARD adopt (320, 568) vi bap touch elapsed_ms=51 step=1
+GUARD feed (320, 568) vi bap touch elapsed_ms=201 step=2
+GUARD adopt (320, 568) vi milo touch elapsed_ms=50 step=1
+GUARD feed (320, 568) vi milo touch elapsed_ms=83 step=2
+GUARD adopt (320, 568) en vang mouse elapsed_ms=49 step=1
+GUARD feed (320, 568) en vang mouse elapsed_ms=41 step=2
+GUARD adopt (320, 568) en bap touch elapsed_ms=49 step=1
+GUARD feed (320, 568) en bap touch elapsed_ms=62 step=2
+GUARD adopt (320, 568) en milo touch elapsed_ms=48 step=1
+GUARD feed (320, 568) en milo touch elapsed_ms=54 step=2
+INTRO_GUARD min_target_px=44.0 1134/1134
+PASS intro input guard
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

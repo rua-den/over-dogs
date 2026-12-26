@@ -82,7 +82,11 @@ func run() -> void:
 			ck(app.screen._choices[id].accessibility_name.contains(OdLocale.text(Battle.Texts.ROLES[role])), "accessible role")
 			ck(root.get_visible_rect().encloses(app.screen._role_label.get_global_rect()),"role cue inside viewport")
 			if id=="bap":await shot(prefix+"-starter-role")
-		for i: int in 3:await press(app.screen.primary_button)
+		for i: int in 3:
+			var button: Button=app.screen.primary_button
+			var deadline:=Time.get_ticks_msec()+1000
+			while button.disabled and Time.get_ticks_msec()<deadline:await process_frame
+			await press(button)
 		await press(app.screen.stage_buttons[1])
 		await press(app.screen.fight_button)
 		var b: Battle=app.battle

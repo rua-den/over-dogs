@@ -1,0 +1,97 @@
+name: Fresh entry native input and route audit
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/p0-fresh-entry-tutorial-20261226']
+    paths:
+      - 'game/ui/screens/intro.gd'
+      - 'game/tests/test_intro_input_guard.gd'
+      - 'docs/qa/fresh-onboarding/**'
+      - '.github/workflows/fresh-onboarding-native-audit.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      BASE_COMMIT: 07d114cbdb9f3d84c1e8de0870d3c14f56c43602
+      BASE_GAME_TREE: 4ffaa2239f55e1933c59bcc6caedf7043abc0fd4
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout: |
+            game
+            docs/qa/fresh-onboarding
+      - name: Verify audited source boundary and pinned official Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "$BASE_COMMIT:game")" = "$BASE_GAME_TREE"
+          git merge-base --is-ancestor "$BASE_COMMIT" HEAD
+          # Actual product scope; future release version/provenance are separately
+          # owned by OC. No other runtime path is allowed here.
+          while IFS= read -r path; do
+            case "$path" in
+              game/ui/screens/intro.gd|game/tests/test_intro_input_guard.gd|game/tests/test_intro_input_guard.gd.uid|game/tests/test_battle_inspector_layout.gd|game/tests/test_first_fight_coach.gd|game/tests/test_engagement_route.gd|game/tests/test_locale_playable_route.gd|game/tests/test_ui_journey.gd|game/tests/test_ui_remaining_screens.gd|game/project.godot|game/assets/SOURCES.md) ;;
+              *) echo "Unexpected game path: $path" >&2; exit 1 ;;
+            esac
+          done < <(git diff --name-only "$BASE_COMMIT" HEAD -- game)
+          curl --fail --show-error --silent --location --retry 2 --output "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | grep -F '4.8.stable.official.6b1d9928d'
+      - name: Native fresh profiles, actual mouse + engine touch, resize and save retry
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/fresh-onboarding-audit"; mkdir -p "$out"
+          printf '%s\n' "$GITHUB_SHA" > "$out/source-commit.txt"
+          git rev-parse HEAD:game > "$out/game-tree.txt"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path game --editor --import 2>&1 | tee "$out/import.log"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-matrix-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path game --script "$GITHUB_WORKSPACE/docs/qa/fresh-onboarding/probe_fresh_onboarding.gd" -- "$out/matrix" --checks-only --both-inputs 2>&1 | tee "$out/matrix.log"
+          grep -E 'FRESH_ONBOARDING CHECKS_ONLY .*failures=0 cases=36 passed=36' "$out/matrix.log"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-stress-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path game --script "$GITHUB_WORKSPACE/docs/qa/fresh-onboarding/probe_stress_onboarding.gd" -- "$out/stress" --checks-only 2>&1 | tee "$out/stress.log"
+          grep -E 'FRESH_ONBOARDING CHECKS_ONLY .*failures=0 cases=12 passed=12' "$out/stress.log"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-rapid-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path game --script res://tests/test_intro_input_guard.gd 2>&1 | tee "$out/guard.log"
+          grep -Fx 'PASS intro input guard' "$out/guard.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL FRESH|FAIL intro guard' "$out"/matrix.log "$out"/stress.log "$out"/guard.log; then exit 1; fi
+      - name: Actual native framebuffer all three fresh starters plus natural first campaign
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/fresh-onboarding-audit"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-frame-intro-XXXXXX")"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/fresh-onboarding/probe_fresh_onboarding.gd" -- "$out/intro-native" --first3 --touch 2>&1 | tee "$out/intro-native.log"
+          grep -E 'FRESH_ONBOARDING NATIVE_FRAMEBUFFER .*failures=0 cases=3 passed=3' "$out/intro-native.log"
+          test "$(find "$out/intro-native" -name '*.png' | wc -l)" -eq 18
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-frame-short-XXXXXX")"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/fresh-onboarding/probe_stress_onboarding.gd" -- "$out/stress-native" 2>&1 | tee "$out/stress-native.log"
+          grep -E 'FRESH_ONBOARDING NATIVE_FRAMEBUFFER .*failures=0 cases=12 passed=12' "$out/stress-native.log"
+          test "$(find "$out/stress-native" -name '*.png' | wc -l)" -eq 96
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-frame-campaign-XXXXXX")"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/fresh-onboarding/probe_campaign_first5.gd" -- "$out/campaign-native" 2>&1 | tee "$out/campaign-native.log"
+          grep -E 'FRESH_ONBOARDING NATIVE_FRAMEBUFFER .*failures=0 cases=1 passed=1' "$out/campaign-native.log"
+          # Natural loss is valid playtest evidence, not an accessibility failure.
+          test "$(find "$out/campaign-native" -name '*.png' | wc -l)" -ge 10
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL FRESH' "$out/intro-native.log" "$out/stress-native.log" "$out/campaign-native.log"; then exit 1; fi
+          (cd "$out" && find intro-native stress-native campaign-native -name '*.png' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Preserve genuine native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-fresh-onboarding-${{ github.sha }}
+          path: ${{ runner.temp }}/fresh-onboarding-audit
+          retention-days: 7
+          if-no-files-found: error

@@ -1,0 +1,18 @@
+# P055 lifecycle correction after independent exact gate
+
+Rejected release candidate `850564a9c23f4aa22295035ff5adcc7ee258b7d9` (game tree `cf7b2d12dd2a2a9f5f02c723676b4904f568750f`) is **NOT APPROVED / NOT DEPLOYED**. Its genuine native hosted 133 frames and positive targeted checks do not override the independent unchanged test's actual SCRIPT ERROR:
+
+- `test_daily_ui.gd` called real `Main.go("home")`; current Intro was removed and queued for deletion. Before deferred free, a same-frame Window size change invoked the still-connected callback. Detached Intro had no viewport, so `_resize_targets` dereferenced null. Original raw native log preserved in `local-evidence/rejected-850564-daily-ui.log`.
+- Full exact guard test also encountered excessive scheduling delay (reported actual duplicate intervals 1184/1962 ms), while intended runtime guard is 220 ms. Such delayed input is **not** a rapid duplicate; preserve original red and do not waive it. The actual packed proof also had two invalid delayed observations, 1486/1488 checks, raw log preserved. Prior separate native rapid witnesses and hosted 1182/1182 are not a substitute for testing the corrected candidate.
+- Rejected actual PCK raw hash `9593b5c21d99e1706cab6cc4239cdedb685fa78d3e89d83a46f83a58d3dbe6e8`, 23,115,432 bytes. Official export, Site packaging and static resource proof passed, but real source blocker prevents approval. No PCK rewrite, no deployment or durable approved backup.
+
+Owner-authorized boundary: only Intro resize signal lifecycle (disconnect stored live Window and self-resized signal on tree exit, guard detached/null viewport) plus actual native regression and precision timing witness in the newly added Intro test. Do not change old daily test, Main, Map/combat/save/economy, or runtime guard duration. Native same-frame actual Learn transition then physical resize must witness detached-but-still-live outgoing Intro, disconnected signal and correct Map with unchanged progression. Precision rapid witness measures actual input dispatch interval from first release; require <=150ms before injecting each duplicate. Do not inject a late intentional action and subsequently mislabel it rapid. Invalid timing remains a test failure, not a hidden skip.
+
+Targeted native evidence and new seal follow.
+
+## Actual corrected targeted solo gate (Dev)
+
+- Exact product Intro Git blob `baf5ae789e68cd199d14daa8134569c72c838b0e`, new strict test blob `4687ece892a814c80d1fb614f50f493b9d17a0f4`.
+- Unchanged `test_daily_ui.gd` actual pinned native solo: **42/42 PASS**, no SCRIPT ERROR (raw log preserves Godot exit resource-cleanup warning; do not confuse it with the former detached-window GDScript error).
+- New strict actual native solo: **1590/1590 PASS**, 24 fresh actual routes across 3 starters/2 locales/4 viewports; minimum actual physical 44.0px. Exactly **144** actual rapid dispatch witnesses (three duplicates per each of two transitions per case), observed minimum3.446ms, maximum106.319ms; all below 150ms, no invalid timing, no script error. Each route also performs actual Learn tap/Enter, same-frame Window resize on the actual detached (still live) outgoing Intro and asserts disconnection, Map and durable progression. No direct signal emit or time forcing.
+- Both actual logs attached beneath `local-evidence/` (SHA256 daily `3838f793aa9e63c2172c77a91ff54d4200d6696e7f2a84c8094ef9e4462406d5`; strict `4a0038bee9adcce90f7f71df4bc6e3421577d10c5a18820452694d10e751f753`). This corrects the previously observed native lifecycle defect. Full new frozen independent native and hosted package qualification remain mandatory; physical Android/browser still NOT_RUN.

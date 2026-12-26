@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+RAPID {"claimed":0,"input":"mouse","intro_step":2,"label":"after_adopt_burst","name":"Vàng","screen":"intro","seen":["fed"],"starter":"vang"}
+RAPID {"claimed":0,"input":"mouse","intro_step":-1,"label":"after_step_2_burst","name":"Vàng","screen":"map","seen":["fed"],"starter":"vang"}
+RAPID {"claimed":0,"input":"mouse","intro_step":2,"label":"after_adopt_burst","name":"Bắp","screen":"intro","seen":["fed"],"starter":"bap"}
+RAPID {"claimed":0,"input":"mouse","intro_step":-1,"label":"after_step_2_burst","name":"Bắp","screen":"map","seen":["fed"],"starter":"bap"}
+RAPID {"claimed":0,"input":"mouse","intro_step":2,"label":"after_adopt_burst","name":"Milo","screen":"intro","seen":["fed"],"starter":"milo"}
+RAPID {"claimed":0,"input":"mouse","intro_step":-1,"label":"after_step_2_burst","name":"Milo","screen":"map","seen":["fed"],"starter":"milo"}
+RAPID {"claimed":0,"input":"touch","intro_step":2,"label":"after_adopt_burst","name":"Vàng","screen":"intro","seen":["fed"],"starter":"vang"}
+RAPID {"claimed":0,"input":"touch","intro_step":-1,"label":"after_step_2_burst","name":"Vàng","screen":"map","seen":["fed"],"starter":"vang"}
+RAPID {"claimed":0,"input":"touch","intro_step":2,"label":"after_adopt_burst","name":"Bắp","screen":"intro","seen":["fed"],"starter":"bap"}
+RAPID {"claimed":0,"input":"touch","intro_step":-1,"label":"after_step_2_burst","name":"Bắp","screen":"map","seen":["fed"],"starter":"bap"}
+RAPID {"claimed":0,"input":"touch","intro_step":2,"label":"after_adopt_burst","name":"Milo","screen":"intro","seen":["fed"],"starter":"milo"}
+RAPID {"claimed":0,"input":"touch","intro_step":-1,"label":"after_step_2_burst","name":"Milo","screen":"map","seen":["fed"],"starter":"milo"}
+RAPID_ONBOARDING 54/54 failures=0

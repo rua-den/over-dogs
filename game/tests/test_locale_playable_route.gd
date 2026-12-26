@@ -16,6 +16,12 @@ func check(ok: bool, why: String) -> void:
 func frames() -> void:
 	for i in 6: await process_frame
 
+func intro_ready(button: Button) -> void:
+	var deadline := Time.get_ticks_msec() + 1000
+	while button.disabled and Time.get_ticks_msec()<deadline:
+		await process_frame
+	check(not button.disabled,"deliberate Intro input available")
+
 func labels_under(node: Node) -> Array[String]:
 	var found: Array[String] = []
 	for child: Node in node.find_children("*", "Label", true, false):
@@ -44,9 +50,11 @@ func _run() -> void:
 	intro.primary_button.pressed.emit()
 	await frames()
 	check(intro.prompt_label.text == "Cún của tôi is hungry.","English feed; preserve chosen name")
+	await intro_ready(intro.primary_button)
 	intro.primary_button.pressed.emit()
 	await frames()
 	check(intro.prompt_label.text.ends_with("Cún của tôi."), "English intro message")
+	await intro_ready(intro.primary_button)
 	intro.primary_button.pressed.emit()
 	await frames()
 	check(main.screen_name == "map" and main.screen.fight_button.text == "Place pups", "English instructional map")

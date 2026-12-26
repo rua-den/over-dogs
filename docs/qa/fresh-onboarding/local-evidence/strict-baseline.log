@@ -1,0 +1,238 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAIL intro guard (320, 300) vi vang mouse physical target (78.82698, 24.375) Tiếng Việt
+FAIL intro guard (320, 300) vi vang mouse physical target (78.82698, 24.375) English
+FAIL intro guard (320, 300) vi vang mouse physical target (48.79765, 27.1875) Vàng
+FAIL intro guard (320, 300) vi vang mouse physical target (49.26686, 27.1875) Bắp
+FAIL intro guard (320, 300) vi vang mouse physical target (49.26686, 27.1875) Milo
+FAIL intro guard (320, 300) vi vang mouse physical target (152.0235, 24.375) Vàng
+FAIL intro guard (320, 300) vi vang mouse physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) vi vang mouse physical target (48.79765, 27.1875) Vàng
+FAIL intro guard (320, 300) vi vang mouse physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) vi vang mouse new feed CTA immediately disabled
+GUARD adopt (320, 300) vi vang mouse elapsed_ms=64 step=2
+FAIL intro guard (320, 300) vi vang mouse duplicate adopt never auto-feeds
+FAIL intro guard (320, 300) vi bap touch physical target (78.82698, 24.375) Tiếng Việt
+FAIL intro guard (320, 300) vi bap touch physical target (78.82698, 24.375) English
+FAIL intro guard (320, 300) vi bap touch physical target (48.79765, 27.1875) Vàng
+FAIL intro guard (320, 300) vi bap touch physical target (49.26686, 27.1875) Bắp
+FAIL intro guard (320, 300) vi bap touch physical target (49.26686, 27.1875) Milo
+FAIL intro guard (320, 300) vi bap touch physical target (152.0235, 24.375) Vàng
+FAIL intro guard (320, 300) vi bap touch physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) vi bap touch physical target (49.26686, 27.1875) Bắp
+FAIL intro guard (320, 300) vi bap touch physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) vi bap touch new feed CTA immediately disabled
+GUARD adopt (320, 300) vi bap touch elapsed_ms=47 step=2
+FAIL intro guard (320, 300) vi bap touch duplicate adopt never auto-feeds
+FAIL intro guard (320, 300) vi milo touch physical target (78.82698, 24.375) Tiếng Việt
+FAIL intro guard (320, 300) vi milo touch physical target (78.82698, 24.375) English
+FAIL intro guard (320, 300) vi milo touch physical target (48.79765, 27.1875) Vàng
+FAIL intro guard (320, 300) vi milo touch physical target (49.26686, 27.1875) Bắp
+FAIL intro guard (320, 300) vi milo touch physical target (49.26686, 27.1875) Milo
+FAIL intro guard (320, 300) vi milo touch physical target (152.0235, 24.375) Vàng
+FAIL intro guard (320, 300) vi milo touch physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) vi milo touch physical target (49.26686, 27.1875) Milo
+FAIL intro guard (320, 300) vi milo touch physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) vi milo touch new feed CTA immediately disabled
+GUARD adopt (320, 300) vi milo touch elapsed_ms=46 step=2
+FAIL intro guard (320, 300) vi milo touch duplicate adopt never auto-feeds
+FAIL intro guard (320, 300) en vang mouse physical target (78.82698, 24.375) Tiếng Việt
+FAIL intro guard (320, 300) en vang mouse physical target (78.82698, 24.375) English
+FAIL intro guard (320, 300) en vang mouse physical target (48.79765, 27.1875) Vàng
+FAIL intro guard (320, 300) en vang mouse physical target (49.26686, 27.1875) Bắp
+FAIL intro guard (320, 300) en vang mouse physical target (49.26686, 27.1875) Milo
+FAIL intro guard (320, 300) en vang mouse physical target (152.0235, 24.375) Vàng
+FAIL intro guard (320, 300) en vang mouse physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) en vang mouse physical target (48.79765, 27.1875) Vàng
+FAIL intro guard (320, 300) en vang mouse physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) en vang mouse new feed CTA immediately disabled
+GUARD adopt (320, 300) en vang mouse elapsed_ms=344 step=2
+FAIL intro guard (320, 300) en vang mouse duplicate adopt never auto-feeds
+FAIL intro guard (320, 300) en bap touch physical target (78.82698, 24.375) Tiếng Việt
+FAIL intro guard (320, 300) en bap touch physical target (78.82698, 24.375) English
+FAIL intro guard (320, 300) en bap touch physical target (48.79765, 27.1875) Vàng
+FAIL intro guard (320, 300) en bap touch physical target (49.26686, 27.1875) Bắp
+FAIL intro guard (320, 300) en bap touch physical target (49.26686, 27.1875) Milo
+FAIL intro guard (320, 300) en bap touch physical target (152.0235, 24.375) Vàng
+FAIL intro guard (320, 300) en bap touch physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) en bap touch physical target (49.26686, 27.1875) Bắp
+FAIL intro guard (320, 300) en bap touch physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) en bap touch new feed CTA immediately disabled
+GUARD adopt (320, 300) en bap touch elapsed_ms=94 step=2
+FAIL intro guard (320, 300) en bap touch duplicate adopt never auto-feeds
+FAIL intro guard (320, 300) en milo touch physical target (78.82698, 24.375) Tiếng Việt
+FAIL intro guard (320, 300) en milo touch physical target (78.82698, 24.375) English
+FAIL intro guard (320, 300) en milo touch physical target (48.79765, 27.1875) Vàng
+FAIL intro guard (320, 300) en milo touch physical target (49.26686, 27.1875) Bắp
+FAIL intro guard (320, 300) en milo touch physical target (49.26686, 27.1875) Milo
+FAIL intro guard (320, 300) en milo touch physical target (152.0235, 24.375) Vàng
+FAIL intro guard (320, 300) en milo touch physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) en milo touch physical target (49.26686, 27.1875) Milo
+FAIL intro guard (320, 300) en milo touch physical target (152.0235, 24.375) Đón về
+FAIL intro guard (320, 300) en milo touch new feed CTA immediately disabled
+GUARD adopt (320, 300) en milo touch elapsed_ms=65 step=2
+FAIL intro guard (320, 300) en milo touch duplicate adopt never auto-feeds
+FAIL intro guard (320, 380) vi vang mouse physical target (99.92565, 30.875) Tiếng Việt
+FAIL intro guard (320, 380) vi vang mouse physical target (99.92566, 30.875) English
+FAIL intro guard (320, 380) vi vang mouse physical target (61.85873, 34.4375) Vàng
+FAIL intro guard (320, 380) vi vang mouse physical target (62.45352, 34.4375) Bắp
+FAIL intro guard (320, 380) vi vang mouse physical target (62.45354, 34.4375) Milo
+FAIL intro guard (320, 380) vi vang mouse physical target (192.7137, 30.875) Vàng
+FAIL intro guard (320, 380) vi vang mouse physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) vi vang mouse physical target (61.85873, 34.4375) Vàng
+FAIL intro guard (320, 380) vi vang mouse physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) vi vang mouse new feed CTA immediately disabled
+GUARD adopt (320, 380) vi vang mouse elapsed_ms=27 step=2
+FAIL intro guard (320, 380) vi vang mouse duplicate adopt never auto-feeds
+FAIL intro guard (320, 380) vi bap touch physical target (99.92565, 30.875) Tiếng Việt
+FAIL intro guard (320, 380) vi bap touch physical target (99.92566, 30.875) English
+FAIL intro guard (320, 380) vi bap touch physical target (61.85873, 34.4375) Vàng
+FAIL intro guard (320, 380) vi bap touch physical target (62.45352, 34.4375) Bắp
+FAIL intro guard (320, 380) vi bap touch physical target (62.45354, 34.4375) Milo
+FAIL intro guard (320, 380) vi bap touch physical target (192.7137, 30.875) Vàng
+FAIL intro guard (320, 380) vi bap touch physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) vi bap touch physical target (62.45352, 34.4375) Bắp
+FAIL intro guard (320, 380) vi bap touch physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) vi bap touch new feed CTA immediately disabled
+GUARD adopt (320, 380) vi bap touch elapsed_ms=105 step=2
+FAIL intro guard (320, 380) vi bap touch duplicate adopt never auto-feeds
+FAIL intro guard (320, 380) vi milo touch physical target (99.92565, 30.875) Tiếng Việt
+FAIL intro guard (320, 380) vi milo touch physical target (99.92566, 30.875) English
+FAIL intro guard (320, 380) vi milo touch physical target (61.85873, 34.4375) Vàng
+FAIL intro guard (320, 380) vi milo touch physical target (62.45352, 34.4375) Bắp
+FAIL intro guard (320, 380) vi milo touch physical target (62.45354, 34.4375) Milo
+FAIL intro guard (320, 380) vi milo touch physical target (192.7137, 30.875) Vàng
+FAIL intro guard (320, 380) vi milo touch physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) vi milo touch physical target (62.45354, 34.4375) Milo
+FAIL intro guard (320, 380) vi milo touch physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) vi milo touch new feed CTA immediately disabled
+GUARD adopt (320, 380) vi milo touch elapsed_ms=80 step=2
+FAIL intro guard (320, 380) vi milo touch duplicate adopt never auto-feeds
+FAIL intro guard (320, 380) en vang mouse physical target (99.92565, 30.875) Tiếng Việt
+FAIL intro guard (320, 380) en vang mouse physical target (99.92566, 30.875) English
+FAIL intro guard (320, 380) en vang mouse physical target (61.85873, 34.4375) Vàng
+FAIL intro guard (320, 380) en vang mouse physical target (62.45352, 34.4375) Bắp
+FAIL intro guard (320, 380) en vang mouse physical target (62.45354, 34.4375) Milo
+FAIL intro guard (320, 380) en vang mouse physical target (192.7137, 30.875) Vàng
+FAIL intro guard (320, 380) en vang mouse physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) en vang mouse physical target (61.85873, 34.4375) Vàng
+FAIL intro guard (320, 380) en vang mouse physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) en vang mouse new feed CTA immediately disabled
+GUARD adopt (320, 380) en vang mouse elapsed_ms=26 step=2
+FAIL intro guard (320, 380) en vang mouse duplicate adopt never auto-feeds
+FAIL intro guard (320, 380) en bap touch physical target (99.92565, 30.875) Tiếng Việt
+FAIL intro guard (320, 380) en bap touch physical target (99.92566, 30.875) English
+FAIL intro guard (320, 380) en bap touch physical target (61.85873, 34.4375) Vàng
+FAIL intro guard (320, 380) en bap touch physical target (62.45352, 34.4375) Bắp
+FAIL intro guard (320, 380) en bap touch physical target (62.45354, 34.4375) Milo
+FAIL intro guard (320, 380) en bap touch physical target (192.7137, 30.875) Vàng
+FAIL intro guard (320, 380) en bap touch physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) en bap touch physical target (62.45352, 34.4375) Bắp
+FAIL intro guard (320, 380) en bap touch physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) en bap touch new feed CTA immediately disabled
+GUARD adopt (320, 380) en bap touch elapsed_ms=55 step=2
+FAIL intro guard (320, 380) en bap touch duplicate adopt never auto-feeds
+FAIL intro guard (320, 380) en milo touch physical target (99.92565, 30.875) Tiếng Việt
+FAIL intro guard (320, 380) en milo touch physical target (99.92566, 30.875) English
+FAIL intro guard (320, 380) en milo touch physical target (61.85873, 34.4375) Vàng
+FAIL intro guard (320, 380) en milo touch physical target (62.45352, 34.4375) Bắp
+FAIL intro guard (320, 380) en milo touch physical target (62.45354, 34.4375) Milo
+FAIL intro guard (320, 380) en milo touch physical target (192.7137, 30.875) Vàng
+FAIL intro guard (320, 380) en milo touch physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) en milo touch physical target (62.45354, 34.4375) Milo
+FAIL intro guard (320, 380) en milo touch physical target (192.7137, 30.875) Đón về
+FAIL intro guard (320, 380) en milo touch new feed CTA immediately disabled
+GUARD adopt (320, 380) en milo touch elapsed_ms=52 step=2
+FAIL intro guard (320, 380) en milo touch duplicate adopt never auto-feeds
+FAIL intro guard (480, 320) vi vang mouse physical target (84.0, 26.0) Tiếng Việt
+FAIL intro guard (480, 320) vi vang mouse physical target (84.0, 26.0) English
+FAIL intro guard (480, 320) vi vang mouse physical target (52.0, 29.0) Vàng
+FAIL intro guard (480, 320) vi vang mouse physical target (52.5, 29.0) Bắp
+FAIL intro guard (480, 320) vi vang mouse physical target (52.5, 29.0) Milo
+FAIL intro guard (480, 320) vi vang mouse physical target (162.0, 26.0) Vàng
+FAIL intro guard (480, 320) vi vang mouse physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) vi vang mouse physical target (52.0, 29.0) Vàng
+FAIL intro guard (480, 320) vi vang mouse physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) vi vang mouse new feed CTA immediately disabled
+GUARD adopt (480, 320) vi vang mouse elapsed_ms=49 step=2
+FAIL intro guard (480, 320) vi vang mouse duplicate adopt never auto-feeds
+FAIL intro guard (480, 320) vi bap touch physical target (84.0, 26.0) Tiếng Việt
+FAIL intro guard (480, 320) vi bap touch physical target (84.0, 26.0) English
+FAIL intro guard (480, 320) vi bap touch physical target (52.0, 29.0) Vàng
+FAIL intro guard (480, 320) vi bap touch physical target (52.5, 29.0) Bắp
+FAIL intro guard (480, 320) vi bap touch physical target (52.5, 29.0) Milo
+FAIL intro guard (480, 320) vi bap touch physical target (162.0, 26.0) Vàng
+FAIL intro guard (480, 320) vi bap touch physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) vi bap touch physical target (52.5, 29.0) Bắp
+FAIL intro guard (480, 320) vi bap touch physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) vi bap touch new feed CTA immediately disabled
+GUARD adopt (480, 320) vi bap touch elapsed_ms=38 step=2
+FAIL intro guard (480, 320) vi bap touch duplicate adopt never auto-feeds
+FAIL intro guard (480, 320) vi milo touch physical target (84.0, 26.0) Tiếng Việt
+FAIL intro guard (480, 320) vi milo touch physical target (84.0, 26.0) English
+FAIL intro guard (480, 320) vi milo touch physical target (52.0, 29.0) Vàng
+FAIL intro guard (480, 320) vi milo touch physical target (52.5, 29.0) Bắp
+FAIL intro guard (480, 320) vi milo touch physical target (52.5, 29.0) Milo
+FAIL intro guard (480, 320) vi milo touch physical target (162.0, 26.0) Vàng
+FAIL intro guard (480, 320) vi milo touch physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) vi milo touch physical target (52.5, 29.0) Milo
+FAIL intro guard (480, 320) vi milo touch physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) vi milo touch new feed CTA immediately disabled
+GUARD adopt (480, 320) vi milo touch elapsed_ms=41 step=2
+FAIL intro guard (480, 320) vi milo touch duplicate adopt never auto-feeds
+FAIL intro guard (480, 320) en vang mouse physical target (84.0, 26.0) Tiếng Việt
+FAIL intro guard (480, 320) en vang mouse physical target (84.0, 26.0) English
+FAIL intro guard (480, 320) en vang mouse physical target (52.0, 29.0) Vàng
+FAIL intro guard (480, 320) en vang mouse physical target (52.5, 29.0) Bắp
+FAIL intro guard (480, 320) en vang mouse physical target (52.5, 29.0) Milo
+FAIL intro guard (480, 320) en vang mouse physical target (162.0, 26.0) Vàng
+FAIL intro guard (480, 320) en vang mouse physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) en vang mouse physical target (52.0, 29.0) Vàng
+FAIL intro guard (480, 320) en vang mouse physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) en vang mouse new feed CTA immediately disabled
+GUARD adopt (480, 320) en vang mouse elapsed_ms=23 step=2
+FAIL intro guard (480, 320) en vang mouse duplicate adopt never auto-feeds
+FAIL intro guard (480, 320) en bap touch physical target (84.0, 26.0) Tiếng Việt
+FAIL intro guard (480, 320) en bap touch physical target (84.0, 26.0) English
+FAIL intro guard (480, 320) en bap touch physical target (52.0, 29.0) Vàng
+FAIL intro guard (480, 320) en bap touch physical target (52.5, 29.0) Bắp
+FAIL intro guard (480, 320) en bap touch physical target (52.5, 29.0) Milo
+FAIL intro guard (480, 320) en bap touch physical target (162.0, 26.0) Vàng
+FAIL intro guard (480, 320) en bap touch physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) en bap touch physical target (52.5, 29.0) Bắp
+FAIL intro guard (480, 320) en bap touch physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) en bap touch new feed CTA immediately disabled
+GUARD adopt (480, 320) en bap touch elapsed_ms=39 step=2
+FAIL intro guard (480, 320) en bap touch duplicate adopt never auto-feeds
+FAIL intro guard (480, 320) en milo touch physical target (84.0, 26.0) Tiếng Việt
+FAIL intro guard (480, 320) en milo touch physical target (84.0, 26.0) English
+FAIL intro guard (480, 320) en milo touch physical target (52.0, 29.0) Vàng
+FAIL intro guard (480, 320) en milo touch physical target (52.5, 29.0) Bắp
+FAIL intro guard (480, 320) en milo touch physical target (52.5, 29.0) Milo
+FAIL intro guard (480, 320) en milo touch physical target (162.0, 26.0) Vàng
+FAIL intro guard (480, 320) en milo touch physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) en milo touch physical target (52.5, 29.0) Milo
+FAIL intro guard (480, 320) en milo touch physical target (162.0, 26.0) Đón về
+FAIL intro guard (480, 320) en milo touch new feed CTA immediately disabled
+GUARD adopt (480, 320) en milo touch elapsed_ms=56 step=2
+FAIL intro guard (480, 320) en milo touch duplicate adopt never auto-feeds
+FAIL intro guard (320, 568) vi vang mouse new feed CTA immediately disabled
+GUARD adopt (320, 568) vi vang mouse elapsed_ms=62 step=2
+FAIL intro guard (320, 568) vi vang mouse duplicate adopt never auto-feeds
+FAIL intro guard (320, 568) vi bap touch new feed CTA immediately disabled
+GUARD adopt (320, 568) vi bap touch elapsed_ms=69 step=2
+FAIL intro guard (320, 568) vi bap touch duplicate adopt never auto-feeds
+FAIL intro guard (320, 568) vi milo touch new feed CTA immediately disabled
+GUARD adopt (320, 568) vi milo touch elapsed_ms=54 step=2
+FAIL intro guard (320, 568) vi milo touch duplicate adopt never auto-feeds
+FAIL intro guard (320, 568) en vang mouse new feed CTA immediately disabled
+GUARD adopt (320, 568) en vang mouse elapsed_ms=142 step=2
+FAIL intro guard (320, 568) en vang mouse duplicate adopt never auto-feeds
+FAIL intro guard (320, 568) en bap touch new feed CTA immediately disabled
+GUARD adopt (320, 568) en bap touch elapsed_ms=64 step=2
+FAIL intro guard (320, 568) en bap touch duplicate adopt never auto-feeds
+FAIL intro guard (320, 568) en milo touch new feed CTA immediately disabled
+GUARD adopt (320, 568) en milo touch elapsed_ms=65 step=2
+FAIL intro guard (320, 568) en milo touch duplicate adopt never auto-feeds
+INTRO_GUARD min_target_px=24.375 558/768
+FAIL intro input guard 210
