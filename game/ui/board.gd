@@ -68,7 +68,7 @@ var _card_external := false
 var _card_at_top := true
 
 
-func _init() -> void:
+func _init(external_card: bool = false) -> void:
 	# Background is a continuous raster; battle tokens retain their own sampling.
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	if OS.has_feature("web"):
@@ -127,7 +127,14 @@ func _init() -> void:
 	_card_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_card_text.custom_minimum_size = Vector2(100, 0)
 	column.add_child(_card_text)
-	add_child(card)
+	# A battle inspector is born ownerless and first enters the tree at its
+	# real sibling location. Standalone Boards retain their internal card.
+	_card_external = external_card
+	if _card_external:
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.size_flags_vertical = Control.SIZE_FILL
+	else:
+		add_child(card)
 	resized.connect(_layout)
 	gui_input.connect(_on_input)
 
@@ -211,6 +218,10 @@ func _cancel_drag() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		_cancel_drag()
+	elif what == NOTIFICATION_PREDELETE and _card_external and is_instance_valid(card) and card.get_parent() == null:
+		# A construction aborted before the external card was attached must
+		# not leak this unparented node. The mounted sibling belongs to host.
+		card.free()
 
 
 ## Dựng quân mới cho một trận (hoặc bản xem trước khi xếp đội).
@@ -540,13 +551,6 @@ func set_setup_preview(preview: Dictionary) -> void:
 	setup_preview = preview
 	_terrain_marks.queue_redraw()
 	_overlay.queue_redraw()
-
-
-func mount_card(host: Container) -> void:
-	card.reparent(host, false)
-	_card_external = true
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.size_flags_vertical = Control.SIZE_FILL
 
 
 func show_card(title: String, text: String, at_top: bool) -> void:
