@@ -18,8 +18,8 @@
   "stages": [
     {
       "id": 73,
-      "map": "res://assets/bg/san-phoi.webp",
-      "board": "res://assets/bg/san-phoi.webp",
+      "map": "res://assets/bg/map-phong-tuyen-quy-dao.webp",
+      "board": "res://assets/bg/ground-phong-tuyen-quy-dao.webp",
       "temporary": true,
       "cues": [
         "magnet_warn",
@@ -28,7 +28,7 @@
     },
     {
       "id": 74,
-      "map": "res://assets/bg/san-phoi.webp",
+      "map": "res://assets/bg/map-phong-tuyen-quy-dao.webp",
       "board": "res://assets/bg/san-lo-gom.webp",
       "temporary": true,
       "cues": [
@@ -38,8 +38,8 @@
     },
     {
       "id": 75,
-      "map": "res://assets/bg/san-phoi.webp",
-      "board": "res://assets/bg/san-phoi.webp",
+      "map": "res://assets/bg/map-phong-tuyen-quy-dao.webp",
+      "board": "res://assets/bg/ground-phong-tuyen-quy-dao.webp",
       "temporary": true,
       "cues": [
         "magnet_warn",

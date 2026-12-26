@@ -1,0 +1,68 @@
+{
+  "status": "DERIVED_AWAITING_NATIVE_BASE_AND_MAP_REVIEW",
+  "generated_via": "one genuine native ImageGen call exact C11 base prompt after C10 all actual roles GO and C10 late batch seal",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1628058,
+    "sha256": "0f371918fae0ee9596c73b6356a9da1bb4fbb5a288e1f73daa951a015639841a",
+    "git_blob": "eb33cbf2b4ec91f1ec2297e658f129fda8eb64c2",
+    "archive": "59759e280051bff523f93d15876a8a28f2745b23"
+  },
+  "board": {
+    "path": "ground-phong-tuyen-quy-dao.webp",
+    "runtime": "game/assets/bg/ground-phong-tuyen-quy-dao.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 322792,
+    "sha256": "88027a3bbf88a5747bf637f49fc90e8be2ba5741c61e0dda2fee253f31c9bb51",
+    "git_blob": "7399b969a80220960cac2ef88ea799eca0ea2be3",
+    "operation": "full original1254² uniform RGB Lanczos lossless WebP method6, native mipmaps true"
+  },
+  "map": {
+    "path": "map-phong-tuyen-quy-dao.webp",
+    "runtime": "game/assets/bg/map-phong-tuyen-quy-dao.webp",
+    "crop_box": [
+      750,
+      0,
+      950,
+      200
+    ],
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 162536,
+    "sha256": "4c703bd5c0d25ecfc3fc20255ac2bab5108b189d79d93c9a66709a31d03f8e4d",
+    "git_blob": "1becc004d3481fd2921bc71da912ca04dc5cfb77",
+    "operation": "Design-selected exact central Earth-limb/curved orbital rail 200² crop from same master, uniform RGB Lanczos lossless WebP method6; native mipmaps true; normal tint/parallax unchanged",
+    "status": "PENDING_NATIVE_MAP_REVIEW"
+  },
+  "baseline": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+  "baseline_actual_commit": "19d62146e8da9fef78b180eaa43b7c87ad7cca58",
+  "baseline_actual_frame_run": 51920951366,
+  "baseline_checks": 757,
+  "baseline_frames": 30,
+  "chapter": 11,
+  "stages": [
+    73,
+    74,
+    75
+  ],
+  "board_default_stages": [
+    73,
+    75
+  ],
+  "retained_overrides": {
+    "74": "san-lo-gom"
+  },
+  "prior_art": "san-phoi",
+  "art_temporary": true,
+  "native_qualification": "PENDING",
+  "required_satellite_ring_override": "PENDING distinct stage74 Board source and actual review"
+}
