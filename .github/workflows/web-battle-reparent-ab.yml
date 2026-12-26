@@ -31,12 +31,24 @@ jobs:
           sparse-checkout: |
             game
             docs/qa/web-battle-reparent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.BASE_COMMIT }}
+          path: _qa_baseline_checkout
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            game
       - name: Verify exact source and official engine/template bytes
         shell: bash
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/web-reparent-ab"; mkdir -p "$out"
           test "$(git rev-parse "$BASE_COMMIT:game")" = "$BASE_GAME_TREE"
+          test "$(git -C _qa_baseline_checkout rev-parse HEAD)" = "$BASE_COMMIT"
+          test "$(git -C _qa_baseline_checkout rev-parse HEAD:game)" = "$BASE_GAME_TREE"
+          test -z "$(git -C _qa_baseline_checkout status --porcelain -- game)"
+          test -z "$(git status --porcelain -- game)"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git merge-base --is-ancestor "$BASE_COMMIT" HEAD
           git diff --name-only "$BASE_COMMIT" HEAD -- game > "$out/product-paths.txt"
@@ -72,7 +84,12 @@ jobs:
           for variant in baseline candidate; do
             sha="$BASE_COMMIT"; if test "$variant" = candidate; then sha="$GITHUB_SHA"; fi
             src="$RUNNER_TEMP/od-web-src-$variant"; mkdir -p "$src" "$dist/$variant"
-            git archive "$sha" game | tar -x -C "$src"
+            # Dedicated exact checkout for each ref: avoid a lazy historical
+            # fetch after credentials were intentionally removed.
+            checkout="$GITHUB_WORKSPACE"
+            if test "$variant" = baseline; then checkout="$GITHUB_WORKSPACE/_qa_baseline_checkout"; fi
+            test "$(git -C "$checkout" rev-parse HEAD)" = "$sha"
+            cp -a "$checkout/game" "$src/game"
             export XDG_DATA_HOME="$src/data"; export XDG_CACHE_HOME="$src/cache"; export XDG_CONFIG_HOME="$src/config"
             mkdir -p "$XDG_DATA_HOME/godot/export_templates/4.8.stable" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
             cp "$RUNNER_TEMP/web_nothreads_release.zip" "$XDG_DATA_HOME/godot/export_templates/4.8.stable/"
