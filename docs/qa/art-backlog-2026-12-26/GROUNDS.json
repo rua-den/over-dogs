@@ -20,7 +20,9 @@
     ],
     "gameplay_dogs": 12,
     "foe_ids": 42,
-    "foe_distinct_native_idle_art": 8
+    "foe_distinct_native_idle_art": 8,
+    "tower_explicit_temporary_floors": 30,
+    "weekly_mode_neutral_reuse_review": true
   },
   "reference_owner": "existing project paths; no private source material",
   "imagegen": {
@@ -551,7 +553,43 @@
       ],
       "status": "PLANNED",
       "result": null
+    },
+    {
+      "id": "od-bg-den-tower",
+      "priority": 14,
+      "kind": "challenge_mode",
+      "chapter": null,
+      "stages": [
+        "tower:01 … tower:30"
+      ],
+      "baseline_texture": "game/assets/bg/ground-ngo-tre.webp",
+      "reference_paths": [
+        {
+          "path": "game/assets/bg/san-lo-gom.webp",
+          "blob_sha": "aa4856a33df757168c9a6c2957f5382f924d5c39"
+        },
+        {
+          "path": "game/assets/bg/san-phoi.webp",
+          "blob_sha": "7d96b2dd31d01712097990bc9b9e8e38a1bdec30"
+        },
+        {
+          "path": "game/assets/bg/ground-ngo-tre.webp",
+          "blob_sha": "a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5"
+        }
+      ],
+      "prompt": "Create one square uninterrupted ground bitmap for OverDogs, from only the listed authorized native references. Elevated orthographic top-down pixel-art RPG, subdued matte 2D pixel clusters, no stretched old asset. 85–90% of frame continuous quiet floor, flat navigable-looking central play area. Soft diffuse upper-left light; preserve warm/cool values of source style, no dramatic high contrast or neon glow. Sparse characteristic low-contrast material and edge decoration, not a dense fence, hole or visible blockage: biome still recognizable when top 15–20% is cropped and through lateral crop. Do not paint characters, names, text, fake grid/tile indicators, obstacles, combat effects, arrows, capture circles, hazard symbols, cast shadows across play cells or UI. Real gameplay grid and terrain are authored separately at runtime. Single 1:1 image, no mockup or composite. Design for one uniform 640×640 WebP export, both true native Board and tinted chapter Map must qualify.\nBiome: Vietnamese lantern tower weathered stone arena, matte quiet mid-grey flooring with subdued moss and lantern niches beyond far margins. No baked lantern stakes, dusk effects, sweep, hazards or rows on center. Distinct from rural bamboo pathway. Weekly challenge may safely share neutral courtyard plate only if actual modes qualify, otherwise separate weekly pilot.",
+      "intended_runtime": "game/assets/bg/ground-thap-den.webp",
+      "source_archive": "art/source/maps/ground-thap-den-v001",
+      "mapping": "Board mode selector for stage.mode == tower; explicit native weekly reuse only after separate QA; leave all campaign path overrides unchanged",
+      "acceptance": [
+        "all 30 tower mode paths choose intended texture; weekly mode explicitly reviewed (neutral reuse or separate)",
+        "all six floor bands + representative weekly bosses native layout/mark/UI screenshots",
+        "unchanged combat, payout and challenge identity",
+        "no campaign ref changes"
+      ],
+      "status": "PLANNED",
+      "result": null
     }
   ],
-  "comment": "13 ground records = 9 temporary chapters + four stage-variant plates for five actual override IDs; split M68/69 only on visual need. These are planned inputs, not produced images. Earlier Deep Space original prompt in its source branch is authoritative. Add actual raw/derived_sha/review/data parity/merged commit before moving status."
+  "comment": "14 initial ground records = 9 temporary chapters + four stage-variant plates for five actual override IDs + one explicit tower-mode placeholder. Split M68/69 or weekly only on actual visual need. Finite planned inputs, not produced images."
 }
