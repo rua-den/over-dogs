@@ -10,3 +10,6 @@ C10 chapter Map M70–72/default Board M70; preserve M71 frost and M72 signal ol
 | 3 san-lo-gom | aa4856a33df757168c9a6c2957f5382f924d5c39 | f5bce3ca768e46c087f00d094c7467e56b00bce91675bdd4bd568ecfcc43b49e |
 
 Exact one-call original [GENERATION.md](GENERATION.md), paired source derivatives and Design shutter/crate/rope/bollard 280² Map crop in [manifest.json](manifest.json). Old native Board/Map baseline [run 51920948227](https://github.com/rua-den/over-dogs/actions/runs/51920948227),30 original X11 PNGs/739 checks, six true routes, actual mirror warning11 and rotation27/27/22 at 320VI/412EN. Current preview changes only chapter map M70–72 and default M70 Board; old M71/M72 overrides exactly preserved and C10 label remains provisional. Native independent dual-role review required; after base GO, each remaining stage override sequentially qualified.
+
+## Scoped base actual admission
+Exact e9fcf9f97498a958e21abeb178254ab9f55d55e2, [run 51922424812](https://github.com/rua-den/over-dogs/actions/runs/51922424812),30 actual originals/739 checks, six exact routes. Design + independent QA + Advisor scoped C10 all Maps and M70 default Board GO; old M71/M72 16 Board records unchanged, not approval. Distinct frost M71 and then signal M72 must independently qualify. Temp true. No extra base generation.

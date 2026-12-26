@@ -29,7 +29,7 @@
     {
       "id": 71,
       "map": "res://assets/bg/map-mang-tiep-suc.webp",
-      "board": "res://assets/bg/san-lo-gom.webp",
+      "board": "res://assets/bg/ground-tiep-suc-tram-bang.webp",
       "temporary": true,
       "cues": [
         "mirror_warn",

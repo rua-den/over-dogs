@@ -8,3 +8,5 @@ Exact prompt.txt trimEnd, ordered existing authorized RGB PNG decodes; one genui
 | 1 ground-ben-nuoc | faf81d144d55fdaf779ae92b22ce10f8ba170c81 | 08eba72ad51dcc3f67ef2cb2044b62488229d35d97d101af31d0295e6a10b02d |
 | 2 san-lo-gom | aa4856a33df757168c9a6c2957f5382f924d5c39 | f5bce3ca768e46c087f00d094c7467e56b00bce91675bdd4bd568ecfcc43b49e |
 | 3 ground-ngo-tre | a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5 | 400cc3826b19152f3acab83e88d761e0d0c562e8c345e0cd25ef8dacd2680495 |
+
+Exact one-call original [GENERATION.md](GENERATION.md), actual full-board derived texture [manifest.json](manifest.json). Only existing M71 override candidate. Chapter Map and default M70 unchanged; old M72 override intact. Native review both sizes for winter landmark, readable actual mirror guard/warn/rotate/hold and no fake terrain. C10 temp true until both overrides independently GO.

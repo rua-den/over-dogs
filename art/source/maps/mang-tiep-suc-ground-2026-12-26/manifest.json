@@ -1,5 +1,5 @@
 {
-  "status": "DERIVED_AWAITING_NATIVE_BASE_AND_MAP_REVIEW",
+  "status": "BASE_MAP_AND_M70_VISUAL_GO_OVERRIDES_PENDING",
   "generated_via": "one genuine native ImageGen call exact C10 base prompt after C9 both-stage visual GO",
   "raw": {
     "path": "imagegen-master.png",
@@ -22,7 +22,8 @@
     "bytes": 365566,
     "sha256": "962516c279272be6632577a0687081210aef0597bf828729002ce840564ea3b6",
     "git_blob": "f859c2a60afc4a0278e952b2576fd2cac47290aa",
-    "operation": "full original square 1254² uniform RGB Lanczos lossless WebP method6; native mipmaps true"
+    "operation": "full original square 1254² uniform RGB Lanczos lossless WebP method6; native mipmaps true",
+    "status": "ACTUAL_NATIVE_M70_BOARD_VISUAL_GO"
   },
   "map": {
     "path": "map-mang-tiep-suc.webp",
@@ -41,7 +42,7 @@
     "sha256": "4bf159954a4153927f52a72ba43dcea7916ee19deb4d4d69d486f645f4d61059",
     "git_blob": "46ad71d748bc71723322031b852ffdab4145c5d6",
     "operation": "Design-chosen exact upper-right 280² same-master crop to preserve dock bollard/rope and loading crate even initial native map; uniform RGB Lanczos lossless WebP method6 mipmaps true",
-    "status": "PENDING_NATIVE_MAP_REVIEW"
+    "status": "ACTUAL_NATIVE_MAP_VISUAL_GO"
   },
   "baseline": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
   "baseline_actual_commit": "00e715c07ea56786c206177ffd497c3f7886c7cd",
@@ -63,7 +64,22 @@
   },
   "prior_art": "ground-ben-nuoc",
   "art_temporary": true,
-  "native_qualification": "PENDING",
+  "native_qualification": {
+    "status": "SCOPED_BASE_PREVIEW_GO",
+    "preview": "e9fcf9f97498a958e21abeb178254ab9f55d55e2",
+    "run": 51922424812,
+    "frames": 30,
+    "checks": 739,
+    "approved_map_frames": 6,
+    "approved_M70_board_frames": 8,
+    "retained_old_override_board_frames": 16,
+    "route_witnesses": 6,
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ]
+  },
   "required_overrides": {
     "71": "PENDING distinct ice station plate",
     "72": "PENDING distinct signal station plate"
