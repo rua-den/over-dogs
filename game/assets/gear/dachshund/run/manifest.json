@@ -1,0 +1,346 @@
+{
+  "schema": 1,
+  "art": "dachshund",
+  "action": "run",
+  "scope": "legacy-4-directions-only",
+  "sourceCommit": "868cc363bb7a8246ae788da19ba7d7a6cd318ddc",
+  "sourceManifest": "prototypes/p0a5-04/art/gear-dachshund-run-v1/manifest.json",
+  "sourceManifestSHA256": "f9242ebf616cbbc7cf70ef39b5bc21d63816f2d0b3a928283f0523ad7c9c3308",
+  "sourceReference": {
+    "src": "../run/dachshund.webp",
+    "sha256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+    "scope": "shipped-yard-run",
+    "upstream": {
+      "commit": "54fd39cb42e454d52a9af2a8877a3bea4fb221e5",
+      "path": "prototypes/p0a5-04/art/run/dachshund.webp",
+      "gitBlob": "242754fe02bb05a8ea4a9ed413ab354f47f04d92"
+    }
+  },
+  "liveOwner": "lap",
+  "archiveOwner": "dachshund",
+  "bodyFile": "res://assets/sprites/dachshund_run.webp",
+  "bodySHA256": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2",
+  "archivePivot": null,
+  "archiveFrameMs": [
+    95,
+    95,
+    105,
+    105
+  ],
+  "clock": "native body only; no extra timer",
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "cell": 128,
+  "pivot": [
+    64,
+    113
+  ],
+  "origin": [
+    0,
+    0
+  ],
+  "frames": [
+    {
+      "direction": "down",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "down",
+      "index": 1,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "down",
+      "index": 2,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "down",
+      "index": 3,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "left",
+      "index": 0,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "left",
+      "index": 1,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "left",
+      "index": 2,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "left",
+      "index": 3,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "right",
+      "index": 0,
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "right",
+      "index": 1,
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "right",
+      "index": 2,
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "right",
+      "index": 3,
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "up",
+      "index": 0,
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "up",
+      "index": 1,
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "up",
+      "index": 2,
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    },
+    {
+      "direction": "up",
+      "index": 3,
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        113
+      ],
+      "ms": 95
+    }
+  ],
+  "paintOrder": [
+    "vest",
+    "paws",
+    "band",
+    "collar"
+  ],
+  "items": {
+    "red-collar": {
+      "slot": "collar",
+      "file": "red-collar.png",
+      "sha256": "1ccc41d06bf60ae8446ecf3bd67adcf7f0bc811fb6bdb509f39a8e8e770f7f83"
+    },
+    "reed-collar": {
+      "slot": "collar",
+      "file": "reed-collar.png",
+      "sha256": "70a72336e2fd2c456c2af757431b8c7dcdf744b99edb20db2af0db6bffc022a8"
+    },
+    "tin-collar": {
+      "slot": "collar",
+      "file": "tin-collar.png",
+      "sha256": "8671c921f34179130c625fbee249c073f206d27376c58d3df67c76c99f6751a0"
+    },
+    "cloth-band": {
+      "slot": "band",
+      "file": "cloth-band.png",
+      "sha256": "175009b66cc5271e2f1c0d8c8b3936d4de62abe535bc731fea59958493fc2fe8"
+    },
+    "blue-band": {
+      "slot": "band",
+      "file": "blue-band.png",
+      "sha256": "2d3b5d4ce329fe7ec2003d70257df10c3b48c532564e5792306f71f28c10c1d7"
+    },
+    "guard-band": {
+      "slot": "band",
+      "file": "guard-band.png",
+      "sha256": "998731ae9de2b0087e4e48d5ba94f2aee70b99f8e5203ddfc713f11f13b71955"
+    },
+    "soft-paws": {
+      "slot": "paws",
+      "file": "soft-paws.png",
+      "sha256": "c8bc7871b08f01618bfb0a01ceb639d8272451f9e6d09eefba1ac3de7c1e34d8"
+    },
+    "leather-paws": {
+      "slot": "paws",
+      "file": "leather-paws.png",
+      "sha256": "7c93cfdeec486ed1aad9135f5d62f29d93ec068993573cd57d04a3f6fde32eae"
+    },
+    "runner-paws": {
+      "slot": "paws",
+      "file": "runner-paws.png",
+      "sha256": "4048acc4d4b2e014ebfbebaf1eaac148c2a375a5b5f1d0a813e027391d01a191"
+    },
+    "field-vest": {
+      "slot": "vest",
+      "file": "field-vest.png",
+      "sha256": "f5983bd6104a14df2b8890c98c58206ce34017f2854c2c625bb8e8e001474701"
+    }
+  }
+}
