@@ -1,5 +1,5 @@
 {
-  "status": "SOURCE_DERIVED_RUNTIME_PREVIEW_PENDING",
+  "status": "NATIVE_MODE_BINDING_PREVIEW_PENDING",
   "generated_via": "Exactly one genuine native ImageGen call after immutable campaign patch009 freeze with authorized existing refs",
   "raw": {
     "path": "imagegen-master.png",
@@ -22,12 +22,17 @@
     "bytes": 364636,
     "sha256": "22d3dd73d513cd43f4403f9e776f167e575224118215770fcc00a388c9accd59",
     "git_blob": "7b056bbb00494d7142b8f007e677b4145a689688",
-    "operation": "Full original square1254² to 640² uniform RGB Lanczos lossless WebP method6",
-    "status": "PENDING_ACTUAL_NATIVE_BOARD_AND_IMPORT"
+    "operation": "Full original square1254² to 640² uniform RGB Lanczos lossless WebP method6; actual Godot 4.8 native import with mipmaps enabled",
+    "status": "NATIVE_IMPORT_VERIFIED_VISUAL_PENDING"
   },
   "scope": "Tower mode all30 only; Weekly and 78 campaign paths unchanged",
   "legacy_board": "ground-ngo-tre",
   "temporary_tower_label": "Retain until actual Design+QA+Advisor GO",
   "native_qualification": "PENDING",
-  "campaign_frozen": "11656ec1e2806606e72abbb9dacd61bdce8b60ce"
+  "campaign_frozen": "11656ec1e2806606e72abbb9dacd61bdce8b60ce",
+  "verification": {
+    "expected_native_qa": "all30 Tower,78 campaign,3 weekly x setup/fight x two sizes; exactly 33 same-input side engine trace rows and 5 focused suites",
+    "expected_framebuffer": "real14 routes,46 native originals 320VI/412EN; exact source, genuine hold/dusk/sweep, no forged outcomes",
+    "status": "PENDING_HOSTED_RUN"
+  }
 }

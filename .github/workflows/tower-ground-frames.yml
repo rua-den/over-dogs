@@ -1,0 +1,88 @@
+name: Tower ground native evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/tower-ground-imagegen']
+    paths:
+      - 'game/ui/board.gd'
+      - 'game/assets/bg/ground-thap-den.webp'
+      - 'game/tests/test_tower_ground_binding.gd'
+      - 'docs/qa/tower-ground/**'
+      - '.github/workflows/tower-ground-frames.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            game
+            docs/qa/tower-ground
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 11656ec1e2806606e72abbb9dacd61bdce8b60ce
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Pinned upstream Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --show-error --silent --location --retry 2 --output "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | grep -F '4.8.stable.official.6b1d9928d'
+      - name: Real bindings, five targeted native suites and exact frozen traces
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/tower-ground"
+          mkdir -p "$out"
+          printf '%s\n' "$GITHUB_SHA" > "$out/source-commit.txt"
+          printf '%s\n' 11656ec1e2806606e72abbb9dacd61bdce8b60ce > "$out/base-commit.txt"
+          export XDG_DATA_HOME="$RUNNER_TEMP/tower-ground-capture-ci-tests"
+          mkdir -p "$XDG_DATA_HOME"
+          "$RUNNER_TEMP/godot" --headless --path game --editor --import 2>&1 | tee "$out/import.log"
+          "$RUNNER_TEMP/godot" --headless --path baseline/game --editor --import 2>&1 | tee "$out/base-import.log"
+          for test in test_tower_ground_binding test_tower_ui_save test_challenges test_weekly_main_save test_weekly_ui; do
+            "$RUNNER_TEMP/godot" --headless --path game --script "res://tests/$test.gd" 2>&1 | tee "$out/$test.log"
+            grep -q '^PASS' "$out/$test.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|^FAIL' "$out/$test.log"; then exit 1; fi
+          done
+          for item in "baseline/game:base" "game:candidate"; do
+            path="${item%:*}"; label="${item#*:}"
+            "$RUNNER_TEMP/godot" --headless --path "$path" --script "$GITHUB_WORKSPACE/docs/qa/tower-ground/trace_side_modes.gd" -- "$out/$label-trace.json" 2>&1 | tee "$out/$label-trace.log"
+            grep -q '^PASS side-mode exact trace: 33 bouts' "$out/$label-trace.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|^FAIL' "$out/$label-trace.log"; then exit 1; fi
+          done
+          cmp "$out/base-trace.json" "$out/candidate-trace.json"
+          sha256sum "$out/"*-trace.json > "$out/trace-sha256.txt"
+      - name: Native 320 VI and 412 EN Tower captures
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/tower-ground"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/tower-ground-capture-XXXXXX")"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/tower-ground/capture_tower.gd" -- "$out" 2>&1 | tee "$out/capture.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL CAPTURE:' "$out/capture.log"; then exit 1; fi
+          grep -E 'TOWER_CAPTURE NATIVE_FRAMEBUFFER .*failures=0 routes=14 captures=46' "$out/capture.log"
+          test "$(find "$out" -maxdepth 1 -name '*.png' | wc -l)" -eq 46
+          (cd "$out" && sha256sum *.png > SHA256SUMS)
+      - name: Preserve actual evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-tower-ground-${{ github.sha }}
+          path: ${{ runner.temp }}/tower-ground
+          retention-days: 7
+          if-no-files-found: error

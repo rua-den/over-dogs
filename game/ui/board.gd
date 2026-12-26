@@ -219,7 +219,9 @@ func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = [])
 	sim = source
 	fighting = in_fight
 	_split_display_finished = false
-	background = background_for(int(source.stage.id) if source.stage.id is int or source.stage.id is float else 0)
+	# Only the explicitly namespaced Tower mode gains its own arena. Numeric
+	# campaign and weekly/other string IDs retain their original paths.
+	background = load("res://assets/bg/ground-thap-den.webp") if source.stage.get("mode") == "tower" else background_for(int(source.stage.id) if source.stage.id is int or source.stage.id is float else 0)
 	queue_redraw()
 	clear_effects()
 	_sweep_left.clear()
