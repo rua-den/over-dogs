@@ -1,0 +1,49 @@
+{
+  "surfaces": [
+    {
+      "lang": "vi",
+      "px": [
+        320,
+        568
+      ]
+    },
+    {
+      "lang": "en",
+      "px": [
+        412,
+        915
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": 76,
+      "map": "res://assets/bg/map-khong-gian-sau.webp",
+      "board": "res://assets/bg/ground-khong-gian-sau.webp",
+      "temporary": false,
+      "cues": [
+        "split_warn"
+      ]
+    },
+    {
+      "id": 77,
+      "map": "res://assets/bg/map-khong-gian-sau.webp",
+      "board": "res://assets/bg/ground-khong-gian-sau.webp",
+      "temporary": false,
+      "cues": [
+        "split_warn"
+      ]
+    },
+    {
+      "id": 78,
+      "map": "res://assets/bg/map-khong-gian-sau.webp",
+      "board": "res://assets/bg/ground-khong-gian-sau.webp",
+      "temporary": false,
+      "cues": [
+        "mirror_warn",
+        "split_warn",
+        "spawn"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "status": "PIXEL_QA_GO_FINAL_NATIVE_GATE_PENDING",
+  "generated_via": "Native ImageGen, one request after actual quota reset",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "mode": "RGB",
+    "bytes": 1610862,
+    "sha256": "0e15649165dd9e1d42801f4e06bc4a89296f353e1f9a7d47b485cf359eae1a88",
+    "git_blob": "b826a8a325805fda17ef458fe893c731a6d35a9d"
+  },
+  "derived": {
+    "path": "ground-khong-gian-sau.webp",
+    "runtime": "game/assets/bg/ground-khong-gian-sau.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "mode": "RGB",
+    "bytes": 307140,
+    "sha256": "7e1908f2c168c8dc4c3b2a2411eb41b33f8718c27f84e9c4afcb7081ddd430f7",
+    "git_blob": "4492962688582b8bcdff159146ae72b7813fef2a",
+    "operation": "uniform full-square resize 1254→640 with Pillow LANCZOS, RGB lossless WebP, method=6, no crop or edits"
+  },
+  "prompt": "imagegen-call-prompt.txt",
+  "references": [
+    "san-lo-gom.png",
+    "ground-ben-nuoc.png",
+    "ground-ngo-tre.png"
+  ],
+  "prior_bucket": "san-lo-gom.webp",
+  "runtime_preview": {
+    "chapter": 12,
+    "stages": [
+      76,
+      77,
+      78
+    ],
+    "art_temporary_retained": false,
+    "base": "44d7a4d59e2302a679be123d143065131f5343c2",
+    "final_version": "26.12.2026-patch007"
+  },
+  "baseline_frame_run": 51910350009,
+  "baseline_frame_sha": "791823e3ff28be445955c6be3e55efa4f3ee1141",
+  "native_qualification": "PENDING",
+  "preview_v1": {
+    "source_commit": "85dac43b4dd53be8faa39b2293cde705777b8be5",
+    "actual_frame_run": 51910842467,
+    "actual_frame_assertions": 767,
+    "actual_frame_count": 28,
+    "battle": "PASS",
+    "map": "HOLD: existing crop excluded all authored top skyline/planet/mushrooms, actual map showed only flat purple floor and existing runtime speckle."
+  },
+  "map_derivative": {
+    "path": "map-khong-gian-sau.webp",
+    "runtime": "game/assets/bg/map-khong-gian-sau.webp",
+    "crop_box": [
+      994,
+      0,
+      1254,
+      260
+    ],
+    "source_size": [
+      260,
+      260
+    ],
+    "output_size": [
+      640,
+      640
+    ],
+    "bytes": 242668,
+    "sha256": "76305c4d8ee60ba6cb04a313b075e5ea2e53761dc58979b02afa795d0385f57b",
+    "git_blob": "75b54a0f762c3eec3789f22f8a0401f99f9bce3f",
+    "operation": "crop actual authored raw right-side plant and pod, uniform Lanczos lossless RGB WebP, method=6. No new generation or stretching. Normal Map parallax/tint unchanged.",
+    "status": "NATIVE_VISUAL_GO"
+  },
+  "corrected_native_preview": {
+    "source_commit": "ff62d602e3c7b9b4867b272291eb5f087012eaf5",
+    "frame_run": 51911461373,
+    "actual_png_count": 28,
+    "frame_assertions": 767,
+    "design_review": "PASS all 28 actual images; 22 board decoded pixels unchanged; map corrected on both sizes",
+    "qa_review": "PASS all28 images, 6 actual formation/cue/escape routes identical to baseline, 1,405/1,405 broad native checks (only C12 source path changes; tint/geometry untouched)",
+    "gameplay_trace_previous": "39 scenarios / 6,351 ticks, exact parity; final candidate full trace rerun pending"
+  }
+}
