@@ -6,11 +6,20 @@ const SLOT_ORDER: Array[String] = ["vest", "paws", "band", "collar"]
 const ROWS := {"down": 0, "left": 1, "right": 2, "up": 3}
 const LEGACY_VANG_BODY_SHA := "7a289e147e1007d434aa2dc47d52a3daa3d700364d8de8ac89ef6b7c085f2384"
 const LEGACY_GOLDEN_BODY_SHA := "817b32fae2bf30ff210c697fc8a6bb49f73cc0727b9cf89aa21b6f3fb259c3d2"
+# Three archived atlases prove byte-identical against the shipped native body.
+const LEGACY_RECOVERED := {
+	"border-collie": {"sha": "fcf2b1a693dba3399c2fc3909f1b6902cf8a60d3c8625e8c820e4722cee550c2", "pivot": 115,
+		"bank": "collie", "manifest_sha": "0bc3ad8a9a9e8c7c28afa16d21a2e98384baaeabe08d6634f4f2084e0cbd634b"},
+	"dachshund": {"sha": "aa662fffd260510a08066ba47c64310fe4267dc16cf550f49c9192c7f75057c2", "pivot": 113,
+		"bank": "dachshund", "manifest_sha": "f9242ebf616cbbc7cf70ef39b5bc21d63816f2d0b3a928283f0523ad7c9c3308"},
+	"pug": {"sha": "9ef14984cd24ec290f7f62dcd412aa9df63ad476851cd13d23a524f060f6c480", "pivot": 113,
+		"bank": "pug", "manifest_sha": "2dfbb1c8a6db4b0aa945e8cf811323a62c905fd74214aabb6b5a255fe28df780"},
+}
 const LEGACY_RUN_ITEMS := ["red-collar","reed-collar","tin-collar","field-vest","cloth-band","blue-band",
 	"guard-band","soft-paws","leather-paws","runner-paws"]
 
 ## Retain only the small matching clip; do not reparse the entire roster on every Bag click.
-static var _golden_source: Dictionary = {}
+static var _webp_sources: Dictionary = {}
 
 var art: String = ""
 ## {slot: {item, tier}}; mỗi động tác chỉ dùng lớp đã được khớp riêng.
@@ -82,29 +91,35 @@ func setup(art_id: String, worn: Dictionary = {}) -> void:
 	queue_redraw()
 
 
-## Only body/layer registrations verified for these two original 4×4 atlases.
+## Only body/layer registrations verified for these original 4×4 atlases.
 ## Native clock and pivot come from SpriteDb, not from the archival HTML gallery.
 ## Source hashes are checked in the import tests; use shipped metadata (not raw
 ## texture FileAccess) for the same fail-closed contract in an exported PCK.
 static func matches_run_manifest(manifest: Dictionary, source: Dictionary, clip: Dictionary) -> bool:
 	var art_id: String = manifest.get("art", "")
 	var golden := art_id == "golden-retriever"
-	if (not golden and art_id != "vang-battle") or manifest.get("scope") != "legacy-4-directions-only" or manifest.get("action") != "run":
+	var recovered: Dictionary = LEGACY_RECOVERED.get(art_id, {})
+	var webp := golden or not recovered.is_empty()
+	if (not webp and art_id != "vang-battle") or manifest.get("scope") != "legacy-4-directions-only" or manifest.get("action") != "run":
 		return false
 	if clip.is_empty() or not manifest.get("items") is Dictionary:
 		return false
-	var hash_id := LEGACY_GOLDEN_BODY_SHA if golden else LEGACY_VANG_BODY_SHA
-	var expected_texture := "res://assets/sprites/golden-retriever_run.webp" if golden else "res://assets/sprites/vang-battle_run.png"
+	var hash_id: String = recovered.get("sha", LEGACY_GOLDEN_BODY_SHA if golden else LEGACY_VANG_BODY_SHA)
+	var expected_texture := "res://assets/sprites/%s_run.webp" % art_id if webp else "res://assets/sprites/vang-battle_run.png"
 	var texture: Texture2D = clip.get("texture")
 	if texture == null or texture.resource_path != expected_texture or manifest.get("bodyFile") != expected_texture:
 		return false
 	if source.get("asset", {}).get("sha256", "") != hash_id or manifest.get("bodySHA256", "") != hash_id:
 		return false
-	if golden:
-		if source.get("id") != "yard-run" or source.get("action") != "run" or source.get("asset", {}).get("file") != "../run/golden-retriever.webp":
+	if webp:
+		if source.get("id") != "yard-run" or source.get("action") != "run" or source.get("asset", {}).get("file") != "../run/%s.webp" % art_id:
 			return false
 	elif manifest.get("frameDefinitions") != "res://assets/sprites/vang-battle_run.json":
 		return false
+	if not recovered.is_empty():
+		var original_manifest := "prototypes/p0a5-04/art/gear-%s-run-v1/manifest.json" % recovered.bank
+		if manifest.get("sourceManifest") != original_manifest or manifest.get("sourceManifestSHA256") != recovered.manifest_sha:
+			return false
 	if manifest.get("directions", []) != ["down", "left", "right", "up"] or clip.get("rows") != manifest.directions or source.get("directions") != manifest.directions:
 		return false
 	if int(manifest.get("cell", 0)) != 128 or int(source.get("cellPx", 0)) != 128 or clip.get("cell") != 128:
@@ -112,7 +127,7 @@ static func matches_run_manifest(manifest: Dictionary, source: Dictionary, clip:
 	if int(source.get("framesPerDirection", 0)) != 4 or clip.get("ms", []).size() != 4 or texture.get_size() != Vector2(512, 512):
 		return false
 	var pivot: Array = manifest.get("pivot", [])
-	var expected_pivot := Vector2(64, 114) if golden else Vector2(64, 119)
+	var expected_pivot := Vector2(64, int(recovered.get("pivot", 114 if golden else 119)))
 	var origin: Array = manifest.get("origin", [])
 	if pivot.size() != 2 or origin.size() != 2:
 		return false
@@ -120,9 +135,9 @@ static func matches_run_manifest(manifest: Dictionary, source: Dictionary, clip:
 		return false
 	var registered: Array = manifest.get("frames", [])
 	var original: Array = source.get("frames", [])
-	if registered.size() != 16 or original.size() != 16 or (not golden and registered != original):
+	if registered.size() != 16 or original.size() != 16 or (not webp and registered != original):
 		return false
-	var durations := [95,95,95,95] if golden else [90,95,80,95]
+	var durations := [95,95,95,95] if webp else [90,95,80,95]
 	for row: int in 4:
 		for col: int in 4:
 			var f: int = row*4+col
@@ -135,9 +150,9 @@ static func matches_run_manifest(manifest: Dictionary, source: Dictionary, clip:
 				return false
 			if frame.get("direction") != manifest.directions[row] or int(frame.get("index", -1)) != col or Rect2(rect[0],rect[1],rect[2],rect[3]) != Rect2(col*128,row*128,128,128):
 				return false
-			# Golden's archival data has different timing and no per-frame pivot;
+			# Legacy WebP archival data has different timing and no per-frame pivot;
 			# it identifies the original image cell, not the native playback settings.
-			if golden and (original[f].get("rect") != rect or original[f].get("direction") != manifest.directions[row] or original[f].get("index") != col):
+			if webp and (original[f].get("rect") != rect or original[f].get("direction") != manifest.directions[row] or original[f].get("index") != col):
 				return false
 			if float(frame.get("ms", 0)) != float(durations[col]) or float(clip.ms[col]) != float(durations[col]) or Vector2(frame_pivot[0],frame_pivot[1]) != expected_pivot:
 				return false
@@ -149,22 +164,22 @@ static func _run_source(art_id: String) -> Dictionary:
 		var source := load("res://assets/sprites/vang-battle_run.json") as JSON
 		if source != null and source.data is Dictionary:
 			return source.data
-	elif art_id == "golden-retriever":
-		if not _golden_source.is_empty():
-			return _golden_source
+	elif art_id == "golden-retriever" or LEGACY_RECOVERED.has(art_id):
+		if _webp_sources.has(art_id):
+			return _webp_sources[art_id]
 		var roster := load("res://assets/sprites/roster-manifest.json") as JSON
 		if roster != null and roster.data is Dictionary:
 			for dog: Dictionary in roster.data.get("roster", []):
 				if dog.get("id") == art_id:
 					for clip: Dictionary in dog.get("clips", []):
 						if clip.get("id") == "yard-run":
-							_golden_source = clip
-							return _golden_source
+							_webp_sources[art_id] = clip
+							return clip
 	return {}
 
 
 func _load_run_layers() -> void:
-	if art not in ["vang-battle", "golden-retriever"]:
+	if art not in ["vang-battle", "golden-retriever"] and not LEGACY_RECOVERED.has(art):
 		return
 	var directory := "res://assets/gear/%s/run/" % art
 	if not ResourceLoader.exists(directory + "manifest.json"):
