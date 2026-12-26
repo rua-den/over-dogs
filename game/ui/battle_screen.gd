@@ -161,13 +161,13 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		clocks.add_child(line)
 
-	board = Board.new()
+	board = Board.new(true)
 	board.cell_tapped.connect(tap_cell)
 	board.cell_dropped.connect(_drop_cell)
 	board.skipped.connect(skip_intro)
 	add_child(board)
 	# Selection details are a sibling, never an overlay on enemy or ally cells.
-	board.mount_card(self)
+	add_child(board.card)
 
 	_text_label = UiTheme.label("", 14)
 	_text_label.custom_minimum_size = Vector2(0, 40)
