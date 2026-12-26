@@ -1,5 +1,5 @@
 {
-  "status": "DERIVED_AWAITING_NATIVE_BASE_AND_MAP_REVIEW",
+  "status": "BASE_MAP_AND_M67_VISUAL_GO_COASTAL_PENDING",
   "generated_via": "one genuine native ImageGen call exact chapter base prompt.txt after C8 preview independent dual-role GO",
   "raw": {
     "path": "imagegen-master.png",
@@ -22,7 +22,8 @@
     "bytes": 370058,
     "sha256": "107b7662a88d610614132fba90c8392f95e30c3a8004f970c7ef13d6829ea554",
     "git_blob": "5dffb52cce254f62462fb393eb401bcf85b7f773",
-    "operation": "full original square 1254² uniform Lanczos lossless WebP method6 RGB; mipmaps true"
+    "operation": "full original square 1254² uniform Lanczos lossless WebP method6 RGB; mipmaps true",
+    "status": "ACTUAL_NATIVE_M67_BOARD_VISUAL_GO"
   },
   "map": {
     "path": "map-lien-vung.webp",
@@ -41,7 +42,7 @@
     "sha256": "b2cb19f5e339d01d5abd93f8e34724e01fcc006708ec61bbdd916fcb07e23050",
     "git_blob": "6b7667d5d84c7ae25f7265458679fb508431abea",
     "operation": "Design-chosen central mountain valley 260² crop retains mist-blue ridge through first map parallax; original cairn remains on full Board, same-source exact uniform RGB Lanczos lossless WebP method6; mipmaps true",
-    "status": "PENDING_NATIVE_MAP_REVIEW"
+    "status": "ACTUAL_NATIVE_MAP_VISUAL_GO"
   },
   "baseline": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
   "baseline_actual_commit": "1a36521b5d8fc7ccedf0509a8888fa3dfd0a3960",
@@ -63,6 +64,21 @@
   },
   "prior_art": "ground-dau-lang",
   "art_temporary": true,
-  "native_qualification": "PENDING",
+  "native_qualification": {
+    "status": "SCOPED_BASE_PREVIEW_GO",
+    "preview": "434844b426d8818b5ee3ac5ab750ceb3522339dc",
+    "run": 51920681356,
+    "frames": 30,
+    "checks": 721,
+    "approved_map_frames": 6,
+    "approved_M67_board_frames": 8,
+    "retained_old_override_board_frames": 16,
+    "route_witnesses": 6,
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ]
+  },
   "required_coastal_override": "PENDING distinct shared plate independently qualified on M68 and M69"
 }

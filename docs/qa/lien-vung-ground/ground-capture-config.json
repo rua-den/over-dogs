@@ -29,7 +29,7 @@
     {
       "id": 68,
       "map": "res://assets/bg/map-lien-vung.webp",
-      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "board": "res://assets/bg/ground-lien-vung-ven-bien.webp",
       "temporary": true,
       "cues": [
         "gust_warn",
@@ -39,7 +39,7 @@
     {
       "id": 69,
       "map": "res://assets/bg/map-lien-vung.webp",
-      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "board": "res://assets/bg/ground-lien-vung-ven-bien.webp",
       "temporary": true,
       "cues": [
         "gust_warn",
