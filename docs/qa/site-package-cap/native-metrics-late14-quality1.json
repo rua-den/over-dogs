@@ -1,0 +1,2171 @@
+{
+  "thresholds": {
+    "base_psnr": 40.0,
+    "base_ssim": 0.985,
+    "mobile_mip_psnr": 40.0,
+    "mobile_mip_ssim": 0.985,
+    "base_p99_abs": 8.0
+  },
+  "base_pck": 28154208,
+  "target": 24000000,
+  "qualities": {
+    "1.0": [
+      {
+        "name": "ground-do-thi.webp",
+        "raw_sha256": "a805857b104d7bdde8183f1eb86b7ddb11b8aff24cc9150271e4bbc43a7d799f",
+        "base_ctex_path": ".godot/imported/ground-do-thi.webp-3b4422548ddf49565718bcacab3ec823.ctex",
+        "base_ctex_size": 499474,
+        "base_ctex_sha256": "4c7a109d56785fb9fc72b6328e3efd9df36671b143ab69a8f96bfef111035d1d",
+        "quality": "1.0",
+        "candidate_ctex_size": 195514,
+        "candidate_ctex_sha256": "b3f235ec768d0b3b771e7b66cfbfe0e501b5d7617c9388bf33ba805f52a35436",
+        "saving": 303960,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 43.7535,
+            "ssim": 0.978292,
+            "mae": 1.0598,
+            "p95": 3,
+            "p99": 5,
+            "max": 46,
+            "changed_fraction": 0.679151,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 42.581,
+            "ssim": 0.976767,
+            "mae": 1.1491,
+            "p95": 3,
+            "p99": 7,
+            "max": 45,
+            "changed_fraction": 0.689958,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 42.3174,
+            "ssim": 0.977547,
+            "mae": 1.2033,
+            "p95": 3,
+            "p99": 7,
+            "max": 39,
+            "changed_fraction": 0.699375,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 41.7465,
+            "ssim": 0.977935,
+            "mae": 1.3002,
+            "p95": 4,
+            "p99": 8,
+            "max": 31,
+            "changed_fraction": 0.719688,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 39.628,
+            "ssim": 0.976956,
+            "mae": 1.546,
+            "p95": 5,
+            "p99": 12,
+            "max": 29,
+            "changed_fraction": 0.743333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 40.7265,
+            "ssim": 0.981298,
+            "mae": 1.3958,
+            "p95": 5,
+            "p99": 11,
+            "max": 17,
+            "changed_fraction": 0.7275,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 39.9507,
+            "ssim": 0.984201,
+            "mae": 1.5367,
+            "p95": 6,
+            "p99": 10,
+            "max": 15,
+            "changed_fraction": 0.74,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 42.3789,
+            "ssim": 0.990759,
+            "mae": 1.3333,
+            "p95": 4,
+            "p99": 7,
+            "max": 7,
+            "changed_fraction": 0.746667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 43.6078,
+            "ssim": 0.989945,
+            "mae": 1.3333,
+            "p95": 4,
+            "p99": 4,
+            "max": 4,
+            "changed_fraction": 0.833333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 52.902,
+            "ssim": 0.999988,
+            "mae": 0.3333,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.333333,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "ground-dong-nuoc.webp",
+        "raw_sha256": "66246357d004b1af36d812b11227ef5a438c91c8cb4e22cefd56a733bc0459d0",
+        "base_ctex_path": ".godot/imported/ground-dong-nuoc.webp-6eb294888bd08f9b83641c58a1676b8c.ctex",
+        "base_ctex_size": 505984,
+        "base_ctex_sha256": "b3186ae1da2396b088762d6f29580cd351d9d8ca8cdbcf63062ddf925d8dc76f",
+        "quality": "1.0",
+        "candidate_ctex_size": 205174,
+        "candidate_ctex_sha256": "f30050996595592ee7f2bc2c6a4a18a594095922f7d604f54fd32d5ab51e0f61",
+        "saving": 300810,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 42.9614,
+            "ssim": 0.976959,
+            "mae": 1.0971,
+            "p95": 3,
+            "p99": 7,
+            "max": 45,
+            "changed_fraction": 0.678606,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 41.5262,
+            "ssim": 0.973327,
+            "mae": 1.2064,
+            "p95": 3,
+            "p99": 9,
+            "max": 44,
+            "changed_fraction": 0.690234,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 41.7062,
+            "ssim": 0.97498,
+            "mae": 1.2284,
+            "p95": 3,
+            "p99": 9,
+            "max": 36,
+            "changed_fraction": 0.695013,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 40.986,
+            "ssim": 0.974392,
+            "mae": 1.3486,
+            "p95": 4,
+            "p99": 9,
+            "max": 39,
+            "changed_fraction": 0.708854,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 39.8904,
+            "ssim": 0.96733,
+            "mae": 1.5829,
+            "p95": 5,
+            "p99": 11,
+            "max": 22,
+            "changed_fraction": 0.741042,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 38.3853,
+            "ssim": 0.955385,
+            "mae": 1.8792,
+            "p95": 6,
+            "p99": 14,
+            "max": 22,
+            "changed_fraction": 0.771667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 30.5382,
+            "ssim": 0.865636,
+            "mae": 4.0133,
+            "p95": 21,
+            "p99": 29,
+            "max": 32,
+            "changed_fraction": 0.8,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 31.3462,
+            "ssim": 0.873729,
+            "mae": 4.8933,
+            "p95": 15,
+            "p99": 19,
+            "max": 19,
+            "changed_fraction": 0.933333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 31.2436,
+            "ssim": 0.794906,
+            "mae": 6.3333,
+            "p95": 12,
+            "p99": 12,
+            "max": 12,
+            "changed_fraction": 1.0,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 49.8917,
+            "ssim": 0.999989,
+            "mae": 0.6667,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.666667,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "ground-lien-vung-ven-bien.webp",
+        "raw_sha256": "9d4abd84c13de0defbc0fb188a2d6d6b03a33b8d6498e10ac59b4cac0f8671cd",
+        "base_ctex_path": ".godot/imported/ground-lien-vung-ven-bien.webp-80b7818860a41b911b098c7a3164f88e.ctex",
+        "base_ctex_size": 584936,
+        "base_ctex_sha256": "a5fe002a6926a5388e07ddc690a19aae5f1a50af2f7e4d67155526639a32ea31",
+        "quality": "1.0",
+        "candidate_ctex_size": 288584,
+        "candidate_ctex_sha256": "bf82825af431b5eec7317754e4bdc862a429297211275122596930ee7c358241",
+        "saving": 296352,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 41.6633,
+            "ssim": 0.977166,
+            "mae": 1.2287,
+            "p95": 3,
+            "p99": 8,
+            "max": 49,
+            "changed_fraction": 0.700007,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 40.3158,
+            "ssim": 0.975402,
+            "mae": 1.3498,
+            "p95": 4,
+            "p99": 10,
+            "max": 57,
+            "changed_fraction": 0.707959,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 39.7603,
+            "ssim": 0.977282,
+            "mae": 1.4503,
+            "p95": 4,
+            "p99": 12,
+            "max": 35,
+            "changed_fraction": 0.713672,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 40.7202,
+            "ssim": 0.981624,
+            "mae": 1.4084,
+            "p95": 4,
+            "p99": 10,
+            "max": 29,
+            "changed_fraction": 0.719531,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 38.3194,
+            "ssim": 0.978949,
+            "mae": 1.7242,
+            "p95": 7,
+            "p99": 14,
+            "max": 23,
+            "changed_fraction": 0.735417,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 39.463,
+            "ssim": 0.98002,
+            "mae": 1.6417,
+            "p95": 6,
+            "p99": 11,
+            "max": 19,
+            "changed_fraction": 0.7375,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 34.7796,
+            "ssim": 0.94095,
+            "mae": 2.6667,
+            "p95": 13,
+            "p99": 16,
+            "max": 18,
+            "changed_fraction": 0.79,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 37.1594,
+            "ssim": 0.962064,
+            "mae": 2.2667,
+            "p95": 8,
+            "p99": 16,
+            "max": 16,
+            "changed_fraction": 0.813333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 38.3918,
+            "ssim": 0.943087,
+            "mae": 2.4167,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "changed_fraction": 0.75,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 49.8917,
+            "ssim": 0.999984,
+            "mae": 0.6667,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.666667,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "ground-lien-vung.webp",
+        "raw_sha256": "107b7662a88d610614132fba90c8392f95e30c3a8004f970c7ef13d6829ea554",
+        "base_ctex_path": ".godot/imported/ground-lien-vung.webp-8f766d2de1049e25bc388bdc5caae9a5.ctex",
+        "base_ctex_size": 510262,
+        "base_ctex_sha256": "b8b36a013b4c1b93fc968437cf4ae0b533384d0b91055df2346e4d9e590e0bfc",
+        "quality": "1.0",
+        "candidate_ctex_size": 201940,
+        "candidate_ctex_sha256": "9f8279aa92da3c9e1375882c1cd3aed84c3c637a079b0c526bae06189ffd3dc8",
+        "saving": 308322,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 44.0531,
+            "ssim": 0.981548,
+            "mae": 1.0208,
+            "p95": 3,
+            "p99": 5,
+            "max": 45,
+            "changed_fraction": 0.6696,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 42.2558,
+            "ssim": 0.979692,
+            "mae": 1.1233,
+            "p95": 3,
+            "p99": 7,
+            "max": 53,
+            "changed_fraction": 0.679766,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 41.941,
+            "ssim": 0.980576,
+            "mae": 1.1677,
+            "p95": 3,
+            "p99": 8,
+            "max": 40,
+            "changed_fraction": 0.686966,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 41.5449,
+            "ssim": 0.980686,
+            "mae": 1.2415,
+            "p95": 3,
+            "p99": 9,
+            "max": 35,
+            "changed_fraction": 0.691771,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 41.2968,
+            "ssim": 0.979477,
+            "mae": 1.3252,
+            "p95": 4,
+            "p99": 9,
+            "max": 26,
+            "changed_fraction": 0.719583,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 39.7946,
+            "ssim": 0.977056,
+            "mae": 1.5192,
+            "p95": 5,
+            "p99": 12,
+            "max": 20,
+            "changed_fraction": 0.7225,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 35.7873,
+            "ssim": 0.941521,
+            "mae": 2.28,
+            "p95": 12,
+            "p99": 16,
+            "max": 18,
+            "changed_fraction": 0.716667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 36.2707,
+            "ssim": 0.930381,
+            "mae": 2.5467,
+            "p95": 10,
+            "p99": 12,
+            "max": 12,
+            "changed_fraction": 0.813333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 36.6955,
+            "ssim": 0.844721,
+            "mae": 2.9167,
+            "p95": 10,
+            "p99": 10,
+            "max": 10,
+            "changed_fraction": 1.0,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 52.902,
+            "ssim": 0.999992,
+            "mae": 0.3333,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.333333,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "ground-mang-tiep-suc.webp",
+        "raw_sha256": "962516c279272be6632577a0687081210aef0597bf828729002ce840564ea3b6",
+        "base_ctex_path": ".godot/imported/ground-mang-tiep-suc.webp-62b00d41ebf6c57422fb2a8a042c9c39.ctex",
+        "base_ctex_size": 503612,
+        "base_ctex_sha256": "38dae0503d0380c3a7392433baeaf1c4bd86e3925b797faa04be1ac72925b2f6",
+        "quality": "1.0",
+        "candidate_ctex_size": 209784,
+        "candidate_ctex_sha256": "1b0fafbaba1891ed5e393dc08860aa286c7c81a54b6250eb46adaa943f443d53",
+        "saving": 293828,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 43.2723,
+            "ssim": 0.977591,
+            "mae": 1.1186,
+            "p95": 3,
+            "p99": 6,
+            "max": 57,
+            "changed_fraction": 0.689092,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 42.0024,
+            "ssim": 0.975242,
+            "mae": 1.2137,
+            "p95": 3,
+            "p99": 7,
+            "max": 41,
+            "changed_fraction": 0.698978,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 41.5263,
+            "ssim": 0.975067,
+            "mae": 1.2648,
+            "p95": 3,
+            "p99": 8,
+            "max": 36,
+            "changed_fraction": 0.70638,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 40.4126,
+            "ssim": 0.973649,
+            "mae": 1.3924,
+            "p95": 4,
+            "p99": 10,
+            "max": 40,
+            "changed_fraction": 0.725833,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 39.2779,
+            "ssim": 0.971492,
+            "mae": 1.5704,
+            "p95": 5,
+            "p99": 11,
+            "max": 48,
+            "changed_fraction": 0.742292,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 40.1801,
+            "ssim": 0.977081,
+            "mae": 1.4983,
+            "p95": 4,
+            "p99": 10,
+            "max": 31,
+            "changed_fraction": 0.728333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 36.0446,
+            "ssim": 0.961365,
+            "mae": 2.3467,
+            "p95": 11,
+            "p99": 15,
+            "max": 21,
+            "changed_fraction": 0.763333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 40.6283,
+            "ssim": 0.984979,
+            "mae": 1.68,
+            "p95": 5,
+            "p99": 6,
+            "max": 6,
+            "changed_fraction": 0.746667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 40.9292,
+            "ssim": 0.972707,
+            "mae": 1.75,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "changed_fraction": 0.916667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 52.902,
+            "ssim": 0.999991,
+            "mae": 0.3333,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.333333,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "ground-phong-tuyen-quy-dao.webp",
+        "raw_sha256": "88027a3bbf88a5747bf637f49fc90e8be2ba5741c61e0dda2fee253f31c9bb51",
+        "base_ctex_path": ".godot/imported/ground-phong-tuyen-quy-dao.webp-eb569663d501af0f6bf6849a510032d7.ctex",
+        "base_ctex_size": 443626,
+        "base_ctex_sha256": "b209869babe959e7d9ccff387bef8dae3595b37abc72f44b8fb2a38827cc4733",
+        "quality": "1.0",
+        "candidate_ctex_size": 144318,
+        "candidate_ctex_sha256": "249fe9c049eecdf30af01936ffb76b1eaebcd610648dc03b022b85bd2f85a437",
+        "saving": 299308,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 43.3434,
+            "ssim": 0.978133,
+            "mae": 1.02,
+            "p95": 3,
+            "p99": 6,
+            "max": 48,
+            "changed_fraction": 0.656418,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 41.4729,
+            "ssim": 0.974155,
+            "mae": 1.144,
+            "p95": 3,
+            "p99": 9,
+            "max": 45,
+            "changed_fraction": 0.666882,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 39.5305,
+            "ssim": 0.971046,
+            "mae": 1.2951,
+            "p95": 3,
+            "p99": 11,
+            "max": 58,
+            "changed_fraction": 0.685352,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 39.6926,
+            "ssim": 0.970173,
+            "mae": 1.4045,
+            "p95": 4,
+            "p99": 12,
+            "max": 38,
+            "changed_fraction": 0.701094,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 39.6197,
+            "ssim": 0.96848,
+            "mae": 1.4521,
+            "p95": 4,
+            "p99": 12,
+            "max": 32,
+            "changed_fraction": 0.707708,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 38.158,
+            "ssim": 0.970231,
+            "mae": 1.6392,
+            "p95": 7,
+            "p99": 16,
+            "max": 22,
+            "changed_fraction": 0.686667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 37.3173,
+            "ssim": 0.945971,
+            "mae": 1.8867,
+            "p95": 9,
+            "p99": 15,
+            "max": 17,
+            "changed_fraction": 0.726667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 37.649,
+            "ssim": 0.936822,
+            "mae": 1.9467,
+            "p95": 7,
+            "p99": 19,
+            "max": 19,
+            "changed_fraction": 0.786667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 39.1913,
+            "ssim": 0.905441,
+            "mae": 2.0,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "changed_fraction": 0.666667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 52.902,
+            "ssim": 0.999989,
+            "mae": 0.3333,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.333333,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "ground-quy-dao-vanh-dai.webp",
+        "raw_sha256": "3607e2ca8fcd485ba95683f7c1411e4d756d51437032ffadc1fd5bf72ba93ad3",
+        "base_ctex_path": ".godot/imported/ground-quy-dao-vanh-dai.webp-fe1259897f120fc949561c56537c0690.ctex",
+        "base_ctex_size": 413430,
+        "base_ctex_sha256": "06bc03d7f6cb67ee016733f2c3094ad127ae62e038230fa22936e7c33bd2c4f8",
+        "quality": "1.0",
+        "candidate_ctex_size": 111020,
+        "candidate_ctex_sha256": "2800a8fb403381105d759c6eecaf41fbdc8c9e1f078061da9fa9771ee924b78f",
+        "saving": 302410,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 47.2831,
+            "ssim": 0.987507,
+            "mae": 0.7841,
+            "p95": 2,
+            "p99": 3,
+            "max": 20,
+            "changed_fraction": 0.609737,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 46.9764,
+            "ssim": 0.987482,
+            "mae": 0.8001,
+            "p95": 2,
+            "p99": 3,
+            "max": 16,
+            "changed_fraction": 0.611097,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 46.4644,
+            "ssim": 0.986607,
+            "mae": 0.8425,
+            "p95": 2,
+            "p99": 4,
+            "max": 15,
+            "changed_fraction": 0.624388,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 45.951,
+            "ssim": 0.985886,
+            "mae": 0.8888,
+            "p95": 2,
+            "p99": 4,
+            "max": 12,
+            "changed_fraction": 0.636302,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 45.4645,
+            "ssim": 0.984903,
+            "mae": 0.929,
+            "p95": 3,
+            "p99": 4,
+            "max": 10,
+            "changed_fraction": 0.634375,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 44.7231,
+            "ssim": 0.985935,
+            "mae": 1.005,
+            "p95": 3,
+            "p99": 5,
+            "max": 8,
+            "changed_fraction": 0.6425,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 45.7336,
+            "ssim": 0.99042,
+            "mae": 0.8633,
+            "p95": 3,
+            "p99": 5,
+            "max": 8,
+            "changed_fraction": 0.6,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 44.451,
+            "ssim": 0.987787,
+            "mae": 1.0533,
+            "p95": 3,
+            "p99": 5,
+            "max": 5,
+            "changed_fraction": 0.653333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 44.2986,
+            "ssim": 0.99372,
+            "mae": 1.25,
+            "p95": 3,
+            "p99": 3,
+            "max": 3,
+            "changed_fraction": 0.75,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 52.902,
+            "ssim": 0.999988,
+            "mae": 0.3333,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.333333,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": true
+      },
+      {
+        "name": "ground-tiep-suc-dai-tin-hieu.webp",
+        "raw_sha256": "914001911e2db72785eb20f677620001d4e2976ea4be0bbd6475331e43951a71",
+        "base_ctex_path": ".godot/imported/ground-tiep-suc-dai-tin-hieu.webp-84974cdf7b63ec2019613d22b76f2aa4.ctex",
+        "base_ctex_size": 497408,
+        "base_ctex_sha256": "fc1ae5f790d5a58a6196875b0fa812a0402b93033324c9c604608c05c4012608",
+        "quality": "1.0",
+        "candidate_ctex_size": 199286,
+        "candidate_ctex_sha256": "c67fe6849374bf7cc4912ce834c47533adae31d697599cb124f2797b4154acad",
+        "saving": 298122,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 44.3769,
+            "ssim": 0.979163,
+            "mae": 1.034,
+            "p95": 3,
+            "p99": 5,
+            "max": 35,
+            "changed_fraction": 0.67584,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 43.8612,
+            "ssim": 0.978873,
+            "mae": 1.0719,
+            "p95": 3,
+            "p99": 6,
+            "max": 28,
+            "changed_fraction": 0.677835,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 42.8087,
+            "ssim": 0.978388,
+            "mae": 1.1605,
+            "p95": 3,
+            "p99": 7,
+            "max": 24,
+            "changed_fraction": 0.68763,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 42.063,
+            "ssim": 0.976585,
+            "mae": 1.257,
+            "p95": 4,
+            "p99": 8,
+            "max": 19,
+            "changed_fraction": 0.70099,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 40.9964,
+            "ssim": 0.977933,
+            "mae": 1.4185,
+            "p95": 5,
+            "p99": 9,
+            "max": 14,
+            "changed_fraction": 0.712292,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 41.7409,
+            "ssim": 0.979733,
+            "mae": 1.3717,
+            "p95": 4,
+            "p99": 8,
+            "max": 14,
+            "changed_fraction": 0.7225,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 43.4819,
+            "ssim": 0.982977,
+            "mae": 1.25,
+            "p95": 3,
+            "p99": 6,
+            "max": 8,
+            "changed_fraction": 0.76,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 44.6283,
+            "ssim": 0.989732,
+            "mae": 1.0933,
+            "p95": 3,
+            "p99": 4,
+            "max": 4,
+            "changed_fraction": 0.693333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 37.9884,
+            "ssim": 0.945923,
+            "mae": 2.5,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "changed_fraction": 0.833333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 49.8917,
+            "ssim": 0.999982,
+            "mae": 0.6667,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.666667,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "ground-tiep-suc-tram-bang.webp",
+        "raw_sha256": "c3c8d639e6b0af74de2d63c50eeb24d20646d427bc8335dfeca24362308edafb",
+        "base_ctex_path": ".godot/imported/ground-tiep-suc-tram-bang.webp-282f6c5f90040f3ca8ec8b856b9a0567.ctex",
+        "base_ctex_size": 454328,
+        "base_ctex_sha256": "8355880f3a3f9ef9f436a9334d4607faf799266525659442241459284bb1fab4",
+        "quality": "1.0",
+        "candidate_ctex_size": 157426,
+        "candidate_ctex_sha256": "a2fba53191784ae2fd4fe660b3d9cbd245cba2769bc667e5a3bbd6cdd9554e58",
+        "saving": 296902,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 46.1211,
+            "ssim": 0.985925,
+            "mae": 0.8945,
+            "p95": 2,
+            "p99": 3,
+            "max": 20,
+            "changed_fraction": 0.646756,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 44.9504,
+            "ssim": 0.985393,
+            "mae": 0.9658,
+            "p95": 3,
+            "p99": 4,
+            "max": 24,
+            "changed_fraction": 0.656849,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 44.2863,
+            "ssim": 0.984727,
+            "mae": 1.0354,
+            "p95": 3,
+            "p99": 5,
+            "max": 32,
+            "changed_fraction": 0.672135,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 43.5797,
+            "ssim": 0.984731,
+            "mae": 1.0919,
+            "p95": 3,
+            "p99": 6,
+            "max": 24,
+            "changed_fraction": 0.680104,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 42.7929,
+            "ssim": 0.983159,
+            "mae": 1.1765,
+            "p95": 3,
+            "p99": 7,
+            "max": 22,
+            "changed_fraction": 0.695,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 41.8683,
+            "ssim": 0.978708,
+            "mae": 1.3192,
+            "p95": 4,
+            "p99": 9,
+            "max": 11,
+            "changed_fraction": 0.724167,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 38.5499,
+            "ssim": 0.956135,
+            "mae": 1.6733,
+            "p95": 8,
+            "p99": 13,
+            "max": 13,
+            "changed_fraction": 0.67,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 38.4366,
+            "ssim": 0.932636,
+            "mae": 1.96,
+            "p95": 7,
+            "p99": 8,
+            "max": 8,
+            "changed_fraction": 0.653333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 40.7272,
+            "ssim": 0.935916,
+            "mae": 1.8333,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "changed_fraction": 0.833333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 49.8917,
+            "ssim": 0.999989,
+            "mae": 0.6667,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.666667,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "map-do-thi.webp",
+        "raw_sha256": "f867b55605f2846798a8e3ff1d08a8631875aec7b3ec66dfaa1f880913304b1e",
+        "base_ctex_path": ".godot/imported/map-do-thi.webp-aac5bc3488ac9ef430b46d4f4bc3e797.ctex",
+        "base_ctex_size": 424578,
+        "base_ctex_sha256": "95dbf564f600c5930b62b61f409b1eb8789cd97723499a5a6e06e324f2a9953b",
+        "quality": "1.0",
+        "candidate_ctex_size": 168288,
+        "candidate_ctex_sha256": "0c2430d5f547d9b4c5cb70a702dbbb93e2caa1c2996e7b73aad802f974dc802e",
+        "saving": 256290,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 46.8744,
+            "ssim": 0.98851,
+            "mae": 0.844,
+            "p95": 2,
+            "p99": 3,
+            "max": 6,
+            "changed_fraction": 0.636054,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 45.1576,
+            "ssim": 0.987399,
+            "mae": 1.029,
+            "p95": 3,
+            "p99": 4,
+            "max": 11,
+            "changed_fraction": 0.686781,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 42.2356,
+            "ssim": 0.984442,
+            "mae": 1.3501,
+            "p95": 4,
+            "p99": 7,
+            "max": 20,
+            "changed_fraction": 0.73168,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 40.5278,
+            "ssim": 0.98226,
+            "mae": 1.6344,
+            "p95": 5,
+            "p99": 8,
+            "max": 30,
+            "changed_fraction": 0.764948,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 38.8048,
+            "ssim": 0.982448,
+            "mae": 1.9533,
+            "p95": 6,
+            "p99": 11,
+            "max": 21,
+            "changed_fraction": 0.780625,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 36.6507,
+            "ssim": 0.981303,
+            "mae": 2.4358,
+            "p95": 9,
+            "p99": 13,
+            "max": 19,
+            "changed_fraction": 0.810833,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 37.3802,
+            "ssim": 0.981981,
+            "mae": 2.54,
+            "p95": 7,
+            "p99": 9,
+            "max": 16,
+            "changed_fraction": 0.853333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 33.3654,
+            "ssim": 0.96381,
+            "mae": 3.9333,
+            "p95": 11,
+            "p99": 17,
+            "max": 17,
+            "changed_fraction": 0.88,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 33.2406,
+            "ssim": 0.806076,
+            "mae": 3.8333,
+            "p95": 11,
+            "p99": 11,
+            "max": 11,
+            "changed_fraction": 0.75,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 52.902,
+            "ssim": 0.999983,
+            "mae": 0.3333,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.333333,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "map-dong-nuoc.webp",
+        "raw_sha256": "fac3889d38215d3fa35e2fcbb55420d54def1e7e0b2d2c62650e905185644ba5",
+        "base_ctex_path": ".godot/imported/map-dong-nuoc.webp-13e07050f46e9a377e1d13d9646f24f7.ctex",
+        "base_ctex_size": 404266,
+        "base_ctex_sha256": "787b91e70cf0687519ac883d56a9522896c7b6eb663359c85da988bf3053adae",
+        "quality": "1.0",
+        "candidate_ctex_size": 163520,
+        "candidate_ctex_sha256": "049567c438f9aaf48e03103f1d4368699dc1f937a4436df4b4e105d0e17bbc6f",
+        "saving": 240746,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 47.0486,
+            "ssim": 0.987314,
+            "mae": 0.8221,
+            "p95": 2,
+            "p99": 3,
+            "max": 7,
+            "changed_fraction": 0.626426,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 44.9707,
+            "ssim": 0.983266,
+            "mae": 1.0201,
+            "p95": 3,
+            "p99": 4,
+            "max": 16,
+            "changed_fraction": 0.676774,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 40.5596,
+            "ssim": 0.969959,
+            "mae": 1.4281,
+            "p95": 5,
+            "p99": 10,
+            "max": 35,
+            "changed_fraction": 0.712552,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 37.7387,
+            "ssim": 0.953337,
+            "mae": 1.9169,
+            "p95": 7,
+            "p99": 14,
+            "max": 35,
+            "changed_fraction": 0.75776,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 36.4982,
+            "ssim": 0.948766,
+            "mae": 2.2525,
+            "p95": 8,
+            "p99": 15,
+            "max": 36,
+            "changed_fraction": 0.775208,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 34.1748,
+            "ssim": 0.935376,
+            "mae": 2.8375,
+            "p95": 11,
+            "p99": 22,
+            "max": 38,
+            "changed_fraction": 0.815,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 33.4819,
+            "ssim": 0.933255,
+            "mae": 3.38,
+            "p95": 12,
+            "p99": 23,
+            "max": 29,
+            "changed_fraction": 0.886667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 33.7958,
+            "ssim": 0.938546,
+            "mae": 3.5333,
+            "p95": 10,
+            "p99": 20,
+            "max": 20,
+            "changed_fraction": 0.893333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 22.5307,
+            "ssim": 0.435713,
+            "mae": 16.25,
+            "p95": 38,
+            "p99": 38,
+            "max": 38,
+            "changed_fraction": 1.0,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 49.8917,
+            "ssim": 0.999963,
+            "mae": 0.6667,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.666667,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "map-lien-vung.webp",
+        "raw_sha256": "b2cb19f5e339d01d5abd93f8e34724e01fcc006708ec61bbdd916fcb07e23050",
+        "base_ctex_path": ".godot/imported/map-lien-vung.webp-d2abd3e847cb81c3c60a998cd2f37b1c.ctex",
+        "base_ctex_size": 340792,
+        "base_ctex_sha256": "13f744a413fdea2d4f2d7f61720febb3c66656c552558eb1b04807b08b329e34",
+        "quality": "1.0",
+        "candidate_ctex_size": 98396,
+        "candidate_ctex_sha256": "29f24cd4ed018593fbae26be7daf65f1329594a07365f589bed57466e56c41ee",
+        "saving": 242396,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 47.6188,
+            "ssim": 0.988183,
+            "mae": 0.7609,
+            "p95": 2,
+            "p99": 3,
+            "max": 6,
+            "changed_fraction": 0.601533,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 46.4685,
+            "ssim": 0.985805,
+            "mae": 0.8787,
+            "p95": 2,
+            "p99": 3,
+            "max": 13,
+            "changed_fraction": 0.645186,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 44.0723,
+            "ssim": 0.983834,
+            "mae": 1.0375,
+            "p95": 3,
+            "p99": 5,
+            "max": 38,
+            "changed_fraction": 0.67332,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 41.6712,
+            "ssim": 0.982889,
+            "mae": 1.2249,
+            "p95": 3,
+            "p99": 9,
+            "max": 39,
+            "changed_fraction": 0.695625,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 40.346,
+            "ssim": 0.984729,
+            "mae": 1.39,
+            "p95": 4,
+            "p99": 10,
+            "max": 41,
+            "changed_fraction": 0.720417,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 38.6005,
+            "ssim": 0.981993,
+            "mae": 1.785,
+            "p95": 6,
+            "p99": 15,
+            "max": 22,
+            "changed_fraction": 0.768333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 37.4787,
+            "ssim": 0.978901,
+            "mae": 2.2,
+            "p95": 8,
+            "p99": 13,
+            "max": 17,
+            "changed_fraction": 0.826667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 36.7194,
+            "ssim": 0.973725,
+            "mae": 2.56,
+            "p95": 9,
+            "p99": 11,
+            "max": 11,
+            "changed_fraction": 0.773333,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 27.3632,
+            "ssim": 0.72215,
+            "mae": 9.6667,
+            "p95": 17,
+            "p99": 17,
+            "max": 17,
+            "changed_fraction": 1.0,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 52.902,
+            "ssim": 0.999994,
+            "mae": 0.3333,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.333333,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "map-mang-tiep-suc.webp",
+        "raw_sha256": "4bf159954a4153927f52a72ba43dcea7916ee19deb4d4d69d486f645f4d61059",
+        "base_ctex_path": ".godot/imported/map-mang-tiep-suc.webp-f4daf3f842fd3017e8eaf97d1b8e4116.ctex",
+        "base_ctex_size": 424298,
+        "base_ctex_sha256": "7840fd104764dac107e52bd80efdcd52b84cb69eba89dccdf49c89ac096bfc26",
+        "quality": "1.0",
+        "candidate_ctex_size": 170572,
+        "candidate_ctex_sha256": "781ba89ce2c25922018d60fb81ebba821dbf5895dbb9f15c3a097d626b512dbe",
+        "saving": 253726,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 46.8864,
+            "ssim": 0.987894,
+            "mae": 0.8423,
+            "p95": 2,
+            "p99": 3,
+            "max": 6,
+            "changed_fraction": 0.635257,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 45.0296,
+            "ssim": 0.98559,
+            "mae": 1.0401,
+            "p95": 3,
+            "p99": 4,
+            "max": 12,
+            "changed_fraction": 0.688141,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 41.1158,
+            "ssim": 0.980056,
+            "mae": 1.4591,
+            "p95": 5,
+            "p99": 8,
+            "max": 21,
+            "changed_fraction": 0.730938,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 39.2076,
+            "ssim": 0.976481,
+            "mae": 1.806,
+            "p95": 6,
+            "p99": 10,
+            "max": 26,
+            "changed_fraction": 0.765208,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 37.2977,
+            "ssim": 0.972461,
+            "mae": 2.2233,
+            "p95": 8,
+            "p99": 13,
+            "max": 31,
+            "changed_fraction": 0.792708,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 34.4653,
+            "ssim": 0.967232,
+            "mae": 2.9033,
+            "p95": 12,
+            "p99": 19,
+            "max": 24,
+            "changed_fraction": 0.8,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 34.4604,
+            "ssim": 0.976251,
+            "mae": 3.0167,
+            "p95": 11,
+            "p99": 19,
+            "max": 24,
+            "changed_fraction": 0.82,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 38.7058,
+            "ssim": 0.993191,
+            "mae": 2.12,
+            "p95": 7,
+            "p99": 11,
+            "max": 11,
+            "changed_fraction": 0.84,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 28.7774,
+            "ssim": 0.731932,
+            "mae": 7.0,
+            "p95": 18,
+            "p99": 18,
+            "max": 18,
+            "changed_fraction": 0.916667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 52.902,
+            "ssim": 0.999991,
+            "mae": 0.3333,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.333333,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      },
+      {
+        "name": "map-phong-tuyen-quy-dao.webp",
+        "raw_sha256": "61cae49bcaa0c48663dad3592377842d7442c8e034c46e5012db5dc25893bb73",
+        "base_ctex_path": ".godot/imported/map-phong-tuyen-quy-dao.webp-6aac613ffdbd40517ed2bb79bfe61cd3.ctex",
+        "base_ctex_size": 243278,
+        "base_ctex_sha256": "770a7824f79ba3de71a3d4a49b2407787899a8c37f91767c6eee5677262b0426",
+        "quality": "1.0",
+        "candidate_ctex_size": 73504,
+        "candidate_ctex_sha256": "775e77f5d95fc26f00c1f9940164c55556de247ec375a776377fa8b4958fe176",
+        "saving": 169774,
+        "mips": [
+          {
+            "dims": [
+              640,
+              640
+            ],
+            "psnr": 48.2335,
+            "ssim": 0.990038,
+            "mae": 0.6933,
+            "p95": 2,
+            "p99": 3,
+            "max": 6,
+            "changed_fraction": 0.567841,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              320,
+              320
+            ],
+            "psnr": 47.1079,
+            "ssim": 0.987732,
+            "mae": 0.8142,
+            "p95": 2,
+            "p99": 3,
+            "max": 6,
+            "changed_fraction": 0.623115,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              160,
+              160
+            ],
+            "psnr": 43.6239,
+            "ssim": 0.981952,
+            "mae": 1.1235,
+            "p95": 3,
+            "p99": 6,
+            "max": 12,
+            "changed_fraction": 0.684102,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              80,
+              80
+            ],
+            "psnr": 41.3911,
+            "ssim": 0.977892,
+            "mae": 1.4432,
+            "p95": 5,
+            "p99": 8,
+            "max": 13,
+            "changed_fraction": 0.722031,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              40,
+              40
+            ],
+            "psnr": 39.0755,
+            "ssim": 0.975212,
+            "mae": 1.8883,
+            "p95": 6,
+            "p99": 10,
+            "max": 15,
+            "changed_fraction": 0.767292,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              20,
+              20
+            ],
+            "psnr": 37.4598,
+            "ssim": 0.983034,
+            "mae": 2.1808,
+            "p95": 8,
+            "p99": 12,
+            "max": 16,
+            "changed_fraction": 0.771667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              10,
+              10
+            ],
+            "psnr": 30.4652,
+            "ssim": 0.969306,
+            "mae": 4.9733,
+            "p95": 18,
+            "p99": 23,
+            "max": 23,
+            "changed_fraction": 0.896667,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              5,
+              5
+            ],
+            "psnr": 35.8331,
+            "ssim": 0.992115,
+            "mae": 3.24,
+            "p95": 8,
+            "p99": 9,
+            "max": 9,
+            "changed_fraction": 0.88,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              2,
+              2
+            ],
+            "psnr": 42.3905,
+            "ssim": 0.998602,
+            "mae": 1.4167,
+            "p95": 4,
+            "p99": 4,
+            "max": 4,
+            "changed_fraction": 0.75,
+            "alpha_exact": true
+          },
+          {
+            "dims": [
+              1,
+              1
+            ],
+            "psnr": 52.902,
+            "ssim": 0.999974,
+            "mae": 0.3333,
+            "p95": 1,
+            "p99": 1,
+            "max": 1,
+            "changed_fraction": 0.333333,
+            "alpha_exact": true
+          }
+        ],
+        "quality_screen": false
+      }
+    ]
+  }
+}

@@ -165,7 +165,45 @@ def shell_receipt(html, bootstrap_only):
     return once(html, '</style>', '.od-version{display:block;color:#e7e9cc;font:12px system-ui,sans-serif;text-align:center}\n</style>' + RECEIPT_MARK)
 
 
-def package(dist, *, bootstrap_only=False):
+# The Site publisher accepts a maximum of 25 MiB per file. Keep extra
+# headroom on the monolithic game PCK so the next small update still fits.
+# Other hosts may accept larger exports; only the Site release opts in.
+SITE_FILE_CAP = 25 * 1024 * 1024
+SITE_PCK_TARGET = 24_000_000
+
+
+def site_release_sizes(dist, *, writes=None, removed=()):
+    """Validate actual packaged bytes, or a preflight of precisely planned writes.
+
+    Do not change the PCK, split it, or rewrite its loader. The optional writes
+    describe known byte counts from the existing packaging operation; they never
+    override the PCK size. A final check measures the files on disk again.
+    """
+    writes = {} if writes is None else writes
+    if 'index.pck' in writes or 'index.pck' in removed:
+        raise ValueError('Site guard must measure the actual Godot index.pck')
+    sizes = {}
+    for p in dist.rglob('*'):
+        if p.is_symlink():
+            raise ValueError(f'Site release refuses symlink in upload: {p.relative_to(dist)}')
+        if p.is_file():
+            name = p.relative_to(dist).as_posix()
+            if name not in removed:
+                sizes[name] = p.stat().st_size
+    sizes.update(writes)
+    pck_size = sizes.get('index.pck', 0)
+    if pck_size <= 0:
+        raise ValueError('Site release requires a nonempty actual Godot index.pck')
+    oversize = sorted((name, size) for name, size in sizes.items() if size > SITE_FILE_CAP)
+    if oversize:
+        details = ', '.join(f'{name}={size:,} bytes' for name, size in oversize)
+        raise ValueError(f'Site upload file cap {SITE_FILE_CAP:,} bytes exceeded: {details}')
+    if pck_size > SITE_PCK_TARGET:
+        raise ValueError(f'Site PCK release target {SITE_PCK_TARGET:,} bytes exceeded: index.pck={pck_size:,} bytes')
+    return sizes
+
+
+def package(dist, *, bootstrap_only=False, site_release=False):
     page, loader, wasm, packed = (dist / n for n in ('index.html','index.js','index.wasm','engine.bin'))
     old = page.read_text(encoding='utf-8')
     art = SPLASH_ART.read_bytes()
@@ -183,6 +221,18 @@ def package(dist, *, bootstrap_only=False):
     else:
         patched_js = once(js, LOADER_ANCHOR, PACKED_LOADER)
         compressed = gzip.compress(wasm.read_bytes(), compresslevel=6, mtime=0)
+    if site_release:
+        # Measure exactly what will be uploaded, not the intentionally removed
+        # raw WASM or a source asset estimate. Reject before any file changes.
+        writes = {'index.html': len(html.encode('utf-8')), 'index.png': len(art),
+                  'milo-run.png': len(atlas)}
+        removed = ()
+        if not bootstrap_only:
+            writes.update({'engine.bin': len(compressed),
+                           'index.js': len(patched_js.encode('utf-8'))})
+            removed = ('index.wasm',)
+        site_release_sizes(dist, writes=writes, removed=removed)
+    if not bootstrap_only:
         packed.write_bytes(compressed)
         loader.write_text(patched_js, encoding='utf-8')
     if not splash.is_file() or splash.read_bytes() != art:
@@ -194,10 +244,15 @@ def package(dist, *, bootstrap_only=False):
         page.write_text(html, encoding='utf-8')
     if not bootstrap_only:
         wasm.unlink()
+    if site_release:
+        verified = site_release_sizes(dist)
+        print(f'PASS Site release sizes: index.pck={verified["index.pck"]:,} bytes '
+              f'(target {SITE_PCK_TARGET:,}); {len(verified)} files each <= {SITE_FILE_CAP:,} bytes')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dist', type=Path)
     parser.add_argument('--bootstrap-only', action='store_true', help='update startup HTML, approved splash and Milo run atlas only')
+    parser.add_argument('--site-release', action='store_true', help='verify actual Site upload cap and 24 MB PCK headroom before/after packaging')
     args = parser.parse_args()
-    package(args.dist, bootstrap_only=args.bootstrap_only)
+    package(args.dist, bootstrap_only=args.bootstrap_only, site_release=args.site_release)

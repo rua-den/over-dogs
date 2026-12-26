@@ -78,6 +78,82 @@ class BootstrapTest(unittest.TestCase):
         self.assertIn('role="status"', html)
         self.assertNotIn('Thiết bị chưa bật', html)
 
+    def test_site_release_valid_pck_at_target_and_ancillary_at_cap(self):
+        pck = self.dist / 'index.pck'
+        with pck.open('r+b') as f:
+            f.truncate(web.SITE_PCK_TARGET)
+        ancillary = self.dist / 'asset.bin'
+        with ancillary.open('wb') as f:
+            f.truncate(web.SITE_FILE_CAP)
+        before_hash = hashlib.sha256(pck.read_bytes()).hexdigest()
+        web.package(self.dist, site_release=True)
+        sizes = web.site_release_sizes(self.dist)
+        self.assertEqual(sizes['index.pck'], web.SITE_PCK_TARGET)
+        self.assertEqual(sizes['asset.bin'], web.SITE_FILE_CAP)
+        self.assertEqual(hashlib.sha256(pck.read_bytes()).hexdigest(), before_hash)
+        self.assertEqual(gzip.decompress(self.packed.read_bytes()), SENTINEL)
+        self.assertNotIn('index.wasm', sizes)
+        web.package(self.dist, bootstrap_only=True, site_release=True)
+        self.assertEqual(web.site_release_sizes(self.dist), sizes)
+
+    def _assert_site_rejected_without_rewrite(self, pattern):
+        before = {p.name:(p.stat().st_size,p.stat().st_mtime_ns) for p in self.dist.iterdir()}
+        page = self.page.read_bytes()
+        loader = self.loader.read_bytes()
+        with self.assertRaisesRegex(ValueError, pattern):
+            web.package(self.dist, site_release=True)
+        self.assertEqual(before, {p.name:(p.stat().st_size,p.stat().st_mtime_ns) for p in self.dist.iterdir()})
+        self.assertEqual(self.page.read_bytes(), page)
+        self.assertEqual(self.loader.read_bytes(), loader)
+        self.assertTrue(self.raw.is_file())
+        self.assertFalse(self.packed.exists())
+
+    def test_site_cap_rejects_real_oversize_pck_before_rewrite(self):
+        with (self.dist / 'index.pck').open('r+b') as f:
+            f.truncate(28_154_208)
+        self._assert_site_rejected_without_rewrite('Site upload file cap.*index.pck=28,154,208')
+
+    def test_site_target_rejects_under_cap_without_headroom(self):
+        with (self.dist / 'index.pck').open('r+b') as f:
+            f.truncate(web.SITE_PCK_TARGET + 1)
+        self._assert_site_rejected_without_rewrite('Site PCK release target.*index.pck=24,000,001')
+
+    def test_site_cap_checks_non_pck_uploads(self):
+        with (self.dist / 'oversize.bin').open('wb') as f:
+            f.truncate(web.SITE_FILE_CAP + 1)
+        self._assert_site_rejected_without_rewrite('Site upload file cap.*oversize.bin=26,214,401')
+
+    def test_site_guard_fails_for_missing_or_empty_pck(self):
+        (self.dist / 'index.pck').write_bytes(b'')
+        self._assert_site_rejected_without_rewrite('nonempty actual Godot index.pck')
+        (self.dist / 'index.pck').unlink()
+        self._assert_site_rejected_without_rewrite('nonempty actual Godot index.pck')
+
+    def test_site_guard_measures_post_gzip_engine_not_removed_wasm(self):
+        with self.raw.open('r+b') as f:
+            f.truncate(web.SITE_FILE_CAP + 1)
+        web.package(self.dist, site_release=True)
+        self.assertLess(self.packed.stat().st_size, web.SITE_FILE_CAP)
+        self.assertEqual(len(gzip.decompress(self.packed.read_bytes())), web.SITE_FILE_CAP + 1)
+        self.assertFalse(self.raw.exists())
+
+    def test_site_existing_bootstrap_is_also_guarded(self):
+        web.package(self.dist)
+        with (self.dist / 'index.pck').open('r+b') as f:
+            f.truncate(web.SITE_PCK_TARGET+1)
+        before = self.page.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'Site PCK release target'):
+            web.package(self.dist, bootstrap_only=True, site_release=True)
+        self.assertEqual(self.page.read_bytes(),before)
+        self.assertEqual(gzip.decompress(self.packed.read_bytes()),SENTINEL)
+
+    def test_generic_packaging_retains_other_host_support(self):
+        with (self.dist / 'index.pck').open('r+b') as f:
+            f.truncate(web.SITE_FILE_CAP+1)
+        web.package(self.dist)
+        self.assertEqual((self.dist / 'index.pck').stat().st_size,web.SITE_FILE_CAP+1)
+        self.assertEqual(gzip.decompress(self.packed.read_bytes()),SENTINEL)
+
     def test_existing_shell_only_idempotent(self):
         web.package(self.dist)
         legacy = SHELL.replace('</style>', web.SPLASH+'</style>').replace(web.GODOT_NOTICE, web.LEGACY_NOTICE)

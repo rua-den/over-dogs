@@ -2,7 +2,7 @@ name: Dong nuoc English 320 CTA framebuffer
 on:
   workflow_dispatch:
   push:
-    branches: ['work/dong-nuoc-ground-imagegen']
+    branches: ['work/dong-nuoc-ground-imagegen', 'work/site-pck-size-guard']
     paths:
       - 'docs/qa/dong-nuoc-ground/cta-*'
       - 'docs/qa/dong-nuoc-ground/capture_en320_cta.gd'
