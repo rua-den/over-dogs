@@ -1,0 +1,48 @@
+{
+  "surfaces": [
+    {
+      "lang": "vi",
+      "px": [
+        320,
+        568
+      ]
+    },
+    {
+      "lang": "en",
+      "px": [
+        412,
+        915
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": 61,
+      "map": "res://assets/bg/ground-ben-nuoc.webp",
+      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "temporary": true,
+      "cues": [
+        "current"
+      ]
+    },
+    {
+      "id": 62,
+      "map": "res://assets/bg/ground-ben-nuoc.webp",
+      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "temporary": true,
+      "cues": [
+        "current"
+      ]
+    },
+    {
+      "id": 63,
+      "map": "res://assets/bg/ground-ben-nuoc.webp",
+      "board": "res://assets/bg/ground-ben-nuoc.webp",
+      "temporary": true,
+      "cues": [
+        "net_warn",
+        "net_surge"
+      ]
+    }
+  ]
+}
