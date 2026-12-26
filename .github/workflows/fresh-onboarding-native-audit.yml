@@ -79,7 +79,7 @@ jobs:
           export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-frame-short-XXXXXX")"
           xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/fresh-onboarding/probe_stress_onboarding.gd" -- "$out/stress-native" 2>&1 | tee "$out/stress-native.log"
           grep -E 'FRESH_ONBOARDING NATIVE_FRAMEBUFFER .*failures=0 cases=12 passed=12' "$out/stress-native.log"
-          test "$(find "$out/stress-native" -name '*.png' | wc -l)" -eq 72
+          test "$(find "$out/stress-native" -name '*.png' | wc -l)" -eq 96
           export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-frame-campaign-XXXXXX")"
           xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/fresh-onboarding/probe_campaign_first5.gd" -- "$out/campaign-native" 2>&1 | tee "$out/campaign-native.log"
           grep -E 'FRESH_ONBOARDING NATIVE_FRAMEBUFFER .*failures=0 cases=1 passed=1' "$out/campaign-native.log"

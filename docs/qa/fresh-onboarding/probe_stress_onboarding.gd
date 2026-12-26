@@ -70,6 +70,34 @@ func tap(b:Control,label:String)->bool:
 	if not ck(valid,label+" whole reachable native control "+str(rect)+" in "+str(root.get_visible_rect())):
 		await snap("fail-"+label);return false
 	return await pointer(rect.get_center())
+# Observational ready-CTA capture. Do not use tap() or
+# ensure_control_visible() here: the product itself must reveal the next
+# action after transition/retry/resize. The exact captured control is then
+# activated by the real pointer below.
+func ready_intro_cta(expected_step:int,expected_px:Vector2i,label:String)->bool:
+	if not ck(app.screen_name=="intro" and app.screen.step==expected_step,"ready capture exact Intro step "+label):return false
+	var b:Button=app.screen.primary_button
+	if not ck(is_instance_valid(b),"ready capture actual primary "+label):return false
+	var until:=Time.get_ticks_msec()+1000
+	while b.disabled and Time.get_ticks_msec()<until:await process_frame
+	await settle()
+	var rect:=b.get_global_rect()
+	var clip:=root.get_visible_rect().intersection(app.screen.get_global_rect())
+	var p:=b.get_parent()
+	var scroller_found:=false
+	while is_instance_valid(p):
+		if p is ScrollContainer:
+			clip=clip.intersection(p.get_global_rect())
+			scroller_found=true
+		p=p.get_parent()
+	var physical:Vector2=(root.get_final_transform()*rect).size.abs()
+	if not ck(root.size==expected_px and scroller_found and b.is_visible_in_tree() and not b.disabled and rect.has_area() and clip.grow(.75).encloses(rect) and physical.x>=44.0 and physical.y>=44.0,"actual enabled fully visible auto-revealed >=44px CTA "+label+" "+str(physical)+" rect "+str(rect)+" clip "+str(clip)):
+		await snap("fail-"+label);return false
+	state_step(label,{"physical_viewport":[root.size.x,root.size.y],"control_rect":wire(rect),"clip_rect":wire(clip),"physical_target":[physical.x,physical.y],"enabled":true,"forced_scroll":false})
+	await snap(label)
+	# Capture occurs after a real frame-post-draw. Require the control still
+	# in the same position and enabled before actual pointer input.
+	return ck(is_instance_valid(b) and not b.disabled and b.get_global_rect().is_equal_approx(rect),"ready CTA unchanged after observed frame "+label)
 func key(k:Key,u:int=0,ctrl:bool=false):
 	var e:=InputEventKey.new();e.keycode=k;e.physical_keycode=k;e.unicode=u;e.ctrl_pressed=ctrl;e.pressed=true
 	root.push_input(e,true);e=e.duplicate();e.pressed=false;root.push_input(e,true);await settle(2)
@@ -116,7 +144,8 @@ func route(starter:String,lang:String,px:Vector2i)->bool:
 		app.store.stop_after=""
 		if not await tap(app.save_button,"save-retry"):return false
 		if not ck(app.unsaved=="" and app.screen_name=="intro" and app.screen.step==1,"actual retry saves and preserves named hungry stage"):return false
-	if not await tap(app.screen.primary_button,"feed-small"):return false
+	if not await ready_intro_cta(1,Vector2i(px.x,380),"03b-feed-ready"):return false
+	if not await pointer(app.screen.primary_button.get_global_rect().get_center()):return false
 	if not ck(app.screen_name=="intro" and app.screen.step==2 and app.player.state.seen.has("fed"),"actual feed once and step3"):return false
 	state_step("feed");await snap("04-lesson")
 	root.size=Vector2i(480,320);await settle()
@@ -124,7 +153,8 @@ func route(starter:String,lang:String,px:Vector2i)->bool:
 	# Prove the same actual profile on disk; no named/fed fixture or overridden screen.
 	var persisted:=SaveStore.new(dir).load_state()
 	if not ck(persisted.player.name=="QA" and persisted.player.starter==starter and persisted.player.seen.has("fed"),"actual named/fed save persisted"):return false
-	if not await tap(app.screen.primary_button,"lesson-map"):return false
+	if not await ready_intro_cta(2,Vector2i(480,320),"04b-lesson-ready"):return false
+	if not await pointer(app.screen.primary_button.get_global_rect().get_center()):return false
 	if not ck(app.screen_name=="map" and app.screen.lesson and app.screen.selected==1 and app.screen.fight_button.disabled,"actual tutorial Map must choose stage"):return false
 	root.size=px;await settle()
 	state_step("map");await snap("05-map")
