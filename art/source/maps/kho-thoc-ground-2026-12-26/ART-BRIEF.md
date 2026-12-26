@@ -10,3 +10,6 @@
 
 ## Native call receipt
 Exactly one call after Deep Space dual-role pixel acceptance, prompt.txt trimmed trailing newline, no appended edits; refs in listed order, transparent_background=false. Result native PNG data URI without output_hint: [imagegen-master.png](imagegen-master.png), 1254×1254, 1,794,167 bytes; SHA256 `676dd6e96409d612c8fc6fc407e6225bd94b1c31ca8e007fd15052737c2def0f`, Git blob `50c48cebd30e7a7947667446da015d3cf3d6ee14`, raw archive `586e8bfd84a4626e532522d1c0aab83151992efa`. Await independent native board/map, actual stage overlays, exact source-derived hashes and final flag gate. No third call until qualified/declined decision.
+
+## Actual preview visual disposition
+Design and independent QA inspected all 26 original native Godot 4.8 X11 frames at 320×568 VI and 412×915 EN, exact preview `d37391e7f9cdd2226a3668e73cd2e56f669cc42c`, [run 51912968479](https://github.com/rua-den/over-dogs/actions/runs/51912968479), 673/673 capture assertions and 8 same-input route witnesses. Board and Map GO; source and derivation unchanged. Chapter 4 flag false in sealed C4–6 patch008 candidate, final exact full Linux suite, framebuffer after flag reflow, trace parity, package and merge still required. No physical-device claims.

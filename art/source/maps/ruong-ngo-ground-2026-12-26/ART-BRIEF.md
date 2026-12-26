@@ -9,3 +9,6 @@ C5 current map/board ground-dau-lang temp, M41–50 no separate stage override; 
 
 ## Native call receipt
 Exactly one request after C4 independent Board+Map preview acceptance. Actual prompt.txt trimmed trailing newline, no appended edits; listed ordered RGB refs, transparent_background=false. Native PNG data URI without output_hint: [imagegen-master.png](imagegen-master.png) 1254×1254, 1,823,390 bytes, SHA256 `51259ae95fd6b095a5c831e3f72308f6213ca35dcff25678808d6a2f7dd60140`, Git blob `7940a0eccda1337e93ce7f1ba64aafef8f2b5ba0`, raw archive `9f7989918a3c0ecd01675f40a79d131b8ebdd794`. No fourth call until independent actual map/board decision. Runtime untouched yet.
+
+## Actual preview visual disposition
+Design and independent QA inspected all 26 original native Godot 4.8 X11 frames at 320×568 VI and 412×915 EN, exact preview `02a98d86b2f72d562187c6764bc0238eeb123273`, [run 51914580312](https://github.com/rua-den/over-dogs/actions/runs/51914580312), 753/753 capture assertions and 8 same-input route witnesses. Board and Map GO; source and derivation unchanged. Chapter 5 flag false in sealed C4–6 patch008 candidate, final exact full Linux suite, framebuffer after flag reflow, trace parity, package and merge still required. No physical-device claims.

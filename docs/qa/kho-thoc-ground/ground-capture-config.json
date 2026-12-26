@@ -20,28 +20,28 @@
       "id": 31,
       "map": "res://assets/bg/map-kho-thoc.webp",
       "board": "res://assets/bg/ground-kho-thoc.webp",
-      "temporary": true,
+      "temporary": false,
       "cues": []
     },
     {
       "id": 33,
       "map": "res://assets/bg/map-kho-thoc.webp",
       "board": "res://assets/bg/ground-kho-thoc.webp",
-      "temporary": true,
+      "temporary": false,
       "cues": []
     },
     {
       "id": 38,
       "map": "res://assets/bg/map-kho-thoc.webp",
       "board": "res://assets/bg/ground-kho-thoc.webp",
-      "temporary": true,
+      "temporary": false,
       "cues": []
     },
     {
       "id": 40,
       "map": "res://assets/bg/map-kho-thoc.webp",
       "board": "res://assets/bg/ground-kho-thoc.webp",
-      "temporary": true,
+      "temporary": false,
       "cues": [
         "summon"
       ]

@@ -2,7 +2,7 @@ name: Ruong ngo native ground framebuffer
 on:
   workflow_dispatch:
   push:
-    branches: ['work/ruong-ngo-ground-imagegen']
+    branches: ['work/kho-thoc-ground-imagegen']
 permissions:
   contents: read
 jobs:

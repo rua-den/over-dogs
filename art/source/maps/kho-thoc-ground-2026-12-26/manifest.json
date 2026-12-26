@@ -1,5 +1,5 @@
 {
-  "status": "DERIVED_AWAITING_NATIVE_REVIEW",
+  "status": "PIXEL_QA_GO_FINAL_NATIVE_GATE_PENDING",
   "generated_via": "one genuine native ImageGen call exact prompt.txt after Deep Space dual-role approval",
   "raw": {
     "path": "imagegen-master.png",
@@ -41,7 +41,7 @@
     "sha256": "addca9f3f590dea8ad47d478b600c6bcf6c7eb6d5b783b68d69c0914f9b13b1c",
     "git_blob": "cfa8266b20d37a793039da632538d2b87cb57c52",
     "operation": "Design chose upper-right 500² source crop includes rice shear and woven grain sack, then uniform Lanczos lossless WebP method6 RGB; mipmaps true; no global Map layout/tint change",
-    "status": "PENDING_ACTUAL_NATIVE_MAP_REVIEW"
+    "status": "ACTUAL_NATIVE_MAP_VISUAL_GO"
   },
   "baseline": "44d7a4d59e2302a679be123d143065131f5343c2",
   "baseline_actual_frame_run": 51912528304,
@@ -59,6 +59,27 @@
     40
   ],
   "prior_art": "san-phoi",
-  "art_temporary": true,
-  "native_qualification": "PENDING"
+  "art_temporary": false,
+  "native_qualification": {
+    "status": "VISUAL_GO_PRIOR_TO_FINAL_SEAL",
+    "preview": "d37391e7f9cdd2226a3668e73cd2e56f669cc42c",
+    "run": 51912968479,
+    "frame_count": 26,
+    "checks": 673,
+    "roles": [
+      "Board",
+      "Map"
+    ],
+    "reviewers": [
+      "Design",
+      "independent QA"
+    ],
+    "routing_witnesses": 8,
+    "final_batch": "26.12.2026-patch008",
+    "final_native_suite": "PENDING",
+    "final_frames": "PENDING",
+    "windows": "NOT_RUN",
+    "controller": "NOT_RUN",
+    "physical_android": "NOT_RUN"
+  }
 }
