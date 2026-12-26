@@ -1,0 +1,52 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+GUARD adopt (320, 300) vi vang mouse elapsed_ms=37 step=1
+GUARD feed (320, 300) vi vang mouse elapsed_ms=62 step=2
+GUARD adopt (320, 300) vi bap touch elapsed_ms=56 step=1
+GUARD feed (320, 300) vi bap touch elapsed_ms=51 step=2
+GUARD adopt (320, 300) vi milo touch elapsed_ms=144 step=1
+GUARD feed (320, 300) vi milo touch elapsed_ms=87 step=2
+GUARD adopt (320, 300) en vang mouse elapsed_ms=29 step=1
+GUARD feed (320, 300) en vang mouse elapsed_ms=27 step=2
+GUARD adopt (320, 300) en bap touch elapsed_ms=49 step=1
+GUARD feed (320, 300) en bap touch elapsed_ms=70 step=2
+GUARD adopt (320, 300) en milo touch elapsed_ms=55 step=1
+GUARD feed (320, 300) en milo touch elapsed_ms=98 step=2
+GUARD adopt (320, 380) vi vang mouse elapsed_ms=63 step=1
+GUARD feed (320, 380) vi vang mouse elapsed_ms=98 step=2
+GUARD adopt (320, 380) vi bap touch elapsed_ms=44 step=1
+GUARD feed (320, 380) vi bap touch elapsed_ms=53 step=2
+GUARD adopt (320, 380) vi milo touch elapsed_ms=54 step=1
+GUARD feed (320, 380) vi milo touch elapsed_ms=50 step=2
+GUARD adopt (320, 380) en vang mouse elapsed_ms=31 step=1
+GUARD feed (320, 380) en vang mouse elapsed_ms=28 step=2
+GUARD adopt (320, 380) en bap touch elapsed_ms=54 step=1
+GUARD feed (320, 380) en bap touch elapsed_ms=59 step=2
+GUARD adopt (320, 380) en milo touch elapsed_ms=49 step=1
+GUARD feed (320, 380) en milo touch elapsed_ms=55 step=2
+GUARD adopt (480, 320) vi vang mouse elapsed_ms=42 step=1
+GUARD feed (480, 320) vi vang mouse elapsed_ms=30 step=2
+GUARD adopt (480, 320) vi bap touch elapsed_ms=65 step=1
+GUARD feed (480, 320) vi bap touch elapsed_ms=52 step=2
+GUARD adopt (480, 320) vi milo touch elapsed_ms=48 step=1
+GUARD feed (480, 320) vi milo touch elapsed_ms=47 step=2
+GUARD adopt (480, 320) en vang mouse elapsed_ms=29 step=1
+GUARD feed (480, 320) en vang mouse elapsed_ms=27 step=2
+GUARD adopt (480, 320) en bap touch elapsed_ms=50 step=1
+GUARD feed (480, 320) en bap touch elapsed_ms=65 step=2
+GUARD adopt (480, 320) en milo touch elapsed_ms=54 step=1
+GUARD feed (480, 320) en milo touch elapsed_ms=97 step=2
+GUARD adopt (320, 568) vi vang mouse elapsed_ms=248 step=1
+GUARD feed (320, 568) vi vang mouse elapsed_ms=108 step=2
+GUARD adopt (320, 568) vi bap touch elapsed_ms=57 step=1
+GUARD feed (320, 568) vi bap touch elapsed_ms=70 step=2
+GUARD adopt (320, 568) vi milo touch elapsed_ms=62 step=1
+GUARD feed (320, 568) vi milo touch elapsed_ms=221 step=2
+GUARD adopt (320, 568) en vang mouse elapsed_ms=27 step=1
+GUARD feed (320, 568) en vang mouse elapsed_ms=29 step=2
+GUARD adopt (320, 568) en bap touch elapsed_ms=55 step=1
+GUARD feed (320, 568) en bap touch elapsed_ms=47 step=2
+GUARD adopt (320, 568) en milo touch elapsed_ms=47 step=1
+GUARD feed (320, 568) en milo touch elapsed_ms=49 step=2
+INTRO_GUARD min_target_px=44.0 1182/1182
+PASS intro input guard

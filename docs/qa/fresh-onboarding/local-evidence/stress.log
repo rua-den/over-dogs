@@ -1,0 +1,95 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STEP vi-320x568-vang-mouse-tap-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-320x568-vang-mouse-tap-normal name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@25:<LineEdit#101804148496>
+STEP vi-320x568-vang-mouse-tap-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"vang","step":"adopt"}
+STEP vi-320x568-vang-mouse-tap-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"vang","step":"feed"}
+STEP vi-320x568-vang-mouse-tap-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"map"}
+STEP vi-320x568-vang-mouse-tap-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"cold-map"}
+STEP vi-320x568-bap-touch-enter-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-320x568-bap-touch-enter-normal name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@208:<LineEdit#129167787963>
+STEP vi-320x568-bap-touch-enter-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"bap","step":"adopt"}
+STEP vi-320x568-bap-touch-enter-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"bap","step":"feed"}
+STEP vi-320x568-bap-touch-enter-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"map"}
+STEP vi-320x568-bap-touch-enter-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"cold-map"}
+STEP vi-320x568-milo-touch-tap-save-retry fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-320x568-milo-touch-tap-save-retry name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@391:<LineEdit#157470951265>
+WARNING: Không ghi được bản lưu: Skip
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:937)
+         [1] _named (res://ui/screens/intro.gd:149)
+STEP vi-320x568-milo-touch-tap-save-retry adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"milo","step":"adopt"}
+STEP vi-320x568-milo-touch-tap-save-retry feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"milo","step":"feed"}
+STEP vi-320x568-milo-touch-tap-save-retry map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"map"}
+STEP vi-320x568-milo-touch-tap-save-retry cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"cold-map"}
+STEP en-320x568-vang-mouse-tap-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-320x568-vang-mouse-tap-normal name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@587:<LineEdit#190001973091>
+STEP en-320x568-vang-mouse-tap-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"vang","step":"adopt"}
+STEP en-320x568-vang-mouse-tap-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"vang","step":"feed"}
+STEP en-320x568-vang-mouse-tap-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"map"}
+STEP en-320x568-vang-mouse-tap-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"cold-map"}
+STEP en-320x568-bap-touch-enter-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-320x568-bap-touch-enter-normal name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@770:<LineEdit#215956326089>
+STEP en-320x568-bap-touch-enter-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"bap","step":"adopt"}
+STEP en-320x568-bap-touch-enter-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"bap","step":"feed"}
+STEP en-320x568-bap-touch-enter-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"map"}
+STEP en-320x568-bap-touch-enter-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"cold-map"}
+STEP en-320x568-milo-touch-tap-save-retry fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-320x568-milo-touch-tap-save-retry name-focused visible=[P: (0.0, 0.0), S: (682.0, 640.0)] control=[P: (179.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@953:<LineEdit#243118638869>
+WARNING: Không ghi được bản lưu: Skip
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:937)
+         [1] _named (res://ui/screens/intro.gd:149)
+STEP en-320x568-milo-touch-tap-save-retry adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"milo","step":"adopt"}
+STEP en-320x568-milo-touch-tap-save-retry feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"milo","step":"feed"}
+STEP en-320x568-milo-touch-tap-save-retry map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"map"}
+STEP en-320x568-milo-touch-tap-save-retry cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"cold-map"}
+STEP vi-412x915-vang-mouse-tap-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-412x915-vang-mouse-tap-normal name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@1149:<LineEdit#272596207585>
+STEP vi-412x915-vang-mouse-tap-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"vang","step":"adopt"}
+STEP vi-412x915-vang-mouse-tap-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"vang","step":"feed"}
+STEP vi-412x915-vang-mouse-tap-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"map"}
+STEP vi-412x915-vang-mouse-tap-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"cold-map"}
+STEP vi-412x915-bap-touch-enter-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-412x915-bap-touch-enter-normal name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@1332:<LineEdit#298500229069>
+STEP vi-412x915-bap-touch-enter-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"bap","step":"adopt"}
+STEP vi-412x915-bap-touch-enter-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"bap","step":"feed"}
+STEP vi-412x915-bap-touch-enter-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"map"}
+STEP vi-412x915-bap-touch-enter-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"cold-map"}
+STEP vi-412x915-milo-touch-tap-save-retry fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE vi-412x915-milo-touch-tap-save-retry name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@1515:<LineEdit#326350407639>
+WARNING: Không ghi được bản lưu: Skip
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:937)
+         [1] _named (res://ui/screens/intro.gd:149)
+STEP vi-412x915-milo-touch-tap-save-retry adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"milo","step":"adopt"}
+STEP vi-412x915-milo-touch-tap-save-retry feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"milo","step":"feed"}
+STEP vi-412x915-milo-touch-tap-save-retry map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"map"}
+STEP vi-412x915-milo-touch-tap-save-retry cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"cold-map"}
+STEP en-412x915-vang-mouse-tap-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-412x915-vang-mouse-tap-normal name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@1711:<LineEdit#357572806353>
+STEP en-412x915-vang-mouse-tap-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"vang","step":"adopt"}
+STEP en-412x915-vang-mouse-tap-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"vang","step":"feed"}
+STEP en-412x915-vang-mouse-tap-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"map"}
+STEP en-412x915-vang-mouse-tap-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"vang","step":"cold-map"}
+STEP en-412x915-bap-touch-enter-normal fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-412x915-bap-touch-enter-normal name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@1894:<LineEdit#383040620371>
+STEP en-412x915-bap-touch-enter-normal adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"bap","step":"adopt"}
+STEP en-412x915-bap-touch-enter-normal feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"bap","step":"feed"}
+STEP en-412x915-bap-touch-enter-normal map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"map"}
+STEP en-412x915-bap-touch-enter-normal cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"bap","step":"cold-map"}
+STEP en-412x915-milo-touch-tap-save-retry fresh {"claimed":0,"extra":{},"name":"","screen":"intro","seen":[],"starter":"vang","step":"fresh"}
+RESIZE en-412x915-milo-touch-tap-save-retry name-focused visible=[P: (0.0, 0.0), S: (878.0, 640.0)] control=[P: (277.0, 570.0), S: (324.0, 52.0)] focus=@LineEdit@2077:<LineEdit#410806912779>
+WARNING: Không ghi được bản lưu: Skip
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:937)
+         [1] _named (res://ui/screens/intro.gd:149)
+STEP en-412x915-milo-touch-tap-save-retry adopt {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":[],"starter":"milo","step":"adopt"}
+STEP en-412x915-milo-touch-tap-save-retry feed {"claimed":0,"extra":{},"name":"QA","screen":"intro","seen":["fed"],"starter":"milo","step":"feed"}
+STEP en-412x915-milo-touch-tap-save-retry map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"map"}
+STEP en-412x915-milo-touch-tap-save-retry cold-map {"claimed":0,"extra":{},"name":"QA","screen":"map","seen":["fed"],"starter":"milo","step":"cold-map"}
+FRESH_ONBOARDING CHECKS_ONLY checks=440 failures=0 cases=12 passed=12

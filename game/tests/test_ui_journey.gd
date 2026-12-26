@@ -49,6 +49,13 @@ func _screen() -> Control:
 	return _main.screen
 
 
+func _intro_ready(button: Button) -> void:
+	var deadline := Time.get_ticks_msec() + 1000
+	while button.disabled and Time.get_ticks_msec() < deadline:
+		await process_frame
+	_check(not button.disabled, "chờ nút hướng dẫn sẵn sàng")
+
+
 func _press(button: Button, label: String) -> void:
 	_check(button != null and button.is_visible_in_tree() and not button.disabled, "bấm được: " + label)
 	if button != null and not button.disabled:
@@ -142,7 +149,9 @@ func _journey() -> void:
 	_check(_main.screen_name == "intro", "lần đầu vào màn đặt tên")
 	_screen().name_edit.text = "Bơ"
 	await _press(_screen().primary_button, "Đón về")
+	await _intro_ready(_screen().primary_button)
 	await _press(_screen().primary_button, "Cho ăn")
+	await _intro_ready(_screen().primary_button)
 	await _press(_screen().primary_button, "Học chơi")
 	await _press(_screen().stage_buttons[1], "Chọn màn 1")
 	await _press(_screen().fight_button, "Xếp cún")

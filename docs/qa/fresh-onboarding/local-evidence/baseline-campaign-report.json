@@ -1,0 +1,593 @@
+{
+	"cases": [
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {
+						"board_rect": [
+							8.0,
+							64.0,
+							344.0,
+							466.0
+						],
+						"cell": 22,
+						"coach": 0,
+						"formation": [
+							22,
+							16,
+							18,
+							25,
+							29
+						]
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "formation"
+				},
+				{
+					"claimed": 0,
+					"extra": {
+						"cell": 17,
+						"coach": 1,
+						"selected": 0
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "coach-pick"
+				},
+				{
+					"claimed": 0,
+					"extra": {
+						"coach": 2,
+						"formation": [
+							17,
+							16,
+							18,
+							25,
+							29
+						]
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "coach-move"
+				},
+				{
+					"claimed": 0,
+					"extra": {
+						"formation": [
+							17,
+							16,
+							18,
+							25,
+							29
+						],
+						"speed": 4
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "m1-fight"
+				},
+				{
+					"claimed": 1,
+					"extra": {
+						"actual_ticks": 49,
+						"claimed": 1,
+						"outcome": "won",
+						"rice": 120,
+						"runtime_formation": [
+							17,
+							16,
+							18,
+							25,
+							29
+						],
+						"stage": 1
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "m1-result"
+				},
+				{
+					"claimed": 1,
+					"extra": {
+						"dog": "vang",
+						"level": 2
+					},
+					"name": "QA",
+					"screen": "dog",
+					"seen": [
+						"fed",
+						"story:muc"
+					],
+					"starter": "vang",
+					"step": "m1-upgraded"
+				},
+				{
+					"claimed": 1,
+					"extra": {
+						"owned": 2,
+						"rice": 80
+					},
+					"name": "QA",
+					"screen": "home",
+					"seen": [
+						"fed",
+						"story:muc"
+					],
+					"starter": "vang",
+					"step": "m1-yard"
+				},
+				{
+					"claimed": 1,
+					"extra": {
+						"formation": [
+							17,
+							16,
+							18,
+							25,
+							29
+						],
+						"speed": 4
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed",
+						"story:muc"
+					],
+					"starter": "vang",
+					"step": "m2-fight"
+				},
+				{
+					"claimed": 2,
+					"extra": {
+						"actual_ticks": 58,
+						"claimed": 2,
+						"outcome": "won",
+						"rice": 220,
+						"runtime_formation": [
+							17,
+							16,
+							18,
+							25,
+							29
+						],
+						"stage": 2
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed",
+						"story:muc"
+					],
+					"starter": "vang",
+					"step": "m2-result"
+				},
+				{
+					"claimed": 2,
+					"extra": {
+						"dog": "muc",
+						"level": 2
+					},
+					"name": "QA",
+					"screen": "dog",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo"
+					],
+					"starter": "vang",
+					"step": "m2-upgraded"
+				},
+				{
+					"claimed": 2,
+					"extra": {
+						"owned": 3,
+						"rice": 180
+					},
+					"name": "QA",
+					"screen": "home",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo"
+					],
+					"starter": "vang",
+					"step": "m2-yard"
+				},
+				{
+					"claimed": 2,
+					"extra": {
+						"formation": [
+							17,
+							16,
+							18,
+							25,
+							29
+						],
+						"speed": 4
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo"
+					],
+					"starter": "vang",
+					"step": "m3-fight"
+				},
+				{
+					"claimed": 3,
+					"extra": {
+						"actual_ticks": 86,
+						"claimed": 3,
+						"outcome": "won",
+						"rice": 340,
+						"runtime_formation": [
+							17,
+							16,
+							18,
+							25,
+							29
+						],
+						"stage": 3
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo"
+					],
+					"starter": "vang",
+					"step": "m3-result"
+				},
+				{
+					"claimed": 3,
+					"extra": {
+						"dog": "milo",
+						"level": 2
+					},
+					"name": "QA",
+					"screen": "dog",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo",
+						"story:bap"
+					],
+					"starter": "vang",
+					"step": "m3-upgraded"
+				},
+				{
+					"claimed": 3,
+					"extra": {
+						"owned": 4,
+						"rice": 300
+					},
+					"name": "QA",
+					"screen": "home",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo",
+						"story:bap"
+					],
+					"starter": "vang",
+					"step": "m3-yard"
+				},
+				{
+					"claimed": 3,
+					"extra": {
+						"formation": [
+							17,
+							16,
+							18,
+							25,
+							29
+						],
+						"speed": 4
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo",
+						"story:bap"
+					],
+					"starter": "vang",
+					"step": "m4-fight"
+				},
+				{
+					"claimed": 4,
+					"extra": {
+						"actual_ticks": 199,
+						"claimed": 4,
+						"outcome": "won",
+						"rice": 480,
+						"runtime_formation": [
+							17,
+							16,
+							18,
+							25,
+							29
+						],
+						"stage": 4
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo",
+						"story:bap"
+					],
+					"starter": "vang",
+					"step": "m4-result"
+				},
+				{
+					"claimed": 4,
+					"extra": {
+						"dog": "bap",
+						"level": 2
+					},
+					"name": "QA",
+					"screen": "dog",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo",
+						"story:bap",
+						"story:lap"
+					],
+					"starter": "vang",
+					"step": "m4-upgraded"
+				},
+				{
+					"claimed": 4,
+					"extra": {
+						"owned": 5,
+						"rice": 440
+					},
+					"name": "QA",
+					"screen": "home",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo",
+						"story:bap",
+						"story:lap"
+					],
+					"starter": "vang",
+					"step": "m4-yard"
+				},
+				{
+					"claimed": 4,
+					"extra": {
+						"formation": [
+							17,
+							16,
+							18,
+							25,
+							29
+						],
+						"speed": 4
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo",
+						"story:bap",
+						"story:lap"
+					],
+					"starter": "vang",
+					"step": "m5-fight"
+				},
+				{
+					"claimed": 5,
+					"extra": {
+						"actual_ticks": 77,
+						"claimed": 5,
+						"outcome": "won",
+						"rice": 640,
+						"runtime_formation": [
+							17,
+							16,
+							18,
+							25,
+							29
+						],
+						"stage": 5
+					},
+					"name": "QA",
+					"screen": "battle",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo",
+						"story:bap",
+						"story:lap"
+					],
+					"starter": "vang",
+					"step": "m5-result"
+				},
+				{
+					"claimed": 5,
+					"extra": {
+						"owned": 5,
+						"rice": 640
+					},
+					"name": "QA",
+					"screen": "home",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo",
+						"story:bap",
+						"story:lap"
+					],
+					"starter": "vang",
+					"step": "m5-yard"
+				},
+				{
+					"claimed": 5,
+					"extra": {
+						"rounds": [
+							{
+								"actual_ticks": 49,
+								"claimed": 1,
+								"outcome": "won",
+								"rice": 120,
+								"runtime_formation": [
+									17,
+									16,
+									18,
+									25,
+									29
+								],
+								"stage": 1
+							},
+							{
+								"actual_ticks": 58,
+								"claimed": 2,
+								"outcome": "won",
+								"rice": 220,
+								"runtime_formation": [
+									17,
+									16,
+									18,
+									25,
+									29
+								],
+								"stage": 2
+							},
+							{
+								"actual_ticks": 86,
+								"claimed": 3,
+								"outcome": "won",
+								"rice": 340,
+								"runtime_formation": [
+									17,
+									16,
+									18,
+									25,
+									29
+								],
+								"stage": 3
+							},
+							{
+								"actual_ticks": 199,
+								"claimed": 4,
+								"outcome": "won",
+								"rice": 480,
+								"runtime_formation": [
+									17,
+									16,
+									18,
+									25,
+									29
+								],
+								"stage": 4
+							},
+							{
+								"actual_ticks": 77,
+								"claimed": 5,
+								"outcome": "won",
+								"rice": 640,
+								"runtime_formation": [
+									17,
+									16,
+									18,
+									25,
+									29
+								],
+								"stage": 5
+							}
+						]
+					},
+					"name": "QA",
+					"screen": "home",
+					"seen": [
+						"fed",
+						"story:muc",
+						"story:milo",
+						"story:bap",
+						"story:lap"
+					],
+					"starter": "vang",
+					"step": "campaign-observed"
+				}
+			],
+			"tag": "vi-320x568-vang-touch"
+		}
+	],
+	"checks": 252,
+	"failures": 0,
+	"native_framebuffer": false
+}

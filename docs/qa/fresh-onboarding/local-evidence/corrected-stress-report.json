@@ -1,0 +1,691 @@
+{
+	"cases": [
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-320x568-vang-mouse-tap-normal"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-320x568-bap-touch-enter-normal"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-320x568-milo-touch-tap-save-retry"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-320x568-vang-mouse-tap-normal"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-320x568-bap-touch-enter-normal"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-320x568-milo-touch-tap-save-retry"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-412x915-vang-mouse-tap-normal"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-412x915-bap-touch-enter-normal"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-412x915-milo-touch-tap-save-retry"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-412x915-vang-mouse-tap-normal"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-412x915-bap-touch-enter-normal"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-412x915-milo-touch-tap-save-retry"
+		}
+	],
+	"checks": 440,
+	"failures": 0,
+	"native_framebuffer": false
+}

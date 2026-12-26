@@ -21,6 +21,11 @@ func key(action:String)->void:
 	event.pressed=true
 	root.push_input(event)
 	await frames()
+func intro_ready(btn:Button)->void:
+	var deadline:=Time.get_ticks_msec()+1000
+	while btn.disabled and Time.get_ticks_msec()<deadline:await process_frame
+	check(not btn.disabled,"deliberate Intro input available")
+
 func actual(btn:Button, label:String)->void:
 	check(btn!=null and btn.is_visible_in_tree() and not btn.disabled,label+" button available")
 	if btn!=null and not btn.disabled:
@@ -70,9 +75,11 @@ func run()->void:
 		await frames()
 		check(main.screen.step==1 and main.player.state.name=="WWWWWWWWWWWW","name submitted")
 		await audit(main.screen,"feeding")
+		await intro_ready(main.screen.primary_button)
 		await key("ui_accept")
 		check(main.screen.step==2 and main.player.state.seen.has("fed"),"keyboard feed once")
 		await audit(main.screen,"first attack")
+		await intro_ready(main.screen.primary_button)
 		await actual(main.screen.primary_button,"learn to play")
 		await actual(main.screen.stage_buttons[1],"stage 1")
 		await actual(main.screen.fight_button,"formation")

@@ -1,0 +1,2059 @@
+{
+	"cases": [
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-320x568-vang-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-320x568-bap-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-320x568-milo-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-320x568-vang-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-320x568-bap-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-320x568-milo-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-320x568-vang-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-320x568-bap-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-320x568-milo-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-320x568-vang-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-320x568-bap-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-320x568-milo-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-360x640-vang-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-360x640-bap-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-360x640-milo-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-360x640-vang-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-360x640-bap-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-360x640-milo-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-360x640-vang-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-360x640-bap-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-360x640-milo-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-360x640-vang-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-360x640-bap-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-360x640-milo-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-412x915-vang-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-412x915-bap-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-412x915-milo-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-412x915-vang-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-412x915-bap-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "vi-412x915-milo-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-412x915-vang-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-412x915-bap-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-412x915-milo-mouse"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "vang",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-412x915-vang-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "bap",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "bap",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-412x915-bap-touch"
+		},
+		{
+			"ok": true,
+			"steps": [
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "",
+					"screen": "intro",
+					"seen": [],
+					"starter": "vang",
+					"step": "fresh"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [],
+					"starter": "milo",
+					"step": "adopt"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "intro",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "feed"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "map"
+				},
+				{
+					"claimed": 0,
+					"extra": {},
+					"name": "QA",
+					"screen": "map",
+					"seen": [
+						"fed"
+					],
+					"starter": "milo",
+					"step": "cold-map"
+				}
+			],
+			"tag": "en-412x915-milo-touch"
+		}
+	],
+	"checks": 1296,
+	"failures": 0,
+	"native_framebuffer": false
+}

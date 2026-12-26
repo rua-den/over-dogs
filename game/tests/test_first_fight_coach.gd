@@ -28,6 +28,14 @@ func click(at: Vector2) -> void:
 	root.push_input(event, true)
 	await frames()
 
+func intro_next(app: Control) -> void:
+	var b: Button = app.screen.primary_button
+	var deadline := Time.get_ticks_msec() + 1000
+	while b.disabled and Time.get_ticks_msec() < deadline:
+		await process_frame
+	ck(not b.disabled, "deliberate Intro input available after transition")
+	await click(b.get_global_rect().get_center())
+
 func learn_map(app: Control) -> void:
 	ck(app.screen_name == "map" and app.screen.lesson and app.screen.fight_button.disabled, "real map waits for stage selection")
 	await click(app.screen.fight_button.get_global_rect().get_center())
@@ -65,9 +73,8 @@ func run() -> void:
 		root.add_child(app)
 		await frames()
 		ck(app.screen_name == "intro", lang + " intro")
-		await click(app.screen.primary_button.get_global_rect().get_center())
-		await click(app.screen.primary_button.get_global_rect().get_center())
-		await click(app.screen.primary_button.get_global_rect().get_center())
+		for i: int in 3:
+			await intro_next(app)
 		await learn_map(app)
 		ck(app.screen_name == "battle", lang + " battle from real onboarding")
 		if app.screen_name != "battle":
@@ -191,7 +198,7 @@ func run() -> void:
 		root.add_child(alt)
 		await frames()
 		for i: int in 3:
-			await click(alt.screen.primary_button.get_global_rect().get_center())
+			await intro_next(alt)
 		await learn_map(alt)
 		var d: Battle = alt.battle
 		d.finish_loading()
@@ -224,7 +231,7 @@ func run() -> void:
 			await frames()
 			await click(choice.screen._choices[starter].get_global_rect().get_center())
 			for i: int in 3:
-				await click(choice.screen.primary_button.get_global_rect().get_center())
+				await intro_next(choice)
 			await learn_map(choice)
 			var other: Battle = choice.battle
 			other.finish_loading()
@@ -256,7 +263,7 @@ func run() -> void:
 	root.add_child(bypass)
 	await frames()
 	for i: int in 3:
-		await click(bypass.screen.primary_button.get_global_rect().get_center())
+		await intro_next(bypass)
 	await learn_map(bypass)
 	ck(bypass.battle.coach_step == 0 and bypass.battle.start_button.disabled, "fresh Start is disabled")
 	await click(bypass.battle.start_button.get_global_rect().get_center())

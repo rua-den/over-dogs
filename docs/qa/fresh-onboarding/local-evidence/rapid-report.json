@@ -1,0 +1,150 @@
+{
+	"checks": 54,
+	"failures": 0,
+	"traces": [
+		{
+			"claimed": 0,
+			"input": "mouse",
+			"intro_step": 2,
+			"label": "after_adopt_burst",
+			"name": "Vàng",
+			"screen": "intro",
+			"seen": [
+				"fed"
+			],
+			"starter": "vang"
+		},
+		{
+			"claimed": 0,
+			"input": "mouse",
+			"intro_step": -1,
+			"label": "after_step_2_burst",
+			"name": "Vàng",
+			"screen": "map",
+			"seen": [
+				"fed"
+			],
+			"starter": "vang"
+		},
+		{
+			"claimed": 0,
+			"input": "mouse",
+			"intro_step": 2,
+			"label": "after_adopt_burst",
+			"name": "Bắp",
+			"screen": "intro",
+			"seen": [
+				"fed"
+			],
+			"starter": "bap"
+		},
+		{
+			"claimed": 0,
+			"input": "mouse",
+			"intro_step": -1,
+			"label": "after_step_2_burst",
+			"name": "Bắp",
+			"screen": "map",
+			"seen": [
+				"fed"
+			],
+			"starter": "bap"
+		},
+		{
+			"claimed": 0,
+			"input": "mouse",
+			"intro_step": 2,
+			"label": "after_adopt_burst",
+			"name": "Milo",
+			"screen": "intro",
+			"seen": [
+				"fed"
+			],
+			"starter": "milo"
+		},
+		{
+			"claimed": 0,
+			"input": "mouse",
+			"intro_step": -1,
+			"label": "after_step_2_burst",
+			"name": "Milo",
+			"screen": "map",
+			"seen": [
+				"fed"
+			],
+			"starter": "milo"
+		},
+		{
+			"claimed": 0,
+			"input": "touch",
+			"intro_step": 2,
+			"label": "after_adopt_burst",
+			"name": "Vàng",
+			"screen": "intro",
+			"seen": [
+				"fed"
+			],
+			"starter": "vang"
+		},
+		{
+			"claimed": 0,
+			"input": "touch",
+			"intro_step": -1,
+			"label": "after_step_2_burst",
+			"name": "Vàng",
+			"screen": "map",
+			"seen": [
+				"fed"
+			],
+			"starter": "vang"
+		},
+		{
+			"claimed": 0,
+			"input": "touch",
+			"intro_step": 2,
+			"label": "after_adopt_burst",
+			"name": "Bắp",
+			"screen": "intro",
+			"seen": [
+				"fed"
+			],
+			"starter": "bap"
+		},
+		{
+			"claimed": 0,
+			"input": "touch",
+			"intro_step": -1,
+			"label": "after_step_2_burst",
+			"name": "Bắp",
+			"screen": "map",
+			"seen": [
+				"fed"
+			],
+			"starter": "bap"
+		},
+		{
+			"claimed": 0,
+			"input": "touch",
+			"intro_step": 2,
+			"label": "after_adopt_burst",
+			"name": "Milo",
+			"screen": "intro",
+			"seen": [
+				"fed"
+			],
+			"starter": "milo"
+		},
+		{
+			"claimed": 0,
+			"input": "touch",
+			"intro_step": -1,
+			"label": "after_step_2_burst",
+			"name": "Milo",
+			"screen": "map",
+			"seen": [
+				"fed"
+			],
+			"starter": "milo"
+		}
+	]
+}

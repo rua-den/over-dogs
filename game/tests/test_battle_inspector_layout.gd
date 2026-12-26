@@ -71,7 +71,12 @@ func run() -> void:
 			root.add_child(app)
 			await frames()
 			for i: int in 3:
-				await click(app.screen.primary_button.get_global_rect().get_center())
+				var button: Button = app.screen.primary_button
+				var deadline := Time.get_ticks_msec()+1000
+				while button.disabled and Time.get_ticks_msec()<deadline:
+					await process_frame
+				ck(not button.disabled, "deliberate Intro input available")
+				await click(button.get_global_rect().get_center())
 			await click(app.screen.stage_buttons[1].get_global_rect().get_center())
 			await click(app.screen.fight_button.get_global_rect().get_center())
 			var b: Battle = app.battle
