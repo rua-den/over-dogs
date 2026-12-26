@@ -1,0 +1,173 @@
+name: P056 actual Web reduced-motion root cause and natural M1
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/p0-web-board-motion-type-20261226']
+    paths:
+      - 'game/ui/board.gd'
+      - 'game/project.godot'
+      - 'game/tests/test_web_motion_preference.gd'
+      - 'docs/qa/web-board-motion-type/**'
+      - '.github/workflows/web-board-motion-type-ab.yml'
+permissions:
+  contents: read
+jobs:
+  actual-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GODOT_VERSION: 4.8-stable
+      BASE_COMMIT: dcf8813933af1986593d8d67c3b3ce1b0dac28a3
+      BASE_GAME_TREE: 334041c5d803f5b24d48940c57862bfeea29fb20
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      WEB_TEMPLATE_SHA256: db4f4b1b66353f7e33e0f190dc2e608e50970a1995e8ad9628e8d2852e57105a
+      RAW_WASM_SHA256: ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
+      GUARDED_SHELL_COMMIT: da02740f358633cc2dea4a4a457c3b5379d26f28
+      DEBUG_TEMPLATE_SHA256: f258622429b6a5ad361297094655dd1169b5b5137e440c68b9f7536098358bf5
+      DEBUG_WASM_SHA256: 90945496878119c847d371f731962a3a87e3b226631caaa02d4044b972540932
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            game
+            docs/qa/web-board-motion-type
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.BASE_COMMIT }}
+          path: _qa_baseline_checkout
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            game
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.GUARDED_SHELL_COMMIT }}
+          path: _qa_guarded_shell_checkout
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            game/tools/web
+      - name: Verify exact source and official engine/template bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/web-board-motion-type-ab"; mkdir -p "$out"
+          test "$(git rev-parse "$BASE_COMMIT:game")" = "$BASE_GAME_TREE"
+          test "$(git -C _qa_baseline_checkout rev-parse HEAD)" = "$BASE_COMMIT"
+          test "$(git -C _qa_baseline_checkout rev-parse HEAD:game)" = "$BASE_GAME_TREE"
+          test -z "$(git -C _qa_baseline_checkout status --porcelain -- game)"
+          test -z "$(git status --porcelain -- game)"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$BASE_COMMIT" HEAD
+          git diff --name-only "$BASE_COMMIT" HEAD -- game > "$out/product-paths.txt"
+          while IFS= read -r p; do
+            case "$p" in
+              game/ui/board.gd|game/tests/test_web_motion_preference.gd|game/tests/test_web_motion_preference.gd.uid|game/project.godot) ;;
+              *) echo "Unexpected game path: $p" >&2; exit 1;;
+            esac
+          done < "$out/product-paths.txt"
+          grep -Fx 'game/ui/board.gd' "$out/product-paths.txt"
+          test "$(git -C _qa_guarded_shell_checkout rev-parse HEAD)" = "$GUARDED_SHELL_COMMIT"
+          guard="_qa_guarded_shell_checkout/game/tools/web"
+          test "$(git hash-object "$guard/package_web.py")" = 63358b31199cfae783892f0ba24f2f9bb6f6803f
+          test "$(git hash-object "$guard/smoke_packaged_shell.cjs")" = 7c2d1899b51ff7e2ce683d5ebacdd0a0e14f1c77
+          test "$(git hash-object "$guard/test_package_web.py")" = b666699a27c411c0326d014e152677f1d853803d
+          sha256sum "$guard/package_web.py" "$guard/smoke_packaged_shell.cjs" "$guard/test_package_web.py" > "$out/exact-guarded-shell-tools.sha256"
+          printf '%s\n' "$GUARDED_SHELL_COMMIT" > "$out/guarded-shell-commit.txt"
+          printf '%s\n' "$BASE_COMMIT" > "$out/baseline-commit.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$out/candidate-commit.txt"
+          git rev-parse "$BASE_COMMIT:game" > "$out/baseline-tree.txt"
+          git rev-parse HEAD:game > "$out/candidate-tree.txt"
+          url="https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION"
+          curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/godot.zip" "$url/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/godot-version.txt" | grep -F '4.8.stable.official.6b1d9928d'
+          curl -fsSL --retry 2 --max-time 600 -o "$RUNNER_TEMP/godot-templates.tpz" "$url/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          template="$RUNNER_TEMP/web_nothreads_release.zip"
+          unzip -p "$RUNNER_TEMP/godot-templates.tpz" templates/web_nothreads_release.zip > "$template"
+          printf '%s  %s\n' "$WEB_TEMPLATE_SHA256" "$template" | sha256sum --check
+          test "$(unzip -p "$template" godot.wasm | sha256sum | cut -d ' ' -f1)" = "$RAW_WASM_SHA256"
+          debug_template="$RUNNER_TEMP/web_nothreads_debug.zip"
+          unzip -p "$RUNNER_TEMP/godot-templates.tpz" templates/web_nothreads_debug.zip > "$debug_template"
+          printf '%s  %s\n' "$DEBUG_TEMPLATE_SHA256" "$debug_template" | sha256sum --check
+          test "$(unzip -p "$debug_template" godot.wasm | sha256sum | cut -d ' ' -f1)" = "$DEBUG_WASM_SHA256"
+          sha256sum "$template" "$debug_template" > "$out/official-template-sha256.txt"
+          rm "$RUNNER_TEMP/godot-templates.tpz"
+      - name: Export exact live control and actual candidate release/debug with identical qualified shell
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/web-board-motion-type-ab"
+          dist="$RUNNER_TEMP/web-board-motion-type-dist"; mkdir -p "$dist"
+          for variant in baseline candidate candidate-debug; do
+            sha="$BASE_COMMIT"; if test "$variant" != baseline; then sha="$GITHUB_SHA"; fi
+            src="$RUNNER_TEMP/od-web-src-$variant"; mkdir -p "$src" "$dist/$variant"
+            # Dedicated exact checkout for each ref: avoid a lazy historical
+            # fetch after credentials were intentionally removed.
+            checkout="$GITHUB_WORKSPACE"
+            if test "$variant" = baseline; then checkout="$GITHUB_WORKSPACE/_qa_baseline_checkout"; fi
+            test "$(git -C "$checkout" rev-parse HEAD)" = "$sha"
+            cp -a "$checkout/game" "$src/game"
+            # Shell tool overlay only: each isolated source uses the same
+            # independently qualified packaging callback guard, never edits
+            # the actual baseline game product/PCK.
+            guard="$GITHUB_WORKSPACE/_qa_guarded_shell_checkout/game/tools/web"
+            for f in package_web.py smoke_packaged_shell.cjs test_package_web.py; do cp "$guard/$f" "$src/game/tools/web/$f"; done
+            test "$(git hash-object "$src/game/tools/web/package_web.py")" = 63358b31199cfae783892f0ba24f2f9bb6f6803f
+            test "$(git hash-object "$src/game/tools/web/smoke_packaged_shell.cjs")" = 7c2d1899b51ff7e2ce683d5ebacdd0a0e14f1c77
+            export XDG_DATA_HOME="$src/data"; export XDG_CACHE_HOME="$src/cache"; export XDG_CONFIG_HOME="$src/config"
+            mkdir -p "$XDG_DATA_HOME/godot/export_templates/4.8.stable" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+            cp "$RUNNER_TEMP/web_nothreads_release.zip" "$RUNNER_TEMP/web_nothreads_debug.zip" "$XDG_DATA_HOME/godot/export_templates/4.8.stable/"
+            "$RUNNER_TEMP/godot" --headless --path "$src/game" --editor --import > "$out/$variant-import.log" 2>&1
+            flag=--export-release
+            expected_wasm="$RAW_WASM_SHA256"
+            package_args=(--site-release)
+            if test "$variant" = candidate-debug; then
+              flag=--export-debug
+              expected_wasm="$DEBUG_WASM_SHA256"
+              # Local-only official debug runtime, not a Site deployment.
+              package_args=()
+            fi
+            "$RUNNER_TEMP/godot" --headless --path "$src/game" "$flag" 'Web Playtest' "$dist/$variant/index.html" > "$out/$variant-export.log" 2>&1
+            test "$(sha256sum "$dist/$variant/index.wasm" | cut -d ' ' -f1)" = "$expected_wasm"
+            raw_pck="$(sha256sum "$dist/$variant/index.pck" | cut -d ' ' -f1)"
+            (cd "$src" && python3 game/tools/web/package_web.py "$dist/$variant" "${package_args[@]}") | tee "$out/$variant-package.log"
+            test "$(sha256sum "$dist/$variant/index.pck" | cut -d ' ' -f1)" = "$raw_pck"
+            test "$(gzip -dc "$dist/$variant/engine.bin" | sha256sum | cut -d ' ' -f1)" = "$expected_wasm"
+            grep -F 'if (!initializing) return;' "$dist/$variant/index.html" >/dev/null
+            grep -F 'if (!track || !label || !statusProgress) return;' "$dist/$variant/index.html" >/dev/null
+            (cd "$dist/$variant" && sha256sum *) > "$out/$variant-package.sha256"
+            node "$src/game/tools/web/smoke_packaged_shell.cjs" "$dist/$variant/index.html" | tee "$out/$variant-shell.log"
+          done
+      - name: Verify actual compiled payloads and exact scope before runtime A-B
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 docs/qa/web-board-motion-type/verify-motion-packs.py "$RUNNER_TEMP/web-board-motion-type-dist" "$RUNNER_TEMP/web-board-motion-type-ab/pck-differential.json" | tee "$RUNNER_TEMP/web-board-motion-type-ab/pck-differential.log"
+          python3 docs/qa/web-board-motion-type/verify-motion-packs.py "$RUNNER_TEMP/web-board-motion-type-dist" "$RUNNER_TEMP/web-board-motion-type-ab/debug-pck-integrity.json" --debug | tee "$RUNNER_TEMP/web-board-motion-type-ab/debug-pck-integrity.log"
+      - name: Install pinned standard Playwright browser for isolated loopback QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/web-board-motion-type-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/web-board-motion-type-npm/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/web-board-motion-type-npm/node_modules/.bin/playwright" --version | tee "$RUNNER_TEMP/web-board-motion-type-ab/playwright-version.txt"
+      - name: Run real Chromium WebGL2 input route on both actual Godot packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/web-board-motion-type-npm/node_modules"
+          node docs/qa/web-board-motion-type/browser-motion-a-b.cjs "$RUNNER_TEMP/web-board-motion-type-dist" "$RUNNER_TEMP/web-board-motion-type-ab/browser" | tee "$RUNNER_TEMP/web-board-motion-type-ab/browser.log"
+      - name: Preserve exact actual browser evidence, including all failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-web-board-motion-type-ab-${{ github.sha }}
+          path: ${{ runner.temp }}/web-board-motion-type-ab
+          retention-days: 7
+          if-no-files-found: error

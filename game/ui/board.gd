@@ -72,7 +72,7 @@ func _init() -> void:
 	# Background is a continuous raster; battle tokens retain their own sampling.
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	if OS.has_feature("web"):
-		reduce_contact_motion = JavaScriptBridge.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches") == true
+		reduce_contact_motion = _web_motion_preference(JavaScriptBridge.eval("window.matchMedia('(prefers-reduced-motion: reduce)').matches"))
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	clip_contents = true
 	_overlay = Control.new()
@@ -130,6 +130,17 @@ func _init() -> void:
 	add_child(card)
 	resized.connect(_layout)
 	gui_input.connect(_on_input)
+
+
+## Godot 4.8 Web eval's C++ bridge returns its BOOL union member as an
+## integer Variant. Normalize both types without a mixed int/bool comparison.
+## Missing or unsupported results retain the ordinary (not reduced) default.
+static func _web_motion_preference(value: Variant) -> bool:
+	if value is bool:
+		return value
+	if value is int:
+		return value != 0
+	return false
 
 
 func _on_input(event: InputEvent) -> void:

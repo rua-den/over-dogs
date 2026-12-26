@@ -1,0 +1,5 @@
+# Root cause correction — Web preview HOLD
+
+Exact original Board normalization only; source `500052b72dcaaf8adbd5942aa8449e7d3c8525b8`, test `b2deda56...` and generated UID. Native focused 23/23, existing contact41/41; full native NOT_RUN pending real browser. Original behavior/file parity other than Board+test. Pinned Godot4.8 C++ Web JavaScript bridge BOOL return `js_data.b` uses uint32_t → int Variant, matching actual official debug error original line75. Fixed helper uses BOOL directly, INT !=0 same type, other false. No diagnostic print or prior rejected refactor.
+
+Preview CI uses the same independently qualified late-progress bootstrap tools from exact separate da02740f on both actual exports, does not change those tools in this product branch. Actual released official engine and official matching debug, fresh Chromium real WebGL2 with browser preferences actual true/false, mouse/touch, real coach/placement/Start/full M1 receipt/Yard. Source+package/actual visual acceptance pending. No version bump, merge or actual phone claim.
