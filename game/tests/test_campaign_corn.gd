@@ -48,7 +48,7 @@ func _run() -> void:
 		Pacing.spend(main.player,{})
 		main.go("map",{"stage":n})
 		await frames()
-		check(main.screen.chapter == 5 and main.screen.selected == n and main.screen.route_status.text.ends_with("Nền tạm"),"mở đúng chương/nền dùng tạm %d" % n)
+		check(main.screen.chapter == 5 and main.screen.selected == n and not ("Nền tạm" in main.screen.route_status.text) and main.screen._field.texture.resource_path == "res://assets/bg/map-ruong-ngo.webp","mở đúng chương/nền thật %d" % n)
 		check(main.player.state.dogs.has("bong") == (n > 47),"Bông chỉ có sau 47 %d" % n)
 		main.screen.fight_button.pressed.emit()
 		await frames()
@@ -57,6 +57,7 @@ func _run() -> void:
 			check(false,"tới trận %d" % n)
 			break
 		b.finish_loading()
+		check(b.board.background != null and b.board.background.resource_path == "res://assets/bg/ground-ruong-ngo.webp","nền trận thật %d" % n)
 		b.set_process(false)
 		b.reset_formation()
 		if n == 46:

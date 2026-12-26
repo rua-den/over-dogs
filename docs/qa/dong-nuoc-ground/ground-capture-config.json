@@ -20,7 +20,7 @@
       "id": 61,
       "map": "res://assets/bg/map-dong-nuoc.webp",
       "board": "res://assets/bg/ground-dong-nuoc.webp",
-      "temporary": true,
+      "temporary": false,
       "cues": [
         "current"
       ]
@@ -29,7 +29,7 @@
       "id": 62,
       "map": "res://assets/bg/map-dong-nuoc.webp",
       "board": "res://assets/bg/ground-dong-nuoc.webp",
-      "temporary": true,
+      "temporary": false,
       "cues": [
         "current"
       ]
@@ -38,7 +38,7 @@
       "id": 63,
       "map": "res://assets/bg/map-dong-nuoc.webp",
       "board": "res://assets/bg/ground-dong-nuoc.webp",
-      "temporary": true,
+      "temporary": false,
       "cues": [
         "net_warn",
         "net_surge"

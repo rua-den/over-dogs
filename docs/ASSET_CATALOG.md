@@ -75,3 +75,18 @@ Project Godot dùng cùng `res://assets/icon.png` cho icon và ảnh khởi đ�
 ### OC009 Soft rounded HUD
 
 [Rounded HUD adaptations](visual/OC009_SOFT_ROUNDED_HUD.md): curved button/card outlines, softer state panels and rounded HP/ATB backing; same source license, icons, hit targets and gameplay.
+
+## Terrains độc lập · Chapter 12, 4–6 · 26/12/2026
+
+C12 patch007 đã hợp nhất và live; C4/C5/C6 là bản đề cử patch008. Mỗi chương đúng một master ImageGen gốc, nguồn/prompt/hash trong repo, board và map dùng hai crop khác nhau nhưng chung master. Không sửa cơ chế, cảnh báo, đội hình, dữ liệu lưu hay thưởng. Final gate của ba chương còn chờ, không cam kết thử trên điện thoại thật/Windows/gamepad.
+
+| Chương | Board (các màn) | Map | Duyệt |
+|---|---|---|---|
+| [12 · Không gian sâu](../art/source/maps/deep-space-ground-2026-12-26/ART-BRIEF.md) | `ground-khong-gian-sau.webp` (76–78) | `map-khong-gian-sau.webp` | patch007; native/QA GO |
+| [4 · Kho thóc](../art/source/maps/kho-thoc-ground-2026-12-26/ART-BRIEF.md) | `ground-kho-thoc.webp` (31–40) | `map-kho-thoc.webp` | [26 ảnh native](https://github.com/rua-den/over-dogs/actions/runs/51912968479); Design/QA visual GO, final gate pending |
+| [5 · Ruộng ngô](../art/source/maps/ruong-ngo-ground-2026-12-26/ART-BRIEF.md) | `ground-ruong-ngo.webp` (41–50) | `map-ruong-ngo.webp` | [26 ảnh native](https://github.com/rua-den/over-dogs/actions/runs/51914580312); Design/QA visual GO, final gate pending |
+| [6 · Giếng cổ](../art/source/maps/gieng-co-ground-2026-12-26/ART-BRIEF.md) | `ground-gieng-co.webp` (51–60) | `map-gieng-co.webp` | [28 ảnh native](https://github.com/rua-den/over-dogs/actions/runs/51915726398); Design/QA visual GO, final gate pending |
+
+## C7 Đồng nước · in-review art candidate
+
+[Source and exact correction archive](../art/source/maps/dong-nuoc-ground-2026-12-26/ART-BRIEF.md): board `ground-dong-nuoc.webp` and map `map-dong-nuoc.webp` M61–63. C4–6 are now qualified patch008 main (d56bbf3); C7 corrected preview [native 26 frames/669 checks](https://github.com/rua-den/over-dogs/actions/runs/51918113365) independently GO, final flag/EN320 CTA and combined campaign batch native qualification pending. No new rules or progress claims.

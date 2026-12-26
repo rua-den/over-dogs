@@ -1,5 +1,5 @@
 {
-  "status": "DERIVED_AWAITING_NATIVE_REVIEW",
+  "status": "PIXEL_QA_GO_FLAG_SEAL_AND_EN320_GATE_PENDING",
   "generated_via": "one genuine native ImageGen call exact prompt.txt after C4–6 preview GO and patch008 candidate freeze; separate isolated C7 lane",
   "raw": {
     "path": "imagegen-master.png",
@@ -23,7 +23,7 @@
     "sha256": "66246357d004b1af36d812b11227ef5a438c91c8cb4e22cefd56a733bc0459d0",
     "git_blob": "5478aa83cf3015132506a932fe38a36d6b4c387b",
     "operation": "full original square 1254² uniform Lanczos lossless WebP method6 RGB; mipmaps true",
-    "status": "ACTUAL_NATIVE_PREVIEW_DESIGN_GO"
+    "status": "ACTUAL_NATIVE_BOARD_VISUAL_GO"
   },
   "map": {
     "path": "map-dong-nuoc.webp",
@@ -42,7 +42,7 @@
     "sha256": "fac3889d38215d3fa35e2fcbb55420d54def1e7e0b2d2c62650e905185644ba5",
     "git_blob": "658be15009bd5a09a0d5fee4d7e24847f37ccbc6",
     "operation": "Second Design-chosen same-master square (854,0,1114,260) shifts left and tighter to retain water and tied mooring post after initial map parallax; uniform RGB Lanczos lossless WebP method6, existing native mipmaps; no Board/global Map edits",
-    "status": "PENDING_CORRECTED_ACTUAL_NATIVE_MAP_REVIEW"
+    "status": "ACTUAL_NATIVE_CORRECTED_MAP_VISUAL_GO"
   },
   "baseline": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
   "baseline_actual_commit": "59ef88d312c2c55db9263a5f8386526173f8de6d",
@@ -56,8 +56,22 @@
     63
   ],
   "prior_art": "ground-ben-nuoc",
-  "art_temporary": true,
-  "native_qualification": "BOARD_DESIGN_GO_MAP_CROP_REVIEW_PENDING",
+  "art_temporary": false,
+  "native_qualification": {
+    "status": "CORRECTED_PREVIEW_GO_PENDING_FINAL",
+    "preview": "1a7207333e78870baeb77bded2f7b429c1864fda",
+    "run": 51918113365,
+    "checks": 669,
+    "frames": 26,
+    "route_witnesses": 6,
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ],
+    "final_en320": "PENDING",
+    "full_batch": "PENDING"
+  },
   "en320_cta_baseline": {
     "commit": "e7243eb01b458191cfaf1ad98dfca2cc56316c04",
     "run": 51917333818,

@@ -1,4 +1,4 @@
 {
-  "temporary": true,
-  "require_full": false
+  "temporary": false,
+  "require_full": true
 }

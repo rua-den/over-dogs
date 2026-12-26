@@ -1,0 +1,14 @@
+# Ruộng ngô ground – M41–50
+**Status:** GENERATED_RAW · exactly one genuine native ImageGen call succeeded, source archive only. Base main 9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1 after C12 qualified. Only call after independent C4 dual-context preview art decision; no alternate provider or duplicate. Exact prompt.txt trimmed trailing newline, no changes; transparent_background=false.
+| Ref RGB PNG | Repo path and blob | SHA256 exact decoded PNG |
+|---|---|---|
+| ground-ngo-tre | game/assets/bg/ground-ngo-tre.webp – a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5 | 400cc3826b19152f3acab83e88d761e0d0c562e8c345e0cd25ef8dacd2680495 |
+| ground-dau-lang | game/assets/bg/ground-dau-lang.webp – ba8b778a8a5c0f7fc7c37579a928a9e5b765c2f4 | 888d6f427f5e8f518db5a32b72b402bd5a6d7a5c4fa2e7c2a52dedf65c513743 |
+| ground-bo-muong | game/assets/bg/ground-bo-muong.webp – bc89376ab4cea9f2d5ce949ff22d14013efe8158 | 811d86fa8033e9b2540289a9fff68eaee61dc99238149108b90d332f81ba92f5 |
+C5 current map/board ground-dau-lang temp, M41–50 no separate stage override; preserve original M8/9. Qualify actual first/map-end, source paths all ten levels, board both 320/412 and genuine existing concealment/hold and scare cue states. Board majority quiet ground with recognizable maize/hut hint retained at both widths; map-only crop derived from same source as needed. Preserve raw, native provenance, original prompt, exact derived hashes; do not change collision, concealment, enemy art, mechanics, economy or save. Keep art_temporary=true until actual dual-role visual review and real native source-specific QA; no version bump until previous batch qualified. Windows/controller/physical Android not run.
+
+## Native call receipt
+Exactly one request after C4 independent Board+Map preview acceptance. Actual prompt.txt trimmed trailing newline, no appended edits; listed ordered RGB refs, transparent_background=false. Native PNG data URI without output_hint: [imagegen-master.png](imagegen-master.png) 1254×1254, 1,823,390 bytes, SHA256 `51259ae95fd6b095a5c831e3f72308f6213ca35dcff25678808d6a2f7dd60140`, Git blob `7940a0eccda1337e93ce7f1ba64aafef8f2b5ba0`, raw archive `9f7989918a3c0ecd01675f40a79d131b8ebdd794`. No fourth call until independent actual map/board decision. Runtime untouched yet.
+
+## Actual preview visual disposition
+Design and independent QA inspected all 26 original native Godot 4.8 X11 frames at 320×568 VI and 412×915 EN, exact preview `02a98d86b2f72d562187c6764bc0238eeb123273`, [run 51914580312](https://github.com/rua-den/over-dogs/actions/runs/51914580312), 753/753 capture assertions and 8 same-input route witnesses. Board and Map GO; source and derivation unchanged. Chapter 5 flag false in sealed C4–6 patch008 candidate, final exact full Linux suite, framebuffer after flag reflow, trace parity, package and merge still required. No physical-device claims.
