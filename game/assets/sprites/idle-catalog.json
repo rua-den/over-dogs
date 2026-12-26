@@ -300,6 +300,12 @@
         420
       ]
     },
+    "doi-kho": {
+      "file": "res://assets/sprites/doi-kho_idle.png",
+      "cell": 128,
+      "pivot": [64, 119],
+      "ms": [480, 420]
+    },
     "bog-toad": {
       "file": "art/battle-idle-v1/bog-toad.png",
       "cell": 128,
