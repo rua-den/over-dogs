@@ -47,6 +47,7 @@ var _routes: Dictionary = {}
 var _chapters: Dictionary = {}
 var _reveal_ticket := 0
 var _memory_toggle: Button
+var _battle_entry_pending := false
 
 
 func build() -> void:
@@ -138,11 +139,34 @@ func build() -> void:
 
 
 func _enter_selected() -> void:
-	if lesson:
-		if _lesson_node_picked and selected == 1:
-			app.open_lesson_setup()
+	if _battle_entry_pending or not is_inside_tree() or not is_instance_valid(app) or app.screen != self:
+		return
+	if fight_button.disabled or selected < 1 or selected > app.max_open_stage():
+		return
+	if lesson and (not _lesson_node_picked or selected != 1):
+		return
+	# Main removes this screen before building Battle. Keep the actual CTA
+	# and its ancestors attached until the pressed signal has fully unwound.
+	_battle_entry_pending = true
+	fight_button.disabled = true
+	_open_selected_deferred.call_deferred(selected, lesson, _lesson_node_picked, app.practice_lesson)
+
+
+func _open_selected_deferred(stage_id: int, was_lesson: bool, was_picked: bool, was_practice: bool) -> void:
+	# Back/navigation may have already replaced this screen. Never open
+	# an encounter using a detached or stale source (even before queue_free).
+	if not _battle_entry_pending or not is_inside_tree() or not is_instance_valid(app) or app.screen != self:
+		return
+	_battle_entry_pending = false
+	if (selected != stage_id or lesson != was_lesson or _lesson_node_picked != was_picked
+			or app.practice_lesson != was_practice or stage_id < 1 or stage_id > app.max_open_stage()):
+		fight_button.disabled = (selected < 1 or selected > app.max_open_stage()
+			or (lesson and (not _lesson_node_picked or selected != 1)))
+		return
+	if was_lesson:
+		app.open_lesson_setup()
 	else:
-		app.open_stage(selected)
+		app.open_stage(stage_id)
 
 
 func back() -> void:
@@ -486,7 +510,7 @@ func _show_info() -> void:
 		details.add_child(wrapped("Mây sang giúp trận này.", 14, UiTheme.HP, true))
 	if lesson:
 		route_status.text = OdLocale.text("Chạm màn 1 có viền xanh ngọc trên đường mòn." if not _lesson_node_picked else "Đây là đối thủ. Xem mục tiêu rồi vào xếp cún.")
-		fight_button.disabled = not _lesson_node_picked
+		fight_button.disabled = _battle_entry_pending or not _lesson_node_picked
 		fight_button.text = OdLocale.text("Xếp cún")
 		UiTheme.set_gold(fight_button, _lesson_node_picked)
 		if app.practice_lesson:
