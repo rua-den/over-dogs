@@ -32,6 +32,8 @@ var direction: String = "down"
 var show_bars: bool = false
 var selected: bool = false
 ## Presentation metadata from BattleScreen squad, never from the sim after rewards.
+const Relay := preload("res://ui/relay_display.gd")
+var relay_carrier := false
 var loaned := false
 const LOAN_BADGE: Texture2D = preload("res://ui/icons/loan.svg")
 
@@ -319,6 +321,7 @@ func _draw() -> void:
 		_draw_sprite(feet, alpha, burrow)
 		if _fall < 0.0 and not _home:
 			_draw_sign(team, alpha)
+			if relay_carrier: Relay.carrier_badge(self, s, direction, alpha)
 			_draw_status()
 			if show_bars:
 				_draw_bars()
@@ -588,6 +591,9 @@ func _draw_sign(team: Color, alpha: float) -> void:
 	var s := cell_px
 	var r := maxf(5.0, s * 0.09)
 	var at := Vector2(r + 3, r + 3)
+	if unit.art == "dalmatian" and not unit.is_foe:
+		r = clampf(s * .055, 3., 5.5)
+		at = Vector2(s-r-1. if direction == "left" else r+1., r+1.)
 	var dark := Color(0.05, 0.05, 0.05, alpha)
 	if unit.is_foe:
 		var tri := PackedVector2Array([at + Vector2(-r, -r), at + Vector2(r, -r), at + Vector2(0, r)])

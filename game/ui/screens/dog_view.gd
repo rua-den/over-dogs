@@ -336,17 +336,18 @@ func _clip() -> Dictionary:
 
 
 func _frame_at(clip: Dictionary) -> int:
+	var times: Array = clip.get("facing_ms", {}).get(facing,clip.ms) if art == "dalmatian" and not running else clip.ms
 	var total := 0.0
-	for part: Variant in clip.ms:
+	for part: Variant in times:
 		total += float(part)
 	var at := fmod(_ms, maxf(total, 1.0))
 	var index := 0
-	for part: Variant in clip.ms:
+	for part: Variant in times:
 		if at < float(part):
 			break
 		at -= float(part)
 		index += 1
-	return (index + frame_offset) % clip.ms.size()
+	return (index + frame_offset) % times.size()
 
 
 func _draw_plan() -> Dictionary:
