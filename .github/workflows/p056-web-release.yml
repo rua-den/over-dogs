@@ -1,4 +1,4 @@
-name: P056 release: official Web gameplay and exact deployment artifacts
+name: "P056 release: official Web gameplay and exact deployment artifacts"
 on:
   workflow_dispatch:
   push:
@@ -61,6 +61,7 @@ jobs:
           test -z "$(git -C _qa_baseline_checkout status --porcelain -- game)"
           test -z "$(git status --porcelain -- game)"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:game)" = e511ce65277d627c8360587861d6b8885967e942
           git merge-base --is-ancestor "$BASE_COMMIT" HEAD
           git diff --name-only "$BASE_COMMIT" HEAD -- game > "$out/product-paths.txt"
           while IFS= read -r p; do
@@ -80,7 +81,7 @@ jobs:
           test "$(git hash-object game/tests/test_web_motion_preference.gd)" = b2deda569e31ebf368083e2645b95a49d960bdea
           test "$(git hash-object game/tests/test_web_motion_preference.gd.uid)" = ae7da8c156428c65e8e281f887516b7d9dc5f566
           grep -Fx 'config/version="27.12.2026-patch016"' game/project.godot
-          (cd game/tools/web && python3 -m unittest test_package_web) 
+          (cd game/tools/web && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_package_web)
           sha256sum "$guard/package_web.py" "$guard/smoke_packaged_shell.cjs" "$guard/test_package_web.py" > "$out/exact-guarded-shell-tools.sha256"
           printf '%s\n' "$GUARDED_SHELL_COMMIT" > "$out/guarded-shell-commit.txt"
           printf '%s\n' "$BASE_COMMIT" > "$out/baseline-commit.txt"
