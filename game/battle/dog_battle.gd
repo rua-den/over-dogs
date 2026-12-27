@@ -86,6 +86,7 @@ var _called_pack := false
 ## Only weekly side-mode settlements need the exact initial stats, before meals
 ## or starting gauge are spent. No dependency on rewards here.
 var _challenge_start_squad: Array[Dictionary] = []
+var _restoration_squad: Array[Dictionary] = []
 var _conceal_mask: int = 0
 var _scare_rule: Dictionary = {}
 # Relay state exists only in opted-in encounters. relay_next counts delivered checkpoints.
@@ -358,6 +359,32 @@ static func _build_tables() -> void:
 	_dist = dist
 
 
+## The committed roster may be a proper ordered subset for this encounter only.
+## Snapshot exactly the input units (including first-fight meals and ownership), not
+## their mutated combat stats, and do not accept a setup preview or a side-mode build.
+func restoration_ids() -> Array[String]:
+	var ids: Array[String] = []
+	for member in _restoration_squad: ids.append(member.id)
+	return ids
+
+
+func restoration_matches(canonical: Dictionary, expected: Array[Dictionary], pm: int) -> bool:
+	if canonical.is_empty() or stage != canonical or _scale_foes != pm or _restoration_squad.is_empty():
+		return false
+	return _restoration_squad == expected
+
+
+func restoration_finished() -> bool:
+	if tick <= 0 or outcome not in ["won","lost"]:
+		return false
+	if stage.goal == "relay":
+		if relay_carrier < 0 or _route.is_empty(): return false
+		if outcome == "won":
+			return reason == "relay_delivered" and relay_next == _route.size() and units[relay_carrier].hp > 0
+		return (reason == "relay_carrier_ko" and units[relay_carrier].hp <= 0) or (reason == "timeout" and tick >= _max_ticks)
+	return stage.goal == "eliminate" and ((reason == "elimination" and ((_foe_alive == 0 and outcome == "won") or (_ally_alive == 0 and outcome == "lost"))) or (outcome == "lost" and reason == "timeout" and tick >= _max_ticks))
+
+
 func started_with_squad(expected: Array[Dictionary]) -> bool:
 	return not _challenge_start_squad.is_empty() and _challenge_start_squad == expected
 
@@ -374,6 +401,8 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		_hot_mask |= 1 << cell
 	if stage_data.get("mode") == "weekly":
 		_challenge_start_squad = squad.duplicate(true)
+	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 82 and not stage_data.has("mode"):
+		_restoration_squad = squad.duplicate(true)
 	_hold = stage_data["goal"] == "hold"
 	if stage_data["goal"] == "relay":
 		relay_carrier = formation.find(int(stage_data.relay.start))

@@ -47,8 +47,8 @@ func _export_case(name: String) -> void:
 
 
 func _run() -> void:
-	_check(GameData.stage_count() == 78 and GameData.stage(79).is_empty(), "78 authored stages; no fake stage 79")
-	if GameData.stage_count() != 78:
+	_check(GameData.stage_count() == 82 and GameData.stage(79).chapter == 13 and GameData.stage(83).is_empty(), "finite C13 follows preserved 78-stage original campaign")
+	if GameData.stage_count() != 82:
 		_finish()
 		return
 	var save := SaveStore.new(case_root)
@@ -121,7 +121,7 @@ func _run() -> void:
 	_check(pending.size() == 1 and pending[0].stage == 78 and pending[0].id == SPACE_ID and
 		not pending[0].text.is_empty() and player.max_open_stage() == 78, "stage 78 has a distinct finite pending ending")
 	_check(OLD_FLAG in player.state.seen and SPACE_FLAG not in player.state.seen and
-		not player.frontier_story_pending(), "ending 78 does not mutate reopened stage 60 flag or gate")
+		player.frontier_story_pending() and player.claim_stage(79).reason == "epilogue_pending", "ending 78 gates only the new home-side errand; 60 stays acknowledged")
 	var reopen := SaveStore.new(case_root)
 	world = reopen.load_state()
 	player = Player.new(world.player, func() -> String: return TODAY)
@@ -136,8 +136,8 @@ func _run() -> void:
 	var ack := SaveStore.new(case_root).load_state()
 	player = Player.new(ack.player, func() -> String: return TODAY)
 	_check(player.state == expected and player.unseen_epilogues().is_empty() and
-		player.state.seen.count(SPACE_FLAG) == 1 and player.max_open_stage() == 78,
-		"ack survives reopen exactly once; replay available without stage 79")
+		player.state.seen.count(SPACE_FLAG) == 1 and player.max_open_stage() == 79,
+		"ack survives reopen exactly once; replay and optional first restoration stage available")
 
 	for n: int in [77, 78, 78, 78, 78, 78, 78, 78, 78, 78]:
 		var rice := 492 if n == 77 else 498

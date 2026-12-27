@@ -535,7 +535,31 @@ func _join_level() -> int:
 # --- Thưởng ---
 
 ## Thưởng lần đầu của màn n. Người gọi chỉ gọi khi trận thắng.
-func claim_stage(n: int) -> Dictionary:
+## Temporary 1–5 deployment, retaining the saved party's order. Benched dogs grant
+## neither synergies nor action slots. The saved team/builds and meal are never changed.
+func restoration_squad(n: int, ids: Array) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if n < 79 or n > 82 or ids.is_empty() or ids.size() > TEAM_SIZE: return out
+	var previous := -1
+	for id: Variant in ids:
+		if not id is String or not state.dogs.has(id): return []
+		var index: int = state.team.find(id)
+		if index <= previous: return []
+		previous = index
+	for id: String in ids:
+		var unit := Progression.build_unit(id, state.dogs[id], state.slots, ids)
+		unit.name = dog_name(id)
+		unit.loaned = false
+		_apply_meal(unit)
+		out.append(unit)
+	return out
+
+
+func restoration_attempt_matches(n: int, proof: DogBattle) -> bool:
+	return n >= 79 and n <= 82 and proof != null and proof.restoration_matches(Progression.stage_for_battle(n), restoration_squad(n, proof.restoration_ids()), Progression.foe_pm(n))
+
+
+func claim_stage(n: int, proof: DogBattle = null) -> Dictionary:
 	if GameData.stage(n).is_empty():
 		return _no("unknown")
 	if n <= state.claimed:
@@ -544,6 +568,8 @@ func claim_stage(n: int) -> Dictionary:
 		return _no("order")
 	if n > max_open_stage():
 		return _no("epilogue_pending")
+	if n > SPACE_STAGE_COUNT and (not restoration_attempt_matches(n, proof) or not proof.restoration_finished() or proof.outcome != "won"):
+		return _no("not_cleared")
 	var eco := GameData.economy()
 	var rule: Dictionary = eco.stage_reward
 	var reward := {"rice": _stage_rice(n), "stone": int(rule.stone), "shards": {}, "item": "", "tier": 0, "dog": ""}
