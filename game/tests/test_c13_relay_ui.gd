@@ -294,6 +294,8 @@ func late_arrival() -> void:
 	ck(app.screen_name=="reward" and "dom" in app.screen.arrivals,"M82 opens actual recruit story")
 	if app.screen_name!="reward": return
 	await create_timer(1.0).timeout
+	var recruit: Control = app.screen.find_child("ArrivalDog",true,false)
+	ck(recruit != null and recruit.art=="dalmatian" and recruit.size==Vector2(190,190) and recruit.texture_filter==CanvasItem.TEXTURE_FILTER_LINEAR,"Đốm story uses scoped 190px linear native animation")
 	await shot("earned-story")
 	await click(app.screen.primary_button)
 	ck("story:dom" in app.player.state.seen,"story acknowledged")
