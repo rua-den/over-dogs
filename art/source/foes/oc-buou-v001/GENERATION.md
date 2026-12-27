@@ -1,0 +1,3 @@
+# One native ImageGen transparent original
+
+Source-only plan de724c7fc60b542eb0990cc413ff619e6a868d6e; exact prompt blob `f3893c6aa73492243370ad34a621f808c9ed58a0` trimEnd, all three ordered pinned references SHA-verified. One genuine native ImageGen call completed (~31.5 s), returned 785435 bytes PNG IHDR 887×1774 RGBA8, SHA256 `ee85f612709a3ff9b50f91a41f1a59419095fe2995473348a06923f2b5689e55`, Git blob `cc20fda987be65accc9ea80c59346759f8c050bd`. The raw original is unmodified. Visual review and crop/alpha/pose/anchor native gates pending. No claim of authored attack/run, imported texture, approval, game changes or release. No retry or fallback.

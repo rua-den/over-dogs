@@ -1,0 +1,121 @@
+{
+  "status": "EXACT_FINAL_FREEZE_PENDING_NATIVE_AND_WEB_GATES",
+  "asset": "oc-buou",
+  "native_imagegen": {
+    "calls": 1,
+    "plan_commit": "de724c7fc60b542eb0990cc413ff619e6a868d6e",
+    "prompt_blob": "f3893c6aa73492243370ad34a621f808c9ed58a0",
+    "prompt_transform": "trimEnd only",
+    "reference_lock_file": "reference-lock.json",
+    "transparent_background": true,
+    "elapsed_seconds": 31.5,
+    "fallback": false
+  },
+  "raw": {
+    "git_blob": "cc20fda987be65accc9ea80c59346759f8c050bd",
+    "sha256": "ee85f612709a3ff9b50f91a41f1a59419095fe2995473348a06923f2b5689e55",
+    "bytes": 785435,
+    "dimensions": [
+      887,
+      1774
+    ],
+    "mode": "RGBA8",
+    "file": "imagegen-master.png"
+  },
+  "target": {
+    "cell": 128,
+    "grid": [
+      2,
+      4
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "pivot": [
+      64,
+      119
+    ],
+    "ms": [
+      480,
+      420
+    ]
+  },
+  "max_pck_delta_bytes": 180000,
+  "derived": {
+    "file": "oc-buou_idle.png",
+    "git_blob": "a02cfdf498b7b7af291ee60247c4879dd612a87e",
+    "sha256": "fa38d876932dfd83e5c6685da0c4496dc60faacdf6db43033447b9d4ac6bf229",
+    "bytes": 80545,
+    "dimensions": [
+      256,
+      512
+    ],
+    "distinct_source_poses": 8,
+    "distinct_native_poses": 8,
+    "native_changed_pixels_gt24": [
+      330,
+      526,
+      651,
+      348
+    ],
+    "nearest48_changed_pixels_gt24": [
+      40,
+      74,
+      90,
+      53
+    ],
+    "native_border_max_alpha": 1,
+    "thumbnail_alpha32_bbox": [
+      34,
+      59,
+      63,
+      65
+    ],
+    "prep_design_review": "GO only for actual native preview; subsequent native A/B accepted, final rerun pending",
+    "actual_import_ctex": null,
+    "actual_PCK_delta": null
+  },
+  "preview": {
+    "head": "1c0c3bb6d4e1f5eda6a0d086f443b3d7f5273401",
+    "run": 52056388800,
+    "artifact": 17954900997,
+    "artifact_zip_sha256": "c90ade38643b2b1e4da7103e55711e90aa0eb68b04892f5108736a02c0568e22",
+    "design": "GO regular snail only",
+    "qa": "GO",
+    "snail_idle": "161/161",
+    "bat_idle": "161/161",
+    "same_input": {
+      "stage_ids": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "ticks": 866,
+      "events": 637,
+      "wins": 10,
+      "sha256": "b92c5901e8eb0b4a2bff7f6aa5c99dcd1f16449ae3aa6b2eb647eba6f44117cd"
+    },
+    "native_frames_total": 64,
+    "native_checks_total": 1128,
+    "preview_import_ctex_bytes": 68212,
+    "preview_import_ctex_sha256": "97f9f6425585ddeb8d4943b8cd9b5c6d260b23a11b86870cdd926f4957fbb0c5"
+  },
+  "final_import": {
+    "uid": "uid://cgpxja0yqnhxu",
+    "generated_from_real_preview": true,
+    "compression_mode": 0,
+    "mipmaps": true,
+    "reason": "Match existing native foe texture contract; exact native visual and PCK gates required because the preview engine default was no mipmaps"
+  },
+  "version": "27.12.2026-patch017"
+}
