@@ -11,6 +11,7 @@ signal fight_finished(result: Dictionary)
 signal fight_started
 
 const UiTheme := preload("res://ui/ui_theme.gd")
+const Lamps := preload("res://ui/paired_lamps.gd")
 const Relay := preload("res://ui/relay_display.gd")
 const Board := preload("res://ui/board.gd")
 const ResultPanel := preload("res://ui/result_panel.gd")
@@ -91,6 +92,9 @@ var _count_label: Label
 var _loan_count: Label
 var _loan_row: HBoxContainer
 var _hold_box: VBoxContainer
+var _lamp_bar: ProgressBar
+var _lamp_prev := 0
+var _lamp_reset_until := -1
 var _clock_label: Label
 var _ally_label: Label
 var _foe_label: Label
@@ -112,7 +116,8 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	var c13_title: bool = stage.get("id") is int and int(stage.id) in range(79,83) and String(stage.get("mode","")).is_empty()
 	if c13_title:
 		stage_name = Relay.stage_title(int(stage.id), stage_name)
-	if (_is_relay() and not _layout_usable()) or (not _is_relay() and DogBattle.check(stage, formation, squad, foe_pm) != ""):
+	var needs_assignment := _is_relay() or _is_paired()
+	if (needs_assignment and not _layout_usable()) or (not needs_assignment and DogBattle.check(stage, formation, squad, foe_pm) != ""):
 		formation = DEFAULT_CELLS.slice(0, squad.size())
 	speed = source_speed if source_speed in SPEEDS else 1
 	_overlay_host = overlay_host
@@ -131,7 +136,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	if c13_title:
+	if c13_title or Lamps.is_garden(stage):
 		# Keep the whole authored postal-stage title even with the live
 		# counts alongside it on compact phones; max two natural lines.
 		title.name = "RestorationStageHeading"
@@ -166,7 +171,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	_loan_row.hide()
 
 	_hold_box = VBoxContainer.new()
-	_hold_box.visible = stage.goal == "hold" or _tower_deadline() or _is_relay()
+	_hold_box.visible = stage.goal == "hold" or _tower_deadline() or _is_relay() or _is_paired()
 	_hold_box.add_theme_constant_override("separation", 0)
 	add_child(_hold_box)
 	_clock_label = UiTheme.label("", 13, UiTheme.GOLD, true)
@@ -183,6 +188,26 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 		relay_head.add_child(mail)
 		relay_head.add_child(_clock_label)
 		_hold_box.add_child(relay_head)
+	elif _is_paired():
+		var pair_head := HBoxContainer.new()
+		pair_head.alignment = BoxContainer.ALIGNMENT_CENTER
+		pair_head.add_theme_constant_override("separation",7)
+		pair_head.add_child(Lamps.badge())
+		pair_head.add_child(_clock_label)
+		_lamp_bar = ProgressBar.new()
+		_lamp_bar.name = "LampCharge"
+		_lamp_bar.custom_minimum_size = Vector2(70,8)
+		_lamp_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_lamp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lamp_bar.show_percentage = false
+		_lamp_bar.max_value = int(stage.paired_need_ticks)
+		for key: String in ["background","fill"]:
+			var box := StyleBoxFlat.new()
+			box.bg_color = Color("#3c5053") if key=="background" else UiTheme.GOLD
+			box.set_corner_radius_all(4)
+			_lamp_bar.add_theme_stylebox_override(key,box)
+		pair_head.add_child(_lamp_bar)
+		_hold_box.add_child(pair_head)
 	else:
 		_hold_box.add_child(_clock_label)
 	var clocks := HBoxContainer.new()
@@ -436,13 +461,17 @@ static func has_campaign_setup_tip(encounter: Dictionary) -> bool:
 
 func _refresh_setup() -> void:
 	BattleMusic.begin(self)
-	if _is_relay():
+	if _is_relay() or _is_paired():
 		sim = DogBattle.setup_view(stage, formation, squad, foe_pm)
-		var valid := sim != null and _relay_legal()
+		var valid := sim != null and (DogBattle.check(stage, formation, squad, foe_pm).is_empty() if _is_paired() else _relay_legal())
 		start_button.disabled = not valid
 		UiTheme.set_gold(start_button, valid)
 		start_button.tooltip_text = "" if valid else Relay.tr2("Đặt một cún của bạn lên túi thư.", "Place one of your dogs on the mailbag.")
-		_rebuild_reserve()
+		if _is_paired() and not valid:
+			start_button.tooltip_text = Lamps.tr2("Đặt một cún của bạn lên dấu tròn, một lên dấu thoi.", "Place one of your dogs on each marked tile.")
+			if squad.size()<2:
+				start_button.tooltip_text = Lamps.tr2("Vào Đội và chọn ít nhất hai cún.", "Open Team and choose at least two dogs.")
+		if _is_relay(): _rebuild_reserve()
 		if sim == null:
 			board.hide()
 			_text_label.text = Relay.tr2("Đội hình không hợp lệ. Bấm xếp lại.", "Invalid formation. Reset to arrange your dogs.")
@@ -467,6 +496,10 @@ func _refresh_setup() -> void:
 			_text_label.text = start_button.tooltip_text
 		else:
 			_text_label.text = Relay.tr2("Cún mang túi tự đi theo các đèn. Đừng để cún gục.", "The carrier follows the lamps. Keep it standing.")
+	elif _is_paired():
+		if _selected >= 0: _show_unit_card(_selected)
+		_text_label.text = start_button.tooltip_text if start_button.disabled else (Lamps.tr2("Chạm một ô bên mình để đổi vị trí.", "Tap another allied tile to swap places.") if _selected >= 0 else OdLocale.text(GameData.stage(int(stage.id)).get("tip", "")))
+		_text_label.accessibility_name = _text_label.text
 	elif _selected >= 0:
 		_text_label.text = OdLocale.text("Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ.")
 		_show_unit_card(_selected)
@@ -602,7 +635,7 @@ func _drop_cell(from: int, to: int) -> void:
 func tap_cell(cell: int) -> void:
 	if mode != Mode.SETUP:
 		return
-	if sim == null or (_is_relay() and cell in stage.get("blocked_cells", [])):
+	if sim == null or ((_is_relay() or _is_paired()) and cell in stage.get("blocked_cells", [])):
 		return
 	if _is_relay() and _reserve_index >= 0:
 		if cell >= 15 and cell < Board.COLS * Board.ROWS and not formation.has(cell):
@@ -669,7 +702,7 @@ func reset_formation() -> void:
 
 
 func start() -> void:
-	if (coach_step >= 0 and coach_step < 2) or (_is_relay() and not _relay_legal()):
+	if (coach_step >= 0 and coach_step < 2) or (_is_relay() and not _relay_legal()) or (_is_paired() and not DogBattle.check(stage, formation, squad, foe_pm).is_empty()):
 		return
 	if _is_relay():
 		_reserve_bar.hide()
@@ -710,7 +743,10 @@ func start() -> void:
 	board.selected_id = -1
 	board.range_id = -1
 	board.show_sim(sim, true, _start_squad)
+	_lamp_prev = 0
+	_lamp_reset_until = -1
 	_text_label.text = Relay.tr2("Bảo vệ cún mang thư tới đèn cuối.", "Protect the carrier to the final lamp.") if _is_relay() else OdLocale.text("Thanh vàng (lượt) đầy → cún tự đánh.")
+	if _is_paired(): _text_label.text = Lamps.tr2("Hai cún giữ đúng đèn, không có quái kề bên.", "Keep both dogs on their matching lamps, with no foe beside either.")
 	_update_status()
 	_intro_left = INTRO_MS
 	fight_started.emit()
@@ -802,6 +838,10 @@ func _process(delta: float) -> void:
 ## Một nhịp luật: cộng thanh cho bản hiển thị và xếp sự kiện mới vào hàng chờ.
 func step_sim() -> void:
 	sim.step()
+	if _is_paired():
+		var now := int(sim.get("paired_ticks"))
+		if _lamp_prev > 0 and now == 0: _lamp_reset_until = sim.tick + 5
+		_lamp_prev = now
 	board.begin_tick()
 	while _seen_events < sim.events.size():
 		_queue.append(sim.events[_seen_events])
@@ -877,6 +917,12 @@ func _update_status() -> void:
 	if _is_relay():
 		_clock_label.text = Relay.progress(sim.relay_next, stage.relay.waypoints.size())
 		_clock_label.accessibility_name = _clock_label.text
+	elif _is_paired():
+		var now := int(sim.get("paired_ticks"))
+		var reset := mode == Mode.FIGHT and now == 0 and sim.tick <= _lamp_reset_until
+		_lamp_bar.value = now
+		_clock_label.text = (Lamps.tr2("Bị ngắt · ", "Reset · ") if reset else "") + Lamps.clock(now,int(stage.paired_need_ticks))
+		_clock_label.accessibility_name = OdLocale.text("Sửa hai đèn") + ": " + _clock_label.text
 	elif stage.goal == "hold":
 		_clock_label.text = OdLocale.text("Trận %s / 90 giây · giữ 2/3 cọc", UiTheme.seconds(sim.tick * DogBattle.TICK_MS))
 		_ally_label.text = OdLocale.text("● Đàn %s / 20s", UiTheme.seconds(sim.hold_ms[0]))
@@ -969,6 +1015,10 @@ func _exit_tree() -> void:
 		finish_loading()
 	BattleMusic.end(self)
 	_close_overlays()
+
+func _is_paired() -> bool:
+	return stage.get("goal","") == "paired_repair"
+
 
 func _is_relay() -> bool:
 	return stage.get("goal", "") == "relay"

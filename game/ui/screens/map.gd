@@ -22,6 +22,7 @@ const SWAY: Array[float] = [0.12, 0.44, 0.76, 0.92, 0.62, 0.28, 0.06, 0.34, 0.68
 var lesson := false
 var _lesson_node_picked := false
 var selected: int = 1
+const Lamps := preload("res://ui/paired_lamps.gd")
 const Relay := preload("res://ui/relay_display.gd")
 var chapter: int = 1
 var stage_buttons: Dictionary = {}
@@ -383,6 +384,8 @@ func _draw_trail() -> void:
 				_trail.draw_colored_polygon(PackedVector2Array([start + Vector2(0, -11), end + Vector2(0, -17),
 						end - Vector2(6 * wing, 0), end + Vector2(0, 10), start + Vector2(0, 13)]), Color("#b53b26"))
 				_trail.draw_line(start, end, UiTheme.GOLD, 2.5)
+		elif GameData.stage(id).goal == "paired_repair":
+			Lamps.pair_icon(_trail,center+Vector2(32,-19),7.5)
 		elif GameData.stage(id).goal == "relay":
 			_trail.draw_texture_rect(Relay.BAG, Rect2(center + Vector2(22,-26), Vector2(22,22)),false)
 		elif GameData.stage(id).goal == "hold":
@@ -470,6 +473,7 @@ func _show_info() -> void:
 		node.queue_free()
 	var stage := GameData.stage(selected)
 	var goal: String = {"hold": "Giữ cọc", "survive": "Sống sót"}.get(stage.goal, "Đuổi hết quái")
+	if stage.goal == "paired_repair": goal = "Sửa hai đèn"
 	if stage.goal == "relay": goal = Relay.tr2("Giao thư", "Mail delivery")
 	var heading := wrapped(OdLocale.text("Màn %d · %s", [selected, Relay.stage_title(selected,OdLocale.text(stage.name))]), 18, UiTheme.INK, true)
 	var memory: Dictionary = {} if lesson else RecruitRelay.retrospective(player, selected)
