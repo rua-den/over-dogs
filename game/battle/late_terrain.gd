@@ -42,7 +42,10 @@ static func final_split(stage: Dictionary) -> bool:
 ## Common validation for authored campaign rows and runtime encounters.
 ## Check static connectivity here; actual turn movement also respects live unit occupancy.
 static func check_relay(stage: Dictionary) -> String:
-	if stage.get("goal") != "relay":
+	var goal: Variant = stage.get("goal")
+	if not goal is String:
+		return "invalid relay goal type"
+	if goal != "relay":
 		return "relay metadata requires relay goal" if stage.has("relay") else ""
 	var spec: Variant = stage.get("relay")
 	if not spec is Dictionary or not _integer(spec.get("start"), 15, CELLS - 1):

@@ -163,7 +163,7 @@ static func encounter_from_row(stage: Dictionary) -> Dictionary:
 			entry.shell_plates = placed.shell_plates
 			entry.pattern = "boss"
 		foes.append(entry)
-	var encounter := {"id": stage.id, "name": stage.name, "goal": stage.goal, "foes": foes}
+	var encounter := {"id": int(stage.id), "name": stage.name, "goal": stage.goal, "foes": foes}
 	for key: String in ["hot_cells", "blocked_cells", "conceal_cells", "current_cells", "light_cells", "cable_poles", "gust_pattern"]:
 		if stage.has(key):
 			encounter[key] = stage[key].duplicate(true)

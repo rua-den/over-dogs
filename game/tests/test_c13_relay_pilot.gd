@@ -30,7 +30,14 @@ func scenario(route: Array, opts: Dictionary = {}) -> DogBattle:
 	return DogBattle.create(st,[22],dogs,1000)
 
 func init_checks() -> void:
+	for n in range(1, 79):
+		var existing := Progression.stage_for_battle(n)
+		verify(typeof(existing.id) == TYPE_INT and existing.id == n, "legacy campaign stage ID type/value %d" % n)
+	var json_row := ROW.duplicate(true)
+	json_row.id = 80.0
+	verify(typeof(Progression.encounter_from_row(json_row).id) == TYPE_INT, "JSON stage ID normalized")
 	var st := Progression.encounter_from_row(ROW)
+	verify(LateTerrain.check_relay({"goal":1}) != "", "malformed goal rejected")
 	var dogs := squad(["milo"])
 	verify(DogBattle.check(st,[22],dogs,5250) == "", "valid owner/start")
 	verify(DogBattle.check(st,[21],dogs,5250) != "", "no carrier")
