@@ -21,6 +21,12 @@ const mime = {'.html':'text/html; charset=utf-8','.js':'application/javascript',
 // Passive diagnostic only: do not alter fetch/retry or strict acceptance.
 let activeCase='';
 const sentTransfers=[];
+const expectedByURL={};
+for(const label of ['candidate','candidate-debug']){
+  const key='/'+label+'/index.pck';
+  const bytes=fs.readFileSync(path.join(root,label,'index.pck'));
+  expectedByURL[key]={size:bytes.length,sha256:sha(bytes)};
+}
 const pckReq=url=>new URL(url,'http://127.0.0.1').pathname.endsWith('/index.pck');
 function slimHeaders(headers){
   const picked={};
@@ -40,7 +46,7 @@ const server=http.createServer((req,res)=>{
   const stream=fs.createReadStream(file);
   if(pckReq(req.url)){
     const row={case:activeCase,url:url.pathname,method:req.method,headers:slimHeaders(req.headers),
-      startWallMs:Date.now(),expectedSize:fs.statSync(file).size,expectedSHA256:sha(fs.readFileSync(file)),
+      startWallMs:Date.now(),expectedSize:expectedByURL[url.pathname].size,expectedSHA256:expectedByURL[url.pathname].sha256,
       status:200,bytesRead:0,finished:false,closed:false,streamEnded:false};
     sentTransfers.push(row);
     const digest=crypto.createHash('sha256');
@@ -103,8 +109,8 @@ async function runCase(browser,variant,input,reduce){
   const cdp=await ctx.newCDPSession(page);
   await cdp.send('Network.enable',{maxTotalBufferSize:125000000,maxResourceBufferSize:35000000});
   const byId=new Map(),bodyTasks=[];
-  rec.pckNetwork=[]; rec.pckExpectedSHA256=sha(fs.readFileSync(path.join(root,variant,'index.pck')));
-  rec.pckExpectedSize=fs.statSync(path.join(root,variant,'index.pck')).size;
+  rec.pckNetwork=[]; rec.pckExpectedSHA256=expectedByURL['/'+variant+'/index.pck'].sha256;
+  rec.pckExpectedSize=expectedByURL['/'+variant+'/index.pck'].size;
   cdp.on('Network.requestWillBeSent',e=>{
     if(!pckReq(e.request.url))return;
     const row={requestId:e.requestId,url:e.request.url,phase:rec.phase,time:e.timestamp,wallTime:e.wallTime,method:e.request.method,
