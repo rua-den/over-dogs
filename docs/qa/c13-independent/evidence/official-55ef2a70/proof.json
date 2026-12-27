@@ -1,0 +1,1365 @@
+{
+  "productionMutation": false,
+  "readOnlyStoreChecks": true,
+  "seedSHA": "03123d84fd1119b18685cfb90ae23f73597e9963ab43091c986eacfeb0882ece",
+  "browserErrors": [],
+  "failedRequests": [],
+  "consoleErrors": [],
+  "pck": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:40433/index.pck",
+      "bytes": 23601504,
+      "redirect": false,
+      "status": 200,
+      "cache": false,
+      "worker": false,
+      "contentLength": "23601504",
+      "finished": 1798356843402,
+      "bodySize": 23601504,
+      "bodySHA": "d5008c5bad50adf964dfe1bc71188c90e588940facc23804a15f88f6b16cd16f"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:40433/index.pck",
+      "bytes": 23601504,
+      "redirect": false,
+      "status": 200,
+      "cache": false,
+      "worker": false,
+      "contentLength": "23601504",
+      "finished": 1798356908703,
+      "bodySize": 23601504,
+      "bodySHA": "d5008c5bad50adf964dfe1bc71188c90e588940facc23804a15f88f6b16cd16f"
+    }
+  ],
+  "frames": [
+    {
+      "name": "001-first-game-screen",
+      "width": 320,
+      "height": 568,
+      "sha": "4dbf3e79c1218230cdf711de10fe32f02895b15f46d325c3b557485e358e7298",
+      "startMs": 1798356847037
+    },
+    {
+      "name": "M78-map",
+      "width": 320,
+      "height": 568,
+      "sha": "9f392a29abce9396c5580660cc9e19165afa851899d2d2bb14229ab4f7049b1c",
+      "startMs": 1798356847750
+    },
+    {
+      "name": "M78-setup",
+      "width": 320,
+      "height": 568,
+      "sha": "d1e1ad930d7142cac8935b390f3a832138881e67288857704096066048867336",
+      "startMs": 1798356848429
+    },
+    {
+      "name": "M78-live",
+      "width": 320,
+      "height": 568,
+      "sha": "581202dd21c89a71d74f2f549b057745c33884a6242fe72928e611367c12e359",
+      "startMs": 1798356849912
+    },
+    {
+      "name": "M78-actual-result",
+      "width": 320,
+      "height": 568,
+      "sha": "decc85117aaff423bf0c5ace30c309d4dde587807d72260411b8fc4a33729508",
+      "startMs": 1798356863878
+    },
+    {
+      "name": "M78-yard",
+      "width": 320,
+      "height": 568,
+      "sha": "bb4cd8fed708a7419b557113506afd58d3c438b7d34232e50ec8e63e7a7cf2db",
+      "startMs": 1798356864667
+    },
+    {
+      "name": "M78-receipt-or-arrival",
+      "width": 320,
+      "height": 568,
+      "sha": "59167875ff51e431af7f8054af015c0f57861c00797a661e47a3d9bfaaf78d34",
+      "startMs": 1798356865329
+    },
+    {
+      "name": "M78-confirmed",
+      "width": 320,
+      "height": 568,
+      "sha": "4a4697f64592b0a4501c49b85ffbb0c2cf9bed912ccd71ecf652679e8b94b0a1",
+      "startMs": 1798356865959
+    },
+    {
+      "name": "M79-map",
+      "width": 320,
+      "height": 568,
+      "sha": "432477c41bfa41d0ed777c09c2503bf00c15572b7d481ee3f4dbc9f7dbd4d09b",
+      "startMs": 1798356866633
+    },
+    {
+      "name": "M79-setup",
+      "width": 320,
+      "height": 568,
+      "sha": "0535a92707bc3b162d64de52bf1b7ddf49f08e52e61a336f2fdabe678c375bb8",
+      "startMs": 1798356867270
+    },
+    {
+      "name": "M79-live",
+      "width": 320,
+      "height": 568,
+      "sha": "bf00ce74542ed9f6aab927178d8517377446876d027fdf8915517ae7be4d43e7",
+      "startMs": 1798356868762
+    },
+    {
+      "name": "M79-actual-result",
+      "width": 320,
+      "height": 568,
+      "sha": "5bda7f2297e48ffcc0882bd462b01cc4557e4fad48e7badd64147c78066aac88",
+      "startMs": 1798356873921
+    },
+    {
+      "name": "M79-yard",
+      "width": 320,
+      "height": 568,
+      "sha": "ca33a6634cadc91dd79e2b655ca5381c6d3d9c04d386308592605255287090f4",
+      "startMs": 1798356874707
+    },
+    {
+      "name": "M80-map",
+      "width": 320,
+      "height": 568,
+      "sha": "abacad3b7c29b27cc539034742899ecec8bb3fb27ef6a1b80be40221cea13fd2",
+      "startMs": 1798356875361
+    },
+    {
+      "name": "M80-setup",
+      "width": 320,
+      "height": 568,
+      "sha": "223d6f4c0157530a2f922516e2e7251f3f0be267500a8f6d348c08dfc9fd9616",
+      "startMs": 1798356875987
+    },
+    {
+      "name": "M80-live",
+      "width": 320,
+      "height": 568,
+      "sha": "33fed63e036fe66064fcfd92317d7bc22e912bed85b075b82bc1a9fc98e08449",
+      "startMs": 1798356877878
+    },
+    {
+      "name": "M80-actual-result",
+      "width": 320,
+      "height": 568,
+      "sha": "6f8e2d7676b4a545a82a09843685b3148ae7bb49a683087c2660fd61ff0e65bc",
+      "startMs": 1798356882154
+    },
+    {
+      "name": "M80-yard",
+      "width": 320,
+      "height": 568,
+      "sha": "0848f3ad0d8d02d3e204d71f41667bff4d770b213ffd4d4c4b88b8d680bdc216",
+      "startMs": 1798356882918
+    },
+    {
+      "name": "M81-map",
+      "width": 320,
+      "height": 568,
+      "sha": "6ccc0a324015e8c4ad776ed2935898d910a6b539986015e1b2e40a8da73f8b18",
+      "startMs": 1798356883596
+    },
+    {
+      "name": "M81-setup",
+      "width": 320,
+      "height": 568,
+      "sha": "fda63ccf5019d82c0842d661d2288f9111648b88af649f3c8421eda924553f3a",
+      "startMs": 1798356884217
+    },
+    {
+      "name": "M81-live",
+      "width": 320,
+      "height": 568,
+      "sha": "b2e75cf80db308e04da488abca0a6cbc353da05fe287a51e1904949ff79e5433",
+      "startMs": 1798356886094
+    },
+    {
+      "name": "M81-actual-result",
+      "width": 320,
+      "height": 568,
+      "sha": "9e25ce03f4694e34459d684ec154d535fee14094bbbb0841a2f08da41e37bafa",
+      "startMs": 1798356893269
+    },
+    {
+      "name": "M81-yard",
+      "width": 320,
+      "height": 568,
+      "sha": "def96238e00f805efb2b23fccb667f3d4d9d53c591253a48dcb7e631c94a5079",
+      "startMs": 1798356894049
+    },
+    {
+      "name": "M82-map",
+      "width": 320,
+      "height": 568,
+      "sha": "06b5f3511ab9e64c2fcbbff629dbcb25c941387cc0dc7898733b8b1427baea7b",
+      "startMs": 1798356894722
+    },
+    {
+      "name": "M82-setup",
+      "width": 320,
+      "height": 568,
+      "sha": "632dfe6edd0ce092179568b55286a686fd9adf48aac0367839d7f2587ecfe827",
+      "startMs": 1798356895355
+    },
+    {
+      "name": "M82-live",
+      "width": 320,
+      "height": 568,
+      "sha": "1b043479bc4ac2138c663bdd9f1dca14f499c93c37dd12ce8722fbd5aeb7506a",
+      "startMs": 1798356897313
+    },
+    {
+      "name": "M82-actual-result",
+      "width": 320,
+      "height": 568,
+      "sha": "0d0db642440e068875dc3b55eb196e80674c714508d4784ee0b353ae5ae9a7bb",
+      "startMs": 1798356905280
+    },
+    {
+      "name": "M82-yard",
+      "width": 320,
+      "height": 568,
+      "sha": "bf97127f86a167a36830883a7dd0300f27afa8af78b1fd5412b50b82d8bdcc42",
+      "startMs": 1798356906037
+    },
+    {
+      "name": "M82-receipt-or-arrival",
+      "width": 320,
+      "height": 568,
+      "sha": "c98eda69aab152e844c80b0e194c6d00e23a1b2e46d5f546cb9916808d108eab",
+      "startMs": 1798356906665
+    },
+    {
+      "name": "M82-accepted-Dom",
+      "width": 320,
+      "height": 568,
+      "sha": "9cad51c14def9ae6dde364165e5ed76f729cb4b73ddba0a19df0bd41749f9a76",
+      "startMs": 1798356907488
+    },
+    {
+      "name": "M82-confirmed",
+      "width": 320,
+      "height": 568,
+      "sha": "0ea757254a90cfa41874f3dd12e3589687bb9a2b32d43c26559f49d6f9b79ad2",
+      "startMs": 1798356908129
+    },
+    {
+      "name": "M82-cold-reload",
+      "width": 320,
+      "height": 568,
+      "sha": "8fd1b5e76658211fcbaaf1a826be2f12d839de14aa238a7f4bbc26f5d52cddad",
+      "startMs": 1798356914865
+    },
+    {
+      "name": "replay-M82-map",
+      "width": 320,
+      "height": 568,
+      "sha": "0f9de5908d92df6e2d8ae1d2403f1b3ca6205b09c20771bd787810b8d97c93c1",
+      "startMs": 1798356915641
+    },
+    {
+      "name": "replay-M82-setup",
+      "width": 320,
+      "height": 568,
+      "sha": "632dfe6edd0ce092179568b55286a686fd9adf48aac0367839d7f2587ecfe827",
+      "startMs": 1798356916270
+    },
+    {
+      "name": "replay-M82-live",
+      "width": 320,
+      "height": 568,
+      "sha": "00838defdf339557b6610b12a844a49683d5e4ab9cacb917edf60a5bf2bc4a35",
+      "startMs": 1798356918137
+    },
+    {
+      "name": "replay-M82-actual-result",
+      "width": 320,
+      "height": 568,
+      "sha": "0b8e76abcddc28eaf34f3e083ce5b18d1325b2945a1d13e1d970b9fc1a324b46",
+      "startMs": 1798356926400
+    },
+    {
+      "name": "replay-M82-yard",
+      "width": 320,
+      "height": 568,
+      "sha": "c27a6376d92e3426f5151b11a7658a03b3a2bbf6f590e0c8edffd2e6f4ee271e",
+      "startMs": 1798356927173
+    },
+    {
+      "name": "M82-replay-receipt",
+      "width": 320,
+      "height": 568,
+      "sha": "9b3daead8f3f1b9ae1ca282629c26e33af7ffabf4fdf9531b95577bc089a973e",
+      "startMs": 1798356927818
+    }
+  ],
+  "browser": "140.0.7339.16",
+  "gpu": {
+    "webgl2": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "physicalCampaign": [
+    {
+      "label": "M78",
+      "before": {
+        "version": 5,
+        "revision": 1,
+        "battles": 0,
+        "claimed": 77,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": null,
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu"
+        ],
+        "rice": 960,
+        "shards": {
+          "muc": 5,
+          "vang": 33
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 0
+          }
+        ]
+      },
+      "after": {
+        "version": 5,
+        "revision": 2,
+        "battles": 1,
+        "claimed": 78,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": null,
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu"
+        ],
+        "rice": 2620,
+        "shards": {
+          "muc": 5,
+          "vang": 33
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 0
+          }
+        ]
+      },
+      "row": 333
+    },
+    {
+      "label": "M79",
+      "before": {
+        "version": 5,
+        "revision": 3,
+        "battles": 1,
+        "claimed": 78,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": null,
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu",
+          "epilogue:trai-dat-an-toan"
+        ],
+        "rice": 2620,
+        "shards": {
+          "muc": 5,
+          "vang": 33
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 0
+          }
+        ]
+      },
+      "after": {
+        "version": 5,
+        "revision": 4,
+        "battles": 2,
+        "claimed": 79,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": null,
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu",
+          "epilogue:trai-dat-an-toan"
+        ],
+        "rice": 4300,
+        "shards": {
+          "muc": 5,
+          "vang": 33
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 0
+          }
+        ]
+      },
+      "row": 333
+    },
+    {
+      "label": "M80",
+      "before": {
+        "version": 5,
+        "revision": 4,
+        "battles": 2,
+        "claimed": 79,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": null,
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu",
+          "epilogue:trai-dat-an-toan"
+        ],
+        "rice": 4300,
+        "shards": {
+          "muc": 5,
+          "vang": 33
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 0
+          }
+        ]
+      },
+      "after": {
+        "version": 5,
+        "revision": 5,
+        "battles": 3,
+        "claimed": 80,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": null,
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu",
+          "epilogue:trai-dat-an-toan"
+        ],
+        "rice": 6000,
+        "shards": {
+          "milo": 10,
+          "muc": 5,
+          "vang": 48
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 0
+          }
+        ]
+      },
+      "row": 333
+    },
+    {
+      "label": "M81",
+      "before": {
+        "version": 5,
+        "revision": 5,
+        "battles": 3,
+        "claimed": 80,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": null,
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu",
+          "epilogue:trai-dat-an-toan"
+        ],
+        "rice": 6000,
+        "shards": {
+          "milo": 10,
+          "muc": 5,
+          "vang": 48
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 0
+          }
+        ]
+      },
+      "after": {
+        "version": 5,
+        "revision": 6,
+        "battles": 4,
+        "claimed": 81,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": null,
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu",
+          "epilogue:trai-dat-an-toan"
+        ],
+        "rice": 7720,
+        "shards": {
+          "milo": 10,
+          "muc": 5,
+          "vang": 48
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 0
+          }
+        ]
+      },
+      "row": 333
+    },
+    {
+      "label": "M82",
+      "before": {
+        "version": 5,
+        "revision": 6,
+        "battles": 4,
+        "claimed": 81,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": null,
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu",
+          "epilogue:trai-dat-an-toan"
+        ],
+        "rice": 7720,
+        "shards": {
+          "milo": 10,
+          "muc": 5,
+          "vang": 48
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 0
+          }
+        ]
+      },
+      "after": {
+        "version": 5,
+        "revision": 7,
+        "battles": 5,
+        "claimed": 82,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "dom",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": {
+          "gear": {},
+          "level": 26,
+          "star": 1
+        },
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu",
+          "epilogue:trai-dat-an-toan"
+        ],
+        "rice": 9460,
+        "shards": {
+          "milo": 10,
+          "muc": 5,
+          "vang": 48
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 0
+          }
+        ]
+      },
+      "row": 317
+    },
+    {
+      "label": "replay-M82",
+      "before": {
+        "version": 5,
+        "revision": 8,
+        "battles": 5,
+        "claimed": 82,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "dom",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": {
+          "gear": {},
+          "level": 26,
+          "star": 1
+        },
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu",
+          "epilogue:trai-dat-an-toan",
+          "story:dom"
+        ],
+        "rice": 9460,
+        "shards": {
+          "milo": 10,
+          "muc": 5,
+          "vang": 48
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 0
+          }
+        ]
+      },
+      "after": {
+        "version": 5,
+        "revision": 9,
+        "battles": 6,
+        "claimed": 82,
+        "team": [
+          "vang",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "dogs": [
+          "bao",
+          "bap",
+          "bong",
+          "dau",
+          "dom",
+          "lap",
+          "milo",
+          "muc",
+          "vang",
+          "xoay",
+          "xu"
+        ],
+        "dom": {
+          "gear": {},
+          "level": 26,
+          "star": 1
+        },
+        "seen": [
+          "fed",
+          "epilogue:vet-sang-sau-gieng-co",
+          "story:muc",
+          "story:milo",
+          "story:bap",
+          "story:lap",
+          "story:bao",
+          "story:dau",
+          "story:xoay",
+          "story:bong",
+          "story:xu",
+          "epilogue:trai-dat-an-toan",
+          "story:dom"
+        ],
+        "rice": 9982,
+        "shards": {
+          "milo": 10,
+          "muc": 5,
+          "vang": 48
+        },
+        "days": [
+          {
+            "daily": true,
+            "day": "2026-12-27",
+            "quest_split": {
+              "basis": 1,
+              "chest": true,
+              "day": "2026-12-27",
+              "finished": false,
+              "quest": false,
+              "split": false
+            },
+            "replays": 1
+          }
+        ]
+      },
+      "row": 333
+    }
+  ],
+  "replay": {
+    "before": {
+      "version": 5,
+      "revision": 8,
+      "battles": 5,
+      "claimed": 82,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "dogs": [
+        "bao",
+        "bap",
+        "bong",
+        "dau",
+        "dom",
+        "lap",
+        "milo",
+        "muc",
+        "vang",
+        "xoay",
+        "xu"
+      ],
+      "dom": {
+        "gear": {},
+        "level": 26,
+        "star": 1
+      },
+      "seen": [
+        "fed",
+        "epilogue:vet-sang-sau-gieng-co",
+        "story:muc",
+        "story:milo",
+        "story:bap",
+        "story:lap",
+        "story:bao",
+        "story:dau",
+        "story:xoay",
+        "story:bong",
+        "story:xu",
+        "epilogue:trai-dat-an-toan",
+        "story:dom"
+      ],
+      "rice": 9460,
+      "shards": {
+        "milo": 10,
+        "muc": 5,
+        "vang": 48
+      },
+      "days": [
+        {
+          "daily": true,
+          "day": "2026-12-27",
+          "quest_split": {
+            "basis": 1,
+            "chest": true,
+            "day": "2026-12-27",
+            "finished": false,
+            "quest": false,
+            "split": false
+          },
+          "replays": 0
+        }
+      ]
+    },
+    "after": {
+      "version": 5,
+      "revision": 9,
+      "battles": 6,
+      "claimed": 82,
+      "team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "dogs": [
+        "bao",
+        "bap",
+        "bong",
+        "dau",
+        "dom",
+        "lap",
+        "milo",
+        "muc",
+        "vang",
+        "xoay",
+        "xu"
+      ],
+      "dom": {
+        "gear": {},
+        "level": 26,
+        "star": 1
+      },
+      "seen": [
+        "fed",
+        "epilogue:vet-sang-sau-gieng-co",
+        "story:muc",
+        "story:milo",
+        "story:bap",
+        "story:lap",
+        "story:bao",
+        "story:dau",
+        "story:xoay",
+        "story:bong",
+        "story:xu",
+        "epilogue:trai-dat-an-toan",
+        "story:dom"
+      ],
+      "rice": 9982,
+      "shards": {
+        "milo": 10,
+        "muc": 5,
+        "vang": 48
+      },
+      "days": [
+        {
+          "daily": true,
+          "day": "2026-12-27",
+          "quest_split": {
+            "basis": 1,
+            "chest": true,
+            "day": "2026-12-27",
+            "finished": false,
+            "quest": false,
+            "split": false
+          },
+          "replays": 1
+        }
+      ]
+    }
+  },
+  "campaignFinal": {
+    "version": 5,
+    "revision": 9,
+    "battles": 6,
+    "claimed": 82,
+    "team": [
+      "vang",
+      "muc",
+      "milo",
+      "bap",
+      "lap"
+    ],
+    "dogs": [
+      "bao",
+      "bap",
+      "bong",
+      "dau",
+      "dom",
+      "lap",
+      "milo",
+      "muc",
+      "vang",
+      "xoay",
+      "xu"
+    ],
+    "dom": {
+      "gear": {},
+      "level": 26,
+      "star": 1
+    },
+    "seen": [
+      "fed",
+      "epilogue:vet-sang-sau-gieng-co",
+      "story:muc",
+      "story:milo",
+      "story:bap",
+      "story:lap",
+      "story:bao",
+      "story:dau",
+      "story:xoay",
+      "story:bong",
+      "story:xu",
+      "epilogue:trai-dat-an-toan",
+      "story:dom"
+    ],
+    "rice": 9982,
+    "shards": {
+      "milo": 10,
+      "muc": 5,
+      "vang": 48
+    },
+    "days": [
+      {
+        "daily": true,
+        "day": "2026-12-27",
+        "quest_split": {
+          "basis": 1,
+          "chest": true,
+          "day": "2026-12-27",
+          "finished": false,
+          "quest": false,
+          "split": false
+        },
+        "replays": 1
+      }
+    ]
+  },
+  "routeStatus": "FULL_M78_TO_DOM_RELOAD_REPLAY",
+  "save": {
+    "version": 5,
+    "revision": 9,
+    "battles": 6,
+    "claimed": 82,
+    "team": [
+      "vang",
+      "muc",
+      "milo",
+      "bap",
+      "lap"
+    ],
+    "dogs": [
+      "bao",
+      "bap",
+      "bong",
+      "dau",
+      "dom",
+      "lap",
+      "milo",
+      "muc",
+      "vang",
+      "xoay",
+      "xu"
+    ],
+    "dom": {
+      "gear": {},
+      "level": 26,
+      "star": 1
+    },
+    "seen": [
+      "fed",
+      "epilogue:vet-sang-sau-gieng-co",
+      "story:muc",
+      "story:milo",
+      "story:bap",
+      "story:lap",
+      "story:bao",
+      "story:dau",
+      "story:xoay",
+      "story:bong",
+      "story:xu",
+      "epilogue:trai-dat-an-toan",
+      "story:dom"
+    ],
+    "rice": 9982,
+    "shards": {
+      "milo": 10,
+      "muc": 5,
+      "vang": 48
+    },
+    "days": [
+      {
+        "daily": true,
+        "day": "2026-12-27",
+        "quest_split": {
+          "basis": 1,
+          "chest": true,
+          "day": "2026-12-27",
+          "finished": false,
+          "quest": false,
+          "split": false
+        },
+        "replays": 1
+      }
+    ]
+  },
+  "finish": "completed",
+  "serverPCK": [
+    {
+      "method": "GET",
+      "size": 23601504,
+      "sha": "d5008c5bad50adf964dfe1bc71188c90e588940facc23804a15f88f6b16cd16f",
+      "finished": true,
+      "finishMs": 1798356843352
+    },
+    {
+      "method": "GET",
+      "size": 23601504,
+      "sha": "d5008c5bad50adf964dfe1bc71188c90e588940facc23804a15f88f6b16cd16f",
+      "finished": true,
+      "finishMs": 1798356908650
+    }
+  ]
+}

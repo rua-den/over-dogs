@@ -141,3 +141,84 @@ jobs:
           path: ${{ runner.temp }}/c13-proof
           retention-days: 7
           if-no-files-found: warn
+  full-native:
+    name: 'Full original repository native suite, no sparse checkout'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c13-independent
+      - id: exact
+        shell: bash
+        run: |
+          set -euo pipefail
+          hash="$(jq -er .productSHA docs/qa/c13-independent/web-target.json)"
+          [[ "$hash" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$hash" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.exact.outputs.sha }}
+          path: complete-source
+          persist-credentials: false
+          lfs: true
+      - name: 'Inventory and import authoritative source, then run every native suite'
+        shell: bash
+        env:
+          TARGET: ${{ steps.exact.outputs.sha }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c13-native"; mkdir -p "$out"
+          cd complete-source
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test -z "$(git status --porcelain)"
+          test "$(git config --bool core.sparseCheckout || echo false)" = false
+          git rev-parse HEAD HEAD:game >"$out/source.txt"
+          find game/tests -maxdepth 1 -name 'test_*.gd' -type f | sort > "$out/all-files.txt"
+          test "$(wc -l <"$out/all-files.txt")" -ge 125
+          version=4.8-stable
+          url="https://github.com/godotengine/godot-builds/releases/download/$version"
+          curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/godot-native.zip" "$url/Godot_v${version}_linux.x86_64.zip"
+          export GODOT="$RUNNER_TEMP/godot-native"
+          unzip -p "$RUNNER_TEMP/godot-native.zip" "Godot_v${version}_linux.x86_64" > "$GODOT"
+          chmod 700 "$GODOT"
+          echo "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  $GODOT" | sha256sum --check
+          "$GODOT" --version | tee "$out/version.txt" | grep -F '4.8.stable.official.6b1d9928d'
+          bash game/tests/run_all.sh | tee "$out/run_all.log"
+          good="$(grep -c '^ĐẠT ' "$out/run_all.log")"; count="$(wc -l < "$out/all-files.txt")"; test "$good" -eq "$count"
+          grep -F "Đã chạy $count tệp kiểm tra" "$out/run_all.log"
+          printf '%s/%s actual existing suites PASS; scope full checkout\n' "$good" "$count" | tee "$out/summary.txt"
+      - name: 'Independent controls: trace old stages, edges, two real-roster sweeps, actual receipt and loss'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c13-native"; export GODOT="$RUNNER_TEMP/godot-native"
+          qa="$GITHUB_WORKSPACE/docs/qa/c13-independent"; src="$GITHUB_WORKSPACE/complete-source/game"
+          seed=/tmp/overdogs-c13-qa-frontier77; mkdir -p "$seed"; cp "$qa/frontier-77/save.json" "$seed/save.json"
+          run() { name="$1"; shift; "$GODOT" --headless --path "$src" -s "$@" >"$out/$name.log" 2>&1; tail -n 3 "$out/$name.log"; ! grep -qE 'SCRIPT ERROR|Parse Error' "$out/$name.log"; }
+          native=/tmp/overdogs-c13-qa-native-final
+          run first-clear "$qa/native-first-clear.gd" -- "$native" "$seed/save.json"
+          grep -F 'has_dom=true' "$out/first-clear.log"
+          run ko "$qa/native-loss.gd" -- /tmp/overdogs-c13-qa-loss-final "$native/after-79.json"
+          grep -F 'NATIVE_KO M80' "$out/ko.log"
+          run old78 "$qa/old78-oracle.gd"
+          grep -F 'all_sha256=4ea10157eef5718e4b3f8017d709b3a1b0e99abddf6c807022e54d7740137c9d' "$out/old78.log"
+          run typed "$qa/typed-old-inputs.gd"
+          grep -F '39a435d8617c3eb3aac34dced37092e87bf4b95609b04301c41a2228ca4e610c 78/78 integer IDs' "$out/typed.log"
+          run edges "$qa/edge-pilot.gd"
+          grep -F 'PASS=299 FAIL=0' "$out/edges.log"
+          run matrix864 "$qa/stall-sweep.gd"
+          grep -F 'early_stranded=0 wiped_stranded=0' "$out/matrix864.log"
+          run wider "$qa/wider-real-owned.gd" -- "$seed"
+          grep -F 'early_stalled=0 other_postwipe_timeouts=0' "$out/wider.log"
+      - name: 'Retain full logs including failures, no deployment'
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-c13-all-native-${{ steps.exact.outputs.sha }}
+          path: ${{ runner.temp }}/c13-native
+          retention-days: 7
+          if-no-files-found: warn
