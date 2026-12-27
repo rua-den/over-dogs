@@ -1,0 +1,718 @@
+{
+	"captures": [
+		{
+			"field_rect": [
+				8.0,
+				85.8399963378906,
+				344.0,
+				284.160003662109
+			],
+			"frame": "vi-320-map-M79.png",
+			"map_tint": "fff2dfff",
+			"map_window_rect": [
+				8.0,
+				178.0,
+				344.0,
+				192.0
+			],
+			"scroll": 214.0,
+			"scroll_max": 214.0,
+			"stage": 79,
+			"stage_rect": [
+				62.6231079101562,
+				268.783111572266,
+				58.433780670166,
+				58.433780670166
+			],
+			"status": "Chương 13 · Đã qua 3/4 màn · Nền tạm",
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"field_rect": [
+				8.0,
+				85.8399963378906,
+				344.0,
+				284.160003662109
+			],
+			"frame": "vi-320-map-bottom-M79.png",
+			"map_tint": "fff2dfff",
+			"map_window_rect": [
+				8.0,
+				178.0,
+				344.0,
+				192.0
+			],
+			"scroll": 214.0,
+			"scroll_max": 214.0,
+			"stage": 79,
+			"stage_rect": [
+				62.6589202880859,
+				268.818939208984,
+				58.3621482849121,
+				58.3621482849121
+			],
+			"status": "Chương 13 · Đã qua 3/4 màn · Nền tạm",
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"field_rect": [
+				8.0,
+				178.0,
+				344.0,
+				318.200012207031
+			],
+			"frame": "vi-320-map-top-M82.png",
+			"map_tint": "fff2dfff",
+			"map_window_rect": [
+				8.0,
+				178.0,
+				344.0,
+				215.0
+			],
+			"scroll": 0.0,
+			"scroll_max": 191.0,
+			"stage": 82,
+			"stage_rect": [
+				248.281616210938,
+				242.841613769531,
+				58.3167572021484,
+				58.3167572021484
+			],
+			"status": "Chương 13 · Đã qua 3/4 màn · Nền tạm",
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				64.0,
+				344.0,
+				463.0
+			],
+			"carrier": -1,
+			"cell_px": 68.0,
+			"foes": 4,
+			"frame": "vi-320-M79-setup.png",
+			"mode": 0,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 79,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"carrier": -1,
+			"cell_px": 68.0,
+			"foes": 4,
+			"frame": "vi-320-M79-fight.png",
+			"mode": 1,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 79,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				90.0,
+				344.0,
+				440.0
+			],
+			"carrier": -1,
+			"cell_px": 68.0,
+			"foes": 4,
+			"frame": "vi-320-M80-setup.png",
+			"mode": 0,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 80,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				94.0,
+				344.0,
+				432.0
+			],
+			"carrier": 0,
+			"cell_px": 65.0,
+			"foes": 4,
+			"frame": "vi-320-M80-fight.png",
+			"mode": 1,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 80,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				94.0,
+				344.0,
+				432.0
+			],
+			"carrier": 0,
+			"cell_px": 65.0,
+			"foes": 4,
+			"frame": "vi-320-M80-stamp.png",
+			"mode": 1,
+			"relay_next": 1,
+			"sim_tick": 18,
+			"stage": 80,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				90.0,
+				344.0,
+				440.0
+			],
+			"carrier": -1,
+			"cell_px": 68.0,
+			"foes": 4,
+			"frame": "vi-320-M81-setup.png",
+			"mode": 0,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 81,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				94.0,
+				344.0,
+				432.0
+			],
+			"carrier": 0,
+			"cell_px": 65.0,
+			"foes": 4,
+			"frame": "vi-320-M81-fight.png",
+			"mode": 1,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 81,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				90.0,
+				344.0,
+				440.0
+			],
+			"carrier": -1,
+			"cell_px": 68.0,
+			"foes": 5,
+			"frame": "vi-320-M82-setup.png",
+			"mode": 0,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 82,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				94.0,
+				344.0,
+				432.0
+			],
+			"carrier": 0,
+			"cell_px": 65.0,
+			"foes": 5,
+			"frame": "vi-320-M82-fight.png",
+			"mode": 1,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 82,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				94.0,
+				344.0,
+				432.0
+			],
+			"carrier": 0,
+			"cell_px": 65.0,
+			"foes": 5,
+			"frame": "vi-320-M82-stamp.png",
+			"mode": 1,
+			"relay_next": 1,
+			"sim_tick": 26,
+			"stage": 82,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				320,
+				568
+			]
+		},
+		{
+			"field_rect": [
+				8.0,
+				19.1999969482422,
+				344.0,
+				532.799987792969
+			],
+			"frame": "en-412-map-M79.png",
+			"map_tint": "fff2dfff",
+			"map_window_rect": [
+				8.0,
+				192.0,
+				344.0,
+				360.0
+			],
+			"scroll": 46.0,
+			"scroll_max": 46.0,
+			"stage": 79,
+			"stage_rect": [
+				62.8399963378906,
+				451.0,
+				58.0,
+				58.0
+			],
+			"status": "Chapter 13 · 3/4 cleared · Temporary art",
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"field_rect": [
+				8.0,
+				19.1999969482422,
+				344.0,
+				532.799987792969
+			],
+			"frame": "en-412-map-bottom-M79.png",
+			"map_tint": "fff2dfff",
+			"map_window_rect": [
+				8.0,
+				192.0,
+				344.0,
+				360.0
+			],
+			"scroll": 46.0,
+			"scroll_max": 46.0,
+			"stage": 79,
+			"stage_rect": [
+				62.8399963378906,
+				451.0,
+				58.0,
+				58.0
+			],
+			"status": "Chapter 13 · 3/4 cleared · Temporary art",
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"field_rect": [
+				8.0,
+				192.0,
+				344.0,
+				532.799987792969
+			],
+			"frame": "en-412-map-top-M82.png",
+			"map_tint": "fff2dfff",
+			"map_window_rect": [
+				8.0,
+				192.0,
+				344.0,
+				360.0
+			],
+			"scroll": 0.0,
+			"scroll_max": 46.0,
+			"stage": 82,
+			"stage_rect": [
+				248.440002441406,
+				257.0,
+				58.0,
+				58.0
+			],
+			"status": "Chapter 13 · 3/4 cleared · Temporary art",
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				64.0,
+				344.0,
+				622.0
+			],
+			"carrier": -1,
+			"cell_px": 68.0,
+			"foes": 4,
+			"frame": "en-412-M79-setup.png",
+			"mode": 0,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 79,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"carrier": -1,
+			"cell_px": 68.0,
+			"foes": 4,
+			"frame": "en-412-M79-fight.png",
+			"mode": 1,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 79,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				90.0,
+				344.0,
+				599.0
+			],
+			"carrier": -1,
+			"cell_px": 68.0,
+			"foes": 4,
+			"frame": "en-412-M80-setup.png",
+			"mode": 0,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 80,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				94.0,
+				344.0,
+				591.0
+			],
+			"carrier": 0,
+			"cell_px": 68.0,
+			"foes": 4,
+			"frame": "en-412-M80-fight.png",
+			"mode": 1,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 80,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				94.0,
+				344.0,
+				591.0
+			],
+			"carrier": 0,
+			"cell_px": 68.0,
+			"foes": 4,
+			"frame": "en-412-M80-stamp.png",
+			"mode": 1,
+			"relay_next": 1,
+			"sim_tick": 18,
+			"stage": 80,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				90.0,
+				344.0,
+				599.0
+			],
+			"carrier": -1,
+			"cell_px": 68.0,
+			"foes": 4,
+			"frame": "en-412-M81-setup.png",
+			"mode": 0,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 81,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				94.0,
+				344.0,
+				591.0
+			],
+			"carrier": 0,
+			"cell_px": 68.0,
+			"foes": 4,
+			"frame": "en-412-M81-fight.png",
+			"mode": 1,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 81,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				90.0,
+				344.0,
+				599.0
+			],
+			"carrier": -1,
+			"cell_px": 68.0,
+			"foes": 5,
+			"frame": "en-412-M82-setup.png",
+			"mode": 0,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 82,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				94.0,
+				344.0,
+				591.0
+			],
+			"carrier": 0,
+			"cell_px": 68.0,
+			"foes": 5,
+			"frame": "en-412-M82-fight.png",
+			"mode": 1,
+			"relay_next": 0,
+			"sim_tick": 0,
+			"stage": 82,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		},
+		{
+			"board_rect": [
+				8.0,
+				94.0,
+				344.0,
+				591.0
+			],
+			"carrier": 0,
+			"cell_px": 68.0,
+			"foes": 5,
+			"frame": "en-412-M82-stamp.png",
+			"mode": 1,
+			"relay_next": 1,
+			"sim_tick": 26,
+			"stage": 82,
+			"texture": "res://assets/bg/ground-buu-tram.webp",
+			"texture_px": [
+				640,
+				640
+			],
+			"viewport": [
+				412,
+				915
+			]
+		}
+	],
+	"checks": 423,
+	"failures": 0,
+	"fixture": "M81 frontier, late-game level50/star2 test fixture; no production save/earned claim",
+	"renderer": "X11"
+}
