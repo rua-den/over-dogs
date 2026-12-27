@@ -1,0 +1,18 @@
+{
+  "standalone_imports": {
+    "dalmatian.webp-3aecf9888e823a7e1c54172ecc52596e.ctex": {
+      "bytes": 3264,
+      "sha256": "d4b470fa06e1525d4073f61eebcfb1bc5714712eb55f979704f1b002238566eb"
+    },
+    "dalmatian_idle.png-ca4fef6f22f7e866eb5f9591f9358e46.ctex": {
+      "bytes": 67008,
+      "sha256": "edccf942ba28716e28099d93d89edc7302db356fe9a0c8e29a2ed4833614d405"
+    },
+    "dalmatian_run.png-d52c004ecd122ef1553337fc2400caf4.ctex": {
+      "bytes": 202340,
+      "sha256": "d84915230798e3c2de5e7fb36d34502b561a9c2987ca6e2122eb7ad081aca22a"
+    }
+  },
+  "sum_standalone_ctex_bytes": 272612,
+  "not_pck_delta": true
+}

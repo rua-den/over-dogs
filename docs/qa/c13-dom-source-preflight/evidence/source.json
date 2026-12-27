@@ -1,0 +1,28 @@
+{
+  "assets/portraits/dalmatian.webp": {
+    "source": "prototypes/p0a5-04/art/roster-v003/dalmatian-v2.webp",
+    "bytes": 2622,
+    "sha256": "68612cdd8563ad9f2ca47846485e413d20703399206e365acc0ed63ac8a69cfc",
+    "recipe_from": "assets/portraits/milo.webp.import",
+    "expected_ctex": ".godot/imported/dalmatian.webp-3aecf9888e823a7e1c54172ecc52596e.ctex"
+  },
+  "assets/sprites/dalmatian_idle.png": {
+    "source": "prototypes/p0a5-04/art/battle-idle-v1/dalmatian.png",
+    "bytes": 25437,
+    "sha256": "b3758b8eb1a9caaec1bba465a6f50b1e5153e0272974b37d201df363a3563cdc",
+    "recipe_from": "assets/sprites/phu-quoc_idle.png.import",
+    "expected_ctex": ".godot/imported/dalmatian_idle.png-ca4fef6f22f7e866eb5f9591f9358e46.ctex"
+  },
+  "assets/sprites/dalmatian_run.png": {
+    "source": "prototypes/p0a5-04/art/run-v2/dalmatian.png",
+    "bytes": 173239,
+    "sha256": "3d27d2e97285f9f3ec0b09b90c467172e00bb83e6774896cd649f50315e75b3d",
+    "recipe_from": "assets/sprites/phu-quoc_run.png.import",
+    "expected_ctex": ".godot/imported/dalmatian_run.png-d52c004ecd122ef1553337fc2400caf4.ctex"
+  },
+  "assets/sprites/dalmatian_run.json": {
+    "source": "prototypes/p0a5-04/art/run-v2/dalmatian.json",
+    "bytes": 4406,
+    "sha256": "015545caeb756f86445d18deb2a28e712b02c2c759676d411b6a6847585c7f7b"
+  }
+}

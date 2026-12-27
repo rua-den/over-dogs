@@ -1,0 +1,17 @@
+# Đốm • source-only qualification
+
+**Artwork: GO for private integration. Gameplay ownership / production routing: NOT_RUN.** This throwaway QA branch does not add a playable dog or change patch018 game code. The photos below are captures of a synthetic diagnostic layout, not screenshots of an organically recruited dog.
+
+[Exact independent Linux/X11 Godot run](https://github.com/rua-den/over-dogs/actions/runs/52073815959) · patch018 canonical game tree `39c420ba06f082657d7e688a0aafd4cd02447708` · 214 checks passed, zero failures; 48 pose samples / two framebuffers, 960 × 610. Exact Godot 4.8 release, Mesa llvmpipe; not a phone or speed measurement.
+
+| Actual patch018 UnitToken at 44px | Actual patch018 UnitToken at 100px |
+|---|---|
+| ![44px plus the real bare Profile hero and thumbnail](evidence/dom-44-graphite.png) | ![100px plus the real bare Profile hero and thumbnail](evidence/dom-100-earth.png) |
+
+**What was actually tested.** Private staging copied canonical portrait, Idle/Run atlas and Run JSON with four independently pinned SHA256s. Stock production `SpriteDb` reads the current Idle catalogue and actual run-v2 schema. Its unmodified pre-integration allowlist does *not* activate Dalmatian Run on its own; only the temporary capture fixture supplies it. The genuine `UnitToken` consumes the clip with its stock filtering, pivot, locomotion rendering and clock; the bare hero uses the real `Profile._big_view` method, not a rebuilt thumbnail. In the canonical gameplay state there still is no owned/playable Đốm on patch018. Timing and clip bounds are independently checked, including the special rear Idle 640/420ms instead of default 1180/150ms. Run: 90/95/80/95ms. Four ordered down/left/right/up; 8 original Idle and 16 original Run poses. Every frame within a direction differs; the right frames are not literal mirror copies. Both sources foot-anchor at (64,119), contacts at Run frames 1 and 3. [Sources](evidence/source.json) · [clock, alpha and raw observations](evidence/observations.json) · [hashes](evidence/SHA256SUMS).
+
+**Visual review.** The tall slim outline, ivory body with dark spots and dark ears are readable on both samples; rear view remains distinct from front, and Run has different stretched/gathered silhouettes. No new bodies or synthesized extra action. **Integration issue:** the existing ally circle covers the eye/ear in left Idle at both sizes. Do not repaint the dog. Test a cell-edge/rim marker versus current marker (do not add another icon over the head); verify Idle/Run with bars on/off, occupied neighboring cells, actual terrain and a carrier/brace badge if applicable. The test grid itself is not playtest evidence.
+
+**Budget.** Three isolated real lossless imported CTEX: 3,264 B portrait; 67,008 B Idle; 202,340 B Run = **272,612 B** ([recipe/size/hash](evidence/ctex.json)). Not total exported PCK growth: compiled game/UI, resource remaps/UIDs, run JSON and terrain are extra. Against patch018 23,304,376 B, target C13 aggregate ≤445,624 net for a 250KB reserve below 24MB. Do not commit a production terrain size claim until exact exporter output.
+
+**Still required:** real M82 first win+receipt and no replay/loan grant, actual owned Profile/Yard/Bag/Battle sprites, all 4 with real board/HUD + both 320 VI/412 EN, verify old team/save unchanged, real exported Web + human playtest. Art lane neither approves nor claims Run8, Bite, gear overlays or physical Android.
