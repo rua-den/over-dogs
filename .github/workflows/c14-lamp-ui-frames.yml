@@ -48,7 +48,7 @@ jobs:
           printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
           chmod 700 "$RUNNER_TEMP/godot"
           "$RUNNER_TEMP/godot" --headless --path game --editor --import > "$OVERDOGS_C14_EVIDENCE/import.log" 2>&1
-          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy -s res://tests/test_c14_garden_ui.gd 2>&1 | tee "$OVERDOGS_C14_EVIDENCE/native.log"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --fixed-fps 60 --rendering-method gl_compatibility --audio-driver Dummy -s res://tests/test_c14_garden_ui.gd 2>&1 | tee "$OVERDOGS_C14_EVIDENCE/native.log"
           ! grep -E 'SCRIPT ERROR|Parse Error|FAIL GARDEN UI' "$OVERDOGS_C14_EVIDENCE/native.log"
           grep -E 'C14_GARDEN_UI checks=[0-9]+ failures=0 captures=[1-9][0-9]+ renderer=X11' "$OVERDOGS_C14_EVIDENCE/native.log"
           cd "$OVERDOGS_C14_EVIDENCE"

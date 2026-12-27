@@ -3,7 +3,6 @@ extends SceneTree
 const Pacing := preload("res://tools/balance/pacing.gd")
 const Main := preload("res://ui/main.tscn")
 const Lamps := preload("res://ui/paired_lamps.gd")
-const MAX_OUT_TICKS := 301
 var out := OS.get_environment("OVERDOGS_C14_EVIDENCE")
 var tag := ""
 var app: Control
@@ -54,26 +53,38 @@ func tile(n: int) -> void:
 	await tap(board.get_global_transform()*board.centre(n))
 
 func stage_win(b: Control,n: int) -> void:
-	b.set_process(false); b.skip_intro()
+	# Under --fixed-fps 60 the actual scene receives one normal presentation frame
+	# at a time: no step_sim, flush, skip_intro, board.advance or forced result.
 	var photographed:=false
-	while b.sim.outcome.is_empty() and b.sim.tick<MAX_OUT_TICKS:
-		var previous:int=b.sim.paired_ticks
-		b.step_sim(); b.flush(); b._update_status()
+	var gust_seen:=false
+	var previous:int=b.sim.paired_ticks
+	var last_tick:int=b.sim.tick
+	var frames:=0
+	ck(b.speed==1,"normal 1x battle speed")
+	while b.mode!=b.Mode.RESULT and frames<18000:
+		await process_frame
+		frames+=1
+		if b.mode==b.Mode.FIGHT and n==85 and not gust_seen:
+			for token in b.board.tokens:
+				if token.shown_hp>0 and token.shown_gust_index>=0:
+					ck(not b.board.danger_cells().is_empty(),"actual displayed enemy gust, warning cells present")
+					await photo("M85-live")
+					gust_seen=true
+					break
+		if last_tick==b.sim.tick: continue
+		last_tick=b.sim.tick
 		if previous>0 and b.sim.paired_ticks==0 and b.sim.outcome.is_empty():
 			resets_seen+=1
 			ck(not b._lamp_reset_text.is_empty() and b._text_label.text==b._lamp_reset_text,"actual reset cause rendered, without inventing one")
 			await photo("M%d-interruption"%n)
+		previous=b.sim.paired_ticks
 		if n!=84:
 			ck(int(b._lamp_bar.value)==b.sim.paired_ticks,"meter equals sim tick")
 			if not photographed and b.sim.paired_ticks>=6 and b.sim.paired_ticks<20:
-				b.board.advance(500.,1)
 				await photo("M%d-charge"%n)
 				photographed=true
-		if n==85 and b.sim.stage.has("gust_pattern") and b.sim.tick==12:
-			b.board.advance(300.,1)
-			await photo("M85-live")
-	if b.mode==b.Mode.FIGHT: b._end_fight()
-	if b.mode==b.Mode.ENDING: b.skip_intro()
+	if n==85: ck(gust_seen,"wind actually appeared in live 1x gameplay")
+	ck(b.mode==b.Mode.RESULT,"uninterrupted scene reached its result")
 	await anim(8)
 	ck(b.result_panel!=null,"result mounted M"+str(n))
 	if b.result_panel and n!=84:
