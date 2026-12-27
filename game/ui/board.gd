@@ -15,6 +15,7 @@ var _target := -1
 signal skipped
 
 const UiTheme := preload("res://ui/ui_theme.gd")
+const Relay := preload("res://ui/relay_display.gd")
 const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
 const Texts := preload("res://ui/battle_fx/texts.gd")
@@ -244,6 +245,7 @@ func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = [])
 		var token := UnitToken.new()
 		token.setup(unit)
 		token.loaned = not unit.is_foe and unit.id < roster.size() and bool(roster[unit.id].get("loaned", false))
+		token.relay_carrier = sim.stage.goal == "relay" and unit.id == sim.relay_carrier
 		token.show_bars = in_fight
 		token.selected = unit.id == selected_id
 		token.size = Vector2.ZERO
@@ -628,6 +630,8 @@ func _layout() -> void:
 
 static func background_for(stage_id: int) -> Texture2D:
 	var chapter := int(GameData.stage(stage_id).get("chapter", 1))
+	if chapter == 13 and ResourceLoader.exists("res://assets/bg/ground-buu-tram.webp"):
+		return load("res://assets/bg/ground-buu-tram.webp")
 	var file: String = STAGE_BACKGROUND.get(stage_id, CHAPTER_BACKGROUND.get(chapter, "ground-ngo-tre"))
 	return load("res://assets/bg/%s.webp" % file)
 
@@ -663,7 +667,7 @@ func advance(ms: float, speed: int) -> void:
 		banner.visible = _banner_left > 0.0
 	_sort()
 	_overlay.queue_redraw()
-	if sim != null and (sim.stage.has("gust_pattern") or sim.stage.has("mirror_actor") or sim.stage.has("magnet_actor") or sim.stage.has("split_actor")):
+	if sim != null and (sim.stage.goal == "relay" or sim.stage.has("gust_pattern") or sim.stage.has("mirror_actor") or sim.stage.has("magnet_actor") or sim.stage.has("split_actor")):
 		_terrain_marks.queue_redraw()
 
 
@@ -682,6 +686,8 @@ func _draw() -> void:
 func _draw_terrain_marks() -> void:
 	if sim == null:
 		return
+	if sim.stage.goal == "relay":
+		Relay.draw_board(_terrain_marks, sim, origin, cell_px, fighting)
 	# Outlined corner marks identify real attack candidates, a double top mark
 	# distinguishes the current basic pick without covering HP/ATB or the pup.
 	if not fighting and card.visible and _drag == null and not setup_preview.is_empty():

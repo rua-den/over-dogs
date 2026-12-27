@@ -22,6 +22,7 @@ const SWAY: Array[float] = [0.12, 0.44, 0.76, 0.92, 0.62, 0.28, 0.06, 0.34, 0.68
 var lesson := false
 var _lesson_node_picked := false
 var selected: int = 1
+const Relay := preload("res://ui/relay_display.gd")
 var chapter: int = 1
 var stage_buttons: Dictionary = {}
 var chapter_buttons: Array[Button] = []
@@ -74,6 +75,7 @@ func build() -> void:
 		tabs = row(body)
 	for id: int in _routes:
 		var name_text: String = OdLocale.text(_chapters[id].name) if _chapters.has(id) else OdLocale.text("Chương %d", id)
+		if id == 13: name_text = Relay.tr2(name_text,"Homeward Post")
 		var tab := button(name_text, _pick_chapter.bind(id), 56, 52)
 		tab.set_meta("chapter_id", id)
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -178,7 +180,7 @@ func _process(delta: float) -> void:
 func _draw_air() -> void:
 	# Decoration stays behind the path and never receives touch events.
 	var bounds := _air.size
-	if bounds.x < 1 or bounds.y < 1:
+	if bounds.x < 1 or bounds.y < 1 or chapter == 13:
 		return
 	for i: int in 18:
 		var phase := i * 2.39 + _elapsed * 1.4
@@ -216,14 +218,14 @@ func _show_chapter() -> void:
 	var path := String(meta.get("map_art", DEFAULT_MAP_ART.get(chapter, "res://assets/bg/map-%d.webp" % chapter)))
 	var background := load(path) as Texture2D if ResourceLoader.exists(path, "Texture2D") else null
 	_field.texture = background if background != null else TEMP_MAP
-	_field.modulate = Color(TINT[(chapter - 1) % TINT.size()])
+	_field.modulate = Color("#fff2df") if chapter == 13 else Color(TINT[(chapter - 1) % TINT.size()])
 	var ids: Array = _routes[chapter]
 	var cleared := ids.filter(func(n: int) -> bool: return n <= player.state.claimed).size()
 	route_status.text = OdLocale.text("Chương %d · Đã qua %d/%d màn", [chapter, cleared, ids.size()])
 	if background == null or meta.get("art_temporary", false) == true:
 		route_status.text += OdLocale.text(" · Nền tạm")
 	if player.frontier_story_pending():
-		route_status.text += "\n" + OdLocale.text(Player.REASONS.epilogue_pending)
+		route_status.text += "\n" + (Relay.tr2(player.frontier_reason(), "Read the Mother Nest ending to unlock the Village Post.") if int(player.state.claimed) == 78 else OdLocale.text(player.frontier_reason()))
 	for node: Node in _trail.get_children():
 		_trail.remove_child(node)
 		node.queue_free()
@@ -364,6 +366,8 @@ func _draw_trail() -> void:
 				_trail.draw_colored_polygon(PackedVector2Array([start + Vector2(0, -11), end + Vector2(0, -17),
 						end - Vector2(6 * wing, 0), end + Vector2(0, 10), start + Vector2(0, 13)]), Color("#b53b26"))
 				_trail.draw_line(start, end, UiTheme.GOLD, 2.5)
+		elif GameData.stage(id).goal == "relay":
+			_trail.draw_texture_rect(Relay.BAG, Rect2(center + Vector2(22,-26), Vector2(22,22)),false)
 		elif GameData.stage(id).goal == "hold":
 			_trail.draw_texture_rect(FLAG_ICON, Rect2(center + Vector2(22, -26), Vector2(22, 22)), false)
 	if stage_buttons.has(selected):
@@ -449,7 +453,8 @@ func _show_info() -> void:
 		node.queue_free()
 	var stage := GameData.stage(selected)
 	var goal: String = {"hold": "Giữ cọc", "survive": "Sống sót"}.get(stage.goal, "Đuổi hết quái")
-	var heading := wrapped(OdLocale.text("Màn %d · %s", [selected, OdLocale.text(stage.name)]), 18, UiTheme.INK, true)
+	if stage.goal == "relay": goal = Relay.tr2("Giao thư", "Mail delivery")
+	var heading := wrapped(OdLocale.text("Màn %d · %s", [selected, Relay.stage_title(selected,OdLocale.text(stage.name))]), 18, UiTheme.INK, true)
 	var memory: Dictionary = {} if lesson else RecruitRelay.retrospective(player, selected)
 	var details := _info
 	if memory.is_empty():
@@ -463,7 +468,7 @@ func _show_info() -> void:
 			preview_tip = "Đổi cún máu dày ra trước khi nhắm chuột đầu đàn."
 		elif selected == 52:
 			preview_tip = "Dời cún sủa xa lên gần nhưng vẫn che chắn cho nó."
-	details.add_child(wrapped("%s. %s" % [OdLocale.text(goal), OdLocale.text(preview_tip)], 14, UiTheme.MUTED))
+	details.add_child(wrapped("%s. %s" % [OdLocale.text(goal), Relay.tip(selected,OdLocale.text(preview_tip))], 14, UiTheme.MUTED))
 
 	var foes := HFlowContainer.new()
 	foes.add_theme_constant_override("h_separation", 2)
