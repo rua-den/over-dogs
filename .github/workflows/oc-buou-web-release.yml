@@ -57,6 +57,7 @@ jobs:
           test -z "$(git -C _qa_baseline_checkout status --porcelain -- game)"
           test -z "$(git status --porcelain -- game)"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:game)" = 91b20f80392727c0f678fbbc1210823fcfb56d9b
           git merge-base --is-ancestor "$BASE_COMMIT" HEAD
           git diff --name-only "$BASE_COMMIT" HEAD -- game > "$out/product-paths.txt"
           while IFS= read -r p; do
@@ -167,7 +168,7 @@ jobs:
         run: |
           set -euo pipefail
           export NODE_PATH="$RUNNER_TEMP/web-board-motion-type-npm/node_modules"
-          node docs/qa/p056-web-release/check-gameplay.cjs "$RUNNER_TEMP/web-board-motion-type-dist" "$RUNNER_TEMP/web-board-motion-type-ab/browser" | tee "$RUNNER_TEMP/web-board-motion-type-ab/browser.log"
+          node docs/qa/oc-buou-art/verify-pck-browser.cjs "$RUNNER_TEMP/web-board-motion-type-dist" "$RUNNER_TEMP/web-board-motion-type-ab/browser" | tee "$RUNNER_TEMP/web-board-motion-type-ab/browser.log"
       - name: Preserve exactly the ten playable Site export files without rebuilding
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
