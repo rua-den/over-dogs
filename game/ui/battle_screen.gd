@@ -977,6 +977,21 @@ func _relay_rebuild(ids: Array) -> Array[Dictionary]:
 	return out
 
 
+## Reopen only an explicitly chosen, proven stage-local retry. Never emit a save change.
+func restore_relay_layout(ids: Array, cells: Array[int]) -> bool:
+	if not _is_relay() or ids.size() != cells.size() or ids.is_empty(): return false
+	var updated := _relay_rebuild(ids)
+	if updated.is_empty() or DogBattle.check(stage,cells,updated,foe_pm) != "": return false
+	squad = updated
+	formation.assign(cells)
+	_reserve.clear()
+	for unit: Dictionary in _relay_source:
+		if unit.id not in ids: _reserve.append(unit)
+	_reserve_index = -1
+	enter_setup()
+	return true
+
+
 func _layout_usable() -> bool:
 	if squad.is_empty() or squad.size() != formation.size(): return false
 	var unique := {}

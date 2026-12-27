@@ -831,10 +831,16 @@ func _apply_hint(found: Dictionary) -> void:
 				if battle != null and _lost_stage > 0 and _lost_stage <= max_open_stage():
 					route["hint_stage"] = _lost_stage
 					route["hint_formation"] = battle.formation.duplicate()
-					route["hint_team"] = player.team_for_stage(_lost_stage).duplicate()
+					route["hint_team"] = battle.sim.restoration_ids() if battle.stage.get("goal") == "relay" else player.team_for_stage(_lost_stage).duplicate()
+					route["hint_selected_team"] = player.team_for_stage(_lost_stage).duplicate()
 		go("dog", route)
 		return
 	if battle == null or not found.has("cells"):
+		return
+	if battle.stage.get("goal") == "relay":
+		var cells: Array[int] = []
+		cells.assign(found.cells)
+		battle.restore_relay_layout(battle.sim.restoration_ids(),cells)
 		return
 	battle.formation.assign(found.cells)
 	battle.formation_changed.emit(battle.formation)

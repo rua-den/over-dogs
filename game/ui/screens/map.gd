@@ -323,6 +323,8 @@ func _place() -> void:
 		node.position = _spot(index) - node.size / 2.0
 		index += 1
 	if is_instance_valid(head_marker):
+		head_marker.visible = stage_buttons.has(player.state.claimed + 1)
+	if is_instance_valid(head_marker) and head_marker.visible:
 		var node: Button = stage_buttons[player.state.claimed + 1]
 		# A very short late-chapter trail can still fit the complete boss ring
 		# and marker. Slightly overlap the top edge, never the node's label.

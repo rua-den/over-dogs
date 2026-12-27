@@ -1,7 +1,7 @@
 name: C13 private relay UI evidence
 on:
   push:
-    branches: ['work/c13-relay-ui']
+    branches: ['qa/c13-recruit-ui-route']
 permissions:
   contents: read
 jobs:
@@ -32,12 +32,12 @@ jobs:
           "$RUNNER_TEMP/godot" --headless --path game --editor --import > "$OVERDOGS_C13_EVIDENCE/import.log" 2>&1
           xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy -s res://tests/test_c13_relay_ui.gd 2>&1 | tee "$OVERDOGS_C13_EVIDENCE/native.log"
           ! grep -E 'SCRIPT ERROR|Parse Error|FAIL C13 UI' "$OVERDOGS_C13_EVIDENCE/native.log"
-          grep -E 'C13_RELAY_UI checks=[0-9]+ failures=0 captures=14 renderer=X11' "$OVERDOGS_C13_EVIDENCE/native.log"
+          grep -E 'C13_RELAY_UI checks=[0-9]+ failures=0 captures=36 renderer=X11' "$OVERDOGS_C13_EVIDENCE/native.log"
           xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy -s res://tests/test_c13_relay_ui_dom.gd 2>&1 | tee "$OVERDOGS_C13_EVIDENCE/dom.log"
           ! grep -E 'SCRIPT ERROR|Parse Error|FAIL DOM UI' "$OVERDOGS_C13_EVIDENCE/dom.log"
           grep -E 'DOM_UI_NATIVE checks=[0-9]+ failures=0 captures=4 renderer=X11' "$OVERDOGS_C13_EVIDENCE/dom.log"
           cd "$OVERDOGS_C13_EVIDENCE"
-          test "$(find . -name '*.png' | wc -l)" -eq 18
+          test "$(find . -name '*.png' | wc -l)" -eq 40
           sha256sum *.png > SHA256SUMS
       - name: Preserve candidate evidence including failures
         if: always()
