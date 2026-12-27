@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+REAL_M78_PREFLIGHT ticks=151 cells=[22, 16, 18, 25, 29] squads=["vang", "muc", "milo", "bap", "lap"] sampled=1 foe_pm=5941
+OLD_BASELINE_SAVE v=5 claimed=77 seen78=0 file_sha256=03123d84fd1119b18685cfb90ae23f73597e9963ab43091c986eacfeb0882ece

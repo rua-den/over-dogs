@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+STALLED 80 L36 ["vang", "milo", "muc", "bap", "lap"] [16, 17, 29, 22, 25] wipe@77 progress=0/2
+STALLED 80 L36 ["vang", "milo", "muc", "bap", "lap"] [22, 24, 17, 29, 20] wipe@64 progress=1/2
+STALLED 80 L36 ["vang", "milo", "muc", "bap", "lap"] [22, 17, 16, 23, 24] wipe@68 progress=1/2
+STALLED 80 L36 ["muc", "lap", "bap", "may", "vang"] [22, 20, 29, 21, 17] wipe@83 progress=1/2
+STALLED 80 L36 ["muc", "lap", "bap", "may", "vang"] [21, 29, 17, 22, 24] wipe@86 progress=0/2
+STALLED 80 L52 ["vang", "milo", "muc", "bap", "lap"] [17, 28, 22, 26, 20] wipe@57 progress=0/2
+STALLED 80 L52 ["vang", "milo", "muc", "bap", "lap"] [18, 15, 22, 26, 21] wipe@85 progress=1/2
+STALLED 80 L52 ["vang", "milo", "muc", "bap", "lap"] [19, 28, 17, 22, 20] wipe@54 progress=1/2
+STALLED 80 L52 ["vang", "milo", "muc", "bap", "lap"] [22, 24, 17, 29, 20] wipe@54 progress=1/2
+STALLED 80 L52 ["vang", "milo", "muc", "bap", "lap"] [22, 17, 16, 23, 24] wipe@57 progress=0/2
+INDEPENDENT_SWEEP cases=864 total_ticks=76624 waypoints=1697 early_stranded=81 wiped_stranded=81 wiped_cases=224 by_reason={ "relay_delivered": 663, "timeout": 81, "relay_carrier_ko": 120 } invariant_failures=0 trace=f29ed88e5a774a9b176a8dc23dd37cdf9fc84fd2a4cd74ed75b5e6beef865677
