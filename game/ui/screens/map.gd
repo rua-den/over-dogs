@@ -44,7 +44,7 @@ var _last_draw := -1.0
 var _trail: Control
 var _map_window: Control
 var _field: TextureRect
-var _postal_crop := false
+var _fixed_landmark := false
 var _info: VBoxContainer
 var _routes: Dictionary = {}
 var _chapters: Dictionary = {}
@@ -157,8 +157,8 @@ func back() -> void:
 
 
 func _resize_field() -> void:
-	# The post cabinet lies in the upper right. Frame it once; only the trail scrolls.
-	if _postal_crop:
+	# The postal cabinet and garden wall lights sit in the upper right. Frame it once; only the trail scrolls.
+	if _fixed_landmark:
 		var side := maxf(_map_window.size.x, _map_window.size.y)
 		_field.offset_left = _map_window.size.x - side
 		_field.offset_right = 0.0
@@ -172,7 +172,7 @@ func _resize_field() -> void:
 
 
 func _parallax(offset: float) -> void:
-	if _postal_crop or not is_instance_valid(_trail):
+	if _fixed_landmark or not is_instance_valid(_trail):
 		return
 	var span := maxf(1.0, _trail.size.y - trail_scroll.size.y)
 	_field.position.y = -_map_window.size.y * 0.48 * clampf(offset / span, 0.0, 1.0)
@@ -192,7 +192,7 @@ func _process(delta: float) -> void:
 func _draw_air() -> void:
 	# Decoration stays behind the path and never receives touch events.
 	var bounds := _air.size
-	if bounds.x < 1 or bounds.y < 1 or chapter == 13:
+	if bounds.x < 1 or bounds.y < 1 or chapter in [13,14]:
 		return
 	for i: int in 18:
 		var phase := i * 2.39 + _elapsed * 1.4
@@ -230,11 +230,11 @@ func _show_chapter() -> void:
 	var path := String(meta.get("map_art", DEFAULT_MAP_ART.get(chapter, "res://assets/bg/map-%d.webp" % chapter)))
 	var background := load(path) as Texture2D if ResourceLoader.exists(path, "Texture2D") else null
 	_field.texture = background if background != null else TEMP_MAP
-	var is_post := chapter == 13 and background != null
-	if _postal_crop != is_post:
-		_postal_crop = is_post
+	var fixed_landmark := chapter in [13,14] and background != null
+	if _fixed_landmark != fixed_landmark:
+		_fixed_landmark = fixed_landmark
 		_resize_field()
-	_field.modulate = Color("#fff2df") if chapter == 13 else Color(TINT[(chapter - 1) % TINT.size()])
+	_field.modulate = Color.WHITE if chapter == 14 else (Color("#fff2df") if chapter == 13 else Color(TINT[(chapter - 1) % TINT.size()]))
 	var ids: Array = _routes[chapter]
 	var cleared := ids.filter(func(n: int) -> bool: return n <= player.state.claimed).size()
 	route_status.text = OdLocale.text("Chương %d · Đã qua %d/%d màn", [chapter, cleared, ids.size()])

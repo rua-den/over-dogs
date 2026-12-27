@@ -631,6 +631,8 @@ func _layout() -> void:
 
 static func background_for(stage_id: int) -> Texture2D:
 	var chapter := int(GameData.stage(stage_id).get("chapter", 1))
+	if chapter == 14 and ResourceLoader.exists("res://assets/bg/ground-vuon-den.webp"):
+		return load("res://assets/bg/ground-vuon-den.webp")
 	if chapter == 13 and ResourceLoader.exists("res://assets/bg/ground-buu-tram.webp"):
 		return load("res://assets/bg/ground-buu-tram.webp")
 	var file: String = STAGE_BACKGROUND.get(stage_id, CHAPTER_BACKGROUND.get(chapter, "ground-ngo-tre"))
@@ -679,7 +681,7 @@ func _draw() -> void:
 	var tex := background.get_size()
 	var scale_to := maxf(size.x / tex.x, size.y / tex.y)
 	var region := size / scale_to
-	var align_x := 1.0 if background.resource_path == "res://assets/bg/ground-buu-tram.webp" else 0.5
+	var align_x := 1.0 if background.resource_path in ["res://assets/bg/ground-buu-tram.webp","res://assets/bg/ground-vuon-den.webp"] else 0.5
 	draw_texture_rect_region(background, Rect2(Vector2.ZERO, size), Rect2(Vector2((tex.x - region.x) * align_x, 0), region))
 
 
@@ -692,6 +694,13 @@ func _draw_terrain_marks() -> void:
 		Relay.draw_board(_terrain_marks, sim, origin, cell_px, fighting)
 	elif sim.stage.goal == "paired_repair":
 		Lamps.draw_board(_terrain_marks,sim,origin,cell_px,fighting)
+		if fighting:
+			for i: int in sim.paired_holders.size():
+				var id: int = sim.paired_holders[i]
+				if id < 0 or id >= tokens.size() or tokens[id].shown_hp <= 0: continue
+				var carrier: UnitToken = tokens[id]
+				var x := .83 if carrier.direction == "left" else .17
+				Lamps.lamp(_terrain_marks,carrier.position+Vector2(x,.20)*cell_px,clampf(cell_px*.13,6.,10.),i,true)
 	# Outlined corner marks identify real attack candidates, a double top mark
 	# distinguishes the current basic pick without covering HP/ATB or the pup.
 	if not fighting and card.visible and _drag == null and not setup_preview.is_empty():

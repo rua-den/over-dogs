@@ -13,7 +13,7 @@
     {"id": 11, "name": "Phòng tuyến quỹ đạo", "map_art": "res://assets/bg/map-phong-tuyen-quy-dao.webp", "art_temporary": false},
     {"id": 12, "name": "Không gian sâu", "map_art": "res://assets/bg/map-khong-gian-sau.webp", "art_temporary": false},
     {"id": 13, "name": "Bưu trạm đường về", "map_art": "res://assets/bg/ground-buu-tram.webp", "art_temporary": false},
-    {"id": 14, "name": "Vườn đèn", "map_art": "res://assets/bg/ground-bo-muong.webp", "art_temporary": true}
+    {"id": 14, "name": "Vườn đèn", "map_art": "res://assets/bg/ground-vuon-den.webp", "art_temporary": true}
   ],
   "stages": [
     {"id": 1, "chapter": 1, "name": "Ngõ tre", "goal": "eliminate", "foes": [{"foe": "chuot", "cell": 11}, {"foe": "chuot", "cell": 13}, {"foe": "chuot", "cell": 6}, {"foe": "chuot", "cell": 8}], "tune_pm": 1200, "tip": "Cún đỡ đòn đứng trước, cún sủa xa đứng sau."},

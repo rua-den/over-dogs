@@ -95,6 +95,7 @@ var _hold_box: VBoxContainer
 var _lamp_bar: ProgressBar
 var _lamp_prev := 0
 var _lamp_reset_until := -1
+var _lamp_reset_text := ""
 var _clock_label: Label
 var _ally_label: Label
 var _foe_label: Label
@@ -468,9 +469,7 @@ func _refresh_setup() -> void:
 		UiTheme.set_gold(start_button, valid)
 		start_button.tooltip_text = "" if valid else Relay.tr2("Đặt một cún của bạn lên túi thư.", "Place one of your dogs on the mailbag.")
 		if _is_paired() and not valid:
-			start_button.tooltip_text = Lamps.tr2("Đặt một cún của bạn lên dấu tròn, một lên dấu thoi.", "Place one of your dogs on each marked tile.")
-			if squad.size()<2:
-				start_button.tooltip_text = Lamps.tr2("Vào Đội và chọn ít nhất hai cún.", "Open Team and choose at least two dogs.")
+			start_button.tooltip_text = Lamps.placement_tip(sim,squad)
 		if _is_relay(): _rebuild_reserve()
 		if sim == null:
 			board.hide()
@@ -676,7 +675,7 @@ func tap_cell(cell: int) -> void:
 		if here >= 0:
 			formation[here] = from
 		_selected = -1
-		if not _is_relay(): formation_changed.emit(formation)
+		if not _is_relay() and not _is_paired(): formation_changed.emit(formation)
 	if coach_step >= 0 and coach_step < 2:
 		if previous != formation:
 			_coach_moved = true
@@ -697,7 +696,7 @@ func reset_formation() -> void:
 		_reserve_index = -1
 	formation = DEFAULT_CELLS.slice(0, squad.size())
 	_selected = -1
-	if not _is_relay(): formation_changed.emit(formation)
+	if not _is_relay() and not _is_paired(): formation_changed.emit(formation)
 	_refresh_setup()
 
 
@@ -745,6 +744,7 @@ func start() -> void:
 	board.show_sim(sim, true, _start_squad)
 	_lamp_prev = 0
 	_lamp_reset_until = -1
+	_lamp_reset_text = ""
 	_text_label.text = Relay.tr2("Bảo vệ cún mang thư tới đèn cuối.", "Protect the carrier to the final lamp.") if _is_relay() else OdLocale.text("Thanh vàng (lượt) đầy → cún tự đánh.")
 	if _is_paired(): _text_label.text = Lamps.tr2("Hai cún giữ đúng đèn, không có quái kề bên.", "Keep both dogs on their matching lamps, with no foe beside either.")
 	_update_status()
@@ -840,7 +840,9 @@ func step_sim() -> void:
 	sim.step()
 	if _is_paired():
 		var now := int(sim.get("paired_ticks"))
-		if _lamp_prev > 0 and now == 0: _lamp_reset_until = sim.tick + 5
+		if _lamp_prev > 0 and now == 0 and sim.outcome.is_empty():
+			_lamp_reset_until = sim.tick + 5
+			_lamp_reset_text = Lamps.reset_tip(sim)
 		_lamp_prev = now
 	board.begin_tick()
 	while _seen_events < sim.events.size():
@@ -920,6 +922,10 @@ func _update_status() -> void:
 	elif _is_paired():
 		var now := int(sim.get("paired_ticks"))
 		var reset := mode == Mode.FIGHT and now == 0 and sim.tick <= _lamp_reset_until
+		if reset and not _lamp_reset_text.is_empty():
+			_text_label.text = _lamp_reset_text
+		elif not _lamp_reset_text.is_empty() and _text_label.text == _lamp_reset_text:
+			_text_label.text = Lamps.tr2("Giữ cả hai đèn, không có quái kề bên.","Hold both lamps with no foe beside them.")
 		_lamp_bar.value = now
 		_clock_label.text = (Lamps.tr2("Bị ngắt · ", "Reset · ") if reset else "") + Lamps.clock(now,int(stage.paired_need_ticks))
 		_clock_label.accessibility_name = OdLocale.text("Sửa hai đèn") + ": " + _clock_label.text

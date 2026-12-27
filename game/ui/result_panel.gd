@@ -79,7 +79,7 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	# keep time/first fall but avoid the old unqualified HP+shield total beside it.
 	var observation := Report.first_loss_insight(sim) if first_loss and route == "campaign" and shown.outcome == "lost" else ""
 	var include_top: bool = observation.is_empty() or not sim.stage.get("id") in [6,9,11]
-	var reason := Lamps.result_line(shown) if sim.stage.goal == "paired_repair" else (Relay.result(shown) if sim.stage.goal == "relay" else Report.reason_text(sim, start_cells, include_top))
+	var reason := Lamps.result_line(shown,sim) if sim.stage.goal == "paired_repair" else (Relay.result(shown) if sim.stage.goal == "relay" else Report.reason_text(sim, start_cells, include_top))
 	reason_label = UiTheme.label(reason,14)
 	var heading := HBoxContainer.new()
 	heading.alignment = BoxContainer.ALIGNMENT_CENTER
