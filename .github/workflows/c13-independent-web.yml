@@ -165,6 +165,12 @@ jobs:
           path: complete-source
           persist-credentials: false
           lfs: true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4fa92765e26c6efb24b8b2fb0bc263f10c5399eb
+          path: exact-old-reader
+          persist-credentials: false
+          sparse-checkout: game
       - name: 'Inventory and import authoritative source, then run every native suite'
         shell: bash
         env:
@@ -207,6 +213,13 @@ jobs:
           test "$(grep -c 'EXACT_OLD_V5.*actual_home_CTA_to_M79_setup=true' "$out/old-ending.log")" = 2
           run first-clear "$qa/native-first-clear.gd" -- "$native" "$seed/save.json"
           grep -F 'has_dom=true' "$out/first-clear.log"
+          old="$GITHUB_WORKSPACE/exact-old-reader"; rev=/tmp/overdogs-c13-qa-reverse-final
+          test "$(git -C "$old" rev-parse HEAD)" = 4fa92765e26c6efb24b8b2fb0bc263f10c5399eb
+          "$GODOT" --headless --path "$old/game" --editor --import >"$out/old-reader-import.log" 2>&1
+          "$GODOT" --headless --path "$old/game" -s "$qa/downgrade.gd" -- "$native" "$rev" >"$out/reverse.log" 2>&1; cat "$out/reverse.log"
+          test "$(grep -c 'load_status=newer write_code=Unavailable same_bytes=true file_count=1' "$out/reverse.log")" = 2
+          run reopen "$qa/reopen-old-refused.gd" -- "$rev" "$native"
+          test "$(grep -c '^NEW_REOPEN.*old_unchanged=true' "$out/reopen.log")" = 2
           run ko "$qa/native-loss.gd" -- /tmp/overdogs-c13-qa-loss-final "$native/after-79.json"
           grep -F 'NATIVE_KO M80' "$out/ko.log"
           run old78 "$qa/old78-oracle.gd"
