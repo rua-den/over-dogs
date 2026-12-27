@@ -1,0 +1,84 @@
+name: Lead bat native A-B visual trial
+on:
+  push:
+    branches: ['qa/foe-lead-bat-reuse-20261227']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      BASE_COMMIT: 164f9ddde4447612e3ca3f209924838fe4968af1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            game
+            docs/qa/lead-bat-reuse
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.BASE_COMMIT }}
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Exact source and engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/lead-bat"; mkdir -p "$out"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C baseline rev-parse HEAD)" = "$BASE_COMMIT"
+          git rev-parse HEAD:game > "$out/candidate-tree.txt"
+          git -C baseline rev-parse HEAD:game > "$out/baseline-tree.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$out/candidate-commit.txt"
+          printf '%s\n' "$BASE_COMMIT" > "$out/baseline-commit.txt"
+          # Exact same tree except the one intended data field; compare Git tree inventories.
+          git ls-tree -r HEAD game | grep -v $'\tgame/data/foes.json$' > "$out/candidate-rest.txt"
+          git -C baseline ls-tree -r HEAD game | grep -v $'\tgame/data/foes.json$' > "$out/baseline-rest.txt"
+          cmp "$out/candidate-rest.txt" "$out/baseline-rest.txt"
+          python3 - <<'PY'
+          import pathlib, json
+          b=json.loads(pathlib.Path('baseline/game/data/foes.json').read_text())
+          c=json.loads(pathlib.Path('game/data/foes.json').read_text())
+          lead=[x for x in b['foes'] if x['id']=='doi-dau-dan']
+          assert len(lead)==1 and lead[0]['art']=='crow'
+          lead[0]['art']='doi-kho'
+          assert b==c
+          PY
+          curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | grep -F '4.8.stable.official.6b1d9928d'
+      - name: Actual native baseline and candidate M35 and M38
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/lead-bat"
+          for label in baseline candidate; do
+            src=game; expected=doi-kho
+            if test "$label" = baseline; then src=baseline/game; expected=crow; fi
+            mkdir -p "$out/$label"
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/bat-ground-capture-$label-XXXXXX")"
+            "$RUNNER_TEMP/godot" --headless --path "$src" --editor --import > "$out/$label/import.log" 2>&1
+            xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path "$src" --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/lead-bat-reuse/capture.gd" -- "$out/$label" "$expected" 2>&1 | tee "$out/$label/capture.log"
+            grep -E 'BAT_CAPTURE NATIVE_FRAMEBUFFER .*failures=0 routes=4 captures=16' "$out/$label/capture.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|FAIL CAPTURE:' "$out/$label/capture.log"; then exit 1; fi
+            test "$(find "$out/$label" -maxdepth 1 -name '*.png' | wc -l)" -eq 16
+            (cd "$out/$label"; sha256sum *.png bat-report.json > SHA256SUMS)
+          done
+      - name: Preserve all authentic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-lead-bat-ab-${{ github.sha }}
+          path: ${{ runner.temp }}/lead-bat
+          retention-days: 7
+          if-no-files-found: error
