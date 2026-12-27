@@ -76,7 +76,7 @@ PROGRESS_CALLBACK = """if (current > 0 && total > 0) {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
 				}"""
-PROGRESS_UPDATE = """const track = document.getElementById('od-track');
+PROGRESS_UPDATE_LEGACY = """const track = document.getElementById('od-track');
 				const label = document.getElementById('od-load-label');
 				const known = Number.isFinite(current) && Number.isFinite(total) && total > 0 && current >= 0;
 				if (known) {
@@ -93,6 +93,14 @@ PROGRESS_UPDATE = """const track = document.getElementById('od-track');
 					label.textContent = 'Đang tải…';
 				}"""
 
+# The engine may invoke onProgress even after its startup promise settles and
+# setStatusMode('hidden') removes the loading subtree. Keep the engine's
+# initialization lifetime authoritative; do not touch detached DOM nodes.
+PROGRESS_UPDATE = "if (!initializing) return;\n\t\t\t\t" + PROGRESS_UPDATE_LEGACY.replace(
+    "const label = document.getElementById('od-load-label');",
+    "const label = document.getElementById('od-load-label');\n\t\t\t\t"
+    "if (!track || !label || !statusProgress) return;", 1)
+
 def runner_shell(html, atlas):
     version = hashlib.sha256(atlas).hexdigest()[:12]
     url = f'milo-run.png?v={version}'
@@ -100,6 +108,10 @@ def runner_shell(html, atlas):
         anchor = r'milo-run\.png\?v=[0-9a-f]{12}'
         if len(re.findall(anchor, html)) != 1:
             raise ValueError('Unexpected Milo runner asset reference')
+        # Upgrade exact earlier packaged shells as well as fresh exports.
+        # Preserve their existing game/version receipt and refuse unknown shapes.
+        if html.count(PROGRESS_UPDATE) != 1:
+            html = once(html, PROGRESS_UPDATE_LEGACY, PROGRESS_UPDATE)
         return re.sub(anchor, url, html, count=1)
     # Place a real progress element and decorative runner together. The whole
     # loading panel follows the engine's actual status mode.
