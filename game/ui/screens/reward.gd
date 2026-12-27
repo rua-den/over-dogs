@@ -39,6 +39,7 @@ var _next_setup_stage := 0
 var arrivals: Array[String] = []
 var wear_buttons: Dictionary = {}
 
+const Lamps := preload("res://ui/paired_lamps.gd")
 const FINAL_EPILOGUE := "trai-dat-an-toan"
 const Bag := preload("res://ui/screens/bag.gd")
 const YARD := preload("res://assets/bg/san-nha.png")
@@ -204,6 +205,9 @@ func _append_epilogues(parent: Control) -> void:
 		if epilogue.id == FINAL_EPILOGUE:
 			# The closing scene resolves the campaign; the beacon belongs to stage 60.
 			section.add_child(wrapped(OdLocale.text("Trái Đất an toàn"), 20, UiTheme.GOLD, true, true))
+		elif epilogue.id == "vuon-den-sang":
+			section.add_child(Lamps.badge(44,30))
+			section.add_child(wrapped(OdLocale.text("Vườn đèn"),18,UiTheme.GOLD,true,true))
 		else:
 			var beacon := Beacon.new()
 			beacon.custom_minimum_size = Vector2(0, 38)
