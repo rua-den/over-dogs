@@ -1,0 +1,66 @@
+name: C13 independent native terrain crop
+on:
+  push:
+    branches: ['qa/c13-terrain-final']
+    paths: ['.github/workflows/c13-terrain-final.yml','docs/qa/c13-terrain-final/**']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PRODUCT_COMMIT: 8a4b8447dc3740173f892061f180ab4c34ff837e
+      PRODUCT_f92718a7e5d2176af1744369288f342f8c93d7e5: GAME_TREE
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c13-terrain-final
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.PRODUCT_COMMIT }}
+          path: product
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Verify exact product; capture authentic Godot X11 map and boards
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OVERDOGS_C13_TERRAIN_EVIDENCE="$RUNNER_TEMP/c13-terrain-proof"
+          export XDG_DATA_HOME="$RUNNER_TEMP/c13-terrain-save"
+          mkdir -p "$OVERDOGS_C13_TERRAIN_EVIDENCE"
+          test "$(git -C product rev-parse HEAD)" = "$PRODUCT_COMMIT"
+          test "$(git -C product rev-parse HEAD:game)" = "$PRODUCT_GAME_TREE"
+          test -z "$(git -C product status --porcelain -- game)"
+          printf '%s\n' "$PRODUCT_COMMIT" > "$OVERDOGS_C13_TERRAIN_EVIDENCE/source-commit.txt"
+          printf '%s\n' "$PRODUCT_GAME_TREE" > "$OVERDOGS_C13_TERRAIN_EVIDENCE/source-game-tree.txt"
+          sha256sum product/game/assets/bg/ground-buu-tram.webp > "$OVERDOGS_C13_TERRAIN_EVIDENCE/terrain-source.sha256"
+          cp docs/qa/c13-terrain-final/capture.gd product/game/tests/c13_terrain_independent.gd
+          curl -fLsS --retry 2 "https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$OVERDOGS_C13_TERRAIN_EVIDENCE/godot-version.txt" | grep -F '4.8.stable.official.6b1d9928d'
+          "$RUNNER_TEMP/godot" --headless --path product/game --editor --import > "$OVERDOGS_C13_TERRAIN_EVIDENCE/import.log" 2>&1
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$OVERDOGS_C13_TERRAIN_EVIDENCE/import.log"
+          find product/game/.godot/imported -maxdepth 1 -name 'ground-buu-tram.webp-*.ctex' -print0 | xargs -0 sha256sum > "$OVERDOGS_C13_TERRAIN_EVIDENCE/terrain-import.sha256"
+          find product/game/.godot/imported -maxdepth 1 -name 'ground-buu-tram.webp-*.ctex' -printf '%s\n' > "$OVERDOGS_C13_TERRAIN_EVIDENCE/terrain-import.bytes"
+          test "$(wc -l < "$OVERDOGS_C13_TERRAIN_EVIDENCE/terrain-import.bytes")" -eq 1
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path product/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy -s res://tests/c13_terrain_independent.gd 2>&1 | tee "$OVERDOGS_C13_TERRAIN_EVIDENCE/native.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error|FAIL C13_TERRAIN' "$OVERDOGS_C13_TERRAIN_EVIDENCE/native.log"
+          grep -E 'C13_TERRAIN checks=[0-9]+ failures=0 captures=26 renderer=X11' "$OVERDOGS_C13_TERRAIN_EVIDENCE/native.log"
+          cd "$OVERDOGS_C13_TERRAIN_EVIDENCE"
+          test "$(find . -name '*.png' | wc -l)" -eq 26
+          sha256sum *.png geometry.json > SHA256SUMS
+      - name: Preserve native framebuffer and measured geometry, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c13-terrain-native-${{ env.PRODUCT_COMMIT }}
+          path: ${{ runner.temp }}/c13-terrain-proof
+          retention-days: 7
+          if-no-files-found: error
