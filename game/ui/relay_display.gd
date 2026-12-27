@@ -55,10 +55,15 @@ static func draw_board(node: Control, sim: DogBattle, origin: Vector2, side: flo
 		else:
 			node.draw_circle(center,r*.31,UiTheme.INK)
 
+static func carrier_geometry(side: float, face: String) -> Rect2:
+	# One circular ally marker with a mail pictogram, docked to the rim opposite the muzzle.
+	var diameter := clampf(side * .16, 8., 16.)
+	return Rect2(side - diameter - 1. if face == "left" else 1., 1., diameter, diameter)
+
+
 static func carrier_badge(node: Control, side: float, face: String, alpha: float) -> void:
-	# Side opposite the muzzle, clear of HP/ATB bands and top-corner allegiance dot.
-	var w := clampf(side*.22, 11., 20.)
-	var x := 1. if face != "left" else side-w-1.
-	var box := Rect2(x, side*.36, w, w)
-	node.draw_circle(box.get_center(),w*.54,Color("#132b32",alpha),true,-1.,true)
-	node.draw_texture_rect(BAG,box,false,Color(1,1,1,alpha))
+	var box := carrier_geometry(side, face)
+	var r := box.size.x * .5
+	node.draw_circle(box.get_center(), r, Color(UiTheme.ALLY,alpha), true,-1.,true)
+	node.draw_texture_rect(BAG, box.grow(-.5), false, Color(1,1,1,alpha))
+	node.draw_arc(box.get_center(), r-.5, 0.,TAU,16,Color("#113c43",alpha),1.,true)

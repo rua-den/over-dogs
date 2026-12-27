@@ -320,8 +320,8 @@ func _draw() -> void:
 			_draw_base(feet, team, alpha)
 		_draw_sprite(feet, alpha, burrow)
 		if _fall < 0.0 and not _home:
-			_draw_sign(team, alpha)
 			if relay_carrier: Relay.carrier_badge(self, s, direction, alpha)
+			else: _draw_sign(team, alpha)
 			_draw_status()
 			if show_bars:
 				_draw_bars()
