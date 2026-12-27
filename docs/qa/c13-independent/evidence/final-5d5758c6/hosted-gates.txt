@@ -1,0 +1,82 @@
+[source.txt]
+5d5758c64f5292366b00e8aa8b0b572601499cd9
+57b984ecb01780f32137281ca3333db693d6a339
+
+[summary.txt]
+129/129 actual existing suites PASS; scope full checkout
+
+[old-ending.log]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+EXACT_OLD_V5 was_read=false initial_max=78 actual_home_CTA_to_M79_setup=true original_sha=6bf8604e1b557d1bc98431093d9c2c0d87987db8f942bd5bd9e0ac012dc8751b no_wallet_or_battle_change=true
+EXACT_OLD_V5 was_read=true initial_max=79 actual_home_CTA_to_M79_setup=true original_sha=679819680803e549ad57518a60578d678e080fb3ef4b3b887aa41efd3fca4f89 no_wallet_or_battle_change=true
+
+[reverse.log]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+REVERSE_GUARD claimed=79 old_count=78 load_status=newer write_code=Unavailable same_bytes=true file_count=1 SHA256=d1e18fffc4b9df8c056216cd3ced5932fbe6d826083f9507b9c608a78f894d42
+REVERSE_GUARD claimed=82 old_count=78 load_status=newer write_code=Unavailable same_bytes=true file_count=1 SHA256=755e6ef07be865db2274649bca59cd94168f61f46c6a923b4c5995501fb4acef
+
+[reopen.log]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+NEW_REOPEN old_claim=79 old_unchanged=true SHA256=d1e18fffc4b9df8c056216cd3ced5932fbe6d826083f9507b9c608a78f894d42 open=home wallets_at_boot_and_setup_unchanged=true genuine_battle=80 won_ticks=44 claimed=80 roster=10 dom=false saved_SHA256=d4db9685bb02bba20fa704d3ab06689696d1cd1af737f28e0c322f5c1233afea
+NEW_REOPEN old_claim=82 old_unchanged=true SHA256=755e6ef07be865db2274649bca59cd94168f61f46c6a923b4c5995501fb4acef open=reward wallets_at_boot_and_setup_unchanged=true genuine_battle=82 won_ticks=96 claimed=82 roster=11 dom=true saved_SHA256=d41c989d096c6480670e98e6c1620df34553c9efcdcdbac43c11db0bce45e78e
+
+[first-clear.log]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ACTUAL_CAMPAIGN stage=78 cells=[22, 16, 18, 25, 29] old_team=["vang", "muc", "milo", "bap", "lap"] outcome=won reason=elimination ticks=151 relay={  } claimed=78
+ACTUAL_CAMPAIGN stage=79 cells=[22, 16, 18, 25, 29] old_team=["vang", "muc", "milo", "bap", "lap"] outcome=won reason=elimination ticks=58 relay={  } claimed=79
+SINGLE_RECEIPT stage=79 duplicateCallbackNoop=true saveUnchanged=true noProofDenied=true
+ACTUAL_CAMPAIGN stage=80 cells=[22, 16, 18, 25, 29] old_team=["vang", "muc", "milo", "bap", "lap"] outcome=won reason=relay_delivered ticks=44 relay={ "carrier": 0, "visited": 2, "total": 2 } claimed=80
+SINGLE_RECEIPT stage=80 duplicateCallbackNoop=true saveUnchanged=true noProofDenied=true
+ACTUAL_CAMPAIGN stage=81 cells=[22, 16, 18, 25, 29] old_team=["vang", "muc", "milo", "bap", "lap"] outcome=won reason=relay_delivered ticks=79 relay={ "carrier": 0, "visited": 2, "total": 2 } claimed=81
+SINGLE_RECEIPT stage=81 duplicateCallbackNoop=true saveUnchanged=true noProofDenied=true
+ACTUAL_CAMPAIGN stage=82 cells=[22, 16, 18, 25, 29] old_team=["vang", "muc", "milo", "bap", "lap"] outcome=won reason=relay_delivered ticks=96 relay={ "carrier": 0, "visited": 3, "total": 3 } claimed=82
+SINGLE_RECEIPT stage=82 duplicateCallbackNoop=true saveUnchanged=true noProofDenied=true
+COLD_SAVE owned=11 unchanged_active=["vang", "muc", "milo", "bap", "lap"] dom={ "level": 26, "star": 1, "gear": {  } } rescue=true story_seen=true
+ACTUAL_CAMPAIGN_ROUTE COMPLETE 78..82; reached owned count 11 has_dom=true
+
+[ko.log]
+
+NATIVE_KO M80: genuine legal 1/5 setup via selected dogs' bench button; old roster Bao Lv5, actual carrier KO tick 33. No first-clear, reward, dog, party, gear, inventory, rice/stone/shards, seen or receipt changed. Precisely one normal lost battle and one legitimately consumed meal 5→4, no duplicate callback change, disk SHA 4da2aa9c447281fafc31ea43af824e5f71b009db65fa5f59c50f6f4f243d5424
+
+[old78.log]
+OLD78_STAGE 78 275792943aff1e025769c7c276a80f8bf6c6d06d1097feaa96a4857016e1fd62
+OLD78_SUMMARY stages=78 battles=234 won=182 lost=52 ticks=28793 all_sha256=4ea10157eef5718e4b3f8017d709b3a1b0e99abddf6c807022e54d7740137c9d
+
+[typed.log]
+
+OLD78_TYPE_AWARE_SERIALIZED_STAGE_HASH 39a435d8617c3eb3aac34dced37092e87bf4b95609b04301c41a2228ca4e610c 78/78 integer IDs
+
+[edges.log]
+WALL_ROUTE [17, 12, 11, 6, 1, 2, 1, 6]
+INDEPENDENT_COUNTS PASS=299 FAIL=0
+
+[matrix864.log]
+
+INDEPENDENT_SWEEP cases=864 total_ticks=62177 waypoints=1809 early_stranded=0 wiped_stranded=0 wiped_cases=224 by_reason={ "relay_delivered": 744, "relay_carrier_ko": 120 } invariant_failures=0 trace=4b73d579e569046d25e5c5fdb2740ce5f5b2430757c28d1620c1bd9e11c3e921
+
+[owned-brace.log]
+
+REAL_EARNED_DOM level=26 cases=1296 casts_by_stage={ 68: 2, 69: 2 } prevented_by_stage={ 68: 2, 69: 2 } duration_ticks={ 12: 4 } no_events_result_twins=69 failures=0 digest=32a89fae3908624d9c26b3bd31398d7a285cb3894ee94280c8f7cb08fcf356ec
+
+[actual-magnet.log]
+AUTHENTIC_MAGNET_WEATHER target=1 release@115 team=["muc", "bap", "dom", "milo", "lap"] formation=[20, 29, 24, 15, 21] food=chao kit=0 outcome=won
+EARNED_M74 search_until_three_or_ceiling attempts=1130 cleared=26 warnings=2847 releases=2604 casts=4 actual_blocks=3
+
+[wider.log]
+
+REAL_OWNED_STRESS unique=2245 party_sizes={ "1": 30, "2": 491, "3": 572, "4": 576, "5": 576 } counts={ "relay_delivered": 1438, "relay_carrier_ko": 807 } ticks=116517 wiped=117 early_stalled=0 other_postwipe_timeouts=0 repeated50=0 carrier_never_moved=0 same_input_quiet_twins=204 invariants_failed=0 trace=add3b946558ccbba4b7d72fabafd599f12d6c21070bb060efb7094043cef46c4
+
+[original-web-m1] PASS_ACTUAL_RELEASE_GAMEPLAY {'candidatePassed': True, 'actualReleasePasses': 4, 'actualDebugPasses': 2, 'actualTouchPasses': 2}
+candidate-mouse-reduce PASS 15 True
+candidate-mouse-no-preference PASS 15 True
+candidate-touch-reduce PASS 15 True
+candidate-touch-no-preference PASS 15 True
+candidate-debug-mouse-reduce PASS 15 True
+candidate-debug-mouse-no-preference PASS 15 True
+[hosted-web-frontier] FULL_M78_TO_DOM_RELOAD_REPLAY 38 [] [] []
+GET 200 58771325ae3656090b6eeb78e5291407f472cbbcb43b687e23a1540d1c500443 23729652 23729652
+GET 200 58771325ae3656090b6eeb78e5291407f472cbbcb43b687e23a1540d1c500443 23729652 23729652
