@@ -1,0 +1,109 @@
+name: OverDogs final exact C14 independent full native qualification
+on:
+  push:
+    branches: ['qa/c14-independent']
+    paths: ['docs/qa/c14-independent/final-native-target.json']
+permissions: {contents: read}
+jobs:
+  genuine-old82:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/qa/c13-independent
+            docs/qa/c14-independent
+      - id: exact
+        run: |
+          sha="$(jq -er .candidate docs/qa/c14-independent/final-native-target.json)"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.exact.outputs.sha }}
+          persist-credentials: false
+          path: product
+          lfs: true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5e94bcd4be024b4fcdc3182ed3b4c6aac54f2041
+          path: previous
+          sparse-checkout: game
+          persist-credentials: false
+      - name: Pinned release; replay original game and collect actual baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"; out="$RUNNER_TEMP/c14-baseline"; mkdir -p "$out"
+          test "$(git -C product rev-parse HEAD)" = "${{ steps.exact.outputs.sha }}"
+          git -C product rev-parse HEAD HEAD:game > "$out/source.txt"
+          test -z "$(git -C product status --porcelain)"
+          git -C product ls-tree -r HEAD -- game | grep -E '(wear|gear|\.svg$|\.png$|\.webp$|idle|motion|run_|_run)' > "$out/old-art-gitblobs.txt"
+          base=https://github.com/godotengine/godot-builds/releases/download/4.8-stable
+          curl -fsSL --max-time 240 --retry 2 "$base/Godot_v4.8-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          echo "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  $RUNNER_TEMP/godot" | sha256sum -c -
+          chmod 700 "$RUNNER_TEMP/godot"
+          g="$RUNNER_TEMP/godot"; "$g" --version | tee "$out/version.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+          qa="$root/docs/qa/c13-independent"; q14="$root/docs/qa/c14-independent"; src="$root/product/game"
+          "$g" --headless --path "$src" --editor --import > "$out/import.log" 2>&1
+          seed=/tmp/overdogs-c13-qa-frontier77; mkdir -p "$seed"; cp "$qa/frontier-77/save.json" "$seed/save.json"
+          echo "03123d84fd1119b18685cfb90ae23f73597e9963ab43091c986eacfeb0882ece  $seed/save.json" | sha256sum -c -
+          run() { local name="$1"; shift; "$g" --headless --path "$src" -s "$@" > "$out/$name.log" 2>&1 || { tail -n 40 "$out/$name.log"; return 1; }; ! grep -E 'SCRIPT ERROR|Parse Error' "$out/$name.log"; tail -n 2 "$out/$name.log"; }
+          run old78 "$qa/old78-oracle.gd"; grep -F 'all_sha256=4ea10157eef5718e4b3f8017d709b3a1b0e99abddf6c807022e54d7740137c9d' "$out/old78.log"
+          run typed "$qa/typed-old-inputs.gd"; grep -F '39a435d8617c3eb3aac34dced37092e87bf4b95609b04301c41a2228ca4e610c' "$out/typed.log"
+          native=/tmp/overdogs-c13-qa-native-c14baseline
+          run actual-frontier "$qa/native-first-clear.gd" -- "$native" "$seed/save.json"
+          grep -F 'has_dom=true' "$out/actual-frontier.log"
+          cp "$native/after-82.json" "$out/pre-acknowledgement-m82.json"
+          cp "$native/save.json" "$out/acknowledged-m82.json"
+          sha256sum "$out"/*m82.json > "$out/save-sha256.txt"
+          run late12 "$q14/late12-oracle.gd" -- "$native"
+          grep -F 'C13_GOLD_SUMMARY cases=12 ticks=937 sha256=603ceaec78352d96085ea76d1d6884b10aa56e9d5aa712b7a27351cf64902f30' "$out/late12.log"
+          run c14-native "$q14/pilot-native.gd" -- "$q14/baseline/acknowledged-m82.json"
+          grep -F 'PILOT_LAST_RECEIPT' "$out/c14-native.log"
+          grep -F 'M84_ONE_TICK_FIXTURE' "$out/c14-native.log" | tee /tmp/c14-fixtures.txt; test "$(wc -l </tmp/c14-fixtures.txt)" -eq 3
+          run pending-old "$q14/actual-main.gd" -- /tmp/overdogs-c14-qa-native-pending "$q14/baseline/pre-acknowledgement-m82.json"
+          grep -F 'M82_PENDING_RESCUE_REINSTATED' "$out/pending-old.log"
+          (cd product; test "$(git config --bool core.sparseCheckout || echo false)" = false; find game/tests -maxdepth 1 -name 'test_*.gd' -type f | sort) > "$out/all-files.txt"
+          git -C previous ls-tree -r --name-only HEAD -- game/tests | grep -E '^game/tests/test_[^/]+\.gd
+          run new-route "$q14/actual-main.gd" -- "$route" "$q14/baseline/acknowledged-m82.json"
+          grep -F 'ACTUAL_CAMPAIGN_ROUTE COMPLETE 83..86' "$out/new-route.log"
+          old="$root/previous/game"; rev=/tmp/overdogs-c14-qa-reverse-019
+          "$g" --headless --path "$old" --editor --import >"$out/reverse-import.log" 2>&1
+          "$g" --headless --path "$old" -s "$q14/old-guard.gd" -- "$route" "$rev" > "$out/refusal.log" 2>&1
+          cat "$out/refusal.log"; test "$(grep -c 'load_status=newer write_code=Unavailable same_bytes=true file_count=1' "$out/refusal.log")" -eq 2
+          run back-to-c14 "$q14/return.gd" -- "$rev" "$route"
+          test "$(grep -c '^C14_REOPEN' "$out/back-to-c14.log")" -eq 2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c14-final-native-${{ github.sha }}
+          path: ${{ runner.temp }}/c14-baseline
+          if-no-files-found: warn
+          retention-days: 14
+ | sort > "$out/old-files.txt"
+          test "$(wc -l <"$out/old-files.txt")" -eq 129
+          test -z "$(comm -23 "$out/old-files.txt" "$out/all-files.txt")"
+          export GODOT="$g"
+          (cd product; bash game/tests/run_all.sh) > "$out/run_all.log" 2>&1 || { tail -n 60 "$out/run_all.log"; exit 1; }
+          good="$(grep -c '^ĐẠT ' "$out/run_all.log")"; count="$(wc -l < "$out/all-files.txt")"; test "$good" -eq "$count"
+          grep -F "Đã chạy $count tệp kiểm tra" "$out/run_all.log"; echo "C14_FULL_NATIVE $good/$count including 129/129 original filenames (cap updates independently reviewed)" | tee "$out/summary.txt"
+          route=/tmp/overdogs-c14-qa-native-fresh
+          run new-route "$q14/actual-main.gd" -- "$route" "$q14/baseline/acknowledged-m82.json"
+          grep -F 'ACTUAL_CAMPAIGN_ROUTE COMPLETE 83..86' "$out/new-route.log"
+          old="$root/previous/game"; rev=/tmp/overdogs-c14-qa-reverse-019
+          "$g" --headless --path "$old" --editor --import >"$out/reverse-import.log" 2>&1
+          "$g" --headless --path "$old" -s "$q14/old-guard.gd" -- "$route" "$rev" > "$out/refusal.log" 2>&1
+          cat "$out/refusal.log"; test "$(grep -c 'load_status=newer write_code=Unavailable same_bytes=true file_count=1' "$out/refusal.log")" -eq 2
+          run back-to-c14 "$q14/return.gd" -- "$rev" "$route"
+          test "$(grep -c '^C14_REOPEN' "$out/back-to-c14.log")" -eq 2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c14-pilot-${{ github.sha }}
+          path: ${{ runner.temp }}/c14-baseline
+          if-no-files-found: warn
+          retention-days: 14

@@ -36,7 +36,7 @@ async function play({page,ss,result,mode}){
  for(let n=83;n<=last;n++){a=await fight(n)}
  if(mode==='full'){
   await tap(276,88);await wait(600);await ss('M86-first-receipt');await tap(162,536);await wait(600);await ss('M86-receipt-acknowledged');
-  const pre=await readSave(page);chk(pre.claimed===86&&pre.battles===9,'first-pass M86 receipt wrong');keep(pre);
+  const pre=await readSave(page);chk(pre.claimed===86&&pre.battles===9&&pre.seen.includes('epilogue:vuon-den-sang'),'first-pass M86 receipt or acknowledged epilogue wrong');keep(pre);
   await reload(86);a=await fight(86,true);chk(a.claimed===86&&a.battles===10&&JSON.stringify(a.seen)===JSON.stringify(pre.seen),'M86 replay duplicated story/frontier');keep(a);
  }
  result.campaignFinal=a;result.routeStatus=mode==='full'?'C14_M83_THROUGH_M86_COLD_RELOAD_REPLAY':'C14_M83_FIRST_CLEAR';
