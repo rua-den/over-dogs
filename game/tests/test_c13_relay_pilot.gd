@@ -140,9 +140,78 @@ func natural_checks() -> void:
 				for n in batch: b.step()
 			verify(b.result() == expected and b.events.is_empty(), "speed/recording invariant")
 
+## Regression found independently: after a clean wipe two helpful dog bodies can still
+## seal M81 cell 5. Moving only a dog parked on the goal does not solve this arrangement.
+func yield_checks(cells: Array[int], level: int, expected_movers: Array) -> void:
+	var row := {"id":81,"name":"Qua cầu tre","goal":"relay","relay":{"start":22,"waypoints":[11,5]},
+		"blocked_cells":[6,8],"foes":[{"foe":"coc","cell":10},{"foe":"chuot-lau","cell":14},
+			{"foe":"doi-kho","cell":2},{"foe":"bo","cell":9}]}
+	var ids := ["muc","vang","milo","bap","may"]
+	var b := DogBattle.create(Progression.encounter_from_row(row),cells,squad(ids,level),5600)
+	var actors := {}
+	var cleared := false
+	var occupied := {}
+	for unit in b.units: occupied[unit.id] = unit.cell
+	var alive_foes := b.units.size()-ids.size()
+	while b.outcome == "":
+		var before := b.events.size()
+		var previous := b.relay_next
+		b.step()
+		for i in range(before, b.events.size()):
+			var ev := b.events[i]
+			var yields := 0
+			for fx: Dictionary in ev.effects:
+				if fx.kind == "faint":
+					occupied.erase(fx.unit)
+					if fx.unit >= ids.size(): alive_foes -= 1
+				if fx.kind not in ["push","move"]: continue
+				if fx.get("source") == "relay_yield":
+					var goal := int(row.relay.waypoints[previous])
+					var old := route_cost(occupied,row.blocked_cells,int(occupied[b.relay_carrier]),goal)
+					verify(ev.actor == fx.unit and fx.unit != b.relay_carrier and ev.kind == "move" and ev.skill == "", "own spent noncarrier action")
+					verify(alive_foes == 0 and not occupied.values().has(fx.to) and not row.blocked_cells.has(fx.to), "yield after wipe into free cell")
+					verify(LateTerrain.distance(fx.from,fx.to) == 1 and occupied[fx.unit] == fx.from, "only adjacent occupied source")
+					occupied[fx.unit] = fx.to
+					var newer := route_cost(occupied,row.blocked_cells,int(occupied[b.relay_carrier]),goal)
+					verify(newer < old and old >= DogBattle.CELLS, "monotonic decrease in obstructed route cost")
+					cleared = cleared or newer < DogBattle.CELLS
+					actors[ids[fx.unit]] = true
+					yields += 1
+				else:
+					occupied[fx.unit] = fx.to
+			if yields: verify(yields == 1 and ev.effects.size() == 1, "exactly one yield, no chained action")
+	verify(actors.size() == expected_movers.size() and cleared, "natural replay clears obstruction: " + str(actors))
+	for id: String in expected_movers: verify(actors.has(id), "expected real blocker: "+id)
+	verify(b.reason == "relay_delivered" and b.relay_next == 2, "actual M81 two-blocker receipt")
+	print("M81 yield pilot L",level," cells=",cells," ",actors," cleared=",cleared," ticks=",b.tick)
+
+
+## Independent small-board relaxation (different implementation from runtime Dijkstra).
+func route_cost(units_by_id: Dictionary, walls: Array, start: int, target: int) -> int:
+	var costs: Array[int] = []
+	costs.resize(30)
+	costs.fill(100000)
+	costs[start] = 0
+	var occupied := units_by_id.values()
+	for pass_num in 29:
+		var changed := false
+		for cell in 30:
+			if cell in walls or cell == start: continue
+			var penalty := 1 + (30 if cell in occupied else 0)
+			for prev: int in [cell-5,cell-1,cell+1,cell+5]:
+				if not LateTerrain.valid_cell(prev) or LateTerrain.distance(cell,prev)!=1: continue
+				if costs[prev]+penalty < costs[cell]:
+					costs[cell] = costs[prev]+penalty
+					changed = true
+		if not changed: break
+	return costs[target]
+
+
 func _init() -> void:
 	init_checks()
 	edge_checks()
+	yield_checks([22,21,23,15,26],45,["bap"])
+	yield_checks([22,16,18,25,29],60,["bap","milo"])
 	natural_checks()
 	if failures == 0: print("PASS test_c13_relay_pilot: ", checks)
 	quit(1 if failures else 0)

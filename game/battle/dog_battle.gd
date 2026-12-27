@@ -563,6 +563,8 @@ func _turn(u: DogUnit) -> void:
 				_basic_attack(u, t, Fx.ONE)
 			else:
 				_advance(u)
+				if relay_carrier >= 0 and _foe_alive == 0 and u.cell == before_cell:
+					_yield_relay_lane(u)
 		# After a knockout, take one step toward the nearest reachable fight.
 		# Never chain attacks, abandon a stake or double-move after a leap.
 		var clear_sight := _conceal_mask == 0 and int(stage.get("range_penalty", 0)) == 0
@@ -603,6 +605,62 @@ func _relay_turn(u: DogUnit) -> void:
 		_fx.back()["source"] = "relay"
 	if step_to == target:
 		_committed_destination = target
+
+
+## After the last enemy falls, a parked ally must not permanently seal a checkpoint.
+## It yields only instead of an idle action, only if our runner has no open path, and
+## only to a legal adjacent empty tile which strictly improves the least-obstructed
+## route. No staged movement, swap, extra action or credit; if genuinely trapped, wait.
+func _yield_relay_lane(u: DogUnit) -> void:
+	var carrier := units[relay_carrier]
+	if carrier.hp <= 0 or (_committed_destination == _route[relay_next] and carrier.cell == _committed_destination):
+		return
+	var target := _route[relay_next]
+	var goal := 1 << target
+	if carrier.cell == target:
+		goal = _within[target * _MAX_RANGE + 1] & ~(1 << target)
+	if _path(carrier, goal) >= 0:
+		return
+	var best := _relay_route_cost(carrier.cell, goal, -1, -1)
+	var dest := -1
+	for cell: int in [u.cell - COLS, u.cell - 1, u.cell + 1, u.cell + COLS]:
+		if not LateTerrain.valid_cell(cell) or LateTerrain.distance(u.cell, cell) != 1 or _grid[cell] != -1:
+			continue
+		var cost := _relay_route_cost(carrier.cell, goal, u.cell, cell)
+		if cost < best:
+			best = cost
+			dest = cell
+	if dest >= 0:
+		_move(u, dest, "move")
+		_ev_kind = "move"
+		if record_events: _fx.back()["source"] = "relay_yield"
+
+
+## Finite 5×6 cost: first minimize live blockers, then cardinal distance. An occupied
+## goal is also a blocker. Substitute one trial position without mutating grid/state.
+func _relay_route_cost(origin: int, goal: int, vacated: int, parked: int) -> int:
+	const INF := 100000
+	var cost := PackedInt32Array()
+	cost.resize(CELLS)
+	cost.fill(INF)
+	cost[origin] = 0
+	var settled := 0
+	for iteration in CELLS:
+		var here := -1
+		var lowest := INF
+		for i in CELLS:
+			if not (settled & (1 << i)) and cost[i] < lowest:
+				lowest = cost[i]
+				here = i
+		if here < 0: break
+		if goal & (1 << here): return lowest
+		settled |= 1 << here
+		for p: int in [here - COLS, here - 1, here + 1, here + COLS]:
+			if not LateTerrain.valid_cell(p) or LateTerrain.distance(here, p) != 1 or _grid[p] == -2:
+				continue
+			var occupied := p == parked or (_grid[p] >= 0 and p != vacated)
+			cost[p] = mini(cost[p], lowest + 1 + (CELLS if occupied else 0))
+	return INF
 
 
 func _resolve_relay_tick() -> void:
