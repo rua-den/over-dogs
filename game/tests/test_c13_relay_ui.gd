@@ -149,6 +149,8 @@ func case(lang: String, dims: Vector2i) -> void:
 	await settle(12)
 	var m:Control=app.screen
 	await scroll_to_stage(m,82)
+	var preview: String = m._reward_text(82)
+	ck((("một bạn mới" if lang=="vi" else "a new friend") in preview) and "Đốm" not in preview,"unearned M82 reward preview keeps the rescue anonymous")
 	await shot("map-M82")
 	await scroll_to_stage(m,80)
 	await shot("map-M80-return")

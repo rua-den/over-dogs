@@ -578,5 +578,9 @@ func _reward_text(n: int) -> String:
 		parts.append(OdLocale.text(GameData.item(eco.drops[n - 1]).name).to_lower())
 	for arrival: Dictionary in eco.arrivals:
 		if arrival.stage == n and not player.state.dogs.has(player.arrival_id(arrival.dog)):
-			parts.append(OdLocale.text("%s về đàn", GameData.dog(player.arrival_id(arrival.dog)).name))
+			# Reveal this rescue's identity only on the actual earned M82 receipt.
+			if n == 82 and arrival.dog == "dom":
+				parts.append(Relay.tr2("một bạn mới", "a new friend"))
+			else:
+				parts.append(OdLocale.text("%s về đàn", GameData.dog(player.arrival_id(arrival.dog)).name))
 	return OdLocale.text("Thưởng: ") + ", ".join(parts)
