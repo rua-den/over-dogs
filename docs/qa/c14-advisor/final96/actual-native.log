@@ -1,0 +1,40 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PROFILE 0 team=["vang", "muc", "milo", "bap", "lap"] levels=[27, 27, 26, 26, 26] stars=[5, 3, 2, 2, 2]
+PROFILE 1 team=["milo", "muc", "vang", "bao", "dau"] levels=[27, 27, 26, 26, 26] stars=[3, 3, 5, 2, 2]
+PROFILE 2 team=["bap", "muc", "bong", "vang", "milo"] levels=[27, 27, 26, 26, 26] stars=[3, 2, 2, 5, 2]
+ADVISOR actual old M78..82 cases=255 checks=522 failed=0 signature=9837ce2a7319f600ba3ef7262cc1e2c63a2f939b3a53ca3978cf2bf2b9653620
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR_GAMEPLAY={"engine":"4.8-stable (official)","examples":{"M85":{"f":[15,16,18,21],"gust":3,"ids":["bap","muc","bong","vang"],"key":"2/85/[\"bap\", \"muc\", \"bong\", \"vang\"]/[15, 16, 18, 21]","reset":[[104,9,0,false,true]],"tick":130}},"new_gameplay_assertions":12742,"record_off_ab":140,"scenes":{"83":{"N":241,"gust":0,"ko":141,"late_wipe":0,"prewipe_win":72,"pushes":0,"recovery":1,"resets":19,"timeout":0,"tmax":89,"tmin":30,"won":100},"84":{"N":241,"gust":0,"ko":0,"late_wipe":0,"prewipe_win":151,"pushes":0,"recovery":0,"resets":0,"timeout":9,"tmax":300,"tmin":81,"won":183},"85":{"N":241,"gust":189,"ko":195,"late_wipe":0,"prewipe_win":32,"pushes":0,"recovery":1,"resets":12,"timeout":0,"tmax":130,"tmin":31,"won":46},"86":{"N":241,"gust":0,"ko":193,"late_wipe":0,"prewipe_win":36,"pushes":0,"recovery":2,"resets":12,"timeout":0,"tmax":138,"tmin":24,"won":48}},"violations":0}
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FINISHED M83 actual=2457 timeout_examples=0
+FINISHED M85 actual=4907 timeout_examples=0
+FINISHED M86 actual=7367 timeout_examples=0
+MASS cases=7367 timeouts/invalid examples=[]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR synthetic entry and boundary checks 22 failed 0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR actual save mode=old-make checks=18 failed=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+interruption tmp_partial replay=true
+interruption tmp_written replay=true
+interruption tmp_verified replay=true
+interruption backup_removed replay=true
+interruption main_rotated replay=false
+interruption tmp_promoted replay=false
+ADVISOR actual save mode=new-play checks=194 failed=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR actual save mode=old-bounce checks=25 failed=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR actual save mode=new-return checks=25 failed=0
+
+c5ad7cbd638ad799994bc085a91dbeed8eed949325d3f07c1952e62b5256f2af  /tmp/od-c14-adv-case-results.json
+435fc084bc008d345ddf78f86d32447a62ef21748c24b472664e5f196abe269b  /tmp/od-c14-adv-mass-results.json
+0ff4e49acde5d96ee1d14b471ebb674dd6b06232e41cbffe502a29d2bd952175  /tmp/od-c14-adv-baseline-out.txt
