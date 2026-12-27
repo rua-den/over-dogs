@@ -95,6 +95,12 @@ var relay_carrier := -1
 var relay_next := 0
 var _route: Array[int] = []
 var _committed_destination := -1
+# At most one plan per unchanged 30-cell layout / destination; stores exactly one
+# lawful helper move and never advances the route or moves a not-yet-due actor.
+var _relay_yield_key := ""
+var _relay_yield_move := Vector2i(-1,-1)
+var _relay_plateau := false
+var _relay_strict := {}
 var _hold := false
 var _max_ticks := MAX_TICKS
 ## Ô -> mã con đang đứng, -1 khi trống.
@@ -599,7 +605,17 @@ func _turn(u: DogUnit) -> void:
 		var before_foes := _foe_alive
 		u.charge += 1
 		var used := false
-		if u.kind != Kind.NONE and u.charge >= (u.every if u.skill_used else u.first):
+		var yielded := false
+		if relay_carrier >= 0 and _foe_alive == 0:
+			var plan := _relay_postwipe_plan()
+			if plan.x == u.cell and plan.y >= 0:
+				_move(u,plan.y,"move")
+				_ev_kind = "move"
+				if record_events: _fx.back()["source"] = "relay_yield"
+				yielded = true
+			# A guard/zoom can park directly on the destination before its next
+			# action. Stationary support still runs when not assigned a move.
+		if not yielded and u.kind != Kind.NONE and u.charge >= (u.every if u.skill_used else u.first):
 			var plain_pm := u.skill_pm
 			if not u.skill_used:
 				u.skill_pm = Fx.mul(plain_pm, u.first_skill_pm)
@@ -611,14 +627,16 @@ func _turn(u: DogUnit) -> void:
 			u.skill_used = true
 			_ev_kind = "skill"
 			_ev_skill = u.skill
-		else:
+		elif not yielded:
 			var t := _pick(u)
 			if t != null:
 				_basic_attack(u, t, Fx.ONE)
 			else:
 				_advance(u)
-				if relay_carrier >= 0 and _foe_alive == 0 and u.cell == before_cell:
-					_yield_relay_lane(u)
+				if relay_carrier >= 0 and _foe_alive == 0 and before_cell == u.cell and _relay_strict.has(u.cell):
+					_move(u,int(_relay_strict[u.cell]),"move")
+					_ev_kind = "move"
+					if record_events: _fx.back()["source"] = "relay_yield"
 		# After a knockout, take one step toward the nearest reachable fight.
 		# Never chain attacks, abandon a stake or double-move after a leap.
 		var clear_sight := _conceal_mask == 0 and int(stage.get("range_penalty", 0)) == 0
@@ -661,33 +679,85 @@ func _relay_turn(u: DogUnit) -> void:
 		_committed_destination = target
 
 
-## After the last enemy falls, a parked ally must not permanently seal a checkpoint.
-## It yields only instead of an idle action, only if our runner has no open path, and
-## only to a legal adjacent empty tile which strictly improves the least-obstructed
-## route. No staged movement, swap, extra action or credit; if genuinely trapped, wait.
-func _yield_relay_lane(u: DogUnit) -> void:
+## Post-wipe only; a cached deterministic request, not a movement scheduler.
+## Find a cheapest terrain path (first minimize occupied tiles, then distance).
+## If its first blocker cannot step aside, relay a vacancy along a chain of
+## off-route allies. The ally beside the vacancy takes one step on its own ATB.
+## No formation-state search: ≤4 allies × 4 neighbours, 30 cells per route;
+## on a strict local plateau one more 30-cell route and a 30-cell vacancy BFS.
+func _relay_postwipe_plan() -> Vector2i:
 	var carrier := units[relay_carrier]
-	if carrier.hp <= 0 or (_committed_destination == _route[relay_next] and carrier.cell == _committed_destination):
-		return
 	var target := _route[relay_next]
+	var key := str(target,":",_committed_destination,":",_grid,":",carrier.cell)
+	if key == _relay_yield_key: return _relay_yield_move
+	_relay_yield_key = key
+	_relay_yield_move = Vector2i(-1,-1)
+	_relay_plateau = false
+	_relay_strict.clear()
+	if carrier.hp <= 0 or (_committed_destination == target and carrier.cell == target):
+		return _relay_yield_move
 	var goal := 1 << target
-	if carrier.cell == target:
-		goal = _within[target * _MAX_RANGE + 1] & ~(1 << target)
-	if _path(carrier, goal) >= 0:
-		return
-	var best := _relay_route_cost(carrier.cell, goal, -1, -1)
-	var dest := -1
-	for cell: int in [u.cell - COLS, u.cell - 1, u.cell + 1, u.cell + COLS]:
-		if not LateTerrain.valid_cell(cell) or LateTerrain.distance(u.cell, cell) != 1 or _grid[cell] != -1:
-			continue
-		var cost := _relay_route_cost(carrier.cell, goal, u.cell, cell)
-		if cost < best:
-			best = cost
-			dest = cell
-	if dest >= 0:
-		_move(u, dest, "move")
-		_ev_kind = "move"
-		if record_events: _fx.back()["source"] = "relay_yield"
+	if carrier.cell == target: goal = _within[target * _MAX_RANGE + 1] & ~(1 << target)
+	if _path(carrier,goal)>=0: return _relay_yield_move
+	# Keep the earlier single-step rule and its action order for layouts where
+	# a strictly improving move exists. A neutral vacancy chain is the fallback.
+	var origin_cost := _relay_route_cost(carrier.cell,goal,-1,-1)
+	for ally: DogUnit in _allies:
+		if ally.hp<=0 or ally==carrier: continue
+		var lowest:=origin_cost
+		for p: int in [ally.cell-COLS,ally.cell-1,ally.cell+1,ally.cell+COLS]:
+			if not LateTerrain.valid_cell(p) or LateTerrain.distance(ally.cell,p)!=1 or _grid[p]!=-1: continue
+			var candidate:=_relay_route_cost(carrier.cell,goal,ally.cell,p)
+			if candidate<lowest:
+				lowest=candidate
+				_relay_strict[ally.cell]=p
+	if not _relay_strict.is_empty(): return _relay_yield_move
+	_relay_plateau = true
+	var previous := PackedInt32Array()
+	previous.resize(CELLS)
+	previous.fill(-1)
+	var end := _relay_route_search(carrier.cell,goal,previous)
+	if end<0: return _relay_yield_move
+	var route: Array[int] = []
+	var mask := 1 << carrier.cell
+	while end != carrier.cell:
+		route.push_front(end)
+		mask |= 1 << end
+		end = previous[end]
+	for block: int in route:
+		if _grid[block]<0: continue
+		var queue: Array[int] = [block]
+		var seen := mask
+		var head := 0
+		while head<queue.size():
+			var here := queue[head]; head += 1
+			for p: int in [here-COLS,here-1,here+1,here+COLS]:
+				if not LateTerrain.valid_cell(p) or LateTerrain.distance(here,p)!=1 or (seen & (1<<p)) or _grid[p]==-2: continue
+				seen |= 1<<p
+				if _grid[p]==-1:
+					_relay_yield_move=Vector2i(here,p)
+					return _relay_yield_move
+				queue.append(p)
+	return _relay_yield_move
+
+
+func _relay_route_search(origin: int, goal: int, previous: PackedInt32Array) -> int:
+	const INF := 100000
+	var cost := PackedInt32Array()
+	cost.resize(CELLS);cost.fill(INF);cost[origin]=0
+	var settled:=0
+	for iteration in CELLS:
+		var here := -1; var best := INF
+		for i in CELLS:
+			if not (settled & (1<<i)) and cost[i]<best: here=i;best=cost[i]
+		if here<0: break
+		if goal & (1<<here): return here
+		settled |= 1<<here
+		for p: int in [here-COLS,here-1,here+1,here+COLS]:
+			if not LateTerrain.valid_cell(p) or LateTerrain.distance(here,p)!=1 or _grid[p]==-2: continue
+			var trial := best+1+(CELLS if _grid[p]>=0 else 0)
+			if trial<cost[p]: cost[p]=trial;previous[p]=here
+	return -1
 
 
 ## Finite 5×6 cost: first minimize live blockers, then cardinal distance. An occupied
@@ -1440,7 +1510,7 @@ func _guard(u: DogUnit) -> bool:
 		if friend != null and v.hp >= friend.hp:
 			continue
 		var p := _cell_beside(u, v.cell)
-		if p != -1:
+		if p != -1 and (not _relay_plateau or p == u.cell):
 			friend = v
 			spot = p
 	if friend == null:
@@ -1600,7 +1670,7 @@ func _zoom(u: DogUnit) -> bool:
 		return false
 	u.stat_shielded += gained
 	var mirror := u.cell - u.cell % COLS + (COLS - 1 - u.cell % COLS)
-	if _grid[mirror] == -1:
+	if _grid[mirror] == -1 and not _relay_plateau:
 		_move(u, mirror, "move")
 	_follow_up(u)
 	return true
