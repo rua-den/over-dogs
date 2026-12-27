@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+REAL_OWNED_STRESS unique=2245 party_sizes={ "1": 30, "2": 491, "3": 572, "4": 576, "5": 576 } counts={ "relay_delivered": 1438, "relay_carrier_ko": 807 } ticks=116517 wiped=117 early_stalled=0 other_postwipe_timeouts=0 repeated50=0 carrier_never_moved=0 same_input_quiet_twins=204 invariants_failed=0 trace=add3b946558ccbba4b7d72fabafd599f12d6c21070bb060efb7094043cef46c4

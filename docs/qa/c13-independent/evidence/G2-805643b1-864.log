@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+INDEPENDENT_SWEEP cases=864 total_ticks=62177 waypoints=1809 early_stranded=0 wiped_stranded=0 wiped_cases=224 by_reason={ "relay_delivered": 744, "relay_carrier_ko": 120 } invariant_failures=0 trace=4b73d579e569046d25e5c5fdb2740ce5f5b2430757c28d1620c1bd9e11c3e921

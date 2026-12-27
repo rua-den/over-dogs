@@ -92,8 +92,29 @@ jobs:
             test "$(gzip -dc "$dist/$variant/engine.bin"|sha256sum|cut -d' ' -f1)" = "$wasm"
             (cd "$dist/$variant"; sha256sum *) >"$out/$variant-manifest.sha256"
             node "$src/game/tools/web/smoke_packaged_shell.cjs" "$dist/$variant/index.html" >"$out/$variant-shell.log"
-            if test "$variant" = candidate; then test "$(stat -c%s "$dist/$variant/index.pck")" -le 24000000; fi
+            bytes="$(stat -c%s "$dist/$variant/index.pck")"; printf '%s %s SHA256=%s bytes=%s headroom=%s\n' "$GITHUB_SHA" "$variant" "$pcksha" "$bytes" "$((24000000-bytes))" | tee -a "$out/immutable-pck-summary.txt"
+            if test "$variant" = candidate; then test "$bytes" -le 24000000; fi
           done
+      - name: 'Archive verified private immutable export immediately (not deployment)'
+
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-c13-web-${{ steps.target.outputs.sha }}
+          path: ${{ runner.temp }}/c13-dist/candidate/*
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: 'Archive manifest and official source identity now for peer audit'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-c13-pck-audit-${{ steps.target.outputs.sha }}
+          path: |
+            ${{ runner.temp }}/c13-proof/*manifest.sha256
+            ${{ runner.temp }}/c13-proof/immutable-pck-summary.txt
+            ${{ runner.temp }}/c13-proof/product-commit-tree
+            ${{ runner.temp }}/c13-proof/official-template-sha256.txt
+          retention-days: 7
+          if-no-files-found: error
       - name: 'Pinned Playwright Chromium'
         run: |
           npm install --prefix "$RUNNER_TEMP/c13-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
@@ -112,15 +133,6 @@ jobs:
           mkdir -p "$snap"
           trap 'cp -a "$snap" "$RUNNER_TEMP/c13-proof/frontier"' EXIT
           NODE_PATH="$RUNNER_TEMP/c13-npm/node_modules" node "$qa/frontier-web.cjs" "$snap" "$dist" "$qa/frontier-77/save.json" "$(sha256sum "$dist/index.pck"|cut -d' ' -f1)" "$MODE" | tee "$RUNNER_TEMP/c13-proof/frontier.log"
-      - name: 'Preserve exact exported game (not a deployment)'
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: overdogs-c13-web-${{ steps.target.outputs.sha }}
-          path: ${{ runner.temp }}/c13-dist/candidate/*
-          compression-level: 0
-          retention-days: 7
-          if-no-files-found: error
       - name: 'Preserve verification material even after failures'
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
