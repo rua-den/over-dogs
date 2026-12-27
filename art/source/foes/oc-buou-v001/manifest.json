@@ -1,8 +1,27 @@
 {
-  "status": "PLANNED_SOURCE_ONLY_AWAITING_TRIAL_AND_CALL_GO",
+  "status": "GENERATED_RAW_AWAITING_INDEPENDENT_ART_DERIVATION_GO",
   "asset": "oc-buou",
-  "raw": null,
-  "source": "164f9ddde4447612e3ca3f209924838fe4968af1",
+  "native_imagegen": {
+    "calls": 1,
+    "plan_commit": "de724c7fc60b542eb0990cc413ff619e6a868d6e",
+    "prompt_blob": "f3893c6aa73492243370ad34a621f808c9ed58a0",
+    "prompt_transform": "trimEnd only",
+    "reference_lock_file": "reference-lock.json",
+    "transparent_background": true,
+    "elapsed_seconds": 31.5,
+    "fallback": false
+  },
+  "raw": {
+    "git_blob": "cc20fda987be65accc9ea80c59346759f8c050bd",
+    "sha256": "ee85f612709a3ff9b50f91a41f1a59419095fe2995473348a06923f2b5689e55",
+    "bytes": 785435,
+    "dimensions": [
+      887,
+      1774
+    ],
+    "mode": "RGBA8",
+    "file": "imagegen-master.png"
+  },
   "target": {
     "cell": 128,
     "grid": [
