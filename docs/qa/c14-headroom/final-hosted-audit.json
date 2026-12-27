@@ -1,0 +1,88 @@
+{
+  "old_sha256": "58771325ae3656090b6eeb78e5291407f472cbbcb43b687e23a1540d1c500443",
+  "new_sha256": "87aea44a5ef38920d556866e7e0755a3cdbd354978c95cc8fa51ef1389acb7f4",
+  "actual_bytes": 23537812,
+  "budget": 23750000,
+  "headroom_under_24M": 462188,
+  "legacy_ctex_exact": 20,
+  "legacy_ctex_decoded_exact": 275,
+  "changed_ctex_exact_levels": 903,
+  "legacy_texture_remaps_exact": 295,
+  "approved_extra_ctex": {
+    ".godot/imported/ground-vuon-den.webp-d2df7c1b9140ab8665c6d7791009142e.ctex": "e83d74b832a0d735a92f436d20a39b15123745dea6d3a27596001a5570a2aae9"
+  },
+  "source_commit": "96e42376b2962c72dc02e5a67c32337710fd8787",
+  "source_tree": "e13c38baccbd9874339d31a3dd1dc66e1dd45aeb",
+  "exact_hosted_run_id": 52122442474,
+  "artifact_id": 17981156882,
+  "artifact_zip_sha256": "2c0608c43a1ae2e630ea5bb02334d9e17f7fe45b7c20779cf705c8a2d9f4a5c6",
+  "native_godot": "4.8.stable.official.6b1d9928d",
+  "native_godot_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "raw_official_wasm_sha256": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0",
+  "raw_official_wasm_bytes": 32012415,
+  "old_full_texture_ledger_sha256": "5a1a2a344affc1cbb5319efcbb9bbb9e446e5146adfb584fdacd619a02b4cba7",
+  "new_legacy_only_texture_ledger_sha256": "5a1a2a344affc1cbb5319efcbb9bbb9e446e5146adfb584fdacd619a02b4cba7",
+  "loaded_native_texture_count_old": 295,
+  "loaded_native_texture_count_new": 296,
+  "new_native_resource": {
+    "path": "res://assets/bg/ground-vuon-den.webp",
+    "size": "640x640",
+    "format": 4,
+    "mipmap_count_excluding_base": 9,
+    "full_image_data_sha256": "1f5c5ce05b69fc813855a2bf62241274230ef49fab97173daaf9f25c75aec0d8",
+    "physical_ctex_bytes": 116918
+  },
+  "lossy_resources_byte_identical": 18,
+  "resource_paths_old": 783,
+  "resource_paths_new": 787,
+  "resource_paths_removed": [],
+  "resource_paths_added": [
+    ".godot/imported/ground-vuon-den.webp-d2df7c1b9140ab8665c6d7791009142e.ctex",
+    "assets/bg/ground-vuon-den.webp.import",
+    "ui/paired_lamps.gd.remap",
+    "ui/paired_lamps.gdc"
+  ],
+  "existing_non_texture_modified": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/uid_cache.bin",
+    "battle/dog_battle.gdc",
+    "battle/late_terrain.gdc",
+    "data/campaign.json",
+    "meta/game_data.gdc",
+    "meta/player.gdc",
+    "meta/progression.gdc",
+    "project.binary",
+    "ui/battle_screen.gdc",
+    "ui/board.gdc",
+    "ui/i18n/catalog.gdc",
+    "ui/result_panel.gdc",
+    "ui/screens/map.gdc",
+    "ui/screens/reward.gdc"
+  ],
+  "main_scene_generated_id_bytes_only": [
+    685,
+    686,
+    687,
+    688
+  ],
+  "uid_old": 374,
+  "uid_new": 376,
+  "uid_paths_added": [
+    "res://assets/bg/ground-vuon-den.webp",
+    "res://ui/paired_lamps.gd"
+  ],
+  "uid_paths_removed": [],
+  "project_binary_exact_changes": {
+    "application/config/version": [
+      "27.12.2026-patch019",
+      "27.12.2026-patch020"
+    ],
+    "rendering/textures/webp_compression/lossless_compression_factor": [
+      null,
+      95
+    ]
+  },
+  "net_size_change_from_patch019": -191840,
+  "margin_under_reserve_ceiling": 212188,
+  "verdict": "GO package/content fidelity only. Browser/physical Android and actual gameplay tests outside this audit."
+}

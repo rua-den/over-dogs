@@ -1,0 +1,13 @@
+# C14 final exact hosted PCK package and native texture gate: GO
+
+Source: `96e42376b2962c72dc02e5a67c32337710fd8787` tree `e13c38baccbd9874339d31a3dd1dc66e1dd45aeb`. The evidence is from the actual [hosted QA Web release](https://github.com/rua-den/over-dogs/actions/runs/52122442474), artifact 17981156882; no local rebuild substituted. ZIP SHA256 and all measurements recorded in [final-hosted-audit.json](final-hosted-audit.json).
+
+Release PCK `87aea44a5ef38920d556866e7e0755a3cdbd354978c95cc8fa51ef1389acb7f4`, 23,537,812 B = 191,840 B smaller than patch019 despite C14 data/new art. Below 23,750,000 B reservation ceiling by 212,188 B; 462,188 B below 24,000,000. Exact raw official WASM SHA256 matches previous release/template; unchanged engine. Native loader is official Godot4.8 stable 6b1d9928d.
+
+- Verified all 787 package entries, 4 additions, 0 removals. Every original CTEX remap retained byte-for-byte (295), 20 original CTEX byte exact including all 18 preexisting lossy assets, 275 preserve all original pixel bytes and encoded CTEX metadata across 903 base/mip images. Native Godot loaded all 296 textures, and the sorted complete legacy native ledger hash exactly matches the original release. No lost/changed texture.
+- Sole added physical CTEX: reviewed `ground-vuon-den.webp` (116,918 B), exact independently approved native Art CTEX SHA `e83d74b8…`. Shared Map/Board by the candidate, native 640² with full 9-mipmap chain; its one source remap and paired_lamps script/remap are the other new paths.
+- Existing non-CTEX changes correspond to C14 simulation, progression, data, UI/crop, version/lossless factor; no source asset changes except the added approved plate. Root generated scene ID only 4 bytes at positions 685–688. UID map old 374 intact, 2 expected added mappings (new ground and paired_lamps); project binary map only exact version string patch019→020 and new typed float 95.0 setting. Ample capacity remains without loss of fidelity.
+
+Reproduce via strict `verify_final_art.py old-public.pck hosted-rc.pck --approve-new '.godot/imported/ground-vuon-den.webp-d2df7c1b9140ab8665c6d7791009142e.ctex=e83d74b832a0d735a92f436d20a39b15123745dea6d3a27596001a5570a2aae9'` then `godot --headless --main-pack hosted-rc.pck -s /absolute/path/native_texture_ledger.gd` with the identical engine; repeat for old PCK and compare sorted legacy TEX lines excluding the single approved new asset. Independent expected new hash came from Art, not inferred from candidate.
+
+This is strictly package/content-fidelity GO, not subjective visuals, battery/FPS, browser or physical-device certification. Those require distinct independent gates.
