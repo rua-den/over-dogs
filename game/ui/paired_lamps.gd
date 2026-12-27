@@ -67,8 +67,46 @@ static func draw_board(canvas: CanvasItem, sim: DogBattle, origin: Vector2, side
 static func clock(done: int, needed: int) -> String:
 	return tr2("%s / %s giây","%s / %s s") % [ThemeKit.seconds(done*DogBattle.TICK_MS), str(roundi(needed*DogBattle.TICK_MS/1000.0))]
 
-static func result_line(summary: Dictionary) -> String:
+static func placement_tip(sim: DogBattle, squad: Array[Dictionary]) -> String:
+	var owned := 0
+	for u: Dictionary in squad:
+		if not u.get("loaned",false): owned += 1
+	if owned < 2:
+		return tr2("Vào Đội để chọn hai cún của bạn.","Open Team and pick two of your own dogs.")
+	if sim!=null and sim.paired_holders.size()==2:
+		if sim.paired_holders[0]>=0 and sim.paired_holders[1]<0:
+			return tr2("Đã có cún ở ô tròn. Chọn cún khác, rồi chạm ô thoi.","Circle is ready. Pick another dog, then tap the diamond tile.")
+		if sim.paired_holders[0]<0 and sim.paired_holders[1]>=0:
+			return tr2("Đã có cún ở ô thoi. Chọn cún khác, rồi chạm ô tròn.","Diamond is ready. Pick another dog, then tap the circle tile.")
+	return tr2("Chạm cún, rồi chạm ô viền: một cún ở ô tròn, một ở ô thoi.","Tap a dog, then an outlined tile: one dog on the circle, one on the diamond.")
+
+## Called only on a measured positive→zero transition, never infers the cause from the stage name.
+static func reset_tip(sim: DogBattle) -> String:
+	for i: int in sim.paired_holders.size():
+		var id:=sim.paired_holders[i]
+		if id<0 or id>=sim.units.size(): continue
+		var u:=sim.units[id]
+		if u.hp>0 and u.cell!=sim.stage.paired_plates[i]:
+			return tr2("Cún rời đèn. Cần đứng đúng cả hai đèn để đếm lại.","A keeper left its lamp. Both must return for the timer to restart.")
+	for id: int in sim.paired_holders:
+		if id<0 or id>=sim.units.size(): continue
+		for foe: DogUnit in sim.units:
+			if foe.is_foe and foe.hp>0 and LateTerrain.distance(foe.cell,sim.units[id].cell)==1:
+				return tr2("Quái áp sát đèn. Đẩy lùi nó để bắt đầu đếm lại.","A foe reached a lamp. Clear it away to restart the timer.")
+	return ""
+
+static func result_line(summary: Dictionary, sim: DogBattle=null) -> String:
 	var state: Dictionary = summary.get("paired",{})
-	var why: String = {"paired_complete":tr2("Cả hai đèn đã sáng.","Both lamps are lit."),"holder_ko":tr2("Một cún giữ đèn đã gục.","A lamp keeper fell."),"timeout":tr2("Hết giờ sửa đèn.","Time ran out.")}.get(summary.get("reason",""),"")
+	var reason: String=summary.get("reason","")
+	var why: String = {"paired_complete":tr2("Cả hai đèn đã sáng.","Both lamps are lit."),"holder_ko":tr2("Một cún giữ đèn đã gục.","A lamp keeper fell."),"timeout":tr2("Hết giờ sửa đèn.","Time ran out.")}.get(reason,"")
 	if why.is_empty(): return ""
-	return "%s  %s" % [why,clock(int(state.get("ticks",0)),int(state.get("needed",20)))]
+	if reason=="holder_ko" and sim!=null:
+		for i: int in sim.paired_holders.size():
+			var id:=sim.paired_holders[i]
+			if id<0 or id>=sim.units.size() or sim.units[id].hp>0: continue
+			why = tr2("Cún giữ đèn tròn đã gục.","The circle keeper fell.") if i==0 else tr2("Cún giữ đèn thoi đã gục.","The diamond keeper fell.")
+			break
+	var answer := "%s  %s" % [why,clock(int(state.get("ticks",0)),int(state.get("needed",20)))]
+	if reason=="holder_ko": answer+="\n"+tr2("Thử xếp cún đỡ đòn gần đèn đó.","Try a defender beside that lamp.")
+	elif reason=="timeout": answer+="\n"+tr2("Chừa lối để cả hai cún đến đèn.","Leave a path to both lamps.")
+	return answer

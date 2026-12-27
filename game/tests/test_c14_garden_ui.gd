@@ -11,6 +11,7 @@ var checks := 0
 var failed := 0
 var captures := 0
 var seen := {}
+var resets_seen := 0
 
 func _initialize() -> void: run.call_deferred()
 
@@ -56,7 +57,12 @@ func stage_win(b: Control,n: int) -> void:
 	b.set_process(false); b.skip_intro()
 	var photographed:=false
 	while b.sim.outcome.is_empty() and b.sim.tick<MAX_OUT_TICKS:
+		var previous:int=b.sim.paired_ticks
 		b.step_sim(); b.flush(); b._update_status()
+		if previous>0 and b.sim.paired_ticks==0 and b.sim.outcome.is_empty():
+			resets_seen+=1
+			ck(not b._lamp_reset_text.is_empty() and b._text_label.text==b._lamp_reset_text,"actual reset cause rendered, without inventing one")
+			await photo("M%d-interruption"%n)
 		if n!=84:
 			ck(int(b._lamp_bar.value)==b.sim.paired_ticks,"meter equals sim tick")
 			if not photographed and b.sim.paired_ticks>=6 and b.sim.paired_ticks<20:
@@ -71,7 +77,7 @@ func stage_win(b: Control,n: int) -> void:
 	await anim(8)
 	ck(b.result_panel!=null,"result mounted M"+str(n))
 	if b.result_panel and n!=84:
-		ck(b.result_panel.reason_label.text==Lamps.result_line(b.sim.result()),"actual reason and elapsed")
+		ck(b.result_panel.reason_label.text==Lamps.result_line(b.sim.result(),b.sim),"actual reason and elapsed")
 		ck(b.result_panel.reason_label.get_visible_line_count()==b.result_panel.reason_label.get_line_count(),"localized result fits")
 	if b.result_panel: await photo("M%d-%s-result"%[n,b.sim.outcome])
 
@@ -130,6 +136,21 @@ func play(lang: String,dims: Vector2i) -> void:
 	var old_form:Array[int]=[21,23,17,19,24]
 	var early:Array[int]=[21,23,16,18,24]
 	var final_cells:Array[int]=[15,18,16,19,29]
+	# Negative fixture only (not represented as a natural endgame party). Route through real Main,
+	# a legal one-owner setup cannot launch, then physical Team/Back and an intact real save.
+	app.player.state.team=[before_team[0]]
+	app.open_stage(83); await anim(8)
+	var solo:Control=app.battle
+	ck(solo!=null and solo.squad.size()==1 and solo.start_button.disabled,"single owner cannot start")
+	ck(solo._text_label.text==Lamps.placement_tip(solo.sim,solo.squad),"single owner has explicit team direction")
+	await photo("M83-single-owner-fixture")
+	await press(solo.team_button)
+	ck(app.screen_name=="team","single owner reaches actual Team")
+	await press(app.screen.back_button)
+	ck(app.screen_name=="battle" and app.battle.stage.id==83,"Team Back reopens same M83")
+	await press(app.battle.back_button)
+	ck(app.screen_name=="map" and app.screen.selected==83,"back always reaches map")
+	app.player.state.team=before_team.duplicate()
 	app.state.formation=old_form.duplicate()
 	for n:int in range(83,87):
 		app.go("map",{"stage":n})
@@ -171,6 +192,8 @@ func play(lang: String,dims: Vector2i) -> void:
 			ck(b.mode==b.Mode.SETUP and b.sim.tick==0,"disabled launch has no progress")
 			await tile(17);await tile(16)
 			ck(b.start_button.disabled and b.sim.paired_holders==[2,-1],"first assignment")
+			ck(b._text_label.text==Lamps.placement_tip(b.sim,b.squad),"names the remaining shape")
+			if n==83: await photo("M83-first-keeper")
 			await tile(19);await tile(18)
 			ck(not b.start_button.disabled and b.sim.paired_holders==[2,3],"two real owners assigned")
 			ck(app.state.formation==persisted,"temporary assignment does not alter saved formation")
@@ -185,7 +208,6 @@ func play(lang: String,dims: Vector2i) -> void:
 		if n==86 and b.sim.outcome=="lost":
 			ck(b.sim.reason=="holder_ko" and app.player.state.claimed==85,"actual KO not settlement")
 			await photo("M86-keeper-fell")
-			await press(b.result_panel.stats_button)
 			await press(b.result_panel.formation_button)
 			ck(b.mode==b.Mode.SETUP,"actual result retry")
 			await arrange(b,final_cells)
@@ -214,5 +236,10 @@ func run() -> void:
 			await play(lang,dims)
 	var reason:=Lamps.result_line({"reason":"holder_ko","paired":{"ticks":0,"needed":20}})
 	ck("fell" in reason,"KO reason localized")
+	var battle_music=root.get_node_or_null("BattleMusic") as AudioStreamPlayer
+	if battle_music:
+		battle_music.stop(); battle_music.stream=null; battle_music.queue_free()
+	await create_timer(0.5).timeout
+	print("C14_MEASURED_RESET_TRANSITIONS ",resets_seen)
 	print("C14_GARDEN_UI checks=%d failures=%d captures=%d renderer=%s"%[checks,failed,captures,DisplayServer.get_name()])
 	quit(mini(failed,1))
