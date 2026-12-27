@@ -126,7 +126,7 @@ func case(lang: String, dims: Vector2i) -> void:
 	app.go("map",{"stage":79}); await settle(16)
 	map=app.screen
 	ck(map._field.texture==tex and map._field.texture.get_rid()==tex.get_rid(),"actual Map shares texture instance")
-	ck(map.route_status.text.contains("Nền tạm") or map.route_status.text.contains("Temporary art"),"honest provisional art label until crop gate closes")
+	ck(not map.route_status.text.contains("Nền tạm") and not map.route_status.text.contains("Temporary art"),"reviewed release candidate no longer labels accepted terrain temporary")
 	await scroll_select(map,79)
 	await shot("map-M79",map_info(map,79))
 	for i in 18:
