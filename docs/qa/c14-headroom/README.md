@@ -21,3 +21,9 @@ godot --headless --path game --export-pack 'Web Playtest' /absolute/path/index.p
 python docs/qa/c14-headroom/verify.py patch019-release.pck factor95-isolated.pck --public
 godot --headless --main-pack /absolute/path/index.pck -s /absolute/path/native_texture_ledger.gd
 ```
+
+### Official full release and final-RC guard
+
+Subsequent real `godot --export-release 'Web Playtest' .../index.html` with pinned official release template `db4f4b1b66353f7e33e0f190dc2e608e50970a1995e8ad9628e8d2852e57105a` produced the identical local PCKs for both isolated factor95 (`c35a30a0…`) and combined pre-art `b77bc06` (`63d07b9e…`); both actual raw WASM SHA-256 `ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0`. No engine or PCK postprocessing. See [combined no-art release audit](pre-art-official.json) and [GitHub PR evidence](https://github.com/rua-den/over-dogs/pull/73#issuecomment-8122437640).
+
+For the final gameplay candidate, `verify_final_art.py` audits **only** old CTEX + byte-identical remaps, explicit reviewed new CTEX bytes and soft budget. Give it the exact patch019 release PCK. For each *actually approved* new texture, pass `--approve-new '.godot/imported/name-hash.ctex=EXPECTED_SHA256'` from independent Art review. Any additional, missing, misbound, modified lossy or visually changed old asset fails; no list inferred from the candidate. Default ceiling 23,750,000 (250,000 bytes spare). A successful run does **not** qualify unrelated gameplay, startup, saves, routes or browser checks.

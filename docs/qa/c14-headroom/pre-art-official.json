@@ -1,0 +1,12 @@
+{
+  "old_sha256": "58771325ae3656090b6eeb78e5291407f472cbbcb43b687e23a1540d1c500443",
+  "new_sha256": "63d07b9edf6098fd62c730dab27281a6b670b2b60b03081883f1b64d344e9def",
+  "actual_bytes": 23418112,
+  "budget": 23610000,
+  "headroom_under_24M": 581888,
+  "legacy_ctex_exact": 20,
+  "legacy_ctex_decoded_exact": 275,
+  "changed_ctex_exact_levels": 903,
+  "legacy_texture_remaps_exact": 295,
+  "approved_extra_ctex": {}
+}
