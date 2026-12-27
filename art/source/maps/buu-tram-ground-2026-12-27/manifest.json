@@ -1,7 +1,7 @@
 {
   "asset_id": "od-bg-buu-tram",
   "version": "v001",
-  "status": "RAW_ARCHIVED_NOT_INTEGRATED",
+  "status": "DERIVED_PRIVATE_RUNTIME_NATIVE_CROPS_PENDING",
   "chapter": 13,
   "stages": [
     79,
@@ -53,5 +53,39 @@
     ],
     "preferred_imported_ctex_bytes_max": 135000
   },
-  "derivative_at_archive": null
+  "derivative_at_archive": null,
+  "runtime": {
+    "path": "game/assets/bg/ground-buu-tram.webp",
+    "width": 640,
+    "height": 640,
+    "conversion": "Straight RGB Lanczos resize, no paint or crop; lossless WebP method=6. Decoded source pixels identical to resized raw.",
+    "bytes": 356174,
+    "sha256": "1a3e646f85fa6101497df6defed6d3da837d309c215097833871fb59db2580cc",
+    "git_blob": "87b6dd777ec19874e5cbd38ae2d993c561af8369",
+    "import": {
+      "pinned": "4.8.stable.official.6b1d9928d",
+      "uid": "uid://d3mxldeubxoqj",
+      "mode": 1,
+      "quality": 0.97,
+      "mipmaps": true,
+      "ctex_bytes": 123388,
+      "ctex_sha256": "5f7baad2f604032bb9c0f4a8764d27991179f338015b02013d91fd6e0da37dfd"
+    },
+    "comparison": {
+      "q100_bytes": 189688,
+      "q98_bytes": 146786,
+      "q97_bytes": 123388,
+      "q98_vs_q97_rgb_mae_320px": [
+        0.5662,
+        0.5465,
+        0.5792
+      ],
+      "q98_vs_q97_rgb_mae_640px": [
+        0.8506,
+        0.8346,
+        0.8649
+      ]
+    },
+    "verdict": "Private source/size GO; actual shared Map/Board crops, full PCK, web/live NOT_RUN for this derivative."
+  }
 }
