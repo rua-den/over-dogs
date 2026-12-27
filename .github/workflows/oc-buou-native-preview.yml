@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['work/oc-buou-idle-imagegen-v001']
-    paths: ['game/data/foes.json','game/assets/sprites/oc-buou_idle.png','.github/workflows/oc-buou-native-preview.yml']
+    paths: ['game/data/foes.json','game/assets/sprites/oc-buou_idle.png','game/assets/sprites/oc-buou_idle.png.import','game/project.godot','.github/workflows/oc-buou-native-preview.yml']
 permissions:
   contents: read
 jobs:
