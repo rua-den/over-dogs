@@ -26,6 +26,12 @@ jobs:
           persist-credentials: false
           path: product
           sparse-checkout: game
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5e94bcd4be024b4fcdc3182ed3b4c6aac54f2041
+          path: previous
+          sparse-checkout: game
+          persist-credentials: false
       - name: Pinned release; replay original game and collect actual baseline
         shell: bash
         run: |
@@ -59,6 +65,15 @@ jobs:
           run c14-native "$q14/pilot-native.gd" -- "$q14/baseline/acknowledged-m82.json"
           grep -F 'PILOT_LAST_RECEIPT' "$out/c14-native.log"
           grep -F 'M84_ONE_TICK_FIXTURE' "$out/c14-native.log" | tee /tmp/c14-fixtures.txt; test "$(wc -l </tmp/c14-fixtures.txt)" -eq 3
+          route=/tmp/overdogs-c14-qa-native-fresh
+          run new-route "$q14/actual-main.gd" -- "$route" "$q14/baseline/acknowledged-m82.json"
+          grep -F 'ACTUAL_CAMPAIGN_ROUTE COMPLETE 83..86' "$out/new-route.log"
+          old="$root/previous/game"; rev=/tmp/overdogs-c14-qa-reverse-019
+          "$g" --headless --path "$old" --editor --import >"$out/reverse-import.log" 2>&1
+          "$g" --headless --path "$old" -s "$q14/old-guard.gd" -- "$route" "$rev" > "$out/refusal.log" 2>&1
+          cat "$out/refusal.log"; test "$(grep -c 'load_status=newer write_code=Unavailable same_bytes=true file_count=1' "$out/refusal.log")" -eq 2
+          run back-to-c14 "$q14/return.gd" -- "$rev" "$route"
+          test "$(grep -c '^C14_REOPEN' "$out/back-to-c14.log")" -eq 2
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
