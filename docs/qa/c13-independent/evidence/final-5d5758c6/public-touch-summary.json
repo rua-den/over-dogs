@@ -1,0 +1,85 @@
+{
+  "url": "https://overdogs-playtest.milo-5238.chatgpt.site",
+  "status": "PASS",
+  "phase": "complete",
+  "touch": "touch",
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "width": 320,
+    "height": 568
+  },
+  "pck": {
+    "exact": true,
+    "receivedBytes": 23729652,
+    "bodySHA256": "58771325ae3656090b6eeb78e5291407f472cbbcb43b687e23a1540d1c500443",
+    "status": 200,
+    "completedBeforeStarter": true,
+    "serverSideInstrumentation": false
+  },
+  "snapshots": [
+    {
+      "file": "01-starter-ready.png",
+      "sha256": "3f851df8b7856b4434e126d1b58855ed0106a33587edf8ebb13ecb9f2b810250"
+    },
+    {
+      "file": "02-feed-ready.png",
+      "sha256": "91fffb00494be34b726d5e11f35b02ab0ff820cb36036ecaadbad3f6bdd2c4d8"
+    },
+    {
+      "file": "03-learn-ready.png",
+      "sha256": "f883cdc315da85d00119a91acd6e90313efe65178692b42dba48239e735bdafa"
+    },
+    {
+      "file": "04-map-unselected.png",
+      "sha256": "be8b27ca999244ae12cf1aa301021467689ab95ab8889531e7bd082fb5b3d736"
+    },
+    {
+      "file": "05-map-selected.png",
+      "sha256": "0da3e9f5138b4fd348a5821fcd01b1902de85399948b4bcbffef6038a17b03fb"
+    },
+    {
+      "file": "06-board-coach.png",
+      "sha256": "9b5a3e6553e3332a1942541d085e7ad3d5f92e765ab0e25d22017dc1e96c9398"
+    },
+    {
+      "file": "07-inspector.png",
+      "sha256": "5b36b05f476aad14e6d32a378a2bc4dab4d8089300bf900ef8cbf78d292642ca"
+    },
+    {
+      "file": "08-start-ready.png",
+      "sha256": "26ca55359292cd28f11eaf0c8473171e4b2d49daf1bda793ed4e8c5795b0991b"
+    },
+    {
+      "file": "09-battle-started.png",
+      "sha256": "f109cd298fd3950719a2cf4b4102189c61a798c1e7951af7ec115a2716328560"
+    },
+    {
+      "file": "10-battle-speed4.png",
+      "sha256": "d0685d4775865f04097fa542c3fc77bb0a8b4eb8e86f9ccfe3c0c8f3c6593867"
+    },
+    {
+      "file": "11-m1-natural-win.png",
+      "sha256": "464090a06f414e461606bc72a768c5b0d4a58940f89831262e45bdb4dfd5789c"
+    },
+    {
+      "file": "12-muc-arrival-story.png",
+      "sha256": "4144921dcda7a78f1a4e8366050081bf5951dd65382cc4195f34b9891d1ba9f4"
+    },
+    {
+      "file": "13-m1-receipt-summary.png",
+      "sha256": "17b1a9fe48f335f4c9637be9f14e7eac560630ef7dba00bf9e79623d8ceddfa5"
+    },
+    {
+      "file": "14-m1-receipt-settled.png",
+      "sha256": "c6b712dc5c08735c4284efba1ae7d0e6c2eee550347681cdb59f953d37d695c2"
+    },
+    {
+      "file": "15-yard-next-m2.png",
+      "sha256": "abca5e1a4f27fd1bd4ace0def5c9a1a256b008e3f62a62db90730a4e693cab5f"
+    }
+  ],
+  "fatal": [],
+  "pageerrors": [],
+  "failedRequests": []
+}
