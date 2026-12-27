@@ -1,0 +1,7 @@
+# C13 · Bưu trạm đường về · raw terrain source
+
+Status: **RAW_ARCHIVED / NOT_INTEGRATED**. One built-in native ImageGen response, opaque PNG data URI (no output path and no explicit model version exposed by the tool), no retries or provider fallback. The committed file is the unchanged decoded response bytes. See [exact prompt](prompt.txt) and [manifest](manifest.json), including ordered repo references. Both input WebPs exactly match their Git blobs at OverDogs baseline 4fa92765e26c6efb24b8b2fb0bc263f10c5399eb. This archive is outside game/.
+
+- [Original](imagegen-master.png): 1254×1254, 8-bit RGB, 1,806,047 B; SHA-256 `e4092d77acf29d983fa6356bf383caee8c34c3bd522a870019d351b00485ed41`; Git blob `c332618dfd48fddb1696d98b4e3c9d6c996a5607`.
+- Raw visual check: terracotta eave, teal wall cubby and three inset envelopes, unlit lantern at top right; foliage and mud-brick wall confined to upper edge, low-contrast roomy earth across play area. No characters, gameplay labels, grid or freestanding objects. A few tiny flat dirt/leaf accents at extreme edges are decorative only. Readability in native overlays is not inferred from the raw.
+- Next: one 640×640 opaque candidate physical texture shared by reversed Map/Board routes; verify actual source branch, native Board/Map readability at 320px VI and 412px EN, genuine overlay distinction, runtime CTEX cost and official Web delta separately. Keep art_temporary unchanged until independently approved; no gameplay/data save/location migration or public deploy here.
