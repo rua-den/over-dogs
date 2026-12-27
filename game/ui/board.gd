@@ -678,7 +678,8 @@ func _draw() -> void:
 	var tex := background.get_size()
 	var scale_to := maxf(size.x / tex.x, size.y / tex.y)
 	var region := size / scale_to
-	draw_texture_rect_region(background, Rect2(Vector2.ZERO, size), Rect2(Vector2((tex.x - region.x) * 0.5, 0), region))
+	var align_x := 1.0 if background.resource_path == "res://assets/bg/ground-buu-tram.webp" else 0.5
+	draw_texture_rect_region(background, Rect2(Vector2.ZERO, size), Rect2(Vector2((tex.x - region.x) * align_x, 0), region))
 
 
 ## The static lamp badge sits between the faction and status icons. Draw above sprites
