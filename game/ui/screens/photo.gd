@@ -142,7 +142,7 @@ func _spot(i: int, count: int) -> Vector2:
 	var in_line := mini(count - line * per_row, per_row)
 	var step := 74.0
 	var left := (SHOT.x - step * in_line) / 2.0 - 6.0
-	return Vector2(left + step * (i % per_row), SHOT.y - 96.0 - line * 56.0)
+	return Vector2(left + step * (i % per_row), SHOT.y - 96.0 - line * (42.0 if count > 12 else 56.0))
 
 
 ## Hai khung nhấp nhẹ để xem trước.

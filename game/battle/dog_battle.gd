@@ -617,7 +617,7 @@ func _turn(u: DogUnit) -> void:
 			# action. Stationary support still runs when not assigned a move.
 		if not yielded and u.kind != Kind.NONE and u.charge >= (u.every if u.skill_used else u.first):
 			var plain_pm := u.skill_pm
-			if not u.skill_used:
+			if not u.skill_used and u.kind != Kind.BRACE: # protection duration is fixed per tier
 				u.skill_pm = Fx.mul(plain_pm, u.first_skill_pm)
 			used = _use_skill(u)
 			if u.kind == Kind.BRACE: u.charge = 0 # every fourth turn, success or otherwise
@@ -1305,6 +1305,7 @@ func _kiln_heat(u: DogUnit) -> void:
 
 
 func _remove_fallen(t: DogUnit) -> void:
+	t.brace_until = -1
 	_effect(t.id, "faint", 0, 0, 0)
 	_grid[t.cell] = -1
 	if t.is_foe:

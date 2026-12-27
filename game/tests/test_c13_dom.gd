@@ -42,7 +42,7 @@ func check_arrival(ids: Array) -> void:
 			ck(story.arrival_lines(fresh,"dom").size()==2 and story.retrospective(fresh,82).is_empty(),"unread short rescue, no retrospective yet")
 			fresh.see("story:dom")
 			ck(story.retrospective(fresh,82).dog=="dom","earned/reviewable story")
-			for kind: String in ["before","counter_only","marker_only","wrong_type","missing_ending","range"]:
+			for kind: String in ["before","counter_only","marker_only","wrong_type","missing_ending","range","fraction","not_finite"]:
 				var raw := fresh.state.duplicate(true)
 				raw.shards.dom=5;raw.focus="dom";raw.team=["dom","milo"]
 				match kind:
@@ -52,6 +52,8 @@ func check_arrival(ids: Array) -> void:
 					"wrong_type": raw.dom_rescue=1
 					"missing_ending": raw.seen.erase("epilogue:trai-dat-an-toan")
 					"range": raw.claimed=987
+					"fraction": raw.claimed=82.5
+					"not_finite": raw.claimed=NAN
 				var clean := Player.sanitize(raw)
 				ck(not clean.dogs.has("dom") and not clean.shards.has("dom") and "dom" not in clean.team and clean.focus!="dom" and "story:dom" not in clean.seen and not clean.has("dom_rescue"),"unearned stripped "+kind)
 
@@ -88,9 +90,48 @@ func real_hazards() -> void:
 		print("C13 Bám chân real M",n,": casts=",casts," stops=",stops," example=",reason)
 		ck((casts>0 and stops>0) if n!=79 else (casts==0 and stops==0),"real threat vs unthreatened fallback")
 
+func micro(stage_id:int, form:Array[int], level:int=1) -> DogBattle:
+	var team:=["dom","muc","bap"];team.resize(form.size())
+	var squad:Array[Dictionary]=[]
+	for id:String in team: squad.append(Progression.build_unit(id,{"level":level,"star":1,"gear":{}},{},team))
+	squad[0].first_skill_pm=1500
+	return DogBattle.create(Progression.stage_for_battle(stage_id),form,squad,1000)
+
+
+func rules() -> void:
+	for pair:Array in [[1,10],[15,11],[25,12],[40,13]]:
+		var b:=micro(69,[20,15],pair[0]);var caster:=b.units[0];var target:=b.units[1];var storm:=b.units[2]
+		b.tick=10; b._gust_turn(storm);caster.charge=3;caster.gauge=1000;b._turn(caster)
+		var duration:=int(pair[1])
+		ck(target.brace_until==10+duration,"fixed per-tier duration independent of first skill meal "+str(pair))
+		ck(caster.skill_used and caster.charge==0 and not b._brace(caster),"no stacking")
+		var hp:=target.hp;var cell:=target.cell
+		b.tick=target.brace_until-1
+		caster.hp=0;b._remove_fallen(caster)
+		b._gust_turn(storm)
+		ck(target.cell==cell and target.hp<hp and target.brace_until==-1,"last protected tick: caster gone but genuine damage and no slide")
+		ck(not b._consume_brace(target,"gust"),"consumed once")
+	var expired:=micro(69,[20,15]);var a:=expired.units[0];var t:=expired.units[1];var storm:=expired.units[2]
+	expired._gust_turn(storm);ck(expired._brace(a),"valid warned target")
+	expired.tick=t.brace_until;expired._gust_turn(storm)
+	ck(t.cell==16,"expiry tick itself unprotected")
+	var lethal:=micro(69,[20,15]);a=lethal.units[0];t=lethal.units[1];storm=lethal.units[2]
+	lethal._gust_turn(storm);lethal._brace(a);t.hp=1;lethal._gust_turn(storm)
+	ck(t.hp==0 and t.cell==15 and t.brace_until==-1,"damage precedes displacement; fallen target cannot consume")
+	var plain:=micro(79,[20,15]);a=plain.units[0];a.charge=3;a.gauge=1000;plain._turn(a)
+	ck(a.charge==0 and not a.skill_used and plain.events.back().skill=="" and plain.events.back().kind in ["attack","move","wait"],"no warning: ordinary fourth action without benefit")
+	# Both eligible allies want cell17 towards anchor12. First guarded dog must
+	# not reserve the cell he does not use: the second may enter the same release.
+	var m:=micro(74,[25,16,18]);var magnet:DogUnit=m.units[3]
+	m._magnet_turn(magnet);m.units[1].brace_until=10
+	m._magnet_turn(magnet)
+	ck(m.units[1].cell==16 and m.units[2].cell==17,"prevented magnet step never reserves tile from next dog")
+
+
 func _init() -> void:
 	check_arrival(["milo","vang","bap","muc","lap"])
 	check_arrival(["milo","vang","bap","muc"])
 	real_hazards()
+	rules()
 	print(("FAIL" if failed else "PASS"), " test_c13_dom ",checks," checks, ",failed," failures")
 	quit(1 if failed else 0)

@@ -73,10 +73,18 @@ func run() -> void:
 	# At the actual deployed end, the CTA must still replay the last stage.
 	# Claim remaining test stages once; never equate stage20 to an expanded campaign end.
 	for n: int in range(21, GameData.stage_count() + 1):
-		if n == Player.CORE_STAGE_COUNT + 1:
+		if n in [Player.CORE_STAGE_COUNT + 1, Player.SPACE_STAGE_COUNT + 1]:
 			for epilogue: Dictionary in main.player.unseen_epilogues():
 				main.player.see("epilogue:" + epilogue.id)
-		check(main.player.claim_stage(n).ok, "finish fixture stage %d" % n)
+		if n > 78:
+			var ids:=["milo","vang","bap","muc","lap"]
+			main.player.state.team=ids
+			for id:String in ids: main.player.state.dogs[id]={"level":50,"star":2,"gear":{}}
+			var cells:Array[int]=[22,15,19,20,24]
+			var b:=DogBattle.create(Progression.stage_for_battle(n),cells,main.player.restoration_squad(n,ids),Progression.foe_pm(n))
+			b.run()
+			check(main.player.claim_stage(n,b).ok,"finish actual restoration stage %d"%n)
+		else: check(main.player.claim_stage(n).ok, "finish fixture stage %d" % n)
 	for dims: Vector2i in [Vector2i(320,568),Vector2i(360,640),Vector2i(412,915),Vector2i(1100,700),Vector2i(640,360)]:
 		root.size = dims
 		await frames(5)
