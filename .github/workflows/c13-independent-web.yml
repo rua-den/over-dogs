@@ -1,0 +1,131 @@
+name: 'OverDogs separate C13 candidate: actual Godot Web export and gameplay'
+on:
+  push:
+    branches: ['qa/c13-relay-independent']
+    paths: ['docs/qa/c13-independent/web-target.json']
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      WEB_TEMPLATE_SHA256: db4f4b1b66353f7e33e0f190dc2e608e50970a1995e8ad9628e8d2852e57105a
+      RAW_WASM_SHA256: ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
+      DEBUG_TEMPLATE_SHA256: f258622429b6a5ad361297094655dd1169b5b5137e440c68b9f7536098358bf5
+      DEBUG_WASM_SHA256: 90945496878119c847d371f731962a3a87e3b226631caaa02d4044b972540932
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/qa/c13-independent
+            docs/qa/oc-buou-art
+      - id: target
+        shell: bash
+        run: |
+          set -euo pipefail
+          cfg=docs/qa/c13-independent/web-target.json
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          jq -e '.productSHA|test("^[0-9a-f]{40}$")' "$cfg" >/dev/null
+          jq -e '.mode|IN("m78","m82","full")' "$cfg" >/dev/null
+          printf 'sha=%s\n' "$(jq -r .productSHA "$cfg")" >>"$GITHUB_OUTPUT"
+          printf 'mode=%s\n' "$(jq -r .mode "$cfg")" >>"$GITHUB_OUTPUT"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.target.outputs.sha }}
+          path: _product
+          persist-credentials: false
+          sparse-checkout: game
+      - name: 'Verify source, engine and official release/debug templates'
+        shell: bash
+        env:
+          COMMIT: ${{ steps.target.outputs.sha }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c13-proof"; mkdir -p "$out"
+          test "$(git -C _product rev-parse HEAD)" = "$COMMIT"
+          test -z "$(git -C _product status --porcelain)"
+          git -C _product rev-parse HEAD HEAD:game >"$out/product-commit-tree"
+          sha256sum docs/qa/c13-independent/frontier-77/save.json | tee "$out/seed-sha"
+          grep -q '^03123d84fd1119b18685cfb90ae23f73597e9963ab43091c986eacfeb0882ece ' "$out/seed-sha"
+          url="https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION"
+          curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/godot.zip" "$url/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/godot-version.txt" | grep -F '4.8.stable.official.6b1d9928d'
+          curl -fsSL --retry 2 --max-time 600 -o "$RUNNER_TEMP/godot-templates.tpz" "$url/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          template="$RUNNER_TEMP/web_nothreads_release.zip"
+          unzip -p "$RUNNER_TEMP/godot-templates.tpz" templates/web_nothreads_release.zip > "$template"
+          printf '%s  %s\n' "$WEB_TEMPLATE_SHA256" "$template" | sha256sum --check
+          test "$(unzip -p "$template" godot.wasm | sha256sum | cut -d ' ' -f1)" = "$RAW_WASM_SHA256"
+          debug_template="$RUNNER_TEMP/web_nothreads_debug.zip"
+          unzip -p "$RUNNER_TEMP/godot-templates.tpz" templates/web_nothreads_debug.zip > "$debug_template"
+          printf '%s  %s\n' "$DEBUG_TEMPLATE_SHA256" "$debug_template" | sha256sum --check
+          test "$(unzip -p "$debug_template" godot.wasm | sha256sum | cut -d ' ' -f1)" = "$DEBUG_WASM_SHA256"
+          sha256sum "$template" "$debug_template" > "$out/official-template-sha256.txt"
+          rm "$RUNNER_TEMP/godot-templates.tpz"
+      - name: 'Actual Godot exports; immutable PCK identity and site ceiling'
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c13-proof"; dist="$RUNNER_TEMP/c13-dist"; mkdir -p "$dist"
+          for variant in candidate candidate-debug; do
+            src="$RUNNER_TEMP/c13-src-$variant"; mkdir -p "$src" "$dist/$variant"
+            cp -a _product/game "$src/game"
+            export XDG_DATA_HOME="$src/data" XDG_CACHE_HOME="$src/cache" XDG_CONFIG_HOME="$src/config"
+            template="$XDG_DATA_HOME/godot/export_templates/4.8.stable"
+            mkdir -p "$template" "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME"
+            cp "$RUNNER_TEMP/web_nothreads_release.zip" "$RUNNER_TEMP/web_nothreads_debug.zip" "$template/"
+            "$RUNNER_TEMP/godot" --headless --path "$src/game" --editor --import >"$out/$variant-import.log" 2>&1
+            mode=--export-release; wasm="$RAW_WASM_SHA256"; args=(--site-release)
+            if test "$variant" = candidate-debug; then mode=--export-debug; wasm="$DEBUG_WASM_SHA256"; args=(); fi
+            "$RUNNER_TEMP/godot" --headless --path "$src/game" "$mode" 'Web Playtest' "$dist/$variant/index.html" >"$out/$variant-export.log" 2>&1
+            test "$(sha256sum "$dist/$variant/index.wasm"|cut -d' ' -f1)" = "$wasm"
+            pcksha="$(sha256sum "$dist/$variant/index.pck"|cut -d' ' -f1)"
+            (cd "$src"; python3 game/tools/web/package_web.py "$dist/$variant" "${args[@]}") | tee "$out/$variant-package.log"
+            test "$(sha256sum "$dist/$variant/index.pck"|cut -d' ' -f1)" = "$pcksha"
+            test "$(gzip -dc "$dist/$variant/engine.bin"|sha256sum|cut -d' ' -f1)" = "$wasm"
+            (cd "$dist/$variant"; sha256sum *) >"$out/$variant-manifest.sha256"
+            node "$src/game/tools/web/smoke_packaged_shell.cjs" "$dist/$variant/index.html" >"$out/$variant-shell.log"
+            if test "$variant" = candidate; then test "$(stat -c%s "$dist/$variant/index.pck")" -le 24000000; fi
+          done
+      - name: 'Pinned Playwright Chromium'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/c13-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/c13-npm/node_modules/.bin/playwright" install --with-deps chromium
+      - name: 'Six separate untouched fresh profiles, natural M1, debug and release'
+        run: |
+          set -euo pipefail
+          NODE_PATH="$RUNNER_TEMP/c13-npm/node_modules" node docs/qa/oc-buou-art/verify-pck-browser.cjs "$RUNNER_TEMP/c13-dist" "$RUNNER_TEMP/c13-proof/first-entry" | tee "$RUNNER_TEMP/c13-proof/fresh.log"
+      - name: 'Separate preseeded owned test profile, real frontier taps and storage receipts'
+        if: ${{ !cancelled() }}
+        env:
+          MODE: ${{ steps.target.outputs.mode }}
+        run: |
+          set -euo pipefail
+          qa=docs/qa/c13-independent; dist="$RUNNER_TEMP/c13-dist/candidate"; snap="/tmp/overdogs-c13-qa-web/official"
+          mkdir -p "$snap"
+          trap 'cp -a "$snap" "$RUNNER_TEMP/c13-proof/frontier"' EXIT
+          NODE_PATH="$RUNNER_TEMP/c13-npm/node_modules" node "$qa/frontier-web.cjs" "$snap" "$dist" "$qa/frontier-77/save.json" "$(sha256sum "$dist/index.pck"|cut -d' ' -f1)" "$MODE" | tee "$RUNNER_TEMP/c13-proof/frontier.log"
+      - name: 'Preserve exact exported game (not a deployment)'
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-c13-web-${{ steps.target.outputs.sha }}
+          path: ${{ runner.temp }}/c13-dist/candidate/*
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: 'Preserve verification material even after failures'
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-c13-proof-${{ github.sha }}
+          path: ${{ runner.temp }}/c13-proof
+          retention-days: 7
+          if-no-files-found: warn
