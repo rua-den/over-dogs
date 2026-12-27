@@ -1,0 +1,1179 @@
+{
+	"checks": 12742,
+	"examples": {
+		"83/[\"bap\", \"muc\", \"bong\", \"vang\", \"milo\"]/lost": {
+			"f": [
+				16,
+				27,
+				20,
+				18,
+				24
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 44,
+			"wipe": -1
+		},
+		"83/[\"bap\", \"muc\", \"bong\", \"vang\", \"milo\"]/won": {
+			"f": [
+				24,
+				18,
+				16,
+				17,
+				29
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 75,
+			"wipe": -1
+		},
+		"83/[\"bap\", \"muc\", \"bong\", \"vang\"]/lost": {
+			"f": [
+				18,
+				24,
+				29,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 47,
+			"wipe": -1
+		},
+		"83/[\"bap\", \"muc\", \"bong\", \"vang\"]/won": {
+			"f": [
+				25,
+				18,
+				16,
+				24
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 82,
+			"wipe": -1
+		},
+		"83/[\"bap\", \"muc\", \"bong\"]/lost": {
+			"f": [
+				29,
+				16,
+				18
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 47,
+			"wipe": -1
+		},
+		"83/[\"bap\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 35,
+			"wipe": -1
+		},
+		"83/[\"milo\", \"muc\", \"vang\", \"bao\", \"dau\"]/lost": {
+			"f": [
+				18,
+				15,
+				28,
+				27,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 47,
+			"wipe": -1
+		},
+		"83/[\"milo\", \"muc\", \"vang\", \"bao\", \"dau\"]/won": {
+			"f": [
+				22,
+				29,
+				16,
+				18,
+				27
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 59,
+			"wipe": -1
+		},
+		"83/[\"milo\", \"muc\", \"vang\", \"bao\"]/lost": {
+			"f": [
+				19,
+				18,
+				24,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 47,
+			"wipe": -1
+		},
+		"83/[\"milo\", \"muc\", \"vang\", \"bao\"]/won": {
+			"f": [
+				16,
+				25,
+				18,
+				23
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 74,
+			"wipe": -1
+		},
+		"83/[\"milo\", \"muc\", \"vang\"]/lost": {
+			"f": [
+				16,
+				26,
+				18
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 47,
+			"wipe": -1
+		},
+		"83/[\"milo\", \"muc\", \"vang\"]/won": {
+			"f": [
+				20,
+				18,
+				16
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 74,
+			"wipe": -1
+		},
+		"83/[\"milo\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 44,
+			"wipe": -1
+		},
+		"83/[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\"]/lost": {
+			"f": [
+				28,
+				21,
+				18,
+				16,
+				25
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 47,
+			"wipe": -1
+		},
+		"83/[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\"]/won": {
+			"f": [
+				21,
+				23,
+				16,
+				18,
+				24
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 67,
+			"wipe": 62
+		},
+		"83/[\"vang\", \"muc\", \"milo\", \"bap\"]/lost": {
+			"f": [
+				16,
+				23,
+				29,
+				18
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 36,
+			"wipe": -1
+		},
+		"83/[\"vang\", \"muc\", \"milo\", \"bap\"]/won": {
+			"f": [
+				25,
+				16,
+				18,
+				17
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 67,
+			"wipe": -1
+		},
+		"83/[\"vang\", \"muc\", \"milo\"]/lost": {
+			"f": [
+				19,
+				18,
+				16
+			],
+			"first_2": true,
+			"max": 5,
+			"reason": "holder_ko",
+			"reset": [
+				[
+					71,
+					5,
+					1,
+					false,
+					false
+				]
+			],
+			"tick": 71,
+			"wipe": -1
+		},
+		"83/[\"vang\", \"muc\", \"milo\"]/won": {
+			"f": [
+				15,
+				16,
+				18
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 83,
+			"wipe": -1
+		},
+		"83/[\"vang\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 47,
+			"wipe": -1
+		},
+		"84/[\"bap\", \"muc\", \"bong\", \"vang\", \"milo\"]/won": {
+			"f": [
+				16,
+				27,
+				20,
+				18,
+				24
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 98,
+			"wipe": -1
+		},
+		"84/[\"bap\", \"muc\", \"bong\", \"vang\"]/lost": {
+			"f": [
+				18,
+				24,
+				29,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 106,
+			"wipe": -1
+		},
+		"84/[\"bap\", \"muc\", \"bong\", \"vang\"]/won": {
+			"f": [
+				28,
+				18,
+				26,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 187,
+			"wipe": -1
+		},
+		"84/[\"bap\", \"muc\", \"bong\"]/lost": {
+			"f": [
+				29,
+				16,
+				18
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 111,
+			"wipe": -1
+		},
+		"84/[\"bap\", \"muc\", \"bong\"]/won": {
+			"f": [
+				17,
+				18,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 127,
+			"wipe": -1
+		},
+		"84/[\"bap\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 97,
+			"wipe": -1
+		},
+		"84/[\"milo\", \"muc\", \"vang\", \"bao\", \"dau\"]/won": {
+			"f": [
+				22,
+				29,
+				16,
+				18,
+				27
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 121,
+			"wipe": -1
+		},
+		"84/[\"milo\", \"muc\", \"vang\", \"bao\"]/lost": {
+			"f": [
+				21,
+				16,
+				18,
+				20
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "timeout",
+			"reset": [],
+			"tick": 300,
+			"wipe": -1
+		},
+		"84/[\"milo\", \"muc\", \"vang\", \"bao\"]/won": {
+			"f": [
+				19,
+				18,
+				24,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 94,
+			"wipe": -1
+		},
+		"84/[\"milo\", \"muc\", \"vang\"]/lost": {
+			"f": [
+				16,
+				26,
+				18
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 248,
+			"wipe": -1
+		},
+		"84/[\"milo\", \"muc\", \"vang\"]/won": {
+			"f": [
+				18,
+				28,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 106,
+			"wipe": -1
+		},
+		"84/[\"milo\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 126,
+			"wipe": -1
+		},
+		"84/[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\"]/won": {
+			"f": [
+				21,
+				23,
+				16,
+				18,
+				24
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 199,
+			"wipe": 133
+		},
+		"84/[\"vang\", \"muc\", \"milo\", \"bap\"]/lost": {
+			"f": [
+				16,
+				23,
+				29,
+				18
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 189,
+			"wipe": -1
+		},
+		"84/[\"vang\", \"muc\", \"milo\", \"bap\"]/won": {
+			"f": [
+				26,
+				25,
+				18,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 127,
+			"wipe": -1
+		},
+		"84/[\"vang\", \"muc\", \"milo\"]/lost": {
+			"f": [
+				18,
+				16,
+				23
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 170,
+			"wipe": -1
+		},
+		"84/[\"vang\", \"muc\", \"milo\"]/won": {
+			"f": [
+				19,
+				18,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 110,
+			"wipe": -1
+		},
+		"84/[\"vang\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "hold-target",
+			"reset": [],
+			"tick": 117,
+			"wipe": -1
+		},
+		"85/[\"bap\", \"muc\", \"bong\", \"vang\", \"milo\"]/lost": {
+			"f": [
+				16,
+				27,
+				20,
+				18,
+				24
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 44,
+			"wipe": -1
+		},
+		"85/[\"bap\", \"muc\", \"bong\", \"vang\", \"milo\"]/won": {
+			"f": [
+				26,
+				16,
+				29,
+				18,
+				21
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 75,
+			"wipe": -1
+		},
+		"85/[\"bap\", \"muc\", \"bong\", \"vang\"]/lost": {
+			"f": [
+				18,
+				24,
+				29,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 40,
+			"wipe": -1
+		},
+		"85/[\"bap\", \"muc\", \"bong\", \"vang\"]/won": {
+			"f": [
+				15,
+				16,
+				18,
+				21
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [
+				[
+					104,
+					9,
+					0,
+					false,
+					true
+				]
+			],
+			"tick": 130,
+			"wipe": 120
+		},
+		"85/[\"bap\", \"muc\", \"bong\"]/lost": {
+			"f": [
+				29,
+				16,
+				18
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 42,
+			"wipe": -1
+		},
+		"85/[\"bap\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 36,
+			"wipe": -1
+		},
+		"85/[\"milo\", \"muc\", \"vang\", \"bao\", \"dau\"]/lost": {
+			"f": [
+				22,
+				29,
+				16,
+				18,
+				27
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 53,
+			"wipe": -1
+		},
+		"85/[\"milo\", \"muc\", \"vang\", \"bao\", \"dau\"]/won": {
+			"f": [
+				18,
+				16,
+				24,
+				22,
+				26
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 65,
+			"wipe": -1
+		},
+		"85/[\"milo\", \"muc\", \"vang\", \"bao\"]/lost": {
+			"f": [
+				19,
+				18,
+				24,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 47,
+			"wipe": -1
+		},
+		"85/[\"milo\", \"muc\", \"vang\", \"bao\"]/won": {
+			"f": [
+				16,
+				25,
+				18,
+				23
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 67,
+			"wipe": -1
+		},
+		"85/[\"milo\", \"muc\", \"vang\"]/lost": {
+			"f": [
+				16,
+				26,
+				18
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 42,
+			"wipe": -1
+		},
+		"85/[\"milo\", \"muc\", \"vang\"]/won": {
+			"f": [
+				15,
+				16,
+				18
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 83,
+			"wipe": -1
+		},
+		"85/[\"milo\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 47,
+			"wipe": -1
+		},
+		"85/[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\"]/lost": {
+			"f": [
+				18,
+				27,
+				16,
+				15,
+				22
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 44,
+			"wipe": -1
+		},
+		"85/[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\"]/won": {
+			"f": [
+				21,
+				23,
+				16,
+				18,
+				24
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 85,
+			"wipe": 71
+		},
+		"85/[\"vang\", \"muc\", \"milo\", \"bap\"]/lost": {
+			"f": [
+				16,
+				23,
+				29,
+				18
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 36,
+			"wipe": -1
+		},
+		"85/[\"vang\", \"muc\", \"milo\", \"bap\"]/won": {
+			"f": [
+				16,
+				18,
+				19,
+				17
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 115,
+			"wipe": 87
+		},
+		"85/[\"vang\", \"muc\", \"milo\"]/lost": {
+			"f": [
+				19,
+				18,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 70,
+			"wipe": -1
+		},
+		"85/[\"vang\", \"muc\", \"milo\"]/won": {
+			"f": [
+				16,
+				18,
+				19
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 98,
+			"wipe": -1
+		},
+		"85/[\"vang\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 47,
+			"wipe": -1
+		},
+		"86/[\"bap\", \"muc\", \"bong\", \"vang\", \"milo\"]/lost": {
+			"f": [
+				16,
+				27,
+				20,
+				18,
+				24
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 79,
+			"wipe": -1
+		},
+		"86/[\"bap\", \"muc\", \"bong\", \"vang\", \"milo\"]/won": {
+			"f": [
+				16,
+				24,
+				25,
+				18,
+				19
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 54,
+			"wipe": -1
+		},
+		"86/[\"bap\", \"muc\", \"bong\", \"vang\"]/lost": {
+			"f": [
+				18,
+				24,
+				29,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 44,
+			"wipe": -1
+		},
+		"86/[\"bap\", \"muc\", \"bong\", \"vang\"]/won": {
+			"f": [
+				16,
+				19,
+				28,
+				18
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 98,
+			"wipe": -1
+		},
+		"86/[\"bap\", \"muc\", \"bong\"]/lost": {
+			"f": [
+				29,
+				16,
+				18
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 33,
+			"wipe": -1
+		},
+		"86/[\"bap\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 35,
+			"wipe": -1
+		},
+		"86/[\"milo\", \"muc\", \"vang\", \"bao\", \"dau\"]/lost": {
+			"f": [
+				22,
+				29,
+				16,
+				18,
+				27
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 40,
+			"wipe": -1
+		},
+		"86/[\"milo\", \"muc\", \"vang\", \"bao\", \"dau\"]/won": {
+			"f": [
+				18,
+				15,
+				28,
+				27,
+				16
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 110,
+			"wipe": -1
+		},
+		"86/[\"milo\", \"muc\", \"vang\", \"bao\"]/lost": {
+			"f": [
+				16,
+				25,
+				18,
+				23
+			],
+			"first_2": true,
+			"max": 15,
+			"reason": "holder_ko",
+			"reset": [
+				[
+					77,
+					15,
+					1,
+					false,
+					false
+				]
+			],
+			"tick": 77,
+			"wipe": -1
+		},
+		"86/[\"milo\", \"muc\", \"vang\", \"bao\"]/won": {
+			"f": [
+				19,
+				18,
+				24,
+				16
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 55,
+			"wipe": -1
+		},
+		"86/[\"milo\", \"muc\", \"vang\"]/lost": {
+			"f": [
+				16,
+				26,
+				18
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 44,
+			"wipe": -1
+		},
+		"86/[\"milo\", \"muc\", \"vang\"]/won": {
+			"f": [
+				24,
+				16,
+				18
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 75,
+			"wipe": -1
+		},
+		"86/[\"milo\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 44,
+			"wipe": -1
+		},
+		"86/[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\"]/lost": {
+			"f": [
+				21,
+				23,
+				16,
+				18,
+				24
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 24,
+			"wipe": -1
+		},
+		"86/[\"vang\", \"muc\", \"milo\", \"bap\", \"lap\"]/won": {
+			"f": [
+				15,
+				18,
+				16,
+				19,
+				29
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [
+				[
+					70,
+					4,
+					2,
+					true,
+					true
+				]
+			],
+			"tick": 108,
+			"wipe": 89
+		},
+		"86/[\"vang\", \"muc\", \"milo\", \"bap\"]/lost": {
+			"f": [
+				16,
+				23,
+				29,
+				18
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 41,
+			"wipe": -1
+		},
+		"86/[\"vang\", \"muc\", \"milo\", \"bap\"]/won": {
+			"f": [
+				25,
+				16,
+				18,
+				17
+			],
+			"first_2": true,
+			"max": 20,
+			"reason": "paired_complete",
+			"reset": [],
+			"tick": 92,
+			"wipe": -1
+		},
+		"86/[\"vang\", \"muc\", \"milo\"]/lost": {
+			"f": [
+				19,
+				18,
+				16
+			],
+			"first_2": true,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 44,
+			"wipe": -1
+		},
+		"86/[\"vang\", \"muc\"]/lost": {
+			"f": [
+				18,
+				16
+			],
+			"first_2": false,
+			"max": 0,
+			"reason": "holder_ko",
+			"reset": [],
+			"tick": 47,
+			"wipe": -1
+		}
+	},
+	"failed": 0,
+	"progress": {
+		"M85": {
+			"f": [
+				15,
+				16,
+				18,
+				21
+			],
+			"gust": 3,
+			"ids": [
+				"bap",
+				"muc",
+				"bong",
+				"vang"
+			],
+			"key": "2/85/[\"bap\", \"muc\", \"bong\", \"vang\"]/[15, 16, 18, 21]",
+			"reset": [
+				[
+					104,
+					9,
+					0,
+					false,
+					true
+				]
+			],
+			"tick": 130
+		}
+	},
+	"totals": {
+		"83": {
+			"N": 241,
+			"gust": 0,
+			"ko": 141,
+			"late_wipe": 0,
+			"prewipe_win": 72,
+			"pushes": 0,
+			"recovery": 1,
+			"resets": 19,
+			"timeout": 0,
+			"tmax": 89,
+			"tmin": 30,
+			"won": 100
+		},
+		"84": {
+			"N": 241,
+			"gust": 0,
+			"ko": 0,
+			"late_wipe": 0,
+			"prewipe_win": 151,
+			"pushes": 0,
+			"recovery": 0,
+			"resets": 0,
+			"timeout": 9,
+			"tmax": 300,
+			"tmin": 81,
+			"won": 183
+		},
+		"85": {
+			"N": 241,
+			"gust": 189,
+			"ko": 195,
+			"late_wipe": 0,
+			"prewipe_win": 32,
+			"pushes": 0,
+			"recovery": 1,
+			"resets": 12,
+			"timeout": 0,
+			"tmax": 130,
+			"tmin": 31,
+			"won": 46
+		},
+		"86": {
+			"N": 241,
+			"gust": 0,
+			"ko": 193,
+			"late_wipe": 0,
+			"prewipe_win": 36,
+			"pushes": 0,
+			"recovery": 2,
+			"resets": 12,
+			"timeout": 0,
+			"tmax": 138,
+			"tmin": 24,
+			"won": 48
+		}
+	}
+}
