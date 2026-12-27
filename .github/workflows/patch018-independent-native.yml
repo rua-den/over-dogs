@@ -1,0 +1,62 @@
+name: Independent patch018 native QA
+on:
+  push:
+    branches: [qa/patch018-native-independent-84f835]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      TARGET: 84f8352a7d036553f80b4e48e33892689b8bccb6
+      EXPECTED_GAME_TREE: 39c420ba06f082657d7e688a0aafd4cd02447708
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 84f8352a7d036553f80b4e48e33892689b8bccb6
+          persist-credentials: false
+      - name: Freeze official engine and source including original art fixture sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          cd "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(git rev-parse HEAD:game)" = "$EXPECTED_GAME_TREE"
+          printf '%s\n%s\n' "$TARGET" "$EXPECTED_GAME_TREE" | tee "$RUNNER_TEMP/evidence/source-and-game-tree.txt"
+          test "$(find game/tests -maxdepth 1 -name 'test_*.gd' | wc -l)" -eq 123
+          curl -fsSL --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/engine.zip"
+          unzip -p "$RUNNER_TEMP/engine.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$RUNNER_TEMP/evidence/engine.txt"
+          grep -Fx '4.8.stable.official.6b1d9928d' "$RUNNER_TEMP/evidence/engine.txt"
+          echo "GODOT=$RUNNER_TEMP/godot" >> "$GITHUB_ENV"
+      - name: Import once, strict real-time input guard alone under no parallel load
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/qa-strict-XXXXXX")"
+          "$GODOT" --headless --path game --import > "$RUNNER_TEMP/evidence/import.log" 2>&1
+          timeout 120 "$GODOT" --headless --path game --script res://tests/test_intro_input_guard.gd > "$RUNNER_TEMP/evidence/strict-isolated.log" 2>&1
+          cat "$RUNNER_TEMP/evidence/strict-isolated.log"
+          grep -Fx 'PASS intro input guard' "$RUNNER_TEMP/evidence/strict-isolated.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL intro guard' "$RUNNER_TEMP/evidence/strict-isolated.log"; then exit 1; fi
+      - name: All 123 repository suites, unmodified entry point (no selective retries)
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/qa-native-XXXXXX")"
+          bash game/tests/run_all.sh 2>&1 | tee "$RUNNER_TEMP/evidence/full-suite.log"
+          test "$(grep -c '^ĐẠT ' "$RUNNER_TEMP/evidence/full-suite.log")" -eq 123
+          grep -Fx 'Đã chạy 123 tệp kiểm tra' "$RUNNER_TEMP/evidence/full-suite.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: overdogs-patch018-exact-84f835-native
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
+          retention-days: 7
