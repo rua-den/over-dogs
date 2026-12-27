@@ -12,3 +12,5 @@
 
 [Before removing the provisional label](VERIFIED.md) (prior product, retained for provenance).
 **Observed limitations on this freeze.** In the native 1× close look the large circle/diamond plate can overlap the forward-facing muzzle when a keeper occupies that plate. It is distinct, and the small moving keeper badge is already clear; an optional C14-only plate-to-corner polish is being assessed separately. The X11 runner also emitted a teardown warning (4 ObjectDB objects, 2 resources in use on engine exit); no mid-run GDScript errors or assertion failures. Physical hardware and cause of that teardown warning were not independently established in this X11 run.
+
+Additional unchanged 1× frames: [vi-320-M86-interruption](evidence/x11-96-live/vi-320-M86-interruption.png) · [en-412-M83-charge](evidence/x11-96-live/en-412-M83-charge.png) · [vi-320-M86-keeper-fell](evidence/x11-96-live/vi-320-M86-keeper-fell.png) · [vi-320-M86-epilogue](evidence/x11-96-live/vi-320-M86-epilogue.png).
