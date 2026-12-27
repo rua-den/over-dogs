@@ -164,9 +164,11 @@ static func encounter_from_row(stage: Dictionary) -> Dictionary:
 			entry.pattern = "boss"
 		foes.append(entry)
 	var encounter := {"id": int(stage.id), "name": stage.name, "goal": stage.goal, "foes": foes}
-	for key: String in ["hot_cells", "blocked_cells", "conceal_cells", "current_cells", "light_cells", "cable_poles", "gust_pattern"]:
+	for key: String in ["hot_cells", "blocked_cells", "conceal_cells", "current_cells", "light_cells", "cable_poles", "gust_pattern", "paired_starts", "paired_plates"]:
 		if stage.has(key):
 			encounter[key] = stage[key].duplicate(true)
+	if stage.has("paired_need_ticks"):
+		encounter.paired_need_ticks = int(stage.paired_need_ticks)
 	if stage.has("split_rule"):
 		var split: Dictionary = stage.split_rule.duplicate(true)
 		split.template = GameData.foe(split.foe).duplicate(true)

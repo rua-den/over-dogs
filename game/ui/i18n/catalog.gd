@@ -1,6 +1,17 @@
 extends RefCounted
 ## Exact VI source messages, reviewed EN display only; IDs and proper dog names remain unchanged.
 const EN := {
+	"Vườn đèn": "Lantern Garden",
+	"Hai đèn đầu": "First Two Lamps",
+	"Sân hong đèn": "Lantern Yard",
+	"Gió qua tán lá": "Wind in the Leaves",
+	"Đường sáng về sân": "The Path Home",
+	"Sửa hai đèn": "Light both lamps",
+	"Đặt hai cún lên hai dấu. Mỗi cún tới đèn cùng hình; giữ cả hai đèn 6 giây liền.": "Place two dogs on the marks. Each goes to its matching lamp; hold both for 6 seconds straight.",
+	"Giữ 2 trong 3 cọc để gom đủ 20 giây. Mất cọc không xóa thời gian đã giữ.": "Hold 2 of the 3 posts for 20 seconds in total. Losing a post does not erase time earned.",
+	"Theo mũi tên gió. Cún rời đèn hoặc quái áp sát thì 6 giây phải tính lại.": "Watch the wind arrows. A dog pushed off its lamp or a foe moving beside it resets the six seconds.",
+	"Đèn tròn ở sâu hơn đèn thoi. Chừa lối cho cún đi xa và che cún giữ đèn gần.": "The round lamp lies farther away. Leave that dog a route and cover the one at the nearer lamp.",
+	"Hai ngọn đèn cùng sáng. Đàn cún không cần đi xa mới giúp được ai.": "Both lanterns glow. The pack needn’t go far to help.",
 	"Bám chân": "Hold Fast",
 	"Trụ %d nhịp": "Brace: %d ticks",
 	"Mỗi 4 lượt, giữ chân một bạn trong 2 ô trước gió đẩy hoặc nam châm kéo đã báo. Chặn một lần dời ô, không chặn sát thương.": "Every 4 turns, brace one ally within 2 tiles against a warned gust or magnet. Stops one displacement, not damage.",

@@ -90,6 +90,32 @@ static func check_relay(stage: Dictionary) -> String:
 	return ""
 
 
+## Two distinct owned runners are assigned to exact, reachable plates in fixed order.
+## Reuse the relay's static connectivity check; no relay state is installed in the sim.
+static func check_pair(stage: Dictionary) -> String:
+	var fields := ["paired_starts", "paired_plates", "paired_need_ticks"]
+	if stage.get("goal") != "paired_repair":
+		for key in fields:
+			if stage.has(key): return "paired metadata requires paired_repair"
+		return ""
+	if not stage.has_all(fields) or not _integer(stage.paired_need_ticks, 20, 20):
+		return "two lamps require twenty consecutive ticks"
+	var starts: Variant = stage.paired_starts
+	var plates: Variant = stage.paired_plates
+	if not starts is Array or not plates is Array or starts.size() != 2 or plates.size() != 2:
+		return "paired repair requires two starts and two plates"
+	var used := {}
+	for i in 2:
+		if not _integer(starts[i], 15, CELLS-1) or not _integer(plates[i], 0, CELLS-1):
+			return "invalid lamp assignment"
+		for cell: int in [int(starts[i]), int(plates[i])]:
+			if used.has(cell): return "lamp markers must be distinct"
+			used[cell] = true
+		var err := check_relay({"goal":"relay", "relay":{"start":starts[i], "waypoints":[plates[i]]}, "blocked_cells":stage.get("blocked_cells",[])})
+		if err != "": return err
+	return ""
+
+
 static func check_stage(stage: Dictionary) -> String:
 	if stage.has("conceal_cells"):
 		var cells: Variant = stage.conceal_cells
