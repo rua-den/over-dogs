@@ -429,7 +429,12 @@ func open_bench() -> void:
 ## Không mở đường mới chỉ từ mốc đoạn kết còn ở bộ nhớ chưa lưu.
 func max_open_stage() -> int:
 	var next := player.max_open_stage()
-	return mini(next, Player.CORE_STAGE_COUNT) if unsaved != "" and player.state.claimed <= Player.CORE_STAGE_COUNT else next
+	if unsaved != "":
+		if player.state.claimed <= Player.CORE_STAGE_COUNT:
+			return mini(next, Player.CORE_STAGE_COUNT)
+		if player.state.claimed == Player.SPACE_STAGE_COUNT:
+			return mini(next, Player.SPACE_STAGE_COUNT)
+	return next
 
 
 ## The first lesson opens the actual map. A replay is never a campaign attempt.

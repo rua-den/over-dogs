@@ -201,6 +201,25 @@ static func _is_int(value: Variant, low: int, high: int) -> bool:
 
 ## Trả câu lỗi, rỗng khi đầu vào dùng được. create() gọi hàm này.
 static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> String:
+	return _check(stage_data, formation, squad, foe_pm, false)
+
+
+## Render a setup grid for a valid authored relay even when the satchel is empty or
+## occupied by a guest. A preview is terminal, never ticks and never pays a reward.
+## Never mutates caller input and does not weaken create()'s live formation guard.
+static func setup_view(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle:
+	if stage_data.get("goal") != "relay" or _check(stage_data, formation, squad, foe_pm, true) != "":
+		return null
+	_build_tables()
+	var view := DogBattle.new()
+	view._setup(stage_data, formation, squad, foe_pm)
+	if view.relay_carrier >= 0 and squad[view.relay_carrier].loaned:
+		view.relay_carrier = -1
+	view._finish("preview", "setup_only")
+	return view
+
+
+static func _check(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int, preview: bool) -> String:
 	if not stage_data.has_all(["id", "goal", "foes"]):
 		return "Màn thiếu id, goal hoặc foes."
 	if not stage_data["goal"] is String or not GameData.GOALS.has(stage_data["goal"]):
@@ -227,7 +246,9 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 		return relay_error
 	if stage_data.goal == "relay":
 		var carrier := formation.find(int(stage_data.relay.start))
-		if carrier < 0 or typeof(squad[carrier].get("loaned")) != TYPE_BOOL or squad[carrier].loaned:
+		if carrier >= 0 and typeof(squad[carrier].get("loaned")) != TYPE_BOOL:
+			return "Không xác định được cún mang thư."
+		if not preview and (carrier < 0 or squad[carrier].loaned):
 			return "Cần một cún của bạn đứng tại túi thư."
 	var used := {}
 	for cell in formation:

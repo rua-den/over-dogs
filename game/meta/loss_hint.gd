@@ -61,6 +61,9 @@ func step(slice: int) -> void:
 				return
 			var cells: Array[int] = []
 			cells.assign(_queue[0].cells)
+			if _stage.get("goal") == "relay" and DogBattle.check(_stage, cells, _queue[0].squad, _foe_pm) != "":
+				_queue.pop_front()
+				continue
 			_sim = DogBattle.create(_stage, cells, _queue[0].squad, _foe_pm)
 			if _sim == null:
 				_queue.pop_front()

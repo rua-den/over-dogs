@@ -8,6 +8,7 @@ const Daily := preload("res://meta/daily_quests.gd")
 const ShopExchange := preload("res://meta/exchange.gd")
 ## Kết thúc hành trình Xóm nhỏ cũ; cũng là giới hạn bản lưu v4.
 const CORE_STAGE_COUNT := 60
+const SPACE_STAGE_COUNT := 78
 const TEAM_SIZE := 5
 const CAP := 1_000_000_000
 const DAY_HISTORY := 60
@@ -394,7 +395,7 @@ func set_focus(dog_id: String) -> Dictionary:
 ## Đội ra trận ở màn n: đội của mình, thiếu thì mượn cún khách cho đủ 5.
 func team_for_stage(n: int) -> Array:
 	var team: Array = state.team.duplicate()
-	if state.dogs.size() >= TEAM_SIZE or n > GameData.stage_count():
+	if state.dogs.size() >= TEAM_SIZE or n > GameData.stage_count() or n > SPACE_STAGE_COUNT:
 		return team
 	# Dành ô cuối cho Mây nếu còn thiếu. Không bao giờ thay cún đã chọn.
 	var may_guest := lends_may(n)
@@ -439,16 +440,21 @@ func unseen_epilogues() -> Array[Dictionary]:
 
 ## Ghi nhận kết thúc chặng cũ trước khi mở bất kỳ nội dung sau màn 60.
 func frontier_story_pending() -> bool:
-	if GameData.stage_count() <= CORE_STAGE_COUNT or state.claimed != CORE_STAGE_COUNT:
+	var frontier := int(state.claimed)
+	if frontier not in [CORE_STAGE_COUNT, SPACE_STAGE_COUNT] or GameData.stage_count() <= frontier:
 		return false
-	var meta: Dictionary = GameData.stage(CORE_STAGE_COUNT).get("first_clear_epilogue", {})
+	var meta: Dictionary = GameData.stage(frontier).get("first_clear_epilogue", {})
 	var id := str(meta.get("id", ""))
 	return id.is_empty() or not state.seen.has("epilogue:" + id)
 
 
+func frontier_reason() -> String:
+	return "Đọc đoạn kết Tổ mẹ để mở Bưu trạm đường về." if int(state.claimed) == SPACE_STAGE_COUNT else REASONS.epilogue_pending
+
+
 func max_open_stage() -> int:
 	var next := mini(int(state.claimed) + 1, GameData.stage_count())
-	return mini(next, CORE_STAGE_COUNT) if frontier_story_pending() else next
+	return int(state.claimed) if frontier_story_pending() else next
 
 
 func see(flag: String) -> void:
