@@ -18,7 +18,7 @@ func ck(ok: bool, text: String) -> void:
 
 func run() -> void:
 	var roster: Array = GameData.dogs()
-	ck(roster.size() == 12, "current playable roster")
+	ck(roster.size() == 13, "current playable roster")
 	for entry: Dictionary in roster:
 		var dog := YardDog.new()
 		root.add_child(dog)

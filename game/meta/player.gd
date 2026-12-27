@@ -135,12 +135,18 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 		out.weekly_last_paid = int(week)
 	var shards := _dict(raw.get("shards"))
 	var dogs := _dict(raw.get("dogs"))
+	# Current high-water alone cannot create a recruit. Only the real M82 claim writes
+	# this marker and actual owned record together (normal atomic dual-save).
+	var claim: Variant = raw.get("claimed")
+	var rescued: bool = (claim is int or claim is float) and claim == 82 and raw.get("dom_rescue") is bool and raw.dom_rescue and dogs.get("dom") is Dictionary and raw.get("seen") is Array and "epilogue:trai-dat-an-toan" in raw.seen
+	if rescued: out.dom_rescue = true
 	var first: Variant = raw.get("starter")
 	if first in STARTERS and dogs.get(first) is Dictionary:
 		out.starter = first
 		out.focus = first
 		out.dogs.clear()
 	for id: String in GameData.DOG_IDS:
+		if id == "dom" and not rescued: continue
 		var count := _int(shards.get(id), 0, CAP, 0)
 		if count > 0:
 			out.shards[id] = count
@@ -204,6 +210,7 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 		out.meal = {"id": meal_id, "left": left}
 	if raw.get("seen") is Array:
 		for flag: Variant in raw.seen:
+			if flag is String and flag == "story:dom" and not rescued: continue
 			if flag is String and not out.seen.has(flag) and out.seen.size() < 100:
 				out.seen.append(flag)
 	out.imported = raw.get("imported") == true
@@ -511,8 +518,12 @@ func claim_tower(battle: DogBattle) -> Dictionary:
 
 ## Trùm tuần dùng mốc lịch hiện tại do host cấp, cùng biên nhận chiến đấu
 ## đã kiểm tra đội chuẩn. Không sửa đàn, slot, bữa ăn hoặc tiến trình chiến dịch.
+func owns_dom() -> bool:
+	return state.get("dom_rescue", false) == true and state.dogs.has("dom") and state.claimed == 82
+
+
 func claim_weekly(current_week: int, battle: DogBattle) -> Dictionary:
-	var receipt := Challenges.weekly_receipt(state.claimed, state.weekly_last_paid, current_week, battle)
+	var receipt := Challenges.weekly_receipt(state.claimed, state.weekly_last_paid, current_week, battle, owns_dom())
 	if not receipt.ok or not receipt.first_clear:
 		return receipt
 	state.weekly_last_paid = receipt.last_paid
@@ -593,6 +604,7 @@ func claim_stage(n: int, proof: DogBattle = null) -> Dictionary:
 			state.dogs[recruit] = _new_dog(_join_level())
 			if state.team.size() < TEAM_SIZE:
 				state.team.append(recruit)
+			if n == 82 and recruit == "dom": state.dom_rescue = true
 			reward.dog = recruit
 	return _yes({"reward": reward})
 

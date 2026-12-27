@@ -571,7 +571,7 @@ func open_weekly(week: int, ids: Array[String]) -> void:
 		show_toast("Tuần chơi đã đổi, hãy chọn lại trận.")
 		return
 	var source_stage := Challenges.weekly_stage(player.state.claimed, current)
-	var squad := Challenges.weekly_squad(ids)
+	var squad := Challenges.weekly_squad(ids,player.owns_dom())
 	if source_stage.is_empty() or squad.is_empty():
 		return
 	_shelve_campaign_receipts()

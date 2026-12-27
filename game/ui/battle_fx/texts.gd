@@ -4,6 +4,7 @@ extends RefCounted
 const ROLES := {"do": "Đỡ đòn", "can": "Cắn", "sua": "Sủa xa", "ho": "Hỗ trợ"}
 ## mã chiêu -> [tên, tập tính một dòng]
 const SKILLS := {
+	"brace": ["Bám chân", "Mỗi 4 lượt, giữ chân một bạn trong 2 ô trước gió đẩy hoặc nam châm kéo đã báo. Chặn một lần dời ô, không chặn sát thương."],
 	"guard": ["Che bạn", "Chạy tới bạn dưới nửa máu, dựng khiên, kéo quái về mình."],
 	"herd": ["Lùa bầy", "Đẩy quái vào giữa một ô, làm chậm lượt của nó."],
 	"aura": ["Ôm ấm", "Hồi máu các bạn đứng sát bên."],

@@ -34,12 +34,13 @@ const FOE_SPECIAL_PM := 1300
 const SWEEP_SIDE_PM := 550
 const MIRROR_GUARD_PM := 650
 
-enum Kind { NONE, GUARD, HERD, AURA, NIP, DIG, LEAP, BARK, MARK, TRICK, HOWL, NAP, ZOOM }
-const KINDS: Array[String] = ["", "guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom"]
+enum Kind { NONE, GUARD, HERD, AURA, NIP, DIG, LEAP, BARK, MARK, TRICK, HOWL, NAP, ZOOM, BRACE }
+const KINDS: Array[String] = ["", "guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom", "brace"]
 
 ## Khóa skill{} mỗi chiêu đọc, kèm số mặc định (đúng CONTRACT_2).
 ## Chiêu nào cũng đọc thêm `every` (bắt buộc) và `first` (mặc định bằng every). Cờ: true/false hoặc 1/0.
 const SKILL_KEYS := {
+	"brace": {"reach": 2, "duration_ticks": 10},
 	"guard": {"reach": 4, "below_pm": 500, "shield_pm": 1800, "self_pm": 900, "hit_pm": 1100},
 	"herd": {"hit_pm": 1200, "cut": 450},
 	"aura": {"reach": 1, "heal_pm": 1100, "need_pm": 850},
@@ -126,6 +127,7 @@ static func skill_preview(unit: Dictionary) -> String:
 		parts.append("−%d%% ATB" % (mini(1000, Fx.mul(values.cut, tier) if kind == "trick" else int(values.cut)) / 10))
 	if values.has("gauge"):
 		parts.append("+%d%% ATB" % (Fx.mul(values.gauge, tier) / 10))
+	if kind == "brace": parts.append(OdLocale.text("Trụ %d nhịp", Fx.mul(values.duration_ticks,tier)))
 	parts.append(OdLocale.text("%d lượt", skill.every))
 	return " · ".join(parts)
 
@@ -518,6 +520,7 @@ func _load_skill(u: DogUnit, data: Dictionary) -> void:
 	u.kill_any = n.get("kill_any", 0) != 0
 	u.draws = n.get("draws", 0) != 0
 	u.below_pm = n.get("below_pm", 0)
+	u.duration_ticks = n.get("duration_ticks", 0)
 	u.new_mark_pm = n.get("mark_pm", 0)
 
 
@@ -601,6 +604,7 @@ func _turn(u: DogUnit) -> void:
 			if not u.skill_used:
 				u.skill_pm = Fx.mul(plain_pm, u.first_skill_pm)
 			used = _use_skill(u)
+			if u.kind == Kind.BRACE: u.charge = 0 # every fourth turn, success or otherwise
 			u.skill_pm = plain_pm
 		if used:
 			u.charge = 0
@@ -882,6 +886,7 @@ func _gust_turn(u: DogUnit) -> void:
 		var dest: int = destinations[ally.id]
 		if _grid[dest] != -1: continue
 		if _ev_target < 0: _ev_target = ally.id
+		if _consume_brace(ally,"gust"): continue
 		_move(ally, dest, "push")
 		if record_events: _fx.back()["source"] = "gust"
 
@@ -929,6 +934,7 @@ func _magnet_turn(u: DogUnit) -> void:
 	for dog: DogUnit in victims:
 		for dest: int in LateTerrain.magnet_steps(dog.cell,anchor):
 			if snapshot[dest] != -1 or reserved.has(dest) or _grid[dest] != -1: continue
+			if _consume_brace(dog,"magnet"): break
 			reserved[dest] = true
 			if _ev_target < 0: _ev_target = dog.id
 			_move(dog,dest,"push")
@@ -1302,8 +1308,52 @@ func _set_focus(t: DogUnit, on: int) -> void:
 
 # --- Chiêu. Trả false (không đổi gì) khi chưa dùng được, chiêu được giữ lại. ---
 
+func _warned_slide(target: DogUnit) -> bool:
+	for foe: DogUnit in _foes:
+		if foe.hp <= 0: continue
+		if foe.gust_caster and foe.gust_index >= 0:
+			var wind: Dictionary = stage.gust_pattern[foe.gust_index]
+			var dest := target.cell + int(wind.direction)
+			if target.cell / COLS == int(wind.row) and dest >= 0 and dest < CELLS and dest / COLS == target.cell / COLS and _grid[dest] == -1: return true
+		if foe.magnet_caster and foe.magnet_armed:
+			var anchor := int(stage.magnet_anchor)
+			var dist := LateTerrain.distance(target.cell,anchor)
+			if dist <= 0 or dist > int(stage.magnet_radius): continue
+			for dest in LateTerrain.magnet_steps(target.cell,anchor):
+				if _grid[dest] == -1: return true
+	return false
+
+
+func _brace(u: DogUnit) -> bool:
+	var best: DogUnit
+	var best_rank := 9999
+	for ally: DogUnit in _allies:
+		var d := LateTerrain.distance(u.cell,ally.cell)
+		if ally == u or ally.hp <= 0 or d > u.reach or ally.brace_until > tick or not _warned_slide(ally): continue
+		var rank := (0 if relay_carrier == ally.id else 1000) + d*32 + ally.id
+		if rank < best_rank:
+			best_rank = rank
+			best = ally
+	if best == null: return false
+	_face(u,best.cell)
+	_ev_target = best.id
+	best.brace_until = tick + maxi(1,Fx.mul(u.duration_ticks,u.skill_pm))
+	_effect(best.id,"brace",1,0,best.brace_until)
+	return true
+
+
+func _consume_brace(u: DogUnit, source: String) -> bool:
+	if u.brace_until <= tick: return false
+	_effect(u.id,"brace_stop",1,u.brace_until,0)
+	if record_events: _fx.back()["source"] = source
+	u.brace_until = -1
+	return true
+
+
 func _use_skill(u: DogUnit) -> bool:
 	match u.kind:
+		Kind.BRACE:
+			return _brace(u)
 		Kind.GUARD:
 			return _guard(u)
 		Kind.AURA:

@@ -102,6 +102,10 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 				else:
 					token.shown_split_used=true
 					token.act("hop",length)
+			"brace":
+				board.spawn("paw_anchor",at,at,length)
+			"brace_stop":
+				board.spawn("paw_anchor",at,at,length,arrive)
 			"magnet_armed":
 				token.shown_magnet_armed = int(effect.to)==1
 				board.refresh_gust_markers()

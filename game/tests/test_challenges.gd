@@ -75,7 +75,8 @@ func _initialize() -> void:
 	ck(Ch.weekly_stage(29,1).is_empty() and Ch.weekly_stage(30,-1).is_empty(),"weekly gate")
 	ck(Ch.weekly_squad(["fake"]).is_empty() and Ch.weekly_squad(["milo","milo"]).is_empty() and Ch.weekly_squad([]).is_empty() and Ch.weekly_squad(["milo","bap","vang","tuyet","xu","dau"]).is_empty(),"guest roster rejects invalids")
 	for id: String in GameData.DOG_IDS:
-		var loan:=Ch.weekly_squad([id])
+		if id=="dom": ck(Ch.weekly_squad([id]).is_empty(),"late rescue not a free guest")
+		var loan:=Ch.weekly_squad([id],id=="dom")
 		ck(loan.size()==1 and loan[0]==Progression.build_unit(id,{"level":20,"star":1,"gear":{}},{},[id]),"any guest matches same naked lv20 build")
 	var week0:=Ch.weekly_stage(30,0)
 	var amplified:=sim(week0,units)

@@ -2,6 +2,7 @@ extends RefCounted
 ## Display-only rescue beats. The economy table owns when a dog arrives; campaign
 ## progress and the saved acknowledgement decide whether that moment can be revisited.
 const BEATS := {
+	"dom": ["Đốm chạy dọc lối đèn, đợi từng chân bước qua.", "Đến sân, nó dừng cạnh bát cơm còn ấm."],
 	"xoay": ["Xoáy nhảy phóc qua bao thóc cuối kho.", "Đến cửa, nó ngoái lại. Đủ cả đàn mới đi."],
 	"bong": ["Mái chòi dột. Bông nằm trên ổ rơm khô.", "Nghe tiếng chân ngoài cửa, nó xích vào trong."],
 	"xu": ["Xù trượt chân trên bậc rêu, liền cúi chào.", "Thấy cả đàn vẫy đuôi, nó cúi chào lần nữa."],

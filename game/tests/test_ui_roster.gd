@@ -36,7 +36,7 @@ func run() -> void:
 		main.go("home")
 		await frames(8)
 		var home: Control = main.screen
-		check(home.dogs.size() == 12, "yard all fixture identities")
+		check(home.dogs.size() == 13, "yard all fixture identities")
 		for dog: Control in home.dogs:
 			check(home.get_global_rect().encloses(dog.get_global_rect()), "%s yard %s stays in host" % [dims,dog.dog_id])
 			check(not dog.get_global_rect().intersects(home._bottom.get_global_rect()), "%s dog doesn't block controls" % dims)
@@ -47,7 +47,7 @@ func run() -> void:
 			main.go(screen)
 			await frames()
 			var panel: Control = main.screen
-			check(panel.dog_buttons.size() == 12, "full fixture roster")
+			check(panel.dog_buttons.size() == 13, "full fixture roster")
 			for d: Dictionary in GameData.dogs():
 				var card: Button = panel.dog_buttons[d.id]
 				var labels := card.find_children("*","Label",true,false)
