@@ -1,0 +1,461 @@
+{
+  "baseline": {
+    "bytes": 23304376,
+    "sha256": "9cc8928122e2944bd7dbdc0480f5b7645109e79b72eed8fd6aa0da28d6cf3eb3",
+    "entries": 772,
+    "payload": 23229220,
+    "overhead": 75156
+  },
+  "candidate": {
+    "bytes": 23601504,
+    "sha256": "4599d81ce442776e763e30b07b602bb2ef68125b29eac159550eda7024a07720",
+    "entries": 781,
+    "payload": 23525554,
+    "overhead": 75950
+  },
+  "entries_MD5_check": "PASS",
+  "excluded_tests_and_tools": "PASS",
+  "net_bytes": 297128,
+  "payload_net_bytes": 296334,
+  "overhead_net_bytes": 794,
+  "estimated_room_before_target_24MB": 398496,
+  "actual_PCK_under_24MB": true,
+  "actual_PCK_under_25MiB": true,
+  "terrain_room_after_preferred_250KB_reserve": 148496,
+  "terrain_room_after_owner600KB_total_net": 302872,
+  "groups": {
+    "metadata_and_other": 230,
+    "new_dog": 277621,
+    "compiled_scripts": 16439,
+    "data": 2044
+  },
+  "added": [
+    ".godot/imported/dalmatian.webp-3aecf9888e823a7e1c54172ecc52596e.ctex",
+    ".godot/imported/dalmatian_idle.png-ca4fef6f22f7e866eb5f9591f9358e46.ctex",
+    ".godot/imported/dalmatian_run.png-d52c004ecd122ef1553337fc2400caf4.ctex",
+    "assets/portraits/dalmatian.webp.import",
+    "assets/sprites/dalmatian_idle.png.import",
+    "assets/sprites/dalmatian_run.json",
+    "assets/sprites/dalmatian_run.png.import",
+    "ui/relay_display.gd.remap",
+    "ui/relay_display.gdc"
+  ],
+  "removed": [],
+  "unchanged": 744,
+  "changed": {
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn": {
+      "before": {
+        "bytes": 861,
+        "sha256": "4cbb09a07f8e105249e53838fb006cee33da89e19a55bbeaa73e96200d54048b"
+      },
+      "after": {
+        "bytes": 861,
+        "sha256": "1d289a7820ba7f7023b61481f37652cb44936cfdde09faca27c0610a1f9118e0"
+      },
+      "net": 0
+    },
+    ".godot/imported/dalmatian.webp-3aecf9888e823a7e1c54172ecc52596e.ctex": {
+      "before": null,
+      "after": {
+        "bytes": 3264,
+        "sha256": "d4b470fa06e1525d4073f61eebcfb1bc5714712eb55f979704f1b002238566eb"
+      },
+      "net": 3264
+    },
+    ".godot/imported/dalmatian_idle.png-ca4fef6f22f7e866eb5f9591f9358e46.ctex": {
+      "before": null,
+      "after": {
+        "bytes": 67008,
+        "sha256": "edccf942ba28716e28099d93d89edc7302db356fe9a0c8e29a2ed4833614d405"
+      },
+      "net": 67008
+    },
+    ".godot/imported/dalmatian_run.png-d52c004ecd122ef1553337fc2400caf4.ctex": {
+      "before": null,
+      "after": {
+        "bytes": 202340,
+        "sha256": "d84915230798e3c2de5e7fb36d34502b561a9c2987ca6e2122eb7ad081aca22a"
+      },
+      "net": 202340
+    },
+    ".godot/uid_cache.bin": {
+      "before": {
+        "bytes": 17909,
+        "sha256": "ba140d051daf10bd21544e214d366038c8fb40aab7e3fd4caee8018d43b51da6"
+      },
+      "after": {
+        "bytes": 18096,
+        "sha256": "a17b3b156bde1f15a5fb933b135832d4f8407ef974a5a8c10132f5982b119f4b"
+      },
+      "net": 187
+    },
+    "assets/portraits/dalmatian.webp.import": {
+      "before": null,
+      "after": {
+        "bytes": 199,
+        "sha256": "13316cf43a8f26e3b3467e734089fc7a8014051c9ca477539c3964dc7010e97d"
+      },
+      "net": 199
+    },
+    "assets/sprites/dalmatian_idle.png.import": {
+      "before": null,
+      "after": {
+        "bytes": 203,
+        "sha256": "b8259839fb586dc9f388207f68274dbc0a3af8a629397ddd5c4f671ea8c8b600"
+      },
+      "net": 203
+    },
+    "assets/sprites/dalmatian_run.json": {
+      "before": null,
+      "after": {
+        "bytes": 4406,
+        "sha256": "015545caeb756f86445d18deb2a28e712b02c2c759676d411b6a6847585c7f7b"
+      },
+      "net": 4406
+    },
+    "assets/sprites/dalmatian_run.png.import": {
+      "before": null,
+      "after": {
+        "bytes": 201,
+        "sha256": "fcc8beaed910868464f1c46fc74e39d4b5143843ab27f817e3a96bb4d30e3c1a"
+      },
+      "net": 201
+    },
+    "battle/dog_battle.gdc": {
+      "before": {
+        "bytes": 40524,
+        "sha256": "51510ad65232191b8a7da1c84e577b2721e8e4fb526359e74d75578856f4df8c"
+      },
+      "after": {
+        "bytes": 40264,
+        "sha256": "419b8af4a48b6850d27900962197cdb39fde2bfbf347d05f304ac2ce1bce4d20"
+      },
+      "net": -260
+    },
+    "battle/dog_unit.gdc": {
+      "before": {
+        "bytes": 2352,
+        "sha256": "2d00d334608faf7efb0a0d0129960017f439eb1d1d00df5842decb2fb726d58d"
+      },
+      "after": {
+        "bytes": 2418,
+        "sha256": "2f03f3bf0a0c39ff117e6098c5611c5c5c94a0268de820d369382ad27a7201a8"
+      },
+      "net": 66
+    },
+    "battle/late_terrain.gdc": {
+      "before": {
+        "bytes": 8881,
+        "sha256": "3fbff802c7c8db1734d2c232d947ccc43d78d4605782b2189174346e3c90c2d1"
+      },
+      "after": {
+        "bytes": 10361,
+        "sha256": "ab366afa158845dbe7bb53803b449c5c4e41572f10b956e115202a5d0a91b652"
+      },
+      "net": 1480
+    },
+    "data/campaign.json": {
+      "before": {
+        "bytes": 31138,
+        "sha256": "13f09670954dc3bf816e744cae489c9584fe88a61dcbdb6d88166052e9771c46"
+      },
+      "after": {
+        "bytes": 32861,
+        "sha256": "fd1a55fb5e25376430c8b77b4b391fe0fc7a47ec526fc3fad54180c6076fcdf1"
+      },
+      "net": 1723
+    },
+    "data/dogs.json": {
+      "before": {
+        "bytes": 3588,
+        "sha256": "13c2eee1c73eff47ba5b7f54b8df583c8eb5f257030557b2306fbd9e5cc85465"
+      },
+      "after": {
+        "bytes": 3876,
+        "sha256": "9fad5e49ccd9512fd25ce7502a4fe851503436eb09ba7316d11aad9cebad9766"
+      },
+      "net": 288
+    },
+    "data/economy.json": {
+      "before": {
+        "bytes": 2329,
+        "sha256": "5764bc1df50426d20031459edb1c6e6c50b43820ae1b56db0cf176aed3dd575b"
+      },
+      "after": {
+        "bytes": 2362,
+        "sha256": "d57c9690f2693882be7570305ce77fdd2e7ece22ba737aebfbc21e10814c47c0"
+      },
+      "net": 33
+    },
+    "meta/challenges.gdc": {
+      "before": {
+        "bytes": 5066,
+        "sha256": "bac9bde53fefeab6239ca6de4d42624d9038a83d3122a180650b5d406ee66b2e"
+      },
+      "after": {
+        "bytes": 5162,
+        "sha256": "143223beed5f0a4502807ca53a7473a4b487124d36a1cfb8baed182c39be8cf2"
+      },
+      "net": 96
+    },
+    "meta/game_data.gdc": {
+      "before": {
+        "bytes": 11877,
+        "sha256": "cbdbc5ed0de2cc8d71d201ec2f6cde2e6236abe05046268f57f8bb0c67c56b06"
+      },
+      "after": {
+        "bytes": 12269,
+        "sha256": "9bddb45f12f69400f78c243929eb3cbb59be4ba7761b420e05c19ade88380802"
+      },
+      "net": 392
+    },
+    "meta/loss_hint.gdc": {
+      "before": {
+        "bytes": 3055,
+        "sha256": "0917f8f8b5bebe9fc2005638eadd7ce25f66c39ef131d7b47b7a602ae0dd2ff9"
+      },
+      "after": {
+        "bytes": 3154,
+        "sha256": "72c8a9716a3b2bd33b64db8e8b4b4c955654d5f63fac62dda13fb5364e38d11d"
+      },
+      "net": 99
+    },
+    "meta/player.gdc": {
+      "before": {
+        "bytes": 20923,
+        "sha256": "828ee7524b64ad9670fa27388947341451bd89aa50e02657fae52f0ab999697d"
+      },
+      "after": {
+        "bytes": 22497,
+        "sha256": "b7fd20058502845a7d593cfbaab2ee96959432c769df4126e6b79f2a8f131739"
+      },
+      "net": 1574
+    },
+    "meta/progression.gdc": {
+      "before": {
+        "bytes": 5814,
+        "sha256": "46147ceb752abb075f318b0c4db95412514ec673bdee99bc106cf1bc9b555d90"
+      },
+      "after": {
+        "bytes": 5819,
+        "sha256": "57c02f5d05fb8420f8fb46e8012bee41057ce2bb69f5b8c8c1b3b42329643f4e"
+      },
+      "net": 5
+    },
+    "ui/battle_fx/director.gdc": {
+      "before": {
+        "bytes": 11163,
+        "sha256": "22be1d74ecd8f1ae7dd4c4e236893ddd094721c7ece72713fc56d3a9b55912af"
+      },
+      "after": {
+        "bytes": 11231,
+        "sha256": "4dc1869b1645f8f31992d3b72a9292e3c219f4dce09c2b98b6aa89784d0c4f58"
+      },
+      "net": 68
+    },
+    "ui/battle_fx/effect.gdc": {
+      "before": {
+        "bytes": 14654,
+        "sha256": "1b4e460e5584113830e7a9035e9cbe38b994b96304481b3ea168799736db9c31"
+      },
+      "after": {
+        "bytes": 14902,
+        "sha256": "3546326f30732be6544d57b6b3ec8eab126b79871b30da6026e3e38bbb844cf6"
+      },
+      "net": 248
+    },
+    "ui/battle_fx/texts.gdc": {
+      "before": {
+        "bytes": 3460,
+        "sha256": "4bb1f5bf08f1fb239dc88745ed7e9f071603b56ff703b33780aa323616accfb7"
+      },
+      "after": {
+        "bytes": 3558,
+        "sha256": "70f111d3c52aa5e3111d1c6508a3023f3b82d99a0545a99a302cd9a19381eece"
+      },
+      "net": 98
+    },
+    "ui/battle_screen.gdc": {
+      "before": {
+        "bytes": 26314,
+        "sha256": "c2b4b621071b13f605d252786cb16aa8e56ae3d64e96977d1869e8c4be553a86"
+      },
+      "after": {
+        "bytes": 31957,
+        "sha256": "d7e0f17a9c2c9fbbc5fa092211b216904fdfe96a74d5a84321cd3c756f3d7863"
+      },
+      "net": 5643
+    },
+    "ui/board.gdc": {
+      "before": {
+        "bytes": 29576,
+        "sha256": "8a89a1d4de0f082bc9b69e75fd96a5b6fc007378468133dccf6063a6752edf83"
+      },
+      "after": {
+        "bytes": 30042,
+        "sha256": "1f1eeb583bf0f63edb67c17056fc0418b3f9e7cf25b65d18d85562297c8d7119"
+      },
+      "net": 466
+    },
+    "ui/i18n/catalog.gdc": {
+      "before": {
+        "bytes": 38955,
+        "sha256": "bc64e373df0f505873b820f4e9caac7487adaf2ed9bac53ff6628f1793fd6ef0"
+      },
+      "after": {
+        "bytes": 39343,
+        "sha256": "0cb824d1b56687b5d8a0e809a414fea45a7c20a9f442e05078902f775a63e470"
+      },
+      "net": 388
+    },
+    "ui/main.gdc": {
+      "before": {
+        "bytes": 30754,
+        "sha256": "254fdc640c336150ee62b2dca02c59b15ae53c6315ebf5858687679c96501ff6"
+      },
+      "after": {
+        "bytes": 31881,
+        "sha256": "c9f0412b4650e6a19a576a4fe049e252889d3a75c0bf7c011849968c63ff5169"
+      },
+      "net": 1127
+    },
+    "ui/relay_display.gd.remap": {
+      "before": null,
+      "after": {
+        "bytes": 43,
+        "sha256": "865bcd37d422bb1a5562abd766e6379c10791a1916c6138110e043860fad6522"
+      },
+      "net": 43
+    },
+    "ui/relay_display.gdc": {
+      "before": null,
+      "after": {
+        "bytes": 3767,
+        "sha256": "c934c4a1777b4baccb65b69bae1e0e0dd1c1c4087e926212b7c66ed93dc3f9da"
+      },
+      "net": 3767
+    },
+    "ui/result_panel.gdc": {
+      "before": {
+        "bytes": 8599,
+        "sha256": "f4338cb3a02032a83a7b61d2ea601c59b72b20c3b3df32ca78da9da921650df3"
+      },
+      "after": {
+        "bytes": 8735,
+        "sha256": "167485902fa448e65e12b4a2f47a8522b394d99d2c7d6f2653567d56999d7bd1"
+      },
+      "net": 136
+    },
+    "ui/screens/dog_skill_art.gdc": {
+      "before": {
+        "bytes": 698,
+        "sha256": "902fff9896bcbf9aaf6286777ae2dc8a5227985ff5f3317f6ad718a16ad3f2d4"
+      },
+      "after": {
+        "bytes": 736,
+        "sha256": "194b5ec4fa2d349d58c90bc2d713312185a037748555da322e6a4d2c74d194f7"
+      },
+      "net": 38
+    },
+    "ui/screens/dog_view.gdc": {
+      "before": {
+        "bytes": 13395,
+        "sha256": "a7db7c4b6ed029326ee6576190c258bbb70aa55c26de9e636e19e3898e5758d4"
+      },
+      "after": {
+        "bytes": 13472,
+        "sha256": "845443a31c8022dcbf68d092582532df53a204aeef3a263ae342f1f5cd5b5ec5"
+      },
+      "net": 77
+    },
+    "ui/screens/map.gdc": {
+      "before": {
+        "bytes": 20967,
+        "sha256": "3e0605666903490284f94861e9b8c8b05d3de62d84318799fec324e9e22bf268"
+      },
+      "after": {
+        "bytes": 21442,
+        "sha256": "3ada7d2cec8ce403dc4b6ad734e90d112d26f64636d4f674cb23194d1ae5d833"
+      },
+      "net": 475
+    },
+    "ui/screens/weekly.gdc": {
+      "before": {
+        "bytes": 4313,
+        "sha256": "f4fa1d07417dd4828e6ef44148a64d77bebc722b847af281416690e83571e89f"
+      },
+      "after": {
+        "bytes": 4377,
+        "sha256": "c11123b43c821418b7b97970a4ee2a387fb24aa86937464391f0ee434a9ef480"
+      },
+      "net": 64
+    },
+    "ui/sprite_db.gdc": {
+      "before": {
+        "bytes": 3115,
+        "sha256": "76720d4292d8319f86874cdb5ac8bb804a4f5ab422d93baaae0358e0e161f094"
+      },
+      "after": {
+        "bytes": 3116,
+        "sha256": "e3a2d302650dd8332509c41508de064dda9da908ceff9bbb55b32bc74274fe5d"
+      },
+      "net": 1
+    },
+    "ui/story/recruit_relay.gdc": {
+      "before": {
+        "bytes": 1400,
+        "sha256": "5ad7875bf68a2468f15ead9d5a7760cb8ecc546ee06961160c2db92e017df9aa"
+      },
+      "after": {
+        "bytes": 1509,
+        "sha256": "5e8562d38c51255121c1063ab50dca815fea63d9367ed96ea70a74fc550b8531"
+      },
+      "net": 109
+    },
+    "ui/unit_token.gdc": {
+      "before": {
+        "bytes": 20034,
+        "sha256": "37b90c553b41af65f9d9c47ede26fd6e93c687a42f5dc38636b423573f6ae421"
+      },
+      "after": {
+        "bytes": 20316,
+        "sha256": "dc72d0ad20092945b8cc640cf6fff4a7940d3503d6c66428df0c66f55aaf4141"
+      },
+      "net": 282
+    }
+  },
+  "old_uid_count": 369,
+  "candidate_uid_count": 373,
+  "uid_added": {
+    "res://assets/portraits/dalmatian.webp": 8813240912638086805,
+    "res://assets/sprites/dalmatian_idle.png": 5048320310730782724,
+    "res://assets/sprites/dalmatian_run.png": 1003393807399292372,
+    "res://ui/relay_display.gd": 136107119290427531
+  },
+  "uid_removed": {},
+  "uid_changed": {},
+  "main_scene_single_typed_generated_id_only": true,
+  "old_ground_ctex_sizes": [
+    111020,
+    144318,
+    157426,
+    167934,
+    183250,
+    195514,
+    196818,
+    199286,
+    201940,
+    205174,
+    206100,
+    209784,
+    288584,
+    342052,
+    370900,
+    394170,
+    395564,
+    432082
+  ],
+  "source_scope_review": "REQUIRED",
+  "physical_android": "NOT_RUN",
+  "deployment": "NOT_RUN"
+}
