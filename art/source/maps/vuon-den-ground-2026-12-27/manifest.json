@@ -1,7 +1,7 @@
 {
   "asset_id": "od-bg-vuon-den",
   "version": "v001",
-  "status": "RAW_CANDIDATE_NATIVE_GATES_PENDING",
+  "status": "ART_CANDIDATE_OFFICIAL_IMPORT_VERIFIED_NATIVE_GATES_PENDING",
   "chapter": 14,
   "stages": [
     83,
@@ -19,7 +19,7 @@
     "encoding": "8-bit RGB PNG",
     "bytes": 1735036,
     "git_blob": "3171d5561f8b9faf79d394db73ae6fe6a44f13df",
-    "sha256": null
+    "sha256": "c2aba5bb5273df2b78c55b68c10fa67c8d47395ef4d75a8b2b48a77c0e7b29ec"
   },
   "prompt": {
     "path": "prompt.txt"
@@ -53,5 +53,42 @@
     "desired_ctex_max": 135000,
     "native": null
   },
-  "raw_review": "Genuine generated painted terrain. Broad quiet slate/olive ground, unlit wall-mounted lantern, peripheral shelter and foliage. No central markers. Top-left foliage more extensive than brief; minor pale fallen leaves at side/bottom margin. Native level/crop/contrast NOT_RUN."
+  "raw_review": "Genuine generated painted terrain. Broad quiet slate/olive ground, unlit wall-mounted lantern, peripheral shelter and foliage. No central markers. Top-left foliage more extensive than brief; minor pale fallen leaves at side/bottom margin. Native level/crop/contrast NOT_RUN.",
+  "runtime": {
+    "path": "game/assets/bg/ground-vuon-den.webp",
+    "width": 640,
+    "height": 640,
+    "conversion": "Uniform Lanczos resize of full RGB source to 640x640 lossless WebP method 6; byte-identical decoded pixels to resized source, no crop or painting.",
+    "bytes": 324250,
+    "sha256": "e991ffd8a9f526807ea74250bf8a6fbea9d98d67c71c17b37f80a5e8bb88f917",
+    "git_blob": "d7f39ea18a1cbb9cd73dc165a8f11acf63523780",
+    "import": {
+      "engine": "4.8.stable.official.6b1d9928d",
+      "mode": 1,
+      "quality": 0.99,
+      "mipmaps": true,
+      "uid": "uid://257vqpiqrs65",
+      "ctex_bytes": 116918,
+      "ctex_sha256": "e83d74b832a0d735a92f436d20a39b15123745dea6d3a27596001a5570a2aae9"
+    },
+    "comparison": {
+      "q100_bytes": 138608,
+      "q99_bytes": 116918,
+      "q98_bytes": 110584,
+      "q97_bytes": 87622,
+      "q99_vs_q100_rgb_mae_320px": [
+        0.0514,
+        0.0505,
+        0.0511
+      ],
+      "q99_vs_q100_rgb_mae_640px": [
+        0.0736,
+        0.0738,
+        0.0734
+      ],
+      "q99_vs_q100_320px_p99": 1.0,
+      "q99_vs_q100_640px_p99": 2.0
+    },
+    "status": "OFFICIAL_IMPORT_VERIFIED_NATIVE_CROPS_PENDING"
+  }
 }
