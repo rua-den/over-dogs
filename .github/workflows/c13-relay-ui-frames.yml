@@ -1,7 +1,7 @@
 name: C13 private relay UI evidence
 on:
   push:
-    branches: ['qa/c13-recruit-ui-route']
+    branches: ['qa/c13-recruit-ui-route', 'fix/c13-dom-story-sampling']
 permissions:
   contents: read
 jobs:
