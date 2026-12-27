@@ -109,7 +109,8 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	foe_pm = source_foe_pm
 	stage_name = OdLocale.encounter_title(stage, str(stage.get("name", GameData.stage(int(stage.id) if stage.id is int else 0).get("name", "Trận"))))
 	formation = source_formation.slice(0, squad.size())
-	if _is_relay():
+	var c13_title: bool = stage.get("id") is int and int(stage.id) in range(79,83) and String(stage.get("mode","")).is_empty()
+	if c13_title:
 		stage_name = Relay.stage_title(int(stage.id), stage_name)
 	if (_is_relay() and not _layout_usable()) or (not _is_relay() and DogBattle.check(stage, formation, squad, foe_pm) != ""):
 		formation = DEFAULT_CELLS.slice(0, squad.size())
@@ -130,6 +131,16 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if c13_title:
+		# Keep the whole authored postal-stage title even with the live
+		# counts alongside it on compact phones; max two natural lines.
+		title.name = "RestorationStageHeading"
+		title.add_theme_font_size_override("font_size",16)
+		title.clip_text = false
+		title.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		title.tooltip_text = stage_name
 	head.add_child(title)
 	_count_label = UiTheme.label("", 14, UiTheme.MUTED, true)
 	_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

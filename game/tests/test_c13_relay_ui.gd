@@ -145,6 +145,7 @@ func case(lang: String, dims: Vector2i) -> void:
 	var form81:Array[int]=[22,15,19,20,24]
 	var m81:=DogBattle.create(Progression.stage_for_battle(81),form81,app.player.squad_for_stage(81),Progression.foe_pm(81))
 	ck(m81.run().outcome=="won" and app.player.claim_stage(81,m81).ok,"canonical M81 unlocks M82 for scrolling proof")
+	await chapter_headings(lang)
 	app.go("map",{"stage":80})
 	await settle(12)
 	var m:Control=app.screen
@@ -190,6 +191,7 @@ func run() -> void:
 	dog.free()
 	await create_timer(.65).timeout # Let the shared battle-music fade/stop before process exit.
 	print("C13_RELAY_UI checks=%d failures=%d captures=%d renderer=%s" % [checks,failed,frames,DisplayServer.get_name()])
+	if failed==0: print("PASS test_c13_relay_ui: %d checks" % checks)
 	quit(1 if failed else 0)
 
 func scroll_to_stage(map: Control, n: int) -> void:
@@ -375,3 +377,19 @@ func bench_route() -> void:
 	bench.finish()
 	bench.queue_free()
 	await settle()
+
+func chapter_headings(lang: String) -> void:
+	var wanted: Array = ["Village Post","First Delivery","Bamboo Bridge","Last Lamp"] if lang == "en" else ["Bưu trạm đầu làng","Chuyến đưa đầu","Qua cầu tre","Đèn cuối đường"]
+	for n: int in range(79,83):
+		app.open_stage(n)
+		var b: Control = app.battle
+		b.finish_loading()
+		await settle(8)
+		var label: Label = b.find_child("RestorationStageHeading",true,false)
+		ck(label != null and b.stage_name==wanted[n-79] and label.text==wanted[n-79],"canonical localized C13 battle and result title M"+str(n))
+		if label == null: continue
+		ck(label.get_line_count() <= 2 and label.get_visible_line_count()==label.get_line_count() and not label.clip_text,"every localized title line visible M"+str(n))
+		ck(label.text_overrun_behavior==TextServer.OVERRUN_NO_TRIMMING and label.size.y+1 >= label.get_line_height()*label.get_line_count(),"unabridged actual header fits M"+str(n))
+		var box: Rect2 = label.get_global_rect()
+		ck(root.get_visible_rect().encloses(box) and box.end.x <= b._count_label.get_global_rect().position.x+1,"header and counts remain separated M"+str(n))
+		await shot("heading-M%d"%n)
