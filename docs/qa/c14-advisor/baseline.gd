@@ -69,3 +69,4 @@ func _init()->void:
  for x in lines:dst.store_line(x)
  print("ADVISOR actual old M78..82 cases=",lines.size()," checks=",checks," failed=",bad," signature=","\n".join(lines).sha256_text())
  quit(1 if bad else 0)
+
