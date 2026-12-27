@@ -1,0 +1,78 @@
+name: C13 Dom • native source-only preflight
+on:
+  push:
+    branches: [qa/c13-dom-source-preflight]
+    paths:
+      - '.github/workflows/c13-dom-source-preflight.yml'
+      - 'docs/qa/c13-dom-source-preflight/*.gd'
+      - 'docs/qa/c13-dom-source-preflight/*.py'
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT_SHA: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      EXPECTED_GAME_TREE: 39c420ba06f082657d7e688a0aafd4cd02447708
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            game
+            docs/qa/c13-dom-source-preflight
+            prototypes/p0a5-04/art/roster-v003
+            prototypes/p0a5-04/art/battle-idle-v1
+            prototypes/p0a5-04/art/run-v2
+      - name: Verify engine, unchanged game tree and exact source bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/dom-proof"
+          mkdir -p "$out"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:game)" = "$EXPECTED_GAME_TREE"
+          printf '%s\n' "$GITHUB_SHA" > "$out/qa-commit.txt"
+          printf '%s\n' "$EXPECTED_GAME_TREE" > "$out/pinned-game-tree.txt"
+          curl -fsSL --retry 2 --max-time 240 "https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          echo "$GODOT_SHA  $RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -F '4.8.stable.official.6b1d9928d'
+          python3 docs/qa/c13-dom-source-preflight/stage_source.py . game "$out"
+      - name: Import as shipped (stock recipes), record CTEX bytes, draw true framebuffer
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/dom-proof"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/dom-source-save-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path game --editor --import > "$out/import.log" 2>&1
+          test -n "$(find game/.godot/imported -maxdepth 1 -name 'dalmatian_run*.ctex')"
+          python3 - "$out" <<'PY'
+          import sys,json,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1]); reports=json.loads((p/'source.json').read_text());sizes={}
+          for row in reports.values():
+              if 'expected_ctex' in row:
+                  c=Path('game')/row['expected_ctex'];b=c.read_bytes();assert len(b)>100
+                  sizes[c.name]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+          assert len(sizes)==3
+          res={'standalone_imports':sizes,'sum_standalone_ctex_bytes':sum(x['bytes'] for x in sizes.values()),'not_pck_delta':True}
+          (p/'ctex.json').write_text(json.dumps(res,indent=2)+'\n');print(res)
+          PY
+          xvfb-run -a -s '-screen 0 1280x960x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/c13-dom-source-preflight/capture.gd" -- "$out" 2>&1 | tee "$out/capture.log"
+          grep -E '^DOM_SOURCE END checks=[0-9]+ failures=0 frames=2 samples=48 display=X11' "$out/capture.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL DOM SOURCE:' "$out/capture.log"; then exit 1; fi
+          (cd "$out"; sha256sum *.png observations.json source.json ctex.json > SHA256SUMS)
+      - name: Preserve native frames and test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c13-dom-source-preflight-${{ github.sha }}
+          path: ${{ runner.temp }}/dom-proof
+          retention-days: 7
+          if-no-files-found: error
