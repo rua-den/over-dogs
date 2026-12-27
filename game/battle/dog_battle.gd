@@ -88,6 +88,11 @@ var _called_pack := false
 var _challenge_start_squad: Array[Dictionary] = []
 var _conceal_mask: int = 0
 var _scare_rule: Dictionary = {}
+# Relay state exists only in opted-in encounters. relay_next counts delivered checkpoints.
+var relay_carrier := -1
+var relay_next := 0
+var _route: Array[int] = []
+var _committed_destination := -1
 var _hold := false
 var _max_ticks := MAX_TICKS
 ## Ô -> mã con đang đứng, -1 khi trống.
@@ -148,13 +153,15 @@ func step() -> void:
 		if u.hp <= 0 or u.gauge < 1000:
 			continue
 		_turn(u)
-		if not _hold:
+		if not _hold and relay_carrier < 0:
 			if _foe_alive == 0:
 				_finish("won", "elimination")
 				return
 			if _ally_alive == 0:
 				_finish("lost", "elimination")
 				return
+	if relay_carrier >= 0:
+		_resolve_relay_tick()
 	if _hold:
 		_update_stakes()
 	if outcome == "" and tick >= _max_ticks:
@@ -175,7 +182,10 @@ func result() -> Dictionary:
 			"healed": u.stat_healed, "shielded": u.stat_shielded, "gauge_given": u.stat_gauge_given,
 			"gauge_cut": u.stat_gauge_cut, "set_value": u.stat_set,
 		})
-	return {"outcome": outcome, "reason": reason, "ticks": tick, "units_left": _ally_alive, "stats": stats}
+	var summary := {"outcome": outcome, "reason": reason, "ticks": tick, "units_left": _ally_alive, "stats": stats}
+	if relay_carrier >= 0:
+		summary.relay = {"carrier": relay_carrier, "visited": relay_next, "total": _route.size()}
+	return summary
 
 
 # --- Kiểm đầu vào và dựng trận ---
@@ -193,7 +203,7 @@ static func _is_int(value: Variant, low: int, high: int) -> bool:
 static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> String:
 	if not stage_data.has_all(["id", "goal", "foes"]):
 		return "Màn thiếu id, goal hoặc foes."
-	if not stage_data["goal"] is String or not ["eliminate", "hold"].has(stage_data["goal"]):
+	if not stage_data["goal"] is String or not GameData.GOALS.has(stage_data["goal"]):
 		return "Mục tiêu màn không hợp lệ."
 	if not _is_int(stage_data.get("max_ticks", MAX_TICKS), 1, 100000):
 		return "max_ticks không hợp lệ."
@@ -212,6 +222,13 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 	var late_error := LateTerrain.check_stage(stage_data)
 	if late_error != "":
 		return late_error
+	var relay_error := LateTerrain.check_relay(stage_data)
+	if relay_error != "":
+		return relay_error
+	if stage_data.goal == "relay":
+		var carrier := formation.find(int(stage_data.relay.start))
+		if carrier < 0 or typeof(squad[carrier].get("loaned")) != TYPE_BOOL or squad[carrier].loaned:
+			return "Cần một cún của bạn đứng tại túi thư."
 	var used := {}
 	for cell in formation:
 		if cell < 15 or cell >= CELLS or used.has(cell):
@@ -337,6 +354,9 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 	if stage_data.get("mode") == "weekly":
 		_challenge_start_squad = squad.duplicate(true)
 	_hold = stage_data["goal"] == "hold"
+	if stage_data["goal"] == "relay":
+		relay_carrier = formation.find(int(stage_data.relay.start))
+		_route.assign(stage_data.relay.waypoints)
 	var range_penalty := int(stage_data.get("range_penalty", 0))
 	_max_ticks = int(stage_data.get("max_ticks", MAX_TICKS))
 	_grid.resize(CELLS)
@@ -519,6 +539,8 @@ func _turn(u: DogUnit) -> void:
 		# Kéo chú ý hết sau lượt kế, đánh được hay không.
 		if u.focus >= 0:
 			_set_focus(u, -1)
+	elif u.id == relay_carrier:
+		_relay_turn(u)
 	else:
 		var before_cell := u.cell
 		var before_foes := _foe_alive
@@ -551,9 +573,9 @@ func _turn(u: DogUnit) -> void:
 			if record_events and u.cell != before_cell:
 				_fx.back()["source"] = "assist"
 	# Gạch nóng tính sau lượt thật, trên ô kết lượt. Không có lượt phụ và không nhân với tốc độ UI.
-	if _hot_mask & (1 << u.cell) and (_hold or (_ally_alive > 0 and _foe_alive > 0)):
+	if _hot_mask & (1 << u.cell) and (_hold or relay_carrier >= 0 or (_ally_alive > 0 and _foe_alive > 0)):
 		_kiln_heat(u)
-	if _current_mask & (1 << u.cell) and u.hp > 0 and _ally_alive > 0 and _foe_alive > 0:
+	if _current_mask & (1 << u.cell) and u.hp > 0 and _ally_alive > 0 and (_foe_alive > 0 or relay_carrier >= 0):
 		# One cell per actor turn; never chain through the next arrow, displace another unit or walk off board.
 		var next := u.cell - COLS
 		if next >= 0 and _grid[next] == -1 and not (u.is_foe and u.roster_id == "bo-beo" and u.cell in STAKE_CELLS):
@@ -561,6 +583,39 @@ func _turn(u: DogUnit) -> void:
 			if record_events: _fx.back()["source"] = "current"
 	if record_events:
 		events.append({"tick": tick, "actor": u.id, "kind": _ev_kind, "skill": _ev_skill, "target": _ev_target, "effects": _fx})
+
+
+## A carrier spends the entire turn on its route, including a wait if dynamically blocked.
+## Even skills which would ordinarily leap/zoom, or a pending assist, do not take this turn.
+func _relay_turn(u: DogUnit) -> void:
+	var target := _route[relay_next]
+	var goal_mask := 1 << target
+	if u.cell == target:
+		# Forcibly pushed onto an undelivered marker: leave via the first legal cardinal
+		# neighbour, then return under the normal voluntary rule on another full action.
+		goal_mask = _within[u.cell * _MAX_RANGE + 1] & ~(1 << target)
+	var step_to := _path(u, goal_mask)
+	if step_to < 0:
+		return
+	_move(u, step_to, "move")
+	_ev_kind = "move"
+	if record_events:
+		_fx.back()["source"] = "relay"
+	if step_to == target:
+		_committed_destination = target
+
+
+func _resolve_relay_tick() -> void:
+	# Every unit with a due action and its terrain effects has finished. Thus a same-tick
+	# knock-out beats arrival; a genuine final arrival beats the inclusive timeout.
+	var carrier := units[relay_carrier]
+	if carrier.hp <= 0:
+		_finish("lost", "relay_carrier_ko")
+	elif _committed_destination == _route[relay_next] and carrier.cell == _committed_destination:
+		relay_next += 1
+		if relay_next == _route.size():
+			_finish("won", "relay_delivered")
+	_committed_destination = -1
 
 
 func _foe_turn(u: DogUnit) -> void:
@@ -961,6 +1016,10 @@ func _effect(unit: int, kind: String, amount: int, from: int, to: int) -> void:
 
 
 func _move(u: DogUnit, cell: int, kind: String) -> void:
+	if u.id == relay_carrier:
+		# Any subsequent forced movement invalidates a prior commitment, even if a second
+		# displacement happens to put the carrier back on the marker in the same tick.
+		_committed_destination = -1
 	_face(u, cell)
 	_effect(u.id, kind, 0, u.cell, cell)
 	_grid[u.cell] = -1

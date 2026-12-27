@@ -8,7 +8,7 @@ const ROLES: Array[String] = ["do", "can", "sua", "ho"]
 const RANKS: Array[String] = ["quen", "kheo", "doc"]
 const TAGS: Array[String] = ["rat", "toad", "crow", "wisp", "shell", "boss"]
 const PATTERNS: Array[String] = ["near", "weak", "boss", "far"]
-const GOALS: Array[String] = ["eliminate", "hold"]
+const GOALS: Array[String] = ["eliminate", "hold", "relay"]
 const SLOTS: Array[String] = ["collar", "vest", "band", "paws"]
 const SKILL_KINDS: Array[String] = [
 	"guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom",
@@ -229,6 +229,9 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 		_one_of(entry.chapter, chapter_ids, label + ".chapter", errors)
 		_number(entry.tune_pm, 100, 5000, label + ".tune_pm", errors)
 		_one_of(entry.goal, GOALS, label + ".goal", errors)
+		var relay_error := LateTerrain.check_relay(entry)
+		if relay_error != "":
+			errors.append(label + ": " + relay_error)
 		if not entry.foes is Array or entry.foes.size() < 4 or entry.foes.size() > 6:
 			errors.append("%s: phải có 4 đến 6 quái" % label)
 			continue

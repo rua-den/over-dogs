@@ -145,7 +145,11 @@ static func build_unit(dog_id: String, build: Dictionary, slot_levels: Dictionar
 
 ## Màn n cho DogBattle, chỉ số quái chưa nhân foe_pm. {} nếu không có màn.
 static func stage_for_battle(n: int) -> Dictionary:
-	var stage := GameData.stage(n)
+	return encounter_from_row(GameData.stage(n))
+
+
+## Compile the same authored row shape for both the campaign and private scenario tests.
+static func encounter_from_row(stage: Dictionary) -> Dictionary:
 	if stage.is_empty():
 		return {}
 	var foes: Array[Dictionary] = []
@@ -159,7 +163,7 @@ static func stage_for_battle(n: int) -> Dictionary:
 			entry.shell_plates = placed.shell_plates
 			entry.pattern = "boss"
 		foes.append(entry)
-	var encounter := {"id": n, "name": stage.name, "goal": stage.goal, "foes": foes}
+	var encounter := {"id": stage.id, "name": stage.name, "goal": stage.goal, "foes": foes}
 	for key: String in ["hot_cells", "blocked_cells", "conceal_cells", "current_cells", "light_cells", "cable_poles", "gust_pattern"]:
 		if stage.has(key):
 			encounter[key] = stage[key].duplicate(true)
@@ -172,7 +176,7 @@ static func stage_for_battle(n: int) -> Dictionary:
 		var summon: Dictionary = stage.summon.duplicate(true)
 		summon.template = GameData.foe(summon.foe).duplicate(true)
 		encounter.summon = summon
-	for key: String in ["scare", "first_clear_epilogue"]:
+	for key: String in ["scare", "first_clear_epilogue", "relay"]:
 		if stage.has(key):
 			encounter[key] = stage[key].duplicate(true)
 	if stage.has("magnet_actor"):
