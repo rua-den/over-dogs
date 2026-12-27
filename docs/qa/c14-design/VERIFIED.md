@@ -1,0 +1,13 @@
+# C14 Lantern Garden: independent native UI inspection
+
+**Design verdict: GO.** Integration `94e6ccd4edfc7fc0dd9dcb91e04d0544110c1ca6` (before the QA promotion of `art_temporary`), actual Godot 4.8 X11 framebuffer. The distinct bronze circle and jade diamond are readable at 320px; their shapes persist when their keeper moves. The painted wall lamp is unlit and remains fixed behind both ends of the scrolling route. The gust's warning stripe stays distinct from the two goals. No crop, tint or second artwork needed.
+
+- [Garden map on a 412px phone](evidence/x11-94/vi-412-M85-map.png) · [M85 actual gust warning at 320px](evidence/x11-94/vi-320-M85-live.png)
+- [320px route at one end](evidence/x11-94/vi-320-M83-map-scroll-0.png) · [at the opposite end](evidence/x11-94/vi-320-M83-map-scroll-1.png)
+- [Two keepers placed](evidence/x11-94/vi-320-M83-ready.png) · [only one assigned, other shape named](evidence/x11-94/en-320-M83-first-keeper.png)
+
+**Evidence.** [Actions run 52122083328](https://github.com/rua-den/over-dogs/actions/runs/52122083328); [all 108 native PNGs and logs](https://github.com/rua-den/over-dogs/actions/runs/52122083328/artifacts/17980902339). [Checksums for every original PNG](evidence/x11-94/SHA256SUMS), [native log](evidence/x11-94/native.log), [product file fingerprints](evidence/x11-94/product-files.sha256). Selected images here are unchanged output files, verified by PNG SHA-256 and Git blob identity. The source and test-harness commits are recorded separately. Neither mock imagery nor a browser recreation was used.
+
+**What ran.** A disposable local profile uses normal first-77 reward fixtures and lawful upgrade spending (not a human save). The engine actually won 78–82 before opening C14 in the real main scene. For each of 320×568 and 412×915 in VI/EN: navigate map/stage, attempt invalid start, move both owned keepers by real Godot pointer input, start and progress the original simulation; show correct reason, elapsed charge and a usable next action. No C14 upgrades or new recruit. M83/84/85 clear with one formation; M86 loses its diamond keeper with the same formation, then a real direct formation change succeeds, shows the garden epilogue only once, and preserves Đốm. A deliberately incomplete party also verified Team → same setup → Back to map. Four positive-to-zero transitions occurred in these real fights. 2,465 assertions; zero failures; 108 native frames.
+
+**Limitations.** Native X11/llvmpipe is not physical Android, finger ergonomics, or a browser WASM run; those are not certified here. The temporary terrain label in these particular captures is expected before the flag-only promotion. Native C14 scope does not claim a production merge or deployment.
