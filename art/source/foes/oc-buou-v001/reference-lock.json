@@ -1,0 +1,24 @@
+{
+  "ref": "164f9ddde4447612e3ca3f209924838fe4968af1",
+  "role": "style and camera only, not identity",
+  "ordered": [
+    {
+      "path": "game/assets/sprites/rat_idle.png",
+      "git_blob": "d584b9bb705cebf54edb9ef3d1349d2d35f840c2",
+      "sha256": "5964f631924e61790231c0bef601b14bb00342e9ee8d54977eaba9c34c289e68",
+      "bytes": 46307
+    },
+    {
+      "path": "game/assets/sprites/beetle_idle.png",
+      "git_blob": "a3c8e62a323ff45ac079988e2d03fc769628b83d",
+      "sha256": "59946f317f16df6ab3dfcbac4cb1a22b19ffba663d53dd33c8da50e9c05d03e6",
+      "bytes": 51501
+    },
+    {
+      "path": "game/assets/sprites/wisp_idle.png",
+      "git_blob": "973454c93bf228bfb17c51c49212b6f6979d1825",
+      "sha256": "2cbfff1cf840c5acc97eb73915fa0d6f3f13eef0b7f3d6e1e273c8a50826b683",
+      "bytes": 56825
+    }
+  ]
+}
