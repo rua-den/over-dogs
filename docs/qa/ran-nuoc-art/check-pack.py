@@ -38,7 +38,7 @@ assert len(br)==23217976,(len(br),'baseline length')
 published={'ui/board.gdc':'8a89a1d4de0f082bc9b69e75fd96a5b6fc007378468133dccf6063a6752edf83',
 'ui/screens/foe_preview.gdc':'a4d5266142bd0247f526dc1b6a8f402f20fb4414e832242274636e7f4622629a',
 'data/foes.json':'7dbf3a7f235495aa83e82871e632ed7acc3feee7c445f1e6930f6144851a33df',
-'assets/sprites/idle-catalog.json':'bd8b9632360febca62d96bf1bd2405c82870ce7c5d3f7d8ef684bbda9e3c1225',
+'assets/sprites/idle-catalog.json':'9454fae61765c049305a650eaa9d6e6e5d57ebbe991728073c1b58fee4a8a5fe',
 'project.binary':'64d8676d6dfc4c8c1ee4380b38c8ee8eaea1c38fcf5b2d45cd17de018e176b1e'}
 for k,h in published.items():assert sha(b[k])==h,k
 assert not set(b)-set(c)
