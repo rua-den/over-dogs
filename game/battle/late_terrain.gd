@@ -93,6 +93,7 @@ static func check_relay(stage: Dictionary) -> String:
 ## Two distinct owned runners are assigned to exact, reachable plates in fixed order.
 ## Reuse the relay's static connectivity check; no relay state is installed in the sim.
 static func check_pair(stage: Dictionary) -> String:
+	if not stage.get("goal") is String: return "invalid paired goal type"
 	var fields := ["paired_starts", "paired_plates", "paired_need_ticks"]
 	if stage.get("goal") != "paired_repair":
 		for key in fields:
