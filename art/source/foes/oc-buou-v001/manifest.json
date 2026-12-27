@@ -1,5 +1,5 @@
 {
-  "status": "GENERATED_RAW_AWAITING_INDEPENDENT_ART_DERIVATION_GO",
+  "status": "DERIVED_PREVIEW_AWAITING_EXACT_NATIVE_AND_PACK",
   "asset": "oc-buou",
   "native_imagegen": {
     "calls": 1,
@@ -43,5 +43,39 @@
       420
     ]
   },
-  "max_pck_delta_bytes": 180000
+  "max_pck_delta_bytes": 180000,
+  "derived": {
+    "file": "oc-buou_idle.png",
+    "git_blob": "a02cfdf498b7b7af291ee60247c4879dd612a87e",
+    "sha256": "fa38d876932dfd83e5c6685da0c4496dc60faacdf6db43033447b9d4ac6bf229",
+    "bytes": 80545,
+    "dimensions": [
+      256,
+      512
+    ],
+    "distinct_source_poses": 8,
+    "distinct_native_poses": 8,
+    "native_changed_pixels_gt24": [
+      330,
+      526,
+      651,
+      348
+    ],
+    "nearest48_changed_pixels_gt24": [
+      40,
+      74,
+      90,
+      53
+    ],
+    "native_border_max_alpha": 1,
+    "thumbnail_alpha32_bbox": [
+      34,
+      59,
+      63,
+      65
+    ],
+    "prep_design_review": "Raw GO for measured derivative only; independent exact derivative visual review pending",
+    "actual_import_ctex": null,
+    "actual_PCK_delta": null
+  }
 }
