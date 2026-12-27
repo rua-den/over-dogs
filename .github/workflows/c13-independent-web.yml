@@ -200,6 +200,11 @@ jobs:
           seed=/tmp/overdogs-c13-qa-frontier77; mkdir -p "$seed"; cp "$qa/frontier-77/save.json" "$seed/save.json"
           run() { name="$1"; shift; "$GODOT" --headless --path "$src" -s "$@" >"$out/$name.log" 2>&1; tail -n 3 "$out/$name.log"; ! grep -qE 'SCRIPT ERROR|Parse Error' "$out/$name.log"; }
           native=/tmp/overdogs-c13-qa-native-final
+          pair=/tmp/overdogs-c13-qa-native-oldpaired; mkdir -p "$pair"; cp "$qa"/frontier-78-pair/*.json "$pair/"
+          echo "6bf8604e1b557d1bc98431093d9c2c0d87987db8f942bd5bd9e0ac012dc8751b  $pair/after-78.json" | sha256sum --check
+          echo "679819680803e549ad57518a60578d678e080fb3ef4b3b887aa41efd3fca4f89  $pair/after-78-ack.json" | sha256sum --check
+          run old-ending "$qa/migrate-old-ending.gd" -- "$pair" /tmp/overdogs-c13-qa-migrate-final
+          test "$(grep -c 'EXACT_OLD_V5.*actual_home_CTA_to_M79_setup=true' "$out/old-ending.log")" = 2
           run first-clear "$qa/native-first-clear.gd" -- "$native" "$seed/save.json"
           grep -F 'has_dom=true' "$out/first-clear.log"
           run ko "$qa/native-loss.gd" -- /tmp/overdogs-c13-qa-loss-final "$native/after-79.json"
