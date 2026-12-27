@@ -1,0 +1,39 @@
+name: "C14 independent Web-route rehearsal, archived official patch019"
+on:
+  push:
+    branches: ['qa/c14-independent']
+    paths: ['docs/qa/c14-independent/web-baseline-target.json']
+permissions: {contents: read, actions: read}
+jobs:
+  actual-chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            docs/qa/c13-independent
+            docs/qa/c14-independent
+          persist-credentials: false
+      - name: Retrieve exact unmodified ten-file release already shipped by #66, no re-export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/rua-den/over-dogs/actions/artifacts/17963635000/zip > "$RUNNER_TEMP/019.zip"
+          echo "eab774f0ae6fb3b09f188f520f02e4b4d69e6ff766887798a0804454c6b6e4c5  $RUNNER_TEMP/019.zip" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/old-game"; unzip -qq "$RUNNER_TEMP/019.zip" -d "$RUNNER_TEMP/old-game"
+          echo "58771325ae3656090b6eeb78e5291407f472cbbcb43b687e23a1540d1c500443  $RUNNER_TEMP/old-game/index.pck" | sha256sum -c -
+          npm install --prefix "$RUNNER_TEMP/c14-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/c14-npm/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Actual 320px touch M82 with earned Đốm, cold reload then replay
+        run: |
+          set -euo pipefail; qa=docs/qa/c14-independent
+          NODE_PATH="$RUNNER_TEMP/c14-npm/node_modules" node "$qa/frontier-web.cjs" /tmp/overdogs-c14-qa-web/baseline "$RUNNER_TEMP/old-game" "$qa/baseline/acknowledged-m82.json" 58771325ae3656090b6eeb78e5291407f472cbbcb43b687e23a1540d1c500443 base
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c14-baseline-browser-${{ github.sha }}
+          path: /tmp/overdogs-c14-qa-web/baseline
+          retention-days: 14
+          if-no-files-found: warn
