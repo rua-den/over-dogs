@@ -33,6 +33,15 @@ func test_route()->bool:
 	app=MAIN.instantiate();app.save_directory=seed_dir;app.playtest_enabled=false;app.today=func()->String:return "2026-12-27"
 	root.add_child(app);await waitframes()
 	if not ck(app.screen_name=="home" and app.player.state.claimed==82 and app.player.owns_dom() and app.player.state.team==["vang","muc","milo","bap","lap"],"frontier reload"):return false
+	if not app.player.state.seen.has("story:dom"):
+		var team: Array=app.player.state.team.duplicate()
+		var dogs: Dictionary=app.player.state.dogs.duplicate(true)
+		if not await push(app.screen.reward_button,"old saved pending reward visible"):return false
+		if not ck(app.screen_name=="reward" and app.screen.arrivals.has("dom"),"old story asset still reachable"):return false
+		if not await push(app.screen.skip_button,"finish original pending arrival"):return false
+		if not await push(app.screen.home_button,"original pending reward acknowledged"):return false
+		if not ck(app.player.state.seen.has("story:dom") and app.player.state.team==team and app.player.state.dogs==dogs,"kept receipt, gear and prior party"):return false
+		print("M82_PENDING_RESCUE_REINSTATED original_story_seen=true no_new_dog=true")
 	for n in range(83,87):
 		if not ck(app.screen_name=="home","home before "+str(n)):return false
 		if not await push(app.screen.map_button,"visible yard map"):return false

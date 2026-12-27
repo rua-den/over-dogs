@@ -65,6 +65,8 @@ jobs:
           run c14-native "$q14/pilot-native.gd" -- "$q14/baseline/acknowledged-m82.json"
           grep -F 'PILOT_LAST_RECEIPT' "$out/c14-native.log"
           grep -F 'M84_ONE_TICK_FIXTURE' "$out/c14-native.log" | tee /tmp/c14-fixtures.txt; test "$(wc -l </tmp/c14-fixtures.txt)" -eq 3
+          run pending-old "$q14/actual-main.gd" -- /tmp/overdogs-c14-qa-native-pending "$q14/baseline/pre-acknowledgement-m82.json"
+          grep -F 'M82_PENDING_RESCUE_REINSTATED' "$out/pending-old.log"
           route=/tmp/overdogs-c14-qa-native-fresh
           run new-route "$q14/actual-main.gd" -- "$route" "$q14/baseline/acknowledged-m82.json"
           grep -F 'ACTUAL_CAMPAIGN_ROUTE COMPLETE 83..86' "$out/new-route.log"
