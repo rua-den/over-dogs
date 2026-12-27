@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ACTUAL_CAMPAIGN stage=78 cells=[22, 16, 18, 25, 29] old_team=["vang", "muc", "milo", "bap", "lap"] outcome=won reason=elimination ticks=151 relay={  } claimed=78
+ACTUAL_CAMPAIGN stage=79 cells=[22, 16, 18, 25, 29] old_team=["vang", "muc", "milo", "bap", "lap"] outcome=won reason=elimination ticks=58 relay={  } claimed=79
+SINGLE_RECEIPT stage=79 duplicateCallbackNoop=true saveUnchanged=true noProofDenied=true
+ACTUAL_CAMPAIGN stage=80 cells=[22, 16, 18, 25, 29] old_team=["vang", "muc", "milo", "bap", "lap"] outcome=won reason=relay_delivered ticks=44 relay={ "carrier": 0, "visited": 2, "total": 2 } claimed=80
+SINGLE_RECEIPT stage=80 duplicateCallbackNoop=true saveUnchanged=true noProofDenied=true
+ACTUAL_CAMPAIGN stage=81 cells=[22, 16, 18, 25, 29] old_team=["vang", "muc", "milo", "bap", "lap"] outcome=won reason=relay_delivered ticks=79 relay={ "carrier": 0, "visited": 2, "total": 2 } claimed=81
+SINGLE_RECEIPT stage=81 duplicateCallbackNoop=true saveUnchanged=true noProofDenied=true
+ACTUAL_CAMPAIGN stage=82 cells=[22, 16, 18, 25, 29] old_team=["vang", "muc", "milo", "bap", "lap"] outcome=won reason=relay_delivered ticks=96 relay={ "carrier": 0, "visited": 3, "total": 3 } claimed=82
+SINGLE_RECEIPT stage=82 duplicateCallbackNoop=true saveUnchanged=true noProofDenied=true
+COLD_SAVE owned=11 unchanged_active=["vang", "muc", "milo", "bap", "lap"] dom={ "level": 26, "star": 1, "gear": {  } } rescue=true story_seen=true
+ACTUAL_CAMPAIGN_ROUTE COMPLETE 78..82; reached owned count 11 has_dom=true

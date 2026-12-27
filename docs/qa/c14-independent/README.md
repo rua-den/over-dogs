@@ -1,0 +1,13 @@
+# C14 independent QA · not a release
+
+Controller only. Never merge this branch into the game. The [actual hosted baseline](https://github.com/rua-den/over-dogs/actions/runs/52120673243), exact patch019 source `5e94bcd4be024b4fcdc3182ed3b4c6aac54f2041` and pinned official Godot 4.8, freshly replayed 234 M1–78 battles / 28,793 ticks (182W/52L), plus 12 M79–82/937 ticks. The former digest is the existing 4ea10157… golden; the latter 603ceaec… includes all 019 DogUnit public fields at each tick, both objective states and the complete event log/result in three legal formations. Input hashes are Godot typed serialization, not textual approximation. Synthetic formation testing is not proof of 246 natural clear victories.
+
+The separate original MainScene/UI controller drove the authentic old QA M77 save end-to-end with the actual five participating dogs Vàng, Mực, Milo, Bắp, Lạp. It won M78–82 normally in 151/58/44/79/96 ticks. The two saved M82 transactions are copied verbatim from that run: before accepting Đốm's story (755e6ef0…) and afterwards (fc491655…). This player's owned count is 11, not necessarily the total permanent roster size (13). See [logs and both intact envelopes](baseline/) and the [full artifact incl. source-art inventory](https://github.com/rua-den/over-dogs/actions/runs/52120673243/artifacts/17980601434). No player's own save used.
+
+Required C14 gates:
+1. Frozen candidate must match M1–82 oracle, authentic M82 save compatibility (old reward pending/ack both work), playable with the old five; no mandatory new dog/gear, keep cap 13. Physical same-origin UI M83–86 on real Chromium; inspect contacts, targets and results, not text-only headless evidence.
+2. Distinct living owned holders on designated plates, true 20 consecutive uncontested post-ticks, reset on break, no free progress after wipe, proper KO/timeout and no extra move. Placement/roster tradeoffs, simultaneous resolution ordering. Valid ordinary losses are not bugs.
+3. Genuine receipt then cold reload and M86 replay; no duplicated first-time dog/ending/payoff, no mutation from duplicate signals, no success merely from an edited save. Read-only older-version refusal and return of same bytes once later saves exist.
+4. Official Godot release and debug exports, full original native test inventory (not a subset), direct full PCK body 200 and expected same hash, zero browser/runtime/request errors, genuinely rendered frames. Strict soft budget 24,000,000 B, production single-file limit 26,214,400 B. No alternate host. Actual Android device, Windows/controller, physical frame rate NOT_RUN.
+
+C14 candidate, gameplay and budget are **NOT_RUN** as of this baseline. Old baseline ≠ candidate pass.
