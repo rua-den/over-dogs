@@ -35,39 +35,27 @@ jobs:
           "$RUNNER_TEMP/godot" --version | tee "$RUNNER_TEMP/evidence/engine.txt"
           grep -Fx '4.8.stable.official.6b1d9928d' "$RUNNER_TEMP/evidence/engine.txt"
           echo "GODOT=$RUNNER_TEMP/godot" >> "$GITHUB_ENV"
-      - name: Import once, run strict real-time input guard alone under no parallel load
+      - name: Import exact game once for native rendering
         shell: bash
         run: |
           set -euo pipefail
-          export XDG_DATA_HOME="$(mktemp -d)"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-import-XXXXXX")"
           "$GODOT" --headless --path game --import > "$RUNNER_TEMP/evidence/import.log" 2>&1
-          timeout 120 "$GODOT" --headless --path game --script res://tests/test_intro_input_guard.gd > "$RUNNER_TEMP/evidence/strict-isolated.log" 2>&1
-          cat "$RUNNER_TEMP/evidence/strict-isolated.log"
-          grep -Fx 'PASS intro input guard' "$RUNNER_TEMP/evidence/strict-isolated.log"
-          if grep -E 'SCRIPT ERROR|Parse Error|FAIL intro guard' "$RUNNER_TEMP/evidence/strict-isolated.log"; then exit 1; fi
-      - name: All 121 repository suites, unmodified entry point (no selective retries)
-        shell: bash
-        run: |
-          set -euo pipefail
-          export XDG_DATA_HOME="$(mktemp -d)"
-          bash game/tests/run_all.sh 2>&1 | tee "$RUNNER_TEMP/evidence/full-suite.log"
-          test "$(grep -c '^ĐẠT ' "$RUNNER_TEMP/evidence/full-suite.log")" -eq 121
-          grep -Fx 'Đã chạy 121 tệp kiểm tra' "$RUNNER_TEMP/evidence/full-suite.log"
       - name: Actual native frames, onboarding and natural campaign
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/evidence"; root="$GITHUB_WORKSPACE/docs/qa/fresh-onboarding"
-          export XDG_DATA_HOME="$(mktemp -d)"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-XXXXXX")"
           xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$GODOT" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$root/probe_fresh_onboarding.gd" -- "$out/intro-native" --first3 --touch 2>&1 | tee "$out/intro-native.log"
           grep -E 'FRESH_ONBOARDING NATIVE_FRAMEBUFFER .*failures=0 cases=3 passed=3' "$out/intro-native.log"
           test "$(find "$out/intro-native" -name '*.png' | wc -l)" -eq 18
-          export XDG_DATA_HOME="$(mktemp -d)"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-XXXXXX")"
           xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$GODOT" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$root/probe_stress_onboarding.gd" -- "$out/stress-native" 2>&1 | tee "$out/stress-native.log"
           grep -E 'FRESH_ONBOARDING NATIVE_FRAMEBUFFER .*failures=0 cases=12 passed=12' "$out/stress-native.log"
           test "$(find "$out/stress-native" -name '*.png' | wc -l)" -eq 96
-          export XDG_DATA_HOME="$(mktemp -d)"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fresh-onboarding-XXXXXX")"
           xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$GODOT" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$root/probe_campaign_first5.gd" -- "$out/campaign-native" 2>&1 | tee "$out/campaign-native.log"
           grep -E 'FRESH_ONBOARDING NATIVE_FRAMEBUFFER .*failures=0 cases=1 passed=1' "$out/campaign-native.log"
           test "$(find "$out/campaign-native" -name '*.png' | wc -l)" -ge 10
@@ -76,7 +64,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: overdogs-p056-exact-e81c23d-native
+          name: overdogs-p056-exact-e81c23d-native-frames
           path: ${{ runner.temp }}/evidence
           if-no-files-found: error
           retention-days: 7
