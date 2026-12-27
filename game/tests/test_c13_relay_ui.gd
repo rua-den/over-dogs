@@ -57,7 +57,7 @@ func cell(n: int) -> void:
 func case(lang: String, dims: Vector2i) -> void:
 	root.size=dims
 	screen_id="%s-%d" % [lang,dims.x]
-	var scratch := "user://c13-ui-%s-%d" % [screen_id, OS.get_process_id()]
+	var scratch := "user://c13-ui-%s-%d-%d" % [screen_id, OS.get_process_id(),int(Time.get_unix_time_from_system()*1000000)]
 	OdLocale.preference_path=scratch+".cfg"
 	OdLocale.change(lang)
 	app=Main.instantiate()
@@ -76,6 +76,7 @@ func case(lang: String, dims: Vector2i) -> void:
 		app.player.state.dogs[dog].level=50
 		app.player.state.dogs[dog].star=2
 	app.player.see("epilogue:trai-dat-an-toan")
+	for id:String in app.player.unseen_stories(): app.player.see("story:"+id)
 	var formation79: Array[int]=[22,15,19,20,24]
 	var played:=DogBattle.create(Progression.stage_for_battle(79),formation79,app.player.squad_for_stage(79),Progression.foe_pm(79))
 	ck(played.run().outcome=="won" and app.player.claim_stage(79,played).ok,"genuine M79 proof opens first delivery")
@@ -141,6 +142,22 @@ func case(lang: String, dims: Vector2i) -> void:
 		ck(b.result_panel.stats_scroll.visible,"actual statistics button")
 		await click(b.result_panel.home_button)
 	ck(app.player.state.claimed==80,"campaign awarded M80 exactly once")
+	var form81:Array[int]=[22,15,19,20,24]
+	var m81:=DogBattle.create(Progression.stage_for_battle(81),form81,app.player.squad_for_stage(81),Progression.foe_pm(81))
+	ck(m81.run().outcome=="won" and app.player.claim_stage(81,m81).ok,"canonical M81 unlocks M82 for scrolling proof")
+	app.go("map",{"stage":80})
+	await settle(12)
+	var m:Control=app.screen
+	await scroll_to_stage(m,82)
+	await shot("map-M82")
+	await scroll_to_stage(m,80)
+	await shot("map-M80-return")
+	await scroll_to_stage(m,79)
+	await scroll_to_stage(m,82)
+	await late_arrival()
+	await retry_after_two_losses()
+	await failure_scene(false)
+	await failure_scene(true)
 	app.queue_free()
 	await settle()
 
@@ -152,8 +169,9 @@ func shot_once(id: String) -> void:
 	await shot(id)
 
 func run() -> void:
-	# Explicit physical pixels, not a 360px relayout captured at a fictitious width.
+	# Use the shipped content scale. Screenshots are measured in physical pixels.
 	
+	await bench_route()
 	await case("vi",Vector2i(320,568))
 	await case("en",Vector2i(412,915))
 	for why: String in ["relay_carrier_ko","timeout"]:
@@ -168,5 +186,188 @@ func run() -> void:
 	dog.art="milo"; dog.facing="up"
 	ck(dog._frame_at(clip)==0,"legacy clock unchanged")
 	dog.free()
+	await create_timer(.65).timeout # Let the shared battle-music fade/stop before process exit.
 	print("C13_RELAY_UI checks=%d failures=%d captures=%d renderer=%s" % [checks,failed,frames,DisplayServer.get_name()])
 	quit(1 if failed else 0)
+
+func scroll_to_stage(map: Control, n: int) -> void:
+	var hit: Button = map.stage_buttons[n]
+	var clip: Rect2 = map.trail_scroll.get_global_rect()
+	for i: int in 18:
+		var bounds := hit.get_global_rect()
+		if clip.grow(1).encloses(bounds): break
+		var where := clip.get_center()
+		var button := MOUSE_BUTTON_WHEEL_UP if bounds.get_center().y < where.y else MOUSE_BUTTON_WHEEL_DOWN
+		for down: bool in [true,false]:
+			var event:=InputEventMouseButton.new()
+			event.button_index=button; event.position=where; event.pressed=down
+			root.push_input(event,true)
+		await settle(3)
+	ck(clip.grow(1).encloses(hit.get_global_rect()),"actual pointer scroll exposes full stage "+str(n))
+	await click(hit)
+	await settle(24)
+	ck(map.selected==n, "actual route marker selects M"+str(n))
+
+
+func failure_scene(limited: bool) -> void:
+	# QA-only exhibition, deliberately no reward signals connected. KO uses true
+	# authored M82; the timeout exercise caps the same stage at 1 tick explicitly.
+	var st:=Progression.stage_for_battle(82)
+	if limited: st.max_ticks=1
+	var offered:=Player.new(app.player.state.duplicate(true))
+	offered.state.dogs.milo.level=1; offered.state.dogs.milo.star=1
+	var party:=offered.restoration_squad(82,["milo"])
+	var previous:int=app.player.state.claimed
+	app._show_battle(st,party,Progression.foe_pm(82))
+	var b:Control=app.battle
+	b.formation.assign([22])
+	b.enter_setup()
+	await settle()
+	await click(b.start_button)
+	b.set_process(false)
+	b.skip_intro()
+	while b.sim.outcome.is_empty():
+		b.step_sim()
+		b.flush()
+	ck(b.sim.reason==("timeout" if limited else "relay_carrier_ko"),"actual sim receipt: "+b.sim.reason)
+	b._end_fight()
+	b.skip_intro()
+	await settle(5)
+	ck(b.result_panel.reason_label.text==Relay.result(b.sim.result()),"render actual KO/timeout result")
+	ck(not b.result_panel.reason_label.text.contains("quái") and not b.result_panel.reason_label.text.contains("enemies"),"no false wipe text")
+	await shot("timeout-qa-one-tick" if limited else "carrier-ko-M82")
+	ck(app.player.state.claimed==previous,"no progression from QA exhibition")
+
+func finish_real(b: Control) -> void:
+	b.set_process(false)
+	b.skip_intro()
+	while b.sim.outcome.is_empty():
+		b.step_sim()
+		b.flush()
+	if b.mode==b.Mode.FIGHT: b._end_fight()
+	if b.mode==b.Mode.ENDING: b.skip_intro()
+	await settle(6)
+
+
+func expose(btn: Button) -> void:
+	var ancestor: Node=btn.get_parent()
+	while ancestor!=null:
+		if ancestor is ScrollContainer:
+			var scroll:=ancestor as ScrollContainer
+			for i in 25:
+				var r:=scroll.get_global_rect()
+				var br:=btn.get_global_rect()
+				if r.grow(1).encloses(br): break
+				var wheel:=MOUSE_BUTTON_WHEEL_DOWN
+				if br.position.y<r.position.y-1: wheel=MOUSE_BUTTON_WHEEL_UP
+				elif br.end.x>r.end.x+1: wheel=MOUSE_BUTTON_WHEEL_RIGHT
+				elif br.position.x<r.position.x-1: wheel=MOUSE_BUTTON_WHEEL_LEFT
+				for down:bool in [true,false]:
+					var event:=InputEventMouseButton.new()
+					event.button_index=wheel; event.position=r.get_center(); event.pressed=down
+					root.push_input(event,true)
+				await settle(2)
+		ancestor=ancestor.get_parent()
+
+
+func late_arrival() -> void:
+	var before:Array=app.player.state.team.duplicate()
+	var saved_cells:Array=app.state.formation.duplicate()
+	ck(not app.player.owns_dom(),"M82 first real player does not own Đốm")
+	await click(app.screen.fight_button)
+	var b:Control=app.battle
+	b.finish_loading()
+	await settle()
+	await cell(20); await cell(22)
+	await click(b.start_button)
+	await finish_real(b)
+	ck(b.sim.outcome=="won" and app.player.state.claimed==82,"M82 first actual campaign settlement")
+	if not app.player.owns_dom(): return
+	ck(app.player.state.dogs.dom.star==1 and app.player.state.dogs.dom.gear.is_empty() and app.player.state.team==before,"free, bare, one-star Đốm; full squad intact")
+	await shot("earned-M82")
+	await click(b.result_panel.stats_button)
+	ck(b.result_panel.stats_scroll.visible,"M82 actual Stats")
+	await shot("earned-stats")
+	await click(b.result_panel.list_button)
+	ck(app.screen_name=="reward" and "dom" in app.screen.arrivals,"M82 opens actual recruit story")
+	if app.screen_name!="reward": return
+	await create_timer(1.0).timeout
+	await shot("earned-story")
+	await click(app.screen.primary_button)
+	ck("story:dom" in app.player.state.seen,"story acknowledged")
+	app.screen.finish_reveal()
+	await shot("earned-reward")
+	await click(app.screen.home_button)
+	ck(app.screen_name=="home","receipt to yard")
+	await click(app.screen.dogs_button)
+	var tile:Button=app.screen.dog_buttons.dom
+	await expose(tile); await click(tile)
+	ck(app.screen_name=="dog" and app.screen.dog_id=="dom" and app.screen.view is TextureRect and app.screen.view.texture.resource_path=="res://assets/portraits/dalmatian.webp","owned profile uses genuine sprite")
+	await shot("earned-profile")
+	await click(app.screen.back_button); await click(app.screen.back_button)
+	ck(app.screen_name=="home","back to yard from owned profile")
+	await click(app.screen.bag_button)
+	var bag_tile: Button=app.screen.dog_buttons.dom
+	await expose(bag_tile); await click(bag_tile)
+	ck(app.screen_name=="bag" and app.screen.dog_id=="dom","real bag selects owned Đốm")
+	await shot("earned-bag")
+	ck(app.player.state.dogs.dom.gear.is_empty(),"inventory visit never equips")
+	app.go("map",{"stage":82})
+	await settle(8); await click(app.screen.fight_button)
+	b=app.battle
+	b.finish_loading(); await settle()
+	await cell(20); await cell(22)
+	await click(b.start_button); await finish_real(b)
+	ck(b.sim.outcome=="won" and app.player.state.claimed==82 and app.player.owns_dom(),"actual stage replay")
+	ck(not app._pending.is_empty() and not app._pending[-1].first and app._pending[-1].reward.get("dog","")=="","replay receipt cannot grant duplicate")
+	ck(app.state.formation==saved_cells and app.player.state.team==before,"all visits and replay preserve team and saved formation")
+	await shot("replay-M82")
+
+func retry_after_two_losses() -> void:
+	var saved:Array=app.state.formation.duplicate()
+	var party:Array=app.player.state.team.duplicate()
+	var before_level:int=app.player.state.dogs.milo.level
+	app.player.state.dogs.milo.level=1
+	app.player.state.rice=999999
+	app.open_stage(80)
+	var b:Control=app.battle
+	b.finish_loading(); await settle()
+	await cell(20); await cell(22)
+	for n:int in [16,18,25,29]:
+		await cell(n); await click(b._bench_action)
+	await click(b.start_button)
+	await finish_real(b)
+	ck(b.sim.reason=="relay_carrier_ko","canonical partial-party loss one")
+	# Player returns to original setup from stats/replay controls, not a synthetic hint.
+	await click(b.result_panel.stats_button)
+	await click(b.result_panel.formation_button)
+	await click(b.start_button); await finish_real(b)
+	ck(b.sim.reason=="relay_carrier_ko" and app._losses>=2,"canonical partial-party loss two")
+	for i in 200:
+		if app._hint_shown: break
+		app._run_hint()
+		await settle(1)
+	ck(app.hint!=null and app.hint.result.get("dog","")=="milo","actual solver selected level-up for solo carrier")
+	if not is_instance_valid(b.result_panel.hint_button) or not b.result_panel.hint_button.visible: return
+	await expose(b.result_panel.hint_button); await click(b.result_panel.hint_button)
+	ck(app.screen_name=="dog" and is_instance_valid(app.screen.hint_retry_button),"level hint shows original formation retry")
+	if app.screen_name!="dog" or not is_instance_valid(app.screen.hint_retry_button): return
+	var retry:Button=app.screen.hint_retry_button
+	await expose(retry); await click(retry)
+	b=app.battle
+	ck(b!=null and b.mode==b.Mode.SETUP and b.formation==[22] and b.squad.size()==1 and b.squad[0].id=="milo" and b._reserve.size()==4 and not b.start_button.disabled,"exact sole courier + legal start + original 4 reserves, no auto-start")
+	ck(app.state.formation==saved and app.player.state.team==party,"hint did not change save")
+	app.player.state.dogs.milo.level=before_level
+
+func bench_route() -> void:
+	var bench=preload("res://ui/bench_screen.gd").new()
+	root.add_child(bench)
+	bench.start(90)
+	for n in [79,80,81,82]:
+		bench._stage_index=n-1
+		bench._next_fight()
+		ck(bench.battle.stage.id==n and bench.battle.mode==bench.battle.Mode.FIGHT,"isolated native benchmark actually starts stage "+str(n))
+		if n>=80: ck(bench.battle.sim.relay_carrier>=0,"benchmark owned satchel carrier")
+	bench.finish()
+	bench.queue_free()
+	await settle()

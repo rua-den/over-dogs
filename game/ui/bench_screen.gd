@@ -147,7 +147,7 @@ func _next_fight() -> void:
 	_fight_start_usec = Time.get_ticks_usec()
 
 
-## Đội xoay vòng qua cả 12 cún, cấp 20, để mọi chiêu và hiệu ứng đều được đo.
+## Đội xoay vòng qua các cún, cấp 20, để mọi chiêu và hiệu ứng đều được đo.
 static func squad_for(index: int) -> Array[Dictionary]:
 	var team: Array = []
 	for i: int in 5:
@@ -155,7 +155,10 @@ static func squad_for(index: int) -> Array[Dictionary]:
 	var slots := {"collar": 5, "vest": 5, "band": 5, "paws": 5}
 	var squad: Array[Dictionary] = []
 	for id: String in team:
-		squad.append(Progression.build_unit(id, {"level": 20, "star": 2, "gear": {}}, slots, team))
+		var unit := Progression.build_unit(id, {"level": 20, "star": 2, "gear": {}}, slots, team)
+		# Explicit synthetic ownership for the debug exhibition, never a Player/save.
+		unit.loaned = false
+		squad.append(unit)
 	return squad
 
 
