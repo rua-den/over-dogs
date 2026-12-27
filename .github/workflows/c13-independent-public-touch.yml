@@ -1,0 +1,36 @@
+name: "Postdeploy public OverDogs ordinary Chromium touch: no rebuild or deploy"
+on:
+  push:
+    branches: ['qa/c13-relay-independent']
+    paths: ['docs/qa/c13-independent/public-confirmed-target.json']
+permissions:
+  contents: read
+jobs:
+  public-touch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: docs/qa/c13-independent
+          persist-credentials: false
+      - name: Ordinary pinned Chromium with unmodified trust and no browser cache
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/c13-public-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/c13-public-npm/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Play real published root URL from a private clean profile, one ordinary touch first clear
+        run: |
+          set -euo pipefail
+          dir=/tmp/overdogs-c13-qa-web/after-live-v36-public
+          cfg=docs/qa/c13-independent/public-confirmed-target.json
+          jq -e '.siteVersion==36 and .pckSHA=="58771325ae3656090b6eeb78e5291407f472cbbcb43b687e23a1540d1c500443" and .publicRelease=="27.12.2026-patch019"' "$cfg" >/dev/null
+          NODE_PATH="$RUNNER_TEMP/c13-public-npm/node_modules" node docs/qa/c13-independent/public-confirmed-fresh.cjs "$dir" oc-confirmed-deployed
+      - name: Retain observed public screenshots and CDP report, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-public-v36-fresh-touch-${{ github.sha }}
+          path: /tmp/overdogs-c13-qa-web/after-live-v36-public
+          if-no-files-found: warn
+          retention-days: 7
