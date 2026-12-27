@@ -206,3 +206,6 @@ Lossless alias preview `ae70e86f` independent source/visual/QA GO (36 genuine na
 
 
 - Ốc bươu regular v001: one genuine native transparent ImageGen master and measured four-facing × two-pose Idle derivative SHA256 fa38d876932dfd83e5c6685da0c4496dc60faacdf6db43033447b9d4ac6bf229; source + contact evidence `art/source/foes/oc-buou-v001`. Design derivative GO; actual native, pack and release not yet qualified. No authored Run/Bite or boss approval.
+
+
+- Rắn nước regular v001: one genuine transparent ImageGen master and calibrated four-facing ×2 Idle source in `art/source/foes/ran-nuoc-v001`, exact native source SHA256 e583949da88e06060f1c6193bcd175f725006f0e89526722ca291d837ec17baf. Design derivative GO, actual native/pack/release gates pending. Rắn Đầu Đàn and Thuồng Luồng remain old explicit placeholders, no Run/Bite, no combat animation claim.

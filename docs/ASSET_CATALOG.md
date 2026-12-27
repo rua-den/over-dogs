@@ -111,3 +111,8 @@ C12 patch007 đã hợp nhất và live; C4/C5/C6 là bản đề cử patch008.
 ## Ốc bươu regular v001 · native preview pending
 
 [Original source and calibrated derivative](../art/source/foes/oc-buou-v001/ART-BRIEF.md), Design approved for native preview only. Ten existing stage IDs M21–30; no new encounter, no boss alias, no attack animation claim. Actual native and Web gates pending.
+
+
+## Rắn nước regular v001 · native preview pending
+
+[Original source/derivative](../art/source/foes/ran-nuoc-v001/ART-BRIEF.md), source and exact native-size contact independently Design GO for actual Godot preview. 15 existing stage IDs M41–59,19 initial placements, no leader alias or combat/map changes. Actual native/pack release gates pending.
