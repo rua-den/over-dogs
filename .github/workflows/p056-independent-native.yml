@@ -1,0 +1,82 @@
+name: Independent patch016 native QA
+on:
+  push:
+    branches: [qa/p056-native-independent-e81c23d]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      TARGET: e81c23d33e319145a91cac8ac798ad8c3b23db45
+      EXPECTED_GAME_TREE: e511ce65277d627c8360587861d6b8885967e942
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e81c23d33e319145a91cac8ac798ad8c3b23db45
+          persist-credentials: false
+      - name: Freeze official engine and source, including original art outside game
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          cd "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(git rev-parse HEAD:game)" = "$EXPECTED_GAME_TREE"
+          printf '%s\n%s\n' "$TARGET" "$EXPECTED_GAME_TREE" | tee "$RUNNER_TEMP/evidence/source-and-game-tree.txt"
+          test "$(find game/tests -maxdepth 1 -name 'test_*.gd' | wc -l)" -eq 121
+          curl -fsSL --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/engine.zip"
+          unzip -p "$RUNNER_TEMP/engine.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$RUNNER_TEMP/evidence/engine.txt"
+          grep -Fx '4.8.stable.official.6b1d9928d' "$RUNNER_TEMP/evidence/engine.txt"
+          echo "GODOT=$RUNNER_TEMP/godot" >> "$GITHUB_ENV"
+      - name: Import once, run strict real-time input guard alone under no parallel load
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$(mktemp -d)"
+          "$GODOT" --headless --path game --import > "$RUNNER_TEMP/evidence/import.log" 2>&1
+          timeout 120 "$GODOT" --headless --path game --script res://tests/test_intro_input_guard.gd > "$RUNNER_TEMP/evidence/strict-isolated.log" 2>&1
+          cat "$RUNNER_TEMP/evidence/strict-isolated.log"
+          grep -Fx 'PASS intro input guard' "$RUNNER_TEMP/evidence/strict-isolated.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL intro guard' "$RUNNER_TEMP/evidence/strict-isolated.log"; then exit 1; fi
+      - name: All 121 repository suites, unmodified entry point (no selective retries)
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$(mktemp -d)"
+          bash game/tests/run_all.sh 2>&1 | tee "$RUNNER_TEMP/evidence/full-suite.log"
+          test "$(grep -c '^ĐẠT ' "$RUNNER_TEMP/evidence/full-suite.log")" -eq 121
+          grep -Fx 'Đã chạy 121 tệp kiểm tra' "$RUNNER_TEMP/evidence/full-suite.log"
+      - name: Actual native frames, onboarding and natural campaign
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/evidence"; root="$GITHUB_WORKSPACE/docs/qa/fresh-onboarding"
+          export XDG_DATA_HOME="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$GODOT" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$root/probe_fresh_onboarding.gd" -- "$out/intro-native" --first3 --touch 2>&1 | tee "$out/intro-native.log"
+          grep -E 'FRESH_ONBOARDING NATIVE_FRAMEBUFFER .*failures=0 cases=3 passed=3' "$out/intro-native.log"
+          test "$(find "$out/intro-native" -name '*.png' | wc -l)" -eq 18
+          export XDG_DATA_HOME="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$GODOT" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$root/probe_stress_onboarding.gd" -- "$out/stress-native" 2>&1 | tee "$out/stress-native.log"
+          grep -E 'FRESH_ONBOARDING NATIVE_FRAMEBUFFER .*failures=0 cases=12 passed=12' "$out/stress-native.log"
+          test "$(find "$out/stress-native" -name '*.png' | wc -l)" -eq 96
+          export XDG_DATA_HOME="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$GODOT" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$root/probe_campaign_first5.gd" -- "$out/campaign-native" 2>&1 | tee "$out/campaign-native.log"
+          grep -E 'FRESH_ONBOARDING NATIVE_FRAMEBUFFER .*failures=0 cases=1 passed=1' "$out/campaign-native.log"
+          test "$(find "$out/campaign-native" -name '*.png' | wc -l)" -ge 10
+          if grep -E 'SCRIPT ERROR|Parse Error|FAIL FRESH' "$out"/{intro,stress,campaign}-native.log; then exit 1; fi
+          (cd "$out" && find intro-native stress-native campaign-native -name '*.png' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: overdogs-p056-exact-e81c23d-native
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
+          retention-days: 7
