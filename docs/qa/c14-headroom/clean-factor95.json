@@ -1,0 +1,12 @@
+{
+  "entries": 783,
+  "old_size": 23729652,
+  "new_size": 23404340,
+  "saved_bytes": 325312,
+  "old_sha256": "12d210deb217a8f46dc7aada0cce52e2bfe7ab1f19b0e4e490458efdbe40d54d",
+  "new_sha256": "ae1dc3303ece1968b1264b672ebe85d1bd7aab2e4f6f9ebd23add66cc70f93f1",
+  "byte_identical_entries": 506,
+  "identical_decoded_ctex": 275,
+  "identical_decoded_levels": 903,
+  "unmodified_lossy_ctex": 18
+}
