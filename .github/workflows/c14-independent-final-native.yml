@@ -7,7 +7,7 @@ permissions: {contents: read}
 jobs:
   genuine-old82:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -68,29 +68,13 @@ jobs:
           run pending-old "$q14/actual-main.gd" -- /tmp/overdogs-c14-qa-native-pending "$q14/baseline/pre-acknowledgement-m82.json"
           grep -F 'M82_PENDING_RESCUE_REINSTATED' "$out/pending-old.log"
           (cd product; test "$(git config --bool core.sparseCheckout || echo false)" = false; find game/tests -maxdepth 1 -name 'test_*.gd' -type f | sort) > "$out/all-files.txt"
-          git -C previous ls-tree -r --name-only HEAD -- game/tests | grep -E '^game/tests/test_[^/]+\.gd
-          run new-route "$q14/actual-main.gd" -- "$route" "$q14/baseline/acknowledged-m82.json"
-          grep -F 'ACTUAL_CAMPAIGN_ROUTE COMPLETE 83..86' "$out/new-route.log"
-          old="$root/previous/game"; rev=/tmp/overdogs-c14-qa-reverse-019
-          "$g" --headless --path "$old" --editor --import >"$out/reverse-import.log" 2>&1
-          "$g" --headless --path "$old" -s "$q14/old-guard.gd" -- "$route" "$rev" > "$out/refusal.log" 2>&1
-          cat "$out/refusal.log"; test "$(grep -c 'load_status=newer write_code=Unavailable same_bytes=true file_count=1' "$out/refusal.log")" -eq 2
-          run back-to-c14 "$q14/return.gd" -- "$rev" "$route"
-          test "$(grep -c '^C14_REOPEN' "$out/back-to-c14.log")" -eq 2
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: c14-final-native-${{ github.sha }}
-          path: ${{ runner.temp }}/c14-baseline
-          if-no-files-found: warn
-          retention-days: 14
- | sort > "$out/old-files.txt"
+          git -C previous ls-tree -r --name-only HEAD -- game/tests | grep -E '^game/tests/test_[^/]+\.gd$' | sort > "$out/old-files.txt"
           test "$(wc -l <"$out/old-files.txt")" -eq 129
           test -z "$(comm -23 "$out/old-files.txt" "$out/all-files.txt")"
           export GODOT="$g"
           (cd product; bash game/tests/run_all.sh) > "$out/run_all.log" 2>&1 || { tail -n 60 "$out/run_all.log"; exit 1; }
           good="$(grep -c '^ĐẠT ' "$out/run_all.log")"; count="$(wc -l < "$out/all-files.txt")"; test "$good" -eq "$count"
-          grep -F "Đã chạy $count tệp kiểm tra" "$out/run_all.log"; echo "C14_FULL_NATIVE $good/$count including 129/129 original filenames (cap updates independently reviewed)" | tee "$out/summary.txt"
+          grep -F "Đã chạy $count tệp kiểm tra" "$out/run_all.log"; echo "C14_FULL_NATIVE $good/$count including 129/129 original filenames" | tee "$out/summary.txt"
           route=/tmp/overdogs-c14-qa-native-fresh
           run new-route "$q14/actual-main.gd" -- "$route" "$q14/baseline/acknowledged-m82.json"
           grep -F 'ACTUAL_CAMPAIGN_ROUTE COMPLETE 83..86' "$out/new-route.log"
@@ -103,7 +87,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: c14-pilot-${{ github.sha }}
+          name: c14-final-native-${{ github.sha }}
           path: ${{ runner.temp }}/c14-baseline
           if-no-files-found: warn
           retention-days: 14
