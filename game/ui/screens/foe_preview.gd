@@ -8,6 +8,8 @@ const BOUNDS := {
 	"crow": Rect2(34,39,61,81),
 	# ImageGen v001 has minute low-alpha edge specks; use its actual A>=32 silhouette.
 	"doi-kho": Rect2(24,70,81,50),
+	# v001 authored snail, same explicit meaningful alpha threshold.
+	"oc-buou": Rect2(34,59,63,65),
 	"bog-toad": Rect2(18,52,93,68),
 	"wisp": Rect2(38,37,52,83),
 	"root-guardian": Rect2(7,44,115,76),

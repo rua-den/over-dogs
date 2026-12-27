@@ -1,0 +1,3 @@
+# Actual native Ốc bươu preview
+
+Source and exact 48px derivative admitted by Design for preview only. One regular snail art+name note, one catalog entry and FoePreview alpha32 bounds; no gameplay, map, save, item, boss or leader change. Original same-input engine trace compares 10 stage IDs, paired genuine native Map/setup/fight/strike screenshots M21/25/29/30 VI320/EN412. Synthetic legal prior claims; no organic campaign claim. Actual Godot import artifact records import and UID; source tracked only after verified. Full native suite and actual Web package still required before merge.

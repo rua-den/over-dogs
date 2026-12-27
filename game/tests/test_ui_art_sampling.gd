@@ -30,8 +30,8 @@ func run() -> void:
 		var crop := rect.texture as AtlasTexture
 		var source: Dictionary = SpriteDb.get_art(art).idle
 		var frame: Image = source.texture.get_image().get_region(Rect2i(0, 0, source.cell, source.cell))
-		if art == "doi-kho":
-			# Only this exact v001 asset uses a meaningful alpha threshold.
+		if art in ["doi-kho","oc-buou"]:
+			# Only the explicitly qualified v001 atlases use a meaningful alpha threshold.
 			# Preserve the source bytes; no pixel with A>=32 may be clipped.
 			# Compute the exact tight bbox independently of prechosen BOUNDS.
 			var lo := Vector2i(128,128)
@@ -41,7 +41,7 @@ func run() -> void:
 					if frame.get_pixel(x,y).a8 >= 32:
 						lo=Vector2i(mini(lo.x,x),mini(lo.y,y))
 						hi=Vector2i(maxi(hi.x,x+1),maxi(hi.y,y+1))
-			ck(crop.atlas == source.texture and crop.region == Rect2(Rect2i(lo,hi-lo)) and crop.region == Rect2(24,70,81,50), art + " exact A>=32 authored silhouette; faint specks only outside crop")
+			ck(crop.atlas == source.texture and crop.region == Rect2(Rect2i(lo,hi-lo)) and crop.region == (Rect2(24,70,81,50) if art=="doi-kho" else Rect2(34,59,63,65)), art + " exact A>=32 authored silhouette; faint specks only outside crop")
 		else:
 			ck(crop.atlas == source.texture and crop.region == Rect2(frame.get_used_rect()), art + " tight original alpha silhouette")
 		ck(plate.custom_minimum_size == Vector2(40,40) and crop.filter_clip, art + " bounded thumbnail")
