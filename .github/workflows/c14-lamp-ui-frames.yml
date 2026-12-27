@@ -12,9 +12,17 @@ jobs:
       GODOT_VERSION: 4.8-stable
       GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
       LIBGL_ALWAYS_SOFTWARE: '1'
+      PRODUCT_SHA: 94e6ccd4edfc7fc0dd9dcb91e04d0544110c1ca6
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Checkout the exact private integration target, separate from QA harness
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.PRODUCT_SHA }}
+          path: candidate
           persist-credentials: false
           sparse-checkout: game
       - name: Verify upstream engine and capture real pointer routes
@@ -24,7 +32,16 @@ jobs:
           export OVERDOGS_C14_EVIDENCE="$RUNNER_TEMP/c14-ui-frames"
           export XDG_DATA_HOME="$RUNNER_TEMP/c14-save"
           mkdir -p "$OVERDOGS_C14_EVIDENCE"
-          printf '%s\n' "$GITHUB_SHA" > "$OVERDOGS_C14_EVIDENCE/source-commit.txt"
+          test "$(git -C candidate rev-parse HEAD)" = "$PRODUCT_SHA"
+          git -C candidate diff --exit-code
+          git -C candidate diff --cached --exit-code
+          printf '%s\n' "$PRODUCT_SHA" > "$OVERDOGS_C14_EVIDENCE/source-commit.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$OVERDOGS_C14_EVIDENCE/harness-commit.txt"
+          (cd candidate && git ls-files game | grep -E 'game/(assets/bg/ground-vuon-den|data/campaign|battle/(dog_battle|late_terrain)|ui/(board|paired_lamps|battle_screen|result_panel|screens/(reward|map)))[.]?' | xargs -r sha256sum) > "$OVERDOGS_C14_EVIDENCE/product-files.sha256"
+          # Overlay a test only; no running gameplay/UI/asset file is replaced.
+          cp game/tests/test_c14_garden_ui.gd candidate/game/tests/test_c14_garden_ui.gd
+          test -f candidate/game/assets/bg/ground-vuon-den.webp
+          cd candidate
           curl -fLsS --retry 2 "https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
           unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
           printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
