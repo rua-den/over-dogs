@@ -1,7 +1,7 @@
 {
   "asset_id": "od-bg-buu-tram",
   "version": "v001",
-  "status": "DERIVED_PRIVATE_RUNTIME_NATIVE_CROPS_PENDING",
+  "status": "NATIVE_CROPS_APPROVED",
   "chapter": 13,
   "stages": [
     79,
@@ -86,6 +86,15 @@
         0.8649
       ]
     },
-    "verdict": "Private source/size GO; actual shared Map/Board crops, full PCK, web/live NOT_RUN for this derivative."
+    "verdict": "Native Design GO at the reviewed crop. Both 320×568 VI and 412×915 EN show the post cabinet and envelopes at both map extremes and on all four real battlefields. Physical Android and final publication are separate checks.",
+    "native_gate": {
+      "product_commit": "19cd2355f1a440c39869d7fb4c21059ba508256e",
+      "engine": "Godot 4.8 official X11",
+      "native_checks": 481,
+      "actual_frames": 30,
+      "c12_return": "previous backdrop, tint, stretch and geometry preserved at both sizes",
+      "evidence": "https://github.com/rua-den/over-dogs/actions/runs/52077019458/artifacts/17963255387",
+      "previous_crop_hold": "https://github.com/rua-den/over-dogs/blob/e9c91102bb7642b88126e8e42efc534f6ee0f5b7/docs/qa/c13-dom-source-preflight/terrain-before/README.md"
+    }
   }
 }
