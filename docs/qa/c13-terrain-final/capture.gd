@@ -74,7 +74,7 @@ func map_info(map: Control,selected: int) -> Dictionary:
 	var w: Rect2=map._map_window.get_global_rect()
 	var btn: Rect2=map.stage_buttons[selected].get_global_rect()
 	var t: Texture2D=map._field.texture
-	return {"stage":selected,"texture":t.resource_path,"texture_px":[t.get_width(),t.get_height()],"field_rect":[f.position.x,f.position.y,f.size.x,f.size.y],"map_window_rect":[w.position.x,w.position.y,w.size.x,w.size.y],"stage_rect":[btn.position.x,btn.position.y,btn.size.x,btn.size.y],"scroll":bar.value,"scroll_max":maxf(0.,bar.max_value-bar.page),"status":map.route_status.text,"map_tint":map._field.modulate.to_html()}
+	return {"field_offsets":[map._field.offset_left,map._field.offset_top,map._field.offset_right,map._field.offset_bottom],"stretch_mode":map._field.stretch_mode,"stage":selected,"texture":t.resource_path,"texture_px":[t.get_width(),t.get_height()],"field_rect":[f.position.x,f.position.y,f.size.x,f.size.y],"map_window_rect":[w.position.x,w.position.y,w.size.x,w.size.y],"stage_rect":[btn.position.x,btn.position.y,btn.size.x,btn.size.y],"scroll":bar.value,"scroll_max":maxf(0.,bar.max_value-bar.page),"status":map.route_status.text,"map_tint":map._field.modulate.to_html()}
 
 func board_info(b: Control,n: int) -> Dictionary:
 	var board: Control=b.board
@@ -116,8 +116,15 @@ func case(lang: String, dims: Vector2i) -> void:
 	for n in [79,80,81,82]:
 		ck(BoardScript.background_for(n)==tex and BoardScript.background_for(n).get_rid()==tex.get_rid(),"all stages same loaded native texture RID M"+str(n))
 	app.state.formation=[20,16,18,25,29]
-	app.go("map",{"stage":79}); await settle(16)
+	app.go("map",{"stage":78}); await settle(16)
 	var map: Control=app.screen
+	await scroll_select(map,78)
+	var prior_tex: Texture2D=map._field.texture
+	var prior:=map_info(map,78)
+	ck(prior_tex.resource_path=="res://assets/bg/map-khong-gian-sau.webp","old C12 direct Map physical texture")
+	await shot("C12-direct-control",prior)
+	app.go("map",{"stage":79}); await settle(16)
+	map=app.screen
 	ck(map._field.texture==tex and map._field.texture.get_rid()==tex.get_rid(),"actual Map shares texture instance")
 	ck(map.route_status.text.contains("Nền tạm") or map.route_status.text.contains("Temporary art"),"honest provisional art label until crop gate closes")
 	await scroll_select(map,79)
@@ -135,6 +142,20 @@ func case(lang: String, dims: Vector2i) -> void:
 		await wheel(map,MOUSE_BUTTON_WHEEL_UP)
 	ck(v.value<=1.,"actual Map top scroll extreme")
 	await shot("map-top-M82",map_info(map,82))
+	var old_tab: Button=null
+	for t: Button in map.chapter_buttons:
+		if int(t.get_meta("chapter_id"))==12: old_tab=t
+	ck(old_tab!=null,"previous C12 tab exists on actual Map")
+	if old_tab!=null:
+		await click(old_tab); await settle(24)
+		await scroll_select(map,78)
+		var after:=map_info(map,78)
+		ck(map._field.texture==prior_tex and int(map.chapter)==12,"in-place C13 to C12 restores original texture")
+		ck(prior.map_tint==after.map_tint and prior.stretch_mode==after.stretch_mode,"older chapter native tint and stretch restored")
+		for i in 4:
+			ck(absf(float(prior.field_offsets[i])-float(after.field_offsets[i]))<1.5,"older chapter restored field offset "+str(i))
+			ck(absf(float(prior.field_rect[i])-float(after.field_rect[i]))<1.5,"older chapter restored field geometry "+str(i))
+		await shot("C12-restored-after13",after)
 	for n in [79,80,81,82]:
 		app.go("map",{"stage":n}); await settle(12)
 		map=app.screen
@@ -161,6 +182,9 @@ func case(lang: String, dims: Vector2i) -> void:
 				if b.sim.relay_next>=1 or not b.sim.outcome.is_empty(): break
 				b.step_sim(); b.flush(); b._update_status()
 			ck(b.sim.relay_next>=1,"real first checkpoint visited "+str(n))
+			for f in 4:
+				b.board.advance(100.,1)
+				await settle(1)
 			await shot("M%d-stamp"%n,board_info(b,n))
 		# Intentionally leave ongoing encounter; no claim/receipt issued by this art test.
 		app.go("map",{"stage":n}); await settle()

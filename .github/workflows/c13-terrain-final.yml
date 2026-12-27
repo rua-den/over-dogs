@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
-      PRODUCT_COMMIT: 8a4b8447dc3740173f892061f180ab4c34ff837e
-      PRODUCT_GAME_TREE: f92718a7e5d2176af1744369288f342f8c93d7e5
+      PRODUCT_COMMIT: 19cd2355f1a440c39869d7fb4c21059ba508256e
+      PRODUCT_GAME_TREE: 55f1977866d2c599707919b5a461cfd23bb5e7e1
       GODOT_VERSION: 4.8-stable
       GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
       LIBGL_ALWAYS_SOFTWARE: '1'
@@ -52,9 +52,9 @@ jobs:
           test "$(wc -l < "$OVERDOGS_C13_TERRAIN_EVIDENCE/terrain-import.bytes")" -eq 1
           xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path product/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy -s res://tests/c13_terrain_independent.gd 2>&1 | tee "$OVERDOGS_C13_TERRAIN_EVIDENCE/native.log"
           ! grep -E 'SCRIPT ERROR|Parse Error|FAIL C13_TERRAIN' "$OVERDOGS_C13_TERRAIN_EVIDENCE/native.log"
-          grep -E 'C13_TERRAIN checks=[0-9]+ failures=0 captures=26 renderer=X11' "$OVERDOGS_C13_TERRAIN_EVIDENCE/native.log"
+          grep -E 'C13_TERRAIN checks=[0-9]+ failures=0 captures=30 renderer=X11' "$OVERDOGS_C13_TERRAIN_EVIDENCE/native.log"
           cd "$OVERDOGS_C13_TERRAIN_EVIDENCE"
-          test "$(find . -name '*.png' | wc -l)" -eq 26
+          test "$(find . -name '*.png' | wc -l)" -eq 30
           sha256sum *.png geometry.json > SHA256SUMS
       - name: Preserve native framebuffer and measured geometry, including failures
         if: always()
