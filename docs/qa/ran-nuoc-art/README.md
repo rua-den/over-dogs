@@ -1,0 +1,1 @@
+Native preview regular Rắn nước only. Exact asset/source, actual UID from real engine, canonical mipmaps true before visual. Compare 15 canonical stage traces; paired authentic Map/setup/fight/attack frames M41/45/48/49/59, VI320/EN412; synthetic legal prior progression fixture, not organic/device proof. No Rắn Đầu Đàn alias.

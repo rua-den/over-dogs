@@ -1,0 +1,125 @@
+{
+  "status": "EXACT_FINAL_FREEZE_PENDING_NATIVE_AND_WEB_GATES",
+  "asset": "ran-nuoc",
+  "raw": {
+    "git_blob": "9ae06ba2fc5ead95752d3cbcde404ceabdcb848f",
+    "sha256": "990d0eb2946b34918d641d6dc9cf23ce8fab8f27b67f49e3ae159aab5ccd24c7",
+    "bytes": 613847,
+    "dimensions": [
+      887,
+      1774
+    ],
+    "mode": "RGBA8",
+    "file": "imagegen-master.png"
+  },
+  "baseline": "881c4013fc629263a93a6ebe67067420e4075a66",
+  "target": {
+    "cell": 128,
+    "grid": [
+      2,
+      4
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "pivot": [
+      64,
+      119
+    ],
+    "ms": [
+      480,
+      420
+    ]
+  },
+  "max_pck_delta_bytes": 180000,
+  "native_imagegen": {
+    "calls": 1,
+    "plan_commit": "d8d0286409b6feeb4893d6982c5bc3a6890b8dba",
+    "prompt_blob": "9fce69da2622f32f03dd3b94ecf1969f6f94255d",
+    "prompt_transform": "trimEnd only",
+    "reference_lock_file": "reference-lock.json",
+    "transparent_background": true,
+    "elapsed_seconds": 30.8,
+    "fallback": false
+  },
+  "derived": {
+    "file": "ran-nuoc_idle.png",
+    "git_blob": "055bc6872f5fdd5e9ee940b4f14c34ea29a584a8",
+    "sha256": "e583949da88e06060f1c6193bcd175f725006f0e89526722ca291d837ec17baf",
+    "bytes": 65670,
+    "dimensions": [
+      256,
+      512
+    ],
+    "distinct_source_poses": 8,
+    "distinct_native_poses": 8,
+    "native_changed_pixels_gt24": [
+      891,
+      926,
+      1135,
+      1040
+    ],
+    "nearest48_changed_pixels_gt24": [
+      121,
+      134,
+      153,
+      157
+    ],
+    "native_border_alpha11_pixels": 0,
+    "thumbnail_alpha32_bbox": [
+      38,
+      44,
+      53,
+      76
+    ],
+    "source_visual": "Independent Design raw and exact derivative GO, native preview only. Visually distinct from frog at48.",
+    "actual_import_ctex": null,
+    "actual_PCK_delta": null
+  },
+  "preview": {
+    "head": "00bc51f9f05b15fe5c942278fc8e829636f85151",
+    "run": 52059552189,
+    "artifact": 17955318163,
+    "artifact_zip_sha256": "471c9872c606d047dbe86d0be6bfb78944714b78ed2f066446ebab56ad700bf7",
+    "design": "GO",
+    "qa": "static scope GO; paired evidence independent check pending",
+    "selected_idle": "162/162",
+    "previous_snail_idle": "161/161",
+    "previous_bat_idle": "161/161",
+    "same_input": {
+      "stages": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        54,
+        56,
+        57,
+        59
+      ],
+      "sha256": "52b20926894c8769fd09c0fc245323160604adb8295a1e889c04b374d60b769d"
+    },
+    "native_frames_total": 80,
+    "native_checks_total": 1852,
+    "import_ctex_bytes": 85726,
+    "import_ctex_sha256": "c19e33517d68dacea420193b468403f979b3b8d3c580c752b8a918285c9feb5c"
+  },
+  "final_import": {
+    "uid": "uid://bdj2tvtb1u6sg",
+    "generated_from_actual_preview": true,
+    "mipmaps": true,
+    "compression_mode": 0,
+    "source_exact": true
+  },
+  "version": "27.12.2026-patch018"
+}

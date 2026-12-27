@@ -1,0 +1,118 @@
+name: Rắn nước genuine native preview
+on:
+  workflow_dispatch:
+  push:
+    branches: ['work/ran-nuoc-idle-imagegen-v001']
+    paths: ['game/data/foes.json','game/assets/sprites/ran-nuoc_idle.png','game/assets/sprites/ran-nuoc_idle.png.import','game/project.godot','.github/workflows/ran-nuoc-native-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      BASE_COMMIT: 881c4013fc629263a93a6ebe67067420e4075a66
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            game
+            docs/qa/ran-nuoc-art
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.BASE_COMMIT }}
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Verify exact source and real Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/snake-native"; mkdir -p "$out"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C baseline rev-parse HEAD)" = "$BASE_COMMIT"
+          printf '%s\n' "$GITHUB_SHA" > "$out/candidate-commit.txt"
+          git rev-parse HEAD:game > "$out/candidate-tree.txt"
+          test "$(sha256sum game/assets/sprites/ran-nuoc_idle.png | cut -d ' ' -f1)" = e583949da88e06060f1c6193bcd175f725006f0e89526722ca291d837ec17baf
+          python3 - <<'PY'
+          import pathlib,json
+          b=json.loads(pathlib.Path('baseline/game/data/foes.json').read_text())
+          c=json.loads(pathlib.Path('game/data/foes.json').read_text())
+          row=next(x for x in b['foes'] if x['id']=='ran-nuoc')
+          row['art']='ran-nuoc'
+          row['art_note']='Rắn nước v001 · atlas Idle riêng, 4 hướng × 2 pose; chưa có Run/Bite riêng.'
+          assert b==c
+          b=json.loads(pathlib.Path('baseline/game/assets/sprites/idle-catalog.json').read_text())
+          c=json.loads(pathlib.Path('game/assets/sprites/idle-catalog.json').read_text())
+          b['foes']['ran-nuoc']={"file":"res://assets/sprites/ran-nuoc_idle.png","cell":128,"pivot":[64,119],"ms":[480,420]}
+          assert b==c
+          PY
+          curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | grep -F '4.8.stable.official.6b1d9928d'
+      - name: Actual Godot import, all four facings, affected regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/snake-native"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/snake-native-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path game --editor --import > "$out/import.log" 2>&1
+          # Use the actual engine-generated UID/path and canonical lossless mipmaps
+          # before any native screenshots. No hand-authored UID, no pixel change.
+          import="game/assets/sprites/ran-nuoc_idle.png.import"
+          if grep -Fx 'mipmaps/generate=false' "$import"; then
+            cp "$import" "$out/engine-default-import.txt"
+            sed -i 's/^mipmaps\/generate=false$/mipmaps\/generate=true/' "$import"
+            new_ctex="$(sed -n 's/^path="res:\/\/\(.*\)"$/\1/p' "$import")"
+            case "$new_ctex" in .godot/imported/ran-nuoc_idle.png-*.ctex) ;; *) exit 1;; esac
+            rm -f "game/$new_ctex"
+            "$RUNNER_TEMP/godot" --headless --path game --editor --import > "$out/mipmap-import.log" 2>&1
+          fi
+          grep -Fx 'mipmaps/generate=true' "$import"
+          grep -Fx 'compress/mode=0' "$import"
+          "$RUNNER_TEMP/godot" --headless --path baseline/game --editor --import > "$out/base-import.log" 2>&1
+          cp game/assets/sprites/ran-nuoc_idle.png.import "$out/ran-nuoc_idle.png.import"
+          cp game/tests/test_ran_nuoc_idle_art.gd.uid "$out/test_ran_nuoc_idle_art.gd.uid"
+          ctex="$(sed -n 's/^path="res:\/\/\(.*\)"$/\1/p' game/assets/sprites/ran-nuoc_idle.png.import)"
+          wc -c "game/$ctex" | tee "$out/import-ctex-bytes.txt"
+          sha256sum "game/$ctex" | tee "$out/import-ctex-hash.txt"
+          for t in test_ran_nuoc_idle_art test_oc_buou_idle_art test_doi_kho_idle_art test_ui_art_sampling; do
+            "$RUNNER_TEMP/godot" --headless --path game --script "res://tests/$t.gd" 2>&1 | tee "$out/$t.log"
+            grep -q '^PASS' "$out/$t.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|^FAIL' "$out/$t.log"; then exit 1; fi
+          done
+      - name: Actual same-input traces on all fifteen stage IDs and native visual routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/snake-native"
+          for label in baseline candidate; do
+            src=game; expected=ran-nuoc
+            if test "$label" = baseline; then src=baseline/game; expected=bog-toad; fi
+            mkdir -p "$out/$label"
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/snake-trace-$label-XXXXXX")"
+            "$RUNNER_TEMP/godot" --headless --path "$src" --script "$GITHUB_WORKSPACE/docs/qa/ran-nuoc-art/trace.gd" -- "$out/$label/trace.json" "$expected" 2>&1 | tee "$out/$label/trace.log"
+            grep -F 'PASS Snake campaign trace: 15 actual bouts; 0 failures' "$out/$label/trace.log"
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/snake-ground-capture-$label-XXXXXX")"
+            xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path "$src" --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/ran-nuoc-art/capture.gd" -- "$out/$label" "$expected" 2>&1 | tee "$out/$label/capture.log"
+            grep -E 'SNAKE_CAPTURE NATIVE_FRAMEBUFFER .*failures=0 routes=10 captures=40' "$out/$label/capture.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|FAIL CAPTURE:' "$out/$label/capture.log"; then exit 1; fi
+            (cd "$out/$label"; sha256sum *.png snake-report.json trace.json > SHA256SUMS)
+          done
+          cmp "$out/baseline/trace.json" "$out/candidate/trace.json"
+          sha256sum "$out/"{baseline,candidate}/trace.json
+      - name: Preserve all genuine evidence and Godot-generated metadata
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-snake-preview-${{ github.sha }}
+          path: ${{ runner.temp }}/snake-native
+          retention-days: 7
+          if-no-files-found: error

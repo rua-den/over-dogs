@@ -1,0 +1,381 @@
+{
+  "source": {
+    "filename": "imagegen-master.png",
+    "sha256": "990d0eb2946b34918d641d6dc9cf23ce8fab8f27b67f49e3ae159aab5ccd24c7",
+    "dimensions": [
+      887,
+      1774
+    ],
+    "mode": "RGBA"
+  },
+  "native": {
+    "filename": "ran-nuoc_idle.png",
+    "sha256": "e583949da88e06060f1c6193bcd175f725006f0e89526722ca291d837ec17baf",
+    "dimensions": [
+      256,
+      512
+    ],
+    "cell": 128,
+    "pivot": [
+      64,
+      119
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "ms": [
+      480,
+      420
+    ],
+    "filter": "nearest",
+    "bytes": 65670
+  },
+  "operation": "Each real original measured cell padded transparent to444 square; one common 133/444\u2248.30 uniform premultiplied LANCZOS resample, same per-facing anatomical projected belly support anchor\u219264,119 integer offset both poses; zero RGB where alpha=0; no alpha clamp, no repaint, no synthetic pose/copy/mirror/rotation. Original source unchanged; actual native preview still pending.",
+  "frames": [
+    {
+      "direction": "down",
+      "index": 0,
+      "raw_crop": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "source_support_xy": [
+        218.0,
+        419.0
+      ],
+      "shared_scale": 0.29954954954954954,
+      "paste_offset": [
+        -1,
+        -7
+      ],
+      "native_alpha32_bbox": [
+        38,
+        44,
+        91,
+        120
+      ],
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 480,
+      "pose": "alert",
+      "event": null,
+      "sha256_native_rgba": "78ab9b76f6b4452b3200b680d4a044ea65ec2da3319b0a1633e189552ddfe0af"
+    },
+    {
+      "direction": "down",
+      "index": 1,
+      "raw_crop": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "source_support_xy": [
+        218.0,
+        419.0
+      ],
+      "shared_scale": 0.29954954954954954,
+      "paste_offset": [
+        -1,
+        -7
+      ],
+      "native_alpha32_bbox": [
+        38,
+        44,
+        91,
+        116
+      ],
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 420,
+      "pose": "subtle head-neck adjustment",
+      "event": null,
+      "sha256_native_rgba": "1b122634576ade1d7d99c880fb4f62a8d0290ff09e17534d9273d01a172f5284"
+    },
+    {
+      "direction": "left",
+      "index": 0,
+      "raw_crop": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "source_support_xy": [
+        236.0,
+        374.0
+      ],
+      "shared_scale": 0.29954954954954954,
+      "paste_offset": [
+        -7,
+        7
+      ],
+      "native_alpha32_bbox": [
+        15,
+        67,
+        99,
+        121
+      ],
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 480,
+      "pose": "alert",
+      "event": null,
+      "sha256_native_rgba": "ad1a0a90ea157d99d801163cc6924e0a3d81be14cdd860e176f8ca541f5e505d"
+    },
+    {
+      "direction": "left",
+      "index": 1,
+      "raw_crop": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "source_support_xy": [
+        236.0,
+        374.0
+      ],
+      "shared_scale": 0.29954954954954954,
+      "paste_offset": [
+        -7,
+        7
+      ],
+      "native_alpha32_bbox": [
+        15,
+        67,
+        99,
+        121
+      ],
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 420,
+      "pose": "subtle head-neck adjustment",
+      "event": null,
+      "sha256_native_rgba": "bc2aa83e8b2d7c98a4e78b7638d44c02513989a7e24fea8bffb5220d35877e86"
+    },
+    {
+      "direction": "right",
+      "index": 0,
+      "raw_crop": [
+        0,
+        887,
+        444,
+        1330
+      ],
+      "source_support_xy": [
+        200.0,
+        333.0
+      ],
+      "shared_scale": 0.29954954954954954,
+      "paste_offset": [
+        4,
+        19
+      ],
+      "native_alpha32_bbox": [
+        30,
+        68,
+        114,
+        121
+      ],
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 480,
+      "pose": "alert",
+      "event": null,
+      "sha256_native_rgba": "91301b494cd76654c10f0f39651e473226c537e5534a22770d92da461b86577d"
+    },
+    {
+      "direction": "right",
+      "index": 1,
+      "raw_crop": [
+        444,
+        887,
+        887,
+        1330
+      ],
+      "source_support_xy": [
+        200.0,
+        333.0
+      ],
+      "shared_scale": 0.29954954954954954,
+      "paste_offset": [
+        4,
+        19
+      ],
+      "native_alpha32_bbox": [
+        30,
+        68,
+        114,
+        120
+      ],
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 420,
+      "pose": "subtle head-neck adjustment",
+      "event": null,
+      "sha256_native_rgba": "d4c919252fc6ec1f76e81643d49aae22795bf0b3eeceddcd575f3b14f8408f67"
+    },
+    {
+      "direction": "up",
+      "index": 0,
+      "raw_crop": [
+        0,
+        1330,
+        444,
+        1774
+      ],
+      "source_support_xy": [
+        205.0,
+        385.0
+      ],
+      "shared_scale": 0.29954954954954954,
+      "paste_offset": [
+        3,
+        4
+      ],
+      "native_alpha32_bbox": [
+        44,
+        40,
+        99,
+        121
+      ],
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 480,
+      "pose": "alert",
+      "event": null,
+      "sha256_native_rgba": "3753be82197505d63914bd126011ed1901944a17b575221de479a3c71355ba89"
+    },
+    {
+      "direction": "up",
+      "index": 1,
+      "raw_crop": [
+        444,
+        1330,
+        887,
+        1774
+      ],
+      "source_support_xy": [
+        205.0,
+        385.0
+      ],
+      "shared_scale": 0.29954954954954954,
+      "paste_offset": [
+        3,
+        4
+      ],
+      "native_alpha32_bbox": [
+        44,
+        32,
+        98,
+        121
+      ],
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 420,
+      "pose": "subtle head-neck adjustment",
+      "event": null,
+      "sha256_native_rgba": "de0d8946bfc51aa8cf055ba6e922001ece2e9904aa221325b27767c592bf98bc"
+    }
+  ],
+  "pair_diagnostics": [
+    {
+      "direction": "down",
+      "changed_pixels_native_rgba_over24": 891,
+      "changed_pixels_nearest48_over24": 121,
+      "same_support_and_scale": true
+    },
+    {
+      "direction": "left",
+      "changed_pixels_native_rgba_over24": 926,
+      "changed_pixels_nearest48_over24": 134,
+      "same_support_and_scale": true
+    },
+    {
+      "direction": "right",
+      "changed_pixels_native_rgba_over24": 1135,
+      "changed_pixels_nearest48_over24": 153,
+      "same_support_and_scale": true
+    },
+    {
+      "direction": "up",
+      "changed_pixels_native_rgba_over24": 1040,
+      "changed_pixels_nearest48_over24": 157,
+      "same_support_and_scale": true
+    }
+  ],
+  "source_unique_poses": 8,
+  "native_unique_poses": 8,
+  "left_right_pairs_exact_mirror": false,
+  "visual_approval": "PENDING_ACTUAL_NATIVE_BOARD_MAP_PREVIEW"
+}
