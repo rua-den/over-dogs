@@ -212,6 +212,10 @@ jobs:
           grep -F 'PASS=299 FAIL=0' "$out/edges.log"
           run matrix864 "$qa/stall-sweep.gd"
           grep -F 'early_stranded=0 wiped_stranded=0' "$out/matrix864.log"
+          run owned-brace "$qa/owned-dom-natural.gd" -- "$native"
+          grep -F 'failures=0' "$out/owned-brace.log"
+          run actual-magnet "$qa/owned-dom-magnet.gd" -- "$native"
+          grep -F 'actual_blocks=3' "$out/actual-magnet.log"
           run wider "$qa/wider-real-owned.gd" -- "$seed"
           grep -F 'early_stalled=0 other_postwipe_timeouts=0' "$out/wider.log"
       - name: 'Retain full logs including failures, no deployment'

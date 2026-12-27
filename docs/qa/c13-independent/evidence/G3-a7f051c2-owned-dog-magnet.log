@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+AUTHENTIC_MAGNET_WEATHER target=2 release@79 team=["dom", "xoay", "bao", "xu", "dau"] formation=[21, 24, 25, 16, 18] food=chao kit=0 outcome=lost
+AUTHENTIC_MAGNET_WEATHER target=1 release@115 team=["muc", "bap", "dom", "milo", "lap"] formation=[22, 28, 29, 20, 25] food=chao kit=0 outcome=won
+AUTHENTIC_MAGNET_WEATHER target=1 release@115 team=["muc", "bap", "dom", "milo", "lap"] formation=[20, 29, 24, 15, 21] food=chao kit=0 outcome=won
+EARNED_M74 search_until_three_or_ceiling attempts=1130 cleared=26 warnings=2847 releases=2604 casts=4 actual_blocks=3
