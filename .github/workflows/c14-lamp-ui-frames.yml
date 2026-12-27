@@ -12,7 +12,8 @@ jobs:
       GODOT_VERSION: 4.8-stable
       GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
       LIBGL_ALWAYS_SOFTWARE: '1'
-      PRODUCT_SHA: 94e6ccd4edfc7fc0dd9dcb91e04d0544110c1ca6
+      OVERDOGS_C14_APPROVED_TERRAIN: '1'
+      PRODUCT_SHA: 96e42376b2962c72dc02e5a67c32337710fd8787
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

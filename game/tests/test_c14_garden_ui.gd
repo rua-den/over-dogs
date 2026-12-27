@@ -158,6 +158,8 @@ func play(lang: String,dims: Vector2i) -> void:
 		var m:Control=app.screen
 		ck(m.selected==n and m.chapter==14,"authored map M"+str(n))
 		ck(m.chapter_buttons[-1].text==("Lantern Garden" if lang=="en" else "Vườn đèn"),"chapter tab localized")
+		if OS.get_environment("OVERDOGS_C14_APPROVED_TERRAIN")=="1":
+			ck(not m._chapters[14].art_temporary and not "Nền tạm" in m.route_status.text and not "Temporary art" in m.route_status.text,"release-approved terrain, no temporary label")
 		await photo("M%d-map"%n)
 		var garden_path:="res://assets/bg/ground-vuon-den.webp"
 		if ResourceLoader.exists(garden_path,"Texture2D"):
