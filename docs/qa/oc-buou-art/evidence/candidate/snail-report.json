@@ -1,0 +1,2626 @@
+{
+	"checks": 564,
+	"failures": 0,
+	"fixture": "Synthetic valid prior claims and deterministic legal formation; actual named Map/Board and unmodified event-driven battle presentation. No organic progress, phone performance, or forced actor facing claimed.",
+	"native_framebuffer": true,
+	"routes": [
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "vi",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 13
+			},
+			"px": [
+				320,
+				568
+			],
+			"setup_verified": true,
+			"stage": 21
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "vi",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 13
+			},
+			"px": [
+				320,
+				568
+			],
+			"setup_verified": true,
+			"stage": 25
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "vi",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 13
+			},
+			"px": [
+				320,
+				568
+			],
+			"setup_verified": true,
+			"stage": 29
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "vi",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 13
+			},
+			"px": [
+				320,
+				568
+			],
+			"setup_verified": true,
+			"stage": 30
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "en",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 13
+			},
+			"px": [
+				412,
+				915
+			],
+			"setup_verified": true,
+			"stage": 21
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "en",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 13
+			},
+			"px": [
+				412,
+				915
+			],
+			"setup_verified": true,
+			"stage": 25
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "en",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 13
+			},
+			"px": [
+				412,
+				915
+			],
+			"setup_verified": true,
+			"stage": 29
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "en",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 13
+			},
+			"px": [
+				412,
+				915
+			],
+			"setup_verified": true,
+			"stage": 30
+		}
+	],
+	"screens": [
+		{
+			"crop": [
+				34.0,
+				59.0,
+				63.0,
+				65.0
+			],
+			"cta": [
+				68.0,
+				576.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "vi-320x568-m21-map.png",
+			"foe_accessibility": "Ốc bươu ×1",
+			"lang": "vi",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				320,
+				568
+			],
+			"preview": [
+				21.0,
+				495.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 520,
+			"sha256": "daa613cfe26d8efa5192dd7209c8e180f1f1a3de6a8288f793ac1911cfde419e",
+			"snail_preview": "res://assets/sprites/oc-buou_idle.png",
+			"stage": 21
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				463.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m21-setup.png",
+			"foes": [
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 287,
+					"id": "oc-buou"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 263,
+					"id": "bo"
+				},
+				{
+					"art": "rat",
+					"cell": 6,
+					"hp": 192,
+					"id": "chuot"
+				},
+				{
+					"art": "crow",
+					"cell": 2,
+					"hp": 168,
+					"id": "qua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 836,
+			"sha256": "9c07e2ecc84a65869de2416e752f11ab2a0250d051a76fecc8a4b4e5af055e40",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 851.036111111111,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 5,
+					"max_hp": 287,
+					"position": [
+						78.0,
+						227.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 287
+				}
+			],
+			"stage": 21,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m21-fight.png",
+			"foes": [
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 287,
+					"id": "oc-buou"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 263,
+					"id": "bo"
+				},
+				{
+					"art": "rat",
+					"cell": 6,
+					"hp": 192,
+					"id": "chuot"
+				},
+				{
+					"art": "crow",
+					"cell": 2,
+					"hp": 168,
+					"id": "qua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 883,
+			"sha256": "40d01637a1c5658641f8b26c3062003e10c160c708e8ab8ce4d0db676267e7e4",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 1585.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 237,
+					"id": 5,
+					"max_hp": 287,
+					"position": [
+						78.0,
+						242.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 287
+				}
+			],
+			"stage": 21,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 5,
+				"effects": [
+					{
+						"amount": 41,
+						"from": 298,
+						"kind": "damage",
+						"to": 257,
+						"unit": 1
+					},
+					{
+						"amount": 14,
+						"from": 248,
+						"kind": "damage",
+						"source": "kiln",
+						"to": 234,
+						"unit": 5
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 1,
+				"tick": 13
+			},
+			"file": "vi-320x568-m21-snail-attack.png",
+			"foes": [
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 234,
+					"id": "oc-buou"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 185,
+					"id": "bo"
+				},
+				{
+					"art": "rat",
+					"cell": 7,
+					"hp": 192,
+					"id": "chuot"
+				},
+				{
+					"art": "crow",
+					"cell": 2,
+					"hp": 168,
+					"id": "qua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "snail-attack",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 883,
+			"sha256": "895479c92814c2b07a6b4ab5fd72d43784ea6fae6929b086df4c24c4e8e3762f",
+			"snail_tokens": [
+				{
+					"activity": "slam",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 4585.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 27,
+					"id": 5,
+					"max_hp": 287,
+					"position": [
+						78.0,
+						242.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 234
+				}
+			],
+			"stage": 21,
+			"tick": 13
+		},
+		{
+			"crop": [
+				34.0,
+				59.0,
+				63.0,
+				65.0
+			],
+			"cta": [
+				68.0,
+				576.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "vi-320x568-m25-map.png",
+			"foe_accessibility": "Ốc bươu ×1",
+			"lang": "vi",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				320,
+				568
+			],
+			"preview": [
+				78.0,
+				495.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 537,
+			"sha256": "a2e042f5e7e55ea5a793678a2cdba3d12df7028a4d3e4e050d7ffe38294e782a",
+			"snail_preview": "res://assets/sprites/oc-buou_idle.png",
+			"stage": 25
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				463.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m25-setup.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 12,
+					"hp": 746,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 358,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 13,
+					"hp": 239,
+					"id": "chuot"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 224,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 833,
+			"sha256": "ddb0700bdffc48e28289168486a7e9b7d14461a964af3e83e306f0186b503713",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 858.111111111111,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 358,
+					"position": [
+						78.0,
+						227.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 358
+				}
+			],
+			"stage": 25,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m25-fight.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 12,
+					"hp": 746,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 358,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 13,
+					"hp": 239,
+					"id": "chuot"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 224,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 854,
+			"sha256": "39ff7ce80efca41420022f5275819973404a87c14f8ae98852c43002ed7e4f9a",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 237,
+					"id": 6,
+					"max_hp": 358,
+					"position": [
+						78.0,
+						242.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 358
+				}
+			],
+			"stage": 25,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 51,
+						"from": 354,
+						"kind": "damage",
+						"to": 303,
+						"unit": 1
+					},
+					{
+						"amount": 18,
+						"from": 310,
+						"kind": "damage",
+						"source": "kiln",
+						"to": 292,
+						"unit": 6
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 1,
+				"tick": 13
+			},
+			"file": "vi-320x568-m25-snail-attack.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 12,
+					"hp": 746,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 292,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 13,
+					"hp": 119,
+					"id": "chuot"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 224,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "snail-attack",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 895,
+			"sha256": "053214d629b6cb7d64df85bd8ce44c9b8a627e7b1daeb2c79756d14bd412d8f2",
+			"snail_tokens": [
+				{
+					"activity": "slam",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 4722.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 27,
+					"id": 6,
+					"max_hp": 358,
+					"position": [
+						78.0,
+						242.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 292
+				}
+			],
+			"stage": 25,
+			"tick": 13
+		},
+		{
+			"crop": [
+				34.0,
+				59.0,
+				63.0,
+				65.0
+			],
+			"cta": [
+				68.0,
+				576.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "vi-320x568-m29-map.png",
+			"foe_accessibility": "Ốc bươu ×1",
+			"lang": "vi",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				320,
+				568
+			],
+			"preview": [
+				78.0,
+				495.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 708,
+			"sha256": "9c5b520564f591d5bd3b1d97566452cbcbe0211dc05cc1c6ec32be2c9411abea",
+			"snail_preview": "res://assets/sprites/oc-buou_idle.png",
+			"stage": 29
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				463.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m29-setup.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 7,
+					"hp": 718,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 344,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 14,
+					"hp": 201,
+					"id": "chuot-lau"
+				},
+				{
+					"art": "crow",
+					"cell": 3,
+					"hp": 201,
+					"id": "qua"
+				},
+				{
+					"art": "wisp",
+					"cell": 1,
+					"hp": 215,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 860,
+			"sha256": "caf639d1967995ba53697b739aeee8903af045f0518c609e0b5ac706f8497d0c",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 855.027666666667,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 344,
+					"position": [
+						78.0,
+						227.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 344
+				}
+			],
+			"stage": 29,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m29-fight.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 7,
+					"hp": 718,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 344,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 14,
+					"hp": 201,
+					"id": "chuot-lau"
+				},
+				{
+					"art": "crow",
+					"cell": 3,
+					"hp": 201,
+					"id": "qua"
+				},
+				{
+					"art": "wisp",
+					"cell": 1,
+					"hp": 215,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 883,
+			"sha256": "99571b4a344e7eac7b9c0a1fcadecfb2b1b21c8d0ca1257b0f759b3439ac6a96",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 237,
+					"id": 6,
+					"max_hp": 344,
+					"position": [
+						78.0,
+						242.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 344
+				}
+			],
+			"stage": 29,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 49,
+						"from": 324,
+						"kind": "damage",
+						"to": 275,
+						"unit": 1
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 1,
+				"tick": 13
+			},
+			"file": "vi-320x568-m29-snail-attack.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 7,
+					"hp": 718,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 293,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 14,
+					"hp": 136,
+					"id": "chuot-lau"
+				},
+				{
+					"art": "crow",
+					"cell": 3,
+					"hp": 201,
+					"id": "qua"
+				},
+				{
+					"art": "wisp",
+					"cell": 1,
+					"hp": 215,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "snail-attack",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 927,
+			"sha256": "475c0ae2e84d7a376a7d97e484b79cbc228b64d49ebfb5af8bba6ef6cbadb3b5",
+			"snail_tokens": [
+				{
+					"activity": "slam",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 4722.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 27,
+					"id": 6,
+					"max_hp": 344,
+					"position": [
+						78.0,
+						242.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 293
+				}
+			],
+			"stage": 29,
+			"tick": 13
+		},
+		{
+			"crop": [
+				34.0,
+				59.0,
+				63.0,
+				65.0
+			],
+			"cta": [
+				68.0,
+				576.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "vi-320x568-m30-map.png",
+			"foe_accessibility": "Ốc bươu ×2",
+			"lang": "vi",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				320,
+				568
+			],
+			"preview": [
+				78.0,
+				472.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 581,
+			"sha256": "ae85c422bd62f7d1dccb7d32c85a4547c151f46713f379c5873be1cf045c8acc",
+			"snail_preview": "res://assets/sprites/oc-buou_idle.png",
+			"stage": 30
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				463.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m30-setup.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 7,
+					"hp": 1047,
+					"id": "cua-gom"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 483,
+					"id": "oc-buou"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 13,
+					"hp": 483,
+					"id": "oc-buou"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 302,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 888,
+			"sha256": "362bf45afdec7d1a6f523e7f16826f4062ff514544281a0ea540c2c020e4a6fc",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 854.731666666667,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 483,
+					"position": [
+						78.0,
+						227.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 483
+				},
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 13,
+					"clock_msec": 991.731666666667,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 0,
+					"id": 7,
+					"max_hp": 483,
+					"position": [
+						214.0,
+						227.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 483
+				}
+			],
+			"stage": 30,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m30-fight.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 7,
+					"hp": 1047,
+					"id": "cua-gom"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 483,
+					"id": "oc-buou"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 13,
+					"hp": 483,
+					"id": "oc-buou"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 302,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 887,
+			"sha256": "582e48c6736e9fadd3a5f85fa1e631fb36a2be5abb8f427a93eb7bd23433a236",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 237,
+					"id": 6,
+					"max_hp": 483,
+					"position": [
+						78.0,
+						242.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 483
+				},
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 13,
+					"clock_msec": 1859.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 237,
+					"id": 7,
+					"max_hp": 483,
+					"position": [
+						214.0,
+						242.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 483
+				}
+			],
+			"stage": 30,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 69,
+						"from": 404,
+						"kind": "damage",
+						"to": 335,
+						"unit": 1
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 1,
+				"tick": 13
+			},
+			"file": "vi-320x568-m30-snail-attack.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 12,
+					"hp": 995,
+					"id": "cua-gom"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 431,
+					"id": "oc-buou"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 13,
+					"hp": 393,
+					"id": "oc-buou"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 302,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "snail-attack",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 920,
+			"sha256": "b6b372dea391f35a777be5291737be5a89705112e63055cd65cda254edbebad6",
+			"snail_tokens": [
+				{
+					"activity": "slam",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 4722.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 27,
+					"id": 6,
+					"max_hp": 483,
+					"position": [
+						78.0,
+						242.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 431
+				},
+				{
+					"activity": "slam",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 13,
+					"clock_msec": 4859.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 27,
+					"id": 7,
+					"max_hp": 483,
+					"position": [
+						214.0,
+						242.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 393
+				}
+			],
+			"stage": 30,
+			"tick": 13
+		},
+		{
+			"crop": [
+				34.0,
+				59.0,
+				63.0,
+				65.0
+			],
+			"cta": [
+				68.0,
+				735.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "en-412x915-m21-map.png",
+			"foe_accessibility": "Apple Snail ×1",
+			"lang": "en",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				412,
+				915
+			],
+			"preview": [
+				21.0,
+				654.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 719,
+			"sha256": "fd7f2e971759bd467ebf99177b9e7116caeeb3bf45d5598a4b24199bcc2af9ae",
+			"snail_preview": "res://assets/sprites/oc-buou_idle.png",
+			"stage": 21
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				622.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m21-setup.png",
+			"foes": [
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 287,
+					"id": "oc-buou"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 263,
+					"id": "bo"
+				},
+				{
+					"art": "rat",
+					"cell": 6,
+					"hp": 192,
+					"id": "chuot"
+				},
+				{
+					"art": "crow",
+					"cell": 2,
+					"hp": 168,
+					"id": "qua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1364,
+			"sha256": "e17a7eccea693ee7a33e705b2e1803a5285910a281536148a2c9184634164503",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 738.689787878788,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 5,
+					"max_hp": 287,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 287
+				}
+			],
+			"stage": 21,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m21-fight.png",
+			"foes": [
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 287,
+					"id": "oc-buou"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 263,
+					"id": "bo"
+				},
+				{
+					"art": "rat",
+					"cell": 6,
+					"hp": 192,
+					"id": "chuot"
+				},
+				{
+					"art": "crow",
+					"cell": 2,
+					"hp": 168,
+					"id": "qua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1366,
+			"sha256": "83fc20eb52d9b838fff85c66c1aac57f4fb88f65c95172bc8fd365a6b6564e74",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 1585.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 237,
+					"id": 5,
+					"max_hp": 287,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 287
+				}
+			],
+			"stage": 21,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 5,
+				"effects": [
+					{
+						"amount": 41,
+						"from": 298,
+						"kind": "damage",
+						"to": 257,
+						"unit": 1
+					},
+					{
+						"amount": 14,
+						"from": 248,
+						"kind": "damage",
+						"source": "kiln",
+						"to": 234,
+						"unit": 5
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 1,
+				"tick": 13
+			},
+			"file": "en-412x915-m21-snail-attack.png",
+			"foes": [
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 234,
+					"id": "oc-buou"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 185,
+					"id": "bo"
+				},
+				{
+					"art": "rat",
+					"cell": 7,
+					"hp": 192,
+					"id": "chuot"
+				},
+				{
+					"art": "crow",
+					"cell": 2,
+					"hp": 168,
+					"id": "qua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "snail-attack",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1367,
+			"sha256": "e4ae3d4402a82479aac7222300adb24c759534df3d3aaf3bc437b03ac0c0961e",
+			"snail_tokens": [
+				{
+					"activity": "slam",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 4585.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 27,
+					"id": 5,
+					"max_hp": 287,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 234
+				}
+			],
+			"stage": 21,
+			"tick": 13
+		},
+		{
+			"crop": [
+				34.0,
+				59.0,
+				63.0,
+				65.0
+			],
+			"cta": [
+				68.0,
+				735.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "en-412x915-m25-map.png",
+			"foe_accessibility": "Apple Snail ×1",
+			"lang": "en",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				412,
+				915
+			],
+			"preview": [
+				78.0,
+				654.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 708,
+			"sha256": "ea8a327ae8a9d95143016783c15ffcad9d02f3f199fe4be67eee2ce1420c8257",
+			"snail_preview": "res://assets/sprites/oc-buou_idle.png",
+			"stage": 25
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				622.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m25-setup.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 12,
+					"hp": 746,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 358,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 13,
+					"hp": 239,
+					"id": "chuot"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 224,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1364,
+			"sha256": "0bd45d95d90fc697b465701e60cf35551ccd40cb792c5b08376d792f30114c51",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 876.779444444444,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 358,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 358
+				}
+			],
+			"stage": 25,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m25-fight.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 12,
+					"hp": 746,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 358,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 13,
+					"hp": 239,
+					"id": "chuot"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 224,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1380,
+			"sha256": "1fb0237d9187291d301e93485e9594a592926b1279a3a5bd3ba4ec0f64f10589",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 237,
+					"id": 6,
+					"max_hp": 358,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 358
+				}
+			],
+			"stage": 25,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 51,
+						"from": 354,
+						"kind": "damage",
+						"to": 303,
+						"unit": 1
+					},
+					{
+						"amount": 18,
+						"from": 310,
+						"kind": "damage",
+						"source": "kiln",
+						"to": 292,
+						"unit": 6
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 1,
+				"tick": 13
+			},
+			"file": "en-412x915-m25-snail-attack.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 12,
+					"hp": 746,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 292,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 13,
+					"hp": 119,
+					"id": "chuot"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 224,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "snail-attack",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1397,
+			"sha256": "cf5761d3bd0fdf5c55b94bf42b46fa78b581f3d0bd56743bcc635f522728da10",
+			"snail_tokens": [
+				{
+					"activity": "slam",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 4722.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 27,
+					"id": 6,
+					"max_hp": 358,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 292
+				}
+			],
+			"stage": 25,
+			"tick": 13
+		},
+		{
+			"crop": [
+				34.0,
+				59.0,
+				63.0,
+				65.0
+			],
+			"cta": [
+				68.0,
+				735.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "en-412x915-m29-map.png",
+			"foe_accessibility": "Apple Snail ×1",
+			"lang": "en",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				412,
+				915
+			],
+			"preview": [
+				78.0,
+				654.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 779,
+			"sha256": "925050f7965958dbac999a75e09b35a747fb52f4460291cffc57aaeed03f1573",
+			"snail_preview": "res://assets/sprites/oc-buou_idle.png",
+			"stage": 29
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				622.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m29-setup.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 7,
+					"hp": 718,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 344,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 14,
+					"hp": 201,
+					"id": "chuot-lau"
+				},
+				{
+					"art": "crow",
+					"cell": 3,
+					"hp": 201,
+					"id": "qua"
+				},
+				{
+					"art": "wisp",
+					"cell": 1,
+					"hp": 215,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1392,
+			"sha256": "e13d5a969ba20e2f32a7f4d28cf0d2373f4bea3175b9dcb36a96d4ffb5112655",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 881.456333333333,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 344,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 344
+				}
+			],
+			"stage": 29,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m29-fight.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 7,
+					"hp": 718,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 344,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 14,
+					"hp": 201,
+					"id": "chuot-lau"
+				},
+				{
+					"art": "crow",
+					"cell": 3,
+					"hp": 201,
+					"id": "qua"
+				},
+				{
+					"art": "wisp",
+					"cell": 1,
+					"hp": 215,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1422,
+			"sha256": "f50df0384123b3e51b4e6ec01d1782fb2b8a175a3c92689000426d7522d61f60",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 237,
+					"id": 6,
+					"max_hp": 344,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 344
+				}
+			],
+			"stage": 29,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 49,
+						"from": 324,
+						"kind": "damage",
+						"to": 275,
+						"unit": 1
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 1,
+				"tick": 13
+			},
+			"file": "en-412x915-m29-snail-attack.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 7,
+					"hp": 718,
+					"id": "oc-me"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 293,
+					"id": "oc-buou"
+				},
+				{
+					"art": "rat",
+					"cell": 14,
+					"hp": 136,
+					"id": "chuot-lau"
+				},
+				{
+					"art": "crow",
+					"cell": 3,
+					"hp": 201,
+					"id": "qua"
+				},
+				{
+					"art": "wisp",
+					"cell": 1,
+					"hp": 215,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "snail-attack",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1425,
+			"sha256": "283bbb6792081e4150a72352b3d71a0bb2fdef579310c507748c6d529b77afa0",
+			"snail_tokens": [
+				{
+					"activity": "slam",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 4722.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 27,
+					"id": 6,
+					"max_hp": 344,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 293
+				}
+			],
+			"stage": 29,
+			"tick": 13
+		},
+		{
+			"crop": [
+				34.0,
+				59.0,
+				63.0,
+				65.0
+			],
+			"cta": [
+				68.0,
+				735.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "en-412x915-m30-map.png",
+			"foe_accessibility": "Apple Snail ×2",
+			"lang": "en",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				412,
+				915
+			],
+			"preview": [
+				78.0,
+				631.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 794,
+			"sha256": "87e4247e7840ec852bf134120e2821a45b991b20dd1d946fcc61fbeec50d1cde",
+			"snail_preview": "res://assets/sprites/oc-buou_idle.png",
+			"stage": 30
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				622.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m30-setup.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 7,
+					"hp": 1047,
+					"id": "cua-gom"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 483,
+					"id": "oc-buou"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 13,
+					"hp": 483,
+					"id": "oc-buou"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 302,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1420,
+			"sha256": "1893b88a8b7eac0d52037e797e563ec3af2f8f14eca382268ec7cfea3df6f11c",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 882.661545454545,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 483,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 483
+				},
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 13,
+					"clock_msec": 1019.66154545455,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 0,
+					"id": 7,
+					"max_hp": 483,
+					"position": [
+						214.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 483
+				}
+			],
+			"stage": 30,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m30-fight.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 7,
+					"hp": 1047,
+					"id": "cua-gom"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 483,
+					"id": "oc-buou"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 13,
+					"hp": 483,
+					"id": "oc-buou"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 302,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1445,
+			"sha256": "9a3809eb1cc648f8641da37abd28b58c13e0c1db712b65fbecc3b869491e4fde",
+			"snail_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 237,
+					"id": 6,
+					"max_hp": 483,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 483
+				},
+				{
+					"activity": "",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 13,
+					"clock_msec": 1859.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 237,
+					"id": 7,
+					"max_hp": 483,
+					"position": [
+						214.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 483
+				}
+			],
+			"stage": 30,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 69,
+						"from": 404,
+						"kind": "damage",
+						"to": 335,
+						"unit": 1
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 1,
+				"tick": 13
+			},
+			"file": "en-412x915-m30-snail-attack.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 12,
+					"hp": 995,
+					"id": "cua-gom"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 11,
+					"hp": 431,
+					"id": "oc-buou"
+				},
+				{
+					"art": "oc-buou",
+					"cell": 13,
+					"hp": 393,
+					"id": "oc-buou"
+				},
+				{
+					"art": "wisp",
+					"cell": 2,
+					"hp": 302,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/san-lo-gom.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "snail-attack",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1431,
+			"sha256": "c194703083cfc603fc0bf8e86d4f603f692cf6adca9b77f6cc043a132f4a96cd",
+			"snail_tokens": [
+				{
+					"activity": "slam",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 11,
+					"clock_msec": 4722.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 27,
+					"id": 6,
+					"max_hp": 483,
+					"position": [
+						78.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 431
+				},
+				{
+					"activity": "slam",
+					"art": "res://assets/sprites/oc-buou_idle.png",
+					"cell": 13,
+					"clock_msec": 4859.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 27,
+					"id": 7,
+					"max_hp": 483,
+					"position": [
+						214.0,
+						307.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 393
+				}
+			],
+			"stage": 30,
+			"tick": 13
+		}
+	]
+}
