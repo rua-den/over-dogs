@@ -45,7 +45,7 @@ func run() -> void:
 	for lang:String in ["vi","en"]:
 		OdLocale.language=lang;TranslationServer.set_locale(lang)
 		app.go("home");app.screen.bag_button.pressed.emit()
-		ck(app.screen_name=="bag" and app.screen.dog_buttons.size()==12,"real Home -> Bag owned 12-pup fixture")
+		ck(app.screen_name=="bag" and app.screen.dog_buttons.size()==13,"real Home -> Bag owned 13-pup fixture")
 		# No direct grabs or simulated button signals here: Tab and Enter traverse actual GUI.
 		for i:int in 3:await process_frame
 		await key(KEY_TAB)

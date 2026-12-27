@@ -34,12 +34,13 @@ const FOE_SPECIAL_PM := 1300
 const SWEEP_SIDE_PM := 550
 const MIRROR_GUARD_PM := 650
 
-enum Kind { NONE, GUARD, HERD, AURA, NIP, DIG, LEAP, BARK, MARK, TRICK, HOWL, NAP, ZOOM }
-const KINDS: Array[String] = ["", "guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom"]
+enum Kind { NONE, GUARD, HERD, AURA, NIP, DIG, LEAP, BARK, MARK, TRICK, HOWL, NAP, ZOOM, BRACE }
+const KINDS: Array[String] = ["", "guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom", "brace"]
 
 ## Khóa skill{} mỗi chiêu đọc, kèm số mặc định (đúng CONTRACT_2).
 ## Chiêu nào cũng đọc thêm `every` (bắt buộc) và `first` (mặc định bằng every). Cờ: true/false hoặc 1/0.
 const SKILL_KEYS := {
+	"brace": {"reach": 2, "duration_ticks": 10},
 	"guard": {"reach": 4, "below_pm": 500, "shield_pm": 1800, "self_pm": 900, "hit_pm": 1100},
 	"herd": {"hit_pm": 1200, "cut": 450},
 	"aura": {"reach": 1, "heal_pm": 1100, "need_pm": 850},
@@ -86,8 +87,20 @@ var _called_pack := false
 ## Only weekly side-mode settlements need the exact initial stats, before meals
 ## or starting gauge are spent. No dependency on rewards here.
 var _challenge_start_squad: Array[Dictionary] = []
+var _restoration_squad: Array[Dictionary] = []
 var _conceal_mask: int = 0
 var _scare_rule: Dictionary = {}
+# Relay state exists only in opted-in encounters. relay_next counts delivered checkpoints.
+var relay_carrier := -1
+var relay_next := 0
+var _route: Array[int] = []
+var _committed_destination := -1
+# At most one plan per unchanged 30-cell layout / destination; stores exactly one
+# lawful helper move and never advances the route or moves a not-yet-due actor.
+var _relay_yield_key := ""
+var _relay_yield_move := Vector2i(-1,-1)
+var _relay_plateau := false
+var _relay_strict := {}
 var _hold := false
 var _max_ticks := MAX_TICKS
 ## Ô -> mã con đang đứng, -1 khi trống.
@@ -120,6 +133,7 @@ static func skill_preview(unit: Dictionary) -> String:
 		parts.append("−%d%% ATB" % (mini(1000, Fx.mul(values.cut, tier) if kind == "trick" else int(values.cut)) / 10))
 	if values.has("gauge"):
 		parts.append("+%d%% ATB" % (Fx.mul(values.gauge, tier) / 10))
+	if kind == "brace": parts.append(OdLocale.text("Trụ %d nhịp", Fx.mul(values.duration_ticks,tier)))
 	parts.append(OdLocale.text("%d lượt", skill.every))
 	return " · ".join(parts)
 
@@ -148,13 +162,15 @@ func step() -> void:
 		if u.hp <= 0 or u.gauge < 1000:
 			continue
 		_turn(u)
-		if not _hold:
+		if not _hold and relay_carrier < 0:
 			if _foe_alive == 0:
 				_finish("won", "elimination")
 				return
 			if _ally_alive == 0:
 				_finish("lost", "elimination")
 				return
+	if relay_carrier >= 0:
+		_resolve_relay_tick()
 	if _hold:
 		_update_stakes()
 	if outcome == "" and tick >= _max_ticks:
@@ -175,7 +191,10 @@ func result() -> Dictionary:
 			"healed": u.stat_healed, "shielded": u.stat_shielded, "gauge_given": u.stat_gauge_given,
 			"gauge_cut": u.stat_gauge_cut, "set_value": u.stat_set,
 		})
-	return {"outcome": outcome, "reason": reason, "ticks": tick, "units_left": _ally_alive, "stats": stats}
+	var summary := {"outcome": outcome, "reason": reason, "ticks": tick, "units_left": _ally_alive, "stats": stats}
+	if relay_carrier >= 0:
+		summary.relay = {"carrier": relay_carrier, "visited": relay_next, "total": _route.size()}
+	return summary
 
 
 # --- Kiểm đầu vào và dựng trận ---
@@ -191,9 +210,28 @@ static func _is_int(value: Variant, low: int, high: int) -> bool:
 
 ## Trả câu lỗi, rỗng khi đầu vào dùng được. create() gọi hàm này.
 static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> String:
+	return _check(stage_data, formation, squad, foe_pm, false)
+
+
+## Render a setup grid for a valid authored relay even when the satchel is empty or
+## occupied by a guest. A preview is terminal, never ticks and never pays a reward.
+## Never mutates caller input and does not weaken create()'s live formation guard.
+static func setup_view(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle:
+	if stage_data.get("goal") != "relay" or _check(stage_data, formation, squad, foe_pm, true) != "":
+		return null
+	_build_tables()
+	var view := DogBattle.new()
+	view._setup(stage_data, formation, squad, foe_pm)
+	if view.relay_carrier >= 0 and squad[view.relay_carrier].loaned:
+		view.relay_carrier = -1
+	view._finish("preview", "setup_only")
+	return view
+
+
+static func _check(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int, preview: bool) -> String:
 	if not stage_data.has_all(["id", "goal", "foes"]):
 		return "Màn thiếu id, goal hoặc foes."
-	if not stage_data["goal"] is String or not ["eliminate", "hold"].has(stage_data["goal"]):
+	if not stage_data["goal"] is String or not GameData.GOALS.has(stage_data["goal"]):
 		return "Mục tiêu màn không hợp lệ."
 	if not _is_int(stage_data.get("max_ticks", MAX_TICKS), 1, 100000):
 		return "max_ticks không hợp lệ."
@@ -212,6 +250,15 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 	var late_error := LateTerrain.check_stage(stage_data)
 	if late_error != "":
 		return late_error
+	var relay_error := LateTerrain.check_relay(stage_data)
+	if relay_error != "":
+		return relay_error
+	if stage_data.goal == "relay":
+		var carrier := formation.find(int(stage_data.relay.start))
+		if carrier >= 0 and typeof(squad[carrier].get("loaned")) != TYPE_BOOL:
+			return "Không xác định được cún mang thư."
+		if not preview and (carrier < 0 or squad[carrier].loaned):
+			return "Cần một cún của bạn đứng tại túi thư."
 	var used := {}
 	for cell in formation:
 		if cell < 15 or cell >= CELLS or used.has(cell):
@@ -320,6 +367,32 @@ static func _build_tables() -> void:
 	_dist = dist
 
 
+## The committed roster may be a proper ordered subset for this encounter only.
+## Snapshot exactly the input units (including first-fight meals and ownership), not
+## their mutated combat stats, and do not accept a setup preview or a side-mode build.
+func restoration_ids() -> Array[String]:
+	var ids: Array[String] = []
+	for member in _restoration_squad: ids.append(member.id)
+	return ids
+
+
+func restoration_matches(canonical: Dictionary, expected: Array[Dictionary], pm: int) -> bool:
+	if canonical.is_empty() or stage != canonical or _scale_foes != pm or _restoration_squad.is_empty():
+		return false
+	return _restoration_squad == expected
+
+
+func restoration_finished() -> bool:
+	if tick <= 0 or outcome not in ["won","lost"]:
+		return false
+	if stage.goal == "relay":
+		if relay_carrier < 0 or _route.is_empty(): return false
+		if outcome == "won":
+			return reason == "relay_delivered" and relay_next == _route.size() and units[relay_carrier].hp > 0
+		return (reason == "relay_carrier_ko" and units[relay_carrier].hp <= 0) or (reason == "timeout" and tick >= _max_ticks)
+	return stage.goal == "eliminate" and ((reason == "elimination" and ((_foe_alive == 0 and outcome == "won") or (_ally_alive == 0 and outcome == "lost"))) or (outcome == "lost" and reason == "timeout" and tick >= _max_ticks))
+
+
 func started_with_squad(expected: Array[Dictionary]) -> bool:
 	return not _challenge_start_squad.is_empty() and _challenge_start_squad == expected
 
@@ -336,7 +409,12 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		_hot_mask |= 1 << cell
 	if stage_data.get("mode") == "weekly":
 		_challenge_start_squad = squad.duplicate(true)
+	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 82 and not stage_data.has("mode"):
+		_restoration_squad = squad.duplicate(true)
 	_hold = stage_data["goal"] == "hold"
+	if stage_data["goal"] == "relay":
+		relay_carrier = formation.find(int(stage_data.relay.start))
+		_route.assign(stage_data.relay.waypoints)
 	var range_penalty := int(stage_data.get("range_penalty", 0))
 	_max_ticks = int(stage_data.get("max_ticks", MAX_TICKS))
 	_grid.resize(CELLS)
@@ -448,6 +526,7 @@ func _load_skill(u: DogUnit, data: Dictionary) -> void:
 	u.kill_any = n.get("kill_any", 0) != 0
 	u.draws = n.get("draws", 0) != 0
 	u.below_pm = n.get("below_pm", 0)
+	u.duration_ticks = n.get("duration_ticks", 0)
 	u.new_mark_pm = n.get("mark_pm", 0)
 
 
@@ -519,28 +598,45 @@ func _turn(u: DogUnit) -> void:
 		# Kéo chú ý hết sau lượt kế, đánh được hay không.
 		if u.focus >= 0:
 			_set_focus(u, -1)
+	elif u.id == relay_carrier:
+		_relay_turn(u)
 	else:
 		var before_cell := u.cell
 		var before_foes := _foe_alive
 		u.charge += 1
 		var used := false
-		if u.kind != Kind.NONE and u.charge >= (u.every if u.skill_used else u.first):
+		var yielded := false
+		if relay_carrier >= 0 and _foe_alive == 0:
+			var plan := _relay_postwipe_plan()
+			if plan.x == u.cell and plan.y >= 0:
+				_move(u,plan.y,"move")
+				_ev_kind = "move"
+				if record_events: _fx.back()["source"] = "relay_yield"
+				yielded = true
+			# A guard/zoom can park directly on the destination before its next
+			# action. Stationary support still runs when not assigned a move.
+		if not yielded and u.kind != Kind.NONE and u.charge >= (u.every if u.skill_used else u.first):
 			var plain_pm := u.skill_pm
-			if not u.skill_used:
+			if not u.skill_used and u.kind != Kind.BRACE: # protection duration is fixed per tier
 				u.skill_pm = Fx.mul(plain_pm, u.first_skill_pm)
 			used = _use_skill(u)
+			if u.kind == Kind.BRACE: u.charge = 0 # every fourth turn, success or otherwise
 			u.skill_pm = plain_pm
 		if used:
 			u.charge = 0
 			u.skill_used = true
 			_ev_kind = "skill"
 			_ev_skill = u.skill
-		else:
+		elif not yielded:
 			var t := _pick(u)
 			if t != null:
 				_basic_attack(u, t, Fx.ONE)
 			else:
 				_advance(u)
+				if relay_carrier >= 0 and _foe_alive == 0 and before_cell == u.cell and _relay_strict.has(u.cell):
+					_move(u,int(_relay_strict[u.cell]),"move")
+					_ev_kind = "move"
+					if record_events: _fx.back()["source"] = "relay_yield"
 		# After a knockout, take one step toward the nearest reachable fight.
 		# Never chain attacks, abandon a stake or double-move after a leap.
 		var clear_sight := _conceal_mask == 0 and int(stage.get("range_penalty", 0)) == 0
@@ -551,9 +647,9 @@ func _turn(u: DogUnit) -> void:
 			if record_events and u.cell != before_cell:
 				_fx.back()["source"] = "assist"
 	# Gạch nóng tính sau lượt thật, trên ô kết lượt. Không có lượt phụ và không nhân với tốc độ UI.
-	if _hot_mask & (1 << u.cell) and (_hold or (_ally_alive > 0 and _foe_alive > 0)):
+	if _hot_mask & (1 << u.cell) and (_hold or relay_carrier >= 0 or (_ally_alive > 0 and _foe_alive > 0)):
 		_kiln_heat(u)
-	if _current_mask & (1 << u.cell) and u.hp > 0 and _ally_alive > 0 and _foe_alive > 0:
+	if _current_mask & (1 << u.cell) and u.hp > 0 and _ally_alive > 0 and (_foe_alive > 0 or relay_carrier >= 0):
 		# One cell per actor turn; never chain through the next arrow, displace another unit or walk off board.
 		var next := u.cell - COLS
 		if next >= 0 and _grid[next] == -1 and not (u.is_foe and u.roster_id == "bo-beo" and u.cell in STAKE_CELLS):
@@ -561,6 +657,147 @@ func _turn(u: DogUnit) -> void:
 			if record_events: _fx.back()["source"] = "current"
 	if record_events:
 		events.append({"tick": tick, "actor": u.id, "kind": _ev_kind, "skill": _ev_skill, "target": _ev_target, "effects": _fx})
+
+
+## A carrier spends the entire turn on its route, including a wait if dynamically blocked.
+## Even skills which would ordinarily leap/zoom, or a pending assist, do not take this turn.
+func _relay_turn(u: DogUnit) -> void:
+	var target := _route[relay_next]
+	var goal_mask := 1 << target
+	if u.cell == target:
+		# Forcibly pushed onto an undelivered marker: leave via the first legal cardinal
+		# neighbour, then return under the normal voluntary rule on another full action.
+		goal_mask = _within[u.cell * _MAX_RANGE + 1] & ~(1 << target)
+	var step_to := _path(u, goal_mask)
+	if step_to < 0:
+		return
+	_move(u, step_to, "move")
+	_ev_kind = "move"
+	if record_events:
+		_fx.back()["source"] = "relay"
+	if step_to == target:
+		_committed_destination = target
+
+
+## Post-wipe only; a cached deterministic request, not a movement scheduler.
+## Find a cheapest terrain path (first minimize occupied tiles, then distance).
+## If its first blocker cannot step aside, relay a vacancy along a chain of
+## off-route allies. The ally beside the vacancy takes one step on its own ATB.
+## No formation-state search: ≤4 allies × 4 neighbours, 30 cells per route;
+## on a strict local plateau one more 30-cell route and a 30-cell vacancy BFS.
+func _relay_postwipe_plan() -> Vector2i:
+	var carrier := units[relay_carrier]
+	var target := _route[relay_next]
+	var key := str(target,":",_committed_destination,":",_grid,":",carrier.cell)
+	if key == _relay_yield_key: return _relay_yield_move
+	_relay_yield_key = key
+	_relay_yield_move = Vector2i(-1,-1)
+	_relay_plateau = false
+	_relay_strict.clear()
+	if carrier.hp <= 0 or (_committed_destination == target and carrier.cell == target):
+		return _relay_yield_move
+	var goal := 1 << target
+	if carrier.cell == target: goal = _within[target * _MAX_RANGE + 1] & ~(1 << target)
+	if _path(carrier,goal)>=0: return _relay_yield_move
+	# Keep the earlier single-step rule and its action order for layouts where
+	# a strictly improving move exists. A neutral vacancy chain is the fallback.
+	var origin_cost := _relay_route_cost(carrier.cell,goal,-1,-1)
+	for ally: DogUnit in _allies:
+		if ally.hp<=0 or ally==carrier: continue
+		var lowest:=origin_cost
+		for p: int in [ally.cell-COLS,ally.cell-1,ally.cell+1,ally.cell+COLS]:
+			if not LateTerrain.valid_cell(p) or LateTerrain.distance(ally.cell,p)!=1 or _grid[p]!=-1: continue
+			var candidate:=_relay_route_cost(carrier.cell,goal,ally.cell,p)
+			if candidate<lowest:
+				lowest=candidate
+				_relay_strict[ally.cell]=p
+	if not _relay_strict.is_empty(): return _relay_yield_move
+	_relay_plateau = true
+	var previous := PackedInt32Array()
+	previous.resize(CELLS)
+	previous.fill(-1)
+	var end := _relay_route_search(carrier.cell,goal,previous)
+	if end<0: return _relay_yield_move
+	var route: Array[int] = []
+	var mask := 1 << carrier.cell
+	while end != carrier.cell:
+		route.push_front(end)
+		mask |= 1 << end
+		end = previous[end]
+	for block: int in route:
+		if _grid[block]<0: continue
+		var queue: Array[int] = [block]
+		var seen := mask
+		var head := 0
+		while head<queue.size():
+			var here := queue[head]; head += 1
+			for p: int in [here-COLS,here-1,here+1,here+COLS]:
+				if not LateTerrain.valid_cell(p) or LateTerrain.distance(here,p)!=1 or (seen & (1<<p)) or _grid[p]==-2: continue
+				seen |= 1<<p
+				if _grid[p]==-1:
+					_relay_yield_move=Vector2i(here,p)
+					return _relay_yield_move
+				queue.append(p)
+	return _relay_yield_move
+
+
+func _relay_route_search(origin: int, goal: int, previous: PackedInt32Array) -> int:
+	const INF := 100000
+	var cost := PackedInt32Array()
+	cost.resize(CELLS);cost.fill(INF);cost[origin]=0
+	var settled:=0
+	for iteration in CELLS:
+		var here := -1; var best := INF
+		for i in CELLS:
+			if not (settled & (1<<i)) and cost[i]<best: here=i;best=cost[i]
+		if here<0: break
+		if goal & (1<<here): return here
+		settled |= 1<<here
+		for p: int in [here-COLS,here-1,here+1,here+COLS]:
+			if not LateTerrain.valid_cell(p) or LateTerrain.distance(here,p)!=1 or _grid[p]==-2: continue
+			var trial := best+1+(CELLS if _grid[p]>=0 else 0)
+			if trial<cost[p]: cost[p]=trial;previous[p]=here
+	return -1
+
+
+## Finite 5×6 cost: first minimize live blockers, then cardinal distance. An occupied
+## goal is also a blocker. Substitute one trial position without mutating grid/state.
+func _relay_route_cost(origin: int, goal: int, vacated: int, parked: int) -> int:
+	const INF := 100000
+	var cost := PackedInt32Array()
+	cost.resize(CELLS)
+	cost.fill(INF)
+	cost[origin] = 0
+	var settled := 0
+	for iteration in CELLS:
+		var here := -1
+		var lowest := INF
+		for i in CELLS:
+			if not (settled & (1 << i)) and cost[i] < lowest:
+				lowest = cost[i]
+				here = i
+		if here < 0: break
+		if goal & (1 << here): return lowest
+		settled |= 1 << here
+		for p: int in [here - COLS, here - 1, here + 1, here + COLS]:
+			if not LateTerrain.valid_cell(p) or LateTerrain.distance(here, p) != 1 or _grid[p] == -2:
+				continue
+			var occupied := p == parked or (_grid[p] >= 0 and p != vacated)
+			cost[p] = mini(cost[p], lowest + 1 + (CELLS if occupied else 0))
+	return INF
+
+
+func _resolve_relay_tick() -> void:
+	# Every unit with a due action and its terrain effects has finished. Thus a same-tick
+	# knock-out beats arrival; a genuine final arrival beats the inclusive timeout.
+	var carrier := units[relay_carrier]
+	if carrier.hp <= 0:
+		_finish("lost", "relay_carrier_ko")
+	elif _committed_destination == _route[relay_next] and carrier.cell == _committed_destination:
+		relay_next += 1
+		if relay_next == _route.size():
+			_finish("won", "relay_delivered")
+	_committed_destination = -1
 
 
 func _foe_turn(u: DogUnit) -> void:
@@ -719,6 +956,7 @@ func _gust_turn(u: DogUnit) -> void:
 		var dest: int = destinations[ally.id]
 		if _grid[dest] != -1: continue
 		if _ev_target < 0: _ev_target = ally.id
+		if _consume_brace(ally,"gust"): continue
 		_move(ally, dest, "push")
 		if record_events: _fx.back()["source"] = "gust"
 
@@ -766,6 +1004,7 @@ func _magnet_turn(u: DogUnit) -> void:
 	for dog: DogUnit in victims:
 		for dest: int in LateTerrain.magnet_steps(dog.cell,anchor):
 			if snapshot[dest] != -1 or reserved.has(dest) or _grid[dest] != -1: continue
+			if _consume_brace(dog,"magnet"): break
 			reserved[dest] = true
 			if _ev_target < 0: _ev_target = dog.id
 			_move(dog,dest,"push")
@@ -961,6 +1200,10 @@ func _effect(unit: int, kind: String, amount: int, from: int, to: int) -> void:
 
 
 func _move(u: DogUnit, cell: int, kind: String) -> void:
+	if u.id == relay_carrier:
+		# Any subsequent forced movement invalidates a prior commitment, even if a second
+		# displacement happens to put the carrier back on the marker in the same tick.
+		_committed_destination = -1
 	_face(u, cell)
 	_effect(u.id, kind, 0, u.cell, cell)
 	_grid[u.cell] = -1
@@ -1062,6 +1305,7 @@ func _kiln_heat(u: DogUnit) -> void:
 
 
 func _remove_fallen(t: DogUnit) -> void:
+	t.brace_until = -1
 	_effect(t.id, "faint", 0, 0, 0)
 	_grid[t.cell] = -1
 	if t.is_foe:
@@ -1135,8 +1379,52 @@ func _set_focus(t: DogUnit, on: int) -> void:
 
 # --- Chiêu. Trả false (không đổi gì) khi chưa dùng được, chiêu được giữ lại. ---
 
+func _warned_slide(target: DogUnit) -> bool:
+	for foe: DogUnit in _foes:
+		if foe.hp <= 0: continue
+		if foe.gust_caster and foe.gust_index >= 0:
+			var wind: Dictionary = stage.gust_pattern[foe.gust_index]
+			var dest := target.cell + int(wind.direction)
+			if target.cell / COLS == int(wind.row) and dest >= 0 and dest < CELLS and dest / COLS == target.cell / COLS and _grid[dest] == -1: return true
+		if foe.magnet_caster and foe.magnet_armed:
+			var anchor := int(stage.magnet_anchor)
+			var dist := LateTerrain.distance(target.cell,anchor)
+			if dist <= 0 or dist > int(stage.magnet_radius): continue
+			for dest in LateTerrain.magnet_steps(target.cell,anchor):
+				if _grid[dest] == -1: return true
+	return false
+
+
+func _brace(u: DogUnit) -> bool:
+	var best: DogUnit
+	var best_rank := 9999
+	for ally: DogUnit in _allies:
+		var d := LateTerrain.distance(u.cell,ally.cell)
+		if ally == u or ally.hp <= 0 or d > u.reach or ally.brace_until > tick or not _warned_slide(ally): continue
+		var rank := (0 if relay_carrier == ally.id else 1000) + d*32 + ally.id
+		if rank < best_rank:
+			best_rank = rank
+			best = ally
+	if best == null: return false
+	_face(u,best.cell)
+	_ev_target = best.id
+	best.brace_until = tick + maxi(1,Fx.mul(u.duration_ticks,u.skill_pm))
+	_effect(best.id,"brace",1,0,best.brace_until)
+	return true
+
+
+func _consume_brace(u: DogUnit, source: String) -> bool:
+	if u.brace_until <= tick: return false
+	_effect(u.id,"brace_stop",1,u.brace_until,0)
+	if record_events: _fx.back()["source"] = source
+	u.brace_until = -1
+	return true
+
+
 func _use_skill(u: DogUnit) -> bool:
 	match u.kind:
+		Kind.BRACE:
+			return _brace(u)
 		Kind.GUARD:
 			return _guard(u)
 		Kind.AURA:
@@ -1223,7 +1511,7 @@ func _guard(u: DogUnit) -> bool:
 		if friend != null and v.hp >= friend.hp:
 			continue
 		var p := _cell_beside(u, v.cell)
-		if p != -1:
+		if p != -1 and (not _relay_plateau or p == u.cell):
 			friend = v
 			spot = p
 	if friend == null:
@@ -1383,7 +1671,7 @@ func _zoom(u: DogUnit) -> bool:
 		return false
 	u.stat_shielded += gained
 	var mirror := u.cell - u.cell % COLS + (COLS - 1 - u.cell % COLS)
-	if _grid[mirror] == -1:
+	if _grid[mirror] == -1 and not _relay_plateau:
 		_move(u, mirror, "move")
 	_follow_up(u)
 	return true

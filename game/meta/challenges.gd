@@ -88,12 +88,13 @@ static func weekly_stage(claimed: int, week: int) -> Dictionary:
 
 ## Every roster member (even if unowned) is selectable on exactly the same build.
 ## Breed, skill and team synergy remain distinct; ignore all personal progression and meals.
-static func weekly_squad(ids: Array) -> Array[Dictionary]:
+static func weekly_squad(ids: Array, allow_dom: bool = false) -> Array[Dictionary]:
 	var out: Array[Dictionary]=[]
 	if ids.is_empty() or ids.size()>DogBattle.MAX_TEAM: return out
 	var used:={}
 	for id: Variant in ids:
 		if not id is String or not GameData.DOG_IDS.has(id) or used.has(id): return []
+		if id == "dom" and not allow_dom: return []
 		used[id]=true
 	for id: String in ids:
 		out.append(Progression.build_unit(id,{"level":WEEKLY_LEVEL,"star":1,"gear":{}},{},ids))
@@ -101,11 +102,11 @@ static func weekly_squad(ids: Array) -> Array[Dictionary]:
 
 ## Ask again with the returned week watermark: replays give nothing. Clock rollback,
 ## an old fight after rollover, a future claim, or a campaign fight cannot pay.
-static func weekly_receipt(claimed: int, last_paid: int, week: int, battle: DogBattle) -> Dictionary:
+static func weekly_receipt(claimed: int, last_paid: int, week: int, battle: DogBattle, allow_dom: bool = false) -> Dictionary:
 	var none:={"ok":false,"first_clear":false,"last_paid":last_paid,"coins":0,"treats":0}
 	if battle==null or battle.outcome!="won" or last_paid< -1 or week<last_paid: return none
 	var expected:=weekly_stage(claimed,week)
-	if not _matches_encounter(battle,expected) or not _normalized(battle): return none
+	if not _matches_encounter(battle,expected) or not _normalized(battle,allow_dom): return none
 	none.ok=true
 	if week==last_paid: return none
 	return {"ok":true,"first_clear":true,"last_paid":week,"coins":0,"treats":2}
@@ -124,9 +125,9 @@ static func _matches_encounter(battle: DogBattle, expected: Dictionary) -> bool:
 	return index==expected.foes.size()
 
 ## Same requested week, but built with the player's personal stats/gear? Don't pay.
-static func _normalized(battle: DogBattle) -> bool:
+static func _normalized(battle: DogBattle, allow_dom: bool) -> bool:
 	var ids: Array=[]
 	for u: DogUnit in battle.units:
 		if not u.is_foe: ids.append(u.roster_id)
-	var expected:=weekly_squad(ids)
+	var expected:=weekly_squad(ids,allow_dom)
 	return not expected.is_empty() and battle.started_with_squad(expected)

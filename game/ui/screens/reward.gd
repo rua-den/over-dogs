@@ -126,7 +126,12 @@ func _show_story(dog: String) -> void:
 	field.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	field.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(field)
-	var view := DogView.make(GameData.dog(dog).art, 230, {}, "right")
+	var view := DogView.make(GameData.dog(dog).art, 190 if dog == "dom" else 230, {}, "right")
+	view.name = "ArrivalDog"
+	# Keep the original native sprite and motion. Đốm's smaller authored cells
+	# otherwise appear excessively blocky at cinematic recruitment size.
+	if dog == "dom":
+		view.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	field.add_child(view)
 	_run_in.call_deferred(field, view)
 	var box := card(body, UiTheme.GOLD)

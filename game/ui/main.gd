@@ -68,6 +68,7 @@ var _moves: int = 0
 ## Giữ số lần đổi chỗ của lượt đang đánh cho dòng kết quả, kể cả khi chuẩn bị lượt sau.
 var _attempt_moves: int = 0
 var _quest_started_day := ""
+var _restoration_launch: DogBattle
 var _quit_logged: bool = false
 ## "" đã lưu; "failed" ghi lỗi, thử lại được; "conflict" cửa sổ khác đã ghi.
 var unsaved: String = ""
@@ -321,6 +322,7 @@ func has_pair() -> bool:
 # --- Chuyển màn ---
 
 func _clear_screen() -> void:
+	_restoration_launch = null
 	close_popup()
 	_toast_left = 0.0
 	toast.visible = false
@@ -429,7 +431,12 @@ func open_bench() -> void:
 ## Không mở đường mới chỉ từ mốc đoạn kết còn ở bộ nhớ chưa lưu.
 func max_open_stage() -> int:
 	var next := player.max_open_stage()
-	return mini(next, Player.CORE_STAGE_COUNT) if unsaved != "" and player.state.claimed <= Player.CORE_STAGE_COUNT else next
+	if unsaved != "":
+		if player.state.claimed <= Player.CORE_STAGE_COUNT:
+			return mini(next, Player.CORE_STAGE_COUNT)
+		if player.state.claimed == Player.SPACE_STAGE_COUNT:
+			return mini(next, Player.SPACE_STAGE_COUNT)
+	return next
 
 
 ## The first lesson opens the actual map. A replay is never a campaign attempt.
@@ -457,6 +464,8 @@ func open_stage(n: int) -> void:
 	_shelve_campaign_receipts()
 	_tower_pending.clear()
 	_show_battle(Progression.stage_for_battle(n), player.squad_for_stage(n), Progression.foe_pm(n))
+	if battle.stage.get("goal") == "relay" and "relay_roster_builder" in battle:
+		battle.set("relay_roster_builder", func(ids: Array) -> Array[Dictionary]: return player.restoration_squad(n, ids))
 	if n == 1 and player.state.claimed == 0:
 		battle.enable_first_fight_coach()
 	battle.left.connect(_leave_battle.bind(n))
@@ -476,6 +485,8 @@ func open_stage(n: int) -> void:
 			_moves += 1
 			last_cells.assign(cells))
 	battle.fight_started.connect(func() -> void:
+		if n > Player.SPACE_STAGE_COUNT:
+			_restoration_launch = battle.sim if player.restoration_attempt_matches(n, battle.sim) else null
 		_quest_started_day = str(today.call())
 		_attempt_moves = _moves
 		_moves = 0
@@ -560,7 +571,7 @@ func open_weekly(week: int, ids: Array[String]) -> void:
 		show_toast("Tuần chơi đã đổi, hãy chọn lại trận.")
 		return
 	var source_stage := Challenges.weekly_stage(player.state.claimed, current)
-	var squad := Challenges.weekly_squad(ids)
+	var squad := Challenges.weekly_squad(ids,player.owns_dom())
 	if source_stage.is_empty() or squad.is_empty():
 		return
 	_shelve_campaign_receipts()
@@ -605,10 +616,19 @@ func _on_formation(cells: Array[int]) -> void:
 
 
 func _on_fight_finished(result: Dictionary, n: int) -> void:
+	var restoration := n > Player.SPACE_STAGE_COUNT
+	if restoration:
+		# Only the actually launched native campaign battle may settle this reward once.
+		if battle == null or _restoration_launch == null or _restoration_launch != battle.sim \
+				or not _restoration_launch.restoration_finished() or result != _restoration_launch.result() \
+				or not player.restoration_attempt_matches(n, _restoration_launch) or n > max_open_stage():
+			return
+		_restoration_launch = null
 	player.note_daily_fight(_quest_started_day, battle.sim)
 	state.battles = int(state.battles) + 1
 	play_log.event("win" if result.outcome == "won" else "loss", _fight_detail(n))
-	player.meal_fought()
+	if not restoration:
+		player.meal_fought()
 	# The new fallback counts actual losses only; retain the existing solver's
 	# loss/draw behavior separately so successful hint paths stay unchanged.
 	if n != _lost_stage or result.outcome != "lost":
@@ -624,7 +644,7 @@ func _on_fight_finished(result: Dictionary, n: int) -> void:
 	var receipt_label := ""
 	if result.outcome == "won":
 		var first: bool = n > player.state.claimed
-		var got := player.claim_stage(n) if first else player.replay_reward(n)
+		var got := player.claim_stage(n, battle.sim) if first else player.replay_reward(n)
 		_pending.append({"stage": n, "first": first, "reward": got.get("reward", {}), "reason": got.reason})
 		if first and got.ok:
 			var loot: Dictionary = got.get("reward", {})
@@ -633,10 +653,15 @@ func _on_fight_finished(result: Dictionary, n: int) -> void:
 				receipt_label = OdLocale.text("Đón %s về đàn", GameData.dog(arrival).name)
 			elif String(loot.get("item", "")) != "":
 				receipt_label = OdLocale.text("Quà trận")
+	if restoration:
+		player.meal_fought()
 	var saved := save_now()
 	battle.result_receipt_label = receipt_label if saved == OK else ""
 	# Đánh lại ngay trong trận phải thấy món còn lại, cấp và cún mới.
-	battle.squad = player.squad_for_stage(n)
+	if battle.stage.goal == "relay":
+		battle.squad = player.restoration_squad(n, battle.sim.restoration_ids())
+	else:
+		battle.squad = player.squad_for_stage(n)
 	# Lần thua đầu để người chơi tự tìm.
 	if _losses >= 2:
 		_hint_shown = false
@@ -646,7 +671,9 @@ func _on_fight_finished(result: Dictionary, n: int) -> void:
 ## Từng con trong đội, nâng tới mức đang đủ cơm.
 func _level_tries(n: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for id: String in player.team_for_stage(n):
+	var relay: bool = battle != null and battle.stage.get("goal") == "relay"
+	var active: Array = battle.sim.restoration_ids() if relay else player.team_for_stage(n)
+	for id: String in active:
 		if not player.state.dogs.has(id):
 			continue
 		var level := player.max_affordable_level(id)
@@ -654,7 +681,7 @@ func _level_tries(n: int) -> Array[Dictionary]:
 			continue
 		var copy := Player.new(player.state.duplicate(true), today)
 		copy.state.dogs[id].level = level
-		out.append({"dog": id, "level": level, "name": player.dog_name(id), "squad": copy.squad_for_stage(n)})
+		out.append({"dog": id, "level": level, "name": player.dog_name(id), "squad": copy.restoration_squad(n, active) if relay else copy.squad_for_stage(n)})
 	return out
 
 
@@ -804,10 +831,16 @@ func _apply_hint(found: Dictionary) -> void:
 				if battle != null and _lost_stage > 0 and _lost_stage <= max_open_stage():
 					route["hint_stage"] = _lost_stage
 					route["hint_formation"] = battle.formation.duplicate()
-					route["hint_team"] = player.team_for_stage(_lost_stage).duplicate()
+					route["hint_team"] = battle.sim.restoration_ids() if battle.stage.get("goal") == "relay" else player.team_for_stage(_lost_stage).duplicate()
+					route["hint_selected_team"] = player.team_for_stage(_lost_stage).duplicate()
 		go("dog", route)
 		return
 	if battle == null or not found.has("cells"):
+		return
+	if battle.stage.get("goal") == "relay":
+		var cells: Array[int] = []
+		cells.assign(found.cells)
+		battle.restore_relay_layout(battle.sim.restoration_ids(),cells)
 		return
 	battle.formation.assign(found.cells)
 	battle.formation_changed.emit(battle.formation)
@@ -815,7 +848,8 @@ func _apply_hint(found: Dictionary) -> void:
 
 
 func _fight_detail(n: int) -> Dictionary:
-	return {"stage": n, "speed": battle.speed, "team": player.team_for_stage(n), "moves": _attempt_moves}
+	var active: Array = battle.sim.restoration_ids() if n > Player.SPACE_STAGE_COUNT and battle.sim != null else player.team_for_stage(n)
+	return {"stage": n, "speed": battle.speed, "team": active, "moves": _attempt_moves}
 
 
 ## Người kế tiếp chơi từ đầu; bản lưu đang có được cất vào thư mục đánh số.

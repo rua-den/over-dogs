@@ -1,6 +1,7 @@
 extends RefCounted
 ## Visual vocabulary only. Combat, cast frequency and progression come from the dog.
 const BY_KIND := {
+	"brace": preload("res://ui/icons/paws.svg"),
 	"guard": preload("res://ui/icons/void_skills/icon_shield_physical.svg"),
 	"herd": preload("res://ui/icons/void_skills/skill_gloves_active.png"),
 	"aura": preload("res://ui/icons/void_skills/attr_vit.png"),

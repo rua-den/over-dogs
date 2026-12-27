@@ -8,6 +8,7 @@ const Daily := preload("res://meta/daily_quests.gd")
 const ShopExchange := preload("res://meta/exchange.gd")
 ## Kết thúc hành trình Xóm nhỏ cũ; cũng là giới hạn bản lưu v4.
 const CORE_STAGE_COUNT := 60
+const SPACE_STAGE_COUNT := 78
 const TEAM_SIZE := 5
 const CAP := 1_000_000_000
 const DAY_HISTORY := 60
@@ -134,12 +135,18 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 		out.weekly_last_paid = int(week)
 	var shards := _dict(raw.get("shards"))
 	var dogs := _dict(raw.get("dogs"))
+	# Current high-water alone cannot create a recruit. Only the real M82 claim writes
+	# this marker and actual owned record together (normal atomic dual-save).
+	var claim: Variant = raw.get("claimed")
+	var rescued: bool = (claim is int or claim is float) and is_finite(claim) and float(claim)==floorf(float(claim)) and claim>=82 and claim<=GameData.stage_count() and raw.get("dom_rescue") is bool and raw.dom_rescue and dogs.get("dom") is Dictionary and raw.get("seen") is Array and "epilogue:trai-dat-an-toan" in raw.seen
+	if rescued: out.dom_rescue = true
 	var first: Variant = raw.get("starter")
 	if first in STARTERS and dogs.get(first) is Dictionary:
 		out.starter = first
 		out.focus = first
 		out.dogs.clear()
 	for id: String in GameData.DOG_IDS:
+		if id == "dom" and not rescued: continue
 		var count := _int(shards.get(id), 0, CAP, 0)
 		if count > 0:
 			out.shards[id] = count
@@ -203,6 +210,7 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 		out.meal = {"id": meal_id, "left": left}
 	if raw.get("seen") is Array:
 		for flag: Variant in raw.seen:
+			if flag is String and flag == "story:dom" and not rescued: continue
 			if flag is String and not out.seen.has(flag) and out.seen.size() < 100:
 				out.seen.append(flag)
 	out.imported = raw.get("imported") == true
@@ -394,7 +402,7 @@ func set_focus(dog_id: String) -> Dictionary:
 ## Đội ra trận ở màn n: đội của mình, thiếu thì mượn cún khách cho đủ 5.
 func team_for_stage(n: int) -> Array:
 	var team: Array = state.team.duplicate()
-	if state.dogs.size() >= TEAM_SIZE or n > GameData.stage_count():
+	if state.dogs.size() >= TEAM_SIZE or n > GameData.stage_count() or n > SPACE_STAGE_COUNT:
 		return team
 	# Dành ô cuối cho Mây nếu còn thiếu. Không bao giờ thay cún đã chọn.
 	var may_guest := lends_may(n)
@@ -439,16 +447,21 @@ func unseen_epilogues() -> Array[Dictionary]:
 
 ## Ghi nhận kết thúc chặng cũ trước khi mở bất kỳ nội dung sau màn 60.
 func frontier_story_pending() -> bool:
-	if GameData.stage_count() <= CORE_STAGE_COUNT or state.claimed != CORE_STAGE_COUNT:
+	var frontier := int(state.claimed)
+	if frontier not in [CORE_STAGE_COUNT, SPACE_STAGE_COUNT] or GameData.stage_count() <= frontier:
 		return false
-	var meta: Dictionary = GameData.stage(CORE_STAGE_COUNT).get("first_clear_epilogue", {})
+	var meta: Dictionary = GameData.stage(frontier).get("first_clear_epilogue", {})
 	var id := str(meta.get("id", ""))
 	return id.is_empty() or not state.seen.has("epilogue:" + id)
 
 
+func frontier_reason() -> String:
+	return "Đọc đoạn kết Tổ mẹ để mở Bưu trạm đường về." if int(state.claimed) == SPACE_STAGE_COUNT else REASONS.epilogue_pending
+
+
 func max_open_stage() -> int:
 	var next := mini(int(state.claimed) + 1, GameData.stage_count())
-	return mini(next, CORE_STAGE_COUNT) if frontier_story_pending() else next
+	return int(state.claimed) if frontier_story_pending() else next
 
 
 func see(flag: String) -> void:
@@ -505,8 +518,12 @@ func claim_tower(battle: DogBattle) -> Dictionary:
 
 ## Trùm tuần dùng mốc lịch hiện tại do host cấp, cùng biên nhận chiến đấu
 ## đã kiểm tra đội chuẩn. Không sửa đàn, slot, bữa ăn hoặc tiến trình chiến dịch.
+func owns_dom() -> bool:
+	return state.get("dom_rescue", false) == true and state.dogs.has("dom") and state.claimed >= 82
+
+
 func claim_weekly(current_week: int, battle: DogBattle) -> Dictionary:
-	var receipt := Challenges.weekly_receipt(state.claimed, state.weekly_last_paid, current_week, battle)
+	var receipt := Challenges.weekly_receipt(state.claimed, state.weekly_last_paid, current_week, battle, owns_dom())
 	if not receipt.ok or not receipt.first_clear:
 		return receipt
 	state.weekly_last_paid = receipt.last_paid
@@ -529,7 +546,31 @@ func _join_level() -> int:
 # --- Thưởng ---
 
 ## Thưởng lần đầu của màn n. Người gọi chỉ gọi khi trận thắng.
-func claim_stage(n: int) -> Dictionary:
+## Temporary 1–5 deployment, retaining the saved party's order. Benched dogs grant
+## neither synergies nor action slots. The saved team/builds and meal are never changed.
+func restoration_squad(n: int, ids: Array) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if n < 79 or n > 82 or ids.is_empty() or ids.size() > TEAM_SIZE: return out
+	var previous := -1
+	for id: Variant in ids:
+		if not id is String or not state.dogs.has(id): return []
+		var index: int = state.team.find(id)
+		if index <= previous: return []
+		previous = index
+	for id: String in ids:
+		var unit := Progression.build_unit(id, state.dogs[id], state.slots, ids)
+		unit.name = dog_name(id)
+		unit.loaned = false
+		_apply_meal(unit)
+		out.append(unit)
+	return out
+
+
+func restoration_attempt_matches(n: int, proof: DogBattle) -> bool:
+	return n >= 79 and n <= 82 and proof != null and proof.restoration_matches(Progression.stage_for_battle(n), restoration_squad(n, proof.restoration_ids()), Progression.foe_pm(n))
+
+
+func claim_stage(n: int, proof: DogBattle = null) -> Dictionary:
 	if GameData.stage(n).is_empty():
 		return _no("unknown")
 	if n <= state.claimed:
@@ -538,6 +579,8 @@ func claim_stage(n: int) -> Dictionary:
 		return _no("order")
 	if n > max_open_stage():
 		return _no("epilogue_pending")
+	if n > SPACE_STAGE_COUNT and (not restoration_attempt_matches(n, proof) or not proof.restoration_finished() or proof.outcome != "won"):
+		return _no("not_cleared")
 	var eco := GameData.economy()
 	var rule: Dictionary = eco.stage_reward
 	var reward := {"rice": _stage_rice(n), "stone": int(rule.stone), "shards": {}, "item": "", "tier": 0, "dog": ""}
@@ -561,6 +604,7 @@ func claim_stage(n: int) -> Dictionary:
 			state.dogs[recruit] = _new_dog(_join_level())
 			if state.team.size() < TEAM_SIZE:
 				state.team.append(recruit)
+			if n == 82 and recruit == "dom": state.dom_rescue = true
 			reward.dog = recruit
 	return _yes({"reward": reward})
 

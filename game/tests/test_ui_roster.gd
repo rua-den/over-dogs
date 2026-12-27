@@ -36,7 +36,7 @@ func run() -> void:
 		main.go("home")
 		await frames(8)
 		var home: Control = main.screen
-		check(home.dogs.size() == 12, "yard all fixture identities")
+		check(home.dogs.size() == 13, "yard all fixture identities")
 		for dog: Control in home.dogs:
 			check(home.get_global_rect().encloses(dog.get_global_rect()), "%s yard %s stays in host" % [dims,dog.dog_id])
 			check(not dog.get_global_rect().intersects(home._bottom.get_global_rect()), "%s dog doesn't block controls" % dims)
@@ -47,7 +47,7 @@ func run() -> void:
 			main.go(screen)
 			await frames()
 			var panel: Control = main.screen
-			check(panel.dog_buttons.size() == 12, "full fixture roster")
+			check(panel.dog_buttons.size() == 13, "full fixture roster")
 			for d: Dictionary in GameData.dogs():
 				var card: Button = panel.dog_buttons[d.id]
 				var labels := card.find_children("*","Label",true,false)
@@ -73,10 +73,18 @@ func run() -> void:
 	# At the actual deployed end, the CTA must still replay the last stage.
 	# Claim remaining test stages once; never equate stage20 to an expanded campaign end.
 	for n: int in range(21, GameData.stage_count() + 1):
-		if n == Player.CORE_STAGE_COUNT + 1:
+		if n in [Player.CORE_STAGE_COUNT + 1, Player.SPACE_STAGE_COUNT + 1]:
 			for epilogue: Dictionary in main.player.unseen_epilogues():
 				main.player.see("epilogue:" + epilogue.id)
-		check(main.player.claim_stage(n).ok, "finish fixture stage %d" % n)
+		if n > 78:
+			var ids:=["milo","vang","bap","muc","lap"]
+			main.player.state.team=ids
+			for id:String in ids: main.player.state.dogs[id]={"level":50,"star":2,"gear":{}}
+			var cells:Array[int]=[22,15,19,20,24]
+			var b:=DogBattle.create(Progression.stage_for_battle(n),cells,main.player.restoration_squad(n,ids),Progression.foe_pm(n))
+			b.run()
+			check(main.player.claim_stage(n,b).ok,"finish actual restoration stage %d"%n)
+		else: check(main.player.claim_stage(n).ok, "finish fixture stage %d" % n)
 	for dims: Vector2i in [Vector2i(320,568),Vector2i(360,640),Vector2i(412,915),Vector2i(1100,700),Vector2i(640,360)]:
 		root.size = dims
 		await frames(5)

@@ -28,7 +28,7 @@ func _check(condition: bool, label: String) -> void:
 func _data() -> void:
 	var errors := GameData.validate()
 	_check(errors.is_empty(), "dữ liệu thật: %s" % [errors])
-	_check(GameData.dogs().size() == 12 and GameData.stage_count() >= 30, "12 cún, đủ các chương 1–3")
+	_check(GameData.dogs().size() == 13 and GameData.stage_count() >= 30, "13 cún, đủ các chương 1–3")
 	_check(GameData.gear().items.size() == 12, "12 món")
 	for n: int in range(1, 21):
 		var stage := GameData.stage(n)

@@ -14,6 +14,7 @@ var hint_target_level := 0
 var hint_stage := 0
 var hint_formation: Array[int] = []
 var hint_team: Array = []
+var hint_selected_team: Array = []
 var hint_button: Button
 var hint_retry_button: Button
 var hint_title: Label
@@ -123,20 +124,28 @@ func _read_retry_context() -> void:
 	var team: Variant = args.get("hint_team", [])
 	if not stage is int or stage < 1 or stage > app.max_open_stage() or not cells is Array or not team is Array:
 		return
-	if cells.size() != team.size() or cells.is_empty() or team != player.team_for_stage(stage):
+	var selected: Variant = args.get("hint_selected_team",team)
+	if not selected is Array or selected != player.team_for_stage(stage): return
+	var is_relay: bool = GameData.stage(stage).get("goal","") == "relay"
+	if cells.size() != team.size() or cells.is_empty(): return
+	if is_relay:
+		if player.restoration_squad(stage,team).size() != team.size(): return
+	elif team != selected:
 		return
 	var checked: Array[int] = []
 	for cell: Variant in cells:
 		if not cell is int or cell < 15 or cell >= 30 or checked.has(cell):
 			return
 		checked.append(cell)
+	if is_relay and DogBattle.check(Progression.stage_for_battle(stage),checked,player.restoration_squad(stage,team),Progression.foe_pm(stage)) != "": return
+	hint_selected_team = selected.duplicate()
 	hint_stage = stage
 	hint_formation = checked
 	hint_team = team.duplicate()
 
 
 func _retry_context_valid() -> bool:
-	return hint_stage > 0 and hint_stage <= app.max_open_stage() and not hint_formation.is_empty() and hint_team == player.team_for_stage(hint_stage)
+	return hint_stage > 0 and hint_stage <= app.max_open_stage() and not hint_formation.is_empty() and hint_selected_team == player.team_for_stage(hint_stage)
 
 
 func _build_hint_retry(box: VBoxContainer) -> void:
@@ -161,6 +170,9 @@ func _retry_hint_setup() -> void:
 	# Clicking Retry is the explicit choice to restore the tested layout.
 	# A normal change has its own formation_changed bookkeeping. Neither
 	# opening the hint nor leaving a dog profile modifies formation.
+	if app.battle != null and app.battle.stage.get("goal") == "relay":
+		app.battle.restore_relay_layout(hint_team,cells)
+		return
 	if app.battle != null and app.battle.formation != cells:
 		app.battle.formation.assign(cells)
 		app.battle.formation_changed.emit(app.battle.formation)
@@ -196,6 +208,7 @@ func _refresh_profile() -> void:
 			route["hint_stage"] = hint_stage
 			route["hint_formation"] = hint_formation.duplicate()
 			route["hint_team"] = hint_team.duplicate()
+			route["hint_selected_team"] = hint_selected_team.duplicate()
 	app.go("dog", route)
 
 

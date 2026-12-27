@@ -39,6 +39,57 @@ static func final_split(stage: Dictionary) -> bool:
 	return _integer(stage.get("id"),78,78) and stage.get("split_actor") is String and stage.get("mirror_actor")==stage.get("split_actor") and rule is Dictionary and _integer(rule.get("trigger_hp_pm"),500,500) and not rule.has("warn_actor_turn")
 
 
+## Common validation for authored campaign rows and runtime encounters.
+## Check static connectivity here; actual turn movement also respects live unit occupancy.
+static func check_relay(stage: Dictionary) -> String:
+	var goal: Variant = stage.get("goal")
+	if not goal is String:
+		return "invalid relay goal type"
+	if goal != "relay":
+		return "relay metadata requires relay goal" if stage.has("relay") else ""
+	var spec: Variant = stage.get("relay")
+	if not spec is Dictionary or not _integer(spec.get("start"), 15, CELLS - 1):
+		return "relay requires a legal allied start"
+	var route: Variant = spec.get("waypoints")
+	if not route is Array or route.is_empty() or route.size() >= CELLS:
+		return "relay requires a nonempty ordered route"
+	var walls: Variant = stage.get("blocked_cells", [])
+	if not walls is Array:
+		return "relay requires valid blocked cells"
+	for wall: Variant in walls:
+		if not _integer(wall, 0, CELLS - 1):
+			return "invalid relay wall"
+	var blocked := cell_mask(walls)
+	var start := int(spec.start)
+	var seen := 1 << start
+	if blocked & seen:
+		return "blocked relay start"
+	for value: Variant in route:
+		if not _integer(value, 0, CELLS - 1):
+			return "invalid relay waypoint"
+		var bit := 1 << int(value)
+		if (seen | blocked) & bit:
+			return "duplicate or blocked relay waypoint"
+		seen |= bit
+	var reachable := 1 << start
+	var queue: Array[int] = [start]
+	var index := 0
+	while index < queue.size():
+		var at := queue[index]
+		index += 1
+		for cell: int in [at - COLS, at - 1, at + 1, at + COLS]:
+			if not valid_cell(cell) or distance(at, cell) != 1:
+				continue
+			var bit := 1 << cell
+			if (blocked | reachable) & bit:
+				continue
+			reachable |= bit
+			queue.append(cell)
+	if seen & ~reachable:
+		return "disconnected relay route"
+	return ""
+
+
 static func check_stage(stage: Dictionary) -> String:
 	if stage.has("conceal_cells"):
 		var cells: Variant = stage.conceal_cells

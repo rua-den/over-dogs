@@ -8,7 +8,7 @@ const ALIASES := {
 }
 ## Run có pivot trong JSON riêng (run-v2).
 const RUN_V2: Array[String] = [
-	"vang-battle", "samoyed", "phu-quoc", "poodle", "siberian-husky", "pembroke-corgi", "beagle",
+	"vang-battle", "samoyed", "phu-quoc", "poodle", "siberian-husky", "pembroke-corgi", "beagle", "dalmatian",
 ]
 ## Run cũ chưa đo pivot trong catalogue: đáy alpha đo trên tệp, neo giữa khung 128.
 const RUN_OLD := {"border-collie": 115, "golden-retriever": 114, "dachshund": 113, "pug": 113}

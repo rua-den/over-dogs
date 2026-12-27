@@ -52,6 +52,9 @@ func run() -> void:
 		ck(screen.dog_buttons.vang.text.contains("Trong đàn") and screen.dog_buttons.tuyet.text.contains("Mượn"),"ownership visible")
 		ck(screen.dog_buttons.milo.is_inside_tree() and screen.dog_buttons.milo.is_visible_in_tree(),"real native button")
 		for id:String in GameData.DOG_IDS:
+			if id=="dom":
+				ck(not screen.dog_buttons.has(id),"no loan button for unearned M82 rescue")
+				continue
 			var b: Button=screen.dog_buttons[id]
 			ck(b.get_global_rect().end.x<=screen.get_global_rect().end.x+1 and b.size.y>=44,"no horizontal overflow, usable target "+id)
 		ck(screen.primary_button.get_global_rect().end.y<=screen.get_global_rect().end.y+1,"CTA above bottom of screen")
@@ -76,8 +79,15 @@ func run() -> void:
 	ck(screen.reward_label.text.contains("sớm hơn") and screen.result_label.text.contains("tuần trước") and not screen.result_label.text.contains("+2"),"rollback and stale win not called paid")
 	await mount({"week":3,"result":{"week":3,"outcome":"lost","receipt":{}}})
 	ck(screen.result_label.text.contains("không mất lượt"),"loss retry text")
+	# UI-only entitlement view; the separate C13 native test earns this via the actual battle and two disk slots.
+	p.state.claimed=82
+	p.state.dom_rescue=true
+	p.state.dogs.dom={"level":1,"star":1,"gear":{}}
+	await mount({"week":3,"selected":["dom"]})
+	ck(screen.dog_buttons.size()==13 and screen.selected_ids==["dom"] and screen.dog_buttons.dom.text.contains("Trong đàn"),"earned Đốm shows as an owner, never a loaner")
 	screen.back_button.pressed.emit()
 	ck(app.screen_name=="map","back uses native map route")
+	for i in 5: await process_frame
 	app.free()
 	await settle()
 	print("%s Weekly chooser: %d checks, %d failures (buttons, loan ownership, receipts, 3 sizes; component scope)" % ["PASS" if failures==0 else "FAIL",checks,failures])

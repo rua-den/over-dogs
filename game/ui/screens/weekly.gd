@@ -52,11 +52,12 @@ func build() -> void:
 	var initial: Variant=args.get("selected", player.state.team)
 	if initial is Array:
 		for id: Variant in initial:
-			if id is String and id in GameData.DOG_IDS and not selected_ids.has(id) and selected_ids.size()<5:
+			if id is String and (id!="dom" or player.owns_dom()) and id in GameData.DOG_IDS and not selected_ids.has(id) and selected_ids.size()<5:
 				selected_ids.append(id)
 	count_label=wrapped("",15,UiTheme.INK,true)
 	body.add_child(count_label)
 	for id: String in GameData.DOG_IDS:
+		if id=="dom" and not player.owns_dom(): continue
 		var line:=row(body,6)
 		var source:=GameData.dog(id)
 		line.add_child(portrait(source.art,40.0))
@@ -94,7 +95,7 @@ func _refresh() -> void:
 	primary_button.disabled=selected_ids.is_empty()
 
 func _fight() -> void:
-	if Ch.weekly_stage(player.state.claimed,week).is_empty() or Ch.weekly_squad(selected_ids).is_empty(): return
+	if Ch.weekly_stage(player.state.claimed,week).is_empty() or Ch.weekly_squad(selected_ids,player.owns_dom()).is_empty(): return
 	fight_requested.emit(week,selected_ids.duplicate())
 
 func back() -> void:

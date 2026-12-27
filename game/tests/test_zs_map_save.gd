@@ -326,7 +326,7 @@ func route_later(n: int, path: String) -> bool:
 		and actual.item == "" and actual.dog == "" and actual.tier == 0, "stage%d native receipt has no new shards/item/dog/tier" % n)
 	ck(not app.player.claim_stage(n).ok and app.player.state.rice == saved.player.rice, "stage%d receipt never duplicates" % n)
 	await mount(path)
-	ck(app.player.state.claimed == n and app.max_open_stage() == mini(n + 1, GameData.stage_count()), "reload stage%d exact authored cap" % n)
+	ck(app.player.state.claimed == n and app.max_open_stage() == (n if n == 78 and app.player.frontier_story_pending() else mini(n + 1, GameData.stage_count())), "reload stage%d exact authored/ending cap" % n)
 	var copy := Player.new(app.player.state.duplicate(true), func() -> String: return test_day)
 	var replay := copy.replay_reward(n)
 	OdLocale.change("en")

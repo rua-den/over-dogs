@@ -3,19 +3,19 @@ extends RefCounted
 ## Dữ liệu trong res://data, đọc một lần rồi giữ lại. Người gọi không được sửa.
 
 const FILES: Array[String] = ["dogs", "foes", "gear", "campaign", "economy"]
-const DOG_IDS: Array[String] = ["vang", "muc", "tuyet", "milo", "lap", "xoay", "bap", "dau", "xu", "may", "bao", "bong"]
+const DOG_IDS: Array[String] = ["vang", "muc", "tuyet", "milo", "lap", "xoay", "bap", "dau", "xu", "may", "bao", "bong", "dom"]
 const ROLES: Array[String] = ["do", "can", "sua", "ho"]
 const RANKS: Array[String] = ["quen", "kheo", "doc"]
 const TAGS: Array[String] = ["rat", "toad", "crow", "wisp", "shell", "boss"]
 const PATTERNS: Array[String] = ["near", "weak", "boss", "far"]
-const GOALS: Array[String] = ["eliminate", "hold"]
+const GOALS: Array[String] = ["eliminate", "hold", "relay"]
 const SLOTS: Array[String] = ["collar", "vest", "band", "paws"]
 const SKILL_KINDS: Array[String] = [
-	"guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom",
+	"guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom", "brace",
 ]
 const SKILL_NUMBERS: Array[String] = [
 	"hit_pm", "cut", "shield_pm", "heal_pm", "splash_pm", "reach", "gauge", "turns", "targets",
-	"kill_gauge", "fetch_pm", "first", "need_pm", "self_pm", "below_pm", "mark_pm",
+	"kill_gauge", "fetch_pm", "first", "need_pm", "self_pm", "below_pm", "mark_pm", "duration_ticks",
 ]
 
 static var _data: Dictionary = {}
@@ -229,6 +229,9 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 		_one_of(entry.chapter, chapter_ids, label + ".chapter", errors)
 		_number(entry.tune_pm, 100, 5000, label + ".tune_pm", errors)
 		_one_of(entry.goal, GOALS, label + ".goal", errors)
+		var relay_error := LateTerrain.check_relay(entry)
+		if relay_error != "":
+			errors.append(label + ": " + relay_error)
 		if not entry.foes is Array or entry.foes.size() < 4 or entry.foes.size() > 6:
 			errors.append("%s: phải có 4 đến 6 quái" % label)
 			continue
@@ -330,9 +333,15 @@ static func _check_economy(eco: Dictionary, dog_ids: Array, item_ids: Array, err
 	_one_of(eco.start_dog, dog_ids, "start_dog", errors)
 	for id: Variant in eco.guests + [eco.story_shards.get("dog")]:
 		_one_of(id, dog_ids, "economy.dog", errors)
+	var dom_count := 0
 	for arrival: Dictionary in eco.arrivals:
 		_one_of(arrival.get("dog"), dog_ids, "arrivals", errors)
-		_number(arrival.get("stage"), 1, 60, "arrivals.stage", errors)
+		if arrival.get("dog") == "dom":
+			dom_count += 1
+			_number(arrival.get("stage"), 82, 82, "arrivals.dom", errors)
+		else:
+			_number(arrival.get("stage"), 1, 60, "arrivals.stage", errors)
+	if dom_count != 1: errors.append("arrivals: M82 cần đúng một biên nhận Đốm")
 	if not eco.drop_tier_last_stage is Array or eco.drop_tier_last_stage.is_empty() or not eco.drop_tier_last_stage.back() is int:
 		errors.append("drops: thiếu giới hạn bậc đồ")
 	elif eco.drops.size() > int(eco.drop_tier_last_stage.back()):

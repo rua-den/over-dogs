@@ -11,6 +11,7 @@
     {"id": "xu", "name": "Xù", "breed": "Poodle", "art": "poodle", "role": "sua", "rank": "doc", "hp": 118, "power": 23, "speed": 107, "range": 3, "armor_pm": 1000, "skill": {"kind": "trick", "every": 2, "cut": 750, "targets": 2, "first": 2}, "tier_pm": [1000, 1200, 1400, 1600]},
     {"id": "may", "name": "Mây", "breed": "Husky", "art": "siberian-husky", "role": "ho", "rank": "kheo", "hp": 185, "power": 27, "speed": 98, "range": 1, "armor_pm": 1000, "skill": {"kind": "howl", "every": 3, "gauge": 550, "reach": 2, "first": 2}, "tier_pm": [1000, 1200, 1300, 1300]},
     {"id": "bao", "name": "Bánh Bao", "breed": "Pug", "art": "pug", "role": "ho", "rank": "kheo", "hp": 155, "power": 24, "speed": 97, "range": 2, "armor_pm": 1000, "skill": {"kind": "nap", "every": 3, "heal_pm": 1400, "reach": 2, "need_pm": 850}, "tier_pm": [1000, 1200, 1400, 1600]},
-    {"id": "bong", "name": "Bông", "breed": "Corgi Pembroke", "art": "pembroke-corgi", "role": "ho", "rank": "doc", "hp": 145, "power": 24, "speed": 108, "range": 1, "armor_pm": 1000, "skill": {"kind": "zoom", "every": 3, "shield_pm": 1250, "reach": 2}, "tier_pm": [1000, 1100, 1200, 1300]}
+    {"id": "bong", "name": "Bông", "breed": "Corgi Pembroke", "art": "pembroke-corgi", "role": "ho", "rank": "doc", "hp": 145, "power": 24, "speed": 108, "range": 1, "armor_pm": 1000, "skill": {"kind": "zoom", "every": 3, "shield_pm": 1250, "reach": 2}, "tier_pm": [1000, 1100, 1200, 1300]},
+    {"id": "dom", "name": "Đốm", "breed": "Dalmatian", "art": "dalmatian", "role": "ho", "rank": "kheo", "hp": 155, "power": 22, "speed": 105, "range": 2, "armor_pm": 1000, "skill": {"kind": "brace", "every": 4, "reach": 2, "duration_ticks": 10}, "tier_pm": [1000, 1100, 1200, 1300]}
   ]
 }

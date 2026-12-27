@@ -1,0 +1,49 @@
+name: C13 private relay UI evidence
+on:
+  push:
+    branches: ['qa/c13-recruit-ui-route', 'fix/c13-dom-story-sampling', 'fix/c13-localized-fight-heading']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Verify upstream engine and capture real pointer routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OVERDOGS_C13_EVIDENCE="$RUNNER_TEMP/c13-ui-frames"
+          export XDG_DATA_HOME="$RUNNER_TEMP/c13-save"
+          mkdir -p "$OVERDOGS_C13_EVIDENCE"
+          printf '%s\n' "$GITHUB_SHA" > "$OVERDOGS_C13_EVIDENCE/source-commit.txt"
+          curl -fLsS --retry 2 "https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --headless --path game --editor --import > "$OVERDOGS_C13_EVIDENCE/import.log" 2>&1
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy -s res://tests/test_c13_relay_ui.gd 2>&1 | tee "$OVERDOGS_C13_EVIDENCE/native.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error|FAIL C13 UI' "$OVERDOGS_C13_EVIDENCE/native.log"
+          grep -E 'C13_RELAY_UI checks=[0-9]+ failures=0 captures=44 renderer=X11' "$OVERDOGS_C13_EVIDENCE/native.log"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy -s res://tests/test_c13_relay_ui_dom.gd 2>&1 | tee "$OVERDOGS_C13_EVIDENCE/dom.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error|FAIL DOM UI' "$OVERDOGS_C13_EVIDENCE/dom.log"
+          grep -E 'DOM_UI_NATIVE checks=[0-9]+ failures=0 captures=4 renderer=X11' "$OVERDOGS_C13_EVIDENCE/dom.log"
+          cd "$OVERDOGS_C13_EVIDENCE"
+          test "$(find . -name '*.png' | wc -l)" -eq 48
+          sha256sum *.png > SHA256SUMS
+      - name: Preserve candidate evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c13-relay-ui-${{ github.sha }}
+          path: ${{ runner.temp }}/c13-ui-frames
+          retention-days: 7
+          if-no-files-found: error

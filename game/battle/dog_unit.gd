@@ -79,6 +79,9 @@ var kill_any: bool = false
 var draws: bool = false
 var below_pm: int = 0
 var new_mark_pm: int = 0
+var duration_ticks := 0
+## Exclusive expiry. Only a real eligible gust or magnet consumes the charge.
+var brace_until := -1
 
 var shell: bool = false
 ## Số mảnh giáp nung còn lại; bằng 0 sau khi vỡ. Vỏ ốc/bọ thường không dùng bộ đếm này.

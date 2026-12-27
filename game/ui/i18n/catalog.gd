@@ -1,6 +1,11 @@
 extends RefCounted
 ## Exact VI source messages, reviewed EN display only; IDs and proper dog names remain unchanged.
 const EN := {
+	"Bám chân": "Hold Fast",
+	"Trụ %d nhịp": "Brace: %d ticks",
+	"Mỗi 4 lượt, giữ chân một bạn trong 2 ô trước gió đẩy hoặc nam châm kéo đã báo. Chặn một lần dời ô, không chặn sát thương.": "Every 4 turns, brace one ally within 2 tiles against a warned gust or magnet. Stops one displacement, not damage.",
+	"Đốm chạy dọc lối đèn, đợi từng chân bước qua.": "Đốm runs along the lit path, waiting for every paw to pass.",
+	"Đến sân, nó dừng cạnh bát cơm còn ấm.": "At home, it stops beside the still-warm rice bowl.",
 	"Xoáy nhảy phóc qua bao thóc cuối kho.": "Xoáy clears the last grain sack in one leap.",
 	"Đến cửa, nó ngoái lại. Đủ cả đàn mới đi.": "At the door, Xoáy waits for the whole pack.",
 	"Mái chòi dột. Bông nằm trên ổ rơm khô.": "The hut roof leaks. Bông has a dry patch of straw.",

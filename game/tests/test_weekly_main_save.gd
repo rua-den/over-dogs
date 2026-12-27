@@ -184,6 +184,9 @@ func _run() -> void:
 	await open_menu()
 	ck(_app.screen.dog_buttons.tuyet.text.contains("Mượn") and not _app.player.state.dogs.has("tuyet"), "mượn Tuyết, không chiếm hữu")
 	for id: String in GameData.DOG_IDS:
+		if id=="dom":
+			ck(not _app.screen.dog_buttons.has(id), "M30 không được mượn Đốm trước biên nhận M82")
+			continue
 		var node: Button = _app.screen.dog_buttons[id]
 		var scale_factor := float(root.size.x) / root.get_visible_rect().size.x
 		ck(node.size.y * scale_factor >= 44 and node.get_global_rect().end.x <= _app.screen.get_global_rect().end.x + 1,

@@ -11,6 +11,7 @@ signal fight_finished(result: Dictionary)
 signal fight_started
 
 const UiTheme := preload("res://ui/ui_theme.gd")
+const Relay := preload("res://ui/relay_display.gd")
 const Board := preload("res://ui/board.gd")
 const ResultPanel := preload("res://ui/result_panel.gd")
 const Director := preload("res://ui/battle_fx/director.gd")
@@ -60,6 +61,12 @@ var speed_buttons: Dictionary = {}
 var confirm: Control
 
 var _selected: int = -1
+var relay_roster_builder: Callable
+var _reserve: Array[Dictionary] = []
+var _reserve_index := -1
+var _reserve_bar: HBoxContainer
+var _bench_action: Button
+var _relay_source: Array[Dictionary] = []
 ## The first campaign fight and opt-in practice require actual inspection and placement.
 var coach_skip: Button
 var _practice := false
@@ -97,11 +104,15 @@ var _overlay_host: Control
 func build(source_stage: Dictionary, source_formation: Array[int], source_squad: Array[Dictionary],
 		source_foe_pm: int, source_speed: int, overlay_host: Control) -> void:
 	stage = source_stage
-	squad = source_squad
+	squad = source_squad.duplicate(true)
+	_relay_source = squad.duplicate(true)
 	foe_pm = source_foe_pm
 	stage_name = OdLocale.encounter_title(stage, str(stage.get("name", GameData.stage(int(stage.id) if stage.id is int else 0).get("name", "Trận"))))
 	formation = source_formation.slice(0, squad.size())
-	if DogBattle.check(stage, formation, squad, foe_pm) != "":
+	var c13_title: bool = stage.get("id") is int and int(stage.id) in range(79,83) and String(stage.get("mode","")).is_empty()
+	if c13_title:
+		stage_name = Relay.stage_title(int(stage.id), stage_name)
+	if (_is_relay() and not _layout_usable()) or (not _is_relay() and DogBattle.check(stage, formation, squad, foe_pm) != ""):
 		formation = DEFAULT_CELLS.slice(0, squad.size())
 	speed = source_speed if source_speed in SPEEDS else 1
 	_overlay_host = overlay_host
@@ -120,6 +131,16 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if c13_title:
+		# Keep the whole authored postal-stage title even with the live
+		# counts alongside it on compact phones; max two natural lines.
+		title.name = "RestorationStageHeading"
+		title.add_theme_font_size_override("font_size",16)
+		title.clip_text = false
+		title.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		title.tooltip_text = stage_name
 	head.add_child(title)
 	_count_label = UiTheme.label("", 14, UiTheme.MUTED, true)
 	_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -145,12 +166,25 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	_loan_row.hide()
 
 	_hold_box = VBoxContainer.new()
-	_hold_box.visible = stage.goal == "hold" or _tower_deadline()
+	_hold_box.visible = stage.goal == "hold" or _tower_deadline() or _is_relay()
 	_hold_box.add_theme_constant_override("separation", 0)
 	add_child(_hold_box)
 	_clock_label = UiTheme.label("", 13, UiTheme.GOLD, true)
 	_clock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_hold_box.add_child(_clock_label)
+	if _is_relay():
+		var relay_head := HBoxContainer.new()
+		relay_head.alignment = BoxContainer.ALIGNMENT_CENTER
+		var mail := TextureRect.new()
+		mail.texture = Relay.BAG
+		mail.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		mail.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		mail.custom_minimum_size = Vector2(22,22)
+		mail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		relay_head.add_child(mail)
+		relay_head.add_child(_clock_label)
+		_hold_box.add_child(relay_head)
+	else:
+		_hold_box.add_child(_clock_label)
 	var clocks := HBoxContainer.new()
 	_hold_box.add_child(clocks)
 	_ally_label = UiTheme.label("", 15, UiTheme.ALLY, true)
@@ -179,6 +213,9 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	_learning_row.hide()
 	add_child(_learning_row)
 
+	if _is_relay():
+		_reserve_bar = _bar()
+		_reserve_bar.name = "RelayReserveTray"
 	_setup_bar = _bar()
 	team_button = UiTheme.button("Đội", choose_team.emit, Vector2(54, 54))
 	UiTheme.icon_only(team_button, "team", "Đội")
@@ -187,6 +224,11 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	reset_button = UiTheme.button("Xếp lại", reset_formation, Vector2(54, 54))
 	UiTheme.icon_only(reset_button, "reset", "Xếp lại")
 	_setup_bar.add_child(reset_button)
+	if _is_relay():
+		_bench_action = UiTheme.button("", _bench_selected, Vector2(52, 52))
+		_bench_action.name = "RelayBenchSelected"
+		UiTheme.icon_only(_bench_action,"remove", Relay.tr2("Cho cún nghỉ trận này", "Bench for this delivery"))
+		_setup_bar.add_child(_bench_action)
 	start_button = UiTheme.button("Bắt đầu", func() -> void: start(), Vector2(0, 54))
 	UiTheme.decorate(start_button, "sword")
 	start_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -394,7 +436,20 @@ static func has_campaign_setup_tip(encounter: Dictionary) -> bool:
 
 func _refresh_setup() -> void:
 	BattleMusic.begin(self)
-	sim = DogBattle.create(stage, formation, squad, foe_pm)
+	if _is_relay():
+		sim = DogBattle.setup_view(stage, formation, squad, foe_pm)
+		var valid := sim != null and _relay_legal()
+		start_button.disabled = not valid
+		UiTheme.set_gold(start_button, valid)
+		start_button.tooltip_text = "" if valid else Relay.tr2("Đặt một cún của bạn lên túi thư.", "Place one of your dogs on the mailbag.")
+		_rebuild_reserve()
+		if sim == null:
+			board.hide()
+			_text_label.text = Relay.tr2("Đội hình không hợp lệ. Bấm xếp lại.", "Invalid formation. Reset to arrange your dogs.")
+			return
+		board.show()
+	else:
+		sim = DogBattle.create(stage, formation, squad, foe_pm)
 	board.selected_id = _selected
 	board.range_id = _selected
 	board.card.visible = false
@@ -402,7 +457,17 @@ func _refresh_setup() -> void:
 	_text_label.accessibility_name = ""
 	board.show_sim(sim, false, squad)
 	_update_status()
-	if _selected >= 0:
+	if _is_relay():
+		if _reserve_index >= 0:
+			_text_label.text = Relay.tr2("Chạm một ô trống bên mình để đưa cún vào.", "Tap an empty allied cell to put this dog back.")
+		elif _selected >= 0:
+			_show_unit_card(_selected)
+			_text_label.text = Relay.tr2("Chạm ô để dời cún, hoặc bấm dấu trừ để cho nghỉ.", "Tap a cell to move, or minus to bench this dog.")
+		elif start_button.disabled:
+			_text_label.text = start_button.tooltip_text
+		else:
+			_text_label.text = Relay.tr2("Cún mang túi tự đi theo các đèn. Đừng để cún gục.", "The carrier follows the lamps. Keep it standing.")
+	elif _selected >= 0:
 		_text_label.text = OdLocale.text("Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ.")
 		_show_unit_card(_selected)
 	elif stage.has("split_actor"):
@@ -455,6 +520,7 @@ func _refresh_setup() -> void:
 		if tip.is_empty() and stage.id is int and stage.get("mode", "") == "":
 			tip = String(GameData.stage(stage.id).get("tip", ""))
 		_text_label.text = OdLocale.text(tip) if not tip.is_empty() else OdLocale.text("Kéo để xếp đội · Chạm để xem chiêu")
+		if stage.id is int and stage.id == 79: _text_label.text = Relay.tip(79, tip)
 
 	# Luật của các mode riêng có trong dữ liệu, không đánh đổi hướng dẫn chiến dịch.
 	if _selected < 0 and stage.get("mode", "") in ["tower", "weekly"]:
@@ -536,6 +602,25 @@ func _drop_cell(from: int, to: int) -> void:
 func tap_cell(cell: int) -> void:
 	if mode != Mode.SETUP:
 		return
+	if sim == null or (_is_relay() and cell in stage.get("blocked_cells", [])):
+		return
+	if _is_relay() and _reserve_index >= 0:
+		if cell >= 15 and cell < Board.COLS * Board.ROWS and not formation.has(cell):
+			var ids := squad.map(func(d: Dictionary) -> String: return d.id)
+			var restored: String = _reserve[_reserve_index].id
+			var canonical := _relay_source.map(func(d: Dictionary) -> String: return d.id)
+			var insert_at := 0
+			for id: String in ids:
+				if canonical.find(id) < canonical.find(restored): insert_at += 1
+			ids.insert(insert_at, restored)
+			var refreshed := _relay_rebuild(ids)
+			if refreshed.is_empty(): return
+			squad = refreshed
+			_reserve.remove_at(_reserve_index)
+			formation.insert(insert_at,cell)
+			_reserve_index = -1
+			_refresh_setup()
+		return
 	var here := formation.find(cell)
 	var previous := formation.duplicate()
 	for unit: DogUnit in sim.units:
@@ -558,7 +643,7 @@ func tap_cell(cell: int) -> void:
 		if here >= 0:
 			formation[here] = from
 		_selected = -1
-		formation_changed.emit(formation)
+		if not _is_relay(): formation_changed.emit(formation)
 	if coach_step >= 0 and coach_step < 2:
 		if previous != formation:
 			_coach_moved = true
@@ -570,15 +655,25 @@ func tap_cell(cell: int) -> void:
 
 
 func reset_formation() -> void:
+	if _is_relay():
+		var ids := _relay_source.map(func(d: Dictionary) -> String: return d.id)
+		var refreshed := _relay_rebuild(ids)
+		if not refreshed.is_empty(): squad = refreshed
+		else: squad = _relay_source.duplicate(true)
+		_reserve.clear()
+		_reserve_index = -1
 	formation = DEFAULT_CELLS.slice(0, squad.size())
 	_selected = -1
-	formation_changed.emit(formation)
+	if not _is_relay(): formation_changed.emit(formation)
 	_refresh_setup()
 
 
 func start() -> void:
-	if coach_step >= 0 and coach_step < 2:
+	if (coach_step >= 0 and coach_step < 2) or (_is_relay() and not _relay_legal()):
 		return
+	if _is_relay():
+		_reserve_bar.hide()
+		_reserve_index = -1
 	_text_label.remove_theme_color_override("font_color")
 	_text_label.remove_theme_font_size_override("font_size")
 	add_theme_constant_override("separation", 6)
@@ -615,7 +710,7 @@ func start() -> void:
 	board.selected_id = -1
 	board.range_id = -1
 	board.show_sim(sim, true, _start_squad)
-	_text_label.text = OdLocale.text("Thanh vàng (lượt) đầy → cún tự đánh.")
+	_text_label.text = Relay.tr2("Bảo vệ cún mang thư tới đèn cuối.", "Protect the carrier to the final lamp.") if _is_relay() else OdLocale.text("Thanh vàng (lượt) đầy → cún tự đánh.")
 	_update_status()
 	_intro_left = INTRO_MS
 	fight_started.emit()
@@ -779,7 +874,10 @@ func _update_status() -> void:
 	_loan_count.text = OdLocale.text("Mượn %d", loans)
 	_loan_row.tooltip_text = OdLocale.text("Cún mượn tạm, chưa thuộc đàn.")
 	_loan_row.accessibility_name = _loan_count.text + " · " + _loan_row.tooltip_text
-	if stage.goal == "hold":
+	if _is_relay():
+		_clock_label.text = Relay.progress(sim.relay_next, stage.relay.waypoints.size())
+		_clock_label.accessibility_name = _clock_label.text
+	elif stage.goal == "hold":
 		_clock_label.text = OdLocale.text("Trận %s / 90 giây · giữ 2/3 cọc", UiTheme.seconds(sim.tick * DogBattle.TICK_MS))
 		_ally_label.text = OdLocale.text("● Đàn %s / 20s", UiTheme.seconds(sim.hold_ms[0]))
 		_foe_label.text = OdLocale.text("Quái %s / 20s ▼", UiTheme.seconds(sim.hold_ms[1]))
@@ -871,3 +969,91 @@ func _exit_tree() -> void:
 		finish_loading()
 	BattleMusic.end(self)
 	_close_overlays()
+
+func _is_relay() -> bool:
+	return stage.get("goal", "") == "relay"
+
+
+func _relay_rebuild(ids: Array) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not relay_roster_builder.is_valid(): return out
+	var rows: Array = relay_roster_builder.call(ids)
+	if rows.size() != ids.size(): return out
+	for id: String in ids:
+		for row: Dictionary in rows:
+			if row.id == id and row.get("loaned",true) == false:
+				out.append(row)
+				break
+	if out.size() != ids.size(): out.clear()
+	return out
+
+
+## Reopen only an explicitly chosen, proven stage-local retry. Never emit a save change.
+func restore_relay_layout(ids: Array, cells: Array[int]) -> bool:
+	if not _is_relay() or ids.size() != cells.size() or ids.is_empty(): return false
+	var updated := _relay_rebuild(ids)
+	if updated.is_empty() or DogBattle.check(stage,cells,updated,foe_pm) != "": return false
+	squad = updated
+	formation.assign(cells)
+	_reserve.clear()
+	for unit: Dictionary in _relay_source:
+		if unit.id not in ids: _reserve.append(unit)
+	_reserve_index = -1
+	enter_setup()
+	return true
+
+
+func _layout_usable() -> bool:
+	if squad.is_empty() or squad.size() != formation.size(): return false
+	var unique := {}
+	for at: int in formation:
+		if at < 15 or at >= 30 or unique.has(at) or at in stage.get("blocked_cells", []): return false
+		unique[at] = true
+	return true
+
+
+func _relay_legal() -> bool:
+	for dog: Dictionary in squad:
+		if typeof(dog.get("loaned")) != TYPE_BOOL or dog.loaned: return false
+	return DogBattle.check(stage, formation, squad, foe_pm).is_empty()
+
+
+func _bench_selected() -> void:
+	if mode != Mode.SETUP or _selected < 0 or _selected >= squad.size() or squad.size() <= 1: return
+	var ids := squad.map(func(d: Dictionary) -> String: return d.id)
+	ids.remove_at(_selected)
+	var refreshed := _relay_rebuild(ids)
+	if refreshed.is_empty(): return
+	_reserve.append(squad[_selected])
+	squad = refreshed
+	formation.remove_at(_selected)
+	_reserve_index = -1
+	_selected = -1
+	_refresh_setup()
+
+
+func _select_reserve(i: int) -> void:
+	if mode != Mode.SETUP or i < 0 or i >= _reserve.size(): return
+	_selected = -1
+	_reserve_index = -1 if _reserve_index == i else i
+	_refresh_setup()
+
+
+func _rebuild_reserve() -> void:
+	_bench_action.visible = _selected >= 0 and squad.size() > 1 and relay_roster_builder.is_valid()
+	for n: Node in _reserve_bar.get_children():
+		_reserve_bar.remove_child(n)
+		n.queue_free()
+	_reserve_bar.visible = not _reserve.is_empty()
+	for i: int in _reserve.size():
+		var dog: Dictionary = _reserve[i]
+		var btn := UiTheme.button("", _select_reserve.bind(i), Vector2(52,52))
+		btn.name = "RelayReserve%d" % i
+		var path := "res://assets/portraits/%s.webp" % GameData.dog(dog.id).art
+		btn.icon = load(path) if ResourceLoader.exists(path) else UiTheme.icon("paw")
+		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		btn.add_theme_constant_override("icon_max_width",32)
+		btn.tooltip_text = Relay.tr2("Đưa %s vào sân", "Return %s to the field") % dog.name
+		btn.accessibility_name = btn.tooltip_text
+		UiTheme.set_gold(btn, _reserve_index == i)
+		_reserve_bar.add_child(btn)

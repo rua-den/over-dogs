@@ -124,6 +124,13 @@ func _draw() -> void:
 				if k > 0.0 and k < 1.0:
 					draw_circle(from.lerp(to, u) + Vector2((i % 3 - 1) * s * 0.12, s * 0.30 - k * s * 0.12),
 							s * (0.07 + 0.12 * k), Color(0.93, 0.84, 0.66, 0.9 * (1.0 - k)))
+		"paw_anchor":
+			# Two pegs meet the ground under the target's paws, not a shield bubble.
+			var gold := Color(1.0,0.78,0.32,fade)
+			for side: float in [-1.0,1.0]:
+				var foot := to + Vector2(side*s*0.22,s*0.27)
+				draw_line(foot-Vector2(0,s*0.13),foot+Vector2(0,s*0.05),gold,maxf(2,s*0.045),true)
+				draw_line(foot-Vector2(s*0.1,0),foot+Vector2(s*0.1,0),gold,maxf(2,s*0.035),true)
 		"circle":
 			var a := t * TAU * 1.3
 			draw_arc(to, s * 0.55, a - PI * 1.5, a, 30, Color(1, 0.93, 0.6, fade), 4.0, true)

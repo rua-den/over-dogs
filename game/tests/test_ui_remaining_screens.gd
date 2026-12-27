@@ -106,7 +106,7 @@ func run()->void:
 		await frames()
 		for pose:int in 3:
 			var p:Control=main.screen
-			check(p.pose==pose and p._views.size()==12,"photo pose and roster")
+			check(p.pose==pose and p._views.size()==13,"photo pose and roster")
 			for dog:Control in p._views:
 				check(Rect2(Vector2.ZERO,Vector2(p._stage.size)).encloses(Rect2(dog.position,dog.size)),"photo input bounds")
 			await actual(p.pose_button,"change pose")
