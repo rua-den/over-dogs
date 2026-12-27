@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['work/ran-nuoc-idle-imagegen-v001']
-    paths: ['game/project.godot','.github/workflows/ran-nuoc-web-release.yml']
+    paths: ['game/project.godot','.github/workflows/ran-nuoc-web-release.yml','docs/qa/ran-nuoc-art/check-pack.py']
 permissions:
   contents: read
 jobs:
