@@ -105,4 +105,5 @@ func run() -> void:
 	for side: int in [44,100]:
 		for bars: bool in [false,true]: await plate(side,bars,art)
 	print("DOM_UI_NATIVE checks=%d failures=%d captures=%d renderer=%s" % [ck_count,fails,captures,DisplayServer.get_name()])
+	if fails==0: print("PASS test_c13_relay_ui_dom: %d checks" % ck_count)
 	quit(1 if fails else 0)
