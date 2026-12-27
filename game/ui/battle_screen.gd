@@ -676,7 +676,7 @@ func tap_cell(cell: int) -> void:
 		if here >= 0:
 			formation[here] = from
 		_selected = -1
-		if not _is_relay(): formation_changed.emit(formation)
+		if not _is_relay() and not _is_paired(): formation_changed.emit(formation)
 	if coach_step >= 0 and coach_step < 2:
 		if previous != formation:
 			_coach_moved = true
@@ -697,7 +697,7 @@ func reset_formation() -> void:
 		_reserve_index = -1
 	formation = DEFAULT_CELLS.slice(0, squad.size())
 	_selected = -1
-	if not _is_relay(): formation_changed.emit(formation)
+	if not _is_relay() and not _is_paired(): formation_changed.emit(formation)
 	_refresh_setup()
 
 

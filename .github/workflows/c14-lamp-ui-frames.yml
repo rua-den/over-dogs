@@ -1,0 +1,46 @@
+name: C14 native lamp UI evidence
+on:
+  push:
+    branches: ['work/c14-garden-ui']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Verify upstream engine and capture real pointer routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OVERDOGS_C14_EVIDENCE="$RUNNER_TEMP/c14-ui-frames"
+          export XDG_DATA_HOME="$RUNNER_TEMP/c14-save"
+          mkdir -p "$OVERDOGS_C14_EVIDENCE"
+          printf '%s\n' "$GITHUB_SHA" > "$OVERDOGS_C14_EVIDENCE/source-commit.txt"
+          curl -fLsS --retry 2 "https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --headless --path game --editor --import > "$OVERDOGS_C14_EVIDENCE/import.log" 2>&1
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy -s res://tests/test_c14_garden_ui.gd 2>&1 | tee "$OVERDOGS_C14_EVIDENCE/native.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error|FAIL GARDEN UI' "$OVERDOGS_C14_EVIDENCE/native.log"
+          grep -E 'C14_GARDEN_UI checks=[0-9]+ failures=0 captures=[1-9][0-9]+ renderer=X11' "$OVERDOGS_C14_EVIDENCE/native.log"
+          cd "$OVERDOGS_C14_EVIDENCE"
+          test "$(find . -name '*.png' | wc -l)" -ge 48
+          sha256sum *.png > SHA256SUMS
+      - name: Preserve actual frames including failed captures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: c14-lamp-ui-${{ github.sha }}
+          path: ${{ runner.temp }}/c14-ui-frames
+          retention-days: 7
+          if-no-files-found: error
