@@ -1,0 +1,145 @@
+index.apple-touch-icon.png 28818 1d969b73ffc92f8798c19fd3cbd28197d5d28b41262616777736d39c45fa6c02
+index.audio.worklet.js 7298 5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3
+index.audio.position.worklet.js 2968 9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9
+engine.bin 9564619 c69e90b67795bbefcc0346fcf9542fc9182c793ec6c07d0a34333bc53068d486
+index.html 12580 e6dc6fc48026f2ceaae2c3559219b7bc7d5648881352f63574d7128d6bb35d60
+index.icon.png 70497 aebb196618478f854db2173b3915871a57b3b1b9b3bd0331753aa91443fe77f9
+index.js 283224 f33cfbaba74a92b9948978f26cbc5ab1cdf3630704d735c3d68c196086f5319e
+index.pck 23729652 58771325ae3656090b6eeb78e5291407f472cbbcb43b687e23a1540d1c500443
+index.png 70469 939d5d8091785cb41780d43376c0de70d45673a4e47051b66f78ca5912ee648d
+milo-run.png 793830 22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d
+archive 34565199 eab774f0ae6fb3b09f188f520f02e4b4d69e6ff766887798a0804454c6b6e4c5
+{
+  "baseline": {
+    "bytes": 23304376,
+    "sha256": "9cc8928122e2944bd7dbdc0480f5b7645109e79b72eed8fd6aa0da28d6cf3eb3",
+    "entries": 772,
+    "payload": 23229220,
+    "overhead": 75156
+  },
+  "candidate": {
+    "bytes": 23729652,
+    "sha256": "58771325ae3656090b6eeb78e5291407f472cbbcb43b687e23a1540d1c500443",
+    "entries": 783,
+    "payload": 23653494,
+    "overhead": 76158
+  },
+  "entries_MD5_check": "PASS",
+  "excluded_tests_and_tools": "PASS",
+  "net_bytes": 425276,
+  "payload_net_bytes": 424274,
+  "overhead_net_bytes": 1002,
+  "estimated_room_before_target_24MB": 270348,
+  "actual_PCK_under_24MB": true,
+  "actual_PCK_under_25MiB": true,
+  "terrain_room_after_preferred_250KB_reserve": 20348,
+  "terrain_room_after_owner600KB_total_net": 174724,
+  "groups": {
+    "metadata_and_other": 278,
+    "new_dog": 277621,
+    "terrain": 123593,
+    "compiled_scripts": 20736,
+    "data": 2046
+  },
+  "added": [
+    ".godot/imported/dalmatian.webp-3aecf9888e823a7e1c54172ecc52596e.ctex",
+    ".godot/imported/dalmatian_idle.png-ca4fef6f22f7e866eb5f9591f9358e46.ctex",
+    ".godot/imported/dalmatian_run.png-d52c004ecd122ef1553337fc2400caf4.ctex",
+    ".godot/imported/ground-buu-tram.webp-84e4b254f79c07f38d43e2ebb2d18cdb.ctex",
+    "assets/bg/ground-buu-tram.webp.import",
+    "assets/portraits/dalmatian.webp.import",
+    "assets/sprites/dalmatian_idle.png.import",
+    "assets/sprites/dalmatian_run.json",
+    "assets/sprites/dalmatian_run.png.import",
+    "ui/relay_display.gd.remap",
+    "ui/relay_display.gdc"
+  ],
+  "removed": [],
+  "unchanged": 739,
+  "old_uid_count": 369,
+  "candidate_uid_count": 374,
+  "uid_added": {
+    "res://assets/bg/ground-buu-tram.webp": 9150738505219743401,
+    "res://assets/portraits/dalmatian.webp": 8813240912638086805,
+    "res://assets/sprites/dalmatian_idle.png": 5048320310730782724,
+    "res://assets/sprites/dalmatian_run.png": 1003393807399292372,
+    "res://ui/relay_display.gd": 136107119290427531
+  },
+  "uid_removed": {},
+  "uid_changed": {},
+  "main_scene_single_typed_generated_id_only": true,
+  "old_ground_ctex_sizes": [
+    111020,
+    144318,
+    157426,
+    167934,
+    183250,
+    195514,
+    196818,
+    199286,
+    201940,
+    205174,
+    206100,
+    209784,
+    288584,
+    342052,
+    370900,
+    394170,
+    395564,
+    432082
+  ],
+  "source_scope_review": "REQUIRED",
+  "physical_android": "NOT_RUN",
+  "deployment": "NOT_RUN"
+}
+PAYLOAD DELTA
+        0 .godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn
+     3264 .godot/imported/dalmatian.webp-3aecf9888e823a7e1c54172ecc52596e.ctex
+    67008 .godot/imported/dalmatian_idle.png-ca4fef6f22f7e866eb5f9591f9358e46.ctex
+   202340 .godot/imported/dalmatian_run.png-d52c004ecd122ef1553337fc2400caf4.ctex
+   123388 .godot/imported/ground-buu-tram.webp-84e4b254f79c07f38d43e2ebb2d18cdb.ctex
+      235 .godot/uid_cache.bin
+      205 assets/bg/ground-buu-tram.webp.import
+      199 assets/portraits/dalmatian.webp.import
+      203 assets/sprites/dalmatian_idle.png.import
+     4406 assets/sprites/dalmatian_run.json
+      201 assets/sprites/dalmatian_run.png.import
+     1592 battle/dog_battle.gdc
+       66 battle/dog_unit.gdc
+     1480 battle/late_terrain.gdc
+     1725 data/campaign.json
+      288 data/dogs.json
+       33 data/economy.json
+       96 meta/challenges.gdc
+      392 meta/game_data.gdc
+       99 meta/loss_hint.gdc
+     1583 meta/player.gdc
+        5 meta/progression.gdc
+        0 project.binary
+       68 ui/battle_fx/director.gdc
+      248 ui/battle_fx/effect.gdc
+       98 ui/battle_fx/texts.gdc
+     6401 ui/battle_screen.gdc
+       30 ui/bench_screen.gdc
+      526 ui/board.gdc
+      388 ui/i18n/catalog.gdc
+     1361 ui/main.gdc
+       43 ui/relay_display.gd.remap
+     3767 ui/relay_display.gdc
+      136 ui/result_panel.gdc
+      581 ui/screens/dog.gdc
+       38 ui/screens/dog_skill_art.gdc
+       77 ui/screens/dog_view.gdc
+     1070 ui/screens/map.gdc
+       25 ui/screens/photo.gdc
+      153 ui/screens/reward.gdc
+       64 ui/screens/weekly.gdc
+        1 ui/sprite_db.gdc
+      109 ui/story/recruit_relay.gdc
+      282 ui/unit_token.gdc
+REMAP PASS assets/bg/ground-buu-tram.webp.import {'uid': 'uid://d3mxldeubxoqj', 'path': '.godot/imported/ground-buu-tram.webp-84e4b254f79c07f38d43e2ebb2d18cdb.ctex'} 123388 5f7baad2f604032bb9c0f4a8764d27991179f338015b02013d91fd6e0da37dfd
+REMAP PASS assets/portraits/dalmatian.webp.import {'uid': 'uid://dxtg14qbopp78', 'path': '.godot/imported/dalmatian.webp-3aecf9888e823a7e1c54172ecc52596e.ctex'} 3264 d4b470fa06e1525d4073f61eebcfb1bc5714712eb55f979704f1b002238566eb
+REMAP PASS assets/sprites/dalmatian_idle.png.import {'uid': 'uid://cd6pdlh1wfqym', 'path': '.godot/imported/dalmatian_idle.png-ca4fef6f22f7e866eb5f9591f9358e46.ctex'} 67008 edccf942ba28716e28099d93d89edc7302db356fe9a0c8e29a2ed4833614d405
+REMAP PASS assets/sprites/dalmatian_run.png.import {'uid': 'uid://okb0qk23a2yy', 'path': '.godot/imported/dalmatian_run.png-d52c004ecd122ef1553337fc2400caf4.ctex'} 202340 d84915230798e3c2de5e7fb36d34502b561a9c2987ca6e2122eb7ad081aca22a
+compiled changed ['battle/dog_battle.gdc', 'battle/dog_unit.gdc', 'battle/late_terrain.gdc', 'meta/challenges.gdc', 'meta/game_data.gdc', 'meta/loss_hint.gdc', 'meta/player.gdc', 'meta/progression.gdc', 'ui/battle_fx/director.gdc', 'ui/battle_fx/effect.gdc', 'ui/battle_fx/texts.gdc', 'ui/battle_screen.gdc', 'ui/bench_screen.gdc', 'ui/board.gdc', 'ui/i18n/catalog.gdc', 'ui/main.gdc', 'ui/result_panel.gdc', 'ui/screens/dog.gdc', 'ui/screens/dog_skill_art.gdc', 'ui/screens/dog_view.gdc', 'ui/screens/map.gdc', 'ui/screens/photo.gdc', 'ui/screens/reward.gdc', 'ui/screens/weekly.gdc', 'ui/sprite_db.gdc', 'ui/story/recruit_relay.gdc', 'ui/unit_token.gdc'] compiled identical despite source change []
+PASS 772 -> 783 entries, added 11 payload changed 33 UID 369 -> 374 all prior unchanged; exact new remaps, UIDs, JSON source blobs, version-only project; one exact reviewed terrain; old textures byte-identical; owner +600KB cap PASS.
