@@ -40,7 +40,9 @@ func test_route()->bool:
 			if not await push(app.screen.reward_button,"old saved pending reward visible"):return false
 		if not ck(app.screen_name=="reward" and app.screen.arrivals.has("dom"),"old story asset still reachable"):return false
 		if not await push(app.screen.skip_button,"finish original pending arrival"):return false
-		if not await push(app.screen.home_button,"original pending reward acknowledged"):return false
+		if app.screen_name=="reward":
+			if not await push(app.screen.home_button,"original pending reward acknowledged"):return false
+		if not ck(app.screen_name=="home","after acknowledging pending story returned to Yard"):return false
 		if not ck(app.player.state.seen.has("story:dom") and app.player.state.team==team and app.player.state.dogs==dogs,"kept receipt, gear and prior party"):return false
 		print("M82_PENDING_RESCUE_REINSTATED original_story_seen=true no_new_dog=true")
 	for n in range(83,87):
