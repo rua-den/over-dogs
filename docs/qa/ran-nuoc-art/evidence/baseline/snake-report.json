@@ -1,0 +1,3276 @@
+{
+	"checks": 926,
+	"failures": 0,
+	"fixture": "Synthetic valid prior claims and deterministic legal formation; actual named Map/Board and unmodified event-driven battle presentation. No organic progress, phone performance, or forced actor facing claimed.",
+	"native_framebuffer": true,
+	"routes": [
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "vi",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 20
+			},
+			"px": [
+				320,
+				568
+			],
+			"setup_verified": true,
+			"stage": 41
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "vi",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 20
+			},
+			"px": [
+				320,
+				568
+			],
+			"setup_verified": true,
+			"stage": 45
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "vi",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 10
+			},
+			"px": [
+				320,
+				568
+			],
+			"setup_verified": true,
+			"stage": 48
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "vi",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 10
+			},
+			"px": [
+				320,
+				568
+			],
+			"setup_verified": true,
+			"stage": 49
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "vi",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 10
+			},
+			"px": [
+				320,
+				568
+			],
+			"setup_verified": true,
+			"stage": 59
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "en",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 20
+			},
+			"px": [
+				412,
+				915
+			],
+			"setup_verified": true,
+			"stage": 41
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "en",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 20
+			},
+			"px": [
+				412,
+				915
+			],
+			"setup_verified": true,
+			"stage": 45
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "en",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 10
+			},
+			"px": [
+				412,
+				915
+			],
+			"setup_verified": true,
+			"stage": 48
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "en",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 10
+			},
+			"px": [
+				412,
+				915
+			],
+			"setup_verified": true,
+			"stage": 49
+		},
+		{
+			"formation": [
+				22,
+				16,
+				18,
+				25,
+				29
+			],
+			"lang": "en",
+			"map_return": true,
+			"observed": {
+				"fight": 3,
+				"swoop": 10
+			},
+			"px": [
+				412,
+				915
+			],
+			"setup_verified": true,
+			"stage": 59
+		}
+	],
+	"screens": [
+		{
+			"crop": [
+				18.0,
+				52.0,
+				93.0,
+				68.0
+			],
+			"cta": [
+				68.0,
+				576.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "vi-320x568-m41-map.png",
+			"foe_accessibility": "Rắn nước ×1",
+			"lang": "vi",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				320,
+				568
+			],
+			"preview": [
+				78.0,
+				495.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 908,
+			"sha256": "6bc39d4e780dd9581f31c5f3bd6de8be002e55a97d09aeb8d99ec977d5d47e3e",
+			"snake_preview": "res://assets/sprites/bog-toad_idle.png",
+			"stage": 41
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				463.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m41-setup.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 434,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 434,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 556,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "rat",
+					"cell": 4,
+					"hp": 377,
+					"id": "chuot"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 978,
+			"sha256": "f290f31dfd9405ce77d81f7ac6e1a18b0428a272c106c68dcc7c7b81c72b6c8c",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 2,
+					"clock_msec": 1128.38083333507,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 0,
+					"id": 7,
+					"max_hp": 556,
+					"position": [
+						146.0,
+						91.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 556
+				}
+			],
+			"stage": 41,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m41-fight.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 434,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 434,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 556,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "rat",
+					"cell": 4,
+					"hp": 377,
+					"id": "chuot"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 998,
+			"sha256": "cf12264b2cd44af1a17c9eb3ec33f9083133cd49e51425f6dd01171c4232b148",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 2,
+					"clock_msec": 1859.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 309,
+					"id": 7,
+					"max_hp": 556,
+					"position": [
+						146.0,
+						106.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 556
+				}
+			],
+			"stage": 41,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 7,
+				"effects": [
+					{
+						"amount": 80,
+						"from": 562,
+						"kind": "damage",
+						"to": 482,
+						"unit": 0
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 0,
+				"tick": 20
+			},
+			"file": "vi-320x568-m41-snake-attack.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 282,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 318,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 7,
+					"hp": 556,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "rat",
+					"cell": 14,
+					"hp": 377,
+					"id": "chuot"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "snake-attack",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1021,
+			"sha256": "d3d01d81aa87542babbfec154db000ed7699cce92ef5cc0a9d02f629df29fbcd",
+			"snake_tokens": [
+				{
+					"activity": "toad_hop",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 7,
+					"clock_msec": 6959.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 60,
+					"id": 7,
+					"max_hp": 556,
+					"position": [
+						146.0,
+						174.0,
+						68.0,
+						67.9999847412109
+					],
+					"shown_hp": 556
+				}
+			],
+			"stage": 41,
+			"tick": 20
+		},
+		{
+			"crop": [
+				18.0,
+				52.0,
+				93.0,
+				68.0
+			],
+			"cta": [
+				68.0,
+				576.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "vi-320x568-m45-map.png",
+			"foe_accessibility": "Rắn nước ×1",
+			"lang": "vi",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				320,
+				568
+			],
+			"preview": [
+				135.0,
+				495.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 955,
+			"sha256": "c01f39cf1eb4aeb674dbae761ea5f8fabd5bb2acc3200b58715dfee59dc58da3",
+			"snake_preview": "res://assets/sprites/bog-toad_idle.png",
+			"stage": 45
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				463.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m45-setup.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 7,
+					"hp": 1319,
+					"id": "ran-dau-dan"
+				},
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 458,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 458,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 587,
+					"id": "ran-nuoc"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 998,
+			"sha256": "e94edae70a48e0c23cf5175f5b49e93c665405d26b5548cf816909d48bc057f4",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 2,
+					"clock_msec": 1123.105,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 0,
+					"id": 8,
+					"max_hp": 587,
+					"position": [
+						146.0,
+						91.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 587
+				}
+			],
+			"stage": 45,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m45-fight.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 7,
+					"hp": 1319,
+					"id": "ran-dau-dan"
+				},
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 458,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 458,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 587,
+					"id": "ran-nuoc"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1020,
+			"sha256": "c3e62d3c3e9316f41f4c12ad7b5e5c04326c2964a1706b8b88b2be9ced119dd3",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 2,
+					"clock_msec": 1996.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 309,
+					"id": 8,
+					"max_hp": 587,
+					"position": [
+						146.0,
+						106.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 587
+				}
+			],
+			"stage": 45,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 8,
+				"effects": [
+					{
+						"amount": 85,
+						"from": 612,
+						"kind": "damage",
+						"to": 527,
+						"unit": 0
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 0,
+				"tick": 20
+			},
+			"file": "vi-320x568-m45-snake-attack.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 6,
+					"hp": 1319,
+					"id": "ran-dau-dan"
+				},
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 297,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 340,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 7,
+					"hp": 587,
+					"id": "ran-nuoc"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "snake-attack",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1030,
+			"sha256": "a0996da284a28dcaa40397edc05b79ae8440e16fe9d56fcda3c66ed18c1e30ca",
+			"snake_tokens": [
+				{
+					"activity": "toad_hop",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 7,
+					"clock_msec": 7096.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 60,
+					"id": 8,
+					"max_hp": 587,
+					"position": [
+						146.0,
+						174.0,
+						68.0,
+						67.9999847412109
+					],
+					"shown_hp": 587
+				}
+			],
+			"stage": 45,
+			"tick": 20
+		},
+		{
+			"crop": [
+				18.0,
+				52.0,
+				93.0,
+				68.0
+			],
+			"cta": [
+				68.0,
+				576.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "vi-320x568-m48-map.png",
+			"foe_accessibility": "Rắn nước ×2",
+			"lang": "vi",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				320,
+				568
+			],
+			"preview": [
+				21.0,
+				495.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 1067,
+			"sha256": "5c12659ffeefadc14525c65bb0b9d9224d2b902cccf7e77cef7698c6b7972368",
+			"snake_preview": "res://assets/sprites/bog-toad_idle.png",
+			"stage": 48
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				463.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m48-setup.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 6,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 8,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 10,
+					"hp": 397,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 397,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 1145,
+					"id": "ran-dau-dan"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 999,
+			"sha256": "e6fea413efa7d8c40260a5ed093f49f93a6c95eec0c17ed25d2a086637858969",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 6,
+					"clock_msec": 718.333333333333,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 5,
+					"max_hp": 510,
+					"position": [
+						78.0,
+						159.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				},
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 8,
+					"clock_msec": 855.333333333333,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 510,
+					"position": [
+						214.0,
+						159.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				}
+			],
+			"stage": 48,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m48-fight.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 6,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 8,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 10,
+					"hp": 397,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 397,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 1145,
+					"id": "ran-dau-dan"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1014,
+			"sha256": "58577c8b6d5d73692c05c5eb57adc6ec64c609622e8eee0b4cb214051bcd980c",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 6,
+					"clock_msec": 1585.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 309,
+					"id": 5,
+					"max_hp": 510,
+					"position": [
+						78.0,
+						174.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				},
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 8,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 309,
+					"id": 6,
+					"max_hp": 510,
+					"position": [
+						214.0,
+						174.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				}
+			],
+			"stage": 48,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				460.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 95,
+						"from": 375,
+						"kind": "damage",
+						"to": 280,
+						"unit": 2
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 2,
+				"tick": 10
+			},
+			"file": "vi-320x568-m48-snake-attack.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 11,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 8,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 15,
+					"hp": 289,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 397,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 7,
+					"hp": 1145,
+					"id": "ran-dau-dan"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "snake-attack",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1054,
+			"sha256": "ce04ae6b9c50b153e9e91089331ad2aabc40c097ddc61d3886c2314aa787706d",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 11,
+					"clock_msec": 3685.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 30,
+					"id": 5,
+					"max_hp": 510,
+					"position": [
+						78.0,
+						174.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				},
+				{
+					"activity": "toad_hop",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 8,
+					"clock_msec": 3822.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 30,
+					"id": 6,
+					"max_hp": 510,
+					"position": [
+						214.0,
+						174.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				}
+			],
+			"stage": 48,
+			"tick": 10
+		},
+		{
+			"crop": [
+				18.0,
+				52.0,
+				93.0,
+				68.0
+			],
+			"cta": [
+				68.0,
+				576.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "vi-320x568-m49-map.png",
+			"foe_accessibility": "Rắn nước ×1",
+			"lang": "vi",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				320,
+				568
+			],
+			"preview": [
+				78.0,
+				495.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 1054,
+			"sha256": "0afff85ba419f3425155fed6a0a24a29b741800e5b72b73779840174f766b3b4",
+			"snake_preview": "res://assets/sprites/bog-toad_idle.png",
+			"stage": 49
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				108.0,
+				344.0,
+				419.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m49-setup.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 10,
+					"hp": 504,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 647,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 504,
+					"id": "chau-chau"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 0,
+					"hp": 417,
+					"id": "doi-kho"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 4,
+					"hp": 417,
+					"id": "doi-kho"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1047,
+			"sha256": "dc50cd75d28adcc23c4880549cbc7032850a28fc204d2a92fa914a65475ea679",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 856.418707070707,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 647,
+					"position": [
+						146.0,
+						249.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 647
+				}
+			],
+			"stage": 49,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				112.0,
+				344.0,
+				414.0
+			],
+			"cell_px": 62.0,
+			"driver": "X11",
+			"file": "vi-320x568-m49-fight.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 10,
+					"hp": 504,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 647,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 504,
+					"id": "chau-chau"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 0,
+					"hp": 417,
+					"id": "doi-kho"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 4,
+					"hp": 417,
+					"id": "doi-kho"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 945,
+			"sha256": "6abd582e95bc06038463fd3c0f4d37ad506b7df91482a47e23c8fe653644c199",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 309,
+					"id": 6,
+					"max_hp": 647,
+					"position": [
+						149.0,
+						276.0,
+						62.0,
+						62.0
+					],
+					"shown_hp": 647
+				}
+			],
+			"stage": 49,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				112.0,
+				344.0,
+				414.0
+			],
+			"cell_px": 62.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 121,
+						"from": 317,
+						"kind": "damage",
+						"to": 196,
+						"unit": 2
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 2,
+				"tick": 10
+			},
+			"file": "vi-320x568-m49-snake-attack.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 10,
+					"hp": 458,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 647,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 504,
+					"id": "chau-chau"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 5,
+					"hp": 417,
+					"id": "doi-kho"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 9,
+					"hp": 417,
+					"id": "doi-kho"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "snake-attack",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 0,
+			"sampled_colors": 956,
+			"sha256": "1520182423d5dc06d678eb7c059fcce22f4c1293ca1c0ffc5bc174a811a18026",
+			"snake_tokens": [
+				{
+					"activity": "toad_hop",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 3822.0,
+					"facing": "right",
+					"frame": 0,
+					"gauge": 30,
+					"id": 6,
+					"max_hp": 647,
+					"position": [
+						149.0,
+						276.0,
+						62.0,
+						62.0
+					],
+					"shown_hp": 647
+				}
+			],
+			"stage": 49,
+			"tick": 10
+		},
+		{
+			"crop": [
+				18.0,
+				52.0,
+				93.0,
+				68.0
+			],
+			"cta": [
+				68.0,
+				576.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "vi-320x568-m59-map.png",
+			"foe_accessibility": "Rắn nước ×1",
+			"lang": "vi",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				320,
+				568
+			],
+			"preview": [
+				78.0,
+				495.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 1062,
+			"sha256": "c7b11df86be52ddc04e28e97e8d167106382315c150995deca19dde35ac33c80",
+			"snake_preview": "res://assets/sprites/bog-toad_idle.png",
+			"stage": 59
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				108.0,
+				344.0,
+				419.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "vi-320x568-m59-setup.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 10,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 620,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "kiln-crab",
+					"cell": 14,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "wisp",
+					"cell": 0,
+					"hp": 394,
+					"id": "lua"
+				},
+				{
+					"art": "wisp",
+					"cell": 4,
+					"hp": 394,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-gieng-co.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 1,
+			"sampled_colors": 989,
+			"sha256": "1ac29174dfcfa806de8576a5cf3bbf97046251081168ffd4d9c3dda86331dde6",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 849.935,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 620,
+					"position": [
+						146.0,
+						249.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 620
+				}
+			],
+			"stage": 59,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				112.0,
+				344.0,
+				414.0
+			],
+			"cell_px": 62.0,
+			"driver": "X11",
+			"file": "vi-320x568-m59-fight.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 10,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 620,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "kiln-crab",
+					"cell": 14,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "wisp",
+					"cell": 0,
+					"hp": 394,
+					"id": "lua"
+				},
+				{
+					"art": "wisp",
+					"cell": 4,
+					"hp": 394,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-gieng-co.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 1,
+			"sampled_colors": 923,
+			"sha256": "0a3fb552d7ade9e764bb12b1d5ee854901fcb961e1572e642b166d9ebe6005a1",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 309,
+					"id": 6,
+					"max_hp": 620,
+					"position": [
+						149.0,
+						276.0,
+						62.0,
+						62.0
+					],
+					"shown_hp": 620
+				}
+			],
+			"stage": 59,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				112.0,
+				344.0,
+				414.0
+			],
+			"cell_px": 62.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 116,
+						"from": 486,
+						"kind": "damage",
+						"to": 370,
+						"unit": 2
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 2,
+				"tick": 10
+			},
+			"file": "vi-320x568-m59-snake-attack.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 10,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 620,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "kiln-crab",
+					"cell": 14,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "wisp",
+					"cell": 5,
+					"hp": 394,
+					"id": "lua"
+				},
+				{
+					"art": "wisp",
+					"cell": 9,
+					"hp": 394,
+					"id": "lua"
+				}
+			],
+			"lang": "vi",
+			"loaded_path": "res://assets/bg/ground-gieng-co.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				640.0
+			],
+			"phase": "snake-attack",
+			"physical_px": [
+				320,
+				568
+			],
+			"range_penalty": 1,
+			"sampled_colors": 926,
+			"sha256": "ec22290ab48def75ac63986e14fe593a0f70186a9782a60b85aae99e30b8ace2",
+			"snake_tokens": [
+				{
+					"activity": "toad_hop",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 3822.0,
+					"facing": "right",
+					"frame": 0,
+					"gauge": 30,
+					"id": 6,
+					"max_hp": 620,
+					"position": [
+						149.0,
+						276.0,
+						62.0,
+						62.0
+					],
+					"shown_hp": 620
+				}
+			],
+			"stage": 59,
+			"tick": 10
+		},
+		{
+			"crop": [
+				18.0,
+				52.0,
+				93.0,
+				68.0
+			],
+			"cta": [
+				68.0,
+				735.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "en-412x915-m41-map.png",
+			"foe_accessibility": "Water Snake ×1",
+			"lang": "en",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				412,
+				915
+			],
+			"preview": [
+				78.0,
+				654.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 1632,
+			"sha256": "19e6183267ad78258b831b87e025b006dbb27bdb5f300d8f0cbc439ea48bfbc1",
+			"snake_preview": "res://assets/sprites/bog-toad_idle.png",
+			"stage": 41
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				622.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m41-setup.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 434,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 434,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 556,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "rat",
+					"cell": 4,
+					"hp": 377,
+					"id": "chuot"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1585,
+			"sha256": "d845bf97732c81404a0df93ab812d2a8c278aaf7a8d65f4bcb7684e408093194",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 2,
+					"clock_msec": 1003.179,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 0,
+					"id": 7,
+					"max_hp": 556,
+					"position": [
+						146.0,
+						171.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 556
+				}
+			],
+			"stage": 41,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m41-fight.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 434,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 434,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 556,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "rat",
+					"cell": 4,
+					"hp": 377,
+					"id": "chuot"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1609,
+			"sha256": "965173349157772ca2207a1b8881cce7d89780e2dc6142c331734e36f8bbc5f6",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 2,
+					"clock_msec": 1859.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 309,
+					"id": 7,
+					"max_hp": 556,
+					"position": [
+						146.0,
+						171.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 556
+				}
+			],
+			"stage": 41,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 7,
+				"effects": [
+					{
+						"amount": 80,
+						"from": 562,
+						"kind": "damage",
+						"to": 482,
+						"unit": 0
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 0,
+				"tick": 20
+			},
+			"file": "en-412x915-m41-snake-attack.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 282,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 318,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 7,
+					"hp": 556,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "rat",
+					"cell": 14,
+					"hp": 377,
+					"id": "chuot"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "snake-attack",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1609,
+			"sha256": "548b4988dcad754d2924169984c267348d9f93f43f8fac11ab617e08c6ba901a",
+			"snake_tokens": [
+				{
+					"activity": "toad_hop",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 7,
+					"clock_msec": 6959.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 60,
+					"id": 7,
+					"max_hp": 556,
+					"position": [
+						146.0,
+						239.0,
+						68.0,
+						67.9999847412109
+					],
+					"shown_hp": 556
+				}
+			],
+			"stage": 41,
+			"tick": 20
+		},
+		{
+			"crop": [
+				18.0,
+				52.0,
+				93.0,
+				68.0
+			],
+			"cta": [
+				68.0,
+				735.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "en-412x915-m45-map.png",
+			"foe_accessibility": "Water Snake ×1",
+			"lang": "en",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				412,
+				915
+			],
+			"preview": [
+				135.0,
+				654.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 2017,
+			"sha256": "ec354b22f761bfddfe1738f4fbce2b14d48648b81fe76bcc59cca921654ad439",
+			"snake_preview": "res://assets/sprites/bog-toad_idle.png",
+			"stage": 45
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				622.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m45-setup.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 7,
+					"hp": 1319,
+					"id": "ran-dau-dan"
+				},
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 458,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 458,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 587,
+					"id": "ran-nuoc"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1597,
+			"sha256": "eff61f85e79b7b8de9839d7db5e43d058f7c8e78873dfc1d09584ff7ae73fbd3",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 2,
+					"clock_msec": 1144.34672727273,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 0,
+					"id": 8,
+					"max_hp": 587,
+					"position": [
+						146.0,
+						171.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 587
+				}
+			],
+			"stage": 45,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m45-fight.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 7,
+					"hp": 1319,
+					"id": "ran-dau-dan"
+				},
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 458,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 458,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 587,
+					"id": "ran-nuoc"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1615,
+			"sha256": "f34e8601c33bcc15a6d45595a7bb06b93ea1f7e96d73b001f3c5d2066ef02037",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 2,
+					"clock_msec": 1996.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 309,
+					"id": 8,
+					"max_hp": 587,
+					"position": [
+						146.0,
+						171.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 587
+				}
+			],
+			"stage": 45,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 8,
+				"effects": [
+					{
+						"amount": 85,
+						"from": 612,
+						"kind": "damage",
+						"to": 527,
+						"unit": 0
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 0,
+				"tick": 20
+			},
+			"file": "en-412x915-m45-snake-attack.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 6,
+					"hp": 1319,
+					"id": "ran-dau-dan"
+				},
+				{
+					"art": "beetle",
+					"cell": 11,
+					"hp": 297,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 13,
+					"hp": 340,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 7,
+					"hp": 587,
+					"id": "ran-nuoc"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "snake-attack",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1614,
+			"sha256": "0c20dea3e3915926da0195f4fcb4990435017b9e9cd9c7ae84433b7c0ec58e37",
+			"snake_tokens": [
+				{
+					"activity": "toad_hop",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 7,
+					"clock_msec": 7096.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 60,
+					"id": 8,
+					"max_hp": 587,
+					"position": [
+						146.0,
+						239.0,
+						68.0,
+						67.9999847412109
+					],
+					"shown_hp": 587
+				}
+			],
+			"stage": 45,
+			"tick": 20
+		},
+		{
+			"crop": [
+				18.0,
+				52.0,
+				93.0,
+				68.0
+			],
+			"cta": [
+				68.0,
+				735.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "en-412x915-m48-map.png",
+			"foe_accessibility": "Water Snake ×2",
+			"lang": "en",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				412,
+				915
+			],
+			"preview": [
+				21.0,
+				654.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 2299,
+			"sha256": "0ada4e5305f9f398c5441c55aa5f63c61cfc0f34ea26dbc153fe99a35e889357",
+			"snake_preview": "res://assets/sprites/bog-toad_idle.png",
+			"stage": 48
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				64.0,
+				344.0,
+				622.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m48-setup.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 6,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 8,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 10,
+					"hp": 397,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 397,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 1145,
+					"id": "ran-dau-dan"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1638,
+			"sha256": "19c73d4c4a1b8006df8ca3c666f717ae6b83e08cf39fd5cb15caa9700db211b1",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 6,
+					"clock_msec": 728.590484848485,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 5,
+					"max_hp": 510,
+					"position": [
+						78.0,
+						239.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				},
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 8,
+					"clock_msec": 865.590484848485,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 510,
+					"position": [
+						214.0,
+						239.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				}
+			],
+			"stage": 48,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m48-fight.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 6,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 8,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 10,
+					"hp": 397,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 397,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 2,
+					"hp": 1145,
+					"id": "ran-dau-dan"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1632,
+			"sha256": "cbb1994f105a32df73b429701638b142a7b70054b8c9b608dc8a3183db842867",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 6,
+					"clock_msec": 1585.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 309,
+					"id": 5,
+					"max_hp": 510,
+					"position": [
+						78.0,
+						239.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				},
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 8,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 309,
+					"id": 6,
+					"max_hp": 510,
+					"position": [
+						214.0,
+						239.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				}
+			],
+			"stage": 48,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				66.0,
+				344.0,
+				619.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 95,
+						"from": 375,
+						"kind": "damage",
+						"to": 280,
+						"unit": 2
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 2,
+				"tick": 10
+			},
+			"file": "en-412x915-m48-snake-attack.png",
+			"foes": [
+				{
+					"art": "bog-toad",
+					"cell": 11,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 8,
+					"hp": 510,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 15,
+					"hp": 289,
+					"id": "chau-chau"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 397,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 7,
+					"hp": 1145,
+					"id": "ran-dau-dan"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "snake-attack",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1653,
+			"sha256": "930ef573b336fca6541e8ea085c5e5251dcfb0118ed6a1e58d2ca7a23206d5d8",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 11,
+					"clock_msec": 3685.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 30,
+					"id": 5,
+					"max_hp": 510,
+					"position": [
+						78.0,
+						239.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				},
+				{
+					"activity": "toad_hop",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 8,
+					"clock_msec": 3822.0,
+					"facing": "down",
+					"frame": 0,
+					"gauge": 30,
+					"id": 6,
+					"max_hp": 510,
+					"position": [
+						214.0,
+						239.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 510
+				}
+			],
+			"stage": 48,
+			"tick": 10
+		},
+		{
+			"crop": [
+				18.0,
+				52.0,
+				93.0,
+				68.0
+			],
+			"cta": [
+				68.0,
+				735.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "en-412x915-m49-map.png",
+			"foe_accessibility": "Water Snake ×1",
+			"lang": "en",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				412,
+				915
+			],
+			"preview": [
+				78.0,
+				654.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 2084,
+			"sha256": "cf497b5bbe562fe0eeb070940c39567105864009300d81bdfe897edcbc40f1f9",
+			"snake_preview": "res://assets/sprites/bog-toad_idle.png",
+			"stage": 49
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				108.0,
+				344.0,
+				578.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m49-setup.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 10,
+					"hp": 504,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 647,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 504,
+					"id": "chau-chau"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 0,
+					"hp": 417,
+					"id": "doi-kho"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 4,
+					"hp": 417,
+					"id": "doi-kho"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1725,
+			"sha256": "de476d96f7c400fc93cbe06cca5ea396dce35c5d7a88cc8e9b266581aca95d0e",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 874.787111111111,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 647,
+					"position": [
+						146.0,
+						329.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 647
+				}
+			],
+			"stage": 49,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				112.0,
+				344.0,
+				573.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m49-fight.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 10,
+					"hp": 504,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 647,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 504,
+					"id": "chau-chau"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 0,
+					"hp": 417,
+					"id": "doi-kho"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 4,
+					"hp": 417,
+					"id": "doi-kho"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1656,
+			"sha256": "86317ec143f2feb1287511461dfafcbc1ee71758506ed15e4fd6cbf048685ebf",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 309,
+					"id": 6,
+					"max_hp": 647,
+					"position": [
+						146.0,
+						330.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 647
+				}
+			],
+			"stage": 49,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				112.0,
+				344.0,
+				573.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 121,
+						"from": 317,
+						"kind": "damage",
+						"to": 196,
+						"unit": 2
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 2,
+				"tick": 10
+			},
+			"file": "en-412x915-m49-snake-attack.png",
+			"foes": [
+				{
+					"art": "beetle",
+					"cell": 10,
+					"hp": 458,
+					"id": "chau-chau"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 647,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "beetle",
+					"cell": 14,
+					"hp": 504,
+					"id": "chau-chau"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 5,
+					"hp": 417,
+					"id": "doi-kho"
+				},
+				{
+					"art": "doi-kho",
+					"cell": 9,
+					"hp": 417,
+					"id": "doi-kho"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-ruong-ngo.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "snake-attack",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 0,
+			"sampled_colors": 1683,
+			"sha256": "0b4f78c55e7bb40a59ce5e00a5f56b8587b308d23ccf5fb84162565b8e168b15",
+			"snake_tokens": [
+				{
+					"activity": "toad_hop",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 3822.0,
+					"facing": "right",
+					"frame": 0,
+					"gauge": 30,
+					"id": 6,
+					"max_hp": 647,
+					"position": [
+						146.0,
+						330.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 647
+				}
+			],
+			"stage": 49,
+			"tick": 10
+		},
+		{
+			"crop": [
+				18.0,
+				52.0,
+				93.0,
+				68.0
+			],
+			"cta": [
+				68.0,
+				735.0,
+				284.0,
+				56.0
+			],
+			"driver": "X11",
+			"file": "en-412x915-m59-map.png",
+			"foe_accessibility": "Water Snake ×1",
+			"lang": "en",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"other_foe_preview": true,
+			"phase": "map",
+			"physical_px": [
+				412,
+				915
+			],
+			"preview": [
+				78.0,
+				654.0,
+				34.0,
+				34.0
+			],
+			"sampled_colors": 2418,
+			"sha256": "2a6eb55ae0cadd91cf16a7b49454471506068397b17287e4b1dcb84b1138be48",
+			"snake_preview": "res://assets/sprites/bog-toad_idle.png",
+			"stage": 59
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				108.0,
+				344.0,
+				578.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m59-setup.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 10,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 620,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "kiln-crab",
+					"cell": 14,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "wisp",
+					"cell": 0,
+					"hp": 394,
+					"id": "lua"
+				},
+				{
+					"art": "wisp",
+					"cell": 4,
+					"hp": 394,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-gieng-co.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "setup",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 1,
+			"sampled_colors": 1536,
+			"sha256": "2a4ceaf7773ceb6c3bae9619c7d24f9d5e1c3c43b6189134333cb9bde9dff6b6",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 869.746090909091,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 0,
+					"id": 6,
+					"max_hp": 620,
+					"position": [
+						146.0,
+						329.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 620
+				}
+			],
+			"stage": 59,
+			"tick": 0
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				112.0,
+				344.0,
+				573.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"file": "en-412x915-m59-fight.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 10,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 620,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "kiln-crab",
+					"cell": 14,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "wisp",
+					"cell": 0,
+					"hp": 394,
+					"id": "lua"
+				},
+				{
+					"art": "wisp",
+					"cell": 4,
+					"hp": 394,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-gieng-co.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "fight",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 1,
+			"sampled_colors": 1492,
+			"sha256": "107d36f688576a5aa596ca4d7281fa25307237cdbe14d71b73eec67be1932475",
+			"snake_tokens": [
+				{
+					"activity": "",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 1722.0,
+					"facing": "down",
+					"frame": 1,
+					"gauge": 309,
+					"id": 6,
+					"max_hp": 620,
+					"position": [
+						146.0,
+						330.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 620
+				}
+			],
+			"stage": 59,
+			"tick": 3
+		},
+		{
+			"blocked_cells": [],
+			"board": [
+				8.0,
+				112.0,
+				344.0,
+				573.0
+			],
+			"cell_px": 68.0,
+			"driver": "X11",
+			"event_witness": {
+				"actor": 6,
+				"effects": [
+					{
+						"amount": 116,
+						"from": 486,
+						"kind": "damage",
+						"to": 370,
+						"unit": 2
+					}
+				],
+				"kind": "attack",
+				"skill": "",
+				"target": 2,
+				"tick": 10
+			},
+			"file": "en-412x915-m59-snake-attack.png",
+			"foes": [
+				{
+					"art": "kiln-crab",
+					"cell": 10,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "bog-toad",
+					"cell": 12,
+					"hp": 620,
+					"id": "ran-nuoc"
+				},
+				{
+					"art": "kiln-crab",
+					"cell": 14,
+					"hp": 789,
+					"id": "cua-dong"
+				},
+				{
+					"art": "wisp",
+					"cell": 5,
+					"hp": 394,
+					"id": "lua"
+				},
+				{
+					"art": "wisp",
+					"cell": 9,
+					"hp": 394,
+					"id": "lua"
+				}
+			],
+			"lang": "en",
+			"loaded_path": "res://assets/bg/ground-gieng-co.webp",
+			"logical_canvas": [
+				0.0,
+				0.0,
+				360.0,
+				799.0
+			],
+			"phase": "snake-attack",
+			"physical_px": [
+				412,
+				915
+			],
+			"range_penalty": 1,
+			"sampled_colors": 1522,
+			"sha256": "6a7199b3564cb8b0fa0267f397174c9ece634d58e05feee5a8cffb188143a1e0",
+			"snake_tokens": [
+				{
+					"activity": "toad_hop",
+					"art": "res://assets/sprites/bog-toad_idle.png",
+					"cell": 12,
+					"clock_msec": 3822.0,
+					"facing": "right",
+					"frame": 0,
+					"gauge": 30,
+					"id": 6,
+					"max_hp": 620,
+					"position": [
+						146.0,
+						330.0,
+						68.0,
+						68.0
+					],
+					"shown_hp": 620
+				}
+			],
+			"stage": 59,
+			"tick": 10
+		}
+	]
+}
