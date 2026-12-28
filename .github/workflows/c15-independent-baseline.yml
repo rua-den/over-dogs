@@ -2,7 +2,7 @@ name: C15 independent public patch021 frozen native baseline
 on:
   push:
     branches: [qa/c15-independent]
-    paths: [.github/workflows/c15-independent-baseline.yml]
+    paths: [.github/workflows/c15-independent-baseline.yml, docs/qa/c15-independent/late-c14-oracle.gd]
 permissions: {contents: read}
 jobs:
   baseline:
