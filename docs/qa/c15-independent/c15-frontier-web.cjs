@@ -97,8 +97,18 @@ let browser;
   const scale=Math.min(320/360,568/640);
   const cur=g.initial.slice(),positions=new Map(g.centers.map(r=>[r[0],[Math.round(r[1]*scale),Math.round(r[2]*scale)]]));
   chk(cur.length===target.length&&cur.every(c=>positions.has(c)&&![20,24,27].includes(c)),'native old-save supply fallback legal');
-  for(let i=0;i<target.length;i++){if(cur[i]===target[i])continue;const old=cur[i],other=cur.indexOf(target[i]);
-   await tap(...positions.get(old));await tap(...positions.get(target[i]));cur[i]=target[i];if(other>=0)cur[other]=old;
+  // Use actual touch drag rather than tap-select. The existing inspector
+  // is a sibling and can resize the board after a selection; drag does not
+  // open that inspector. No game API, just Chrome's real pointer stream.
+  for(let i=0;i<target.length;i++){if(cur[i]===target[i])continue;const from=cur[i],other=cur.indexOf(target[i]);
+   const [x0,y0]=positions.get(from),[x1,y1]=positions.get(target[i]);
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x0,y:y0,id:1,radiusX:2,radiusY:2}]});
+   await wait(70);
+   for(let q=1;q<=6;q++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:Math.round(x0+(x1-x0)*q/6),y:Math.round(y0+(y1-y0)*q/6),id:1,radiusX:2,radiusY:2}]});await wait(55)}
+   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await wait(400);
+   cur[i]=target[i];if(other>=0)cur[other]=from;
+   report.physicalDrags??=[];report.physicalDrags.push({routeIndex:routeIndex-1,from,to:target[i],fromXY:[x0,y0],toXY:[x1,y1],planned:cur.slice()});
+   await ss('M'+n+'-route'+routeIndex+'-drag-'+i);
   }
   chk(JSON.stringify(cur)===JSON.stringify(target),'native geometry action plan reaches intended ordered legal formation');
   return g;
@@ -112,6 +122,8 @@ let browser;
   await tap(203,536);await wait(700);await ss(label+'-live');
   if(before.speed!==4){await tap(163,535);await ss(label+'-speed4')}
   const after=await until(s=>s.battles===before.battles+1,label+'-actual-result');keep(after);
+  report.attempted??=[];report.attempted.push({label,target,actual:after.formation,before,after});
+  if(JSON.stringify(after.formation)!==JSON.stringify(target))await ss(label+'-formation-mismatch');
   chk(JSON.stringify(after.formation)===JSON.stringify(target),label+' actual saved legal setup does not match physical formation');
   const dr=after.rice-before.rice,ds=after.stone-before.stone;
   if(kind==='loss')chk(after.claimed===n-1&&dr===0&&ds===0,label+' true loss/no award');
