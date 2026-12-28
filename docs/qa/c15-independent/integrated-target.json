@@ -1,7 +1,8 @@
 {
-  "candidate": "3b889e7e7d9a1e74dd075fd2e7b5e487eb75ad52",
-  "game_tree": "565f322436e105e3a5fbf312c4ca676cefab7cd8",
+  "candidate": "e42d81cdadbe437afb8661aa93e74c3287000cb9",
+  "game_tree": "111d6aa2f738f3935736fa77731d22ddf19bed56",
   "test_count": 133,
   "version": "28.12.2026-patch022",
-  "scope": "actual integrated old M86 frontier native first/loss/replay/cap, full old258 byte parity, old020/021 rollback; QA no product change"
+  "scope": "actual integrated old M86 frontier native first/loss/replay/cap, full old258 byte parity, old020/021 rollback; QA no product change",
+  "test_only_reason": "Exact two stale old test fixture corrections; all 820 non-tests game blobs+mode identical. Preserve failure run52228005932 and previous native actual PASS; repeat exact both gates."
 }
