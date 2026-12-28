@@ -1,0 +1,61 @@
+name: Patch027 independent old official M69 real touch preflight
+on:
+  push:
+    branches: [qa/p027-coral-crab-independent]
+    paths: [.github/workflows/p027-coral-crab-web-baseline.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  old-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/p027-coral-crab-independent
+      - name: Exact previously published official PCK and original native M68 seed
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=/tmp/overdogs-p027-qa-web; mkdir -p "$out"
+          gh run download 52252699914 --repo rua-den/over-dogs --name overdogs-patch026-deploy-73c2773339643356000dc7d085c8eb29ee0c0b6a -D "$RUNNER_TEMP/old"
+          gh run download 52252699914 --repo rua-den/over-dogs --name overdogs-patch026-proof-73c2773339643356000dc7d085c8eb29ee0c0b6a -D "$RUNNER_TEMP/proof"
+          timeout 900 gh run watch 52257650253 --repo rua-den/over-dogs --exit-status --interval 10
+          gh run view 52257650253 --repo rua-den/over-dogs --json headSha,conclusion > "$out/native-run.json"
+          test "$(jq -r .headSha "$out/native-run.json")" = 4df14813fcb48cb4fd0b948ca7b0f36ac52670f8
+          test "$(jq -r .conclusion "$out/native-run.json")" = success
+          gh run download 52257650253 --repo rua-den/over-dogs --name p027-coral-crab-old-baseline-4df14813fcb48cb4fd0b948ca7b0f36ac52670f8 -D "$RUNNER_TEMP/baseline"
+          (cd "$RUNNER_TEMP/old"; sha256sum --check "$RUNNER_TEMP/proof/candidate-package.sha256")
+          test "$(sha256sum "$RUNNER_TEMP/old/index.pck" | cut -d' ' -f1)" = f86b430230160ea6c91224cd6af19f00293220384e56caf387548dd1eeedeee3
+          test "$(stat -c%s "$RUNNER_TEMP/old/index.pck")" = 23224164
+          test "$(gzip -dc "$RUNNER_TEMP/old/engine.bin" | sha256sum | cut -d ' ' -f1)" = ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
+          test "$(sed -n '1p' "$RUNNER_TEMP/baseline/source-tree.txt")" = e0672f51cce7d427f9084bdf901622d3bdf21eac
+          test "$(sed -n '2p' "$RUNNER_TEMP/baseline/source-tree.txt")" = fce49a7cec1296ae3e163d9ce851e5ecec717504
+          (cd "$RUNNER_TEMP/baseline"; sha256sum --check SAVES.SHA256)
+          printf '650318bb47d066f5054ced9585c96139d1e7a61c6a1481973aecfed13802be9b  %s\n' "$RUNNER_TEMP/baseline/seed/save.json" | sha256sum --check
+          cp "$RUNNER_TEMP/baseline/native/geometry.json" "$out/"
+          cp "$RUNNER_TEMP/baseline/seed/save.json" "$out/original-seed.json"
+          sha256sum docs/qa/p027-coral-crab-independent/m69-web.cjs > "$out/harness.sha256"
+          node --check docs/qa/p027-coral-crab-independent/m69-web.cjs
+          npm install --prefix "$RUNNER_TEMP/p027-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/p027-npm/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Actual old release initial M69, four legal physical drags, natural clear and cold reopen
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=/tmp/overdogs-p027-qa-web
+          export NODE_PATH="$RUNNER_TEMP/p027-npm/node_modules"
+          node docs/qa/p027-coral-crab-independent/m69-web.cjs "$out/old" "$RUNNER_TEMP/old" "$out/original-seed.json" f86b430230160ea6c91224cd6af19f00293220384e56caf387548dd1eeedeee3 "$out/geometry.json" | tee "$out/old.log"
+          grep -F 'PATCH027_M69_NATURAL_CLEAR_COLD_RELOAD' "$out/old.log"
+          (cd "$out"; find old -type f -print0 | sort -z | xargs -0 sha256sum > WEB.SHA256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p027-coral-crab-old-web-${{ github.sha }}
+          path: /tmp/overdogs-p027-qa-web
+          retention-days: 14
+          if-no-files-found: error
