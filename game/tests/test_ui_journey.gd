@@ -356,9 +356,9 @@ func _extras() -> void:
 	_main.go("team")
 	await _frames()
 	var out: String = _screen().picked[4]
-	_screen().toggle(out)
-	_check(_screen().primary_button.disabled, "thiếu cún thì không lưu")
-	_screen().toggle("bao")
+	_screen().dog_buttons["bao"].pressed.emit()
+	_check(_screen().picked[4] == out and _main.player.state.team[4] == out, "chọn dự bị chưa đổi đội")
+	_screen().board_cells[_screen().cells[4]].pressed.emit()
 	await _press(_screen().primary_button, "Lưu đội")
 	_check("bao" in _main.player.state.team and not out in _main.player.state.team, "đã đổi đội")
 	_main.go("photo")

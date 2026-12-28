@@ -236,6 +236,9 @@ func retry_save() -> void:
 		_load()
 		start()
 		return
+	if screen_name == "team" and screen != null and screen.save_refused:
+		screen.retry_draft()
+		return
 	if save_now() == OK and screen != null:
 		go(screen_name, screen.args)
 
@@ -321,14 +324,24 @@ func has_pair() -> bool:
 
 # --- Chuyển màn ---
 
-func _clear_screen() -> void:
+# A paused campaign Setup is kept alive only behind its own Team editor.
+# Back restores the exact unsaved local layout (including benched dogs);
+# explicit Save, or any other navigation, discards it normally.
+var _team_setup_host: Control
+var _team_setup_board: Control
+
+func _clear_screen(keep_team_setup: bool = false) -> void:
 	_restoration_launch = null
 	close_popup()
 	_toast_left = 0.0
 	toast.visible = false
 	for child: Node in _host.get_children():
+		if keep_team_setup and child == _team_setup_host: continue
 		_host.remove_child(child)
 		child.queue_free()
+	if not keep_team_setup:
+		_team_setup_host = null
+		_team_setup_board = null
 	screen = null
 	screen_name = ""
 	battle = null
@@ -358,7 +371,13 @@ func go(name: String, args: Dictionary = {}) -> void:
 		if not unlocked("chest") or player.state.played < 2:
 			return
 		args = {"ledger": player.daily_status(), "feedback": args.get("feedback","")}
-	_clear_screen()
+	var keep_setup: bool = name == "team" and args.has("stage") and battle != null and screen_name == "battle" and battle.stage.id == args.stage and battle.mode == BattleScreen.Mode.SETUP
+	if keep_setup:
+		_team_setup_host = battle.get_parent()
+		_team_setup_board = battle
+		_team_setup_host.hide()
+		_team_setup_host.process_mode = Node.PROCESS_MODE_DISABLED
+	_clear_screen(keep_setup)
 	# App có thể vẫn mở qua ngày mới. Cập nhật đàn trước khi dựng sân/bản đồ;
 	# không đợi người chơi mở rương hay đánh lại mới lưu ngày chơi mới.
 	var quiet_lesson := practice_lesson
@@ -460,6 +479,29 @@ func open_lesson_setup() -> void:
 
 
 ## Vào trận màn n (đã mở khóa).
+## Read only the actual paused Setup; never put transient encounters in saves.
+func team_setup_cells(n: int) -> Dictionary:
+	var positions := {}
+	if is_instance_valid(_team_setup_board) and _team_setup_board.stage.id == n:
+		for i: int in _team_setup_board.squad.size():
+			positions[str(_team_setup_board.squad[i].id)] = _team_setup_board.formation[i]
+	return positions
+
+
+func cancel_team_for_stage(n: int) -> void:
+	if not is_instance_valid(_team_setup_board) or _team_setup_board.stage.id != n:
+		open_stage(n)
+		return
+	_clear_screen(true)
+	battle = _team_setup_board
+	screen_name = "battle"
+	_team_setup_host.process_mode = Node.PROCESS_MODE_INHERIT
+	_team_setup_host.show()
+	_team_setup_board = null
+	_team_setup_host = null
+	music("")
+
+
 func open_stage(n: int) -> void:
 	if n < 1 or n > max_open_stage():
 		return
@@ -996,6 +1038,29 @@ func save_now() -> Error:
 		_set_unsaved("failed")
 		push_warning("Không ghi được bản lưu: %s" % error_string(error))
 	return error
+
+
+## Commit the roster and all five positional slots together. No gameplay event
+## (or success sound) is emitted unless the save really reached storage.
+func save_team_formation(ids: Array, slots: Array) -> bool:
+	if not player.valid_team(ids) or slots.size() != Player.TEAM_SIZE:
+		return false
+	var seen := {}
+	for at: Variant in slots:
+		if not at is int or at < 15 or at >= 30 or seen.has(at):
+			return false
+		seen[at] = true
+	var old_team: Array = player.state.team
+	var old_slots: Array = state.formation
+	player.state.team = ids.duplicate()
+	state.formation = slots.duplicate()
+	if save_now() != OK:
+		player.state.team = old_team
+		state.formation = old_slots
+		return false
+	player.acted.emit("team", {"team": ids.duplicate()})
+	play("equip")
+	return true
 
 
 ## Sau một hành động của Player: được thì lưu, không thì nói lý do.

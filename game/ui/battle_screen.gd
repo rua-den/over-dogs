@@ -128,10 +128,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	var c13_title: bool = stage.get("id") is int and int(stage.id) in range(79,83) and String(stage.get("mode","")).is_empty()
 	if c13_title:
 		stage_name = Relay.stage_title(int(stage.id), stage_name)
-	var needs_assignment := _is_relay() or _is_paired()
-	if (needs_assignment and not _layout_usable()) or (not needs_assignment and DogBattle.check(stage, formation, squad, foe_pm) != ""):
-		formation = DEFAULT_CELLS.slice(0, squad.size())
-	if _is_supply(): _repair_supply_formation()
+	formation = initial_layout(stage, formation, squad, foe_pm)
 	speed = source_speed if source_speed in SPEEDS else 1
 	_overlay_host = overlay_host
 	_preload_art()
@@ -1212,13 +1209,27 @@ func _is_supply() -> bool:
 ## Never persist an invalid saved placement just because a new stage opens.
 ## Prefer valid existing cells, else complete a safe ordered fallback.
 func _repair_supply_formation() -> void:
-	if DogBattle.check(stage,formation,squad,foe_pm).is_empty(): return
+	formation = _repair_supply(stage, formation, squad, foe_pm)
+
+
+## Single resolver shared with the editor. Manual relay/lantern assignments
+## are not invalid just because the additional battle objective is incomplete.
+static func initial_layout(stage_data: Dictionary, slots: Array[int], units: Array[Dictionary], strength: int) -> Array[int]:
+	var result := slots.slice(0, units.size())
+	var needs_assignment := str(stage_data.get("goal","")) in ["relay", "paired_repair"]
+	if (needs_assignment and not _layout_usable_for(stage_data, result, units.size())) or (not needs_assignment and DogBattle.check(stage_data, result, units, strength) != ""):
+		result = DEFAULT_CELLS.slice(0, units.size())
+	return _repair_supply(stage_data, result, units, strength) if Supply.active(stage_data) else result
+
+
+static func _repair_supply(stage_data: Dictionary, result: Array[int], units: Array[Dictionary], strength: int) -> Array[int]:
+	if DogBattle.check(stage_data,result,units,strength).is_empty(): return result
 	var safe: Array[int] = []
 	for at: int in DEFAULT_CELLS + range(15,30):
-		if at in stage.get("blocked_cells",[]) or safe.has(at): continue
+		if at in stage_data.get("blocked_cells",[]) or safe.has(at): continue
 		safe.append(at)
-		if safe.size()==squad.size(): break
-	if DogBattle.check(stage,safe,squad,foe_pm).is_empty(): formation.assign(safe)
+		if safe.size()==units.size(): break
+	return safe if DogBattle.check(stage_data,safe,units,strength).is_empty() else result
 
 
 func _is_paired() -> bool:
@@ -1258,11 +1269,11 @@ func restore_relay_layout(ids: Array, cells: Array[int]) -> bool:
 	return true
 
 
-func _layout_usable() -> bool:
-	if squad.is_empty() or squad.size() != formation.size(): return false
+static func _layout_usable_for(stage_data: Dictionary, slots: Array[int], count: int) -> bool:
+	if count == 0 or count != slots.size(): return false
 	var unique := {}
-	for at: int in formation:
-		if at < 15 or at >= 30 or unique.has(at) or at in stage.get("blocked_cells", []): return false
+	for at: int in slots:
+		if at < 15 or at >= 30 or unique.has(at) or at in stage_data.get("blocked_cells", []): return false
 		unique[at] = true
 	return true
 

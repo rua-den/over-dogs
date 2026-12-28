@@ -26,6 +26,7 @@ func run() -> void:
 	for n: int in range(1,21):
 		main.player.claim_stage(n)
 	check(main.player.state.claimed == 20, "post-level20 fixture")
+	await check_formation_transactions()
 	# Explicit post-chapter test fixture: do not imply all twelve dogs unlock in 20 stages.
 	for dog: Dictionary in GameData.dogs():
 		if not main.player.state.dogs.has(dog.id):
@@ -63,10 +64,10 @@ func run() -> void:
 				check(main.screen_name == "dog" and main.screen.dog_id == "bong", "dog click retains identity")
 			else:
 				var original: String = panel.picked[0]
-				panel.dog_buttons[original].pressed.emit()
-				check(panel.primary_button.disabled, "incomplete team cannot save")
 				var replace: String = "bong" if not panel.picked.has("bong") else "xu"
 				panel.dog_buttons[replace].pressed.emit()
+				check(panel.picked[0] == original and not panel.picked.has(replace), "reserve is not committed before placement")
+				panel.board_cells[panel.cells[0]].pressed.emit()
 				check(panel.picked.has(replace) and not panel.primary_button.disabled, "dog selection remains correct")
 				# Do not permanently modify actual selected team for next width.
 		print("ROSTER ",dims,": yard/post-stage20, cards, identity")
@@ -115,3 +116,67 @@ func run() -> void:
 	DirAccess.remove_absolute(SAVE_DIR)
 	print("%s roster: %d checks; %d failures" % ["PASS" if failures==0 else "FAIL",checks,failures])
 	quit(int(failures!=0))
+
+## Exercise real screen buttons and the guarded storage path under an actual
+## write refusal. Tests never touch the user's save.
+func check_formation_transactions() -> void:
+	check(main.save_now() == OK, "checkpoint earned M20 roster")
+	var team_before: Array = main.player.state.team.duplicate()
+	var cells_before: Array = main.state.formation.duplicate()
+	var revision: int = main.store.last_revision
+	var before_bytes := FileAccess.get_file_as_bytes(SAVE_DIR.path_join(SaveStore.MAIN))
+	var acted := [0]
+	main.player.acted.connect(func(kind: String, _payload: Dictionary) -> void:
+		if kind == "team": acted[0] += 1)
+	main.go("team")
+	var editor: Control = main.screen
+	var first: int = editor.cells[0]
+	var second: int = editor.cells[1]
+	var empty: int = 15
+	while empty in editor.cells: empty += 1
+	editor.board_cells[first].pressed.emit()
+	editor.board_cells[empty].pressed.emit()
+	check(editor.cells[0] == empty and main.state.formation == cells_before, "move preview only")
+	editor.board_cells[empty].pressed.emit()
+	editor.board_cells[second].pressed.emit()
+	check(editor.cells[0] == second and editor.cells[1] == empty, "two occupied pups swap")
+	var reserve := ""
+	for id: String in main.player.state.dogs:
+		if id not in editor.picked: reserve = id; break
+	check(not reserve.is_empty(), "earned reserve exists")
+	editor.dog_buttons[reserve].pressed.emit()
+	editor.board_cells[second].pressed.emit()
+	check(editor.picked[0] == reserve and main.player.state.team == team_before, "one-action bench replacement is draft only")
+	var expected_ids: Array = editor.picked.duplicate()
+	var expected_cells: Array = editor.cells.duplicate()
+	main.store.blocked_file = SaveStore.MAIN
+	editor.primary_button.pressed.emit()
+	check(main.screen == editor and main.unsaved == "failed", "denied Save stays in editor")
+	check(acted[0] == 0 and main.store.last_revision == revision, "failed write has no success event/revision")
+	check(main.state.formation == cells_before and main.player.state.team == team_before, "failed write rolls back both parts")
+	check(editor.picked == expected_ids and editor.cells == expected_cells, "failed write retains both draft parts")
+	check(FileAccess.get_file_as_bytes(SAVE_DIR.path_join(SaveStore.MAIN)) == before_bytes, "denied write leaves disk exact")
+	main.store.blocked_file = ""
+	main.save_button.pressed.emit()
+	check(main.screen_name == "home" and main.unsaved == "", "retry uses editor draft and succeeds")
+	check(acted[0] == 1 and main.store.last_revision == revision + 1, "one successful event and one durable revision")
+	var loaded := SaveStore.new(SAVE_DIR).load_state()
+	check(loaded.player.team == expected_ids and loaded.formation == expected_cells, "cold reload matches both draft fields")
+	check(not main.save_team_formation(expected_ids,[15,15,17,18,19]), "duplicate cells rejected")
+	var bad := expected_ids.duplicate(); bad[0] = "guest-not-owned"
+	check(not main.save_team_formation(bad, expected_cells), "unowned guest rejected")
+	main.open_stage(6)
+	var setup: Control = main.battle
+	var setup_slots: Array = setup.formation.duplicate()
+	var setup_ids: Array = setup.squad.map(func(d: Dictionary) -> String: return d.id)
+	setup.team_button.pressed.emit()
+	check(main.screen_name == "team", "real map Setup opens Team")
+	var ed: Control = main.screen
+	ed.board_cells[ed.cells[0]].pressed.emit(); ed.board_cells[ed.cells[1]].pressed.emit()
+	ed.back_button.pressed.emit()
+	check(main.battle == setup and main.screen_name == "battle", "Back restores same Setup instance")
+	check(main.battle.formation == setup_slots and main.battle.squad.map(func(d: Dictionary) -> String: return d.id) == setup_ids, "original map edits preserved")
+	check(main.store.last_revision == revision + 1 and main.state.formation == expected_cells, "Cancel does not write")
+	# Restore legacy fixture for subsequent viewport and late campaign assertions.
+	main.player.state.team = team_before
+	main.state.formation = cells_before

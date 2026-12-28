@@ -1,118 +1,256 @@
 extends "res://ui/screens/screen.gd"
 ## Chọn 5 cún ra trận, thấy thưởng phối hợp được thêm hay mất.
 
-var picked: Array = []
-var dog_buttons: Dictionary = {}
+const SetupBoard := preload("res://ui/battle_screen.gd")
 
+var picked: Array = []
+var cells: Array[int] = []
+var dog_buttons := {}
+var board_cells := {}
+var _guests: Array = []
+var _blocked: Array = []
+var _selected := ""
+var _focus := ""
+var save_refused := false
+var _adjusted := false
+var _full_party_note := false
+var _hint: Label
 var _grid: GridContainer
 var _bonus: VBoxContainer
 var _detail: VBoxContainer
-var _focus: String
 
 
 func build() -> void:
 	frame(OdLocale.text("Đội ra trận"))
 	picked = player.state.team.duplicate()
 	_focus = picked[0]
-	_detail = card(pinned_row(), UiTheme.PRIMARY)
-	_detail.get_parent().size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if _need() < Player.TEAM_SIZE:
-		var guests: Array[String] = []
-		for id: String in player.team_for_stage(_stage()):
-			if not player.state.dogs.has(id):
-				guests.append(id)
-		body.add_child(wrapped(OdLocale.text("Thiếu %d cún · Mượn tự động", guests.size()), 14, UiTheme.GOLD))
-		var loans := row(body, 4)
-		loans.alignment = BoxContainer.ALIGNMENT_CENTER
-		for id: String in guests:
-			var guest := VBoxContainer.new()
-			guest.alignment = BoxContainer.ALIGNMENT_CENTER
-			guest.name = "Loan_" + id
-			guest.tooltip_text = player.dog_name(id) + OdLocale.text(" · Mượn")
-			guest.accessibility_name = guest.tooltip_text
-			loans.add_child(guest)
-			guest.add_child(portrait(GameData.dog(id).art, 40))
-			var badge := TextureRect.new()
-			badge.name = "LoanBadge"
-			badge.texture = UiTheme.icon("loan")
-			badge.custom_minimum_size = Vector2(18, 18)
-			badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			guest.add_child(badge)
-			var guest_name := UiTheme.label(player.dog_name(id), 13, UiTheme.MUTED)
-			guest_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			guest.add_child(guest_name)
-	elif player.state.dogs.size() > Player.TEAM_SIZE:
-		body.add_child(wrapped(OdLocale.text("Chạm để bỏ hoặc thêm. Cần đủ %d cún.", _need()), 14, UiTheme.MUTED))
+	_guests = player.team_for_stage(_stage()).slice(picked.size())
+	cells.assign(app.state.formation)
+	if args.has("stage"):
+		var stage_data := Progression.stage_for_battle(_stage())
+		_blocked = stage_data.get("blocked_cells", [])
+		# Same opening slots as Battle Setup; unused persistent slots remain ordered.
+		var resolved := SetupBoard.initial_layout(stage_data, cells, player.squad_for_stage(_stage()), Progression.foe_pm(_stage()))
+		_adjusted = resolved != cells.slice(0, picked.size() + _guests.size())
+		var active := picked + _guests
+		var paused: Dictionary = app.team_setup_cells(_stage())
+		# A manual move may not be committed until the encounter launches. If
+		# editing the same pack, show positions actually occupied in that setup.
+		if not paused.is_empty():
+			if paused.size() == active.size() and active.all(func(id: String) -> bool: return paused.has(id)):
+				resolved.clear()
+				for id: String in active: resolved.append(paused[id])
+				_adjusted = _adjusted and resolved != cells.slice(0, active.size())
+			else:
+				# Smaller relay groups are local to that map. This edits the full
+				# saved pack; Cancel resumes the untouched reduced group.
+				_full_party_note = true
+		var previous := cells.duplicate()
+		cells.assign(resolved)
+		for at: int in previous + SaveStore.DEFAULT_FORMATION + range(15,30):
+			if cells.size() < Player.TEAM_SIZE and not cells.has(at):
+				cells.append(at)
+	var host := VBoxContainer.new()
+	host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# Keep the drop target visible when the user scrolls a bigger pack.
+	if get_viewport_rect().size.y >= 540:
+		pinned_row().add_child(host)
+	else:
+		body.add_child(host)
+	host.add_theme_constant_override("separation", 3)
+	var front := wrapped(OdLocale.text("Phía đối thủ"), 13, UiTheme.MUTED, true, true)
+	front.name = "FrontEdge"
+	host.add_child(front)
+	var board := GridContainer.new()
+	board.name = "FormationBoard"
+	board.columns = 5
+	board.add_theme_constant_override("h_separation", 3)
+	board.add_theme_constant_override("v_separation", 3)
+	host.add_child(board)
+	for at: int in range(15, 30):
+		var slot := button("", _tap_cell.bind(at), 52, 52)
+		slot.name = "FormationCell_%d" % at
+		slot.clip_contents = true
+		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		board.add_child(slot)
+		board_cells[at] = slot
+		slot.set_drag_forwarding(_drag_cell.bind(at), _can_drop.bind(at), _drop.bind(at))
+	_hint = wrapped("", 13, UiTheme.MUTED, false, true)
+	host.add_child(_hint)
+	var bench_title := wrapped(OdLocale.text("Đàn cún"), 16, UiTheme.INK, true)
+	body.add_child(bench_title)
+	_bonus = card(body)
 	_grid = GridContainer.new()
 	_grid.columns = 3
-	_grid.add_theme_constant_override("h_separation", 8)
-	_grid.add_theme_constant_override("v_separation", 8)
+	_grid.add_theme_constant_override("h_separation", 4)
+	_grid.add_theme_constant_override("v_separation", 4)
 	body.add_child(_grid)
-	_bonus = card(body)
+	for id: String in player.state.dogs:
+		var label := UiTheme.label("", 14, UiTheme.INK, true)
+		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		label.text = player.dog_name(id)
+		var tile_button := tile(toggle.bind(id), Vector2(86, 86), [portrait(GameData.dog(id).art, 39), label])
+		tile_button.name = "Roster_" + id
+		fit_card_name(label, tile_button)
+		tile_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tile_button.set_drag_forwarding(_drag_bench.bind(id), Callable(), Callable())
+		_grid.add_child(tile_button)
+		dog_buttons[id] = tile_button
+	_detail = card(body, UiTheme.PRIMARY)
 	UiTheme.decorate(primary(OdLocale.text("Lưu đội"), _save), "check")
 	_refresh()
 
 
 func _stage() -> int:
-	return args.get("stage", mini(GameData.stage_count(), player.state.claimed + 1))
+	return args.get("stage", app.max_open_stage())
 
 
 func _need() -> int:
-	return mini(5, player.state.dogs.size())
+	return mini(Player.TEAM_SIZE, player.state.dogs.size())
 
 
-func toggle(id: String) -> void:
-	_focus = id
-	if player.state.dogs.size() <= Player.TEAM_SIZE:
-		_show_detail()
-		return
-	var at := picked.find(id)
-	if at >= 0:
-		picked[at] = ""
-	elif picked.has(""):
-		picked[picked.find("")] = id
-	elif picked.size() < _need():
-		picked.append(id)
-	else:
-		_show_detail()
-		app.show_toast("Đội đủ rồi. Bỏ một cún trước.")
-		return
+func dog_at(at: int) -> String:
+	var slot := cells.find(at)
+	var lineup := picked + _guests
+	return str(lineup[slot]) if slot >= 0 and slot < lineup.size() else ""
+
+
+func _select(id: String) -> void:
+	_selected = "" if _selected == id else id
+	if player.state.dogs.has(id):
+		_focus = id
 	_refresh()
 
 
+func toggle(id: String) -> void:
+	if player.state.dogs.has(id):
+		_select(id)
+
+
+func _tap_cell(at: int) -> void:
+	if at in _blocked: return
+	if _selected.is_empty():
+		if not dog_at(at).is_empty(): _select(dog_at(at))
+	elif _selected == dog_at(at):
+		_select(_selected)
+	else:
+		_place(_selected, at)
+
+
+func _place(id: String, at: int) -> void:
+	if at < 15 or at >= 30 or at in _blocked: return
+	var from := (picked + _guests).find(id)
+	var target := cells.find(at)
+	if from >= 0:
+		if target >= 0: cells[target] = cells[from]
+		cells[from] = at
+	elif player.state.dogs.has(id) and target >= 0 and target < picked.size():
+		picked[target] = id
+	else:
+		_hint.text = OdLocale.text("Chọn một cún trong đội để thay.")
+		return
+	_selected = ""
+	_refresh()
+
+
+func _drag_cell(_pos: Vector2, at: int) -> Variant:
+	return _drag_bench(_pos, dog_at(at))
+
+
+func _drag_bench(_pos: Vector2, id: String) -> Variant:
+	if id.is_empty(): return null
+	var preview := portrait(GameData.dog(id).art, 44)
+	set_drag_preview(preview)
+	return {"source":get_instance_id(), "dog":id}
+
+
+func _can_drop(_pos: Vector2, data: Variant, at: int) -> bool:
+	if not data is Dictionary or data.get("source") != get_instance_id() or at in _blocked: return false
+	var id := str(data.get("dog",""))
+	return id in picked + _guests or (player.state.dogs.has(id) and dog_at(at) in picked)
+
+
+func _drop(pos: Vector2, data: Variant, at: int) -> void:
+	if _can_drop(pos, data, at): _place(data.dog, at)
+
+
+func _clear(host: Control) -> void:
+	for child: Node in host.get_children():
+		host.remove_child(child)
+		child.queue_free()
+
+
 func _refresh() -> void:
-	for node: Node in _grid.get_children():
-		_grid.remove_child(node)
-		node.queue_free()
-	for id: String in player.state.dogs:
-		var at := picked.find(id)
-		var name := UiTheme.label("", 14, UiTheme.INK, true)
-		name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		name.text = player.dog_name(id)
-		var role := UiTheme.label(OdLocale.text(Texts.ROLES[GameData.dog(id).role]), 13,
-				UiTheme.PRIMARY if at >= 0 else UiTheme.MUTED, at >= 0)
-		var node := tile(toggle.bind(id), Vector2(108, 142), [portrait(GameData.dog(id).art, 68), name, role], at >= 0)
-		fit_card_name(name, node)
-		node.accessibility_name = name.text + " · " + role.text + OdLocale.text(" · Trong đàn") + (" · " + OdLocale.text("Đội") if at >= 0 else "")
+	var line := picked + _guests
+	for at: int in board_cells:
+		var slot: Button = board_cells[at]
+		var id := dog_at(at)
+		var active := not id.is_empty() and _selected == id
+		var appearance := [id, active, at in _blocked]
+		if slot.get_meta("appearance", []) == appearance: continue
+		slot.set_meta("appearance", appearance)
+		_clear(slot)
+		var bg := Color("#344748") if at in _blocked else (Color("#234847") if floori(at / 5.0) % 2 else Color("#285251"))
+		var edge := UiTheme.GOLD if active else (Color("#6baaa1") if not id.is_empty() else Color("#507773"))
+		var skin := UiTheme.box(bg, edge, 3 if active else 1)
+		skin.set_corner_radius_all(7)
+		slot.add_theme_stylebox_override("normal", skin)
+		slot.add_theme_stylebox_override("disabled", skin)
+		slot.disabled = at in _blocked
+		slot.accessibility_name = OdLocale.text("Ô %d", at - 14)
+		if not id.is_empty():
+			var token := Control.new()
+			token.name = "Loan_" + id if id in _guests else "Token_" + id
+			token.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			slot.add_child(token)
+			token.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			# All authored upward Idle poses fit their alpha bounds at these
+			# sizes. Long ears/maned breeds need more headroom above the paw pivot.
+			var side: float = 52 if id in ["milo", "tuyet", "may", "dau", "dom"] else 60
+			var dog := DogView.make(GameData.dog(id).art, side, {}, "up")
+			dog.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			token.add_child(dog)
+			# Existing art has transparent margins: scale around its foot pivot,
+			# not the centre of its atlas, to keep paws on the tile.
+			dog.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE)
+			dog.offset_top -= 2
+			dog.offset_bottom -= 2
+			token.accessibility_name = player.dog_name(id) + (OdLocale.text(" · Mượn") if id in _guests else "")
+			slot.accessibility_name += " · " + token.accessibility_name
+			if id in _guests: _badge(token,"loan","LoanBadge")
+			if active: _badge(slot,"check","Selected")
+		elif at in _blocked:
+			_badge(slot,"lock","Blocked",true)
+			slot.accessibility_name += " · " + OdLocale.text("Ô bị chặn")
+		else:
+			slot.accessibility_name += " · " + OdLocale.text("Ô trống")
+		slot.tooltip_text = slot.accessibility_name
+	for id: String in dog_buttons:
+		var node: Button = dog_buttons[id]
+		if _selected == id:
+			node.add_theme_stylebox_override("normal", UiTheme.hud_skin("selected_tile"))
+		else:
+			node.remove_theme_stylebox_override("normal")
+		var mark := node.get_node_or_null("OnBoard")
+		if mark != null:
+			node.remove_child(mark)
+			mark.queue_free()
+		if id in picked: _badge(node,"check","OnBoard")
+		node.accessibility_name = player.dog_name(id) + OdLocale.text(" · Trong đàn") + (" · " + OdLocale.text("Đội") if id in picked else "")
 		node.tooltip_text = node.accessibility_name
-		if at >= 0:
-			var badge := TextureRect.new()
-			badge.texture = UiTheme.icon("check")
-			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			badge.size = Vector2(20, 20)
-			badge.position = Vector2(5, 5)
-			node.add_child(badge)
-		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_grid.add_child(node)
-		dog_buttons[id] = node
+	if _selected.is_empty():
+		if _full_party_note: _hint.text = OdLocale.text("Màn đang dùng nhóm nhỏ; ở đây xếp đội đầy đủ.")
+		elif _adjusted: _hint.text = OdLocale.text("Ô cũ bị chặn; sân đang dùng vị trí thay thế.")
+		else: _hint.text = OdLocale.text("Chạm cún rồi chạm ô trên sân.")
+	else:
+		_hint.text = OdLocale.text("Chọn một cún trong đội để thay." if _selected not in line else "Chạm ô trống để di chuyển, chạm cún để đổi chỗ.")
 	for node: Node in _bonus.get_children():
 		_bonus.remove_child(node)
 		node.queue_free()
 	var chosen := picked.filter(func(id: String) -> bool: return id != "")
-	_bonus.add_child(wrapped(OdLocale.text("Phối hợp đội"), 16, UiTheme.INK, true))
+	_bonus.add_child(wrapped(OdLocale.text("Phối hợp đội"), 13, UiTheme.MUTED, true))
+	var chips := row(_bonus, 5)
+	chips.accessibility_name = OdLocale.text("Phối hợp đội")
 	var current := player.team_for_stage(_stage())
 	var now := Progression.synergy(current if picked == player.state.team else chosen)
 	var before := Progression.synergy(current)
@@ -130,10 +268,32 @@ func _refresh() -> void:
 		elif change < 0:
 			text += OdLocale.text("   ▼ mất %d%%", -change)
 			color = UiTheme.HP_LOW
-		_bonus.add_child(wrapped(text, 15, color))
+		var chip := row(chips, 3)
+		chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		chip.accessibility_name = text
+		var image := TextureRect.new()
+		image.texture = UiTheme.icon("heart" if stat == "hp" else "sword")
+		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		image.custom_minimum_size = Vector2(18,18)
+		chip.add_child(image)
+		chip.add_child(wrapped(text, 13, color))
 	_show_detail()
 	primary_button.disabled = chosen.size() != _need()
 	primary_button.text = OdLocale.text("Lưu đội") if chosen.size() == _need() else OdLocale.text("Còn thiếu %d", _need() - chosen.size())
+
+
+func _badge(host: Control, icon_id: String, node_name: String, center: bool = false) -> void:
+	var badge := TextureRect.new()
+	badge.name = node_name
+	badge.texture = UiTheme.icon(icon_id)
+	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge.custom_minimum_size = Vector2(18,18)
+	host.add_child(badge)
+	badge.set_anchors_and_offsets_preset(Control.PRESET_CENTER if center else Control.PRESET_TOP_LEFT, Control.PRESET_MODE_MINSIZE)
+	if not center: badge.position = Vector2(3,3)
 
 
 func _show_detail() -> void:
@@ -164,12 +324,21 @@ func _show_detail() -> void:
 
 func back() -> void:
 	if args.has("stage"):
-		app.open_stage(_stage())
+		app.cancel_team_for_stage(_stage())
 	else:
 		super.back()
 
 
+func retry_draft() -> void:
+	if save_refused: _save()
+
+
 func _save() -> void:
-	if app.done(player.set_team(picked), "equip"):
+	if app.save_team_formation(picked, cells):
+		save_refused = false
+		if args.has("stage"): app.open_stage(_stage())
+		else: super.back()
 		app.show_toast("Đã lưu đội.")
-		back()
+	else:
+		save_refused = true
+		_hint.text = OdLocale.text("Chưa lưu được. Đội cũ vẫn còn.")

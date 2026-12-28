@@ -378,16 +378,22 @@ func equip(dog_id: String, slot: String, item: String, tier: int = 0) -> Diction
 
 
 ## Đúng min(5, số cún đang có) cún khác nhau. Thứ tự ứng với ô đội hình.
-func set_team(ids: Array) -> Dictionary:
+func valid_team(ids: Array) -> bool:
 	if ids.size() != mini(TEAM_SIZE, state.dogs.size()):
-		return _no("team")
-	var team := []
+		return false
+	var seen := {}
 	for id: Variant in ids:
-		if not id is String or not state.dogs.has(id) or team.has(id):
-			return _no("team")
-		team.append(id)
-	state.team = team
-	acted.emit("team", {"team": team})
+		if not id is String or not state.dogs.has(id) or seen.has(id):
+			return false
+		seen[id] = true
+	return true
+
+
+func set_team(ids: Array) -> Dictionary:
+	if not valid_team(ids):
+		return _no("team")
+	state.team = ids.duplicate()
+	acted.emit("team", {"team": state.team})
 	return _yes()
 
 
