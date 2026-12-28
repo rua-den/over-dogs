@@ -19,4 +19,4 @@ func _initialize()->void:
 		if a!=b:diff+=1
 		print("DECODE ",JSON.stringify({"name":name,"baseline":a,"variant":b,"all_mips_exact":a==b}))
 	print("COMPLETE ",n," mismatch ",diff)
-	quit(0 if n==297 and diff==0 else 1)
+	quit(0 if n==298 and diff==0 else 1)

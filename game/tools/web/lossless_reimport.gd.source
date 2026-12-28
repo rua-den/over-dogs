@@ -16,7 +16,7 @@ func _await_idle() -> void:
 		return
 	var paths := PackedStringArray()
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://addons/overdogs_release_lossless/lossless-only.json"))
-	if not parsed is Array or parsed.size() != 278:
+	if not parsed is Array or parsed.size() != 279:
 		push_error("SELECTIVE invalid allowlist"); get_tree().quit(2); return
 	var seen := {}
 	for p in parsed:
