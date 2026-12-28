@@ -2,7 +2,7 @@ extends SceneTree
 ## Frozen public patch021 compatibility for C14 late four stages, actual native earned fixture inputs.
 ## Seed files from actual MainScene M83–86 first-clear transactions, archived M82 entry.
 const FIELDS := ["id","roster_id","name","art","role","tag","pattern","is_foe","max_hp","hp","shield","power_m","speed","range","armor_pm","cell","gauge","acts","facing","windup","net_column","net_caster","cable_caster","cable_armed","gust_caster","gust_index","gust_next","mirror_side","mirror_pending","magnet_caster","magnet_armed","split_caster","split_armed","split_used","split_phase","stake","cuts","mark_turns","mark_pm","focus","skill","skill_pm","first_skill_pm","set4","charge","skill_used","kind","every","first","hit_pm","cut","shield_pm","self_pm","heal_pm","need_pm","splash_pm","fetch_pm","reach","gauge_gain","turns","targets","kill_gauge","kill_any","draws","below_pm","new_mark_pm","duration_ticks","brace_until","shell","summoner","shell_plates","prey_bite","prey_bark","set_canh","set_san","canh_used","canh_shield","san_mask","stat_damage","stat_taken","stat_healed","stat_shielded","stat_gauge_given","stat_gauge_cut","stat_set"]
-const LAYOUTS := [[22,16,18,25,29],[20,16,22,26,28],[16,18,15,25,22]]
+const LAYOUTS := [[22,16,18,25,29],[20,16,18,26,28],[16,18,15,25,22]]
 func _init() -> void:
 	quit(0 if probe() else 1)
 func probe() -> bool:
