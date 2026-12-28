@@ -63,6 +63,27 @@ func negative(p:Player)->void:
 		exact_no_reward(p,wrong,"claim")
 	var f:=b.restoration_formation();f[0]=15
 	ck(b.restoration_formation()==FORM,"actual native captured formation getter immutable copy")
+func natural_subset_loss_retry(p:Player)->void:
+	var ids:Array=["vang","milo","lap"]
+	var sq:=p.restoration_squad(91,ids)
+	var stage:=Progression.stage_for_battle(91)
+	var bad:Array[int]=[22,29,20]
+	var good:Array[int]=[19,29,20]
+	var a:=DogBattle.create(stage,bad,sq,PM)
+	var b:=DogBattle.create(stage,good,sq,PM)
+	if not ck(a!=null and b!=null,"actual legal owned temporary three-dog canonical native witness"):return
+	a.run();b.run()
+	ck(a.outcome=="lost" and a.reason=="elimination" and a.tick==82 and a.result().units_left==0 and a.restoration_finished() and p.restoration_attempt_matches(91,a),"same-power actual three-dog natural loss")
+	ck(b.outcome=="won" and b.reason=="elimination" and b.tick==102 and b.result().units_left==2 and b.restoration_finished() and p.restoration_attempt_matches(91,b),"only Vàng22 to19 gives genuine native win")
+	var before:=p.state.duplicate(true)
+	exact_no_reward(p,a,"claim")
+	ck(a.consume_gate_receipt() and a.gate_receipt_consumed() and not a.consume_gate_receipt() and p.state==before,"real lost terminal can consume one attempt, no reward or player mutation")
+	# Retry positive native settlement in a cloned historical player, not the
+	# actual full5 app fixture or a claimed user change.
+	var clone:=Player.new(p.state.duplicate(true),func()->String:return DAY)
+	var r:=clone.claim_stage(91,b)
+	ck(r.ok and r.reward.rice==1920 and r.reward.stone==10 and b.gate_receipt_consumed() and clone.state.claimed==91 and p.state==before,"actual one-relocation retry claim exact, isolated clone")
+	rows.append({"kind":"loss-recover-subset","ids":ids,"bad":{"formation":bad,"result":a.result()},"good":{"formation":good,"result":b.result()},"squad":JSON.stringify(sq).sha256_text()})
 func first_and_replays(p:Player,profile:int)->void:
 	var before:=p.state.duplicate(true)
 	var b:=won(p)
@@ -116,7 +137,9 @@ func run()->void:
 		var s:=load_fixture(args[i+1],str(i))
 		var p:=Player.new(s.player,func()->String:return DAY)
 		ck(not p.frontier_story_pending() and p.max_open_stage()==91,"old read M90 optional frontier opens")
-		if i==0:negative(p)
+		if i==0:
+			negative(p)
+			natural_subset_loss_retry(p)
 		first_and_replays(p,i)
 	var f:=FileAccess.open(args[0],FileAccess.WRITE)
 	f.store_string(JSON.stringify({"checks":checks,"failures":failures,"rows":rows})+"\n");f.close()
