@@ -1,8 +1,8 @@
-name: C15 integrated independent exact official Web late touch route
+name: Patch023 integrated independent exact official Web late touch route
 on:
   push:
-    branches: [qa/c15-independent]
-    paths: [docs/qa/c15-independent/integrated-web-target.json, docs/qa/c15-independent/c15-frontier-web.cjs, .github/workflows/c15-integrated-late-web.yml]
+    branches: [qa/p023-independent]
+    paths: [docs/qa/c15-independent/integrated-web-target.json]
 permissions:
   contents: read
   actions: read
@@ -82,7 +82,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: c15-integrated-late-web-${{ github.sha }}
+          name: p023-independent-late-web-${{ github.sha }}
           path: /tmp/overdogs-c15-qa-web
           retention-days: 14
           if-no-files-found: error
