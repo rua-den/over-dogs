@@ -1,0 +1,42 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ERROR: route gates are private M91 eliminate only
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] create (res://battle/dog_battle.gd:163)
+       [1] validate (/tmp/c16-gate-independent-corrected.gd:261)
+       [2] run (/tmp/c16-gate-independent-corrected.gd:298)
+ERROR: route gates require owned cún
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] create (res://battle/dog_battle.gd:163)
+       [1] validate (/tmp/c16-gate-independent-corrected.gd:263)
+       [2] run (/tmp/c16-gate-independent-corrected.gd:298)
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL C16_GATE_INDEPENDENT checks=74014 failed=27 natural=27 actions=1622 gates={ "gate_select": 42, "gate_open": 33, "gate_defer": 30, "gate_close": 31, "gate_cancel_defer": 9 }
