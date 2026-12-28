@@ -1,7 +1,7 @@
-name: Patch024 integrated independent actual native route and save rollback
+name: Patch025 integrated independent actual native route and save rollback
 on:
   push:
-    branches: [qa/p024-independent]
+    branches: [qa/p025-cua-dong-independent]
     paths: [docs/qa/c15-independent/integrated-target.json]
 permissions:
   contents: read
@@ -114,25 +114,25 @@ jobs:
           done
           grep -q 'PASS C15_OLD_ROLLBACK_QA' "$out/old020-rollback.log"
           grep -q 'PASS C15_OLD_ROLLBACK_QA' "$out/old021-rollback.log"
-      - name: Preserve exact previous patch023 actual C15 battle rows and native role/save bytes
+      - name: Preserve exact previous patch024 actual C15 battle rows and native role/save bytes
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/c15-integrated-route"; old="$RUNNER_TEMP/p023-exact-route"
-          gh run download 52232719728 --repo rua-den/over-dogs --name p023-independent-native-route-a87dce4210331ea18f67bdce2572d34250ed23df -D "$old"
+          gh run download 52235516715 --repo rua-den/over-dogs --name p024-independent-native-route-23c636494aef75fdf90827b3e9eb87c0f67c6c6e -D "$old"
           for mode in full-unread retry-read full-unread-en; do
             grep -F 'ACTUAL_C15 ' "$old/$mode.log" > "$out/$mode.baseline.rows"
             grep -F 'ACTUAL_C15 ' "$out/$mode.log" > "$out/$mode.candidate.rows"
             cmp "$out/$mode.baseline.rows" "$out/$mode.candidate.rows"
           done
           for f in full-unread/{before-87,after-87,after-88,after-89,after-90,acknowledged-90,save}.json retry-read/{before-87,after-87,save}.json; do cmp "$old/$f" "$out/$f"; done
-          echo "PATCH024_ACTUAL_C15_ALL32_RAW_ROWS_TEN_SAVE_BYTES_EXACT" | tee "$out/patch023-receipt-parity.txt"
+          echo "PATCH025_ACTUAL_C15_ALL32_RAW_ROWS_TEN_SAVE_BYTES_EXACT" | tee "$out/patch023-receipt-parity.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: p024-independent-native-route-${{ github.sha }}
+          name: p025-independent-native-route-${{ github.sha }}
           path: ${{ runner.temp }}/c15-integrated-route
           retention-days: 14
           if-no-files-found: error
