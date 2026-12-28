@@ -1,0 +1,55 @@
+name: Patch025 independent old official M55 real touch preflight
+on:
+  push:
+    branches: [qa/p025-cua-dong-independent]
+    paths: [.github/workflows/p025-crab-web-baseline.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  old-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/p025-cua-dong-independent
+      - name: Exact previously published official PCK and original native M54 seed
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=/tmp/overdogs-p025-qa-web; mkdir -p "$out"
+          gh run download 52235559849 --repo rua-den/over-dogs --name overdogs-patch024-deploy-d9027250a12542eb79a6a561e27177916392847a -D "$RUNNER_TEMP/old"
+          gh run download 52235559849 --repo rua-den/over-dogs --name overdogs-patch024-proof-d9027250a12542eb79a6a561e27177916392847a -D "$RUNNER_TEMP/proof"
+          gh run download 52238343569 --repo rua-den/over-dogs --name p025-crab-old-baseline-574d7626d2fc8aa86b29bc5ab1b8524acf2de710 -D "$RUNNER_TEMP/baseline"
+          (cd "$RUNNER_TEMP/old"; sha256sum --check "$RUNNER_TEMP/proof/candidate-package.sha256")
+          test "$(sha256sum "$RUNNER_TEMP/old/index.pck" | cut -d' ' -f1)" = ced8a6ee817b66ebd2c69cad0816b5cf126ddaef8575c5f6ae1e6f1983b78209
+          test "$(stat -c%s "$RUNNER_TEMP/old/index.pck")" = 23105896
+          test "$(gzip -dc "$RUNNER_TEMP/old/engine.bin" | sha256sum | cut -d ' ' -f1)" = ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
+          (cd "$RUNNER_TEMP/baseline"; sha256sum --check SAVES.SHA256)
+          printf '07e428344cfa7e771a43c7154283831254c71141d9c4e7ab9fb9237eed7303f2  %s\n' "$RUNNER_TEMP/baseline/seed/save.json" | sha256sum --check
+          cp "$RUNNER_TEMP/baseline/native/geometry.json" "$out/"
+          cp "$RUNNER_TEMP/baseline/seed/save.json" "$out/original-seed.json"
+          sha256sum docs/qa/p025-cua-dong-independent/m55-web.cjs > "$out/harness.sha256"
+          node --check docs/qa/p025-cua-dong-independent/m55-web.cjs
+          npm install --prefix "$RUNNER_TEMP/p025-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/p025-npm/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Actual old release initial M55, three legal physical drags, natural clear and cold reopen
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=/tmp/overdogs-p025-qa-web
+          export NODE_PATH="$RUNNER_TEMP/p025-npm/node_modules"
+          node docs/qa/p025-cua-dong-independent/m55-web.cjs "$out/old" "$RUNNER_TEMP/old" "$out/original-seed.json" ced8a6ee817b66ebd2c69cad0816b5cf126ddaef8575c5f6ae1e6f1983b78209 "$out/geometry.json" | tee "$out/old.log"
+          grep -F 'PATCH025_M55_NATURAL_CLEAR_COLD_RELOAD' "$out/old.log"
+          (cd "$out"; find old -type f -print0 | sort -z | xargs -0 sha256sum > WEB.SHA256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p025-crab-old-web-${{ github.sha }}
+          path: /tmp/overdogs-p025-qa-web
+          retention-days: 14
+          if-no-files-found: error
