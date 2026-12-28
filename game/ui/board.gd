@@ -596,6 +596,7 @@ func begin_tick() -> void:
 	for token: UnitToken in tokens:
 		if token.shown_hp > 0:
 			token.shown_gauge += token.unit.speed
+	if sim != null and sim.stage.goal == "hold": _sync_stake_accessibility()
 
 
 ## Trả chuỗi mô tả chỗ lệch đầu tiên so với trận, rỗng khi khớp.
