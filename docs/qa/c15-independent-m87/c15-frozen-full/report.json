@@ -1,0 +1,1333 @@
+{
+  "actors": 101539,
+  "actual_rounds": 1788,
+  "cancel_effects": 5,
+  "checks": 2401897,
+  "event_examples": {
+    "blocked": {
+      "amount": 82,
+      "from": 135,
+      "kind": "blocked",
+      "to": 53,
+      "unit": 0
+    },
+    "damage": {
+      "amount": 61,
+      "from": 644,
+      "kind": "damage",
+      "to": 583,
+      "unit": 6
+    },
+    "faint": {
+      "amount": 0,
+      "from": 0,
+      "kind": "faint",
+      "to": 0,
+      "unit": 5
+    },
+    "focus": {
+      "amount": 0,
+      "from": -1,
+      "kind": "focus",
+      "to": 0,
+      "unit": 7
+    },
+    "gauge": {
+      "amount": 408,
+      "from": 408,
+      "kind": "gauge",
+      "to": 0,
+      "unit": 6
+    },
+    "heal": {
+      "amount": 80,
+      "from": 88,
+      "kind": "heal",
+      "to": 168,
+      "unit": 4
+    },
+    "mark": {
+      "amount": 3,
+      "from": 0,
+      "kind": "mark",
+      "to": 3,
+      "unit": 7
+    },
+    "move": {
+      "amount": 0,
+      "from": 18,
+      "kind": "move",
+      "to": 13,
+      "unit": 2
+    },
+    "push": {
+      "amount": 0,
+      "from": 10,
+      "kind": "push",
+      "to": 11,
+      "unit": 6
+    },
+    "shield": {
+      "amount": 269,
+      "from": 0,
+      "kind": "shield",
+      "to": 269,
+      "unit": 2
+    },
+    "supply_cancel": {
+      "amount": 0,
+      "from": 20,
+      "kind": "supply_cancel",
+      "to": -1,
+      "unit": 5
+    },
+    "supply_steal": {
+      "amount": 0,
+      "from": 27,
+      "kind": "supply_steal",
+      "to": -1,
+      "unit": 3
+    },
+    "supply_warn": {
+      "amount": 0,
+      "from": 27,
+      "kind": "supply_warn",
+      "to": -1,
+      "unit": 3
+    }
+  },
+  "fail": 0,
+  "foe_pm": 5855,
+  "groups": {
+    "P0/3dog": {
+      "N": 40,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 39,
+      "lose": 1,
+      "loss_supply": 1,
+      "stolen": 2,
+      "timeout": 0,
+      "warned": 2,
+      "win": 39
+    },
+    "P0/4dog": {
+      "N": 100,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 100,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 100
+    },
+    "P0/contrast": {
+      "N": 35,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 35,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 35
+    },
+    "P0/contrast-anchor": {
+      "N": 1,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 1,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 1
+    },
+    "P0/full": {
+      "N": 300,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 300,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 300
+    },
+    "P0/optional-dom": {
+      "N": 40,
+      "cancelled": 0,
+      "intact2": 1,
+      "intact3": 39,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 1,
+      "timeout": 0,
+      "warned": 1,
+      "win": 40
+    },
+    "P0/strong-lv-plus1": {
+      "N": 40,
+      "cancelled": 1,
+      "intact2": 0,
+      "intact3": 40,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 1,
+      "win": 40
+    },
+    "P0/weak-no-gear": {
+      "N": 40,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 39,
+      "lose": 1,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 39
+    },
+    "P1/3dog": {
+      "N": 40,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 40,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 40
+    },
+    "P1/4dog": {
+      "N": 100,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 100,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 100
+    },
+    "P1/contrast": {
+      "N": 35,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 35,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 35
+    },
+    "P1/contrast-anchor": {
+      "N": 1,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 1,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 1
+    },
+    "P1/full": {
+      "N": 300,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 300,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 300
+    },
+    "P1/optional-dom": {
+      "N": 40,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 40,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 40
+    },
+    "P1/strong-lv-plus1": {
+      "N": 40,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 40,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 40
+    },
+    "P1/weak-no-gear": {
+      "N": 40,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 40,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 40
+    },
+    "P2/3dog": {
+      "N": 40,
+      "cancelled": 1,
+      "intact2": 0,
+      "intact3": 22,
+      "lose": 18,
+      "loss_supply": 1,
+      "stolen": 5,
+      "timeout": 0,
+      "warned": 7,
+      "win": 22
+    },
+    "P2/4dog": {
+      "N": 100,
+      "cancelled": 1,
+      "intact2": 0,
+      "intact3": 100,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 1,
+      "win": 100
+    },
+    "P2/contrast": {
+      "N": 35,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 35,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 35
+    },
+    "P2/contrast-anchor": {
+      "N": 1,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 1,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 1
+    },
+    "P2/full": {
+      "N": 300,
+      "cancelled": 2,
+      "intact2": 0,
+      "intact3": 300,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 2,
+      "win": 300
+    },
+    "P2/optional-dom": {
+      "N": 40,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 40,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 40
+    },
+    "P2/strong-lv-plus1": {
+      "N": 40,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 40,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 40
+    },
+    "P2/weak-no-gear": {
+      "N": 40,
+      "cancelled": 0,
+      "intact2": 0,
+      "intact3": 40,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 0,
+      "timeout": 0,
+      "warned": 0,
+      "win": 40
+    }
+  },
+  "observed_ticks": 138639,
+  "record_off_matches": 1788,
+  "representatives": {
+    "P0/3dog/lost/1": {
+      "cancels": 0,
+      "events_sha256": "3656e6a5897743cbaf74a7869b49bf63ed31d0b96f1c89d0942bbcca39cf14c9",
+      "formation": [
+        19,
+        15,
+        23
+      ],
+      "group": "P0/3dog",
+      "ids": [
+        "vang",
+        "muc",
+        "milo"
+      ],
+      "intact": 1,
+      "key": "0/3/18",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        20,
+        27
+      ],
+      "ticks": 94,
+      "warns": 2
+    },
+    "P0/3dog/won/3": {
+      "cancels": 0,
+      "events_sha256": "427c279e868ac1447bddd4245f8008ae5cb61d59fc1d32ea42a20d1033fdc8b8",
+      "formation": [
+        29,
+        16,
+        15
+      ],
+      "group": "P0/3dog",
+      "ids": [
+        "vang",
+        "muc",
+        "milo"
+      ],
+      "intact": 3,
+      "key": "0/3/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 80,
+      "warns": 0
+    },
+    "P0/4dog/won/3": {
+      "cancels": 0,
+      "events_sha256": "726c11a23197c6bd815aed43b14d9e3ad9128e756fe2812683d0156d7d30a444",
+      "formation": [
+        21,
+        25,
+        16,
+        19
+      ],
+      "group": "P0/4dog",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap"
+      ],
+      "intact": 3,
+      "key": "0/4/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 104,
+      "warns": 0
+    },
+    "P0/contrast-anchor/won/3": {
+      "cancels": 0,
+      "events_sha256": "02d34d079ec744725c0308b3733e31ac98cd87869403e79df58a11f04747dc4d",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "group": "P0/contrast-anchor",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "intact": 3,
+      "key": "anchor",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 58,
+      "warns": 0
+    },
+    "P0/contrast/won/3": {
+      "cancels": 0,
+      "events_sha256": "ccc385664c69e080b113550cb292d243664f87389991737c08c530e6b14a804a",
+      "formation": [
+        15,
+        16,
+        18,
+        25,
+        29
+      ],
+      "group": "P0/contrast",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "intact": 3,
+      "key": "P0/contrast/0/15",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 58,
+      "warns": 0
+    },
+    "P0/full/won/3": {
+      "cancels": 0,
+      "events_sha256": "02d34d079ec744725c0308b3733e31ac98cd87869403e79df58a11f04747dc4d",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "group": "P0/full",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "intact": 3,
+      "key": "0/full/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 58,
+      "warns": 0
+    },
+    "P0/optional-dom/won/2": {
+      "cancels": 0,
+      "events_sha256": "765f6f9116e9add0f2e66cc0d5cd5e6b5c8fccf7a0f6827f2f9a15c758bce467",
+      "formation": [
+        26,
+        21,
+        25,
+        28,
+        17
+      ],
+      "group": "P0/optional-dom",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "dom"
+      ],
+      "intact": 2,
+      "key": "dom 0/17",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        24
+      ],
+      "ticks": 96,
+      "warns": 1
+    },
+    "P0/optional-dom/won/3": {
+      "cancels": 0,
+      "events_sha256": "8deecf868db58f88dacef34d71ca0051ed840fb3c0a5f59b5e0ab9369cd70940",
+      "formation": [
+        15,
+        17,
+        23,
+        29,
+        19
+      ],
+      "group": "P0/optional-dom",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "dom"
+      ],
+      "intact": 3,
+      "key": "dom 0/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 66,
+      "warns": 0
+    },
+    "P0/strong-lv-plus1/won/3": {
+      "cancels": 0,
+      "events_sha256": "3ad95b4af7a005ff561393790c1cc55f48a80c8f4f5ec77365ab7b10b3623872",
+      "formation": [
+        15,
+        17,
+        23,
+        29,
+        19
+      ],
+      "group": "P0/strong-lv-plus1",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "intact": 3,
+      "key": "strong 0/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 55,
+      "warns": 0
+    },
+    "P0/weak-no-gear/lost/3": {
+      "cancels": 0,
+      "events_sha256": "c5429328443b37b7379846fd19c384700ce6465c3b178160c56cf9fd782e591d",
+      "formation": [
+        26,
+        21,
+        25,
+        28,
+        17
+      ],
+      "group": "P0/weak-no-gear",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "intact": 3,
+      "key": "weak 0/17",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [],
+      "ticks": 167,
+      "warns": 0
+    },
+    "P0/weak-no-gear/won/3": {
+      "cancels": 0,
+      "events_sha256": "658711cd92f668b5b31523187a7b98c37c0e057d65edadd235de015d282f6f85",
+      "formation": [
+        15,
+        17,
+        23,
+        29,
+        19
+      ],
+      "group": "P0/weak-no-gear",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "intact": 3,
+      "key": "weak 0/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 96,
+      "warns": 0
+    },
+    "P1/3dog/won/3": {
+      "cancels": 0,
+      "events_sha256": "3449fdaeb6952bb3ded483946867ba1afce40736b8dfc3c83e91da43d6cd8630",
+      "formation": [
+        26,
+        16,
+        15
+      ],
+      "group": "P1/3dog",
+      "ids": [
+        "milo",
+        "muc",
+        "vang"
+      ],
+      "intact": 3,
+      "key": "1/3/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 82,
+      "warns": 0
+    },
+    "P1/4dog/won/3": {
+      "cancels": 0,
+      "events_sha256": "93646d9ecabfabdb5d646a58a726a00066c3755cf413cb7e1245b63e34b1dd8d",
+      "formation": [
+        17,
+        22,
+        18,
+        23
+      ],
+      "group": "P1/4dog",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao"
+      ],
+      "intact": 3,
+      "key": "1/4/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 80,
+      "warns": 0
+    },
+    "P1/contrast-anchor/won/3": {
+      "cancels": 0,
+      "events_sha256": "3b46b562be435f582132f275677a9bd45bfde94cd1b29c28a3e68c8a5f6760e3",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "group": "P1/contrast-anchor",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "intact": 3,
+      "key": "anchor",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 62,
+      "warns": 0
+    },
+    "P1/contrast/won/3": {
+      "cancels": 0,
+      "events_sha256": "331b2fe77cf19ec1fe53b32130e6c12865f4bb8c44c3e608dac728c8a8d9b85b",
+      "formation": [
+        15,
+        16,
+        18,
+        25,
+        29
+      ],
+      "group": "P1/contrast",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "intact": 3,
+      "key": "P1/contrast/0/15",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 63,
+      "warns": 0
+    },
+    "P1/full/won/3": {
+      "cancels": 0,
+      "events_sha256": "3b46b562be435f582132f275677a9bd45bfde94cd1b29c28a3e68c8a5f6760e3",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "group": "P1/full",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "intact": 3,
+      "key": "1/full/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 62,
+      "warns": 0
+    },
+    "P1/optional-dom/won/3": {
+      "cancels": 0,
+      "events_sha256": "0c38133f6a54ec67dc8c268ea3bf2d3a09baefabae5c72430d70cb3837dc57f6",
+      "formation": [
+        28,
+        15,
+        18,
+        16,
+        29
+      ],
+      "group": "P1/optional-dom",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dom"
+      ],
+      "intact": 3,
+      "key": "dom 1/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 95,
+      "warns": 0
+    },
+    "P1/strong-lv-plus1/won/3": {
+      "cancels": 0,
+      "events_sha256": "ebf07429fd824f86af82707040187de207258e30785f1c9b972866e61252ecbe",
+      "formation": [
+        28,
+        15,
+        18,
+        16,
+        29
+      ],
+      "group": "P1/strong-lv-plus1",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "intact": 3,
+      "key": "strong 1/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 63,
+      "warns": 0
+    },
+    "P1/weak-no-gear/won/3": {
+      "cancels": 0,
+      "events_sha256": "a8f01d0798cb52ddbaee3c3e93a3526d236d9bcf5bd9967ffec38c0f9736a39c",
+      "formation": [
+        28,
+        15,
+        18,
+        16,
+        29
+      ],
+      "group": "P1/weak-no-gear",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "intact": 3,
+      "key": "weak 1/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 114,
+      "warns": 0
+    },
+    "P2/3dog/lost/1": {
+      "cancels": 0,
+      "events_sha256": "da99e0a7509e2889d6c4022fbec2e5df1488a361a8bd79ed3a5b02a8f573dab7",
+      "formation": [
+        18,
+        19,
+        15
+      ],
+      "group": "P2/3dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong"
+      ],
+      "intact": 1,
+      "key": "2/3/0",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        20,
+        27
+      ],
+      "ticks": 90,
+      "warns": 2
+    },
+    "P2/3dog/lost/2": {
+      "cancels": 0,
+      "events_sha256": "5d04b163644271df10365c48388932dc49acf521f22cdc110806f40f4c1ea62a",
+      "formation": [
+        23,
+        21,
+        16
+      ],
+      "group": "P2/3dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong"
+      ],
+      "intact": 2,
+      "key": "2/3/30",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [
+        27
+      ],
+      "ticks": 97,
+      "warns": 1
+    },
+    "P2/3dog/lost/3": {
+      "cancels": 0,
+      "events_sha256": "8852ba3a3e1bf06a896802ed57e0bee60980b6918d28ce29a51a613ae770cb1b",
+      "formation": [
+        22,
+        18,
+        21
+      ],
+      "group": "P2/3dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong"
+      ],
+      "intact": 3,
+      "key": "2/3/6",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [],
+      "ticks": 128,
+      "warns": 0
+    },
+    "P2/3dog/won/3": {
+      "cancels": 0,
+      "events_sha256": "09ce84f791a5f1a37b8b7ab39c2fb02bb8fb82e1bdd49caa3ac4478b3ee6cc01",
+      "formation": [
+        16,
+        28,
+        26
+      ],
+      "group": "P2/3dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong"
+      ],
+      "intact": 3,
+      "key": "2/3/1",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 127,
+      "warns": 0
+    },
+    "P2/4dog/won/3": {
+      "cancels": 0,
+      "events_sha256": "1643e5f94de5f5a35e6dafb5bf416a2d20c89987b9c6e35485ecda0f6b1f0f34",
+      "formation": [
+        16,
+        23,
+        18,
+        25
+      ],
+      "group": "P2/4dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang"
+      ],
+      "intact": 3,
+      "key": "2/4/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 91,
+      "warns": 0
+    },
+    "P2/contrast-anchor/won/3": {
+      "cancels": 0,
+      "events_sha256": "f505ff5a5e4aaf454115d445df84217f30c94cd7000f9a283534f915b0951fa7",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "group": "P2/contrast-anchor",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "intact": 3,
+      "key": "anchor",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 70,
+      "warns": 0
+    },
+    "P2/contrast/won/3": {
+      "cancels": 0,
+      "events_sha256": "7159993f20b77e8cbe6d0464341d7fc4338d55c42295b8dc0614a6edc3d63a7b",
+      "formation": [
+        15,
+        16,
+        18,
+        25,
+        29
+      ],
+      "group": "P2/contrast",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "intact": 3,
+      "key": "P2/contrast/0/15",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 79,
+      "warns": 0
+    },
+    "P2/full/won/3": {
+      "cancels": 0,
+      "events_sha256": "f505ff5a5e4aaf454115d445df84217f30c94cd7000f9a283534f915b0951fa7",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "group": "P2/full",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "intact": 3,
+      "key": "2/full/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 70,
+      "warns": 0
+    },
+    "P2/optional-dom/won/3": {
+      "cancels": 0,
+      "events_sha256": "8bafae25752867712a30b15f86f6e59709e531be2bad39e6b97fa96b29932259",
+      "formation": [
+        28,
+        25,
+        26,
+        29,
+        19
+      ],
+      "group": "P2/optional-dom",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "dom"
+      ],
+      "intact": 3,
+      "key": "dom 2/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 105,
+      "warns": 0
+    },
+    "P2/strong-lv-plus1/won/3": {
+      "cancels": 0,
+      "events_sha256": "d942823a9cd9e3522fb2500ba8eb1fcc3b1ef343cf59e3dfbb616001717a0f08",
+      "formation": [
+        28,
+        25,
+        26,
+        29,
+        19
+      ],
+      "group": "P2/strong-lv-plus1",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "intact": 3,
+      "key": "strong 2/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 71,
+      "warns": 0
+    },
+    "P2/weak-no-gear/won/3": {
+      "cancels": 0,
+      "events_sha256": "51ce1052794d2115f9106f7c43065cfbb9f7073ee117485818c2036dc05f0c6f",
+      "formation": [
+        28,
+        25,
+        26,
+        29,
+        19
+      ],
+      "group": "P2/weak-no-gear",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "intact": 3,
+      "key": "weak 2/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 95,
+      "warns": 0
+    }
+  },
+  "same_power_contrasts": {},
+  "steal_effects": 12,
+  "synthetic_results": {
+    "allies-ko-with-stores": {
+      "events_sha256": "3dec11d2506645eb9526125cfae86846d8a451a4e5a2eb476a74b6f27e84915e",
+      "observed": {
+        "cancels": 0,
+        "result": {
+          "outcome": "lost",
+          "reason": "allies_ko",
+          "stats": [
+            {
+              "damage": 0,
+              "gauge_cut": 0,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "vang",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 1,
+              "unit": 0
+            }
+          ],
+          "supply": {
+            "intact": 3,
+            "required": 2,
+            "stolen_cells": []
+          },
+          "ticks": 9,
+          "units_left": 0
+        },
+        "steals": 0,
+        "stolen": [],
+        "warnings": 0
+      }
+    },
+    "single-raider-two-thefts": {
+      "events_sha256": "7c7a11cfd33966bfa69a0a5293a192b67e506555d4e2f692f5fa3971feb4c414",
+      "observed": {
+        "cancels": 0,
+        "result": {
+          "outcome": "lost",
+          "reason": "supplies_lost",
+          "stats": [
+            {
+              "damage": 0,
+              "gauge_cut": 0,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "vang",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 0,
+              "unit": 0
+            }
+          ],
+          "supply": {
+            "intact": 1,
+            "required": 2,
+            "stolen_cells": [
+              20,
+              27
+            ]
+          },
+          "ticks": 72,
+          "units_left": 1
+        },
+        "steals": 2,
+        "stolen": [
+          20,
+          27
+        ],
+        "warnings": 2
+      }
+    },
+    "third-action-beyond-tick300": {
+      "events_sha256": "e71d105248659a6a8d5530332fb0af5df6c0ed19c3979e7540787efe51176acc",
+      "observed": {
+        "cancels": 0,
+        "result": {
+          "outcome": "lost",
+          "reason": "timeout",
+          "stats": [
+            {
+              "damage": 50,
+              "gauge_cut": 0,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "vang",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 440,
+              "unit": 0
+            }
+          ],
+          "supply": {
+            "intact": 3,
+            "required": 2,
+            "stolen_cells": []
+          },
+          "ticks": 300,
+          "units_left": 1
+        },
+        "steals": 0,
+        "stolen": [],
+        "warnings": 0
+      }
+    },
+    "two-raider-terminal": {
+      "events_sha256": "c8ba2e30d44b159ee9de91a0fe8ce6effe5178159a886ba9676980108a834f19",
+      "observed": {
+        "cancels": 0,
+        "result": {
+          "outcome": "lost",
+          "reason": "supplies_lost",
+          "stats": [
+            {
+              "damage": 0,
+              "gauge_cut": 0,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "vang",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 0,
+              "unit": 0
+            }
+          ],
+          "supply": {
+            "intact": 1,
+            "required": 2,
+            "stolen_cells": [
+              20,
+              24
+            ]
+          },
+          "ticks": 27,
+          "units_left": 1
+        },
+        "steals": 2,
+        "stolen": [
+          20,
+          24
+        ],
+        "warnings": 2
+      }
+    },
+    "win-actual-tick300": {
+      "events_sha256": "2166222c497ae35d6a318aee487a814d62f3648e82e636f30880456c140f018b",
+      "observed": {
+        "cancels": 0,
+        "result": {
+          "outcome": "won",
+          "reason": "supplies_secured",
+          "stats": [
+            {
+              "damage": 70,
+              "gauge_cut": 0,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "vang",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 440,
+              "unit": 0
+            }
+          ],
+          "supply": {
+            "intact": 3,
+            "required": 2,
+            "stolen_cells": []
+          },
+          "ticks": 300,
+          "units_left": 1
+        },
+        "steals": 0,
+        "stolen": [],
+        "warnings": 0
+      }
+    }
+  },
+  "warning_effects": 18
+}
