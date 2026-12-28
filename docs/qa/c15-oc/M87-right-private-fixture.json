@@ -1,0 +1,42 @@
+{
+  "id": 87,
+  "chapter": 15,
+  "name": "Kho dưới mái",
+  "goal": "supply_guard",
+  "foes": [
+    {
+      "foe": "chuot-lau",
+      "cell": 14
+    },
+    {
+      "foe": "bo",
+      "cell": 10
+    },
+    {
+      "foe": "coc",
+      "cell": 7
+    },
+    {
+      "foe": "doi-kho",
+      "cell": 2
+    }
+  ],
+  "tune_pm": 400,
+  "tip": "Giữ ít nhất hai thùng. Cún kề chuột sẽ ngắt lượt lấy.",
+  "blocked_cells": [
+    20,
+    24,
+    27
+  ],
+  "supply": {
+    "cells": [
+      20,
+      24,
+      27
+    ],
+    "keep_min": 2,
+    "raider_starts": [
+      14
+    ]
+  }
+}
