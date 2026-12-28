@@ -1,0 +1,146 @@
+name: Patch027 independent actual old Cua San Ho 27 trace and M68 native seed
+on:
+  push:
+    branches: [qa/p027-coral-crab-independent]
+    paths: [.github/workflows/p027-coral-crab-baseline.yml]
+permissions:
+  contents: read
+jobs:
+  old-crab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/p027-coral-crab-independent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: e0672f51cce7d427f9084bdf901622d3bdf21eac
+          path: product
+          sparse-checkout: game
+      - name: Exact already published patch026 source and pinned official native Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p027-coral-crab-baseline"; mkdir -p "$out"
+          test "$(git -C product rev-parse HEAD)" = e0672f51cce7d427f9084bdf901622d3bdf21eac
+          test "$(git -C product rev-parse HEAD:game)" = fce49a7cec1296ae3e163d9ce851e5ecec717504
+          git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
+          grep -Fx 'config/version="28.12.2026-patch026"' product/game/project.godot
+          sha256sum docs/qa/p027-coral-crab-independent/*.gd > "$out/harness.sha256"
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/engine.zip"
+          unzip -p "$RUNNER_TEMP/engine.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/old-crab-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --editor --import > "$out/import.log" 2>&1
+      - name: Actual baseline 27 old affected combat events, receipts and SaveStore trace
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p027-coral-crab-baseline"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/crab-trace-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script "$GITHUB_WORKSPACE/docs/qa/p027-coral-crab-independent/canonical-trace.gd" -- "$out/trace.json" kiln-crab > "$out/trace.log" 2>&1
+          grep -F 'PASS Cua San Ho campaign trace: 27 actual bouts; 0 failures;9 stages/16 initial placements' "$out/trace.log"
+          ! grep -E '^FAIL|SCRIPT ERROR|Parse Error' "$out/trace.log"
+          printf 'd84dea30b6250520c951b0645881f23c40f5da95776992912c61471d539ae347  %s\n' "$out/trace.json" | sha256sum --check
+          (cd "$out"; sha256sum trace.json > TRACE.SHA256)
+      - name: Actual prior M68 native win and genuine old-coexist M69 route with X11 evidence
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GODOT_SILENCE_ROOT_WARNING: '1'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p027-coral-crab-baseline"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/old-crab-seed-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script "$GITHUB_WORKSPACE/docs/qa/p027-coral-crab-independent/native-m68-seed.gd" -- /tmp/p027-actual-m68-seed > "$out/seed.log" 2>&1
+          grep -F 'PASS_CUA_SAN_HO_OLD_NATIVE_SEED' "$out/seed.log"
+          ! grep -E 'SEED_FAIL|SCRIPT ERROR|Parse Error' "$out/seed.log"
+          cp -a /tmp/p027-actual-m68-seed "$out/seed"
+          printf '650318bb47d066f5054ced9585c96139d1e7a61c6a1481973aecfed13802be9b  %s\n' "$out/seed/save.json" | sha256sum --check
+          jq -e '.m68.ticks==166 and .m69.ticks==208 and .m69.form==[17,16,27,19,18] and .stored_formation==[22,16,18,25,29]' "$out/seed/route-proof.json"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/old-crab-m69-XXXXXX")"
+          rc=0
+          xvfb-run -a -s '-screen 0 1280x1280x24' "$RUNNER_TEMP/godot" --path product/game --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/p027-coral-crab-independent/native-m69-route.gd" -- /tmp/p027-actual-m69-route "$out/seed/save.json" kiln-crab > "$out/native-route.log" 2>&1 || rc=$?
+          test ! -d /tmp/p027-actual-m69-route || cp -a /tmp/p027-actual-m69-route "$out/native"
+          if test "$rc" -ne 0; then tail -n 80 "$out/native-route.log"; exit "$rc"; fi
+          grep -F 'PASS_CUA_SAN_HO_ACTUAL_NATIVE_M69' "$out/native-route.log"
+          ! grep -E 'M69_ROUTE_FAIL|SCRIPT ERROR|Parse Error' "$out/native-route.log"
+          jq -e '.stage==69 and .initial==[22,16,18,25,29] and .target==[17,16,27,19,18] and .width==320 and .height==568 and (.centers|length)==15' "$out/native/geometry.json"
+          jq -e '.result.ticks==208 and .claimed==69 and .rice==1480 and .stone==10' "$out/native/actual-result.json"
+          jq -e 'length==7' "$out/native/frames.json"
+          printf '2159d1255defb07a5b484f1356ce945f01efcfcd67aec292ecf2ea316f382643  %s\n' "$out/native/save.json" | sha256sum --check
+          (cd "$out"; sha256sum seed/save.json native/save.json > SAVES.SHA256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p027-coral-crab-old-baseline-${{ github.sha }}
+          path: ${{ runner.temp }}/p027-coral-crab-baseline
+          retention-days: 14
+          if-no-files-found: error
+  old-all91:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/p027-coral-crab-independent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: e0672f51cce7d427f9084bdf901622d3bdf21eac
+          path: product
+          sparse-checkout: game
+      - name: Exact old91 canonical already-published source and archived actual old late fixtures
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GODOT_SILENCE_ROOT_WARNING: '1'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p027-old91-baseline"; mkdir -p "$out"
+          test "$(git -C product rev-parse HEAD)" = e0672f51cce7d427f9084bdf901622d3bdf21eac
+          test "$(git -C product rev-parse HEAD:game)" = fce49a7cec1296ae3e163d9ce851e5ecec717504
+          git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
+          grep -Fx 'config/version="28.12.2026-patch026"' product/game/project.godot
+          gh run download 52251711747 --repo rua-den/over-dogs --name c16-authored-independent-old90-pairs-6eb0969cac05a629f19cfbfed3456b55639f057f -D "$RUNNER_TEMP/old-native"
+          gh run download 52251711721 --repo rua-den/over-dogs --name c16-authored-independent-native-route-6eb0969cac05a629f19cfbfed3456b55639f057f -D "$RUNNER_TEMP/new-native"
+          test "$(sed -n '2p' "$RUNNER_TEMP/old-native/source-tree.txt")" = fce49a7cec1296ae3e163d9ce851e5ecec717504
+          test "$(sed -n '2p' "$RUNNER_TEMP/new-native/source-tree.txt")" = fce49a7cec1296ae3e163d9ce851e5ecec717504
+          cp "$RUNNER_TEMP/old-native"/m{82,86,90}.json "$out/"
+          cp "$RUNNER_TEMP/new-native/read/save.json" "$out/m91.json"
+          ( cd "$out"; printf '%s\n' 'fc491655cb2b69dd815678663f9cb48d32be4c43c227c5938fd6abf4317581dc  m82.json' '86239cc587fbfdc3b96e4f1ec785ef0029b00d4d9da6c21ee1bb9bce1ae21539  m86.json' '75f16bd9b440c438e7f563f1d9e48542b3198615552620512e4e78df0868b3d4  m90.json' '8edb2ade60d90598e95ed9547e2bb0a00ba03cdf81da9fdc2db556e95d4f99e1  m91.json' | tee FIXTURE.SHA256 | sha256sum --check )
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/engine.zip"
+          unzip -p "$RUNNER_TEMP/engine.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+          sha256sum docs/qa/p027-coral-crab-independent/old91-native-pairs.gd > "$out/harness.sha256"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/p027-old91-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --editor --import > "$out/import.log" 2>&1
+      - name: Actual all91/side real record-on/off per-tick native trace, gate M91 receipt
+        shell: bash
+        env:
+          GODOT_SILENCE_ROOT_WARNING: '1'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p027-old91-baseline"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/p027-old91-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script "$GITHUB_WORKSPACE/docs/qa/p027-coral-crab-independent/old91-native-pairs.gd" -- "$out/old91-pairs.json" "$out/m82.json" "$out/m86.json" "$out/m90.json" "$out/m91.json" kiln-crab > "$out/pairs.log" 2>&1
+          ! grep -E '^FAIL|SCRIPT ERROR|Parse Error' "$out/pairs.log"
+          grep -Fx 'PASS P027_OLD91_AND_SIDE_NATIVE_PAIRS rows=93 battles=186 ticks=21236 failures=0' "$out/pairs.log"
+          printf 'adaaa5065bfecc34f85ef681b311ad639af8098e71e4215e935c920f60ae7b1d  %s\n' "$out/old91-pairs.json" | sha256sum --check
+          jq -e 'length==93 and (.[90].key=="M91" and .[90].result.outcome=="won" and .[90].ticks==87 and .[90].receipt.reward.rice==576 and .[90].receipt.reward.stone==3)' "$out/old91-pairs.json"
+          (cd "$out"; sha256sum old91-pairs.json > TRACE.SHA256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p027-old91-baseline-${{ github.sha }}
+          path: ${{ runner.temp }}/p027-old91-baseline
+          retention-days: 14
+          if-no-files-found: error
