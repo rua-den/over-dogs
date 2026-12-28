@@ -231,6 +231,9 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 		_one_of(entry.goal, GOALS, label + ".goal", errors)
 		var supply_error := LateTerrain.check_supply(entry, foe_holder.get("foes", []))
 		if supply_error != "": errors.append(label + ": " + supply_error)
+		if entry.has("gate_routes"):
+			var gate_error:=LateTerrain.check_gate_routes(entry,foe_holder.get("foes",[]))
+			if gate_error!="": errors.append(label+": "+gate_error)
 		var pair_error := LateTerrain.check_pair(entry)
 		if pair_error != "": errors.append(label + ": " + pair_error)
 		var relay_error := LateTerrain.check_relay(entry)

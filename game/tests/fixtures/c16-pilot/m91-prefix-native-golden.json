@@ -1,0 +1,918 @@
+{
+  "left_ally": {
+    "formation": [
+      21,
+      29,
+      16,
+      15,
+      23
+    ],
+    "initial_side": "left",
+    "prefix_canonical_native_events": [
+      {
+        "actor": 2,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 16,
+            "kind": "move",
+            "to": 11,
+            "unit": 2
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 8
+      },
+      {
+        "actor": 3,
+        "effects": [
+          {
+            "amount": 72,
+            "from": 464,
+            "kind": "damage",
+            "to": 392,
+            "unit": 5
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 5,
+        "tick": 8
+      },
+      {
+        "actor": 0,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 21,
+            "kind": "move",
+            "to": 16,
+            "unit": 0
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 4,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 23,
+            "kind": "move",
+            "to": 18,
+            "unit": 4
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 5,
+        "effects": [
+          {
+            "amount": 103,
+            "from": 568,
+            "kind": "damage",
+            "to": 465,
+            "unit": 2
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 2,
+        "tick": 9
+      },
+      {
+        "actor": 8,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 2,
+            "kind": "move",
+            "to": 1,
+            "unit": 8
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 1,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 29,
+            "kind": "move",
+            "to": 24,
+            "unit": 1
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 10
+      },
+      {
+        "actor": 6,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 8,
+            "kind": "move",
+            "to": 9,
+            "unit": 6
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 12
+      },
+      {
+        "actor": 7,
+        "effects": [
+          {
+            "amount": 138,
+            "from": 465,
+            "kind": "damage",
+            "to": 327,
+            "unit": 2
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 2,
+        "tick": 12
+      },
+      {
+        "actor": 2,
+        "effects": [
+          {
+            "amount": 120,
+            "from": 392,
+            "kind": "damage",
+            "to": 272,
+            "unit": 5
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 5,
+        "tick": 15
+      },
+      {
+        "actor": 3,
+        "effects": [
+          {
+            "amount": 72,
+            "from": 272,
+            "kind": "damage",
+            "to": 200,
+            "unit": 5
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 5,
+        "tick": 16
+      },
+      {
+        "actor": 0,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 16,
+            "kind": "move",
+            "to": 17,
+            "unit": 0
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 18
+      },
+      {
+        "actor": 4,
+        "effects": [
+          {
+            "amount": 104,
+            "from": 895,
+            "kind": "damage",
+            "to": 791,
+            "unit": 7
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 7,
+        "tick": 18
+      },
+      {
+        "actor": 5,
+        "effects": [
+          {
+            "amount": 80,
+            "from": 327,
+            "kind": "damage",
+            "to": 247,
+            "unit": 2
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 2,
+        "tick": 18
+      },
+      {
+        "actor": 8,
+        "effects": [
+          {
+            "amount": 93,
+            "from": 247,
+            "kind": "damage",
+            "to": 154,
+            "unit": 2
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 2,
+        "tick": 18
+      },
+      {
+        "actor": 1,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 24,
+            "kind": "move",
+            "to": 19,
+            "unit": 1
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 19
+      }
+    ],
+    "prefix_sha": "2244ea0900623fd946c6b1f7607a9f551388b1199907facc707ea3d12022b1e8",
+    "profile": 0,
+    "required_after_existing_effects": {
+      "deferred_close": 11,
+      "new_desired": "right",
+      "open_gate": 13,
+      "two_physically_open": true
+    },
+    "trigger": {
+      "actor": 1,
+      "from_turn_start": 24,
+      "occupant": 2,
+      "old_open_gate": 11,
+      "plate": 19,
+      "tick": 19,
+      "would_defer": true
+    }
+  },
+  "left_foe": {
+    "formation": [
+      29,
+      18,
+      15,
+      28,
+      20
+    ],
+    "initial_side": "left",
+    "prefix_canonical_native_events": [
+      {
+        "actor": 2,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 15,
+            "kind": "move",
+            "to": 10,
+            "unit": 2
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 8
+      },
+      {
+        "actor": 3,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 28,
+            "kind": "move",
+            "to": 23,
+            "unit": 3
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 8
+      },
+      {
+        "actor": 0,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 29,
+            "kind": "move",
+            "to": 24,
+            "unit": 0
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 4,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 20,
+            "kind": "move",
+            "to": 15,
+            "unit": 4
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 5,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 6,
+            "kind": "move",
+            "to": 11,
+            "unit": 5
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 8,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 2,
+            "kind": "move",
+            "to": 3,
+            "unit": 8
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 1,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 18,
+            "kind": "move",
+            "to": 17,
+            "unit": 1
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 10
+      },
+      {
+        "actor": 6,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 8,
+            "kind": "move",
+            "to": 7,
+            "unit": 6
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 12
+      },
+      {
+        "actor": 7,
+        "effects": [
+          {
+            "amount": 121,
+            "from": 739,
+            "kind": "damage",
+            "to": 618,
+            "unit": 1
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 1,
+        "tick": 12
+      },
+      {
+        "actor": 2,
+        "effects": [
+          {
+            "amount": 120,
+            "from": 464,
+            "kind": "damage",
+            "to": 344,
+            "unit": 5
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 5,
+        "tick": 15
+      },
+      {
+        "actor": 3,
+        "effects": [
+          {
+            "amount": 72,
+            "from": 895,
+            "kind": "damage",
+            "to": 823,
+            "unit": 7
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 7,
+        "tick": 16
+      },
+      {
+        "actor": 0,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 24,
+            "kind": "move",
+            "to": 19,
+            "unit": 0
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 18
+      }
+    ],
+    "prefix_sha": "927b5925ddb4df1bd5583296d4ae8ff380e616e031444e906dbb15d2f4067e89",
+    "profile": 0,
+    "required_after_existing_effects": {
+      "deferred_close": 11,
+      "new_desired": "right",
+      "open_gate": 13,
+      "two_physically_open": true
+    },
+    "trigger": {
+      "actor": 0,
+      "from_turn_start": 24,
+      "occupant": 5,
+      "old_open_gate": 11,
+      "plate": 19,
+      "tick": 18,
+      "would_defer": true
+    }
+  },
+  "right_ally": {
+    "formation": [
+      18,
+      17,
+      21,
+      24,
+      19
+    ],
+    "initial_side": "right",
+    "prefix_canonical_native_events": [
+      {
+        "actor": 2,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 21,
+            "kind": "move",
+            "to": 16,
+            "unit": 2
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 8
+      },
+      {
+        "actor": 3,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 24,
+            "kind": "move",
+            "to": 23,
+            "unit": 3
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 8
+      },
+      {
+        "actor": 0,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 18,
+            "kind": "move",
+            "to": 13,
+            "unit": 0
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 4,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 19,
+            "kind": "move",
+            "to": 14,
+            "unit": 4
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 5,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 6,
+            "kind": "move",
+            "to": 5,
+            "unit": 5
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 8,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 2,
+            "kind": "move",
+            "to": 7,
+            "unit": 8
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 1,
+        "effects": [
+          {
+            "amount": 106,
+            "from": 895,
+            "kind": "damage",
+            "to": 789,
+            "unit": 7
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 7,
+        "tick": 10
+      },
+      {
+        "actor": 6,
+        "effects": [
+          {
+            "amount": 121,
+            "from": 875,
+            "kind": "damage",
+            "to": 754,
+            "unit": 0
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 0,
+        "tick": 12
+      },
+      {
+        "actor": 7,
+        "effects": [
+          {
+            "amount": 121,
+            "from": 739,
+            "kind": "damage",
+            "to": 618,
+            "unit": 1
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 1,
+        "tick": 12
+      },
+      {
+        "actor": 2,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 16,
+            "kind": "move",
+            "to": 15,
+            "unit": 2
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 15
+      }
+    ],
+    "prefix_sha": "e48154d330028f624c7409b25206fd84973b06e15c13b343c734fc62cac6b2e6",
+    "profile": 0,
+    "required_after_existing_effects": {
+      "deferred_close": 13,
+      "new_desired": "left",
+      "open_gate": 11,
+      "two_physically_open": true
+    },
+    "trigger": {
+      "actor": 2,
+      "from_turn_start": 16,
+      "occupant": 0,
+      "old_open_gate": 13,
+      "plate": 15,
+      "tick": 15,
+      "would_defer": true
+    }
+  },
+  "right_foe": {
+    "formation": [
+      25,
+      27,
+      23,
+      22,
+      19
+    ],
+    "initial_side": "right",
+    "prefix_canonical_native_events": [
+      {
+        "actor": 2,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 23,
+            "kind": "move",
+            "to": 18,
+            "unit": 2
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 8
+      },
+      {
+        "actor": 3,
+        "effects": [
+          {
+            "amount": 72,
+            "from": 895,
+            "kind": "damage",
+            "to": 823,
+            "unit": 7
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 7,
+        "tick": 8
+      },
+      {
+        "actor": 0,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 25,
+            "kind": "move",
+            "to": 20,
+            "unit": 0
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 4,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 19,
+            "kind": "move",
+            "to": 14,
+            "unit": 4
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 5,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 6,
+            "kind": "move",
+            "to": 5,
+            "unit": 5
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 8,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 2,
+            "kind": "move",
+            "to": 3,
+            "unit": 8
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 9
+      },
+      {
+        "actor": 1,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 27,
+            "kind": "move",
+            "to": 26,
+            "unit": 1
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 10
+      },
+      {
+        "actor": 6,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 8,
+            "kind": "move",
+            "to": 13,
+            "unit": 6
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 12
+      },
+      {
+        "actor": 7,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 12,
+            "kind": "move",
+            "to": 17,
+            "unit": 7
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 12
+      },
+      {
+        "actor": 2,
+        "effects": [
+          {
+            "amount": 82,
+            "from": 729,
+            "kind": "damage",
+            "to": 647,
+            "unit": 6
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 6,
+        "tick": 15
+      },
+      {
+        "actor": 3,
+        "effects": [
+          {
+            "amount": 72,
+            "from": 823,
+            "kind": "damage",
+            "to": 751,
+            "unit": 7
+          }
+        ],
+        "kind": "attack",
+        "skill": "",
+        "target": 7,
+        "tick": 16
+      },
+      {
+        "actor": 0,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 20,
+            "kind": "move",
+            "to": 15,
+            "unit": 0
+          }
+        ],
+        "kind": "move",
+        "skill": "",
+        "target": -1,
+        "tick": 18
+      }
+    ],
+    "prefix_sha": "d225d709ba2bac9a7ab24582ee6c0dcc08636de686380f47cdc158bd815bf041",
+    "profile": 0,
+    "required_after_existing_effects": {
+      "deferred_close": 13,
+      "new_desired": "left",
+      "open_gate": 11,
+      "two_physically_open": true
+    },
+    "trigger": {
+      "actor": 0,
+      "from_turn_start": 20,
+      "occupant": 6,
+      "old_open_gate": 13,
+      "plate": 15,
+      "tick": 18,
+      "would_defer": true
+    }
+  }
+}

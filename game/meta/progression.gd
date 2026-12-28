@@ -159,6 +159,7 @@ static func encounter_from_row(stage: Dictionary) -> Dictionary:
 		return {}
 	if stage.get("goal") == "supply_guard" or stage.has("supply"):
 		if LateTerrain.check_supply(stage, GameData.data().foes.foes) != "": return {}
+	if stage.has("gate_routes") and LateTerrain.check_gate_routes(stage, GameData.data().foes.foes)!="": return {}
 	var foes: Array[Dictionary] = []
 	for placed: Dictionary in stage.foes:
 		var foe := GameData.foe(placed.foe)
@@ -176,6 +177,8 @@ static func encounter_from_row(stage: Dictionary) -> Dictionary:
 			encounter[key] = stage[key].duplicate(true)
 	if stage.get("goal") == "supply_guard":
 		encounter.supply = stage.supply.duplicate(true)
+	if stage.has("gate_routes"):
+		encounter.gate_routes=stage.gate_routes.duplicate(true)
 	if stage.has("paired_need_ticks"):
 		encounter.paired_need_ticks = int(stage.paired_need_ticks)
 	if stage.has("split_rule"):
