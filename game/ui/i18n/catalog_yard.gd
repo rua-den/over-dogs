@@ -1,6 +1,8 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"Màn đang dùng nhóm nhỏ; ở đây xếp đội đầy đủ.": "This stage uses a smaller group; edit the full team here.",
+	"Ô cũ bị chặn; sân đang dùng vị trí thay thế.": "Saved tiles are blocked; showing the stage fallback.",
 	"Phía đối thủ": "Opponent side",
 	"Đàn cún": "Your pack",
 	"Chọn một cún trong đội để thay.": "Tap a pup on the field to replace it.",

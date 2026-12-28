@@ -11,6 +11,9 @@ var _guests: Array = []
 var _blocked: Array = []
 var _selected := ""
 var _focus := ""
+var save_refused := false
+var _adjusted := false
+var _full_party_note := false
 var _hint: Label
 var _grid: GridContainer
 var _bonus: VBoxContainer
@@ -28,6 +31,20 @@ func build() -> void:
 		_blocked = stage_data.get("blocked_cells", [])
 		# Same opening slots as Battle Setup; unused persistent slots remain ordered.
 		var resolved := SetupBoard.initial_layout(stage_data, cells, player.squad_for_stage(_stage()), Progression.foe_pm(_stage()))
+		_adjusted = resolved != cells.slice(0, picked.size() + _guests.size())
+		var active := picked + _guests
+		var paused: Dictionary = app.team_setup_cells(_stage())
+		# A manual move may not be committed until the encounter launches. If
+		# editing the same pack, show positions actually occupied in that setup.
+		if not paused.is_empty():
+			if paused.size() == active.size() and active.all(func(id: String) -> bool: return paused.has(id)):
+				resolved.clear()
+				for id: String in active: resolved.append(paused[id])
+				_adjusted = _adjusted and resolved != cells.slice(0, active.size())
+			else:
+				# Smaller relay groups are local to that map. This edits the full
+				# saved pack; Cancel resumes the untouched reduced group.
+				_full_party_note = true
 		var previous := cells.duplicate()
 		cells.assign(resolved)
 		for at: int in previous + SaveStore.DEFAULT_FORMATION + range(15,30):
@@ -51,8 +68,9 @@ func build() -> void:
 	board.add_theme_constant_override("v_separation", 3)
 	host.add_child(board)
 	for at: int in range(15, 30):
-		var slot := button("", _tap_cell.bind(at), 49, 52)
+		var slot := button("", _tap_cell.bind(at), 52, 52)
 		slot.name = "FormationCell_%d" % at
+		slot.clip_contents = true
 		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		board.add_child(slot)
 		board_cells[at] = slot
@@ -61,6 +79,7 @@ func build() -> void:
 	host.add_child(_hint)
 	var bench_title := wrapped(OdLocale.text("Đàn cún"), 16, UiTheme.INK, true)
 	body.add_child(bench_title)
+	_bonus = card(body)
 	_grid = GridContainer.new()
 	_grid.columns = 3
 	_grid.add_theme_constant_override("h_separation", 4)
@@ -78,7 +97,6 @@ func build() -> void:
 		_grid.add_child(tile_button)
 		dog_buttons[id] = tile_button
 	_detail = card(body, UiTheme.PRIMARY)
-	_bonus = card(body)
 	UiTheme.decorate(primary(OdLocale.text("Lưu đội"), _save), "check")
 	_refresh()
 
@@ -166,10 +184,13 @@ func _refresh() -> void:
 	var line := picked + _guests
 	for at: int in board_cells:
 		var slot: Button = board_cells[at]
-		_clear(slot)
 		var id := dog_at(at)
 		var active := not id.is_empty() and _selected == id
-		var bg := Color("#344748") if at in _blocked else (Color("#234847") if (at / 5 as int) % 2 else Color("#285251"))
+		var appearance := [id, active, at in _blocked]
+		if slot.get_meta("appearance", []) == appearance: continue
+		slot.set_meta("appearance", appearance)
+		_clear(slot)
+		var bg := Color("#344748") if at in _blocked else (Color("#234847") if floori(at / 5.0) % 2 else Color("#285251"))
 		var edge := UiTheme.GOLD if active else (Color("#6baaa1") if not id.is_empty() else Color("#507773"))
 		var skin := UiTheme.box(bg, edge, 3 if active else 1)
 		skin.set_corner_radius_all(7)
@@ -178,14 +199,22 @@ func _refresh() -> void:
 		slot.disabled = at in _blocked
 		slot.accessibility_name = OdLocale.text("Ô %d", at - 14)
 		if not id.is_empty():
-			var dog := DogView.make(GameData.dog(id).art, 44, {}, "up")
+			var token := Control.new()
+			token.name = "Loan_" + id if id in _guests else "Token_" + id
+			token.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			slot.add_child(token)
+			token.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			var dog := DogView.make(GameData.dog(id).art, 60, {}, "up")
 			dog.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			dog.name = "Loan_" + id if id in _guests else "Token_" + id
-			dog.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
-			slot.add_child(dog)
-			dog.accessibility_name = player.dog_name(id) + (OdLocale.text(" · Mượn") if id in _guests else "")
-			slot.accessibility_name += " · " + dog.accessibility_name
-			if id in _guests: _badge(dog,"loan","LoanBadge")
+			token.add_child(dog)
+			# Existing art has transparent margins: scale around its foot pivot,
+			# not the centre of its atlas, to keep paws on the tile.
+			dog.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE)
+			dog.offset_top -= 2
+			dog.offset_bottom -= 2
+			token.accessibility_name = player.dog_name(id) + (OdLocale.text(" · Mượn") if id in _guests else "")
+			slot.accessibility_name += " · " + token.accessibility_name
+			if id in _guests: _badge(token,"loan","LoanBadge")
 			if active: _badge(slot,"check","Selected")
 		elif at in _blocked:
 			_badge(slot,"lock","Blocked",true)
@@ -206,12 +235,19 @@ func _refresh() -> void:
 		if id in picked: _badge(node,"check","OnBoard")
 		node.accessibility_name = player.dog_name(id) + OdLocale.text(" · Trong đàn") + (" · " + OdLocale.text("Đội") if id in picked else "")
 		node.tooltip_text = node.accessibility_name
-	_hint.text = OdLocale.text("Chạm cún rồi chạm ô trên sân.") if _selected.is_empty() else (OdLocale.text("Chọn một cún trong đội để thay.") if _selected not in line else OdLocale.text("Chạm ô trống để di chuyển, chạm cún để đổi chỗ."))
+	if _selected.is_empty():
+		if _full_party_note: _hint.text = OdLocale.text("Màn đang dùng nhóm nhỏ; ở đây xếp đội đầy đủ.")
+		elif _adjusted: _hint.text = OdLocale.text("Ô cũ bị chặn; sân đang dùng vị trí thay thế.")
+		else: _hint.text = OdLocale.text("Chạm cún rồi chạm ô trên sân.")
+	else:
+		_hint.text = OdLocale.text("Chọn một cún trong đội để thay." if _selected not in line else "Chạm ô trống để di chuyển, chạm cún để đổi chỗ.")
 	for node: Node in _bonus.get_children():
 		_bonus.remove_child(node)
 		node.queue_free()
 	var chosen := picked.filter(func(id: String) -> bool: return id != "")
-	_bonus.add_child(wrapped(OdLocale.text("Phối hợp đội"), 16, UiTheme.INK, true))
+	_bonus.add_child(wrapped(OdLocale.text("Phối hợp đội"), 13, UiTheme.MUTED, true))
+	var chips := row(_bonus, 5)
+	chips.accessibility_name = OdLocale.text("Phối hợp đội")
 	var current := player.team_for_stage(_stage())
 	var now := Progression.synergy(current if picked == player.state.team else chosen)
 	var before := Progression.synergy(current)
@@ -229,7 +265,16 @@ func _refresh() -> void:
 		elif change < 0:
 			text += OdLocale.text("   ▼ mất %d%%", -change)
 			color = UiTheme.HP_LOW
-		_bonus.add_child(wrapped(text, 15, color))
+		var chip := row(chips, 3)
+		chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		chip.accessibility_name = text
+		var image := TextureRect.new()
+		image.texture = UiTheme.icon("heart" if stat == "hp" else "sword")
+		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		image.custom_minimum_size = Vector2(18,18)
+		chip.add_child(image)
+		chip.add_child(wrapped(text, 13, color))
 	_show_detail()
 	primary_button.disabled = chosen.size() != _need()
 	primary_button.text = OdLocale.text("Lưu đội") if chosen.size() == _need() else OdLocale.text("Còn thiếu %d", _need() - chosen.size())
@@ -276,14 +321,21 @@ func _show_detail() -> void:
 
 func back() -> void:
 	if args.has("stage"):
-		app.open_stage(_stage())
+		app.cancel_team_for_stage(_stage())
 	else:
 		super.back()
 
 
+func retry_draft() -> void:
+	if save_refused: _save()
+
+
 func _save() -> void:
 	if app.save_team_formation(picked, cells):
+		save_refused = false
+		if args.has("stage"): app.open_stage(_stage())
+		else: super.back()
 		app.show_toast("Đã lưu đội.")
-		back()
 	else:
+		save_refused = true
 		_hint.text = OdLocale.text("Chưa lưu được. Đội cũ vẫn còn.")
