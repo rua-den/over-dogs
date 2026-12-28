@@ -1,0 +1,231 @@
+{
+  "scope": "detached independently tested exact rows ONLY; no product edits; M90 story and campaign append require eventual integration and QA",
+  "rows": [
+    {
+      "id": 87,
+      "chapter": 15,
+      "name": "Kho dưới mái",
+      "boss": false,
+      "goal": "supply_guard",
+      "foes": [
+        {
+          "foe": "chuot-lau",
+          "cell": 14
+        },
+        {
+          "foe": "bo",
+          "cell": 10
+        },
+        {
+          "foe": "coc",
+          "cell": 7
+        },
+        {
+          "foe": "doi-kho",
+          "cell": 2
+        }
+      ],
+      "tune_pm": 400,
+      "tip": "Cún kề cạnh chuột sẽ ngắt lượt lấy. Giữ ít nhất 2/3 thùng và đuổi hết quái.",
+      "blocked_cells": [
+        20,
+        24,
+        27
+      ],
+      "supply": {
+        "cells": [
+          20,
+          24,
+          27
+        ],
+        "keep_min": 2,
+        "raider_starts": [
+          14
+        ]
+      }
+    },
+    {
+      "id": 88,
+      "chapter": 15,
+      "name": "Hai lối sân",
+      "boss": false,
+      "goal": "supply_guard",
+      "foes": [
+        {
+          "foe": "chuot-lau",
+          "cell": 10
+        },
+        {
+          "foe": "chuot",
+          "cell": 14
+        },
+        {
+          "foe": "bo",
+          "cell": 7
+        },
+        {
+          "foe": "qua",
+          "cell": 2
+        }
+      ],
+      "tune_pm": 404,
+      "tip": "Chuột lẻn tới từ hai bên. Chia cún che hai lối, giữ ít nhất hai thùng.",
+      "blocked_cells": [
+        20,
+        24,
+        27
+      ],
+      "supply": {
+        "cells": [
+          20,
+          24,
+          27
+        ],
+        "keep_min": 2,
+        "raider_starts": [
+          10,
+          14
+        ]
+      }
+    },
+    {
+      "id": 89,
+      "chapter": 15,
+      "name": "Những tấm ván",
+      "boss": false,
+      "goal": "supply_guard",
+      "foes": [
+        {
+          "foe": "chuot-lau",
+          "cell": 10
+        },
+        {
+          "foe": "chuot-lau",
+          "cell": 14
+        },
+        {
+          "foe": "coc",
+          "cell": 6
+        },
+        {
+          "foe": "bo",
+          "cell": 8
+        },
+        {
+          "foe": "doi-kho",
+          "cell": 2
+        }
+      ],
+      "tune_pm": 405,
+      "tip": "Ván chắn đổi lối đi. Chừa đường hai cánh cho cún tiếp cận chuột; đừng dồn cả đàn vào giữa.",
+      "blocked_cells": [
+        20,
+        24,
+        27,
+        11,
+        13
+      ],
+      "supply": {
+        "cells": [
+          20,
+          24,
+          27
+        ],
+        "keep_min": 2,
+        "raider_starts": [
+          10,
+          14
+        ]
+      }
+    },
+    {
+      "id": 90,
+      "chapter": 15,
+      "name": "Bữa cơm chung",
+      "boss": false,
+      "goal": "supply_guard",
+      "foes": [
+        {
+          "foe": "chuot",
+          "cell": 10
+        },
+        {
+          "foe": "chuot-lau",
+          "cell": 14
+        },
+        {
+          "foe": "chuot-lau",
+          "cell": 7
+        },
+        {
+          "foe": "bo",
+          "cell": 11
+        },
+        {
+          "foe": "qua",
+          "cell": 13
+        }
+      ],
+      "tune_pm": 400,
+      "tip": "Ba chuột tiến về kho, quái khác cản đường. Che các lối để còn đủ ít nhất hai thùng và đuổi hết quái.",
+      "blocked_cells": [
+        20,
+        24,
+        27
+      ],
+      "supply": {
+        "cells": [
+          20,
+          24,
+          27
+        ],
+        "keep_min": 2,
+        "raider_starts": [
+          7,
+          10,
+          14
+        ]
+      }
+    }
+  ],
+  "pm": [
+    5855,
+    6085,
+    6278,
+    6635
+  ],
+  "pending_final_story_epilogue": {
+    "id": "bua-com-chung",
+    "text": "Cơm đã đủ cho một bữa. Cả xóm kê ghế dưới mái hiên. Hôm nay, ai cũng có chỗ ăn."
+  },
+  "default_formation": [
+    22,
+    16,
+    18,
+    25,
+    29
+  ],
+  "native_all_3_intact_default_tick_by_profile": {
+    "87": [
+      62,
+      64,
+      79
+    ],
+    "88": [
+      62,
+      64,
+      73
+    ],
+    "89": [
+      66,
+      71,
+      114
+    ],
+    "90": [
+      53,
+      56,
+      91
+    ]
+  },
+  "default_warning_events_all_zero": true
+}

@@ -1,0 +1,1440 @@
+{
+  "actors": 93201,
+  "actual_rounds": 1080,
+  "cancel_effects": 249,
+  "checks": 2400757,
+  "draft_recipe": {
+    "blocked_cells": [
+      20,
+      24,
+      27,
+      11,
+      13
+    ],
+    "chapter": 15,
+    "foes": [
+      {
+        "cell": 10,
+        "foe": "chuot-lau"
+      },
+      {
+        "cell": 14,
+        "foe": "chuot-lau"
+      },
+      {
+        "cell": 6,
+        "foe": "coc"
+      },
+      {
+        "cell": 8,
+        "foe": "bo"
+      },
+      {
+        "cell": 2,
+        "foe": "doi-kho"
+      }
+    ],
+    "goal": "supply_guard",
+    "id": 89,
+    "name": "Detached planning fixture",
+    "supply": {
+      "cells": [
+        20,
+        24,
+        27
+      ],
+      "keep_min": 2,
+      "raider_starts": [
+        10,
+        14
+      ]
+    },
+    "tune_pm": 405
+  },
+  "event_examples": {
+    "blocked": {
+      "amount": 101,
+      "from": 101,
+      "kind": "blocked",
+      "to": 0,
+      "unit": 0
+    },
+    "damage": {
+      "amount": 54,
+      "from": 439,
+      "kind": "damage",
+      "to": 385,
+      "unit": 6
+    },
+    "faint": {
+      "amount": 0,
+      "from": 0,
+      "kind": "faint",
+      "to": 0,
+      "unit": 6
+    },
+    "focus": {
+      "amount": 0,
+      "from": -1,
+      "kind": "focus",
+      "to": 0,
+      "unit": 9
+    },
+    "gauge": {
+      "amount": 450,
+      "from": 584,
+      "kind": "gauge",
+      "to": 134,
+      "unit": 5
+    },
+    "heal": {
+      "amount": 80,
+      "from": 272,
+      "kind": "heal",
+      "to": 352,
+      "unit": 4
+    },
+    "mark": {
+      "amount": 3,
+      "from": 0,
+      "kind": "mark",
+      "to": 3,
+      "unit": 5
+    },
+    "move": {
+      "amount": 0,
+      "from": 10,
+      "kind": "move",
+      "source": "supply_approach",
+      "to": 15,
+      "unit": 5
+    },
+    "push": {
+      "amount": 0,
+      "from": 5,
+      "kind": "push",
+      "to": 6,
+      "unit": 7
+    },
+    "shield": {
+      "amount": 202,
+      "from": 0,
+      "kind": "shield",
+      "to": 202,
+      "unit": 1
+    },
+    "supply_cancel": {
+      "amount": 0,
+      "from": 20,
+      "kind": "supply_cancel",
+      "to": -1,
+      "unit": 5
+    },
+    "supply_steal": {
+      "amount": 0,
+      "from": 20,
+      "kind": "supply_steal",
+      "to": -1,
+      "unit": 5
+    },
+    "supply_warn": {
+      "amount": 0,
+      "from": 20,
+      "kind": "supply_warn",
+      "to": -1,
+      "unit": 5
+    }
+  },
+  "fail": 0,
+  "foe_pm": 6278,
+  "geometry": "M89-side",
+  "groups": {
+    "P0/3dog": {
+      "N": 100,
+      "cancelled": 27,
+      "intact2": 31,
+      "intact3": 57,
+      "lose": 12,
+      "loss_supply": 7,
+      "stolen": 48,
+      "timeout": 0,
+      "warned": 75,
+      "win": 88
+    },
+    "P0/4dog": {
+      "N": 100,
+      "cancelled": 20,
+      "intact2": 31,
+      "intact3": 66,
+      "lose": 3,
+      "loss_supply": 3,
+      "stolen": 37,
+      "timeout": 0,
+      "warned": 57,
+      "win": 97
+    },
+    "P0/optional-dom": {
+      "N": 60,
+      "cancelled": 11,
+      "intact2": 15,
+      "intact3": 45,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 15,
+      "timeout": 0,
+      "warned": 26,
+      "win": 60
+    },
+    "P0/weak-no-gear": {
+      "N": 100,
+      "cancelled": 31,
+      "intact2": 40,
+      "intact3": 51,
+      "lose": 9,
+      "loss_supply": 3,
+      "stolen": 48,
+      "timeout": 0,
+      "warned": 79,
+      "win": 91
+    },
+    "P1/3dog": {
+      "N": 100,
+      "cancelled": 26,
+      "intact2": 27,
+      "intact3": 68,
+      "lose": 5,
+      "loss_supply": 5,
+      "stolen": 37,
+      "timeout": 0,
+      "warned": 63,
+      "win": 95
+    },
+    "P1/4dog": {
+      "N": 100,
+      "cancelled": 15,
+      "intact2": 19,
+      "intact3": 80,
+      "lose": 1,
+      "loss_supply": 1,
+      "stolen": 21,
+      "timeout": 0,
+      "warned": 36,
+      "win": 99
+    },
+    "P1/optional-dom": {
+      "N": 60,
+      "cancelled": 7,
+      "intact2": 7,
+      "intact3": 53,
+      "lose": 0,
+      "loss_supply": 0,
+      "stolen": 7,
+      "timeout": 0,
+      "warned": 14,
+      "win": 60
+    },
+    "P1/weak-no-gear": {
+      "N": 100,
+      "cancelled": 23,
+      "intact2": 27,
+      "intact3": 66,
+      "lose": 7,
+      "loss_supply": 5,
+      "stolen": 37,
+      "timeout": 0,
+      "warned": 60,
+      "win": 93
+    },
+    "P2/3dog": {
+      "N": 100,
+      "cancelled": 22,
+      "intact2": 47,
+      "intact3": 6,
+      "lose": 47,
+      "loss_supply": 20,
+      "stolen": 109,
+      "timeout": 0,
+      "warned": 131,
+      "win": 53
+    },
+    "P2/4dog": {
+      "N": 100,
+      "cancelled": 23,
+      "intact2": 33,
+      "intact3": 61,
+      "lose": 6,
+      "loss_supply": 5,
+      "stolen": 43,
+      "timeout": 0,
+      "warned": 66,
+      "win": 94
+    },
+    "P2/optional-dom": {
+      "N": 60,
+      "cancelled": 11,
+      "intact2": 19,
+      "intact3": 40,
+      "lose": 1,
+      "loss_supply": 1,
+      "stolen": 21,
+      "timeout": 0,
+      "warned": 32,
+      "win": 59
+    },
+    "P2/weak-no-gear": {
+      "N": 100,
+      "cancelled": 33,
+      "intact2": 26,
+      "intact3": 59,
+      "lose": 15,
+      "loss_supply": 6,
+      "stolen": 39,
+      "timeout": 0,
+      "warned": 72,
+      "win": 85
+    }
+  },
+  "observed_ticks": 138111,
+  "record_off_matches": 1080,
+  "representatives": {
+    "P0/3dog/lost/1": {
+      "cancels": 0,
+      "events_sha256": "a7dc74808fc380f641bab27e70b2efcfc81c0068626b455459dcb1178a81392f",
+      "formation": [
+        26,
+        18,
+        23
+      ],
+      "group": "P0/3dog",
+      "ids": [
+        "vang",
+        "muc",
+        "milo"
+      ],
+      "intact": 1,
+      "key": "0/3/3",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        20,
+        27
+      ],
+      "ticks": 108,
+      "warns": 2
+    },
+    "P0/3dog/lost/2": {
+      "cancels": 0,
+      "events_sha256": "99f9d6469b409a932fb16b1757da38021663427753caa027c9fae9fcc2ed0b44",
+      "formation": [
+        16,
+        21,
+        17
+      ],
+      "group": "P0/3dog",
+      "ids": [
+        "vang",
+        "muc",
+        "milo"
+      ],
+      "intact": 2,
+      "key": "0/3/1",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [
+        24
+      ],
+      "ticks": 141,
+      "warns": 1
+    },
+    "P0/3dog/lost/3": {
+      "cancels": 2,
+      "events_sha256": "51b10d76e33d3b3cd0687b288547a926fb7dd2e7c45c3dfe8b936e14882bfc72",
+      "formation": [
+        17,
+        26,
+        29
+      ],
+      "group": "P0/3dog",
+      "ids": [
+        "vang",
+        "muc",
+        "milo"
+      ],
+      "intact": 3,
+      "key": "0/3/13",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [],
+      "ticks": 153,
+      "warns": 2
+    },
+    "P0/3dog/won/2": {
+      "cancels": 0,
+      "events_sha256": "89e52526bdfdc35a5f5af1d4cb810b6cae615220fe2dacc8bccd695ed2c28fee",
+      "formation": [
+        22,
+        19,
+        18
+      ],
+      "group": "P0/3dog",
+      "ids": [
+        "vang",
+        "muc",
+        "milo"
+      ],
+      "intact": 2,
+      "key": "0/3/7",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        20
+      ],
+      "ticks": 136,
+      "warns": 1
+    },
+    "P0/3dog/won/3": {
+      "cancels": 0,
+      "events_sha256": "2c63cf8afe6f86e43b2e2296fac5908744f01ccd574eb0d9faa5930a70e0dcb7",
+      "formation": [
+        23,
+        15,
+        19
+      ],
+      "group": "P0/3dog",
+      "ids": [
+        "vang",
+        "muc",
+        "milo"
+      ],
+      "intact": 3,
+      "key": "0/3/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 100,
+      "warns": 0
+    },
+    "P0/4dog/lost/1": {
+      "cancels": 0,
+      "events_sha256": "7d74a3653ca706a3682cb6bf3ec24c3ff936753766aa1ef889f79b9bb3d4ba6e",
+      "formation": [
+        16,
+        28,
+        19,
+        15
+      ],
+      "group": "P0/4dog",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap"
+      ],
+      "intact": 1,
+      "key": "0/4/36",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        20,
+        27
+      ],
+      "ticks": 117,
+      "warns": 2
+    },
+    "P0/4dog/won/2": {
+      "cancels": 0,
+      "events_sha256": "896b8daf30b204035fda6b914df15925372f9f84a4171f347e169dddbe073893",
+      "formation": [
+        15,
+        26,
+        17,
+        22
+      ],
+      "group": "P0/4dog",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap"
+      ],
+      "intact": 2,
+      "key": "0/4/9",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        24
+      ],
+      "ticks": 96,
+      "warns": 1
+    },
+    "P0/4dog/won/3": {
+      "cancels": 0,
+      "events_sha256": "f23da4c0f4e25076191f5dcf90253d0202111af0fc9ce1e7eb8fbc5090a2b1bd",
+      "formation": [
+        22,
+        23,
+        28,
+        15
+      ],
+      "group": "P0/4dog",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap"
+      ],
+      "intact": 3,
+      "key": "0/4/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 118,
+      "warns": 0
+    },
+    "P0/optional-dom/won/2": {
+      "cancels": 0,
+      "events_sha256": "54d8eaa0080b55bcec92dcc672ad11955b671a253e2de67f386ce2eb63749177",
+      "formation": [
+        22,
+        28,
+        25,
+        26,
+        19
+      ],
+      "group": "P0/optional-dom",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "dom"
+      ],
+      "intact": 2,
+      "key": "dom/0/5",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        20
+      ],
+      "ticks": 105,
+      "warns": 1
+    },
+    "P0/optional-dom/won/3": {
+      "cancels": 0,
+      "events_sha256": "a6e60f2ba21014aade8a53cbd48b0a84a916717487504a8f6800237e38cb6e66",
+      "formation": [
+        23,
+        21,
+        26,
+        29,
+        17
+      ],
+      "group": "P0/optional-dom",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "dom"
+      ],
+      "intact": 3,
+      "key": "dom/0/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 115,
+      "warns": 0
+    },
+    "P0/weak-no-gear/lost/1": {
+      "cancels": 0,
+      "events_sha256": "71677379bcad11be064b9fa4d78cab99bfbffa5bd1ff07b84ae2eb9751a56965",
+      "formation": [
+        29,
+        25,
+        16,
+        15,
+        18
+      ],
+      "group": "P0/weak-no-gear",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "intact": 1,
+      "key": "weak/0/7",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        20,
+        24
+      ],
+      "ticks": 63,
+      "warns": 2
+    },
+    "P0/weak-no-gear/lost/2": {
+      "cancels": 0,
+      "events_sha256": "9a96bebf866f0d39c402cbd42a6cf89fda11e6379d6c3279c1a3c6ba475c9ef7",
+      "formation": [
+        15,
+        29,
+        17,
+        16,
+        19
+      ],
+      "group": "P0/weak-no-gear",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "intact": 2,
+      "key": "weak/0/25",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [
+        24
+      ],
+      "ticks": 197,
+      "warns": 1
+    },
+    "P0/weak-no-gear/lost/3": {
+      "cancels": 1,
+      "events_sha256": "b5cea9db122d5bf13503e24f14b11a5042db7453def467d04a2f513d530d798a",
+      "formation": [
+        22,
+        26,
+        15,
+        21,
+        17
+      ],
+      "group": "P0/weak-no-gear",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "intact": 3,
+      "key": "weak/0/33",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [],
+      "ticks": 163,
+      "warns": 1
+    },
+    "P0/weak-no-gear/won/2": {
+      "cancels": 0,
+      "events_sha256": "0ebb2019001ebe4ec1210d71c09c8022172f33e9aab5e1cd1e6dffedc4b43ce7",
+      "formation": [
+        22,
+        28,
+        25,
+        26,
+        19
+      ],
+      "group": "P0/weak-no-gear",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "intact": 2,
+      "key": "weak/0/5",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        20
+      ],
+      "ticks": 180,
+      "warns": 1
+    },
+    "P0/weak-no-gear/won/3": {
+      "cancels": 0,
+      "events_sha256": "c3d9db509ca960535f19378d04b47f64d7f59bf6333c0785d297f42311dac35a",
+      "formation": [
+        23,
+        21,
+        26,
+        29,
+        17
+      ],
+      "group": "P0/weak-no-gear",
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "intact": 3,
+      "key": "weak/0/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 189,
+      "warns": 0
+    },
+    "P1/3dog/lost/1": {
+      "cancels": 2,
+      "events_sha256": "d13840f72e69a7c58237dcb0d7e2777a5a7cb180b5dbe4731e29bbb566d9676e",
+      "formation": [
+        17,
+        23,
+        25
+      ],
+      "group": "P1/3dog",
+      "ids": [
+        "milo",
+        "muc",
+        "vang"
+      ],
+      "intact": 1,
+      "key": "1/3/23",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        20,
+        27
+      ],
+      "ticks": 117,
+      "warns": 4
+    },
+    "P1/3dog/won/2": {
+      "cancels": 0,
+      "events_sha256": "7b82b03ece2d0404caec79c19e14f5b250f4a320f2b418f87e8426ef43c7f7da",
+      "formation": [
+        21,
+        25,
+        17
+      ],
+      "group": "P1/3dog",
+      "ids": [
+        "milo",
+        "muc",
+        "vang"
+      ],
+      "intact": 2,
+      "key": "1/3/7",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        24
+      ],
+      "ticks": 154,
+      "warns": 1
+    },
+    "P1/3dog/won/3": {
+      "cancels": 1,
+      "events_sha256": "486cd8972c3f69510370b76f5412c4d563fa0a7aa681c62f7894a4f5f87facc4",
+      "formation": [
+        29,
+        21,
+        17
+      ],
+      "group": "P1/3dog",
+      "ids": [
+        "milo",
+        "muc",
+        "vang"
+      ],
+      "intact": 3,
+      "key": "1/3/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 154,
+      "warns": 1
+    },
+    "P1/4dog/lost/1": {
+      "cancels": 0,
+      "events_sha256": "eee7805c84fa3a362fa3f5be03a31c74e4bc3ea7d9d632947eace1feb014f9dd",
+      "formation": [
+        16,
+        17,
+        15,
+        19
+      ],
+      "group": "P1/4dog",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao"
+      ],
+      "intact": 1,
+      "key": "1/4/79",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        24,
+        27
+      ],
+      "ticks": 125,
+      "warns": 2
+    },
+    "P1/4dog/won/2": {
+      "cancels": 0,
+      "events_sha256": "619e8da36054d7f46577b94d36c17660929f3d0bcb32476e7d5d6d7c5d696f68",
+      "formation": [
+        22,
+        29,
+        28,
+        23
+      ],
+      "group": "P1/4dog",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao"
+      ],
+      "intact": 2,
+      "key": "1/4/2",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        20
+      ],
+      "ticks": 134,
+      "warns": 1
+    },
+    "P1/4dog/won/3": {
+      "cancels": 0,
+      "events_sha256": "0908871f8a81d04998b3b30a059e4981fc220d156483867aa37b6cbfa5ec1e42",
+      "formation": [
+        19,
+        29,
+        15,
+        23
+      ],
+      "group": "P1/4dog",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao"
+      ],
+      "intact": 3,
+      "key": "1/4/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 118,
+      "warns": 0
+    },
+    "P1/optional-dom/won/2": {
+      "cancels": 0,
+      "events_sha256": "12f314d4d6430998e08a0ad662e565e0616ac0e24cfd7ba4fc7279dadba3316d",
+      "formation": [
+        15,
+        21,
+        17,
+        25,
+        16
+      ],
+      "group": "P1/optional-dom",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dom"
+      ],
+      "intact": 2,
+      "key": "dom/1/4",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        24
+      ],
+      "ticks": 97,
+      "warns": 1
+    },
+    "P1/optional-dom/won/3": {
+      "cancels": 0,
+      "events_sha256": "f007ba20150f3ab697f9db571fc98ce2d5bc40783e29b257e11e98a8b25abafe",
+      "formation": [
+        17,
+        19,
+        29,
+        16,
+        15
+      ],
+      "group": "P1/optional-dom",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dom"
+      ],
+      "intact": 3,
+      "key": "dom/1/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 88,
+      "warns": 0
+    },
+    "P1/weak-no-gear/lost/1": {
+      "cancels": 0,
+      "events_sha256": "06f998bfa9ce8f986704d3363dd4d142b5ea984aa9e38f30fb310ec1502ea65a",
+      "formation": [
+        22,
+        26,
+        23,
+        21,
+        19
+      ],
+      "group": "P1/weak-no-gear",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "intact": 1,
+      "key": "weak/1/2",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        20,
+        24
+      ],
+      "ticks": 63,
+      "warns": 2
+    },
+    "P1/weak-no-gear/lost/3": {
+      "cancels": 2,
+      "events_sha256": "14f08e9a4334470fe82bddd29978e0fce7d9c9ffd6bbe7f0b0e069145034377d",
+      "formation": [
+        29,
+        21,
+        22,
+        17,
+        15
+      ],
+      "group": "P1/weak-no-gear",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "intact": 3,
+      "key": "weak/1/59",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [],
+      "ticks": 229,
+      "warns": 2
+    },
+    "P1/weak-no-gear/won/2": {
+      "cancels": 0,
+      "events_sha256": "04eed5436c3824dda924d858827e8e92b318907991f6d5b16dff9c5374e6b7c5",
+      "formation": [
+        15,
+        21,
+        17,
+        25,
+        16
+      ],
+      "group": "P1/weak-no-gear",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "intact": 2,
+      "key": "weak/1/4",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        24
+      ],
+      "ticks": 149,
+      "warns": 1
+    },
+    "P1/weak-no-gear/won/3": {
+      "cancels": 0,
+      "events_sha256": "393d92157a16ec0cd0e111b0eaefd1a3ae917fc919e550d0fd5885fed9f03df0",
+      "formation": [
+        17,
+        19,
+        29,
+        16,
+        15
+      ],
+      "group": "P1/weak-no-gear",
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "intact": 3,
+      "key": "weak/1/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 169,
+      "warns": 0
+    },
+    "P2/3dog/lost/1": {
+      "cancels": 0,
+      "events_sha256": "fde3a787f25285f92b88a54c7c6d024554d6fcf6fec7416842e100074525c352",
+      "formation": [
+        16,
+        21,
+        19
+      ],
+      "group": "P2/3dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong"
+      ],
+      "intact": 1,
+      "key": "2/3/0",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        20,
+        27
+      ],
+      "ticks": 108,
+      "warns": 2
+    },
+    "P2/3dog/lost/2": {
+      "cancels": 1,
+      "events_sha256": "b97de926dcaefd7e61ba0bc3674a73d07a0b92c26c8773340e70b5c8fb37fd11",
+      "formation": [
+        17,
+        25,
+        28
+      ],
+      "group": "P2/3dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong"
+      ],
+      "intact": 2,
+      "key": "2/3/3",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [
+        24
+      ],
+      "ticks": 150,
+      "warns": 2
+    },
+    "P2/3dog/lost/3": {
+      "cancels": 1,
+      "events_sha256": "9057662f3cee3284015dbdb97cda81a21702c7ff37df29744c57d6de9a78d92c",
+      "formation": [
+        17,
+        26,
+        19
+      ],
+      "group": "P2/3dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong"
+      ],
+      "intact": 3,
+      "key": "2/3/33",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [],
+      "ticks": 123,
+      "warns": 1
+    },
+    "P2/3dog/won/2": {
+      "cancels": 0,
+      "events_sha256": "18e943eb0024e181ec10db72daafbb1e3521757e5e6d9f876d08ac9e95ba1f0f",
+      "formation": [
+        26,
+        18,
+        28
+      ],
+      "group": "P2/3dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong"
+      ],
+      "intact": 2,
+      "key": "2/3/1",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        20
+      ],
+      "ticks": 127,
+      "warns": 1
+    },
+    "P2/3dog/won/3": {
+      "cancels": 0,
+      "events_sha256": "4df199a6f328e604436faa0ad0f952c4bb1193101f326cfce42ba0f3b768f353",
+      "formation": [
+        19,
+        18,
+        16
+      ],
+      "group": "P2/3dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong"
+      ],
+      "intact": 3,
+      "key": "2/3/24",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 166,
+      "warns": 0
+    },
+    "P2/4dog/lost/1": {
+      "cancels": 0,
+      "events_sha256": "59b272e296c7084be92389a420a95df439abeaf98484acae843984db3fb4dcb3",
+      "formation": [
+        23,
+        22,
+        29,
+        28
+      ],
+      "group": "P2/4dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang"
+      ],
+      "intact": 1,
+      "key": "2/4/35",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        20,
+        24
+      ],
+      "ticks": 27,
+      "warns": 2
+    },
+    "P2/4dog/lost/3": {
+      "cancels": 1,
+      "events_sha256": "9cdcddee15ec1b1663a51fe44aea1eb32eb6ff5a9586a6f093fc670df4d7be9f",
+      "formation": [
+        22,
+        21,
+        18,
+        16
+      ],
+      "group": "P2/4dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang"
+      ],
+      "intact": 3,
+      "key": "2/4/81",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [],
+      "ticks": 134,
+      "warns": 1
+    },
+    "P2/4dog/won/2": {
+      "cancels": 0,
+      "events_sha256": "18db930067520ae6123a0e551789519f4bd49d76c8dcf9aa435a4f6d80687682",
+      "formation": [
+        25,
+        21,
+        18,
+        17
+      ],
+      "group": "P2/4dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang"
+      ],
+      "intact": 2,
+      "key": "2/4/1",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        24
+      ],
+      "ticks": 148,
+      "warns": 1
+    },
+    "P2/4dog/won/3": {
+      "cancels": 0,
+      "events_sha256": "aa250aa804368e47b9958a3cb0dafd3363546110cc1639c6fb82ad8d21b11be9",
+      "formation": [
+        15,
+        22,
+        21,
+        23
+      ],
+      "group": "P2/4dog",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang"
+      ],
+      "intact": 3,
+      "key": "2/4/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 128,
+      "warns": 0
+    },
+    "P2/optional-dom/lost/1": {
+      "cancels": 0,
+      "events_sha256": "8d0f966a791bec782fb6216180e626cf94855e2868d638848b03555912a78b03",
+      "formation": [
+        23,
+        16,
+        22,
+        26,
+        15
+      ],
+      "group": "P2/optional-dom",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "dom"
+      ],
+      "intact": 1,
+      "key": "dom/2/40",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        20,
+        24
+      ],
+      "ticks": 99,
+      "warns": 2
+    },
+    "P2/optional-dom/won/2": {
+      "cancels": 0,
+      "events_sha256": "33f2e196d3e7cc66c8e2dd3fd3343ef3d5f15c96dc1b9d3b8171ddb24b030fbb",
+      "formation": [
+        23,
+        16,
+        21,
+        17,
+        22
+      ],
+      "group": "P2/optional-dom",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "dom"
+      ],
+      "intact": 2,
+      "key": "dom/2/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        24
+      ],
+      "ticks": 114,
+      "warns": 1
+    },
+    "P2/optional-dom/won/3": {
+      "cancels": 0,
+      "events_sha256": "49f1a4bc1f9a0740522fe90514cc1d25d1e47dfbfcd4b6f4b6b296d6f032ebfc",
+      "formation": [
+        25,
+        19,
+        29,
+        15,
+        22
+      ],
+      "group": "P2/optional-dom",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "dom"
+      ],
+      "intact": 3,
+      "key": "dom/2/1",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 109,
+      "warns": 0
+    },
+    "P2/weak-no-gear/lost/1": {
+      "cancels": 0,
+      "events_sha256": "1389c260da76602c904094528b1657dcd172828ea29faea7c132ccd8038273cc",
+      "formation": [
+        21,
+        28,
+        19,
+        23,
+        25
+      ],
+      "group": "P2/weak-no-gear",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "intact": 1,
+      "key": "weak/2/20",
+      "outcome": "lost",
+      "reason": "supplies_lost",
+      "stolen": [
+        20,
+        24
+      ],
+      "ticks": 81,
+      "warns": 2
+    },
+    "P2/weak-no-gear/lost/2": {
+      "cancels": 1,
+      "events_sha256": "7cacc133803ed568762d94339eaa7bbc01ea5eeb6d032fcd0cc4ff9d14fe5307",
+      "formation": [
+        19,
+        28,
+        26,
+        18,
+        22
+      ],
+      "group": "P2/weak-no-gear",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "intact": 2,
+      "key": "weak/2/17",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [
+        20
+      ],
+      "ticks": 229,
+      "warns": 2
+    },
+    "P2/weak-no-gear/lost/3": {
+      "cancels": 0,
+      "events_sha256": "b59835821bc2baaef3b233ae80d450b7bc284283c808e4d111bc6a5e0d92ce33",
+      "formation": [
+        17,
+        21,
+        19,
+        23,
+        18
+      ],
+      "group": "P2/weak-no-gear",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "intact": 3,
+      "key": "weak/2/14",
+      "outcome": "lost",
+      "reason": "allies_ko",
+      "stolen": [],
+      "ticks": 239,
+      "warns": 0
+    },
+    "P2/weak-no-gear/won/2": {
+      "cancels": 0,
+      "events_sha256": "ce2ed9f6c75028501a65a2733f319bab994da11de761e781152ccbcb125b6143",
+      "formation": [
+        17,
+        19,
+        23,
+        25,
+        29
+      ],
+      "group": "P2/weak-no-gear",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "intact": 2,
+      "key": "weak/2/3",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [
+        20
+      ],
+      "ticks": 171,
+      "warns": 1
+    },
+    "P2/weak-no-gear/won/3": {
+      "cancels": 1,
+      "events_sha256": "73ceebdc10ee197d443da5bba7177deda875f993918f02be96b1a55d99523d33",
+      "formation": [
+        23,
+        16,
+        21,
+        17,
+        22
+      ],
+      "group": "P2/weak-no-gear",
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "intact": 3,
+      "key": "weak/2/0",
+      "outcome": "won",
+      "reason": "supplies_secured",
+      "stolen": [],
+      "ticks": 123,
+      "warns": 1
+    }
+  },
+  "route_variant": "89",
+  "same_power_contrasts": {},
+  "steal_effects": 462,
+  "synthetic_results": {},
+  "warning_effects": 711
+}
