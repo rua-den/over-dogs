@@ -1,6 +1,15 @@
 extends RefCounted
 ## Yard/profile/reward UI supplemental messages. Canonical data stays VI.
 const EN := {
+	"Phía đối thủ": "Opponent side",
+	"Đàn cún": "Your pack",
+	"Chọn một cún trong đội để thay.": "Tap a pup on the field to replace it.",
+	"Ô %d": "Cell %d",
+	"Ô bị chặn": "Blocked cell",
+	"Ô trống": "Empty cell",
+	"Chạm cún rồi chạm ô trên sân.": "Tap a pup, then a field tile.",
+	"Chạm ô trống để di chuyển, chạm cún để đổi chỗ.": "Tap an empty tile to move or a pup to swap.",
+	"Chưa lưu được. Đội cũ vẫn còn.": "Could not save. Your previous team is unchanged.",
 	"Mỗi cún ở đây đủ cơm để nâng ít nhất một cấp.": "Each pup here can individually afford at least one level.",
 	"Chưa có cún nào đủ cơm nâng cấp.": "No pup here can afford another level.",
 	"Chuẩn bị": "Prepare",

@@ -63,10 +63,10 @@ func run() -> void:
 				check(main.screen_name == "dog" and main.screen.dog_id == "bong", "dog click retains identity")
 			else:
 				var original: String = panel.picked[0]
-				panel.dog_buttons[original].pressed.emit()
-				check(panel.primary_button.disabled, "incomplete team cannot save")
 				var replace: String = "bong" if not panel.picked.has("bong") else "xu"
 				panel.dog_buttons[replace].pressed.emit()
+				check(panel.picked[0] == original and not panel.picked.has(replace), "reserve is not committed before placement")
+				panel.board_cells[panel.cells[0]].pressed.emit()
 				check(panel.picked.has(replace) and not panel.primary_button.disabled, "dog selection remains correct")
 				# Do not permanently modify actual selected team for next width.
 		print("ROSTER ",dims,": yard/post-stage20, cards, identity")
