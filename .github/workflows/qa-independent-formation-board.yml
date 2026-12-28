@@ -1,0 +1,74 @@
+name: Independent QA • exact official formation board
+on:
+  push:
+    branches: [qa/team-formation-independent]
+    paths: ['docs/qa/team-formation-independent/runs/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  genuine-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: 320, lang: vi, input: touch}
+          - {tag: 412, lang: en, input: touch}
+          - {tag: desktop, lang: en, input: mouse}
+    env:
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      QA: docs/qa/team-formation-independent
+      SOURCE: 52c967a42db3936f3cdf9be3ef21d2cd45e43461
+      PRODUCER: '52269585663'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/team-formation-independent
+      - name: Fetch exact official OC package and pinned tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          u="$RUNNER_TEMP"; mkdir -p "$u/proof" "$u/dist"
+          test "$(sha256sum "$QA/earned-m68-qa-save.json" | cut -d' ' -f1)" = 650318bb47d066f5054ced9585c96139d1e7a61c6a1481973aecfed13802be9b
+          for i in $(seq 1 90); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PRODUCER/artifacts" --jq ".artifacts[] | select(.name==\"overdogs-formation-patch027-deploy-$SOURCE\" and .expired==false) | .id")
+            if [ -n "$id" ]; then break; fi
+            sleep 8
+          done
+          test -n "$id"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" >"$u/proof/official.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" >"$u/official.zip"
+          test "sha256:$(sha256sum "$u/official.zip" | cut -d' ' -f1)" = "$(jq -r .digest "$u/proof/official.json")"
+          unzip -q "$u/official.zip" -d "$u/dist"; test -f "$u/dist/index.pck"
+          (cd "$u/dist" && sha256sum *) >"$u/proof/official-files.sha256"
+          curl -fsSL --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$u/godot.zip"
+          unzip -p "$u/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$u/godot"
+          echo "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  $u/godot" | sha256sum -c
+          chmod +x "$u/godot"
+          npm install --prefix "$u/qa-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$u/qa-npm/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Use compiled PCK in native Godot then actual Chromium web export, no instrumentation
+        env:
+          TAG: ${{ matrix.tag }}
+          LANG_TEST: ${{ matrix.lang }}
+          INPUT: ${{ matrix.input }}
+        run: |
+          set -euxo pipefail
+          u="$RUNNER_TEMP"; dest=/tmp/od-formation-qa-20261228/action-$TAG
+          "$u/godot" --version | tee "$u/proof/godot-version"
+          "$u/godot" --headless --main-pack "$u/dist/index.pck" --script "$PWD/$QA/formation-route.gd" -- "$dest" "$PWD/$QA/earned-m68-qa-save.json" old "$LANG_TEST" "$TAG" | tee "$u/proof/native.log"
+          cp "$dest/proof.json" "$u/proof/native.json"; jq -e '.pass == true and (.errors|length)==0' "$u/proof/native.json"
+          pck=$(sha256sum "$u/dist/index.pck" | cut -d' ' -f1)
+          NODE_PATH="$u/qa-npm/node_modules" node "$QA/web.cjs" "$u/proof/web" "$u/dist" "$QA/earned-m68-qa-save.json" "$pck" "$u/proof/native.json" "$INPUT" | tee "$u/proof/web.log"
+      - name: Archive genuine PNGs and evidence, including failed probes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: formation-board-independent-${{ matrix.tag }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/proof
+          if-no-files-found: warn
+          retention-days: 14
