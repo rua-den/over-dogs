@@ -29,7 +29,7 @@ const readSave=page=>page.evaluate(()=>new Promise((yes,no)=>{
  const q=indexedDB.open('/userfs',21);q.onerror=()=>no(q.error);
  q.onsuccess=()=>{const db=q.result,tx=db.transaction('FILE_DATA','readonly'),get=tx.objectStore('FILE_DATA').get('/userfs/godot/app_userdata/OverDogs/save/save.json');
  get.onerror=()=>no(get.error);get.onsuccess=()=>{const e=JSON.parse(new TextDecoder().decode(get.result.contents)),s=JSON.parse(e.body),p=s.player;db.close();
- yes({version:e.version,revision:e.revision,battles:s.battles,claimed:p.claimed,team:p.team,dogs:p.dogs,formation:s.formation,speed:s.speed,rice:p.rice,stone:p.stone,shards:p.shards,seen:p.seen,focus:p.focus,days:p.days});};};}));
+ yes({version:e.version,revision:e.revision,battles:s.battles,claimed:p.claimed,team:p.team,dogs:p.dogs,formation:s.formation,speed:s.speed,rice:p.rice,stone:p.stone,shards:p.shards,seen:p.seen,focus:p.focus,starter:p.starter,days:p.days});};};}));
 function mintRow(p){
  const ok=(x,y)=>{let i=(y*p.width+x)*4;const [r,g,b]=p.data.subarray(i,i+3);return r>=68&&r<=171&&g>=184&&b>=150&&g-r>44&&Math.abs(g-b)<45};
  let ys=[];for(let y=252;y<=424;y++){let max=0,n=0,mint=0,right=0;
@@ -70,12 +70,23 @@ let browser;
  const initialTeam=JSON.stringify(start.team),initialDogs=JSON.stringify(start.dogs);
  const keep=s=>chk(JSON.stringify(s.team)===initialTeam&&JSON.stringify(s.dogs)===initialDogs,'old team/dogs/equipment changed');
  report.start=start;
+ const unreadDogs=s=>Object.keys(s.dogs).filter(id=>id!==s.starter&&!s.seen.includes('story:'+id));
+ if(mode==='full-unread')chk(!start.seen.includes('epilogue:vuon-den-sang'),'exact unread prior M86 gate');
+ else chk(start.seen.includes('epilogue:vuon-den-sang'),'exact read prior M86');
+ // Actual old fixture has pre-existing unread dog arrival stories. Native X11
+ // story M86 framebuffer verified the left arrow Skip-all action at (50,536).
+ // Never replace those old story flags artificially in the browser.
+ if(unreadDogs(start).length){
+  await tap(50,536);
+  start=await until(s=>s.claimed===86&&unreadDogs(s).length===0,'M86-old-dog-stories-real-ack');keep(start);
+  await ss('M86-old-dog-stories-acknowledged');
+ }
  if(mode==='full-unread'){
-  chk(!start.seen.includes('epilogue:vuon-den-sang'),'exact unread prior M86 gate');
+  chk(!start.seen.includes('epilogue:vuon-den-sang'),'old dog stories do not falsely acknowledge M86 ending');
   await tap(162,536);
   start=await until(s=>s.claimed===86&&s.seen.includes('epilogue:vuon-den-sang'),'M86-real-ack');keep(start);
   await ss('M86-acknowledged-yard');
- }else chk(start.seen.includes('epilogue:vuon-den-sang'),'exact read prior M86');
+ }else{chk(start.seen.includes('epilogue:vuon-den-sang'),'read prior M86 gate remains acknowledged');await ss('M86-read-old-arrivals-yard')}
  const defaultForm=[22,16,18,25,29];const layoutRows=geom.filter(x=>x.width===320&&x.height===568);
  let routeIndex=0;
  async function arrange(target,n){
