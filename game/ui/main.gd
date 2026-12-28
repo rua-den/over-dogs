@@ -998,6 +998,29 @@ func save_now() -> Error:
 	return error
 
 
+## Commit the roster and all five positional slots together. No gameplay event
+## (or success sound) is emitted unless the save really reached storage.
+func save_team_formation(ids: Array, slots: Array) -> bool:
+	if not player.valid_team(ids) or slots.size() != Player.TEAM_SIZE:
+		return false
+	var seen := {}
+	for at: Variant in slots:
+		if not at is int or at < 15 or at >= 30 or seen.has(at):
+			return false
+		seen[at] = true
+	var old_team: Array = player.state.team
+	var old_slots: Array = state.formation
+	player.state.team = ids.duplicate()
+	state.formation = slots.duplicate()
+	if save_now() != OK:
+		player.state.team = old_team
+		state.formation = old_slots
+		return false
+	player.acted.emit("team", {"team": ids.duplicate()})
+	play("equip")
+	return true
+
+
 ## Sau một hành động của Player: được thì lưu, không thì nói lý do.
 func done(result: Dictionary, sound: String = "") -> bool:
 	if not result.ok:
