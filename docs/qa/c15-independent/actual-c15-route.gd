@@ -114,7 +114,7 @@ func attempt(n:int,target:Array,kind:String,detail:Dictionary={})->bool:
 	# Deselect if the ignored crate tap left selection; toggling cannot move it.
 	if b._selected>=0:b.tap_cell(b.formation[b._selected])
 	if attempt_count<6:await take("M%d-setup-%02d"%[n,attempt_count])
-	if kind=="first" and not private_proof_guards(n,b):return false
+	if kind in ["first","loss"] and not private_proof_guards(n,b):return false
 	var old_claim:int=app.player.state.claimed
 	var old_rice:int=app.player.state.rice;var old_stone:int=app.player.state.stone
 	var old_shards:Dictionary=app.player.state.shards.duplicate(true)
@@ -222,7 +222,9 @@ func test_route()->bool:
 	var day:Dictionary=app.player.refresh_day()
 	var allowance:int=int(GameData.economy().replay.per_day)-int(day.replays)
 	ck(allowance>=0 and allowance<=10,"known existing replay quota")
-	for i:int in allowance:
+	if allowance>0:
+		if not await attempt(90,DEFAULT,"replay"):return false
+	for i:int in maxi(0,allowance-1):
 		if not await attempt(87,DEFAULT,"replay"):return false
 	if not await attempt(87,DEFAULT,"cap"):return false
 	var cold:=SaveStore.new(output)
