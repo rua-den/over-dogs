@@ -1,0 +1,14 @@
+{
+  "candidate": "3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
+  "game_tree": "8b91012e862bce15d0418dbd3509ad0fe3b385f9",
+  "web_run": "52250823931",
+  "web_harness_sha": "310cad80bdd365fe76ab6486fd878179d471c7af",
+  "deploy_artifact": "overdogs-patch026-deploy-3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
+  "proof_artifact": "overdogs-patch026-proof-3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
+  "repeat_artifact": "overdogs-patch026-repeat-pck-3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
+  "debug_artifact": "overdogs-patch026-debug-pck-3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
+  "native_run": "52250396595",
+  "native_harness_sha": "9eef59d84809292151993ed373edd54e6d24cd0a",
+  "native_artifact": "c16-authored-independent-native-route-9eef59d84809292151993ed373edd54e6d24cd0a",
+  "pck_size": 23224068
+}
