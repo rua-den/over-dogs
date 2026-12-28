@@ -1,0 +1,12 @@
+# C16 private M91 gate Dev technical pilot — not release
+
+Exact scoped private source `92d0a00cbe22d6a8ef6b9d4260b7e68337b63d7c`, tree `15a20db421ea9d78530961c2c6d2e61844417f15`. Current production patch025 unchanged, 90 stages, no new unlocks/story/receipts/UI/art/version. Private M91 only. Actual native route gate changes after real own voluntary final destination landing; no global path or stat changes. Opposite closure defers occupied gate or if a live actor previously could reach an opponent-adjacent cell but loses all such paths with actual occupancy and hypothetical closure. Every actor boundary rechecks; order and effects preserved even record-off.
+
+Dev native 3507/3507 distinct checks PASS, four genuine natural first-defer stock-prefix witnesses and per-tick exact record/off; three old earned M90 generated profile defaults; labelled synthetic both-direction sole-route protection, switch-back, external/forced movement tracking, actual later KO/assist safe closure, terminal tick300. Actual old90 180 fights/10,865 events/15,751 ticks byte-identical rows to official025; old scoped regression 955/955 incl C15 receipt/old save. No personal owner save. Actual native selective dry PCK 23,206,792 bytes, +5,232 vs live025; 793 MD5/379 UID, 298 old textures byte-identical, 298 complete native mip chains, 300 cache exact post-export; all old data and version byte-identical. Four expected changed compiled payloads only plus generated scene/UID ordering. No Web run or integration/release.
+
+## Preserved test-only HOLD evidence
+- `test-gate.log`: early typed ternary Array conversion in test code emitted actual SCRIPT ERROR while later print said PASS. This **is a failed run**, not technical evidence. Test fixed.
+- `test-gate2-hold.log` and `test-gate3.log`: actual synthetic right-side KO expectation incorrectly expected immediate closure. Real ordinary assist moved the killer onto pending gate13, so gate correctly stayed open with no duplicate defer; this is actual engine behavior, not a gate bug. Final test checks this exact sequence then next real KO+assist vacates gate, close follows same event.
+- `test-gate4.log`: final native PASS, no SCRIPT ERROR.
+
+Raw immutable logs/manifests in two archives; extract with MANIFEST.json exact SHA. Technical feasibility only, no balance/salience/release approval. Independent Advisor/QA/OC must judge natural matrix and any eventual optional content separately.
