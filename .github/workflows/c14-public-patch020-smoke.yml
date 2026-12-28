@@ -1,0 +1,43 @@
+name: OverDogs patch020 official public HTTPS touch smoke
+on:
+  push:
+    branches: [qa/c14-public-patch020-smoke]
+permissions:
+  contents: read
+jobs:
+  public-touch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c14-independent/public-touch-smoke.cjs
+          sparse-checkout-cone-mode: false
+      - name: Browser pinned Playwright Chromium, normal HTTPS no proxy or interception
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/overdogs-public-smoke"; mkdir -p "$out"
+          printf '%s\n' 'Published merge ee4cf4ec6523b20b2f41bd38f0312055c05e0ca4' 'Expected patch020 PCK a1ff112f28354e2fe98fc1cf7a2927d95899204b33a01de054a98c9803dcb753 23537812 bytes' > "$out/target.txt"
+          node --check docs/qa/c14-independent/public-touch-smoke.cjs
+          sha256sum docs/qa/c14-independent/public-touch-smoke.cjs > "$out/harness.sha256"
+          npm install --prefix "$RUNNER_TEMP/public-qa-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/public-qa-npm/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/public-qa-npm/node_modules/.bin/playwright" --version | tee "$out/playwright-version.txt"
+      - name: Actual live public HTTPS fresh touch M1 to recruit Muc, receipt, Yard
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/overdogs-public-smoke"
+          export NODE_PATH="$RUNNER_TEMP/public-qa-npm/node_modules"
+          node docs/qa/c14-independent/public-touch-smoke.cjs "$out/browser" 2>&1 | tee "$out/public.log"
+          grep -F 'PASS_ACTUAL_PUBLIC_TOUCH_GAMEPLAY' "$out/public.log"
+      - name: Preserve actual public browser evidence, including precise failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-public-patch020-touch-${{ github.sha }}
+          path: ${{ runner.temp }}/overdogs-public-smoke
+          retention-days: 14
+          if-no-files-found: error
