@@ -1,0 +1,6 @@
+# Exact UI local headless gate (not framebuffer)
+- UI checkpoint 0f2ffd50c3fd3c36c155f9aa3dc95e8e71ca707f / game84cf1bc200dbbe08f27c06d893eee60789d1f847; exact Dev core/data/Main parent1f6cd797.
+- Headless actual Godot4.8 official 2407/2407 checks, one genuine route, all initial plate choices, actual old earned M90 cold unread→epilogue-only acknowledgment→Yard/Map90, explicit C16 tab→Fight CTA→nonpayable setup→manual Start, natural P2 [25,16,22,29,15] all six gate event categories including occupied and sole-route pending, cancel and close, pause/prefix. No screenshots from headless.
+- Prior first harness wrongly assumed cold unread opens Yard before epilogue; actual unchanged Main boots directly to old epilogue-only Reward. It produced 2399 checks and 3 failures (fixture assumptions) plus invalid home_button access resulting from incorrect route assumption. Corrected harness to actual old screen, not product behavior. Corrected strict run above clean.
+- Fixture P2 previously actually earned M90, not user save, date27.12.2026; exact prior archive known. save.json SHA91331f66a987ad1e613defd42e6c6a551c35865d26e9a4fdb832e9519764f1bd.
+- Native actual graphical matrix pending; no visual GO until images observed.

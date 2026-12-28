@@ -1,0 +1,80 @@
+name: C16 independent actual native Gate UI
+on:
+  push:
+    branches: ['qa/c16-design-preflight']
+    paths:
+      - 'docs/qa/c16-design-preflight/CANDIDATE.txt'
+      - 'docs/qa/c16-design-preflight/harness/**'
+      - '.github/workflows/c16-design-native.yml'
+permissions:
+  contents: read
+jobs:
+  actual:
+    name: Real X11 Gate UI ${{ matrix.setting }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        setting: [vi-320,en-320,vi-412,en-412]
+    env:
+      ENGINE: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c16-design-preflight
+      - id: pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref="$(cat docs/qa/c16-design-preflight/CANDIDATE.txt)"
+          [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: game
+          path: target
+          ref: ${{ steps.pin.outputs.ref }}
+      - name: Pinned exact candidate + genuine Godot4.8
+        env:
+          REF: ${{ steps.pin.outputs.ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/review"; mkdir -p "$out"
+          test "$REF" = 0f2ffd50c3fd3c36c155f9aa3dc95e8e71ca707f
+          test "$(git -C target rev-parse HEAD)" = "$REF"
+          test "$(git -C target rev-parse 'HEAD^{tree}')" = e2519b8d9aa3d9f3477821a39562566b93cae3a7
+          test "$(git -C target rev-parse HEAD:game)" = 84cf1bc200dbbe08f27c06d893eee60789d1f847
+          git -C target rev-parse HEAD 'HEAD^{tree}' HEAD:game > "$out/pins"
+          sha256sum docs/qa/c16-design-preflight/harness/* > "$out/fixture-sha256.txt"
+          curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          echo "$ENGINE  $RUNNER_TEMP/godot" | sha256sum -c -
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine"
+          grep -F '4.8.stable.official.6b1d9928d' "$out/engine"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-design-import-XXXX")"
+          "$RUNNER_TEMP/godot" --headless --path target/game --editor --import --quit > "$out/import.log" 2>&1
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' "$out/import.log"
+      - name: Real native UI route, three speeds, actual gate state evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/review"; d="$GITHUB_WORKSPACE/docs/qa/c16-design-preflight/harness"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-design-native-XXXX")"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --fixed-fps 60 --path target/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$d/native.gd" -- "$out" "$d" "${{ matrix.setting }}" 2>&1 | tee "$out/capture.log"
+          ! grep -E 'FAIL C16-DESIGN:|SCRIPT ERROR' "$out/capture.log"
+          grep -E 'C16-DESIGN ACTUAL_NATIVE checks=[1-9][0-9]* failed=0 routes=3 screens=[1-9][0-9]*' "$out/capture.log"
+          (cd "$out"; sha256sum *.png report.json > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c16-design-native-${{ matrix.setting }}
+          path: ${{ runner.temp }}/review
+          retention-days: 14
+          if-no-files-found: error
