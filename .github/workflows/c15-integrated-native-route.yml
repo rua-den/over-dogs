@@ -1,8 +1,8 @@
-name: C15 integrated independent actual native route and save rollback
+name: Patch023 integrated independent actual native route and save rollback
 on:
   push:
-    branches: [qa/c15-independent]
-    paths: [docs/qa/c15-independent/integrated-target.json, docs/qa/c15-independent/actual-c15-route.gd, .github/workflows/c15-integrated-native-route.yml]
+    branches: [qa/p023-independent]
+    paths: [docs/qa/c15-independent/integrated-target.json]
 permissions:
   contents: read
   actions: read
@@ -83,7 +83,7 @@ jobs:
             local d="/tmp/overdogs-c15-qa-native-$name"
             export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-$name-XXXXXX")"
             local rc=0
-            xvfb-run -a -s '-screen 0 1280x1280x24' "$RUNNER_TEMP/godot" --path candidate/game --rendering-method gl_compatibility --audio-driver Dummy --script "$root/docs/qa/c15-independent/actual-c15-route.gd" -- "$d" "$seed" "$kind" framebuffer > "$out/$name.log" 2>&1 || rc=$?
+            xvfb-run -a -s '-screen 0 1280x1280x24' "$RUNNER_TEMP/godot" --path candidate/game --rendering-method gl_compatibility --audio-driver Dummy --script "$root/docs/qa/c15-independent/actual-c15-route.gd" -- "$d" "$seed" "$kind" framebuffer small "${4:-vi}" > "$out/$name.log" 2>&1 || rc=$?
             test ! -d "$d" || cp -a "$d" "$out/$name"
             if test "$rc" -ne 0; then tail -n 80 "$out/$name.log"; return 1; fi
             grep -F 'PASS C15_ACTUAL_ROUTE_QA' "$out/$name.log"
@@ -97,6 +97,7 @@ jobs:
           }
           run full-unread "$root/plan/docs/plans/evidence/frontiers/0/unread.json" full
           run retry-read "$root/plan/docs/plans/evidence/frontiers/1/save.json" loss-recover
+          run full-unread-en "$root/plan/docs/plans/evidence/frontiers/0/unread.json" full en
       - name: Six actual SaveStore interruption and retry boundaries; both previous builds refuse newer valid slots
         shell: bash
         run: |
@@ -116,7 +117,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: c15-integrated-native-route-${{ github.sha }}
+          name: p023-independent-native-route-${{ github.sha }}
           path: ${{ runner.temp }}/c15-integrated-route
           retention-days: 14
           if-no-files-found: error
