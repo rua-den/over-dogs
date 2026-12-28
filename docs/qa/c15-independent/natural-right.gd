@@ -2,7 +2,7 @@ extends SceneTree
 ## Independent event-by-event replay for actual frozen RIGHT pilot, no controlled
 ## unit/cell/gauge mutation. Three original native M86 profile files only.
 const DAY:="2026-12-27"
-const ROW:={"id":87,"chapter":15,"name":"Kho dưới mái","goal":"supply_guard","tune_pm":400,"blocked_cells":[20,24,27],"supply":{"cells":[20,24,27],"keep_min":2,"raider_starts":[14]},"foes":[{"foe":"chuot-lau","cell":14},{"foe":"bo","cell":10},{"foe":"coc","cell":7},{"foe":"doi-kho","cell":2}]}
+const ROW:={"id":87,"chapter":15,"name":"Kho dưới mái","goal":"supply_guard","tune_pm":400,"tip":"Giữ ít nhất hai thùng. Cún kề chuột sẽ ngắt lượt lấy.","blocked_cells":[20,24,27],"supply":{"cells":[20,24,27],"keep_min":2,"raider_starts":[14]},"foes":[{"foe":"chuot-lau","cell":14},{"foe":"bo","cell":10},{"foe":"coc","cell":7},{"foe":"doi-kho","cell":2}]}
 const HASHES:=["95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916","127b638324ee0ddf014bb50487489606f51f6cad6f7a46740d6707bb7a33b5f1","eb3f162c666ada94865bd653014d538cd30be429cd5d077208668ecae7a738c0"]
 const CASES:=[
 	[0,5,[22,16,18,25,29],"default-p0",{}],
@@ -28,6 +28,7 @@ var pending:Dictionary={}
 var thieves:Array[int]=[]
 var actions:Dictionary={}
 var receipts:Array=[]
+var raw_event_evidence:Dictionary={}
 var warn_count:int=0
 var steal_count:int=0
 var cancel_count:int=0
@@ -151,10 +152,13 @@ func one(entry:Array,base:String,enc:Dictionary,coeff:int)->void:
 	for k:String in expected:ck(summary[k]==expected[k],"specific known natural witness "+name+" "+k+" expected="+str(expected[k])+" actual="+str(summary[k]))
 	ck(FileAccess.get_sha256(src)==HASHES[ix],"old source save unmodified")
 	receipts.append(summary)
+	raw_event_evidence[name]=b.events
 	print("NATURAL_CASE ",JSON.stringify(summary))
 func run()->void:
 	var args:=OS.get_cmdline_user_args();var home:=OS.get_environment("XDG_DATA_HOME").simplify_path()
-	if args.size()!=2 or not home.get_file().begins_with("c15-natural-") or not ProjectSettings.globalize_path("user://").begins_with(home+"/"):quit(2);return
+	if args.size()!=3 or not home.get_file().begins_with("c15-natural-") or not ProjectSettings.globalize_path("user://").begins_with(home+"/"):quit(2);return
+	var archived:Variant=JSON.parse_string(FileAccess.get_file_as_string(args[2]))
+	if not ck(archived==ROW,"exact OC-pinned JSON fixture including same teaching tip"):quit(2);return
 	var catalog:Variant=GameData.data().foes.foes
 	ck(GameData.stage_count()==86 and GameData.stage(87).is_empty(),"private row not production")
 	ck(LateTerrain.check_supply(ROW,catalog)=="","exact selected RIGHT detached authored static contract")
@@ -169,6 +173,6 @@ func run()->void:
 		for i:int in 3:ck(receipts[i].outcome=="won","actual default old team clears right private M87")
 	var f:=FileAccess.open(args[1],FileAccess.WRITE)
 	if f==null:quit(2);return
-	f.store_string(JSON.stringify({"row":ROW,"coeff":coeff,"checks":checks,"failures":failures,"receipts":receipts})+"\n");f.close()
+	f.store_string(JSON.stringify({"row":ROW,"coeff":coeff,"checks":checks,"failures":failures,"receipts":receipts,"raw_events":raw_event_evidence})+"\n");f.close()
 	print("%s C15_NATURAL_RIGHT_QA cases=%d checks=%d failures=%d no authored stage"%["PASS" if failures==0 else "FAIL",receipts.size(),checks,failures])
 	quit(0 if failures==0 else 1)
