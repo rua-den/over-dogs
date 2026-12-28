@@ -38,7 +38,8 @@ func run()->void:
 	var actor:=GameData.foe("chau-chau")
 	ck(actor.art==expected and actor.tag=="shell" and actor.hp==92 and actor.power==15 and actor.speed==120 and actor.range==1 and actor.pattern=="weak","exact selected actor initial art and actual combat identity")
 	ck(GameData.foe("bo").art=="beetle","regular beetle never relinked")
-	if expected=="beetle":ck(actor.art_note=="Tạm dùng atlas bọ sừng; chưa có tranh châu chấu","exact original placeholder before trace")
+	var want_note:="Tạm dùng atlas bọ sừng; chưa có tranh châu chấu" if expected=="beetle" else "Châu chấu v001 · atlas Idle riêng, 4 hướng × 2 pose; chưa có Run/Bite riêng."
+	ck(actor.art_note==want_note,"exact original/approved selected actor note before trace")
 	var found:Array[int]=[]
 	var counts:Array[int]=[]
 	for n:int in range(1,GameData.stage_count()+1):
