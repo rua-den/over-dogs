@@ -279,9 +279,11 @@ async function runCase(browser,variant,input,reduce){
     await waitVisual('25-cold-team',x=>trueGrid(x.im));
     await click('cancel-back');await waitVisual('26-cold-return-yard',isYard);
     rec.phase='next-real-M2';await click('yard-map');
-    await waitVisual('27-next-map-selected',x=>isMap(x.m)&&x.m.ctaMint>.60,30000);
+    // Verified actual M2 selected screenshot from attempt 52273587893: map
+    // is shorter because the unlocked reward preview adds a second panel.
+    const mapM2=await waitVisual('27-next-map-selected',x=>x.m.backGold<.012&&x.m.headerWarm<.08&&x.m.lowerDark>.65&&x.m.ctaMint>.60&&fraction(x.im,[16,145,300,325],warm)>.72&&fraction(x.im,[127,229,167,259],mint)>.40,30000);
     await click('map-fight');
-    await waitVisual('28-real-M2-setup',x=>fullBoard(x.m),30000);
+    await waitVisual('28-real-M2-setup',x=>x.m.backGold>.012&&x.m.headerWarm<.20&&x.m.ctaMint>.60&&diff(mapM2.im,x.im,[14,130,306,495])>.45,30000);
     // Exercise actual battle setup: take the first dog exactly from the chosen
     // cell and move to a free cell, then open the real stage Team editor and save.
     // This verifies live dog-to-cell transfer, not merely IDB or UI-grid agreement.
@@ -329,7 +331,7 @@ async function runCase(browser,variant,input,reduce){
       summary.reason='Required runtime capabilities unavailable; actual Web test NOT_RUN';
       process.exitCode=2;return;
     }
-    const motion=process.env.OD_MOTION;ensureMotion: if(!['reduce','no-preference'].includes(motion))throw Error('One isolated requested motion mode');
+    const motion=process.env.OD_MOTION;if(!['reduce','no-preference'].includes(motion))throw Error('One isolated requested motion mode');
     for(const reduce of [motion]){
       summary.cases.push(await runCase(browser,'public','touch',reduce));
     }
