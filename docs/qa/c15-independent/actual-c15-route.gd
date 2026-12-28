@@ -80,6 +80,7 @@ func ack(label:String)->bool:
 	if app.screen.arrivals.size()>0:
 		if not await push(app.screen.skip_button,"actual pending arrival/story dismissal "+label):return false
 	if app.screen_name=="reward":
+		await take("story-"+label+"-after-old-owners")
 		if not await push(app.screen.home_button,"actual acknowledge reward"+label):return false
 	await take("yard-ack-"+label)
 	return ck(app.screen_name=="home","reopened actual Yard "+label)
@@ -209,7 +210,12 @@ func test_route()->bool:
 		ck(app.screen_name=="reward" and app.battle==null,"actual host direct stage entry refused before acknowledgement")
 		if not await ack("M86"):return false
 	else:
-		ck(app.screen_name=="home" and not app.player.frontier_story_pending(),"read M86 opens direct no repeat story")
+		if not ck(not app.player.frontier_story_pending() and app.max_open_stage()==87 and app.player.unseen_epilogues().is_empty(),"read M86 has no repeat epilogue and opens M87 immediately"):return false
+		if app.screen_name=="reward":
+			if not ck(app.player.unseen_stories().size()>0,"old unrelated unread dog stories explain cold reward"):return false
+			print("PREEXISTING_OLD_DOG_STORY_GATE_ONLY ",app.player.unseen_stories())
+			if not await ack("old-dog-stories-read-M86"):return false
+		elif not ck(app.screen_name=="home","old read fixture either actual Yard or unrelated dog stories"):return false
 	if not ck(app.max_open_stage()==87 and app.player.state.seen.has("epilogue:vuon-den-sang"),"actual M87 unlock only after acknowledgement"):return false
 	ck(DirAccess.copy_absolute(output.path_join("save.json"),output.path_join("before-87.json"))==OK,"exact old M86 active pre-launch save")
 	if args[2]=="loss-recover":
