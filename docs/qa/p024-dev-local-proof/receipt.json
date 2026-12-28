@@ -1,0 +1,21 @@
+{
+  "status": "PASS_LOCAL_NATIVE_NOT_RELEASE",
+  "final_commit": "d9027250a12542eb79a6a561e27177916392847a",
+  "exact_game_tree": "e0137507bb10c16d3ee42c8172628529a6771446",
+  "p23_sha": "51c2d6aa7a3eff7f155e234f75c669a328e03ead767b02887bf1ebca11cdf10d",
+  "p23_bytes": 23665240,
+  "p24_bytes": 23105896,
+  "delta": -559344,
+  "repro_stable_payloads": 789,
+  "all_pck_md5": 791,
+  "semantic_uid_exact": 378,
+  "new_raster": 0,
+  "encoded_lossy_exact": 19,
+  "decoded_native_exact_each": 297,
+  "run1_sha": "71dff2b25c09bc7ebcd64c48bd106f773a84f398a31fae59e844b156fd5185d5",
+  "run1_source": "early helper runtime-identical before final readme/tests/post-symlink gate",
+  "run2_sha": "c631334a3fb4bf8f5751f58175921dcc13ac890440605dd26649443a7d9e1f1b",
+  "run2_source": "exact final game source tree",
+  "unit_tests": "38/38",
+  "actual_full_Web_official_CI": "PENDING"
+}
