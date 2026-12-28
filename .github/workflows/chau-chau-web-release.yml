@@ -14,7 +14,7 @@ jobs:
       BASE_COMMIT: ee4cf4ec6523b20b2f41bd38f0312055c05e0ca4
       BASE_GAME_TREE: 43ff738dbec68b55055097d5a2ed85ac5369ee56
       TARGET_COMMIT: 67c80a8137f5374136e58d7698c827e0029f7a44
-      TARGET_GAME_TREE: a10a9848a63b98aafc15ba6bfd10f51552b9f86b
+      TARGET_GAME_TREE: 50cf1d6b256e1830807223a966d109b51a562b1c
       GODOT_VERSION: 4.8-stable
       GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
       WEB_TEMPLATE_SHA256: db4f4b1b66353f7e33e0f190dc2e608e50970a1995e8ad9628e8d2852e57105a
@@ -46,6 +46,8 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/p021-web-proof"; mkdir -p "$out"
+          git -C candidate rev-parse HEAD HEAD^{tree} HEAD:game | tee "$out/candidate-identity-observed.txt"
+          test "$(git -C candidate rev-parse HEAD^{tree})" = a10a9848a63b98aafc15ba6bfd10f51552b9f86b
           test "$(git -C candidate rev-parse HEAD)" = "$TARGET_COMMIT"
           test "$(git -C candidate rev-parse HEAD:game)" = "$TARGET_GAME_TREE"
           test "$(git -C baseline rev-parse HEAD)" = "$BASE_COMMIT"
