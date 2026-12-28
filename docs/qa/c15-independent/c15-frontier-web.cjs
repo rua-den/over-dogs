@@ -125,7 +125,7 @@ let browser;
  const reopened=await readSave(page);keep(reopened);
  chk(reopened.claimed===pre.claimed&&reopened.battles===pre.battles&&reopened.rice===pre.rice&&reopened.stone===pre.stone&&JSON.stringify(reopened.seen)===JSON.stringify(pre.seen),'cold actual saved reward/story unchanged');
  report.cold=reopened;
- if(mode==='full-unread'&&layoutRows.length>routeIndex)report.replay=await fight(90,defaultForm,'replay');
+ if(mode==='full-unread')report.replay=await fight(90,defaultForm,'replay');
  chk(!report.browserErrors.length&&!report.consoleErrors.length&&!report.failedRequests.length,'strict actual runtime/network errors');
  report.finish='PASS_C15_ACTUAL_WEB_'+mode;
  }catch(e){report.error=String(e.stack||e);process.exitCode=1}finally{
