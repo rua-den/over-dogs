@@ -1,14 +1,14 @@
 {
-  "candidate": "3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
-  "game_tree": "8b91012e862bce15d0418dbd3509ad0fe3b385f9",
-  "web_run": "52250823931",
-  "web_harness_sha": "310cad80bdd365fe76ab6486fd878179d471c7af",
-  "deploy_artifact": "overdogs-patch026-deploy-3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
-  "proof_artifact": "overdogs-patch026-proof-3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
-  "repeat_artifact": "overdogs-patch026-repeat-pck-3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
-  "debug_artifact": "overdogs-patch026-debug-pck-3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
-  "native_run": "52250396595",
-  "native_harness_sha": "9eef59d84809292151993ed373edd54e6d24cd0a",
-  "native_artifact": "c16-authored-independent-native-route-9eef59d84809292151993ed373edd54e6d24cd0a",
-  "pck_size": 23224068
+  "candidate": "73c2773339643356000dc7d085c8eb29ee0c0b6a",
+  "game_tree": "fce49a7cec1296ae3e163d9ce851e5ecec717504",
+  "web_run": "52252699914",
+  "web_harness_sha": "2f913284f14a73487c9ae17afd24a674a7e357e9",
+  "deploy_artifact": "overdogs-patch026-deploy-73c2773339643356000dc7d085c8eb29ee0c0b6a",
+  "proof_artifact": "overdogs-patch026-proof-73c2773339643356000dc7d085c8eb29ee0c0b6a",
+  "repeat_artifact": "overdogs-patch026-repeat-pck-73c2773339643356000dc7d085c8eb29ee0c0b6a",
+  "debug_artifact": "overdogs-patch026-debug-pck-73c2773339643356000dc7d085c8eb29ee0c0b6a",
+  "native_run": "52251711721",
+  "native_harness_sha": "6eb0969cac05a629f19cfbfed3456b55639f057f",
+  "native_artifact": "c16-authored-independent-native-route-6eb0969cac05a629f19cfbfed3456b55639f057f",
+  "pck_size": 23224164
 }
