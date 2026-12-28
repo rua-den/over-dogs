@@ -1,0 +1,24 @@
+{
+  "commit": "ee4cf4ec6523b20b2f41bd38f0312055c05e0ca4",
+  "engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "preset": "Web Playtest (export-pack, NOT self-contained browser distribution)",
+  "published_bytes": 23537812,
+  "published_pck_sha256": "a1ff112f28354e2fe98fc1cf7a2927d95899204b33a01de054a98c9803dcb753",
+  "local_bytes": 23537812,
+  "local_pck_sha256": "dba926b4bb397dd9be4294a0421d98f1f356de7ebb9bc1ffac5f9d457ab0ef04",
+  "commands": [
+    "godot --headless --path game --import",
+    "godot --headless --path game --export-pack \"Web Playtest\" baseline.pck"
+  ],
+  "equal_entry_paths": true,
+  "entry_count": 787,
+  "stable_payload_count": 785,
+  "different_payloads": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/uid_cache.bin"
+  ],
+  "uid_mapping_count": 376,
+  "uid_mapping_equal": true,
+  "scope": "Dry local export of official main; not new publish or physical Android verification."
+}
