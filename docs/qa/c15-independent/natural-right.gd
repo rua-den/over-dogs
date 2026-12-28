@@ -158,7 +158,7 @@ func run()->void:
 	var args:=OS.get_cmdline_user_args();var home:=OS.get_environment("XDG_DATA_HOME").simplify_path()
 	if args.size()!=3 or not home.get_file().begins_with("c15-natural-") or not ProjectSettings.globalize_path("user://").begins_with(home+"/"):quit(2);return
 	var archived:Variant=JSON.parse_string(FileAccess.get_file_as_string(args[2]))
-	if not ck(archived==ROW,"exact OC-pinned JSON fixture including same teaching tip"):quit(2);return
+	if not ck(FileAccess.get_sha256(args[2])=="38abcc2d29ed16295f37a7b1c3f204675ffe2d7bd6649a920d469507ca1e8b3c" and JSON.stringify(archived)==JSON.stringify(JSON.parse_string(JSON.stringify(ROW))),"exact OC-pinned raw file and normalized JSON fixture including teaching tip"):quit(2);return
 	var catalog:Variant=GameData.data().foes.foes
 	ck(GameData.stage_count()==86 and GameData.stage(87).is_empty(),"private row not production")
 	ck(LateTerrain.check_supply(ROW,catalog)=="","exact selected RIGHT detached authored static contract")
