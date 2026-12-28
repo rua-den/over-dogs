@@ -1,0 +1,15 @@
+{
+  "version": "28.12.2026-patch023",
+  "target_commit": "30a30de2c8f70fbfff625cba78fbdf1077578a21",
+  "target_root_tree": "f764dd3d472c696e9527875cafb33c866fda5f10",
+  "target_game_tree": "6be25c1b1ed2cda2a1bad298826a57840d6baede",
+  "required_changed_payloads": [
+    "ui/board.gdc",
+    "ui/screens/reward.gdc",
+    "ui/i18n/catalog.gdc",
+    "project.binary"
+  ],
+  "baseline_live_pck_sha256": "843824f96964a6974b15c276ddaa5c76fd724dd2c2a0d74f2af0fb06c562c6a2",
+  "max_net_delta": 15000,
+  "added_assets": 0
+}
