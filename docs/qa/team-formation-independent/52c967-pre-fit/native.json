@@ -1,0 +1,535 @@
+{
+  "scope": "superseded intermediate candidate, NOT a release verdict",
+  "source": "52c967a42db3936f3cdf9be3ef21d2cd45e43461",
+  "game_tree": "aefa697aaf94c0ebc243464d04265a21cb8aacb8",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "run": "Linux native headless actual MainScene, button signals; not browser or physical Android",
+  "routes": [
+    {
+      "viewport": [
+        412,
+        915
+      ],
+      "language": "en",
+      "profile": "fresh",
+      "checks": 119,
+      "errors": [],
+      "initial_team": [
+        "vang",
+        "muc"
+      ],
+      "new_team": [
+        "vang",
+        "muc"
+      ],
+      "new_cells": [
+        16,
+        15,
+        18,
+        25,
+        17
+      ],
+      "one_saved_revision": {
+        "newrev": 4,
+        "oldrev": 3,
+        "storedCells": [
+          16.0,
+          15.0,
+          18.0,
+          25.0,
+          17.0
+        ],
+        "storedTeam": [
+          "vang",
+          "muc"
+        ]
+      },
+      "cold_screen": "reward",
+      "next_actual_squad": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "vi",
+      "profile": "fresh",
+      "checks": 119,
+      "errors": [],
+      "initial_team": [
+        "vang",
+        "muc"
+      ],
+      "new_team": [
+        "vang",
+        "muc"
+      ],
+      "new_cells": [
+        16,
+        15,
+        18,
+        25,
+        17
+      ],
+      "one_saved_revision": {
+        "newrev": 4,
+        "oldrev": 3,
+        "storedCells": [
+          16.0,
+          15.0,
+          18.0,
+          25.0,
+          17.0
+        ],
+        "storedTeam": [
+          "vang",
+          "muc"
+        ]
+      },
+      "cold_screen": "reward",
+      "next_actual_squad": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "viewport": [
+        412,
+        915
+      ],
+      "language": "en",
+      "profile": "old",
+      "checks": 103,
+      "errors": [],
+      "initial_team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "new_team": [
+        "vang",
+        "muc",
+        "bong",
+        "bap",
+        "lap"
+      ],
+      "new_cells": [
+        16,
+        15,
+        18,
+        25,
+        29
+      ],
+      "one_saved_revision": {
+        "newrev": 2,
+        "oldrev": 1,
+        "storedCells": [
+          16.0,
+          15.0,
+          18.0,
+          25.0,
+          29.0
+        ],
+        "storedTeam": [
+          "vang",
+          "muc",
+          "bong",
+          "bap",
+          "lap"
+        ]
+      },
+      "cold_screen": "home",
+      "next_actual_squad": [
+        "vang",
+        "muc",
+        "bong",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "language": "en",
+      "profile": "old",
+      "checks": 103,
+      "errors": [],
+      "initial_team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "new_team": [
+        "vang",
+        "muc",
+        "bong",
+        "bap",
+        "lap"
+      ],
+      "new_cells": [
+        16,
+        15,
+        18,
+        25,
+        29
+      ],
+      "one_saved_revision": {
+        "newrev": 2,
+        "oldrev": 1,
+        "storedCells": [
+          16.0,
+          15.0,
+          18.0,
+          25.0,
+          29.0
+        ],
+        "storedTeam": [
+          "vang",
+          "muc",
+          "bong",
+          "bap",
+          "lap"
+        ]
+      },
+      "cold_screen": "home",
+      "next_actual_squad": [
+        "vang",
+        "muc",
+        "bong",
+        "bap",
+        "lap"
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "vi",
+      "profile": "old",
+      "checks": 103,
+      "errors": [],
+      "initial_team": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "new_team": [
+        "vang",
+        "muc",
+        "xoay",
+        "bap",
+        "lap"
+      ],
+      "new_cells": [
+        16,
+        15,
+        18,
+        25,
+        29
+      ],
+      "one_saved_revision": {
+        "newrev": 2,
+        "oldrev": 1,
+        "storedCells": [
+          16.0,
+          15.0,
+          18.0,
+          25.0,
+          29.0
+        ],
+        "storedTeam": [
+          "vang",
+          "muc",
+          "xoay",
+          "bap",
+          "lap"
+        ]
+      },
+      "cold_screen": "home",
+      "next_actual_squad": [
+        "vang",
+        "muc",
+        "xoay",
+        "bap",
+        "lap"
+      ]
+    }
+  ],
+  "guards": {
+    "checks": 175,
+    "errors": [],
+    "map_rows": {
+      "79": {
+        "blocked": [],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ]
+      },
+      "80": {
+        "blocked": [],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ]
+      },
+      "81": {
+        "blocked": [
+          6,
+          8
+        ],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ]
+      },
+      "82": {
+        "blocked": [
+          8
+        ],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ]
+      },
+      "83": {
+        "blocked": [],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ]
+      },
+      "84": {
+        "blocked": [],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ]
+      },
+      "85": {
+        "blocked": [],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ]
+      },
+      "86": {
+        "blocked": [
+          8
+        ],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ]
+      },
+      "87": {
+        "blocked": [
+          20,
+          24,
+          27
+        ],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          22,
+          16,
+          18,
+          25,
+          29
+        ]
+      },
+      "88": {
+        "blocked": [
+          20,
+          24,
+          27
+        ],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          22,
+          16,
+          18,
+          25,
+          29
+        ]
+      },
+      "89": {
+        "blocked": [
+          20,
+          24,
+          27,
+          11,
+          13
+        ],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          22,
+          16,
+          18,
+          25,
+          29
+        ]
+      },
+      "90": {
+        "blocked": [
+          20,
+          24,
+          27
+        ],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          22,
+          16,
+          18,
+          25,
+          29
+        ]
+      },
+      "91": {
+        "blocked": [],
+        "canonical": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ],
+        "shown": [
+          20,
+          24,
+          27,
+          16,
+          29
+        ]
+      }
+    }
+  },
+  "old91": {
+    "modes": 93,
+    "battles": 186,
+    "ticks": 21236,
+    "byte_identical_to_patch026": true,
+    "sha256": "adaaa5065bfecc34f85ef681b311ad639af8098e71e4215e935c920f60ae7b1d"
+  }
+}
