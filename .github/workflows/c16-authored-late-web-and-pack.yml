@@ -95,7 +95,7 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/c16-authored-pack"; audit="$RUNNER_TEMP/c16-authored-pack-audit"
-          python3 docs/qa/c16-independent/verify-pcks-026.py "$RUNNER_TEMP/old/index.pck" prior/game candidate/game "$audit" "$RUNNER_TEMP/deploy/index.pck" "$RUNNER_TEMP/repeat/index.pck" "$RUNNER_TEMP/debug/index.pck" | tee "$out/static.log"
+          python3 docs/qa/c16-independent/verify-pcks-026.py "$RUNNER_TEMP/old/index.pck" prior/game candidate/game docs/qa/c16-independent/authored-web-target.json "$audit" "$RUNNER_TEMP/deploy/index.pck" "$RUNNER_TEMP/repeat/index.pck" "$RUNNER_TEMP/debug/index.pck" | tee "$out/static.log"
           cp "$audit/receipt.json" "$out/"
           export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-actual-mips-XXXXXX")"
           "$RUNNER_TEMP/godot" --headless --path docs/qa/c16-independent/codec-proof --script res://native-mips.gd -- "$audit/decode" > "$out/native-mips.log" 2>&1
