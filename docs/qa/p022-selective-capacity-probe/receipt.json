@@ -1,0 +1,85 @@
+{
+  "status": "PASS_FEASIBILITY_NOT_RELEASE",
+  "product_unchanged": true,
+  "engine": "4.8.stable.official.6b1d9928d",
+  "engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "source_commit": "e88601fee7280733c788f0d44a5273981f47643e",
+  "source_root_tree": "e6a16a26c123fe4a724fd954afdf31c37eff6141",
+  "source_game_tree": "111d6aa2f738f3935736fa77731d22ddf19bed56",
+  "export_preset": "Web Playtest",
+  "same_stable_payloads_two_runs": 789,
+  "generated_scene_node_id_and_UID_order_noise_only": true,
+  "exact_source_and_import_metadata": 1087,
+  "capacity_credited": 0,
+  "official_github_runner": "NOT_RUN",
+  "actual_web": "NOT_RUN",
+  "device_performance": "NOT_RUN",
+  "runs": [
+    {
+      "run": 1,
+      "base_pck_sha": "843824f96964a6974b15c276ddaa5c76fd724dd2c2a0d74f2af0fb06c562c6a2",
+      "base_bytes": 23663112,
+      "pck_sha": "6ba4117aef4520d9f0394a127587d3fdf2bd5179d6f63b43c2affe4f19b174c9",
+      "pck_bytes": 23103768,
+      "saving": 559344,
+      "entries": 791,
+      "uids": 378,
+      "all_old_source_blobs_exact": true,
+      "changed_ctex": 207,
+      "lossy_encoded_exact": 19,
+      "lossless_count": 278,
+      "other_diffs": [
+        ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+        ".godot/uid_cache.bin"
+      ],
+      "cache_changed": 207,
+      "post_export_cache_exact": true,
+      "native_decoded_exact": 297,
+      "native_decode_errors": 0,
+      "native_boot_60_frames_exit0": true,
+      "timing": {
+        "default-import": "real 57.03\nuser 112.10\nsys 12.29",
+        "selective-import": "real 166.73\nuser 713.77\nsys 41.24",
+        "export": "real 14.33\nuser 11.43\nsys 3.10"
+      },
+      "actual_reimport_ms": 121523
+    },
+    {
+      "run": 2,
+      "base_pck_sha": "843824f96964a6974b15c276ddaa5c76fd724dd2c2a0d74f2af0fb06c562c6a2",
+      "base_bytes": 23663112,
+      "pck_sha": "001927ed6f942f8e52a0d1db88f6f81ac0505949940e834483997aa252681b0d",
+      "pck_bytes": 23103768,
+      "saving": 559344,
+      "entries": 791,
+      "uids": 378,
+      "all_old_source_blobs_exact": true,
+      "changed_ctex": 207,
+      "lossy_encoded_exact": 19,
+      "lossless_count": 278,
+      "other_diffs": [
+        ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+        ".godot/uid_cache.bin"
+      ],
+      "cache_changed": 207,
+      "post_export_cache_exact": true,
+      "native_decoded_exact": 297,
+      "native_decode_errors": 0,
+      "native_boot_60_frames_exit0": true,
+      "timing": {
+        "default-import": "real 79.64\nuser 161.94\nsys 11.39",
+        "selective-import": "real 86.24\nuser 455.32\nsys 19.44",
+        "export": "real 47.35\nuser 37.48\nsys 13.27"
+      },
+      "actual_reimport_ms": 70055
+    }
+  ],
+  "native_forced_quit_cleanup": {
+    "run1": "none observed",
+    "run2": "4 ObjectDB instances / 2 resources",
+    "exact_public022_control1": "same 4 ObjectDB / 2 resources",
+    "exact_public022_control2": "same 4 ObjectDB / 2 resources",
+    "all_exit0": true,
+    "note": "forced quit cleanup only; not a clean shutdown or gameplay claim"
+  }
+}

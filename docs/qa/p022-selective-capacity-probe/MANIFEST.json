@@ -1,0 +1,182 @@
+{
+  "README.md": {
+    "bytes": 4950,
+    "sha256": "2fa393b3aff3a16c9f8dfd8acd7d87eee1f7ded3bf23ef1c67bfffeb36a41d0c"
+  },
+  "baseline-native-boot1.log": {
+    "bytes": 316,
+    "sha256": "0ba5aea2bb3f3d4933eafa1a738ae5904946f66aea6169373bfb7216c47ec474"
+  },
+  "baseline-native-boot2.log": {
+    "bytes": 316,
+    "sha256": "0ba5aea2bb3f3d4933eafa1a738ae5904946f66aea6169373bfb7216c47ec474"
+  },
+  "decoder/decode.gd": {
+    "bytes": 922,
+    "sha256": "63c1a9dce19618b8c23852d80235de3e2f23dbb70156d9f964afd184f21ef886"
+  },
+  "decoder/project.godot": {
+    "bytes": 52,
+    "sha256": "51ba54ccf1380930c5c4e01850da414afe104051811766ab15a1b09e6295dcea"
+  },
+  "harness/decode.sh": {
+    "bytes": 769,
+    "sha256": "2aea9661d2dade0d28b7cd22971bbef96e975ed7361ee522126268834cbde14c"
+  },
+  "harness/lossless-only.json": {
+    "bytes": 12598,
+    "sha256": "b00973e5ce1e63b8be915c8a2f814fa2dd76abb9045f1d43c99a1d56d6437aac"
+  },
+  "harness/packutil.py": {
+    "bytes": 1348,
+    "sha256": "68674828f599aa574585fce736033c39dd5c183a67b409b80f6b6b56e9c03d22"
+  },
+  "harness/plugin.cfg": {
+    "bytes": 142,
+    "sha256": "41faf9059db94f81daf2b3af26b4478514b5f91711dbe343cc9f661f6e1caa06"
+  },
+  "harness/plugin.gd": {
+    "bytes": 1969,
+    "sha256": "17681ae69c4c9ac48776e2c1b342af17e2f5d6ea117db069256ab2a5c5bc3485"
+  },
+  "harness/prepare.sh": {
+    "bytes": 922,
+    "sha256": "f5ccfeb3e66f21b0a66337dbd159ced57761dba9cf1c7ca42dabd96611ebbbe9"
+  },
+  "harness/run.sh": {
+    "bytes": 1602,
+    "sha256": "580adc9a3c4d0c515d6a9a8fbf9f2ce694780e732b0509626ed0ab94fa625479"
+  },
+  "harness/source-manifest.txt": {
+    "bytes": 86177,
+    "sha256": "41ccaf97c67ac15d1e938e810c1973ee22d2dee6197dc40e9f5c21777247f3ee"
+  },
+  "harness/texture-modes.json": {
+    "bytes": 103399,
+    "sha256": "c4b956cea853759714946afc6c53955d1c23bc0fb85fae4dedfb0f914d958bfd"
+  },
+  "harness/verify.py": {
+    "bytes": 3145,
+    "sha256": "b690fd2454b3bb8a3da3f855f3cfb0562dbd7038fd307cc2dbf173a13b0c37f0"
+  },
+  "receipt.json": {
+    "bytes": 3138,
+    "sha256": "be986147d87931d4b00a5940e4f2f15d823e0e46f30b882c59fd82de11e7d213"
+  },
+  "run1/baseline-cache.sha256": {
+    "bytes": 40615,
+    "sha256": "b0d76a9eeaf6694e21f206bb70aebc0078605337f50b2636101fd7caf080e6f6"
+  },
+  "run1/baseline-cache.sha256.gz": {
+    "bytes": 19511,
+    "sha256": "7575d078ab93ebd98a02cabcef3373cc7dbac4a1914ee25ca7c150dee5e21e42"
+  },
+  "run1/decode.log.gz": {
+    "bytes": 22547,
+    "sha256": "53b9608c039af06a210f4d845f3d1b58a69b189fdd9a2f0da6de3a14932a6949"
+  },
+  "run1/default-import-time.txt": {
+    "bytes": 33,
+    "sha256": "78f13986c535a85b2d9a34fdba5a5c0aaffa545c838b29f0299dfd277559b743"
+  },
+  "run1/default-import.log.gz": {
+    "bytes": 4945,
+    "sha256": "b698f8011cb2d3e0c8010e36191bf9d8c02dd49a1f18d73c586e5a5eb5524ff2"
+  },
+  "run1/export-time.txt": {
+    "bytes": 31,
+    "sha256": "10a3f45bacebc63b8129e52594878a6b511363eb443ab5a5ecd50afb480d1271"
+  },
+  "run1/export.log.gz": {
+    "bytes": 12380,
+    "sha256": "518b3e58f3bc203148bece60d028d194b9038f387dbe7dcf77bfa78eaabed37f"
+  },
+  "run1/native-boot.log": {
+    "bytes": 71,
+    "sha256": "b869eb13ba027841af39c37bee0267042beb30fec6fe9e0bd5b86a48383cb573"
+  },
+  "run1/post-export-cache.sha256": {
+    "bytes": 40615,
+    "sha256": "f272b1d9a72ff6ae445dbef4c237a49f9fc9b629e05be5445854eca91b906a6e"
+  },
+  "run1/post-export-cache.sha256.gz": {
+    "bytes": 19607,
+    "sha256": "2c2056af879da18f36eef2ab85ea5920b2197255b66f8391995558c7c2ca844c"
+  },
+  "run1/selective-cache.sha256": {
+    "bytes": 40615,
+    "sha256": "f272b1d9a72ff6ae445dbef4c237a49f9fc9b629e05be5445854eca91b906a6e"
+  },
+  "run1/selective-cache.sha256.gz": {
+    "bytes": 19607,
+    "sha256": "2c2056af879da18f36eef2ab85ea5920b2197255b66f8391995558c7c2ca844c"
+  },
+  "run1/selective-import-time.txt": {
+    "bytes": 34,
+    "sha256": "bd6b37b0f447b5957f603979d06a9233e7a1f98075b16f20ac0983ec4a912e3b"
+  },
+  "run1/selective-import.log.gz": {
+    "bytes": 2505,
+    "sha256": "fb92b5d627a559096f672d678e3e4c66e4c50471ded208361b3cab241fd34302"
+  },
+  "run1/static-receipt.json": {
+    "bytes": 593,
+    "sha256": "401a9cda276f438289a27e37b3ad715ad0d4f3824c18b446db64131739098a9b"
+  },
+  "run2/baseline-cache.sha256": {
+    "bytes": 40615,
+    "sha256": "b0d76a9eeaf6694e21f206bb70aebc0078605337f50b2636101fd7caf080e6f6"
+  },
+  "run2/baseline-cache.sha256.gz": {
+    "bytes": 19511,
+    "sha256": "7575d078ab93ebd98a02cabcef3373cc7dbac4a1914ee25ca7c150dee5e21e42"
+  },
+  "run2/decode.log.gz": {
+    "bytes": 22547,
+    "sha256": "53b9608c039af06a210f4d845f3d1b58a69b189fdd9a2f0da6de3a14932a6949"
+  },
+  "run2/default-import-time.txt": {
+    "bytes": 33,
+    "sha256": "9de7a6bb00957406e2f9f19b0cdb466a2ff9389aad31b1f139fb6a3e3f28dc9d"
+  },
+  "run2/default-import.log.gz": {
+    "bytes": 4947,
+    "sha256": "5db97228aa8dc21603ec271a475628cdad080eb080e9844d6d3abf7008c302ad"
+  },
+  "run2/export-time.txt": {
+    "bytes": 32,
+    "sha256": "2e77dcf4537ea4498afac5c7fc58005fe343a03a43bdb2efd0975aef077b8d2a"
+  },
+  "run2/export.log.gz": {
+    "bytes": 12380,
+    "sha256": "518b3e58f3bc203148bece60d028d194b9038f387dbe7dcf77bfa78eaabed37f"
+  },
+  "run2/native-boot.log": {
+    "bytes": 316,
+    "sha256": "0ba5aea2bb3f3d4933eafa1a738ae5904946f66aea6169373bfb7216c47ec474"
+  },
+  "run2/post-export-cache.sha256.gz": {
+    "bytes": 19607,
+    "sha256": "2c2056af879da18f36eef2ab85ea5920b2197255b66f8391995558c7c2ca844c"
+  },
+  "run2/selective-cache.sha256": {
+    "bytes": 40615,
+    "sha256": "f272b1d9a72ff6ae445dbef4c237a49f9fc9b629e05be5445854eca91b906a6e"
+  },
+  "run2/selective-cache.sha256.gz": {
+    "bytes": 19607,
+    "sha256": "2c2056af879da18f36eef2ab85ea5920b2197255b66f8391995558c7c2ca844c"
+  },
+  "run2/selective-import-time.txt": {
+    "bytes": 33,
+    "sha256": "7b4eba1abb38852fac9bcde2775fe026cf6ac7b2e3852af6437e9245fc6e9b43"
+  },
+  "run2/selective-import.log.gz": {
+    "bytes": 2477,
+    "sha256": "286cc3b9a32447457b320d4d5be2cbc45296e48a6eaac39c9b00e223bd134692"
+  },
+  "run2/static-receipt.json": {
+    "bytes": 593,
+    "sha256": "16fdec497bc61c21d95abfdd3343114b4091ea55fb6ee288335b1443a231e231"
+  }
+}
