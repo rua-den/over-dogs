@@ -1,0 +1,146 @@
+name: C15 integrated exact full native and preserved old258 oracle
+on:
+  push:
+    branches: [qa/c15-independent]
+    paths: [docs/qa/c15-independent/integrated-target.json]
+permissions: {contents: read, actions: read}
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c15-independent
+      - id: exact
+        shell: bash
+        run: |
+          set -euo pipefail
+          for key in candidate game_tree; do
+            v="$(jq -er ".$key" docs/qa/c15-independent/integrated-target.json)"
+            [[ "$v" =~ ^[0-9a-f]{40}$ ]]
+            echo "$key=$v" >> "$GITHUB_OUTPUT"
+          done
+          count="$(jq -er '.test_count' docs/qa/c15-independent/integrated-target.json)"
+          [[ "$count" =~ ^[0-9]+$ ]] && test "$count" -ge 132
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: aa54cbaa14457389bc9a4affd64cd29f2f42e041
+          path: archived
+          persist-credentials: false
+          sparse-checkout: |
+            docs/qa/c13-independent
+            docs/qa/c14-independent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.exact.outputs.candidate }}
+          path: product
+          persist-credentials: false
+      - name: Verify exact integrated candidate source and official engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-integrated-native-all"; mkdir -p "$out"
+          test "$(git -C product rev-parse HEAD)" = "${{ steps.exact.outputs.candidate }}"
+          test "$(git -C product rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
+          git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
+          test "$(find product/game/tests -maxdepth 1 -name 'test_*.gd' | wc -l)" -eq "${{ steps.exact.outputs.count }}"
+          sha256sum docs/qa/c15-independent/* > "$out/harness.sha256"
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+      - name: Import and test strict intro independently, no parallel load
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-integrated-native-all"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-native-all-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --editor --import > "$out/import.log" 2>&1
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-native-all-strict-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script res://tests/test_intro_input_guard.gd > "$out/strict.log" 2>&1
+          grep -Fx 'PASS intro input guard' "$out/strict.log"
+          if grep -E '^FAIL|SCRIPT ERROR|Parse Error' "$out/strict.log"; then exit 1; fi
+      - name: Actual old 1–86 native deterministic presentation and receipt baselines
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"; out="$RUNNER_TEMP/c15-integrated-native-all"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-native-all-trace-XXXXXX")"
+          g="$RUNNER_TEMP/godot"; src="$root/product/game"; q13="$root/archived/docs/qa/c13-independent"; q14="$root/archived/docs/qa/c14-independent"; q15="$root/docs/qa/c15-independent"
+          run() { local name="$1"; shift; "$g" --headless --path "$src" -s "$@" > "$out/$name.log" 2>&1 || { tail -n 40 "$out/$name.log"; return 1; }; ! grep -E '^FAIL|SCRIPT ERROR|Parse Error|ROUTE_FAIL' "$out/$name.log"; tail -n 4 "$out/$name.log"; }
+          run old78 "$q13/old78-oracle.gd"
+          grep -F 'OLD78_SUMMARY stages=78 battles=234' "$out/old78.log"
+          seed=/tmp/overdogs-c13-qa-frontier77; mkdir -p "$seed"; cp "$q13/frontier-77/save.json" "$seed/save.json"
+          printf '03123d84fd1119b18685cfb90ae23f73597e9963ab43091c986eacfeb0882ece  %s\n' "$seed/save.json" | sha256sum --check
+          n13=/tmp/overdogs-c13-qa-native-c15baseline
+          run actual-c13 "$q13/native-first-clear.gd" -- "$n13" "$seed/save.json"
+          grep -F 'has_dom=true' "$out/actual-c13.log"
+          run late-c13 "$q14/late12-oracle.gd" -- "$n13"
+          grep -F 'C13_GOLD_SUMMARY cases=12' "$out/late-c13.log"
+          printf 'fc491655cb2b69dd815678663f9cb48d32be4c43c227c5938fd6abf4317581dc  %s\n' "$q15/acknowledged-m82.json" | sha256sum --check
+          n14=/tmp/overdogs-c15-qa-native-c14baseline
+          run actual-c14 "$q15/native-seed-86.gd" -- "$n14" "$q15/acknowledged-m82.json"
+          grep -F 'ACTUAL_CAMPAIGN_ROUTE COMPLETE 83..86' "$out/actual-c14.log"
+          cp "$q15/acknowledged-m82.json" "$n14/after-82.json"
+          run late-c14 "$q15/late-c14-oracle.gd" -- "$n14"
+          grep -F 'C14_GOLD_SUMMARY cases=12' "$out/late-c14.log"
+          cp "$n14/after-86.json" "$out/pre-acknowledgement-m86.json"
+          cp "$n14/save.json" "$out/acknowledged-m86.json"
+          (cd "$out"; sha256sum *m86.json > SEEDS.SHA256)
+          grep -F 'OLD78_STAGE ' "$out/old78.log" > "$out/old78.rows"
+          grep -F 'C13_GOLD_ROW ' "$out/late-c13.log" > "$out/late-c13.rows"
+          grep -F 'C14_GOLD_ROW ' "$out/late-c14.log" > "$out/late-c14.rows"
+          (cd "$out"; sha256sum *.rows > TRACES.SHA256)
+      - name: Compare exact old258 canonical row and old M86 receipt bytes to prior live oracle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-integrated-native-all"; base="$RUNNER_TEMP/c15-pinned-old"
+          gh run download 52225180568 --repo rua-den/over-dogs --name c15-independent-baseline-3617b311cf49fa36218a474837171d7d242ef018 -D "$base"
+          (
+            cd "$base"
+            sha256sum --check TRACES.SHA256
+            sha256sum --check SEEDS.SHA256
+          )
+          for f in old78.rows late-c13.rows late-c14.rows acknowledged-m86.json pre-acknowledgement-m86.json; do
+            cmp "$base/$f" "$out/$f"
+          done
+          cp "$base/run_all.log" "$out/pinned-old131-run_all.log"
+          echo "C15_OLD258_EXACT_ALL_OLD_M86_BYTES" | tee "$out/old-parity.txt"
+      - name: Frozen exact full candidate native suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-integrated-native-all"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-native-all-native-XXXXXX")"
+          export GODOT="$RUNNER_TEMP/godot"
+          (cd product; bash game/tests/run_all.sh) 2>&1 | tee "$out/run_all.log"
+          test "$(grep -c '^ĐẠT ' "$out/run_all.log")" -eq 132
+          grep -Fx "Đã chạy ${{ steps.exact.outputs.count }} tệp kiểm tra" "$out/run_all.log"
+          python3 - "$out/pinned-old131-run_all.log" "$out/run_all.log" <<'PY'
+          import re,sys
+          a,b=[set(re.findall(r'^ĐẠT +(.+)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c15-integrated-all-native-${{ github.sha }}
+          path: ${{ runner.temp }}/c15-integrated-native-all
+          retention-days: 14
+          if-no-files-found: error
+,open(x).read(),re.M)) for x in sys.argv[1:]]
+          assert len(a)==131 and a<=b
+          print('C15_NATIVE_OLD131_ALL_RETAINED',len(a),'total',len(b))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c15-independent-pilot-native-${{ github.sha }}
+          path: ${{ runner.temp }}/c15-integrated-native-all
+          retention-days: 14
+          if-no-files-found: error
