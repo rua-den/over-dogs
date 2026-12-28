@@ -20,7 +20,7 @@ func settle()->void:
 	for i:int in 5:await process_frame
 func raw_source()->void:
 	var catalog:Dictionary=GameData.data().campaign
-	ck(catalog.stages.size()==86 and catalog.chapters.size()==14 and catalog.stages[81].chapter==13 and catalog.stages[85].chapter==14 and catalog.stages[77].chapter==12,"all original chapters/stages retained")
+	ck(catalog.stages.size()==90 and catalog.chapters.size()==15 and catalog.stages[81].chapter==13 and catalog.stages[85].chapter==14 and catalog.stages[77].chapter==12 and catalog.stages[86].chapter==15 and catalog.stages[89].chapter==15,"all original chapters/stages retained with the authored four-stage C15 append")
 	for i:int in 2:
 		var alias:=TEXPREFIX+"map-%d.webp"%(i+1)
 		var canon:String=TEXPREFIX+String(MAPS[i])+".webp"
