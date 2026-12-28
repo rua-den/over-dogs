@@ -60,6 +60,8 @@ func mount(claimed:int, suffix:String) -> bool:
 	p.set_dog_name("Vàng")
 	for stage in range(1,claimed+1):
 		if not ck(p.claim_stage(stage).ok,"disposable early profile fixture "+str(stage)):return false
+	for id:String in p.unseen_stories():p.see("story:"+id)
+	for closing:Dictionary in p.unseen_epilogues():p.see("epilogue:"+str(closing.id))
 	p.state.sound=false
 	app=MAIN.instantiate()
 	app.save_directory="user://formation-design-"+suffix
