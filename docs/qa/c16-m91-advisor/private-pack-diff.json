@@ -1,0 +1,27 @@
+{
+  "baseline_size": 23201560,
+  "private_size": 23206792,
+  "delta": 5232,
+  "candidate_sha256": "51db02d570c1af8ef2651fda0f46f6dd935759157ecc4d4d549fad3848c9bdcc",
+  "payload_md5_both": 793,
+  "unchanged_runtime_payloads": 787,
+  "texture_bytes_exact": 298,
+  "all_UID_pairs_exact": 379,
+  "all_data_exact": 7,
+  "project_version_exact": true,
+  "scene_generated_offsets": [
+    685,
+    686,
+    687,
+    688
+  ],
+  "changed": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/uid_cache.bin",
+    "battle/dog_battle.gdc",
+    "battle/late_terrain.gdc",
+    "meta/game_data.gdc",
+    "meta/progression.gdc"
+  ],
+  "usable_above_reserve_PRIVATE_NOT_BOOKED": 543208
+}

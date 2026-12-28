@@ -1,0 +1,1790 @@
+{
+  "source_modes": {
+    "full": {
+      "profiles": {
+        "0": {
+          "cases": 300,
+          "outcomes": {
+            "won:elimination": 300
+          },
+          "gates": {
+            "close": 246,
+            "occupied_defer": 157,
+            "occupied_holds": 3198,
+            "open": 269,
+            "select": 290,
+            "cancel": 21,
+            "sole_defer": 22,
+            "sole_holds": 147
+          },
+          "cases_with": {
+            "select": 222,
+            "route_divergence": 192,
+            "direct_move": 174,
+            "sole_defer": 22,
+            "occupied_defer": 145,
+            "cancel": 20,
+            "won_with_pending": 23
+          },
+          "max_ticks": 109,
+          "checks": 763598
+        },
+        "1": {
+          "cases": 300,
+          "outcomes": {
+            "won:elimination": 300
+          },
+          "gates": {
+            "cancel": 25,
+            "occupied_defer": 189,
+            "occupied_holds": 3541,
+            "open": 300,
+            "select": 325,
+            "sole_defer": 21,
+            "sole_holds": 221,
+            "close": 270
+          },
+          "cases_with": {
+            "select": 244,
+            "route_divergence": 211,
+            "direct_move": 194,
+            "sole_defer": 21,
+            "occupied_defer": 172,
+            "cancel": 25,
+            "won_with_pending": 30
+          },
+          "max_ticks": 111,
+          "checks": 811809
+        },
+        "2": {
+          "cases": 300,
+          "outcomes": {
+            "won:elimination": 300
+          },
+          "gates": {
+            "close": 303,
+            "occupied_defer": 205,
+            "occupied_holds": 3732,
+            "open": 328,
+            "select": 382,
+            "cancel": 54,
+            "sole_holds": 204,
+            "sole_defer": 22
+          },
+          "cases_with": {
+            "select": 240,
+            "route_divergence": 213,
+            "direct_move": 198,
+            "sole_defer": 21,
+            "occupied_defer": 169,
+            "cancel": 52,
+            "won_with_pending": 25
+          },
+          "max_ticks": 114,
+          "checks": 844395
+        }
+      },
+      "total": {
+        "cases": 900,
+        "outcomes": {
+          "won:elimination": 900
+        },
+        "gates": {
+          "close": 819,
+          "occupied_defer": 551,
+          "occupied_holds": 10471,
+          "open": 897,
+          "select": 997,
+          "cancel": 100,
+          "sole_defer": 65,
+          "sole_holds": 572
+        },
+        "cases_with": {
+          "select": 706,
+          "route_divergence": 616,
+          "direct_move": 566,
+          "sole_defer": 64,
+          "occupied_defer": 486,
+          "cancel": 97,
+          "won_with_pending": 78
+        },
+        "max_ticks": 114
+      }
+    },
+    "subsets": {
+      "profiles": {
+        "0": {
+          "cases": 200,
+          "outcomes": {
+            "won:elimination": 182,
+            "lost:elimination": 18
+          },
+          "gates": {
+            "close": 172,
+            "occupied_defer": 78,
+            "occupied_holds": 1262,
+            "open": 182,
+            "select": 190,
+            "cancel": 8,
+            "sole_defer": 8,
+            "sole_holds": 87
+          },
+          "cases_with": {
+            "select": 145,
+            "route_divergence": 130,
+            "direct_move": 116,
+            "sole_defer": 8,
+            "occupied_defer": 75,
+            "cancel": 7,
+            "won_with_pending": 10
+          },
+          "max_ticks": 148,
+          "checks": 565075,
+          "subset": {
+            "four": {
+              "cases": 100,
+              "outcomes": {
+                "won:elimination": 100
+              },
+              "gates": {
+                "close": 93,
+                "occupied_defer": 40,
+                "occupied_holds": 560,
+                "open": 97,
+                "select": 98,
+                "cancel": 1
+              },
+              "cases_with": {
+                "select": 73,
+                "route_divergence": 67,
+                "direct_move": 57,
+                "sole_defer": 0,
+                "occupied_defer": 39,
+                "cancel": 1,
+                "won_with_pending": 4
+              },
+              "max_ticks": 109
+            },
+            "three": {
+              "cases": 50,
+              "outcomes": {
+                "won:elimination": 32,
+                "lost:elimination": 18
+              },
+              "gates": {
+                "close": 40,
+                "occupied_defer": 14,
+                "occupied_holds": 142,
+                "open": 40,
+                "select": 41,
+                "cancel": 1
+              },
+              "cases_with": {
+                "select": 33,
+                "route_divergence": 27,
+                "direct_move": 26,
+                "sole_defer": 0,
+                "occupied_defer": 14,
+                "cancel": 1,
+                "won_with_pending": 0
+              },
+              "max_ticks": 148
+            },
+            "dom": {
+              "cases": 50,
+              "outcomes": {
+                "won:elimination": 50
+              },
+              "gates": {
+                "close": 39,
+                "occupied_defer": 24,
+                "occupied_holds": 560,
+                "open": 45,
+                "select": 51,
+                "cancel": 6,
+                "sole_defer": 8,
+                "sole_holds": 87
+              },
+              "cases_with": {
+                "select": 39,
+                "route_divergence": 36,
+                "direct_move": 33,
+                "sole_defer": 8,
+                "occupied_defer": 22,
+                "cancel": 5,
+                "won_with_pending": 6
+              },
+              "max_ticks": 112
+            }
+          }
+        },
+        "1": {
+          "cases": 200,
+          "outcomes": {
+            "won:elimination": 185,
+            "lost:elimination": 15
+          },
+          "gates": {
+            "cancel": 13,
+            "close": 179,
+            "occupied_defer": 98,
+            "occupied_holds": 1521,
+            "open": 186,
+            "select": 199,
+            "sole_holds": 71,
+            "sole_defer": 10
+          },
+          "cases_with": {
+            "select": 139,
+            "route_divergence": 118,
+            "direct_move": 104,
+            "sole_defer": 9,
+            "occupied_defer": 84,
+            "cancel": 13,
+            "won_with_pending": 7
+          },
+          "max_ticks": 152,
+          "checks": 616310,
+          "subset": {
+            "four": {
+              "cases": 100,
+              "outcomes": {
+                "won:elimination": 100
+              },
+              "gates": {
+                "cancel": 6,
+                "close": 89,
+                "occupied_defer": 54,
+                "occupied_holds": 715,
+                "open": 91,
+                "select": 97
+              },
+              "cases_with": {
+                "select": 68,
+                "route_divergence": 60,
+                "direct_move": 49,
+                "sole_defer": 0,
+                "occupied_defer": 45,
+                "cancel": 6,
+                "won_with_pending": 2
+              },
+              "max_ticks": 120
+            },
+            "three": {
+              "cases": 50,
+              "outcomes": {
+                "won:elimination": 35,
+                "lost:elimination": 15
+              },
+              "gates": {
+                "close": 39,
+                "occupied_defer": 18,
+                "occupied_holds": 162,
+                "open": 39,
+                "select": 40,
+                "cancel": 1
+              },
+              "cases_with": {
+                "select": 30,
+                "route_divergence": 22,
+                "direct_move": 21,
+                "sole_defer": 0,
+                "occupied_defer": 18,
+                "cancel": 1,
+                "won_with_pending": 0
+              },
+              "max_ticks": 152
+            },
+            "dom": {
+              "cases": 50,
+              "outcomes": {
+                "won:elimination": 50
+              },
+              "gates": {
+                "close": 51,
+                "occupied_defer": 26,
+                "occupied_holds": 644,
+                "open": 56,
+                "select": 62,
+                "sole_holds": 71,
+                "sole_defer": 10,
+                "cancel": 6
+              },
+              "cases_with": {
+                "select": 41,
+                "route_divergence": 36,
+                "direct_move": 34,
+                "sole_defer": 9,
+                "occupied_defer": 21,
+                "cancel": 6,
+                "won_with_pending": 5
+              },
+              "max_ticks": 119
+            }
+          }
+        },
+        "2": {
+          "cases": 200,
+          "outcomes": {
+            "won:elimination": 172,
+            "lost:elimination": 28
+          },
+          "gates": {
+            "close": 202,
+            "open": 212,
+            "select": 237,
+            "cancel": 25,
+            "occupied_defer": 112,
+            "occupied_holds": 1879,
+            "sole_defer": 5,
+            "sole_holds": 28
+          },
+          "cases_with": {
+            "select": 150,
+            "route_divergence": 135,
+            "direct_move": 122,
+            "sole_defer": 5,
+            "occupied_defer": 94,
+            "cancel": 25,
+            "won_with_pending": 9
+          },
+          "max_ticks": 190,
+          "checks": 649019,
+          "subset": {
+            "four": {
+              "cases": 100,
+              "outcomes": {
+                "won:elimination": 100
+              },
+              "gates": {
+                "close": 113,
+                "open": 119,
+                "select": 135,
+                "cancel": 16,
+                "occupied_defer": 66,
+                "occupied_holds": 1057
+              },
+              "cases_with": {
+                "select": 83,
+                "route_divergence": 76,
+                "direct_move": 67,
+                "sole_defer": 0,
+                "occupied_defer": 56,
+                "cancel": 16,
+                "won_with_pending": 6
+              },
+              "max_ticks": 145
+            },
+            "three": {
+              "cases": 50,
+              "outcomes": {
+                "lost:elimination": 28,
+                "won:elimination": 22
+              },
+              "gates": {
+                "close": 33,
+                "occupied_defer": 16,
+                "occupied_holds": 181,
+                "open": 34,
+                "select": 38,
+                "cancel": 4
+              },
+              "cases_with": {
+                "select": 28,
+                "route_divergence": 24,
+                "direct_move": 23,
+                "sole_defer": 0,
+                "occupied_defer": 14,
+                "cancel": 4,
+                "won_with_pending": 0
+              },
+              "max_ticks": 190
+            },
+            "dom": {
+              "cases": 50,
+              "outcomes": {
+                "won:elimination": 50
+              },
+              "gates": {
+                "close": 56,
+                "occupied_defer": 30,
+                "occupied_holds": 641,
+                "open": 59,
+                "select": 64,
+                "sole_defer": 5,
+                "sole_holds": 28,
+                "cancel": 5
+              },
+              "cases_with": {
+                "select": 39,
+                "route_divergence": 35,
+                "direct_move": 32,
+                "sole_defer": 5,
+                "occupied_defer": 24,
+                "cancel": 5,
+                "won_with_pending": 3
+              },
+              "max_ticks": 118
+            }
+          }
+        }
+      },
+      "total": {
+        "cases": 600,
+        "outcomes": {
+          "won:elimination": 539,
+          "lost:elimination": 61
+        },
+        "gates": {
+          "close": 553,
+          "occupied_defer": 288,
+          "occupied_holds": 4662,
+          "open": 580,
+          "select": 626,
+          "cancel": 46,
+          "sole_defer": 23,
+          "sole_holds": 186
+        },
+        "cases_with": {
+          "select": 434,
+          "route_divergence": 383,
+          "direct_move": 342,
+          "sole_defer": 22,
+          "occupied_defer": 253,
+          "cancel": 45,
+          "won_with_pending": 26
+        },
+        "max_ticks": 190,
+        "subset": {
+          "four": {
+            "cases": 300,
+            "outcomes": {
+              "won:elimination": 300
+            },
+            "gates": {
+              "close": 295,
+              "occupied_defer": 160,
+              "occupied_holds": 2332,
+              "open": 307,
+              "select": 330,
+              "cancel": 23
+            },
+            "cases_with": {
+              "select": 224,
+              "route_divergence": 203,
+              "direct_move": 173,
+              "sole_defer": 0,
+              "occupied_defer": 140,
+              "cancel": 23,
+              "won_with_pending": 12
+            },
+            "max_ticks": 145
+          },
+          "three": {
+            "cases": 150,
+            "outcomes": {
+              "won:elimination": 89,
+              "lost:elimination": 61
+            },
+            "gates": {
+              "close": 112,
+              "occupied_defer": 48,
+              "occupied_holds": 485,
+              "open": 113,
+              "select": 119,
+              "cancel": 6
+            },
+            "cases_with": {
+              "select": 91,
+              "route_divergence": 73,
+              "direct_move": 70,
+              "sole_defer": 0,
+              "occupied_defer": 46,
+              "cancel": 6,
+              "won_with_pending": 0
+            },
+            "max_ticks": 190
+          },
+          "dom": {
+            "cases": 150,
+            "outcomes": {
+              "won:elimination": 150
+            },
+            "gates": {
+              "close": 146,
+              "occupied_defer": 80,
+              "occupied_holds": 1845,
+              "open": 160,
+              "select": 177,
+              "cancel": 17,
+              "sole_defer": 23,
+              "sole_holds": 186
+            },
+            "cases_with": {
+              "select": 119,
+              "route_divergence": 107,
+              "direct_move": 99,
+              "sole_defer": 22,
+              "occupied_defer": 67,
+              "cancel": 16,
+              "won_with_pending": 14
+            },
+            "max_ticks": 119
+          }
+        }
+      }
+    },
+    "alternate": {
+      "profiles": {
+        "0": {
+          "cases": 100,
+          "outcomes": {
+            "won:elimination": 100
+          },
+          "gates": {
+            "close": 58,
+            "occupied_defer": 42,
+            "occupied_holds": 937,
+            "open": 64,
+            "select": 73,
+            "cancel": 9,
+            "sole_defer": 8,
+            "sole_holds": 52
+          },
+          "cases_with": {
+            "select": 50,
+            "route_divergence": 36,
+            "direct_move": 34,
+            "sole_defer": 8,
+            "occupied_defer": 38,
+            "cancel": 9,
+            "won_with_pending": 6
+          },
+          "max_ticks": 89,
+          "checks": 250547
+        },
+        "1": {
+          "cases": 100,
+          "outcomes": {
+            "won:elimination": 100
+          },
+          "gates": {
+            "occupied_defer": 61,
+            "occupied_holds": 956,
+            "open": 93,
+            "select": 104,
+            "close": 78,
+            "sole_defer": 10,
+            "sole_holds": 52,
+            "cancel": 11
+          },
+          "cases_with": {
+            "select": 68,
+            "route_divergence": 51,
+            "direct_move": 46,
+            "sole_defer": 10,
+            "occupied_defer": 52,
+            "cancel": 11,
+            "won_with_pending": 15
+          },
+          "max_ticks": 109,
+          "checks": 274540
+        },
+        "2": {
+          "cases": 100,
+          "outcomes": {
+            "won:elimination": 100
+          },
+          "gates": {
+            "close": 84,
+            "open": 99,
+            "select": 118,
+            "occupied_defer": 68,
+            "occupied_holds": 1191,
+            "cancel": 19,
+            "sole_defer": 10,
+            "sole_holds": 92
+          },
+          "cases_with": {
+            "select": 75,
+            "route_divergence": 67,
+            "direct_move": 66,
+            "sole_defer": 9,
+            "occupied_defer": 60,
+            "cancel": 16,
+            "won_with_pending": 15
+          },
+          "max_ticks": 114,
+          "checks": 282147
+        }
+      },
+      "total": {
+        "cases": 300,
+        "outcomes": {
+          "won:elimination": 300
+        },
+        "gates": {
+          "close": 220,
+          "occupied_defer": 171,
+          "occupied_holds": 3084,
+          "open": 256,
+          "select": 295,
+          "cancel": 39,
+          "sole_defer": 28,
+          "sole_holds": 196
+        },
+        "cases_with": {
+          "select": 193,
+          "route_divergence": 154,
+          "direct_move": 146,
+          "sole_defer": 27,
+          "occupied_defer": 150,
+          "cancel": 36,
+          "won_with_pending": 36
+        },
+        "max_ticks": 114
+      }
+    },
+    "quick": {
+      "cases": 7,
+      "checks": 19261,
+      "failures": 0
+    },
+    "synthetic": {
+      "cases": 1,
+      "checks": 135,
+      "failures": 0
+    },
+    "witness": {
+      "cases": 15,
+      "checks": 42951,
+      "failures": 0
+    }
+  },
+  "source_cases_total": 1823,
+  "source_checks_total": 5119787,
+  "packed_modes": {
+    "quick": {
+      "cases": 7,
+      "checks": 19261,
+      "failures": 0
+    },
+    "synthetic": {
+      "cases": 1,
+      "checks": 135,
+      "failures": 0
+    },
+    "witness": {
+      "cases": 15,
+      "checks": 42951,
+      "failures": 0
+    }
+  },
+  "witnesses": [
+    {
+      "label": "full-dynamic-one-cell-0",
+      "profile": 0,
+      "layout": [
+        15,
+        29,
+        18,
+        16,
+        26
+      ],
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "authored": 0,
+      "squad_sha": "beb75eabb9eda78de82bbf9ba2e6995d75ab4ace2629202e5da167750757eeb7",
+      "initial": 0,
+      "outcome": "won",
+      "ticks": 58,
+      "survivors": 5,
+      "first_select": {
+        "tick": 19,
+        "actor": 1,
+        "effects": [
+          {
+            "amount": 1,
+            "from": 11,
+            "kind": "gate_select",
+            "to": 13,
+            "unit": 1
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 1
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_defer",
+            "to": -1,
+            "unit": 5
+          }
+        ]
+      },
+      "first_direct_diverge": {
+        "direct_move": true,
+        "dynamic_actor": 0,
+        "dynamic_moves": [
+          {
+            "amount": 0,
+            "from": 10,
+            "kind": "move",
+            "to": 5,
+            "unit": 0
+          }
+        ],
+        "dynamic_tick": 27,
+        "index": 19,
+        "stock_actor": 0,
+        "stock_moves": [
+          {
+            "amount": 0,
+            "from": 10,
+            "kind": "move",
+            "to": 11,
+            "unit": 0
+          }
+        ],
+        "stock_tick": 27
+      },
+      "gate_counts": {
+        "close": 1,
+        "occupied_defer": 1,
+        "occupied_holds": 2,
+        "open": 1,
+        "select": 1
+      },
+      "actual_events_sha": "e3fa7d9aea59e5945029fe989c387caf66f045a106e837180f19f88d5dddf71a"
+    },
+    {
+      "label": "full-dynamic-one-cell-1",
+      "profile": 0,
+      "layout": [
+        15,
+        29,
+        28,
+        16,
+        26
+      ],
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "authored": 0,
+      "squad_sha": "beb75eabb9eda78de82bbf9ba2e6995d75ab4ace2629202e5da167750757eeb7",
+      "initial": 0,
+      "outcome": "won",
+      "ticks": 71,
+      "survivors": 4,
+      "first_select": {
+        "tick": 19,
+        "actor": 1,
+        "effects": [
+          {
+            "amount": 1,
+            "from": 11,
+            "kind": "gate_select",
+            "to": 13,
+            "unit": 1
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 1
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_defer",
+            "to": -1,
+            "unit": 5
+          }
+        ]
+      },
+      "first_direct_diverge": {
+        "direct_move": true,
+        "dynamic_actor": 0,
+        "dynamic_moves": [
+          {
+            "amount": 0,
+            "from": 10,
+            "kind": "move",
+            "to": 5,
+            "unit": 0
+          }
+        ],
+        "dynamic_tick": 27,
+        "index": 19,
+        "stock_actor": 0,
+        "stock_moves": [
+          {
+            "amount": 0,
+            "from": 10,
+            "kind": "move",
+            "to": 11,
+            "unit": 0
+          }
+        ],
+        "stock_tick": 27
+      },
+      "gate_counts": {
+        "close": 1,
+        "occupied_defer": 1,
+        "occupied_holds": 2,
+        "open": 1,
+        "select": 1
+      },
+      "actual_events_sha": "dd48cf564472f7551d77f010da172f99e8e992a53627182259d677b906a14522"
+    },
+    {
+      "label": "same-none-p0-0",
+      "profile": 0,
+      "layout": [
+        23,
+        29,
+        26,
+        16,
+        17
+      ],
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "authored": 0,
+      "squad_sha": "beb75eabb9eda78de82bbf9ba2e6995d75ab4ace2629202e5da167750757eeb7",
+      "initial": 0,
+      "outcome": "won",
+      "ticks": 91,
+      "survivors": 4,
+      "first_select": {
+        "tick": 18,
+        "actor": 0,
+        "effects": [
+          {
+            "amount": 1,
+            "from": 11,
+            "kind": "gate_select",
+            "to": 13,
+            "unit": 0
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 0
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_defer",
+            "to": -1,
+            "unit": 5
+          }
+        ]
+      },
+      "first_direct_diverge": {
+        "direct_move": true,
+        "dynamic_actor": 1,
+        "dynamic_moves": [
+          {
+            "amount": 0,
+            "from": 24,
+            "kind": "move",
+            "to": 23,
+            "unit": 1
+          }
+        ],
+        "dynamic_tick": 19,
+        "index": 15,
+        "stock_actor": 1,
+        "stock_moves": [],
+        "stock_tick": 19
+      },
+      "gate_counts": {
+        "cancel": 1,
+        "close": 2,
+        "occupied_defer": 2,
+        "occupied_holds": 27,
+        "open": 2,
+        "select": 3,
+        "sole_defer": 1,
+        "sole_holds": 4
+      },
+      "actual_events_sha": "bef05e7c7e0bff0bf0bde282e01c64c7c6e7d2a504c9da1bcf8212091f7c9d79"
+    },
+    {
+      "label": "same-none-p0-1",
+      "profile": 0,
+      "layout": [
+        23,
+        29,
+        26,
+        16,
+        17
+      ],
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "authored": 1,
+      "squad_sha": "beb75eabb9eda78de82bbf9ba2e6995d75ab4ace2629202e5da167750757eeb7",
+      "initial": 1,
+      "outcome": "won",
+      "ticks": 62,
+      "survivors": 5,
+      "first_select": {
+        "tick": 22,
+        "actor": 2,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_select",
+            "to": 11,
+            "unit": 2
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 2
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_defer",
+            "to": -1,
+            "unit": 6
+          }
+        ]
+      },
+      "first_direct_diverge": {
+        "direct_move": true,
+        "dynamic_actor": 2,
+        "dynamic_moves": [
+          {
+            "amount": 0,
+            "from": 10,
+            "kind": "move",
+            "to": 11,
+            "unit": 2
+          }
+        ],
+        "dynamic_tick": 44,
+        "index": 36,
+        "stock_actor": 2,
+        "stock_moves": [
+          {
+            "amount": 0,
+            "from": 10,
+            "kind": "move",
+            "to": 5,
+            "unit": 2
+          }
+        ],
+        "stock_tick": 44
+      },
+      "gate_counts": {
+        "close": 1,
+        "occupied_defer": 1,
+        "occupied_holds": 32,
+        "open": 1,
+        "select": 1
+      },
+      "actual_events_sha": "d0c8ad69403752fed1abb3447f8087ed761509d590f355a84bead34b736f8462"
+    },
+    {
+      "label": "four-canonical-one-cell-28",
+      "profile": 0,
+      "layout": [
+        28,
+        18,
+        19,
+        17
+      ],
+      "ids": [
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "authored": 0,
+      "squad_sha": "9048b715046ef395f911773b15b681152260e962eb3b31c161c90c7019750f47",
+      "initial": 1,
+      "outcome": "won",
+      "ticks": 91,
+      "survivors": 2,
+      "first_select": null,
+      "first_direct_diverge": {},
+      "gate_counts": {},
+      "actual_events_sha": "c3ae87bf1102bd1ff52e968b118579ff29aea7602014bfe52c6b010da56a864e"
+    },
+    {
+      "label": "four-canonical-one-cell-15",
+      "profile": 0,
+      "layout": [
+        15,
+        18,
+        19,
+        17
+      ],
+      "ids": [
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "authored": 0,
+      "squad_sha": "9048b715046ef395f911773b15b681152260e962eb3b31c161c90c7019750f47",
+      "initial": 0,
+      "outcome": "won",
+      "ticks": 118,
+      "survivors": 1,
+      "first_select": null,
+      "first_direct_diverge": {},
+      "gate_counts": {},
+      "actual_events_sha": "97bf5ef4df8ab9915df5f3b69892a11ff624a8edd972cb2567a8c38f546d88ab"
+    },
+    {
+      "label": "natural-sole-path-p0",
+      "profile": 0,
+      "layout": [
+        24,
+        29,
+        15,
+        17,
+        18
+      ],
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "authored": 0,
+      "squad_sha": "beb75eabb9eda78de82bbf9ba2e6995d75ab4ace2629202e5da167750757eeb7",
+      "initial": 0,
+      "outcome": "won",
+      "ticks": 80,
+      "survivors": 4,
+      "first_select": {
+        "tick": 9,
+        "actor": 0,
+        "effects": [
+          {
+            "amount": 1,
+            "from": 11,
+            "kind": "gate_select",
+            "to": 13,
+            "unit": 0
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 0
+          },
+          {
+            "amount": 1,
+            "from": 11,
+            "kind": "gate_defer",
+            "to": -1,
+            "unit": 1
+          }
+        ]
+      },
+      "first_direct_diverge": {
+        "direct_move": true,
+        "dynamic_actor": 6,
+        "dynamic_moves": [
+          {
+            "amount": 0,
+            "from": 8,
+            "kind": "move",
+            "to": 13,
+            "unit": 6
+          }
+        ],
+        "dynamic_tick": 12,
+        "index": 7,
+        "stock_actor": 6,
+        "stock_moves": [
+          {
+            "amount": 0,
+            "from": 8,
+            "kind": "move",
+            "to": 9,
+            "unit": 6
+          }
+        ],
+        "stock_tick": 12
+      },
+      "gate_counts": {
+        "cancel": 2,
+        "close": 1,
+        "occupied_defer": 2,
+        "occupied_holds": 42,
+        "open": 1,
+        "select": 3,
+        "sole_defer": 1,
+        "sole_holds": 2
+      },
+      "actual_events_sha": "cddf1cde6f31b1ee76efc4693c26c4ed7eac8786fa38bf0c867887bc5e9cafe0"
+    },
+    {
+      "label": "full-plate-choice-15",
+      "profile": 0,
+      "layout": [
+        24,
+        20,
+        27,
+        22,
+        15
+      ],
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "authored": 0,
+      "squad_sha": "beb75eabb9eda78de82bbf9ba2e6995d75ab4ace2629202e5da167750757eeb7",
+      "initial": 0,
+      "outcome": "won",
+      "ticks": 79,
+      "survivors": 4,
+      "first_select": {
+        "tick": 9,
+        "actor": 0,
+        "effects": [
+          {
+            "amount": 1,
+            "from": 11,
+            "kind": "gate_select",
+            "to": 13,
+            "unit": 0
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 0
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_close",
+            "to": -1,
+            "unit": 0
+          }
+        ]
+      },
+      "first_direct_diverge": {
+        "direct_move": true,
+        "dynamic_actor": 5,
+        "dynamic_moves": [
+          {
+            "amount": 0,
+            "from": 6,
+            "kind": "move",
+            "to": 5,
+            "unit": 5
+          }
+        ],
+        "dynamic_tick": 9,
+        "index": 4,
+        "stock_actor": 5,
+        "stock_moves": [
+          {
+            "amount": 0,
+            "from": 6,
+            "kind": "move",
+            "to": 11,
+            "unit": 5
+          }
+        ],
+        "stock_tick": 9
+      },
+      "gate_counts": {
+        "close": 3,
+        "open": 3,
+        "select": 3
+      },
+      "actual_events_sha": "cfb8487883dba89caceafeb0eaf07f08a87c26dc9c959daad18a7c17f0d1f3c2"
+    },
+    {
+      "label": "full-plate-choice-19",
+      "profile": 0,
+      "layout": [
+        24,
+        20,
+        27,
+        22,
+        19
+      ],
+      "ids": [
+        "vang",
+        "muc",
+        "milo",
+        "bap",
+        "lap"
+      ],
+      "authored": 0,
+      "squad_sha": "beb75eabb9eda78de82bbf9ba2e6995d75ab4ace2629202e5da167750757eeb7",
+      "initial": 1,
+      "outcome": "won",
+      "ticks": 88,
+      "survivors": 5,
+      "first_select": {
+        "tick": 10,
+        "actor": 1,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_select",
+            "to": 11,
+            "unit": 1
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 1
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_close",
+            "to": -1,
+            "unit": 1
+          }
+        ]
+      },
+      "first_direct_diverge": {
+        "direct_move": true,
+        "dynamic_actor": 6,
+        "dynamic_moves": [
+          {
+            "amount": 0,
+            "from": 8,
+            "kind": "move",
+            "to": 9,
+            "unit": 6
+          }
+        ],
+        "dynamic_tick": 12,
+        "index": 7,
+        "stock_actor": 6,
+        "stock_moves": [
+          {
+            "amount": 0,
+            "from": 8,
+            "kind": "move",
+            "to": 13,
+            "unit": 6
+          }
+        ],
+        "stock_tick": 12
+      },
+      "gate_counts": {
+        "close": 2,
+        "occupied_defer": 1,
+        "occupied_holds": 1,
+        "open": 2,
+        "select": 2
+      },
+      "actual_events_sha": "e358de046124340f489eea11e77ceedfcdac44a036552c47e90dd763667b0215"
+    },
+    {
+      "label": "same-both-p1-0",
+      "profile": 1,
+      "layout": [
+        22,
+        18,
+        19,
+        15,
+        25
+      ],
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "authored": 0,
+      "squad_sha": "9f78db43d98b664aba50504483ae8955e1a39d21e8c6a5e920ed16e9044ed1aa",
+      "initial": 0,
+      "outcome": "won",
+      "ticks": 87,
+      "survivors": 5,
+      "first_select": {
+        "tick": 64,
+        "actor": 2,
+        "effects": [
+          {
+            "amount": 1,
+            "from": 11,
+            "kind": "gate_select",
+            "to": 13,
+            "unit": 2
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 2
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_close",
+            "to": -1,
+            "unit": 2
+          }
+        ]
+      },
+      "first_direct_diverge": {
+        "direct_move": true,
+        "dynamic_actor": 4,
+        "dynamic_moves": [
+          {
+            "amount": 0,
+            "from": 10,
+            "kind": "move",
+            "source": "assist",
+            "to": 15,
+            "unit": 4
+          }
+        ],
+        "dynamic_tick": 64,
+        "index": 55,
+        "stock_actor": 4,
+        "stock_moves": [
+          {
+            "amount": 0,
+            "from": 10,
+            "kind": "move",
+            "source": "assist",
+            "to": 11,
+            "unit": 4
+          }
+        ],
+        "stock_tick": 64
+      },
+      "gate_counts": {
+        "cancel": 1,
+        "close": 1,
+        "occupied_defer": 1,
+        "occupied_holds": 11,
+        "open": 2,
+        "select": 3,
+        "sole_defer": 1,
+        "sole_holds": 2
+      },
+      "actual_events_sha": "9135a4094afa3643aa828ddef88bb7e8e042483f834bf7553f0ee5e0c4e69ac5"
+    },
+    {
+      "label": "same-both-p1-1",
+      "profile": 1,
+      "layout": [
+        22,
+        18,
+        19,
+        15,
+        25
+      ],
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "authored": 1,
+      "squad_sha": "9f78db43d98b664aba50504483ae8955e1a39d21e8c6a5e920ed16e9044ed1aa",
+      "initial": 1,
+      "outcome": "won",
+      "ticks": 56,
+      "survivors": 5,
+      "first_select": {
+        "tick": 37,
+        "actor": 4,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_select",
+            "to": 11,
+            "unit": 4
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 4
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_defer",
+            "to": -1,
+            "unit": 1
+          }
+        ]
+      },
+      "first_direct_diverge": {},
+      "gate_counts": {
+        "close": 1,
+        "occupied_defer": 1,
+        "occupied_holds": 12,
+        "open": 1,
+        "select": 1
+      },
+      "actual_events_sha": "9c62c9882fe66c92c7d586b2700ba6490d6ae9edebb51ab2a65c474265b5a60f"
+    },
+    {
+      "label": "natural-sole-path-p1",
+      "profile": 1,
+      "layout": [
+        29,
+        18,
+        15,
+        28,
+        20
+      ],
+      "ids": [
+        "milo",
+        "muc",
+        "vang",
+        "bao",
+        "dau"
+      ],
+      "authored": 0,
+      "squad_sha": "9f78db43d98b664aba50504483ae8955e1a39d21e8c6a5e920ed16e9044ed1aa",
+      "initial": 0,
+      "outcome": "won",
+      "ticks": 64,
+      "survivors": 5,
+      "first_select": {
+        "tick": 16,
+        "actor": 0,
+        "effects": [
+          {
+            "amount": 1,
+            "from": 11,
+            "kind": "gate_select",
+            "to": 13,
+            "unit": 0
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 0
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_defer",
+            "to": -1,
+            "unit": 5
+          }
+        ]
+      },
+      "first_direct_diverge": {
+        "direct_move": true,
+        "dynamic_actor": 3,
+        "dynamic_moves": [
+          {
+            "amount": 0,
+            "from": 18,
+            "kind": "move",
+            "source": "assist",
+            "to": 13,
+            "unit": 3
+          }
+        ],
+        "dynamic_tick": 44,
+        "index": 34,
+        "stock_actor": 3,
+        "stock_moves": [
+          {
+            "amount": 0,
+            "from": 18,
+            "kind": "move",
+            "source": "assist",
+            "to": 19,
+            "unit": 3
+          }
+        ],
+        "stock_tick": 44
+      },
+      "gate_counts": {
+        "cancel": 1,
+        "occupied_defer": 1,
+        "occupied_holds": 31,
+        "open": 1,
+        "select": 2,
+        "sole_defer": 1,
+        "sole_holds": 11
+      },
+      "actual_events_sha": "7f2942e46c9d4be6f1d8bd3ca2f59380e3d588daff26ebfb2fa22e917d3c356b"
+    },
+    {
+      "label": "same-default-p2-0",
+      "profile": 2,
+      "layout": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "authored": 0,
+      "squad_sha": "49b49eb69ef76d425854e242a3e538029ee35c47da7a0d9aa9d0ed9b7013ac4a",
+      "initial": 0,
+      "outcome": "won",
+      "ticks": 105,
+      "survivors": 4,
+      "first_select": {
+        "tick": 16,
+        "actor": 4,
+        "effects": [
+          {
+            "amount": 1,
+            "from": 11,
+            "kind": "gate_select",
+            "to": 13,
+            "unit": 4
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 4
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_defer",
+            "to": -1,
+            "unit": 5
+          }
+        ]
+      },
+      "first_direct_diverge": {},
+      "gate_counts": {
+        "cancel": 1,
+        "close": 1,
+        "occupied_defer": 1,
+        "occupied_holds": 20,
+        "open": 1,
+        "select": 2,
+        "sole_defer": 1,
+        "sole_holds": 14
+      },
+      "actual_events_sha": "07a311094ebb841e749402e44dd055126fef01cf1d30bec831bdbd7939eaab0b"
+    },
+    {
+      "label": "same-default-p2-1",
+      "profile": 2,
+      "layout": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "authored": 1,
+      "squad_sha": "49b49eb69ef76d425854e242a3e538029ee35c47da7a0d9aa9d0ed9b7013ac4a",
+      "initial": 1,
+      "outcome": "won",
+      "ticks": 71,
+      "survivors": 5,
+      "first_select": {
+        "tick": 16,
+        "actor": 3,
+        "effects": [
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_select",
+            "to": 11,
+            "unit": 3
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 3
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_defer",
+            "to": -1,
+            "unit": 2
+          }
+        ]
+      },
+      "first_direct_diverge": {
+        "direct_move": true,
+        "dynamic_actor": 2,
+        "dynamic_moves": [
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "move",
+            "to": 11,
+            "unit": 2
+          }
+        ],
+        "dynamic_tick": 24,
+        "index": 16,
+        "stock_actor": 2,
+        "stock_moves": [],
+        "stock_tick": 24
+      },
+      "gate_counts": {
+        "cancel": 2,
+        "close": 1,
+        "occupied_defer": 2,
+        "occupied_holds": 33,
+        "open": 1,
+        "select": 3,
+        "sole_defer": 1,
+        "sole_holds": 5
+      },
+      "actual_events_sha": "3066c39d4d6b8a0a56e5df5c7add9ec36053212985858e1bd33f7f86a5fb01f6"
+    },
+    {
+      "label": "natural-sole-path-p2",
+      "profile": 2,
+      "layout": [
+        25,
+        16,
+        22,
+        29,
+        15
+      ],
+      "ids": [
+        "bap",
+        "muc",
+        "bong",
+        "vang",
+        "milo"
+      ],
+      "authored": 0,
+      "squad_sha": "49b49eb69ef76d425854e242a3e538029ee35c47da7a0d9aa9d0ed9b7013ac4a",
+      "initial": 0,
+      "outcome": "won",
+      "ticks": 79,
+      "survivors": 5,
+      "first_select": {
+        "tick": 16,
+        "actor": 3,
+        "effects": [
+          {
+            "amount": 1,
+            "from": 11,
+            "kind": "gate_select",
+            "to": 13,
+            "unit": 3
+          },
+          {
+            "amount": 0,
+            "from": 13,
+            "kind": "gate_open",
+            "to": -1,
+            "unit": 3
+          },
+          {
+            "amount": 0,
+            "from": 11,
+            "kind": "gate_defer",
+            "to": -1,
+            "unit": 5
+          }
+        ]
+      },
+      "first_direct_diverge": {
+        "direct_move": true,
+        "dynamic_actor": 1,
+        "dynamic_moves": [
+          {
+            "amount": 0,
+            "from": 16,
+            "kind": "move",
+            "to": 21,
+            "unit": 1
+          }
+        ],
+        "dynamic_tick": 28,
+        "index": 23,
+        "stock_actor": 1,
+        "stock_moves": [],
+        "stock_tick": 28
+      },
+      "gate_counts": {
+        "cancel": 1,
+        "close": 1,
+        "occupied_defer": 1,
+        "occupied_holds": 19,
+        "open": 1,
+        "select": 2,
+        "sole_defer": 1,
+        "sole_holds": 33
+      },
+      "actual_events_sha": "88a851aa1e10920c3c87f956cb2f3a86be3655bf4fb9b2f32d75089b86732337"
+    }
+  ]
+}
