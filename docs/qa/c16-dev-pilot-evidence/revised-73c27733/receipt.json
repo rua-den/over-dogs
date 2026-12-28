@@ -1,0 +1,59 @@
+{
+  "held_prerevision_sha": "82dbd3666ab7a8bae7fe93aec284ea4dcb1dc6e0a148725add03c59386d85525",
+  "held_to_revised_stable_changed": [
+    "ui/board.gdc"
+  ],
+  "status": "PASS_REVISED_NATIVE_DRY_NOT_RELEASE",
+  "candidate_commit": "73c2773339643356000dc7d085c8eb29ee0c0b6a",
+  "candidate_root": "289e2a990488ba4f7b11e73ebb09ac29e0796c83",
+  "candidate_game": "fce49a7cec1296ae3e163d9ce851e5ecec717504",
+  "baseline_live_pck_sha": "4f7fd56cd6fd1b3f5c45e90fd70fc2851e3c254373002ea0fab4a63349f3c595",
+  "baseline_bytes": 23201560,
+  "dry_pck_sha": "57da835107b85a073490962a59a2cecfac239ac1e20c0731c697dcebc3819c84",
+  "dry_bytes": 23224164,
+  "delta": 22604,
+  "headroom": 775836,
+  "usable_above_reserve": 525836,
+  "all_md5": 795,
+  "old_uid_pairs_exact": 379,
+  "new_uid": {
+    "res://ui/gate_display.gd": 7427409913079994154
+  },
+  "old_ctex_encoded_exact": 298,
+  "all_19_lossy_exact": true,
+  "native_mip_exact": 298,
+  "same_300_cache_after_export": true,
+  "all_old_campaign_rows_chapters_exact": true,
+  "only_project_version_changed": true,
+  "changed_payloads": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/uid_cache.bin",
+    "battle/dog_battle.gdc",
+    "battle/late_terrain.gdc",
+    "data/campaign.json",
+    "meta/game_data.gdc",
+    "meta/player.gdc",
+    "meta/progression.gdc",
+    "project.binary",
+    "ui/battle_fx/director.gdc",
+    "ui/battle_screen.gdc",
+    "ui/board.gdc",
+    "ui/i18n/catalog.gdc",
+    "ui/main.gdc",
+    "ui/screens/home.gdc",
+    "ui/screens/map.gdc",
+    "ui/screens/reward.gdc"
+  ],
+  "added_payloads": [
+    "ui/gate_display.gd.remap",
+    "ui/gate_display.gdc"
+  ],
+  "added_sha": {
+    "ui/gate_display.gd.remap": "5b9744f6c63ef3422a8cf31aa3ab944a5338fb5623bb471f4ab9e4417806ca02",
+    "ui/gate_display.gdc": "cc2c42963a084d9cd71890cdf84c1c2411ed6f70ae4b12ae51f39df59a611230"
+  },
+  "old90_paired_trace_sha": "4e7f09fcfff4fbe806e868fa14accdcedcca901b8bcf2678c8b5cd79b4961b46",
+  "old90_battles": 180,
+  "runtime_web": "NOT_RUN_DRY",
+  "not_deployed": true
+}
