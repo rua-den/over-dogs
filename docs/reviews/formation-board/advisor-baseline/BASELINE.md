@@ -1,0 +1,8 @@
+# Team formation, independent baseline (not release sign-off)
+
+Source e0672f51cce7d427f9084bdf901622d3bdf21eac, exact original 28.12.2026-patch026 official Godot PCK 23,224,164 bytes, SHA256 f86b430230160ea6c91224cd6af19f00293220384e56caf387548dd1eeedeee3, engine 4.8.stable.official.6b1d9928d. Played native MainScene with an isolated copy of a campaign-earned M90 fixture, frozen game date 2026-12-27. This is automated synthetic layout coverage, not human or physical Android evidence. No personal save or screenshot is archived here.
+
+* Baseline Team screen lists owned dogs, contains no placement editor. Actual Battle Setup accepts positions.
+* 4 legal five-slot synthetic global presets across actual M1–M91: 364 real Team/back transitions, 4,371 assertions pass; 360/364 open unchanged, previews/back do not save. M87–90 share the three blocked crate cells; [20,24,27,16,29] resolves to [22,16,18,25,29]. Nonblocked positions can shift as well, so never describe initial saved formation as exact when using this fallback. Array SHA256 4943e55505ea603f7537f9058cdf097897c4cb036d3f2e5f22e32a0fb327cfb2. Row columns: stage, saved cells, actual cells, dog IDs, start disabled, overlap count, objective, sim tick.
+* Sentinel failure verified separately: native owned swap Vàng→Xoáy via two real controls; force existing SaveStore's MAIN read-block simulation immediately before Save. Old app leaves Team for Home, changes live team while disk hash/revision remain unchanged. This is a live baseline bug, not a proposed new behavior. New path must preserve both original committed fields, cancel/error handling and current draft with no false success.
+* Awaiting exact candidate, independent pack check, native/Web flow/visual checks and release decision.
