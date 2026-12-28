@@ -1,0 +1,13 @@
+# Cua đồng patch025 baseline: genuine natural battle action
+- Product unchanged: exact live024 b258a8f81d3770708f68886f1ac13fe21fc022bb, GAME e0137507bb10c16d3ee42c8172628529a6771446. 
+- Authentic Godot4.8 official X11 compositor [run 52238152204](https://github.com/rua-den/over-dogs/actions/runs/52238152204), Artifact 18027590362, ZIP SHA256 b1f1e06f92af79a4e0feccf2eba54ef03625816797de4495eb013f49c7f78e61.
+- 2192/2192 checks, 20 actual MainScene routes, all72 raw framebuffer PNGs verified; no synthetic mockups. Covers M51–55/M57–60 (19 placements), M30 control Cua Gốm unchanged, both VI320×568/EN412×915, actual Map/setup/fight and four directed production components at true physical34/48 pixels on corn/slate. 
+- Supplemental 8 actual natural action frames M53/55/58/59 both sizes: actual `slam` active, tick11, crab cell10 faces right and cell14 left. This is existing attack presentation using old idle art, not a new attack asset or claim. In M55/M58 old field crab aliases the boss Cua Đá Cổ; M59 tall pot overlaps hold marker shoulder. Future flatter ordinary body should improve both.
+- Actual selected native screenshots (unmodified):
+  - [M55 map VI](native/vi-320x568-m55-map.png)
+  - [M55 setup VI](native/vi-320x568-m55-setup.png)
+  - [M55 actual natural action VI](native/vi-320x568-m55-action.png)
+  - [M58 actual natural action EN](native/en-412x915-m58-action.png)
+  - [M59 actual natural action EN](native/en-412x915-m59-action.png)
+  - [Native corn 48px](native/component-corn-48.png) and [slate34px](native/component-slate-34.png), rows top regular, middle boss, bottom Cua Gốm.
+- Current verdict **baseline proof GO / candidate HOLD**. Genuine ImageGen returned 429, no alternate synthetic art. When source is available, use exact same scene harness to compare actual stage/HP/cell/time/clock/action/crop and independent visual identity. No release claim, Android physical NOT_RUN.
