@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FAIL exact old real non-gate prefix left_ally
+FAIL exact old real non-gate prefix left_foe
+FAIL exact old real non-gate prefix right_ally
+FAIL exact old real non-gate prefix right_foe
+FAIL C16_WITNESS_INDEPENDENT checks=26005 failed=4 pairs=6 prefixes=4 actor_events=592
