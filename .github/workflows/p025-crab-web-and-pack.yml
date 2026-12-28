@@ -58,7 +58,7 @@ jobs:
               return d
           a,b=manifest('source-prior.txt'),manifest('source-candidate.txt')
           assert set(a)<=set(b) and set(b)-set(a)=={new,new+'.import'}
-          assert {k for k in a if a[k]!=b[k]}=={'project.godot','data/foes.json','ui/sprite_db.gd','ui/screens/foe_preview.gd'}
+          assert {k for k in a if a[k]!=b[k]}=={'project.godot','data/foes.json','assets/sprites/idle-catalog.json','ui/screens/foe_preview.gd'}
           ap=pathlib.Path('prior/game/project.godot').read_bytes();bp=pathlib.Path('candidate/game/project.godot').read_bytes()
           assert ap.count(b'28.12.2026-patch024')==1 and bp==ap.replace(b'28.12.2026-patch024',b'28.12.2026-patch025')
           assert hashlib.sha256((pathlib.Path('candidate/game')/new).read_bytes()).hexdigest()==t['new_source_sha']
