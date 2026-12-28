@@ -348,7 +348,12 @@ func _show_rewards() -> void:
 		forward.tooltip_text = forward.text + " · " + OdLocale.text(GameData.stage(next).name)
 		forward.accessibility_name = forward.tooltip_text
 	else:
-		primary(OdLocale.text("Đi tiếp"), _continue_from_reward.bind("map", {"stage": mini(next, GameData.stage_count())}))
+		var complete := next > GameData.stage_count()
+		var label := OdLocale.text("Về bản đồ" if complete else "Đi tiếp")
+		var forward := primary(label, _continue_from_reward.bind("map", {"stage": mini(next, GameData.stage_count())}))
+		if complete:
+			forward.accessibility_name = label
+			forward.tooltip_text = label
 	_animate(dancers)
 
 
