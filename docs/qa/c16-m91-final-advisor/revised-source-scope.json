@@ -1,0 +1,14 @@
+{
+  "prior": "3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
+  "candidate": "73c2773339643356000dc7d085c8eb29ee0c0b6a",
+  "root": "289e2a990488ba4f7b11e73ebb09ac29e0796c83",
+  "game": "fce49a7cec1296ae3e163d9ce851e5ecec717504",
+  "all_game_paths": 1109,
+  "all_unchanged_except_board": 1108,
+  "changed": [
+    "ui/board.gd"
+  ],
+  "board_old": "160031b96a080a1294b416f2f703204ef9b6c5253e64f712492f8e93fd1257b9",
+  "board_new": "f9d3016a096fafc3639acaf5a90de8dd80acc8d4c3b16c504171e576df09d93d",
+  "board_remote_git_blob": "1042acfd2846364719cbfab9d85e1dd8fc6b8c2b"
+}

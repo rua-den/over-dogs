@@ -1,0 +1,19 @@
+{
+  "original_hold_sha": "82dbd3666ab7a8bae7fe93aec284ea4dcb1dc6e0a148725add03c59386d85525",
+  "replacement_sha": "57da835107b85a073490962a59a2cecfac239ac1e20c0731c697dcebc3819c84",
+  "original_size": 23224068,
+  "replacement_size": 23224164,
+  "delta": 96,
+  "stable_nonboard_old_payloads": 793,
+  "same_UID_mappings": 380,
+  "changed": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    "ui/board.gdc"
+  ],
+  "generated_scene_offsets": [
+    685,
+    686,
+    687,
+    688
+  ]
+}
