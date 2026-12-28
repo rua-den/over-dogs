@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+C13 real M79 pm=5601 elimination @49 roster=["milo", "vang", "bap", "muc", "lap"]
+C13 real M80 pm=5246 relay_delivered @35 roster=["milo", "vang", "bap", "muc", "lap"]
+C13 real M81 pm=5597 relay_delivered @103 roster=["milo", "vang", "bap", "muc", "lap"]
+C13 real M82 pm=5899 relay_delivered @52 roster=["milo", "vang", "bap", "muc", "lap"]
+PASS test_c13_restoration_progress: 129

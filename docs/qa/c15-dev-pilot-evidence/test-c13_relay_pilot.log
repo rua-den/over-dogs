@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+M81 yield pilot L45 cells=[22, 21, 23, 15, 26] { "bap": true } cleared=true ticks=102
+M81 yield pilot L60 cells=[22, 16, 18, 25, 29] { "bap": true, "milo": true } cleared=true ticks=142
+M80 pilot L50 star2 bare pm5250 ["milo", "vang", "bap", "muc", "lap"]@[22, 15, 19, 20, 24] relay_delivered ticks=35 steps=2
+M80 pilot L50 star2 bare pm5250 ["muc", "tuyet", "vang", "bap", "lap"]@[22, 15, 19, 20, 24] relay_delivered ticks=43 steps=2
+PASS test_c13_relay_pilot: 142

@@ -1,0 +1,30 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SWEEP 0 400 wins 100/100 {"supplies_secured":100} stolen {"[20]":1,"[24]":1,"[]":98}
+SWEEP 0 500 wins 100/100 {"supplies_secured":100} stolen {"[24]":1,"[]":99}
+SWEEP 0 600 wins 97/100 {"allies_ko":3,"supplies_secured":97} stolen {"[24]":1,"[]":99}
+SWEEP 0 700 wins 74/100 {"allies_ko":25,"supplies_lost":1,"supplies_secured":74} stolen {"[20]":4,"[24, 27]":1,"[27]":1,"[]":94}
+SWEEP 0 800 wins 12/100 {"allies_ko":85,"supplies_lost":3,"supplies_secured":12} stolen {"[20, 27]":3,"[20]":3,"[24]":3,"[27]":2,"[]":89}
+SWEEP 0 900 wins 0/100 {"allies_ko":97,"supplies_lost":3} stolen {"[20, 27]":2,"[20]":1,"[24, 27]":1,"[24]":3,"[27]":9,"[]":84}
+SWEEP 0 1000 wins 0/100 {"allies_ko":95,"supplies_lost":5} stolen {"[20, 27]":5,"[20]":2,"[24]":4,"[27]":15,"[]":74}
+SWEEP 0 1100 wins 0/100 {"allies_ko":96,"supplies_lost":4} stolen {"[20, 27]":4,"[20]":1,"[24]":3,"[27]":25,"[]":67}
+SWEEP 0 1200 wins 0/100 {"allies_ko":98,"supplies_lost":2} stolen {"[20, 27]":2,"[20]":3,"[24]":3,"[27]":26,"[]":66}
+SWEEP 1 400 wins 100/100 {"supplies_secured":100} stolen {"[]":100}
+SWEEP 1 500 wins 100/100 {"supplies_secured":100} stolen {"[]":100}
+SWEEP 1 600 wins 98/100 {"allies_ko":2,"supplies_secured":98} stolen {"[]":100}
+SWEEP 1 700 wins 84/100 {"allies_ko":15,"supplies_lost":1,"supplies_secured":84} stolen {"[24, 27]":1,"[]":99}
+SWEEP 1 800 wins 43/100 {"allies_ko":57,"supplies_secured":43} stolen {"[20]":2,"[24]":1,"[27]":1,"[]":96}
+SWEEP 1 900 wins 4/100 {"allies_ko":96,"supplies_secured":4} stolen {"[20]":3,"[24]":2,"[27]":3,"[]":92}
+SWEEP 1 1000 wins 0/100 {"allies_ko":99,"supplies_lost":1} stolen {"[20]":2,"[24, 27]":1,"[24]":2,"[27]":8,"[]":87}
+SWEEP 1 1100 wins 0/100 {"allies_ko":100} stolen {"[20]":2,"[24]":2,"[27]":11,"[]":85}
+SWEEP 1 1200 wins 0/100 {"allies_ko":99,"supplies_lost":1} stolen {"[20, 27]":1,"[20]":1,"[24]":2,"[27]":14,"[]":82}
+SWEEP 2 400 wins 100/100 {"supplies_secured":100} stolen {"[]":100}
+SWEEP 2 500 wins 100/100 {"supplies_secured":100} stolen {"[20]":1,"[]":99}
+SWEEP 2 600 wins 99/100 {"allies_ko":1,"supplies_secured":99} stolen {"[24]":2,"[]":98}
+SWEEP 2 700 wins 54/100 {"allies_ko":45,"supplies_lost":1,"supplies_secured":54} stolen {"[20]":1,"[24, 27]":1,"[24]":1,"[27]":1,"[]":96}
+SWEEP 2 800 wins 2/100 {"allies_ko":96,"supplies_lost":2,"supplies_secured":2} stolen {"[20, 27]":2,"[20]":1,"[24]":1,"[]":96}
+SWEEP 2 900 wins 0/100 {"allies_ko":95,"supplies_lost":5} stolen {"[20, 27]":3,"[20]":2,"[24, 27]":2,"[27]":5,"[]":88}
+SWEEP 2 1000 wins 0/100 {"allies_ko":94,"supplies_lost":6} stolen {"[20, 27]":3,"[20]":2,"[24, 27]":3,"[27]":10,"[]":82}
+SWEEP 2 1100 wins 0/100 {"allies_ko":95,"supplies_lost":5} stolen {"[20, 27]":1,"[20]":3,"[24, 27]":4,"[27]":14,"[]":78}
+SWEEP 2 1200 wins 0/100 {"allies_ko":98,"supplies_lost":2} stolen {"[20]":2,"[24, 27]":2,"[27]":23,"[]":73}
+DEV_SWEEP 2700 comparison fixtures; no changes to authored stage
