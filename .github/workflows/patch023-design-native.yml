@@ -1,0 +1,92 @@
+name: Patch023 independent actual native visual before / after
+on:
+  push:
+    branches: ['qa/patch023-design-native']
+    paths: ['docs/qa/patch023-design/CANDIDATE.txt','.github/workflows/patch023-design-native.yml','docs/qa/patch023-design/harness/**']
+permissions:
+  contents: read
+jobs:
+  actual:
+    name: Actual native ${{ matrix.setting }} • ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [before,after]
+        setting: [vi-320,en-412]
+    env:
+      BASE: e88601fee7280733c788f0d44a5273981f47643e
+      ENGINE: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/patch023-design
+      - id: pin
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test "${{ matrix.mode }}" = before; then ref="$BASE"; else ref="$(cat docs/qa/patch023-design/CANDIDATE.txt)"; fi
+          [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: game
+          path: target
+          ref: ${{ steps.pin.outputs.ref }}
+      - name: Pin exact source and genuine Godot import
+        shell: bash
+        env:
+          REF: ${{ steps.pin.outputs.ref }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/review"; mkdir -p "$out"
+          test "$(git -C target rev-parse HEAD)" = "$REF"
+          if test "$REF" = "$BASE"; then
+            test "$(git -C target rev-parse HEAD:game)" = 111d6aa2f738f3935736fa77731d22ddf19bed56
+          else
+            test "$REF" = 30a30de2c8f70fbfff625cba78fbdf1077578a21
+            test "$(git -C target rev-parse HEAD:game)" = 6be25c1b1ed2cda2a1bad298826a57840d6baede
+            test "$(git -C target rev-parse 'HEAD^{tree}')" = f764dd3d472c696e9527875cafb33c866fda5f10
+          fi
+          git -C target rev-parse HEAD 'HEAD^{tree}' HEAD:game > "$out/pins"
+          sha256sum docs/qa/patch023-design/harness/* > "$out/fixture-sha256.txt"
+          curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          echo "$ENGINE  $RUNNER_TEMP/godot" | sha256sum -c -
+          chmod 700 "$RUNNER_TEMP/godot"; "$RUNNER_TEMP/godot" --version | tee "$out/engine"
+          grep -F '4.8.stable.official.6b1d9928d' "$out/engine"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/p023-import-XXXX")"
+          "$RUNNER_TEMP/godot" --headless --path target/game --editor --import > "$out/import.log" 2>&1
+          ! grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' "$out/import.log"
+      - name: Real classic hold state mapping and geometry
+        if: matrix.mode == 'after'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/p023-quick-XXXX")"
+          d="$GITHUB_WORKSPACE/docs/qa/patch023-design/harness"
+          "$RUNNER_TEMP/godot" --headless --path target/game --script "$d/quick.gd" -- "$d/fixture.json" 2>&1 | tee "$RUNNER_TEMP/review/quick.log"
+          grep -E 'P023_UI_QUICK checks=[1-9][0-9]* failed=0' "$RUNNER_TEMP/review/quick.log"
+          ! grep -E 'SCRIPT ERROR|^FAIL ' "$RUNNER_TEMP/review/quick.log"
+      - name: Actual MainScene + real hold battles + unchanged paired repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/review"; d="$GITHUB_WORKSPACE/docs/qa/patch023-design/harness"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/p023-native-XXXX")"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --verbose --fixed-fps 60 --path target/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$d/capture.gd" -- "$out" "$d/m86-old-witness-save.json" "${{ matrix.mode }}" "${{ matrix.setting }}" 2>&1 | tee "$out/capture.log"
+          ! grep -E 'FAIL CAPTURE:|SCRIPT ERROR' "$out/capture.log"
+          grep -E 'P023_VISUAL ACTUAL_NATIVE checks=[1-9][0-9]* failed=0 routes=6 frames=[1-9][0-9]*' "$out/capture.log"
+          (cd "$out"; sha256sum *.png report.json > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: patch023-native-${{ matrix.mode }}-${{ matrix.setting }}
+          path: ${{ runner.temp }}/review
+          retention-days: 14
+          if-no-files-found: error
