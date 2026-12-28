@@ -1,0 +1,215 @@
+{
+  "exact_final": "73c2773339643356000dc7d085c8eb29ee0c0b6a",
+  "checks": 16924,
+  "screens_each_side": 120,
+  "native": {
+    "c16-design-native-vi-412": {
+      "identical_metadata_frames": 30,
+      "unchanged_pixel_frames": 15,
+      "checks": 4231,
+      "routes": [
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 1,
+          "tick": 79
+        },
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 2,
+          "tick": 79
+        },
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 4,
+          "tick": 79
+        }
+      ]
+    },
+    "c16-design-native-en-320": {
+      "identical_metadata_frames": 30,
+      "unchanged_pixel_frames": 15,
+      "checks": 4231,
+      "routes": [
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 1,
+          "tick": 79
+        },
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 2,
+          "tick": 79
+        },
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 4,
+          "tick": 79
+        }
+      ]
+    },
+    "c16-design-native-en-412": {
+      "identical_metadata_frames": 30,
+      "unchanged_pixel_frames": 15,
+      "checks": 4231,
+      "routes": [
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 1,
+          "tick": 79
+        },
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 2,
+          "tick": 79
+        },
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 4,
+          "tick": 79
+        }
+      ]
+    },
+    "c16-design-native-vi-320": {
+      "identical_metadata_frames": 30,
+      "unchanged_pixel_frames": 15,
+      "checks": 4231,
+      "routes": [
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 1,
+          "tick": 79
+        },
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 2,
+          "tick": 79
+        },
+        {
+          "events": 65,
+          "gate_effects": 7,
+          "outcome": "won",
+          "seen": {
+            "gate_cancel_defer": true,
+            "gate_close": true,
+            "gate_defer-0": true,
+            "gate_defer-1": true,
+            "gate_open": true,
+            "gate_select": true
+          },
+          "speed": 4,
+          "tick": 79
+        }
+      ]
+    }
+  }
+}

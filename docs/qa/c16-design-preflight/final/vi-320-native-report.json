@@ -1,0 +1,3741 @@
+{
+	"checks": 4231,
+	"coverage": {
+		"gate_cancel_defer": 3,
+		"gate_close": 3,
+		"gate_defer-0": 3,
+		"gate_defer-1": 3,
+		"gate_open": 3,
+		"gate_select": 6
+	},
+	"failed": 0,
+	"frames": [
+		{
+			"driver": "X11",
+			"file": "vi-320-M90-unread-story.png",
+			"phase": "actual read story before opt-in",
+			"sha256": "280ae29f6fcf666aaf3cd7cc70cb591a14742c5dac9e28bad04bdd226944c121",
+			"size": [
+				320,
+				568
+			]
+		},
+		{
+			"accessible": "Lối xóm mở lại · tùy chọn",
+			"driver": "X11",
+			"file": "vi-320-x1-map90.png",
+			"phase": "after saved closure, stage90 selected",
+			"scroll": [
+				8.0,
+				50.0,
+				344.0,
+				60.0
+			],
+			"selected": 90,
+			"sha256": "0ccb491714e405ec2939653fcc9d97b80839851dd7ba63efc220e6c2285c2381",
+			"size": [
+				320,
+				568
+			],
+			"tab": [
+				202.0,
+				50.0,
+				150.0,
+				52.0
+			]
+		},
+		{
+			"driver": "X11",
+			"file": "vi-320-x1-map91.png",
+			"phase": "explicit optional map selection, no fight",
+			"selected": 91,
+			"sha256": "94c6ab8c4f85876bbfb7866d9d93873720501bcb07462107c8f1d1dfcc3c8bae",
+			"size": [
+				320,
+				568
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 68.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "vi-320-x1-none.png",
+			"footer": "Đặt cún lên dấu để mở lối đó. Cả hai/không: mặc định trái.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "Mặc định trái",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Đóng.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [],
+					"rect": [
+						78.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Đóng",
+					"actors": [],
+					"rect": [
+						214.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Lối phải · Đóng · Chặn bước/đáp, không chặn đòn xa."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						10.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						282.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "no plate; authored default left",
+			"serial": 0,
+			"sha256": "d2790541e4928275a962cb65146ae165a1218152e2e9524b854d31423c0c9d3e",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 22,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 68.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "vi-320-x1-right.png",
+			"footer": "Đặt cún lên dấu để mở lối đó. Cả hai/không: mặc định trái.",
+			"gate": {
+				"desired": 1,
+				"initial": 1,
+				"open": [
+					false,
+					true
+				],
+				"pending": -1
+			},
+			"header": "Lối phải mở",
+			"header_name": "Chọn lối phải. Trái: Đóng. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Đóng",
+					"actors": [],
+					"rect": [
+						78.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Lối trái · Đóng · Chặn bước/đáp, không chặn đòn xa."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						214.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						10.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						0
+					],
+					"rect": [
+						282.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "only right plate",
+			"serial": 0,
+			"sha256": "4c87703afd23edd72e846b0925e4f54d26b7e3fd5f06771e1b3dfbbaabc91c59",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 19,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 68.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "vi-320-x1-both.png",
+			"footer": "Đặt cún lên dấu để mở lối đó. Cả hai/không: mặc định trái.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "Mặc định trái",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Đóng.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [],
+					"rect": [
+						78.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Đóng",
+					"actors": [],
+					"rect": [
+						214.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Lối phải · Đóng · Chặn bước/đáp, không chặn đòn xa."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						1
+					],
+					"rect": [
+						10.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						0
+					],
+					"rect": [
+						282.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "both plates; authored default left",
+			"serial": 0,
+			"sha256": "fe7b3760fadf566b2274e40e51ac3feba3ac65a4335de988865d17f3939d7c24",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 19,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 15,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 68.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "vi-320-x1-left.png",
+			"footer": "Đặt cún lên dấu để mở lối đó. Cả hai/không: mặc định trái.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "Lối trái mở",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Đóng.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [],
+					"rect": [
+						78.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Đóng",
+					"actors": [],
+					"rect": [
+						214.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Lối phải · Đóng · Chặn bước/đáp, không chặn đòn xa."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						1
+					],
+					"rect": [
+						10.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						282.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "only left plate",
+			"serial": 0,
+			"sha256": "9116a90414fba8e76702691cb0cc21447fe392ea536b2db5b7fb02f7c491510b",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 22,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 15,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 64.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "vi-320-x1-inspect-closed.png",
+			"footer": "Đặt cún lên dấu để chọn lối.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "Lối trái mở",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Đóng.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [],
+					"rect": [
+						84.0,
+						220.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Đóng",
+					"actors": [],
+					"rect": [
+						212.0,
+						220.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "Lối phải · Đóng · Chặn bước/đáp, không chặn đòn xa."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						1
+					],
+					"rect": [
+						20.0,
+						284.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						276.0,
+						284.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "inspect real closed gate",
+			"serial": 0,
+			"sha256": "00d440cf7b56c292d2e4115f2d14e61721dcb0a72978ee3c2c719fc4eba5e261",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 22,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 15,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 61.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "vi-320-x1-inspect-plate.png",
+			"footer": "Đặt cún lên dấu để chọn lối.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "Lối trái mở",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Đóng.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [],
+					"rect": [
+						88.0,
+						212.0,
+						61.0,
+						61.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Đóng",
+					"actors": [],
+					"rect": [
+						210.0,
+						212.0,
+						61.0,
+						61.0
+					],
+					"tooltip": "Lối phải · Đóng · Chặn bước/đáp, không chặn đòn xa."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						1
+					],
+					"rect": [
+						27.0,
+						273.0,
+						61.0,
+						61.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						271.0,
+						273.0,
+						61.0,
+						61.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "inspect empty plate",
+			"serial": 0,
+			"sha256": "1b7288ade669a92bfafda5d6eddde0560df1d1b60c000d38d85f62bf13d3938a",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 22,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 15,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x1-gate_select.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_select",
+			"serial": 3,
+			"sha256": "28546f9cf86c6a607b1306fb1c7993cfc077513ab76df01f38e86bf154378a08",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x1-gate_open.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_open",
+			"serial": 3,
+			"sha256": "28546f9cf86c6a607b1306fb1c7993cfc077513ab76df01f38e86bf154378a08",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x1-gate_defer-0.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-0",
+			"serial": 3,
+			"sha256": "28546f9cf86c6a607b1306fb1c7993cfc077513ab76df01f38e86bf154378a08",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x1-paused-pending.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": true,
+			"phase": "actual pause pending, still both open",
+			"serial": 3,
+			"sha256": "8dd5ed37567c532f55771968909b6835884f490c1c86b6b968f42691c4f950ed",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "vi-320-x1-gate_cancel_defer.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Chờ đóng · vẫn mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Chờ đóng · vẫn mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_cancel_defer",
+			"serial": 6,
+			"sha256": "048bff709760898c6a55d288abb5eabd1f36f07b0f211cb217c89c1ef59f6757",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "vi-320-x1-gate_defer-1.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Chờ đóng · vẫn mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Chờ đóng · vẫn mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-1",
+			"serial": 6,
+			"sha256": "048bff709760898c6a55d288abb5eabd1f36f07b0f211cb217c89c1ef59f6757",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 63,
+			"driver": "X11",
+			"file": "vi-320-x1-gate_close.png",
+			"footer": "Đã đóng lối phải.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "Lối trái mở",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Đóng.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Đóng",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Đóng · Chặn bước/đáp, không chặn đòn xa."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_close",
+			"serial": 7,
+			"sha256": "4a59bb9d61555bb4f57afb542f00eb5787a163255ff018ec4d1998d5d37f52bd",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 73,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 8,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 7,
+					"facing": "up",
+					"hp": 293,
+					"id": 2
+				},
+				{
+					"cell": 17,
+					"facing": "down",
+					"hp": 561,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "up",
+					"hp": 144,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 104,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "left",
+					"hp": 0,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "left",
+					"hp": 0,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x2-gate_select.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_select",
+			"serial": 3,
+			"sha256": "7e3bf131669e40f44c86140b7c5ad262425f44603cff63109a84f441ef48e2a1",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x2-gate_open.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_open",
+			"serial": 3,
+			"sha256": "7e3bf131669e40f44c86140b7c5ad262425f44603cff63109a84f441ef48e2a1",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x2-gate_defer-0.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-0",
+			"serial": 3,
+			"sha256": "7e3bf131669e40f44c86140b7c5ad262425f44603cff63109a84f441ef48e2a1",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x2-paused-pending.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": true,
+			"phase": "actual pause pending, still both open",
+			"serial": 3,
+			"sha256": "4ed6060617919f5522d2bfaaa92a4f84ffba7b2edfd33ce17a6ccd0f887e41a1",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "vi-320-x2-gate_cancel_defer.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Chờ đóng · vẫn mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Chờ đóng · vẫn mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_cancel_defer",
+			"serial": 6,
+			"sha256": "dcb0a61b60dc0bc3c9282813b19ae60428f6e95c39528106abb4db24e11b286a",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "vi-320-x2-gate_defer-1.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Chờ đóng · vẫn mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Chờ đóng · vẫn mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-1",
+			"serial": 6,
+			"sha256": "dcb0a61b60dc0bc3c9282813b19ae60428f6e95c39528106abb4db24e11b286a",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 63,
+			"driver": "X11",
+			"file": "vi-320-x2-gate_close.png",
+			"footer": "Đã đóng lối phải.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "Lối trái mở",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Đóng.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Đóng",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Đóng · Chặn bước/đáp, không chặn đòn xa."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_close",
+			"serial": 7,
+			"sha256": "d6ed120621be21f22f8556775366dd4d40f9ec61070c7c9f0cc7e9429b495ba3",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 73,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 8,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 7,
+					"facing": "up",
+					"hp": 293,
+					"id": 2
+				},
+				{
+					"cell": 17,
+					"facing": "down",
+					"hp": 561,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "up",
+					"hp": 144,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 104,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "left",
+					"hp": 0,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "left",
+					"hp": 0,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x4-gate_select.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_select",
+			"serial": 3,
+			"sha256": "2f07a7cb663395f12bf089223a1c5de13e6b430d92334d48497c05038e239c5c",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x4-gate_open.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_open",
+			"serial": 3,
+			"sha256": "2f07a7cb663395f12bf089223a1c5de13e6b430d92334d48497c05038e239c5c",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x4-gate_defer-0.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-0",
+			"serial": 3,
+			"sha256": "2f07a7cb663395f12bf089223a1c5de13e6b430d92334d48497c05038e239c5c",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "vi-320-x4-paused-pending.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối phải. Trái: Chờ đóng · vẫn mở. Phải: Mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Chờ đóng · vẫn mở",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"13": {
+					"accessible": "Lối phải · Mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Mở · Lối này đi qua được."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": true,
+			"phase": "actual pause pending, still both open",
+			"serial": 3,
+			"sha256": "3f00c924a614f09bd7f9618d4659e6083fbd4c00cc647bf448a074f7e76be984",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "vi-320-x4-gate_cancel_defer.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Chờ đóng · vẫn mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Chờ đóng · vẫn mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_cancel_defer",
+			"serial": 6,
+			"sha256": "a28033eb775a5a9b8fff6642d21c687200d3452370b703342e8aed7e84e7b822",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "vi-320-x4-gate_defer-1.png",
+			"footer": "Lối cũ vẫn mở, chờ đóng.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Hai lối mở · chờ đóng",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Chờ đóng · vẫn mở.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Chờ đóng · vẫn mở",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Chờ đóng · vẫn mở · Lối vẫn mở; cửa chỉ đóng khi an toàn."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-1",
+			"serial": 6,
+			"sha256": "a28033eb775a5a9b8fff6642d21c687200d3452370b703342e8aed7e84e7b822",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 63,
+			"driver": "X11",
+			"file": "vi-320-x4-gate_close.png",
+			"footer": "Đã đóng lối phải.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "Lối trái mở",
+			"header_name": "Chọn lối trái. Trái: Mở. Phải: Đóng.",
+			"markers": {
+				"11": {
+					"accessible": "Lối trái · Mở",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối trái · Mở · Lối này đi qua được."
+				},
+				"13": {
+					"accessible": "Lối phải · Đóng",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Lối phải · Đóng · Chặn bước/đáp, không chặn đòn xa."
+				},
+				"15": {
+					"accessible": "Dấu sàn trái",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn trái · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				},
+				"19": {
+					"accessible": "Dấu sàn phải",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "Dấu sàn phải · Cún tự đi tới dấu bên kia ở cuối lượt mới đổi lối. Đứng yên hay bị đẩy không tính."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_close",
+			"serial": 7,
+			"sha256": "903e25ced93c3bb316a76cc5a260b9ea1da3970dddc196c55067619b2bf29cfc",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 73,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 8,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 7,
+					"facing": "up",
+					"hp": 293,
+					"id": 2
+				},
+				{
+					"cell": 17,
+					"facing": "down",
+					"hp": 561,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "up",
+					"hp": 144,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 104,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "left",
+					"hp": 0,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "left",
+					"hp": 0,
+					"id": 8
+				}
+			]
+		}
+	],
+	"native": true,
+	"routes": [
+		{
+			"events": 65,
+			"gate_effects": 7,
+			"outcome": "won",
+			"seen": {
+				"gate_cancel_defer": true,
+				"gate_close": true,
+				"gate_defer-0": true,
+				"gate_defer-1": true,
+				"gate_open": true,
+				"gate_select": true
+			},
+			"speed": 1,
+			"tick": 79
+		},
+		{
+			"events": 65,
+			"gate_effects": 7,
+			"outcome": "won",
+			"seen": {
+				"gate_cancel_defer": true,
+				"gate_close": true,
+				"gate_defer-0": true,
+				"gate_defer-1": true,
+				"gate_open": true,
+				"gate_select": true
+			},
+			"speed": 2,
+			"tick": 79
+		},
+		{
+			"events": 65,
+			"gate_effects": 7,
+			"outcome": "won",
+			"seen": {
+				"gate_cancel_defer": true,
+				"gate_close": true,
+				"gate_defer-0": true,
+				"gate_defer-1": true,
+				"gate_open": true,
+				"gate_select": true
+			},
+			"speed": 4,
+			"tick": 79
+		}
+	],
+	"setting": "vi-320"
+}

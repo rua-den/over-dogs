@@ -1,0 +1,3741 @@
+{
+	"checks": 4231,
+	"coverage": {
+		"gate_cancel_defer": 3,
+		"gate_close": 3,
+		"gate_defer-0": 3,
+		"gate_defer-1": 3,
+		"gate_open": 3,
+		"gate_select": 6
+	},
+	"failed": 0,
+	"frames": [
+		{
+			"driver": "X11",
+			"file": "en-320-M90-unread-story.png",
+			"phase": "actual read story before opt-in",
+			"sha256": "b9c5a3fc17877b1af600a7f650ad3b616a25b0323ac2db10e42cb998051df7c4",
+			"size": [
+				320,
+				568
+			]
+		},
+		{
+			"accessible": "Neighborhood paths · optional",
+			"driver": "X11",
+			"file": "en-320-x1-map90.png",
+			"phase": "after saved closure, stage90 selected",
+			"scroll": [
+				8.0,
+				50.0,
+				344.0,
+				60.0
+			],
+			"selected": 90,
+			"sha256": "e4ffb4ccc62254057f73ed88e8798eed5bf986fc4f06f73e545856964b9f83eb",
+			"size": [
+				320,
+				568
+			],
+			"tab": [
+				228.0,
+				50.0,
+				124.0,
+				52.0
+			]
+		},
+		{
+			"driver": "X11",
+			"file": "en-320-x1-map91.png",
+			"phase": "explicit optional map selection, no fight",
+			"selected": 91,
+			"sha256": "f25a16811a551dc02453e4f3faa5171092780339fb9993a66bb27e45c9fe05a3",
+			"size": [
+				320,
+				568
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 68.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "en-320-x1-none.png",
+			"footer": "Place a pup on a plate to open its path. Both/none: default left.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "Default left",
+			"header_name": "Selected left. Left: Open. Right: Closed.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [],
+					"rect": [
+						78.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Closed",
+					"actors": [],
+					"rect": [
+						214.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "right gate · Closed · Blocks movement/landing, not ranged attacks."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						10.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						282.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "no plate; authored default left",
+			"serial": 0,
+			"sha256": "2b0c5150d0b0532a2711fa2aed4fa8a87aaa3dbbc759ebfdd135b01af71d0b99",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 22,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 68.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "en-320-x1-right.png",
+			"footer": "Place a pup on a plate to open its path. Both/none: default left.",
+			"gate": {
+				"desired": 1,
+				"initial": 1,
+				"open": [
+					false,
+					true
+				],
+				"pending": -1
+			},
+			"header": "right gate open",
+			"header_name": "Selected right. Left: Closed. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Closed",
+					"actors": [],
+					"rect": [
+						78.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "left gate · Closed · Blocks movement/landing, not ranged attacks."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						214.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						10.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						0
+					],
+					"rect": [
+						282.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "only right plate",
+			"serial": 0,
+			"sha256": "6881a728673848c4a76efa71e2967992c9134aceef9d0a759e2720e4d8c25434",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 19,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 68.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "en-320-x1-both.png",
+			"footer": "Place a pup on a plate to open its path. Both/none: default left.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "Default left",
+			"header_name": "Selected left. Left: Open. Right: Closed.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [],
+					"rect": [
+						78.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Closed",
+					"actors": [],
+					"rect": [
+						214.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "right gate · Closed · Blocks movement/landing, not ranged attacks."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						1
+					],
+					"rect": [
+						10.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						0
+					],
+					"rect": [
+						282.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "both plates; authored default left",
+			"serial": 0,
+			"sha256": "7cd2835b1953d9c0b50d48fd917a15315c6cf3934a2a3cac894486e97f9c5107",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 19,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 15,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 68.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "en-320-x1-left.png",
+			"footer": "Place a pup on a plate to open its path. Both/none: default left.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "left gate open",
+			"header_name": "Selected left. Left: Open. Right: Closed.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [],
+					"rect": [
+						78.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Closed",
+					"actors": [],
+					"rect": [
+						214.0,
+						240.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "right gate · Closed · Blocks movement/landing, not ranged attacks."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						1
+					],
+					"rect": [
+						10.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						282.0,
+						308.0,
+						68.0,
+						68.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "only left plate",
+			"serial": 0,
+			"sha256": "296984c401e4cf8e8524b6a8e3be32cb73e2b90f8cfc18fc70b0126fdd07afb4",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 22,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 15,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 64.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "en-320-x1-inspect-closed.png",
+			"footer": "Place a pup on a plate to choose a route.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "left gate open",
+			"header_name": "Selected left. Left: Open. Right: Closed.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [],
+					"rect": [
+						84.0,
+						220.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Closed",
+					"actors": [],
+					"rect": [
+						212.0,
+						220.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "right gate · Closed · Blocks movement/landing, not ranged attacks."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						1
+					],
+					"rect": [
+						20.0,
+						284.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						276.0,
+						284.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "inspect real closed gate",
+			"serial": 0,
+			"sha256": "8976275a2778e514447a75de4e61351cbafea6a89a3d77e754ce782dbde2a582",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 22,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 15,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 57.0,
+			"dispatched": 0,
+			"driver": "X11",
+			"file": "en-320-x1-inspect-plate.png",
+			"footer": "Place a pup on a plate to choose a route.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "left gate open",
+			"header_name": "Selected left. Left: Open. Right: Closed.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [],
+					"rect": [
+						94.0,
+						206.0,
+						57.0,
+						57.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Closed",
+					"actors": [],
+					"rect": [
+						208.0,
+						206.0,
+						57.0,
+						57.0
+					],
+					"tooltip": "right gate · Closed · Blocks movement/landing, not ranged attacks."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						1
+					],
+					"rect": [
+						37.0,
+						263.0,
+						57.0,
+						57.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						265.0,
+						263.0,
+						57.0,
+						57.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "inspect empty plate",
+			"serial": 0,
+			"sha256": "87bcadba992676ca578128ec4751305af5f8e7f2060c9131b849fb07c68103bd",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 0,
+			"tokens": [
+				{
+					"cell": 22,
+					"facing": "down",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 15,
+					"facing": "down",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 18,
+					"facing": "down",
+					"hp": 526,
+					"id": 2
+				},
+				{
+					"cell": 25,
+					"facing": "down",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 29,
+					"facing": "down",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 464,
+					"id": 5
+				},
+				{
+					"cell": 8,
+					"facing": "down",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 895,
+					"id": 7
+				},
+				{
+					"cell": 2,
+					"facing": "down",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 64.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x1-gate_select.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						84.0,
+						262.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						262.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						20.0,
+						326.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						276.0,
+						326.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_select",
+			"serial": 3,
+			"sha256": "f6dff31223e4e8c2816934c56d973f64813d86cdc6eedc78b8720a2ad61e0818",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x1-gate_open.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_open",
+			"serial": 3,
+			"sha256": "f6dff31223e4e8c2816934c56d973f64813d86cdc6eedc78b8720a2ad61e0818",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x1-gate_defer-0.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-0",
+			"serial": 3,
+			"sha256": "f6dff31223e4e8c2816934c56d973f64813d86cdc6eedc78b8720a2ad61e0818",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x1-paused-pending.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": true,
+			"phase": "actual pause pending, still both open",
+			"serial": 3,
+			"sha256": "c855781b7b68f712ffd31f7d10b0f881e923c7d671fce757457800780cf41b39",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "en-320-x1-gate_cancel_defer.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected left. Left: Open. Right: Pending · still open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Pending · still open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_cancel_defer",
+			"serial": 6,
+			"sha256": "ba6f65c7ee1052d4b0111ef63382684b61b99680fdfd471bb58beb3f12b6e48d",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "en-320-x1-gate_defer-1.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected left. Left: Open. Right: Pending · still open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Pending · still open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-1",
+			"serial": 6,
+			"sha256": "ba6f65c7ee1052d4b0111ef63382684b61b99680fdfd471bb58beb3f12b6e48d",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 63,
+			"driver": "X11",
+			"file": "en-320-x1-gate_close.png",
+			"footer": "right gate closed.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "left gate open",
+			"header_name": "Selected left. Left: Open. Right: Closed.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Closed",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Closed · Blocks movement/landing, not ranged attacks."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_close",
+			"serial": 7,
+			"sha256": "973eb579428836d09dfd87fe8d6304ea5689a436120e03d0dab59561479ff775",
+			"size": [
+				320,
+				568
+			],
+			"speed": 1,
+			"tick": 73,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 8,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 7,
+					"facing": "up",
+					"hp": 293,
+					"id": 2
+				},
+				{
+					"cell": 17,
+					"facing": "down",
+					"hp": 561,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "up",
+					"hp": 144,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 104,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "left",
+					"hp": 0,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "left",
+					"hp": 0,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 64.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x2-gate_select.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						84.0,
+						262.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						262.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						20.0,
+						326.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						276.0,
+						326.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_select",
+			"serial": 3,
+			"sha256": "a3968b4a901da11d566c7376854630bbbf2faa99e792c62ab636a3392a3225da",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x2-gate_open.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_open",
+			"serial": 3,
+			"sha256": "a3968b4a901da11d566c7376854630bbbf2faa99e792c62ab636a3392a3225da",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x2-gate_defer-0.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-0",
+			"serial": 3,
+			"sha256": "a3968b4a901da11d566c7376854630bbbf2faa99e792c62ab636a3392a3225da",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x2-paused-pending.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": true,
+			"phase": "actual pause pending, still both open",
+			"serial": 3,
+			"sha256": "ffe87314d22a82b244aae7975b62959291c76135e672fb90194a47ec441f85b3",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "en-320-x2-gate_cancel_defer.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected left. Left: Open. Right: Pending · still open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Pending · still open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_cancel_defer",
+			"serial": 6,
+			"sha256": "25812212212d7ab57b016c94c848f087a7000744287df4d74b2d7b03ab6ba8cc",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "en-320-x2-gate_defer-1.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected left. Left: Open. Right: Pending · still open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Pending · still open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-1",
+			"serial": 6,
+			"sha256": "25812212212d7ab57b016c94c848f087a7000744287df4d74b2d7b03ab6ba8cc",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 63,
+			"driver": "X11",
+			"file": "en-320-x2-gate_close.png",
+			"footer": "right gate closed.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "left gate open",
+			"header_name": "Selected left. Left: Open. Right: Closed.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Closed",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Closed · Blocks movement/landing, not ranged attacks."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_close",
+			"serial": 7,
+			"sha256": "faae84930fe36b9a7953623a84176d728453181fc6ff68a74e86418b3a1a8f95",
+			"size": [
+				320,
+				568
+			],
+			"speed": 2,
+			"tick": 73,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 8,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 7,
+					"facing": "up",
+					"hp": 293,
+					"id": 2
+				},
+				{
+					"cell": 17,
+					"facing": "down",
+					"hp": 561,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "up",
+					"hp": 144,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 104,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "left",
+					"hp": 0,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "left",
+					"hp": 0,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 64.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x4-gate_select.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						84.0,
+						262.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						262.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						20.0,
+						326.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						276.0,
+						326.0,
+						64.0,
+						64.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_select",
+			"serial": 3,
+			"sha256": "dd6d02fe4b852427740ca726d8e32ebd066cfab4047fa516d210c0ef67bec52c",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x4-gate_open.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_open",
+			"serial": 3,
+			"sha256": "dd6d02fe4b852427740ca726d8e32ebd066cfab4047fa516d210c0ef67bec52c",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x4-gate_defer-0.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-0",
+			"serial": 3,
+			"sha256": "dd6d02fe4b852427740ca726d8e32ebd066cfab4047fa516d210c0ef67bec52c",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 12,
+			"driver": "X11",
+			"file": "en-320-x4-paused-pending.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 1,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 11
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected right. Left: Pending · still open. Right: Open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Pending · still open",
+					"actors": [
+						5
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"13": {
+					"accessible": "right gate · Open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Open · This path is open."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [
+						3
+					],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": true,
+			"phase": "actual pause pending, still both open",
+			"serial": 3,
+			"sha256": "bf99db8e924760dba1098e08100101e30daaaf7b0f5a98be55e35b57151b4d20",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 16,
+			"tokens": [
+				{
+					"cell": 20,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 19,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 10,
+					"facing": "right",
+					"hp": 576,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "down",
+					"hp": 244,
+					"id": 5
+				},
+				{
+					"cell": 7,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 815,
+					"id": 7
+				},
+				{
+					"cell": 3,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "en-320-x4-gate_cancel_defer.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected left. Left: Open. Right: Pending · still open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Pending · still open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_cancel_defer",
+			"serial": 6,
+			"sha256": "2784a522a8c94b1bdc8f01d35f1f67bce51037165885d6980c4a862d88bc79f6",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 23,
+			"driver": "X11",
+			"file": "en-320-x4-gate_defer-1.png",
+			"footer": "Old path stays open, pending closure.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					true
+				],
+				"pending": 13
+			},
+			"header": "Both open · pending",
+			"header_name": "Selected left. Left: Open. Right: Pending · still open.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Pending · still open",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Pending · still open · Path stays open. Closes when safe."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_defer-1",
+			"serial": 6,
+			"sha256": "2784a522a8c94b1bdc8f01d35f1f67bce51037165885d6980c4a862d88bc79f6",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 27,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 16,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 17,
+					"facing": "up",
+					"hp": 388,
+					"id": 2
+				},
+				{
+					"cell": 14,
+					"facing": "up",
+					"hp": 842,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "right",
+					"hp": 496,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "left",
+					"hp": 729,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "down",
+					"hp": 735,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "right",
+					"hp": 504,
+					"id": 8
+				}
+			]
+		},
+		{
+			"background": "res://assets/bg/ground-vuon-den.webp",
+			"cell_px": 65.0,
+			"dispatched": 63,
+			"driver": "X11",
+			"file": "en-320-x4-gate_close.png",
+			"footer": "right gate closed.",
+			"gate": {
+				"desired": 0,
+				"initial": 0,
+				"open": [
+					true,
+					false
+				],
+				"pending": -1
+			},
+			"header": "left gate open",
+			"header_name": "Selected left. Left: Open. Right: Closed.",
+			"markers": {
+				"11": {
+					"accessible": "left gate · Open",
+					"actors": [
+						4
+					],
+					"rect": [
+						82.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left gate · Open · This path is open."
+				},
+				"13": {
+					"accessible": "right gate · Closed",
+					"actors": [],
+					"rect": [
+						212.0,
+						264.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right gate · Closed · Blocks movement/landing, not ranged attacks."
+				},
+				"15": {
+					"accessible": "left floor plate",
+					"actors": [
+						0
+					],
+					"rect": [
+						17.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "left floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				},
+				"19": {
+					"accessible": "right floor plate",
+					"actors": [],
+					"rect": [
+						277.0,
+						329.0,
+						65.0,
+						65.0
+					],
+					"tooltip": "right floor plate · Only a dog's own completed move onto the other plate switches routes. Standing or being pushed does not."
+				}
+			},
+			"paused": false,
+			"phase": "actual actor event gate_close",
+			"serial": 7,
+			"sha256": "9e9b1376e2e379282e7256039b2526d6d1be9c1a6675faecd4dfac54200f8e23",
+			"size": [
+				320,
+				568
+			],
+			"speed": 4,
+			"tick": 73,
+			"tokens": [
+				{
+					"cell": 15,
+					"facing": "up",
+					"hp": 512,
+					"id": 0
+				},
+				{
+					"cell": 8,
+					"facing": "up",
+					"hp": 690,
+					"id": 1
+				},
+				{
+					"cell": 7,
+					"facing": "up",
+					"hp": 293,
+					"id": 2
+				},
+				{
+					"cell": 17,
+					"facing": "down",
+					"hp": 561,
+					"id": 3
+				},
+				{
+					"cell": 11,
+					"facing": "up",
+					"hp": 144,
+					"id": 4
+				},
+				{
+					"cell": 11,
+					"facing": "left",
+					"hp": 0,
+					"id": 5
+				},
+				{
+					"cell": 6,
+					"facing": "down",
+					"hp": 104,
+					"id": 6
+				},
+				{
+					"cell": 12,
+					"facing": "left",
+					"hp": 0,
+					"id": 7
+				},
+				{
+					"cell": 8,
+					"facing": "left",
+					"hp": 0,
+					"id": 8
+				}
+			]
+		}
+	],
+	"native": true,
+	"routes": [
+		{
+			"events": 65,
+			"gate_effects": 7,
+			"outcome": "won",
+			"seen": {
+				"gate_cancel_defer": true,
+				"gate_close": true,
+				"gate_defer-0": true,
+				"gate_defer-1": true,
+				"gate_open": true,
+				"gate_select": true
+			},
+			"speed": 1,
+			"tick": 79
+		},
+		{
+			"events": 65,
+			"gate_effects": 7,
+			"outcome": "won",
+			"seen": {
+				"gate_cancel_defer": true,
+				"gate_close": true,
+				"gate_defer-0": true,
+				"gate_defer-1": true,
+				"gate_open": true,
+				"gate_select": true
+			},
+			"speed": 2,
+			"tick": 79
+		},
+		{
+			"events": 65,
+			"gate_effects": 7,
+			"outcome": "won",
+			"seen": {
+				"gate_cancel_defer": true,
+				"gate_close": true,
+				"gate_defer-0": true,
+				"gate_defer-1": true,
+				"gate_open": true,
+				"gate_select": true
+			},
+			"speed": 4,
+			"tick": 79
+		}
+	],
+	"setting": "en-320"
+}
