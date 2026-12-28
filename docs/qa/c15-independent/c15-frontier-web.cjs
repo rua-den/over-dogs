@@ -93,7 +93,9 @@ let browser;
   // Exact native framebuffer geometry, not estimated from hidden state. The input
   // path consists only of actual touchscreen taps. No fixture rewrite after boot.
   const g=layoutRows[routeIndex++];chk(g&&g.stage===n,'evidence-backed setup geometry');
-  const cur=g.initial.slice(),positions=new Map(g.centers.map(r=>[r[0],r.slice(1)]));
+  // Godot project canvas_items/expand logical 360×640, native geometry is CanvasItem global logical coordinates. The actual 320×568 framebuffer confirms scale (logical x44→~39, x316→~281).
+  const scale=Math.min(320/360,568/640);
+  const cur=g.initial.slice(),positions=new Map(g.centers.map(r=>[r[0],[Math.round(r[1]*scale),Math.round(r[2]*scale)]]));
   chk(cur.length===target.length&&cur.every(c=>positions.has(c)&&![20,24,27].includes(c)),'native old-save supply fallback legal');
   for(let i=0;i<target.length;i++){if(cur[i]===target[i])continue;const old=cur[i],other=cur.indexOf(target[i]);
    await tap(...positions.get(old));await tap(...positions.get(target[i]));cur[i]=target[i];if(other>=0)cur[other]=old;
