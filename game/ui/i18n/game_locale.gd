@@ -65,6 +65,8 @@ static func text(source: String, values: Variant = null) -> String:
 ## Presentation-only name; never alter the canonical stage dictionary or receipt identity.
 static func encounter_title(stage: Dictionary, source: String = "Trận") -> String:
 	match stage.get("mode", ""):
+		"expedition":
+			return text("Viễn chinh · Đợt %d", int(stage.get("wave", 1)))
 		"tower":
 			return text("Tháp đèn · Tầng %d", int(stage.get("floor", 1)))
 		"weekly":

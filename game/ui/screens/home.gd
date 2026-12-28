@@ -26,6 +26,7 @@ var bag_button: Button
 var team_button: Button
 var map_button: Button
 var tower_button: Button
+var expedition_button: Button
 var bowl_button: Button
 
 var _yard: Control
@@ -263,6 +264,14 @@ func _build_bottom() -> void:
 		actions.add_child(tower_button)
 	else:
 		_bottom.add_child(primary_button)
+	# Optional post-ending route; preserve the campaign CTA and Tower button.
+	if app.unlocked("expedition"):
+		expedition_button = button(OdLocale.text("Viễn chinh vô tận"), func() -> void: app.go("expedition"), 52, 52)
+		expedition_button.name = "ExpeditionEntry"
+		expedition_button.add_theme_font_size_override("font_size", 16)
+		expedition_button.accessibility_name = expedition_button.text
+		UiTheme.decorate(expedition_button, "flag")
+		_bottom.add_child(expedition_button)
 
 
 ## Mục tiêu dẫn tới nơi làm được nó: đủ cơm thì tới cún, thiếu thì đi đánh.

@@ -40,6 +40,7 @@ var _column: VBoxContainer
 var _hint_slot: VBoxContainer
 var _loss_actions: HBoxContainer
 var _direct_receipt := false
+var _expedition := false
 
 
 func _badge(id: String, side: int) -> TextureRect:
@@ -55,6 +56,7 @@ func _badge(id: String, side: int) -> TextureRect:
 
 func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_cells: Array[int], route: String = "campaign", receipt_label: String = "", first_loss: bool = false) -> void:
 	shown = sim.result()
+	_expedition = route == "expedition"
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var shade := ColorRect.new()
 	shade.color = Color(0.03, 0.08, 0.1, 0.72)
@@ -173,7 +175,7 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	home_button.accessibility_name = label
 	home_button.tooltip_text = label
 	UiTheme.decorate(home_button, "back" if route in ["tower", "weekly"] else "home", 22)
-	UiTheme.set_gold(home_button, true)
+	UiTheme.set_gold(home_button, not _expedition)
 	stats_button = UiTheme.button(OdLocale.text("Thống kê"), _toggle_stats, Vector2(64, 52))
 	stats_button.accessibility_name = stats_button.text
 	stats_button.tooltip_text = stats_button.text
@@ -194,6 +196,22 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 		receipt_note = UiTheme.label(OdLocale.text("Xem phần thưởng tại sân."), 13, UiTheme.MUTED)
 		receipt_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		column.add_child(receipt_note)
+	elif _expedition:
+		# A result cannot replay the old sim after a win. Both choices reopen
+		# the next canonical unsettled wave using Main's saved progress.
+		receipt_note = UiTheme.label("", 13, UiTheme.GOLD, true)
+		receipt_note.name = "ExpeditionReceipt"
+		receipt_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		receipt_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		column.add_child(receipt_note)
+		list_button = UiTheme.button(OdLocale.text("Đợt tiếp theo" if shown.outcome == "won" else "Thử lại đợt này"), func() -> void: list_pressed.emit(), Vector2(64, 52))
+		list_button.name = "ExpeditionContinue"
+		list_button.disabled = true
+		list_button.accessibility_name = list_button.text
+		list_button.tooltip_text = list_button.text
+		UiTheme.decorate(list_button, "sword", 22)
+		UiTheme.set_gold(list_button, true)
+		column.add_child(list_button)
 	else:
 		list_button = home_button
 
@@ -222,16 +240,26 @@ func _toggle_stats() -> void:
 
 func set_stats_open(value: bool) -> void:
 	stats_scroll.visible = value
-	stats_actions.visible = value
+	stats_actions.visible = value and not _expedition
 	if learning_label != null:
 		learning_label.visible = not value
-	if list_button != home_button:
+	if list_button != home_button and not _expedition:
 		list_button.visible = value or _direct_receipt
 		receipt_note.visible = not value and not _direct_receipt
 	stats_button.text = OdLocale.text("Thu gọn" if value else "Thống kê")
 	stats_button.accessibility_name = stats_button.text
 	stats_button.tooltip_text = stats_button.text
 	UiTheme.decorate(stats_button, "back" if value else "log", 22)
+
+
+func set_expedition_status(status: String, can_continue: bool) -> void:
+	if not _expedition:
+		return
+	receipt_note.text = status
+	receipt_note.accessibility_name = status
+	receipt_note.add_theme_color_override("font_color", UiTheme.GOLD if can_continue and shown.outcome == "won" else UiTheme.MUTED)
+	list_button.disabled = not can_continue
+	UiTheme.set_gold(list_button, can_continue)
 
 
 ## Keep the reason and verified recommendation visible on the result.

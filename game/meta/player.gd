@@ -4,11 +4,14 @@ extends RefCounted
 ## Mỗi hành động trả {ok, reason}; thất bại thì không đổi gì.
 
 const Challenges := preload("res://meta/challenges.gd")
+const Expedition := preload("res://meta/expedition.gd")
 const Daily := preload("res://meta/daily_quests.gd")
 const ShopExchange := preload("res://meta/exchange.gd")
 ## Kết thúc hành trình Xóm nhỏ cũ; cũng là giới hạn bản lưu v4.
 const CORE_STAGE_COUNT := 60
 const SPACE_STAGE_COUNT := 78
+const EXPEDITION_GATE := 90
+const EXPEDITION_EPILOGUE := "epilogue:bua-com-chung"
 const TEAM_SIZE := 5
 const CAP := 1_000_000_000
 const DAY_HISTORY := 60
@@ -223,6 +226,11 @@ static func sanitize(raw: Dictionary) -> Dictionary:
 		for entry: Dictionary in out.days:
 			out.played += 1
 			out.last_played = maxi_day(out.last_played, entry.day)
+	# No default field for old saves. Only an unlocked, exact v1 ledger can
+	# acquire this optional key; SaveStore rejects corrupt v6 payloads before
+	# sanitizing to ensure a paid watermark can never silently reset.
+	if expedition_saved_valid(raw) and _expedition_gate(out):
+		out.expedition = {"seed": Expedition.SEED, "rules_version": Expedition.RULE_VERSION, "cleared": int(raw.expedition.cleared)}
 	return out
 
 
@@ -501,6 +509,82 @@ func tower_squad() -> Array[Dictionary]:
 		unit.name = dog_name(id)
 		squad.append(unit)
 	return squad
+
+
+## Exact optional mode ledger. v1-v5 saves have no ledger, which is distinct
+## from an invalid v6 ledger. Never clamp an unknown or paid watermark to zero.
+static func _expedition_int(v: Variant, low: int, high: int) -> bool:
+	return (v is int or v is float) and is_finite(v) and float(v) == floorf(float(v)) and v >= low and v <= high
+
+
+static func _expedition_gate(raw: Dictionary) -> bool:
+	return _expedition_int(raw.get("claimed"), EXPEDITION_GATE, GameData.stage_count()) and raw.get("seen") is Array and EXPEDITION_EPILOGUE in raw.seen
+
+
+static func expedition_saved_valid(raw: Dictionary) -> bool:
+	if not _expedition_gate(raw) or not raw.get("expedition") is Dictionary:
+		return false
+	var progress: Dictionary = raw.expedition
+	return progress.size() == 3 and progress.has_all(["seed", "rules_version", "cleared"]) \
+		and _expedition_int(progress.seed, Expedition.SEED, Expedition.SEED) \
+		and _expedition_int(progress.rules_version, Expedition.RULE_VERSION, Expedition.RULE_VERSION) \
+		and _expedition_int(progress.cleared, 1, Expedition.MAX_WAVE)
+
+
+func expedition_available() -> bool:
+	return _expedition_gate(state) and (not state.has("expedition") or expedition_saved_valid(state))
+
+
+## Copy, not a mutable handle to saved progress. Malformed live state fails
+## closed instead of opening Wave 1 again.
+func expedition_progress() -> Dictionary:
+	if not state.has("expedition"):
+		return {"seed": Expedition.SEED, "rules_version": Expedition.RULE_VERSION, "cleared": 0}
+	return state.expedition.duplicate(true) if expedition_saved_valid(state) else {}
+
+
+func expedition_stage() -> Dictionary:
+	if not expedition_available():
+		return {}
+	var progress := expedition_progress()
+	if int(progress.cleared) >= Expedition.MAX_WAVE:
+		return {}
+	return Expedition.stage(int(progress.seed), int(progress.cleared) + 1)
+
+
+## The currently saved owned team and actual builds, never a guest, meal or
+## normalized Weekly roster. Existing encounter-local formation is separate.
+func expedition_squad() -> Array[Dictionary]:
+	if not expedition_available() or not state.get("team") is Array or not valid_team(state.team) or state.team.is_empty():
+		return []
+	return tower_squad()
+
+
+## The next canonical wave is the only reward authority. No replay receipt,
+## daily/tower/weekly mutations, meal consumption, or campaign advancement.
+## Main commits this single in-memory transaction via SaveStore before showing
+## success or allowing another wave; on a failed write it keeps pending state.
+func claim_expedition(battle: DogBattle) -> Dictionary:
+	var progress := expedition_progress()
+	var none := {"ok": false, "first_clear": false, "cleared": int(progress.get("cleared", 0)),
+		"wave": int(progress.get("cleared", 0)) + 1, "rice": 0, "stone": 0, "reward": {}, "reason": "not_cleared"}
+	var expected := expedition_stage()
+	var squad := expedition_squad()
+	if expected.is_empty() or squad.is_empty() or battle == null or not battle.expedition_receipt_matches(expected, squad):
+		return none
+	var wave := int(expected.wave)
+	var grant := Expedition.reward(wave)
+	var before_rice: int = state.rice
+	var before_stone: int = state.stone
+	# All validation above. Commit both wallet changes and one high-watermark
+	# together; the canonical next-wave ID now rejects this battle forever.
+	_add("rice", int(grant.rice))
+	_add("stone", int(grant.stone))
+	state.expedition = {"seed": Expedition.SEED, "rules_version": Expedition.RULE_VERSION, "cleared": wave}
+	var actual_rice: int = state.rice - before_rice
+	var actual_stone: int = state.stone - before_stone
+	return {"ok": true, "first_clear": true, "cleared": wave, "wave": wave, "rice": actual_rice,
+		"stone": actual_stone, "reward": {"rice": actual_rice, "stone": actual_stone}, "reason": ""}
 
 
 ## Chỉ nhận biên nhận từ trận Tháp thật, dùng mốc hiện tại nên không cộng trùng.

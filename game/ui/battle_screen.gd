@@ -4,6 +4,7 @@ extends VBoxContainer
 
 signal left
 signal result_home
+signal expedition_continue
 signal choose_team
 signal formation_changed(formation: Array[int])
 signal speed_changed(speed: int)
@@ -53,6 +54,8 @@ var result_route := "campaign"
 var result_receipt_label := ""
 ## Only Main marks the actual first consecutive campaign loss, presentation only.
 var result_first_loss := false
+var result_expedition_status := ""
+var result_expedition_can_continue := false
 
 var board: Board
 var back_button: Button
@@ -146,10 +149,10 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	if c13_title or Lamps.is_garden(stage) or _is_supply() or _is_gate():
+	if stage.get("mode") == "expedition" or c13_title or Lamps.is_garden(stage) or _is_supply() or _is_gate():
 		# Keep the whole authored postal-stage title even with the live
 		# counts alongside it on compact phones; max two natural lines.
-		title.name = "RestorationStageHeading"
+		title.name = "ExpeditionWaveHeading" if stage.get("mode") == "expedition" else "RestorationStageHeading"
 		title.add_theme_font_size_override("font_size",16)
 		title.clip_text = false
 		title.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
@@ -280,7 +283,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	_setup_bar = _bar()
 	team_button = UiTheme.button("Đội", choose_team.emit, Vector2(54, 54))
 	UiTheme.icon_only(team_button, "team", "Đội")
-	team_button.visible = stage.get("mode", "") not in ["tower", "weekly"]
+	team_button.visible = stage.get("mode", "") not in ["tower", "weekly", "expedition"]
 	_setup_bar.add_child(team_button)
 	reset_button = UiTheme.button("Xếp lại", reset_formation, Vector2(54, 54))
 	UiTheme.icon_only(reset_button, "reset", "Xếp lại")
@@ -373,7 +376,7 @@ func enter_setup() -> void:
 	if coach_step < 0:
 		start_button.disabled = false
 		reset_button.show()
-		team_button.visible = not _practice and stage.get("mode", "") not in ["tower", "weekly"]
+		team_button.visible = not _practice and stage.get("mode", "") not in ["tower", "weekly", "expedition"]
 	mode = Mode.SETUP
 	# Compact spacing keeps the full grid and skill dock readable on short phones.
 	add_theme_constant_override("separation", 4)
@@ -814,6 +817,8 @@ func reset_formation() -> void:
 
 
 func start() -> void:
+	if stage.get("mode") == "expedition" and mode != Mode.SETUP:
+		return
 	if (_is_supply() or _is_gate()) and not DogBattle.check(stage,formation,squad,foe_pm).is_empty(): return
 	if (coach_step >= 0 and coach_step < 2) or (_is_relay() and not _relay_legal()) or (_is_paired() and not DogBattle.check(stage, formation, squad, foe_pm).is_empty()):
 		return
@@ -1126,15 +1131,27 @@ func _show_result() -> void:
 			result_panel.reason_label.text = note
 	if coach_step >= 0 and sim.outcome == "won":
 		coach_step = -1
-	result_panel.replay_pressed.connect(start)
-	result_panel.formation_pressed.connect(enter_setup)
-	result_panel.list_pressed.connect(func() -> void: left.emit())
+	if result_route == "expedition":
+		result_panel.set_expedition_status(result_expedition_status, result_expedition_can_continue)
+		result_panel.list_pressed.connect(func() -> void: expedition_continue.emit())
+	else:
+		result_panel.replay_pressed.connect(start)
+		result_panel.formation_pressed.connect(enter_setup)
+		result_panel.list_pressed.connect(func() -> void: left.emit())
 	result_panel.home_pressed.connect(_leave_result)
 	_overlay_host.add_child(result_panel)
 
 
+## Presentation of a real saved/unpaid result. Main owns the disk retry.
+func set_expedition_result(status: String, can_continue: bool) -> void:
+	result_expedition_status = status
+	result_expedition_can_continue = can_continue
+	if is_instance_valid(result_panel):
+		result_panel.set_expedition_status(status, can_continue)
+
+
 func _leave_result() -> void:
-	if result_route == "campaign" and not result_home.get_connections().is_empty():
+	if result_route in ["campaign", "expedition"] and not result_home.get_connections().is_empty():
 		result_home.emit()
 	else:
 		left.emit()

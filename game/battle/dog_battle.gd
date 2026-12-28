@@ -84,9 +84,15 @@ var _cable_span: Array[int] = []
 var _hot_mask: int = 0
 var _scale_foes: int = 1000
 var _called_pack := false
-## Only weekly side-mode settlements need the exact initial stats, before meals
-## or starting gauge are spent. No dependency on rewards here.
+## Weekly and Expedition settlements need the exact initial stats, before
+## starting gauge is spent. No dependency on rewards here.
 var _challenge_start_squad: Array[Dictionary] = []
+# Expedition owns only ephemeral receipts. No save/scaling/reward authority here.
+# A setup preview, forced outcome, borrowed squad or mutated stage cannot pay.
+var _expedition_live := false
+var _expedition_launch_stage: Dictionary = {}
+var _expedition_launch_formation: Array[int] = []
+var _expedition_terminal_result: Dictionary = {}
 var _restoration_squad: Array[Dictionary] = []
 var _supply_launch_formation: Array[int] = []
 var _supply_receipt_used := false
@@ -170,6 +176,7 @@ static func create(stage_data: Dictionary, formation: Array[int], squad: Array[D
 	_build_tables()
 	var battle := DogBattle.new()
 	battle._setup(stage_data, formation, squad, foe_pm)
+	battle._expedition_live = stage_data.get("mode") == "expedition"
 	return battle
 
 
@@ -192,6 +199,9 @@ func step() -> void:
 		elif not _hold and relay_carrier < 0 and paired_holders.is_empty():
 			if _foe_alive == 0:
 				_finish("won", "elimination")
+				# This exact live step is the only Expedition terminal authority.
+				# The shared _finish routine alone can never mint a receipt.
+				if _expedition_live: _expedition_terminal_result = result()
 				return
 			if _ally_alive == 0:
 				_finish("lost", "elimination")
@@ -252,6 +262,7 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 ## occupied by a guest. A preview is terminal, never ticks and never pays a reward.
 ## Never mutates caller input and does not weaken create()'s live formation guard.
 static func setup_view(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle:
+	if stage_data.get("mode") == "expedition": return null
 	if (stage_data.get("goal") not in ["relay","paired_repair"] and not stage_data.has("gate_routes")) or _check(stage_data, formation, squad, foe_pm, true) != "":
 		return null
 	_build_tables()
@@ -530,8 +541,52 @@ func started_with_squad(expected: Array[Dictionary]) -> bool:
 	return not _challenge_start_squad.is_empty() and _challenge_start_squad == expected
 
 
+## Validate a genuine terminal elimination from the original canonical mode
+## snapshot. The Player supplies its *current* authoritative stage and squad.
+## No proof for a mere preview, forced outcome, old wave, altered multiplier,
+## borrowed/personal-vs-normalized build mismatch, or missing/forged unit.
+func expedition_receipt_matches(expected: Dictionary, squad: Array[Dictionary]) -> bool:
+	if not _expedition_live or expected.is_empty() or expected.get("mode") != "expedition" or expected.get("goal") != "eliminate" or stage != expected or _expedition_launch_stage != expected:
+		return false
+	if outcome != "won" or reason != "elimination" or tick <= 0 or tick > _max_ticks or _expedition_terminal_result.is_empty() or result() != _expedition_terminal_result:
+		return false
+	if _scale_foes != int(expected.get("foe_pm", 0)) or not started_with_squad(squad) or check(expected, _expedition_launch_formation, squad, _scale_foes) != "":
+		return false
+	if _max_ticks != int(expected.get("max_ticks", MAX_TICKS)) or not restoration_finished() or _grid.size() != CELLS:
+		return false
+	# Expedition v1 uses existing ordinary authored elimination foes only;
+	# verify both launch-sized populations and actual terminal live counts.
+	if units.size() != squad.size() + expected.foes.size() or _allies.size() != squad.size() or _foes.size() != expected.foes.size():
+		return false
+	var allies := 0
+	var foes := 0
+	for i: int in units.size():
+		var u := units[i]
+		if u == null or u.id != i or u.hp < 0 or u.hp > u.max_hp:
+			return false
+		if i < squad.size():
+			if u.is_foe or u != _allies[i] or u.roster_id != squad[i].id or u.max_hp != int(squad[i].hp) or u.power_m != int(squad[i].power_m):
+				return false
+			if u.hp > 0: allies += 1
+		else:
+			var n := i - squad.size()
+			var src: Dictionary = expected.foes[n]
+			if not u.is_foe or u != _foes[n] or u.roster_id != src.id or u.max_hp != maxi(1, Fx.mul(int(src.hp), _scale_foes)) or u.power_m != maxi(1, Fx.mul(int(src.power) * Fx.ONE, _scale_foes)):
+				return false
+			if u.hp > 0: foes += 1
+		if u.hp > 0 and (u.cell < 0 or u.cell >= CELLS or _grid[u.cell] != u.id):
+			return false
+	for cell: int in CELLS:
+		var occupant := _grid[cell]
+		if occupant >= 0 and (occupant >= units.size() or units[occupant].hp <= 0 or units[occupant].cell != cell):
+			return false
+		if occupant < -2 or (occupant == -2 and cell not in expected.get("blocked_cells", [])):
+			return false
+	return allies > 0 and allies == _ally_alive and foes == 0 and foes == _foe_alive
+
+
 func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> void:
-	stage = stage_data.duplicate(true) if stage_data.has("gate_routes") else stage_data
+	stage = stage_data.duplicate(true) if stage_data.has("gate_routes") or stage_data.get("mode") == "expedition" else stage_data
 	_conceal_mask = LateTerrain.cell_mask(stage_data.get("conceal_cells", []))
 	_scare_rule = stage_data.get("scare", {})
 	_current_mask = LateTerrain.cell_mask(stage_data.get("current_cells", []))
@@ -540,8 +595,11 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		_light_mask |= _within[cell * _MAX_RANGE + 1]
 	for cell: int in stage_data.get("hot_cells", []):
 		_hot_mask |= 1 << cell
-	if stage_data.get("mode") == "weekly":
+	if stage_data.get("mode") in ["weekly", "expedition"]:
 		_challenge_start_squad = squad.duplicate(true)
+	if stage_data.get("mode") == "expedition":
+		_expedition_launch_stage = stage_data.duplicate(true)
+		_expedition_launch_formation.assign(formation)
 	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 91 and not stage_data.has("mode"):
 		_restoration_squad = squad.duplicate(true)
 		if stage_data.goal=="supply_guard": _supply_launch_formation.assign(formation)

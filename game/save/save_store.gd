@@ -15,8 +15,11 @@ extends RefCounted
 ## đè bản v3 (nếu không sẽ xóa mất tiến trình Tháp).
 ## 4: thêm sổ nhiệm vụ ngày.
 ## 5: đã nhận thưởng lần đầu sau màn 60. Tệp đến màn 60 vẫn ghi v4 để bản cũ đọc được.
+## 6: a first successful Expedition settlement. Old progress keeps its exact
+## v4/v5 envelope until a real wave and its wallet reward are committed.
 const CORE_VERSION := 4
-const VERSION := 5
+const SPACE_VERSION := 5
+const VERSION := 6
 const MAIN := "save.json"
 const BACKUP := "save.bak.json"
 const TEMP := "save.tmp.json"
@@ -101,6 +104,19 @@ func load_state() -> Dictionary:
 ## ERR_BUSY: lần đọc gần nhất gặp tệp bị khóa, phải load_state lại trước.
 ## ERR_ALREADY_IN_USE: cửa sổ khác đã ghi sau lần đọc; không ghi, load_state để lấy bản đó.
 func save_state(state: Dictionary) -> Error:
+	# Future declarations are never downgraded, even if they happen to contain
+	# a v1-compatible ledger. Validate before touching any existing file.
+	var declared_version: Variant = state.get("version")
+	if _is_number(declared_version) and float(declared_version) > VERSION:
+		return ERR_UNAVAILABLE
+	# Never sanitize a corrupt v6 ledger into an unpaid v5 state. Validate
+	# before touching any existing file, including a failed save retry.
+	var raw_player: Variant = state.get("player")
+	if raw_player is Dictionary and raw_player.has("expedition"):
+		if not Player.expedition_saved_valid(raw_player) or not Player.expedition_saved_valid(Player.sanitize(raw_player)):
+			return ERR_INVALID_DATA
+	elif _is_number(state.get("version")) and int(state.version) >= VERSION:
+		return ERR_INVALID_DATA
 	if last_load_status == "blocked":
 		return ERR_BUSY
 	var made := DirAccess.make_dir_recursive_absolute(_directory)
@@ -124,6 +140,13 @@ func save_state(state: Dictionary) -> Error:
 		return ERR_ALREADY_IN_USE
 	if _loaded and not latest.is_empty() and not _known.has(latest.checksum):
 		return ERR_ALREADY_IN_USE
+	# Do not let current callers drop or regress a committed v6 watermark, even
+	# if they also change the in-memory version to 5. A good main still wins
+	# over an unpromoted temp, exactly as load_state; explicit erase is separate.
+	var committed := _newest(main, backup) if main.kind == Kind.GOOD else _newest(temp, backup)
+	if not committed.is_empty() and committed.state.player.has("expedition"):
+		if not raw_player is Dictionary or not Player.expedition_saved_valid(raw_player) or int(raw_player.expedition.cleared) < int(committed.state.player.expedition.cleared):
+			return ERR_INVALID_DATA
 
 	var revision: int = 1
 	for slot: Dictionary in [main, temp, backup]:
@@ -288,7 +311,7 @@ func _read(file_name: String) -> Dictionary:
 		return {"kind": Kind.BAD}
 	var version := int(envelope.version)
 	# Định dạng tương lai có thể khác hẳn, nên xét phiên bản trước checksum.
-	if version > VERSION:
+	if version > VERSION or (version >= VERSION and not _is_whole(envelope.version)):
 		return {"kind": Kind.NEWER}
 	var body: Variant = envelope.get("body")
 	var revision: Variant = envelope.get("revision")
@@ -302,10 +325,17 @@ func _read(file_name: String) -> Dictionary:
 	if state.get("player") is Dictionary:
 		var claimed: Variant = state.player.get("claimed")
 		# Cùng schema, nhưng build cũ hơn có ít màn hơn: không cắt bớt tiến trình.
-		if version >= VERSION and _is_whole(claimed) and float(claimed) > GameData.stage_count():
+		if version >= SPACE_VERSION and _is_whole(claimed) and float(claimed) > GameData.stage_count():
 			return {"kind": Kind.NEWER}
-		if version < VERSION and _is_number(claimed) and float(claimed) > Player.CORE_STAGE_COUNT:
+		if version < SPACE_VERSION and _is_number(claimed) and float(claimed) > Player.CORE_STAGE_COUNT:
 			state.player.claimed = Player.CORE_STAGE_COUNT
+	# Prior schemas have no Expedition authority; don't import a stray injected
+	# field. A checksummed v6 with invalid/unknown ledger instead stays read-only,
+	# rather than recovering an apparently unpaid Wave 1 from an older backup.
+	if version < VERSION and state.get("player") is Dictionary:
+		state.player.erase("expedition")
+	if version == VERSION and (not _is_whole(state.get("version")) or int(state.version) != VERSION or not state.get("player") is Dictionary or not Player.expedition_saved_valid(state.player)):
+		return {"kind": Kind.NEWER}
 	if version < 3 and state.get("player") is Dictionary:
 		# Các khóa này chưa tồn tại trong định dạng cũ. Không nhập dữ liệu ngoài schema.
 		for key: String in ["tower_cleared", "coins", "treats", "weekly_last_paid"]:
@@ -318,6 +348,8 @@ func _read(file_name: String) -> Dictionary:
 			if row is Dictionary:
 				row.erase("quest_split")
 	var clean := _sanitize(state)
+	if version == VERSION and (clean.version != VERSION or not Player.expedition_saved_valid(clean.player)):
+		return {"kind": Kind.NEWER}
 	if version == 1:
 		Player.new(clean.player).import_legacy(clean.cleared)
 	return {"kind": Kind.GOOD, "revision": int(revision), "state": clean, "checksum": envelope.checksum}
@@ -332,8 +364,10 @@ static func _checksum(version: int, revision: int, body: String) -> String:
 	return ("%d\n%d\n%s" % [version, revision, body]).sha256_text()
 
 
-static func version_for_progress(claimed: int) -> int:
-	return VERSION if claimed > Player.CORE_STAGE_COUNT else CORE_VERSION
+static func version_for_progress(claimed: int, expedition_progressed: bool = false) -> int:
+	if expedition_progressed:
+		return VERSION
+	return SPACE_VERSION if claimed > Player.CORE_STAGE_COUNT else CORE_VERSION
 
 
 static func _encode(state: Dictionary, revision: int) -> String:
@@ -387,6 +421,6 @@ static func _sanitize(raw: Dictionary) -> Dictionary:
 	var player: Variant = raw.get("player")
 	if player is Dictionary:
 		state.player = Player.sanitize(player)
-	state.version = version_for_progress(int(state.player.claimed))
+	state.version = version_for_progress(int(state.player.claimed), state.player.has("expedition"))
 
 	return state

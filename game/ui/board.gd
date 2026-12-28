@@ -250,7 +250,10 @@ func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = [])
 	_split_display_finished = false
 	# Only the explicitly namespaced Tower mode gains its own arena. Numeric
 	# campaign and weekly/other string IDs retain their original paths.
-	background = load("res://assets/bg/ground-thap-den.webp") if source.stage.get("mode") == "tower" else background_for(int(source.stage.id) if source.stage.id is int or source.stage.id is float else 0)
+	if source.stage.get("mode") == "expedition":
+		background = background_for(int(source.stage.get("arena_stage", 0)))
+	else:
+		background = load("res://assets/bg/ground-thap-den.webp") if source.stage.get("mode") == "tower" else background_for(int(source.stage.id) if source.stage.id is int or source.stage.id is float else 0)
 	if Supply.active(source.stage) or Gate.active(source.stage):
 		background = load("res://assets/bg/ground-vuon-den.webp")
 	queue_redraw()

@@ -1,0 +1,28 @@
+{
+  "rules_version": 1,
+  "biomes": [
+    {"id": "village", "arena_stage": 3, "front": ["chuot", "chuot-lau", "bo"], "back": ["qua", "qua-den", "lua"], "boss": "ho-ve"},
+    {"id": "marsh", "arena_stage": 12, "front": ["coc", "bo", "oc-buou"], "back": ["ran-nuoc", "lua", "qua"], "boss": "coc-tia"},
+    {"id": "waystation", "arena_stage": 79, "front": ["chuot-lau", "bo", "chuot"], "back": ["doi-kho", "qua-den", "lua"], "boss": "oc-me"}
+  ],
+  "layouts": [
+    {"id": "lanes", "cells": [11, 13, 2, 1, 12, 3]},
+    {"id": "wings", "cells": [10, 14, 0, 4, 7, 2]},
+    {"id": "stagger", "cells": [12, 6, 4, 8, 10, 0]}
+  ],
+  "foe_count": {"scout": 3, "early": 4, "medium": 5, "full": 6, "medium_from": 6, "full_from": 12, "boss_every": 5},
+  "balance": {
+    "budget_first": 2100000,
+    "budget_warmup": 2700000,
+    "budget_tutorial": 3200000,
+    "budget_step": 320000,
+    "budget_plateau": 13500000,
+    "boss_budget_pm": 1100,
+    "min_foe_pm": 1600,
+    "max_foe_pm": 16000,
+    "power_weight": 8,
+    "range_weight": 12,
+    "shell_weight": 24,
+    "boss_weight": 70
+  }
+}

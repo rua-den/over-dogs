@@ -20,6 +20,7 @@ const SCREENS := {
 	"home": preload("res://ui/screens/home.gd"),
 	"map": preload("res://ui/screens/map.gd"),
 	"tower": preload("res://ui/screens/tower.gd"),
+	"expedition": preload("res://ui/screens/expedition.gd"),
 	"tower_reward": preload("res://ui/screens/tower_reward.gd"),
 	"weekly": preload("res://ui/screens/weekly.gd"),
 	"dogs": preload("res://ui/screens/dogs.gd"),
@@ -92,6 +93,10 @@ var _yard_receipts: Array[Dictionary] = []
 var _tower_pending: Dictionary = {}
 var _weekly_result: Dictionary = {}
 var _weekly_ids: Array[String] = []
+## Only the sim created by a real Start on this expedition screen may claim.
+var _expedition_launch: DogBattle
+## Session-only display receipt. The Player watermark/wallet are the sole authority.
+var _expedition_receipt: Dictionary = {}
 var _music: AudioStreamPlayer
 var _sound: AudioStreamPlayer
 var _track: String = ""
@@ -294,6 +299,8 @@ func unlocked(feature: String) -> bool:
 			return p.claimed >= Challenges.TOWER_GATE
 		"weekly":
 			return p.claimed >= Challenges.WEEKLY_GATE
+		"expedition":
+			return player.expedition_available()
 		"gear":
 			return not p.bag.is_empty() or p.dogs.values().any(func(d: Dictionary) -> bool: return not d.gear.is_empty())
 		"sets":
@@ -332,6 +339,8 @@ var _team_setup_board: Control
 
 func _clear_screen(keep_team_setup: bool = false) -> void:
 	_restoration_launch = null
+	_expedition_launch = null
+	_expedition_receipt.clear()
 	close_popup()
 	_toast_left = 0.0
 	toast.visible = false
@@ -359,6 +368,8 @@ func go(name: String, args: Dictionary = {}) -> void:
 		args = {}
 		recovery_expired = true
 	if name in ["tower", "tower_reward"] and not unlocked("tower"):
+		return
+	if name == "expedition" and not unlocked("expedition"):
 		return
 	if name == "weekly":
 		if not unlocked("weekly"):
@@ -566,7 +577,9 @@ func _show_battle(source_stage: Dictionary, squad: Array[Dictionary], foe_pm: in
 	if source_stage.get("goal")=="supply_guard":
 		battle.callv("build",[source_stage, formation, squad, foe_pm, int(state.speed), self, source_supply_teach])
 	else:
-		battle.build(source_stage, formation, squad, foe_pm, int(state.speed), self)
+		# Keep the expedition result overlay below the existing global save-retry strip.
+		var overlay_host: Control = _host if source_stage.get("mode") == "expedition" else self
+		battle.build(source_stage, formation, squad, foe_pm, int(state.speed), overlay_host)
 
 
 func open_tower(floor_n: int) -> void:
@@ -657,6 +670,84 @@ func _leave_weekly() -> void:
 		args.result = _weekly_result
 	_weekly_result = {}
 	go("weekly", args)
+
+
+## Optional procedural route. No authored-stage claim/replay, formation, speed,
+## campaign meal, quest, Tower or Weekly signals are connected here.
+func open_expedition() -> void:
+	if not unlocked("expedition"):
+		return
+	if unsaved != "":
+		show_toast("Lưu hoặc tải lại trước khi tiếp tục viễn chinh.")
+		return
+	var source_stage: Dictionary = player.expedition_stage()
+	var squad: Array[Dictionary] = player.expedition_squad()
+	if source_stage.is_empty() or squad.is_empty():
+		show_toast("Chưa có trận viễn chinh để bắt đầu.")
+		return
+	_shelve_campaign_receipts()
+	_tower_pending.clear()
+	_show_battle(source_stage, squad, int(source_stage.foe_pm))
+	var encounter := battle
+	encounter.result_route = "expedition"
+	encounter.left.connect(func() -> void:
+		if battle == encounter:
+			go("expedition"))
+	encounter.result_home.connect(func() -> void:
+		if battle == encounter:
+			go("home"))
+	encounter.expedition_continue.connect(func() -> void:
+		if battle == encounter and encounter.mode == BattleScreen.Mode.RESULT and encounter.result_expedition_can_continue:
+			if unsaved.is_empty():
+				open_expedition()
+			else:
+				show_toast("Lưu hoặc tải lại trước khi tiếp tục viễn chinh."))
+	encounter.fight_started.connect(func() -> void:
+		if battle == encounter and unsaved.is_empty() and encounter.mode == BattleScreen.Mode.FIGHT and encounter.sim != null and encounter.sim.tick == 0:
+			_expedition_launch = encounter.sim
+			play_log.event("expedition_start", {"wave": source_stage.wave}))
+	encounter.fight_finished.connect(_on_expedition_finished.bind(encounter))
+
+
+func _on_expedition_finished(result: Dictionary, encounter: BattleScreen) -> void:
+	if battle != encounter or encounter.result_route != "expedition" or encounter.mode != BattleScreen.Mode.ENDING or _expedition_launch == null or encounter.sim != _expedition_launch:
+		return
+	if result != _expedition_launch.result() or _expedition_launch.outcome not in ["won", "lost"]:
+		return
+	var attempt := _expedition_launch
+	_expedition_launch = null
+	play_log.event("expedition_win" if attempt.outcome == "won" else "expedition_loss", {"wave": encounter.stage.wave})
+	if attempt.outcome == "lost":
+		encounter.set_expedition_result(_expedition_loss_note(), unsaved.is_empty())
+		return
+	if unsaved != "":
+		encounter.set_expedition_result(OdLocale.text("Chưa nhận được thưởng. Về sân và lưu trước khi thử lại."), false)
+		return
+	var receipt: Dictionary = player.claim_expedition(attempt)
+	if not receipt.get("ok", false) or not receipt.get("first_clear", false):
+		encounter.set_expedition_result(OdLocale.text("Chưa nhận được thưởng. Về sân để tiếp tục."), false)
+		return
+	_expedition_receipt = receipt.duplicate(true)
+	# Claim mutates the live Player once; do not reverse it or re-claim on a disk
+	# failure. The global retry writes the same wallet + watermark atomically.
+	encounter.set_expedition_result(OdLocale.text("Chưa lưu được thưởng. Bấm Thử lại lưu ở trên."), false)
+	save_now()
+
+
+func _expedition_loss_note() -> String:
+	return OdLocale.text("Thiếu cơm? Đánh lại màn cũ (%d quà/ngày).", int(GameData.economy().replay.per_day))
+
+
+func _show_saved_expedition_receipt() -> void:
+	if battle == null or battle.result_route != "expedition":
+		return
+	if _expedition_receipt.is_empty():
+		if battle.sim != null and battle.sim.outcome == "lost" and battle.mode in [BattleScreen.Mode.ENDING, BattleScreen.Mode.RESULT]:
+			battle.set_expedition_result(_expedition_loss_note(), true)
+		return
+	var reward: Dictionary = _expedition_receipt.get("reward", {})
+	var can_next := not player.expedition_stage().is_empty()
+	battle.set_expedition_result(OdLocale.text("Đã lưu: +%s cơm · +%s đá", [Player.group(int(reward.get("rice", 0))), Player.group(int(reward.get("stone", 0)))]), can_next)
 
 
 ## Đội ít hơn 5 con thì chỉ ghi đè các ô đang dùng.
@@ -1027,8 +1118,9 @@ func close_popup() -> void:
 func save_now() -> Error:
 	var error := store.save_state(state)
 	if error == OK:
-		state.version = SaveStore.version_for_progress(int(player.state.claimed))
+		state.version = SaveStore.version_for_progress(int(player.state.claimed), player.state.has("expedition"))
 		_set_unsaved("")
+		_show_saved_expedition_receipt()
 	elif error == ERR_UNAVAILABLE:
 		_set_unsaved("conflict")
 		show_toast("Bản lưu thuộc phiên bản mới hơn, lần này không ghi đè.")
@@ -1174,6 +1266,8 @@ func main_button() -> Button:
 				return battle.pause_button
 			BattleScreen.Mode.RESULT:
 				var panel := battle.result_panel
+				if battle.result_route == "expedition" and not panel.stats_scroll.visible and not panel.list_button.disabled:
+					return panel.list_button
 				return panel.stats_button if panel.stats_scroll.visible else panel.home_button
 		return null
 	return screen.primary_button if screen != null else null
