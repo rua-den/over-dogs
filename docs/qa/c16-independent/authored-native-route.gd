@@ -127,11 +127,14 @@ func attempt(target:Array[int],kind:String,capture:bool)->bool:
 		ck(not app.player.claim_stage(91,b.sim).ok and snapshot()==pre and not b.sim.gate_receipt_consumed(),"native preview cannot settle first receipt")
 	app._on_fight_finished({"outcome":"won","reason":"elimination","ticks":1},91)
 	ck(snapshot()==pre and savehash()==pre_hash,"unlaunched fabricated host callback denied before state or save")
-	var before:=app.player.state.duplicate(true)
+	var before:Dictionary=app.player.state.duplicate(true)
 	var old_battles:int=app.state.battles
 	var replay_before:int=app.player.refresh_day().replays
-	if not await press(b.start_button,label+"-start"):return false
+	if not ck(is_instance_valid(b.start_button) and b.start_button.is_visible_in_tree() and not b.start_button.disabled,"actual Start button ready"):return false
+	mark(b.start_button,label+"-start")
+	b.start_button.pressed.emit()
 	b.set_process(false)
+	await waitframes(5)
 	if not ck(b.mode==BS.Mode.FIGHT and b.sim.gate_launch_valid() and app._restoration_launch==b.sim and app.state.formation==target,"actual Start captured canonical native launch and formation only now"):return false
 	var started:=snapshot()
 	app._on_fight_finished(b.sim.result(),91)
@@ -172,12 +175,14 @@ func attempt(target:Array[int],kind:String,capture:bool)->bool:
 			if not await press(b.speed_buttons[4],label+"-4x"):return false
 		if capture and expected.pending>=0 and not captured.has("pending_frame"):
 			captured.pending_frame=true;await take(label+"-pending-open")
-	if not ck(b.mode==BS.Mode.RESULT and b.sim.restoration_finished() and b.sim.outcome=="won","actual genuine natural terminal and result panel "+label):return false
+	if not ck(b.mode==BS.Mode.RESULT and b.sim.restoration_finished() and b.sim.outcome==("lost" if kind=="loss" else "won"),"actual genuine natural terminal and result panel "+label):return false
 	ck(b.board.gate_view.state()==b.sim.gate_state() and not b.board.gate_view.fault and b._queue.is_empty(),"terminal gate observer exact after actual queue drained")
 	var receipt_rice:int=app.player.state.rice-before.rice;var receipt_stone:int=app.player.state.stone-before.stone
 	ck(b.sim.gate_receipt_consumed() and app.state.battles==old_battles+1 and app._restoration_launch==null,"one actual native gate terminal and battle counter")
 	if kind=="first":
 		ck(app.player.state.claimed==91 and receipt_rice==1920 and receipt_stone==10 and app.player.state.seen.has("epilogue:bua-com-chung") and not app.player.state.seen.has("epilogue:loi-xom-mo-lai"),"one actual first M91 receipt & pending ending")
+	elif kind=="loss":
+		ck(app.player.state.claimed==90 and receipt_rice==0 and receipt_stone==0 and b.sim.tick==123 and b.sim.result().units_left==0 and not app.player.state.seen.has("epilogue:loi-xom-mo-lai"),"genuine legal five-dog ungeared loss, no claim or reward")
 	elif kind=="replay":
 		ck(app.player.state.claimed==91 and receipt_rice==576 and receipt_stone==3 and int(app.player.refresh_day().replays)==replay_before+1,"fresh actual replay quota and exact wallet")
 	else:
@@ -217,12 +222,25 @@ func failed_story_ack()->bool:
 	var cold:=SaveStore.new(output).load_state();ck(cold.player.seen.has("epilogue:bua-com-chung") and cold.player.claimed==90,"actual cold persisted M90 ack")
 	return failures==0
 func run_route()->bool:
-	if args.size()<4 or not args[0].begins_with("/tmp/overdogs-c16-qa-native-") or not FileAccess.file_exists(args[1]) or args[2] not in ["unread","read","fail-ack"]:return false
+	if args.size()<4 or not args[0].begins_with("/tmp/overdogs-c16-qa-native-") or not FileAccess.file_exists(args[1]) or args[2] not in ["unread","read","fail-ack","loss-recover"]:return false
 	output=args[0];visual=args[3]=="framebuffer"
 	root.size=Vector2i(320,568) if args.size()<6 or args[5]!="large" else Vector2i(412,915)
 	DirAccess.make_dir_recursive_absolute(output)
 	var seedsha:=FileAccess.get_sha256(args[1])
 	if DirAccess.copy_absolute(args[1],output.path_join("save.json"))!=OK:return false
+	if args[2]=="loss-recover":
+		# Authentic historical P0 read fixture; ordinary owned equip action only.
+		var ss:=SaveStore.new(output)
+		var s:=ss.load_state()
+		var p:=Player.new(s.player,func()->String:return DAY)
+		var rice:int=p.state.rice;var stone:int=p.state.stone
+		for id:String in p.state.team:
+			for slot:String in ["band","collar","paws","vest"]:
+				ck(p.equip(id,slot,"").ok,"actual ordinary unequip "+id+" "+slot)
+		ck(p.state.rice==rice and p.state.stone==stone and p.state.team==["vang","muc","milo","bap","lap"],"legal unchanged ordered five-dog wallet/team")
+		ck(JSON.stringify(p.squad_for_stage(91)).sha256_text()=="fb312d65dc0e8b5c176d14f0ea71d0dc8d5a10f0d212b6922a6f9676b32ac868","exact Advisor natural low-gear old squad receipt")
+		ck(ss.save_state(s)==OK,"actual legal old v5 fixture saved by real SaveStore")
+		ck(DirAccess.copy_absolute(output.path_join("save.json"),output.path_join("low-gear-source.json"))==OK,"actual legal low-gear old fixture for Web")
 	if args.size()>=5 and args[4]=="en":
 		OdLocale.preference_path=output.path_join("locale.cfg")
 		if not ck(OdLocale.change("en")==OK,"isolated native English preference"):return false
@@ -248,7 +266,16 @@ func run_route()->bool:
 	if not await map91_from_yard("optional-entry"):return false
 	ck(DirAccess.copy_absolute(output.path_join("save.json"),output.path_join("before-91.json"))==OK,"exact actual pre-M91 eligible old native v5 file")
 	var first_form:Array[int]=LEFT if app.player.state.team==["vang","muc","milo","bap","lap"] else DEFAULT
+	if args[2]=="loss-recover":
+		if not await attempt(LEFT,"loss",true):return false
+		ck(app.screen_name=="home" and app.player.state.claimed==90,"actual after loss returns old Yard, M91 still unclaimed")
+		await take("M91-loss-yard-retry")
+		if not await map91_from_yard("loss-retry-entry"):return false
+		ck(app.battle.formation==LEFT,"actual persisted prior failed formation stays exact")
+		first_form=RIGHT
 	if not await attempt(first_form,"first",true):return false
+	if args[2]=="loss-recover":
+		ck(rows.size()==2 and int(rows[1].result.ticks)==114 and rows[1].result.units_left==4,"one actual Lạp15→19 relocation wins exact114t/4 without gear change")
 	if not ck(app.screen_name=="home","actual Yard after new first result"):return false
 	await take("M91-yard-first-pending")
 	if not await press(app.screen.reward_button,"M91-first-receipt"):return false
@@ -271,7 +298,7 @@ func run_route()->bool:
 	ck(app.screen.selected==90 and not app.screen.fight_button.disabled,"old M90 remains replayable after optional ending")
 	if not await press(app.screen.back_button,"M91-map-back-yard"):return false
 	ck(app.screen_name=="home" and app.player.state.claimed==91,"Yard after optional ending")
-	var max_replays:int=10 if args[2]=="unread" else 1
+	var max_replays:int=10 if args[2]=="unread" else 0 if args[2]=="loss-recover" else 1
 	for i:int in range(max_replays):
 		if not await press(app.screen.primary_button,"M91-replay-launch-"+str(i),i==0):return false
 		var form:Array[int]=RIGHT if app.player.state.team==["vang","muc","milo","bap","lap"] else DEFAULT
