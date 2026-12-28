@@ -45,7 +45,7 @@ old_v=b'28.12.2026-patch025';new_v=scope['version'].encode()
 assert sha(b['data/campaign.json'])=='557a0874ea14c43b85ef02454230065413d4ce393d2b482368daf36534f88418'
 old=json.loads(b['data/campaign.json'])
 assert len(old['stages'])==90 and len(old['chapters'])==15
-assert [s['id'] for s in scope['stages']] in ([91],[91,92])
+assert [s['id'] for s in scope['stages']]==[91]
 expected=json.loads(json.dumps(old));expected['chapters'].append(scope['chapter16']);expected['stages']+=scope['stages']
 required=set(scope['required_changed_payloads']);new_paths=set(scope['added_payloads'])
 assert 'data/campaign.json' in required and 'project.binary' in required

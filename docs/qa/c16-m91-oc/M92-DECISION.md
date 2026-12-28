@@ -1,0 +1,3 @@
+# C16 singleton decision 2026-12-28
+
+Root/OC selected **optional M91 only** after actual independent detached M92 tests. Original M92 wall7 had real dynamic path and same-power 3-dog outcome consequences but standard full and four-dog samples all win, 3-dog survival generally easier than M91. A bounded central spawn alternative did not add depth and weakened route/sole-deferral salience. Both preserved separately by Advisor, HOLD, no product append or future commitment. Keep M91 singleton story and exact opt-in/receipt/UI gates. No auto continuation, new map promise, extra art, or forced loss test.
