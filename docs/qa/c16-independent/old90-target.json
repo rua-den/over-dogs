@@ -1,6 +1,6 @@
 {
-  "candidate":"95dcdc6a06549a9e686d262e21d46c7b35b32dc2",
-  "game_tree":"5cafd86b140a73d9829e9b4f405f793fd1effd70",
-  "gold_sha":"c62c858aa1b902457fe7b8d68e1f45f5d6237cee03084741e1d32e839af78ce8",
-  "scope":"Independent pre-pilot actual old1-90 + tower + weekly record-on/off golden. Native source only; no campaign mutation."
+  "candidate": "92d0a00cbe22d6a8ef6b9d4260b7e68337b63d7c",
+  "game_tree": "15a20db421ea9d78530961c2c6d2e61844417f15",
+  "gold_sha": "c62c858aa1b902457fe7b8d68e1f45f5d6237cee03084741e1d32e839af78ce8",
+  "scope": "Private exact M91 core only. All old90+Tower+weekly actual native paired record on/off, exact pre-pilot golden CI52246078630."
 }
