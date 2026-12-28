@@ -1,0 +1,84 @@
+name: C15 integrated independent exact official Web late touch route
+on:
+  push:
+    branches: [qa/c15-independent]
+    paths: [docs/qa/c15-independent/integrated-web-target.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-late-touch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c15-independent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c78c7012ed6cee31f6441ba8b60b96e164f6c597
+          path: plan
+          persist-credentials: false
+          sparse-checkout: docs/plans/evidence/frontiers
+      - name: Exact successful official Web package, native source and geometry
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=/tmp/overdogs-c15-qa-web; mkdir -p "$out"
+          target=docs/qa/c15-independent/integrated-web-target.json
+          cp "$target" "$out/"
+          get() { jq -er ".$1" "$target"; }
+          candidate="$(get candidate)"; game="$(get game_tree)"; pack="$(get pck_sha256)"; size="$(get pck_size)"
+          [[ "$candidate" =~ ^[0-9a-f]{40}$ && "$game" =~ ^[0-9a-f]{40}$ && "$pack" =~ ^[0-9a-f]{64}$ && "$size" =~ ^[0-9]+$ ]]
+          test "$size" -le 23750000
+          web_run="$(get web_run)"; native_run="$(get native_run)"
+          [[ "$web_run" =~ ^[0-9]+$ && "$native_run" =~ ^[0-9]+$ ]]
+          for w in "$web_run" "$native_run"; do
+            gh run view "$w" --repo rua-den/over-dogs --json headSha,status,conclusion,url > "$out/run-$w.json"
+            test "$(jq -r .conclusion "$out/run-$w.json")" = success
+          done
+          test "$(jq -r .headSha "$out/run-$web_run.json")" = "$(get web_harness_sha)"
+          test "$(jq -r .headSha "$out/run-$native_run.json")" = "$(get native_harness_sha)"
+          gh run download "$web_run" --repo rua-den/over-dogs --name "$(get deploy_artifact)" -D "$RUNNER_TEMP/release"
+          gh run download "$web_run" --repo rua-den/over-dogs --name "$(get proof_artifact)" -D "$RUNNER_TEMP/proof"
+          gh run download "$native_run" --repo rua-den/over-dogs --name "$(get native_artifact)" -D "$RUNNER_TEMP/native"
+          grep -Fx "$candidate" "$RUNNER_TEMP/proof/candidate-commit.txt"
+          grep -Fx "$game" "$RUNNER_TEMP/proof/candidate-tree.txt"
+          test "$(sed -n '1p' "$RUNNER_TEMP/native/source-tree.txt")" = "$candidate"
+          test "$(sed -n '2p' "$RUNNER_TEMP/native/source-tree.txt")" = "$game"
+          test "$(find "$RUNNER_TEMP/release" -maxdepth 1 -type f | wc -l)" -eq 10
+          (cd "$RUNNER_TEMP/release"; sha256sum --check "$RUNNER_TEMP/proof/candidate-package.sha256")
+          test "$(sha256sum "$RUNNER_TEMP/release/index.pck" | cut -d' ' -f1)" = "$pack"
+          test "$(stat -c%s "$RUNNER_TEMP/release/index.pck")" = "$size"
+          test "$(gzip -dc "$RUNNER_TEMP/release/engine.bin" | sha256sum | cut -d ' ' -f1)" = ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
+          cp "$RUNNER_TEMP/proof/candidate-package.sha256" "$out"
+          cp "$RUNNER_TEMP/native/full-unread/geometry.json" "$out/full-unread-geometry.json"
+          cp "$RUNNER_TEMP/native/retry-read/geometry.json" "$out/retry-read-geometry.json"
+          sha256sum docs/qa/c15-independent/c15-frontier-web.cjs > "$out/harness.sha256"
+          node --check docs/qa/c15-independent/c15-frontier-web.cjs
+          npm install --prefix "$RUNNER_TEMP/c15-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/c15-npm/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Real official Godot full old unread route, cold receipt and actual one-position recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=/tmp/overdogs-c15-qa-web
+          export NODE_PATH="$RUNNER_TEMP/c15-npm/node_modules"
+          pack="$(jq -er '.pck_sha256' docs/qa/c15-independent/integrated-web-target.json)"
+          for mode in full-unread retry-read; do
+            seed=plan/docs/plans/evidence/frontiers/0/unread.json
+            if test "$mode" = retry-read; then seed=plan/docs/plans/evidence/frontiers/1/save.json; fi
+            node docs/qa/c15-independent/c15-frontier-web.cjs "$out/$mode" "$RUNNER_TEMP/release" "$seed" "$out/$mode-geometry.json" "$mode" | tee "$out/$mode.log"
+            grep -F "PASS_C15_ACTUAL_WEB_$mode" "$out/$mode.log"
+          done
+          (cd "$out"; find full-unread retry-read -type f -print0 | sort -z | xargs -0 sha256sum > WEB.SHA256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c15-integrated-late-web-${{ github.sha }}
+          path: /tmp/overdogs-c15-qa-web
+          retention-days: 14
+          if-no-files-found: error
