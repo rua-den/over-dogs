@@ -143,7 +143,7 @@ func route(lang:String,sz:Vector2i,n:int):
 	if not ck(app.screen_name=="battle" and app.battle!=null,"actual campaign setup"):return
 	var b:Control=app.battle
 	var ids:Array=[]
-	for u:Dictionary in b.squad:ids.append(u.roster_id)
+	for u:Dictionary in b.squad:ids.append(u.id)
 	ck(ids==original_roster and b.formation==original.slice(0,ids.size()),"same identities and saved cells on battle")
 	await shot(tag+"-battle",{"stage":stage,"team":ids,"cells":b.formation.duplicate(),"screen":"battle setup","board":wire(phys(b.board))})
 func run():
