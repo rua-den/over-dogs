@@ -1,0 +1,18 @@
+{
+  "candidate": "1bc6c13d9b22c757132a5bcdc6c860967a56ce59",
+  "game_tree": "5cafd86b140a73d9829e9b4f405f793fd1effd70",
+  "web_run": "52242909867",
+  "web_harness_sha": "5251d80e820bfd9aa81fd624377876caece2da78",
+  "deploy_artifact": "overdogs-patch025-deploy-1bc6c13d9b22c757132a5bcdc6c860967a56ce59",
+  "proof_artifact": "overdogs-patch025-proof-1bc6c13d9b22c757132a5bcdc6c860967a56ce59",
+  "repeat_artifact": "overdogs-patch025-repeat-pck-1bc6c13d9b22c757132a5bcdc6c860967a56ce59",
+  "debug_artifact": "overdogs-patch025-debug-pck-1bc6c13d9b22c757132a5bcdc6c860967a56ce59",
+  "native_run": "52242477122",
+  "native_harness_sha": "e757f086f4541fa3704e804626c2f05ed30cc8a7",
+  "native_artifact": "p025-crab-candidate-native-e757f086f4541fa3704e804626c2f05ed30cc8a7",
+  "new_ctex": ".godot/imported/cua-dong_idle.png-76db017b62538ff3f5a82f9004d63a0f.ctex",
+  "new_source": "assets/sprites/cua-dong_idle.png",
+  "new_source_sha": "66489ae5ff8fdfe1bc7154d92b245ca36b07496f1d0ad6e00314a5b5cfae804f",
+  "max_pck_delta": 150000,
+  "pck_size": 23201560
+}
