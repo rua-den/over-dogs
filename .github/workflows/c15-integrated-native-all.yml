@@ -2,7 +2,7 @@ name: Patch024 integrated exact full native and preserved old258 oracle
 on:
   push:
     branches: [qa/p024-independent]
-    paths: [docs/qa/p024-independent/integrated-target.json]
+    paths: [docs/qa/c15-independent/integrated-target.json, .github/workflows/c15-integrated-native-all.yml]
 permissions: {contents: read, actions: read}
 jobs:
   baseline:
@@ -12,17 +12,17 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          sparse-checkout: docs/qa/p024-independent
+          sparse-checkout: docs/qa/c15-independent
       - id: exact
         shell: bash
         run: |
           set -euo pipefail
           for key in candidate game_tree; do
-            v="$(jq -er ".$key" docs/qa/p024-independent/integrated-target.json)"
+            v="$(jq -er ".$key" docs/qa/c15-independent/integrated-target.json)"
             [[ "$v" =~ ^[0-9a-f]{40}$ ]]
             echo "$key=$v" >> "$GITHUB_OUTPUT"
           done
-          count="$(jq -er '.test_count' docs/qa/p024-independent/integrated-target.json)"
+          count="$(jq -er '.test_count' docs/qa/c15-independent/integrated-target.json)"
           [[ "$count" =~ ^[0-9]+$ ]] && test "$count" -ge 132
           echo "count=$count" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -47,7 +47,7 @@ jobs:
           test "$(git -C product rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
           git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
           test "$(find product/game/tests -maxdepth 1 -name 'test_*.gd' | wc -l)" -eq "${{ steps.exact.outputs.count }}"
-          sha256sum docs/qa/p024-independent/* > "$out/harness.sha256"
+          sha256sum docs/qa/c15-independent/* > "$out/harness.sha256"
           curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
           unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
           printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
@@ -70,7 +70,7 @@ jobs:
           set -euo pipefail
           root="$PWD"; out="$RUNNER_TEMP/c15-integrated-native-all"
           export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-native-all-trace-XXXXXX")"
-          g="$RUNNER_TEMP/godot"; src="$root/product/game"; q13="$root/archived/docs/qa/c13-independent"; q14="$root/archived/docs/qa/c14-independent"; q15="$root/docs/qa/p024-independent"
+          g="$RUNNER_TEMP/godot"; src="$root/product/game"; q13="$root/archived/docs/qa/c13-independent"; q14="$root/archived/docs/qa/c14-independent"; q15="$root/docs/qa/c15-independent"
           run() { local name="$1"; shift; "$g" --headless --path "$src" -s "$@" > "$out/$name.log" 2>&1 || { tail -n 40 "$out/$name.log"; return 1; }; ! grep -E '^FAIL|SCRIPT ERROR|Parse Error|ROUTE_FAIL' "$out/$name.log"; tail -n 4 "$out/$name.log"; }
           run old78 "$q13/old78-oracle.gd"
           grep -F 'OLD78_SUMMARY stages=78 battles=234' "$out/old78.log"
