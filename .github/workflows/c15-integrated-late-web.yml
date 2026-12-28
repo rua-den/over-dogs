@@ -31,12 +31,13 @@ jobs:
           target=docs/qa/c15-independent/integrated-web-target.json
           cp "$target" "$out/"
           get() { jq -er ".$1" "$target"; }
-          candidate="$(get candidate)"; game="$(get game_tree)"; pack="$(get pck_sha256)"; size="$(get pck_size)"
-          [[ "$candidate" =~ ^[0-9a-f]{40}$ && "$game" =~ ^[0-9a-f]{40}$ && "$pack" =~ ^[0-9a-f]{64}$ && "$size" =~ ^[0-9]+$ ]]
+          candidate="$(get candidate)"; game="$(get game_tree)"; size="$(get pck_size)"
+          [[ "$candidate" =~ ^[0-9a-f]{40}$ && "$game" =~ ^[0-9a-f]{40}$ && "$size" =~ ^[0-9]+$ ]]
           test "$size" -le 23750000
           web_run="$(get web_run)"; native_run="$(get native_run)"
           [[ "$web_run" =~ ^[0-9]+$ && "$native_run" =~ ^[0-9]+$ ]]
           for w in "$web_run" "$native_run"; do
+            timeout 1200 gh run watch "$w" --repo rua-den/over-dogs --exit-status --interval 10
             gh run view "$w" --repo rua-den/over-dogs --json headSha,status,conclusion,url > "$out/run-$w.json"
             test "$(jq -r .conclusion "$out/run-$w.json")" = success
           done
@@ -51,7 +52,10 @@ jobs:
           test "$(sed -n '2p' "$RUNNER_TEMP/native/source-tree.txt")" = "$game"
           test "$(find "$RUNNER_TEMP/release" -maxdepth 1 -type f | wc -l)" -eq 10
           (cd "$RUNNER_TEMP/release"; sha256sum --check "$RUNNER_TEMP/proof/candidate-package.sha256")
+          pack="$(awk '$2=="index.pck"{print $1}' "$RUNNER_TEMP/proof/candidate-package.sha256")"
+          [[ "$pack" =~ ^[0-9a-f]{64}$ ]]
           test "$(sha256sum "$RUNNER_TEMP/release/index.pck" | cut -d' ' -f1)" = "$pack"
+          printf '%s\n' "$pack" > "$out/official-pck.sha256"
           test "$(stat -c%s "$RUNNER_TEMP/release/index.pck")" = "$size"
           test "$(gzip -dc "$RUNNER_TEMP/release/engine.bin" | sha256sum | cut -d ' ' -f1)" = ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
           cp "$RUNNER_TEMP/proof/candidate-package.sha256" "$out"
@@ -67,7 +71,7 @@ jobs:
           set -euo pipefail
           out=/tmp/overdogs-c15-qa-web
           export NODE_PATH="$RUNNER_TEMP/c15-npm/node_modules"
-          pack="$(jq -er '.pck_sha256' docs/qa/c15-independent/integrated-web-target.json)"
+          pack="$(cat "$out/official-pck.sha256")"
           for mode in full-unread retry-read; do
             seed=plan/docs/plans/evidence/frontiers/0/unread.json
             if test "$mode" = retry-read; then seed=plan/docs/plans/evidence/frontiers/1/save.json; fi
