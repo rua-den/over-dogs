@@ -1,0 +1,16 @@
+{
+  "old_sha": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+  "new_sha": "aafc0dc37d48b1b3927b72cb576da6381474f50e7845cfe6206d60095a9ad3f0",
+  "old_bytes": 23636436,
+  "new_bytes": 23663112,
+  "new_delta": 26676,
+  "texture_count": 297,
+  "changed_textures": [],
+  "new_paths": [
+    "ui/supply_display.gd.remap",
+    "ui/supply_display.gdc"
+  ],
+  "removed_paths": [],
+  "old_uid_mismatch": [],
+  "headroom_after_reserve": 86888
+}

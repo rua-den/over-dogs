@@ -1,0 +1,37 @@
+# C15 integrated independent Advisor final — exact source and dry PCK
+**GO** for integrated functional gameplay, economy, saves, selected recipes and ordered UI state on exact candidate source and local dry official-engine export. Does **not** approve publication without separate actual Web/Design/QA checks; no physical Android/Windows/controller or human-play claims.
+
+Frozen source commit 3b889e7e7d9a1e74dd075fd2e7b5e487eb75ad52, root 995cab4cf5a0f8849840b9af8373de9bc22fea24, game subtree 565f322436e105e3a5fbf312c4ca676cefab7cd8. Independently copied exact tracked source and verified 1,087 game blobs (zero mismatches, manifest SHA256 08dcfe33b6e089116b6c6b30fbc9b5ad280f79a15d49aa878e10b213c5bc7f3e). Godot 4.8.stable.official.6b1d9928d. Actual dry PCK aafc0dc37d48b1b3927b72cb576da6381474f50e7845cfe6206d60095a9ad3f0, not yet official CI/published package.
+
+Supersession attestation: newer frozen e42d81cdadbe437afb8661aa93e74c3287000cb9 differs only by game/tests/test_terrain_duplicate_export.gd (2 lines) and game/tests/test_ui_roster.gd (5 lines), confirmed by GitHub compare. No runtime/product path changed, and test resources excluded from Web export. This binds existing runtime evidence to unchanged code, not yet to unverified official CI package bytes.
+
+## Exact previous gameplay and saves
+On exact source and repeated actual dry PCK separately:
+- fixed old 1–86 scope, 172 native recorded maps/layouts plus all 172 matching record-off reruns; 14,715 ticks, 10,249 actor events, all 20 Châu chấu placements on 11 original maps. Old row output BYTE-IDENTICAL to exact previous published PCK baseline (aggregate 9edb67f974943f275256f197cec79c1c14b6fceafb3f9517e2bd00e2983e3783). No old selection skips; current registry extends to90.
+- 12 real M41–52 victory receipts in intentionally high-powered synthetic profile, actual first-clear, replay quota, duplicate rejection, primary and backup cold save output BYTE-IDENTICAL, aggregate f2deb9b366f4af72232ec61e20eb73d66c495b5201c094589d4f0640fda9a8f9.
+- Actual integrated M87–90 from GameData.stage, ordered foe arrays, goals, walls, tune/PM5855/6085/6278/6635, neutral M90 closing story match approved selected rows. Exact three old full rosters from genuine M86 fixtures. Twelve actual default fights + twelve matched same-power strategy pairs, actual wins/losses and all event SHA match detached verified design; 89/89 checks both source and dry PCK. All valid actual terminal proof states recognized.
+
+## Actual functional MainScene, not framebuffer simulation
+Independent Godot SceneTree harness instantiates the production Main scene, real SaveStore and actual BattleScreen/Board/result/reward; synthetic fixture setups use approved old generated profile copies from real M78–86 wins, never user data. Native headless controlled UI handler timing only; visual/pixel review is separate. Used actual old story skip/acknowledgement and final receipt/epilogue buttons, real OpenStage handler and Start signal. Default fixed good formations and explicitly named losing/recovered formations. Real battle process and actual actor effects drive the display queue (not a fabricated UI).
+
+Source 3,959/3,959 checks; exact dry PCK same 3,959/3,959. Complete source and pack result/receipt/save report BYTE-IDENTICAL SHA256 e15c3258a4f6bd6c814f68e984bf2bef140cc221f2279cf50bb831bc9daa0067.
+- 16 actual UI battle routes: three entire M87–90 first clear chains (12 first-clear wins), one actual old full-party M87 supplies_lost plus same-roster relocated recovery (included among the wins), three genuine M90 replays.
+- Unread existing M86 story gates M87 and direct OpenStage cannot bypass; actual rendered reward handler marks story, then unlocks M87. All three old teams stay unchanged and require no extra dog/equipment purchase. Real no-reward loss, actual first-clear 1840/1860/1880/1900 rice +10 stones, existing M90 focus + Vàng shards, actual replay 570 rice +3 stones, final story no duplicate.
+- Exact launched native proof bound to current formation. Forged early callback does not consume proof or mutate player/battle counters; repeating actual terminal callback never changes counters/reward a second time.
+- 1,914 actual queue-prefix display observations independently reconstructed from all *dispatched* effects; pending warnings/intact crates/serial match actual Board state even with future events still queued. Queue drain matches canonical native state. Pause freezes actual pending warning state; no invented warning/incorrect future-state display, actual supply loss result UI explanation agrees with native result. Crate remains blocked against actual board tap. Cold save state verified after every settled real battle.
+- This evidence concerns actual functional UI nodes and signals in the official engine, not rendered screenshots or a claim of human touch/phone visual usability.
+
+## Native interrupted save and exact older executable protection
+Six genuine save-write stops on disposable actual old M86 read fixture after real M87 victory, 91/91 checks. First four stops recover exact previous M86 player; fresh actual native proof pays once. Last two recover paid M87, no duplicate. All six resave/reopen exactly the same one-paid result.
+Actual earlier released patch021 PCK ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172 (86 stages) opens interrupted clone sets read-only when any valid newer MAIN/TEMP/BAK exists (five cases), rejects old write and preserves each slot byte-for-byte. Incomplete tmp_partial (old main intact and new temp invalid) remains old-readable without a write; 18/18 checks. Never advise clearing user site data.
+
+## Actual pack size and old visual bytes
+Old patch021 23,636,436 B; exact dry current 23,663,112 B (+26,676 B). 24,000,000 soft cap, 250,000 reserve; 86,888 B available after reserve. Both local pack path sets parsed and MD5 payloads validated, all 297 previous CTEX payloads BYTE-IDENTICAL (existing mip/base/alpha included), no removed previous paths or old UID mapping discrepancy. Only two newly packed paths: ui/supply_display.gd.remap and ui/supply_display.gdc. No new raster. Explicit same-neighborhood courtyard reuses ground-vuon-den.webp (C14); not a new map art claim. Official final Web export must measure same cap and repeat package parity.
+
+## Reproduce from raw selected artifacts
+Use actual exact source checkout and genuine Godot4.8; isolated XDG config/cache/data and disposable QA fixture copies. Existing C15 synthetic historical M86 evidence from docs/plans/evidence/frontiers/{0,1,2}. Absolute script paths and explicit output directories. Commands:
+- c15_integrated_old_gameplay.gd and old_receipts.gd: OD_ADVISOR_ROWS/RECEIPTS/SAVE as in earlier QA report. Run with --path game or --main-pack candidate.pck; compare old baseline files from earlier evidence.
+- c15_integrated_witnesses.gd: C15_WITNESS_WORK pointing to selected rows/report files from earlier QA archive; C15_FRONTIERS actual copied fixture root. Reads actual GameData.stage(n); not injected stages.
+- c15_integrated_advisor.gd: C15_INTEGRATED_OUT existing empty disposable directory, C15_FRONTIERS fixture root; Godot headless --path game or --main-pack exact dry PCK.
+- c15_integrated_rollback.gd: C15_ROLLBACK empty working directory; C15_FRONTIERS; run candidate. Then c15_old_readonly_probe.gd with C15_OLD_PROBE set to rollback/old_probe in actual old patch021 PCK.
+Raw JSON reports and actual actor trace gzip, old game trace/save digest evidence and manifest included.
