@@ -1,4 +1,4 @@
-name: Patch027 unchanged authored M91 actual native routes and exact old save parity
+name: Patch028 unchanged authored M91 actual native routes and exact old save parity
 on:
   push:
     branches: [qa/p027-coral-crab-independent]
@@ -53,8 +53,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          ref: e0672f51cce7d427f9084bdf901622d3bdf21eac
-          path: old026
+          ref: 9a173848545675b8cdd06aaf6a1ebdaf4ed58f08
+          path: old027
           sparse-checkout: game
       - name: Exact frozen source and historical actual native M90 fixtures
         shell: bash
@@ -78,8 +78,8 @@ jobs:
           assert b['stages'][-1]=={'id':91,'chapter':16,'name':'Chốt cửa đầu ngõ','boss':False,'goal':'eliminate','foes':[{'foe':'chuot-lau','cell':6},{'foe':'bo','cell':8},{'foe':'coc','cell':12},{'foe':'doi-kho','cell':2}],'tune_pm':404,'tip':'Đặt cún lên một dấu sàn để mở lối đó. Cả hai hoặc không có: mặc định trái. Cún tự đổi lối khi tới dấu bên kia.','blocked_cells':[],'gate_routes':{'gates':[11,13],'plates':[15,19],'initial':'left'},'first_clear_epilogue':{'id':'loi-xom-mo-lai','text':'Lối nhỏ đã thông. Mấy cô chú lại sang sân nhau, và đàn cún chạy qua dưới nắng. Chuyện hôm nay chỉ có vậy, mà vui.'}}
           a.pop('stages');b.pop('stages');a.pop('chapters');b.pop('chapters');assert a==b
           for fname in ['data/campaign.json','save/save_store.gd']:
-              assert pathlib.Path('old026/game/'+fname).read_bytes()==pathlib.Path('product/game/'+fname).read_bytes()
-          old=json.load(open('old026/game/data/foes.json'));new=json.load(open('product/game/data/foes.json'))
+              assert pathlib.Path('old027/game/'+fname).read_bytes()==pathlib.Path('product/game/'+fname).read_bytes()
+          old=json.load(open('old027/game/data/foes.json'));new=json.load(open('product/game/data/foes.json'))
           o=next(x for x in old['foes'] if x['id']=='cua-san-ho');assert o['art']=='kiln-crab';o['art']='cua-san-ho';o['art_note']='Cua San Hô v001 · atlas Idle riêng, 4 hướng × 2 pose; chưa có Run/Bite riêng.'
           assert old==new
           print('EXACT_OLD91_ALL_CAMPAIGN_SAVE_SCHEMA_ONLY_CORAL_ART_NOTE')
@@ -148,15 +148,15 @@ jobs:
             "$g" --headless --path "$variant/game" --script "$GITHUB_WORKSPACE/docs/qa/c16-independent/authored-rollback-old.gd" -- "$d" "$rb" > "$out/$variant-rollback.log" 2>&1
             grep -Fx 'PASS C16_OLD_ROLLBACK_QA 58/58 old stage count90; actual save files untouched' "$out/$variant-rollback.log"
           done
-      - name: Byte-compare old exact patch026 actual M91 receipts, geometry, native fixtures and saves
+      - name: Byte-compare old exact patch027 actual M91 receipts, geometry, native fixtures and saves
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          out="$RUNNER_TEMP/c16-authored-native-proof"; old="$RUNNER_TEMP/p026-m91-native"
-          gh run download 52251711721 --repo rua-den/over-dogs --name c16-authored-independent-native-route-6eb0969cac05a629f19cfbfed3456b55639f057f -D "$old"
-          test "$(sed -n '2p' "$old/source-tree.txt")" = fce49a7cec1296ae3e163d9ce851e5ecec717504
+          out="$RUNNER_TEMP/c16-authored-native-proof"; old="$RUNNER_TEMP/p027-m91-native"
+          gh run download 52275309548 --repo rua-den/over-dogs --name p028-prior-formation-m91-native-566fed4bb3c67aa7d91df8bbdee1acf40e4bb416 -D "$old"
+          test "$(sed -n '2p' "$old/source-tree.txt")" = b278ec2eb9f2d06cda430abd9a04b72a1a73b01d
           cmp "$old/core-receipts.json" "$out/core-receipts.json"
           for mode in unread read fail-ack loss-recover; do
             for file in geometry.json route-results.json save.json; do cmp "$old/$mode/$file" "$out/$mode/$file"; done
@@ -164,7 +164,7 @@ jobs:
           for mode in unread read loss-recover; do
             for file in before-91.json after-91.json; do cmp "$old/$mode/$file" "$out/$mode/$file"; done
           done
-          printf 'P027_OLD_M91_ALL_RAW_RECEIPTS_GEOMETRY_AND_SAVE_BYTES_EXACT\n' | tee "$out/old-m91-parity.txt"
+          printf 'P028_OLD_M91_ALL_RAW_RECEIPTS_GEOMETRY_AND_SAVE_BYTES_EXACT\n' | tee "$out/old-m91-parity.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
