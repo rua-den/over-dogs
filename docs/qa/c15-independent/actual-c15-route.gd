@@ -179,6 +179,7 @@ func attempt(n:int,target:Array,kind:String,detail:Dictionary={})->bool:
 		ck(not app.player.claim_stage(n,b.sim).ok and snapshot_bytes()==after,"already claimed/actual loss direct proof cannot pay twice")
 	if kind in ["first","replay","cap"]:
 		ck(not app.player.replay_reward(n,b.sim).ok and snapshot_bytes()==after,"consumed same actual win proof cannot earn another replay")
+		ck(not app.player.replay_reward(n).ok and snapshot_bytes()==after,"C15 no-proof direct replay denied without quota/wallet mutation")
 	prior=b.sim
 	attempt_count+=1
 	if kind=="first":
