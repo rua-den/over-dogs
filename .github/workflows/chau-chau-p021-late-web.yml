@@ -1,0 +1,69 @@
+name: Patch021 independent exact official package late M44 touch
+on:
+  push:
+    branches: [qa/chau-chau-p021-independent]
+    paths: [.github/workflows/chau-chau-p021-late-web.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-late-touch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SOURCE_RUN: '52223150264'
+      SOURCE_HEAD: 2e8ff7ceba0c416c97897d4451ed89780e669b2d
+      TARGET_COMMIT: 67c80a8137f5374136e58d7698c827e0029f7a44
+      TARGET_GAME_TREE: 50cf1d6b256e1830807223a966d109b51a562b1c
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/chau-chau-independent
+      - name: Await and download exact successful official export and old native seed
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=/tmp/overdogs-p021-qa-web; mkdir -p "$out"
+          gh run view "$SOURCE_RUN" --repo rua-den/over-dogs --json headSha,status,conclusion,url > "$out/source-before.json"
+          test "$(jq -r .headSha "$out/source-before.json")" = "$SOURCE_HEAD"
+          timeout 600 gh run watch "$SOURCE_RUN" --repo rua-den/over-dogs --exit-status --interval 10
+          gh run view "$SOURCE_RUN" --repo rua-den/over-dogs --json headSha,status,conclusion,url > "$out/source-final.json"
+          test "$(jq -r .headSha "$out/source-final.json")" = "$SOURCE_HEAD"
+          test "$(jq -r .conclusion "$out/source-final.json")" = success
+          gh run download "$SOURCE_RUN" --repo rua-den/over-dogs --name "overdogs-patch021-deploy-$TARGET_COMMIT" -D "$RUNNER_TEMP/release"
+          gh run download "$SOURCE_RUN" --repo rua-den/over-dogs --name "overdogs-patch021-proof-$TARGET_COMMIT" -D "$RUNNER_TEMP/proof"
+          gh run download 52222700252 --repo rua-den/over-dogs --name overdogs-p021-canonical-old-dcdf2399632ef021be9bbab46656c0f1c49d1a59 -D "$RUNNER_TEMP/seed"
+          grep -Fx "$TARGET_COMMIT" "$RUNNER_TEMP/proof/candidate-commit.txt"
+          grep -Fx "$TARGET_GAME_TREE" "$RUNNER_TEMP/proof/candidate-tree.txt"
+          test "$(find "$RUNNER_TEMP/release" -maxdepth 1 -type f | wc -l)" -eq 10
+          (cd "$RUNNER_TEMP/release"; sha256sum --check "$RUNNER_TEMP/proof/candidate-package.sha256")
+          test "$(stat -c%s "$RUNNER_TEMP/release/index.pck")" -eq 23636436
+          test "$(gzip -dc "$RUNNER_TEMP/release/engine.bin" | sha256sum | cut -d ' ' -f1)" = ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
+          printf 'fb028447754c94166efdbdf986db6211e21511d945c21e6175fb9357a247cc62  %s\n' "$RUNNER_TEMP/seed/m43-seed.json" | sha256sum --check
+          cp "$RUNNER_TEMP/proof/candidate-package.sha256" "$out"
+          cp "$RUNNER_TEMP/proof/candidate-commit.txt" "$RUNNER_TEMP/proof/candidate-tree.txt" "$out"
+          cp "$RUNNER_TEMP/seed/m43-seed.json" "$out"
+          sha256sum docs/qa/chau-chau-independent/m44-web.cjs > "$out/qa-harness.sha256"
+      - name: Genuine official WebGL2 release M44 from old SaveStore using touchscreen, cold reload
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=/tmp/overdogs-p021-qa-web
+          npm install --prefix "$RUNNER_TEMP/p021-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/p021-npm/node_modules/.bin/playwright" install --with-deps chromium
+          export NODE_PATH="$RUNNER_TEMP/p021-npm/node_modules"
+          node --check docs/qa/chau-chau-independent/m44-web.cjs
+          expected="$(sha256sum "$RUNNER_TEMP/release/index.pck" | cut -d ' ' -f1)"
+          node docs/qa/chau-chau-independent/m44-web.cjs "$out/late" "$RUNNER_TEMP/release" "$RUNNER_TEMP/seed/m43-seed.json" "$expected" | tee "$out/browser.log"
+          grep -F PATCH021_M44_NATURAL_CLEAR_COLD_RELOAD "$out/browser.log"
+          (cd "$out"; find late -type f -print0 | sort -z | xargs -0 sha256sum > LATE.SHA256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: overdogs-p021-late-web-${{ github.sha }}
+          path: /tmp/overdogs-p021-qa-web
+          retention-days: 14
+          if-no-files-found: error
