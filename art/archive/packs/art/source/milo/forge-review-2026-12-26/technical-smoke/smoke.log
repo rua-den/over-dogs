@@ -1,0 +1,5 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ACTUAL AnimatedSprite2D visited: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0] at fixed-fps=1000 process steps: [0, 34, 67, 101, 134, 167, 200, 234, 267, 300, 334, 367, 400, 434, 467, 500, 534, 567, 600, 634, 667, 700, 734, 767, 800]
+HEADLESS TECHNICAL: 8 static exact sources + 12 directional-run frames; failures=0
+Framebuffer NOT_RUN (dummy renderer; prior local display setup denied AF_UNIX).

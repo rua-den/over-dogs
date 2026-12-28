@@ -1,0 +1,71 @@
+{
+  "status": "CANDIDATE_REVIEW_ONLY",
+  "approved": false,
+  "source_sha256": "02c55d90743fb1016900312fc81f5943870cdf9a9455f8309ec4ccc168ff8bc0",
+  "engineChanged": false,
+  "action": "run",
+  "direction": "E",
+  "pivot": [
+    128,
+    238
+  ],
+  "source_order_one_based": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    1,
+    9,
+    10,
+    11,
+    12
+  ],
+  "duration_ms": [
+    34,
+    33,
+    33,
+    34,
+    33,
+    33,
+    34,
+    33,
+    33,
+    34,
+    33,
+    33
+  ],
+  "registration": {
+    "sourceCell": [
+      362,
+      362
+    ],
+    "scaledCell": [
+      333,
+      333
+    ],
+    "offset": [
+      -40,
+      -42
+    ],
+    "sourceKey": "official historical Sprite Forge raw-sheet-clean.png",
+    "method": "nearest, one transform for all frames; no synthetic poses"
+  },
+  "flightLowestExclusiveY": [
+    239,
+    239,
+    239,
+    239,
+    239,
+    239,
+    238,
+    221,
+    210,
+    208,
+    228,
+    239
+  ],
+  "checks": "Strict legacy processor succeeded. Its feet-aligned output is not the review atlas; this fixed-root crop preserves authored flight. Planted feet exclusive bottom=239 (incl last occupied pixel y238). Existing shadow detail and fit with gear not accepted. No runtime change."
+}

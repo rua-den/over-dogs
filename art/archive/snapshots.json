@@ -1,0 +1,799 @@
+{
+  "base": "7c3ae9e639c33e5650ef89a0ace4b1233af18fb9",
+  "source_snapshot_main": "9a173848545675b8cdd06aaf6a1ebdaf4ed58f08",
+  "branch_snapshot_count": 197,
+  "refs": [
+    {
+      "branch": "archive/html-mvp-lab",
+      "head": "38723feb9328ac823652f0b2f2f8a77b1efac1f0"
+    },
+    {
+      "branch": "art/c13-buu-tram",
+      "head": "6ded74b88b9eb11aa8d5521c83bcb7afed84a8fb"
+    },
+    {
+      "branch": "art/c14-vuon-den",
+      "head": "42100e193b7d8fe6d5e0d2eca9159f8545823bb8"
+    },
+    {
+      "branch": "art/over-dogs-milo",
+      "head": "9c5671c51994b79ee4f465a27f39a81467d01612"
+    },
+    {
+      "branch": "art/patch021-chau-chau",
+      "head": "ff3e41d6208006bffa6c0f1407d3f602a9422230"
+    },
+    {
+      "branch": "art/patch025-cua-dong",
+      "head": "89c270c4f1d46ef04e8b71afed18da6041ec9a56"
+    },
+    {
+      "branch": "art/patch027-cua-san-ho",
+      "head": "ebf6a80f166e9f9cab749d05142ac5633bb92f9a"
+    },
+    {
+      "branch": "art/visual-lock-v002",
+      "head": "48af5ffe0e355eb8279c163ddf53e2c32e76aca2"
+    },
+    {
+      "branch": "docs/c15-neighborhood-feasibility",
+      "head": "25ba157a1af5b3efb7ac79cea8642960733fb583"
+    },
+    {
+      "branch": "downloads/qa76-902e8d4",
+      "head": "2c5ab81997ae30b1f8b597736b23bd3bf40dcdea"
+    },
+    {
+      "branch": "feat/team-formation-board",
+      "head": "86fb47a21ae67ddc8419bd21de39d2c918aec15d"
+    },
+    {
+      "branch": "feature/oc005-dog-skill-icons",
+      "head": "0d46f100bd0e42a767a2d48e482e2cdce3e6e7bd"
+    },
+    {
+      "branch": "feature/oc005-void-vfx",
+      "head": "0c49c42e6345cc18b19f8fae7960f54b7d267e01"
+    },
+    {
+      "branch": "feature/oc005-yard-ux",
+      "head": "f321570129e9624917f136dab53d0e6c18d03040"
+    },
+    {
+      "branch": "feature/oc006-art-quality",
+      "head": "233d960c6deef5235011766c3d2e9bf7d6ff9620"
+    },
+    {
+      "branch": "feature/oc006-modern-theme",
+      "head": "f010c2bb7b17fc7f4b7ff709df68a7f2feca07fc"
+    },
+    {
+      "branch": "feature/oc006-startup-theme",
+      "head": "94bc51d9190929cc54a758d207c3224c24b4195d"
+    },
+    {
+      "branch": "feature/oc007-free-hud",
+      "head": "50ddab5ecda8cd6d5e8798e0903de74f6280683b"
+    },
+    {
+      "branch": "feature/oc008-icon-art",
+      "head": "20cfc5f31d5d424f300da939b023d182d8b85990"
+    },
+    {
+      "branch": "feature/oc009-roster-audit",
+      "head": "adff78216d50dc21ac0fd5a240d1ef963f57abbc"
+    },
+    {
+      "branch": "feature/oc010-octant-contract",
+      "head": "7a8cb8c7d3fa50d8704ba8100691c2c15d60a08c"
+    },
+    {
+      "branch": "fix/battle-icon-first-labels",
+      "head": "913c96d705f295b7709c78eb552d1389b329fa46"
+    },
+    {
+      "branch": "fix/c13-dom-story-sampling",
+      "head": "7b5f28f7a255ba2414d4eaa97c07eb4a389c7254"
+    },
+    {
+      "branch": "fix/c13-localized-fight-heading",
+      "head": "791d0194ce3aec5d6cac3c3cd272b18bb461d248"
+    },
+    {
+      "branch": "fix/c13-map-hidden-rescue",
+      "head": "0b41b704fe4de7cf699521e3c2c73e72acfaf2a8"
+    },
+    {
+      "branch": "fix/yard-arrival-facing",
+      "head": "98544ec9a17ba0753f175c81ae524593fdb14d79"
+    },
+    {
+      "branch": "integration/c13-buu-tram-dom",
+      "head": "5d5758c64f5292366b00e8aa8b0b572601499cd9"
+    },
+    {
+      "branch": "integration/c14-vuon-den",
+      "head": "cc6b36dc38b6309c196b2d88d41e29e4d4263e51"
+    },
+    {
+      "branch": "integration/chau-chau-art-p021",
+      "head": "67c80a8137f5374136e58d7698c827e0029f7a44"
+    },
+    {
+      "branch": "integration/cua-dong-art-p025",
+      "head": "1bc6c13d9b22c757132a5bcdc6c860967a56ce59"
+    },
+    {
+      "branch": "integration/cua-san-ho-art-p027",
+      "head": "e0672f51cce7d427f9084bdf901622d3bdf21eac"
+    },
+    {
+      "branch": "integration/cua-san-ho-art-p028",
+      "head": "7c3ae9e639c33e5650ef89a0ace4b1233af18fb9"
+    },
+    {
+      "branch": "integration/overdogs-continuation-zs",
+      "head": "6bec5fb22fa1d1070eae5a16458018b09ac9f27c"
+    },
+    {
+      "branch": "main",
+      "head": "9a173848545675b8cdd06aaf6a1ebdaf4ed58f08"
+    },
+    {
+      "branch": "plan/c15-feasibility",
+      "head": "a546cd2cc1cea6173317502441afe03e290ce9c2"
+    },
+    {
+      "branch": "plan/c16-gate-route-feasibility",
+      "head": "92449268450be166c981de5d7f0345e157c5aa96"
+    },
+    {
+      "branch": "prototype-supper",
+      "head": "c4ef6c4bace5a79a5173887abcb5ec3fe558183f"
+    },
+    {
+      "branch": "prototype/xom-nho",
+      "head": "c384a03ad4b4bcfa1169ad2047989eff3672b5c8"
+    },
+    {
+      "branch": "qa/c13-dom-source-preflight",
+      "head": "d4cab24caf7a5501009ad80b6d466779a1df1bdb"
+    },
+    {
+      "branch": "qa/c13-recruit-ui-route",
+      "head": "f3be27803eeb2a0972370a1e4b0b62dc0f75f0c7"
+    },
+    {
+      "branch": "qa/c13-relay-independent",
+      "head": "8446952b045a926196cc1c5ed113768a43acef41"
+    },
+    {
+      "branch": "qa/c13-terrain-final",
+      "head": "4390e6496a70267f8df2ba2cd7ebb2bfa11dd042"
+    },
+    {
+      "branch": "qa/c14-advisor-balance",
+      "head": "bceb4ea78e044aa7d7dbc6f59c8037c80a68ccc0"
+    },
+    {
+      "branch": "qa/c14-garden-display",
+      "head": "6c55d62d92382e03796020359fe8e28b926f9a18"
+    },
+    {
+      "branch": "qa/c14-independent",
+      "head": "aa54cbaa14457389bc9a4affd64cd29f2f42e041"
+    },
+    {
+      "branch": "qa/c14-public-patch020-smoke",
+      "head": "f51628e3faea5cd651c4682a979e76d443463b36"
+    },
+    {
+      "branch": "qa/c15-dev-pilot-evidence",
+      "head": "6f02188ae69b7aa1aeb2c6a9f0136d1776084ee6"
+    },
+    {
+      "branch": "qa/c15-independent",
+      "head": "2a8294ea6314141b380d240b37093453e460e240"
+    },
+    {
+      "branch": "qa/c15-independent-m87",
+      "head": "45f369e4af31663cc7b5b02ae41fcc60f8e52964"
+    },
+    {
+      "branch": "qa/c15-oc-pilot-review",
+      "head": "ddb938869ac9120dc19096419e6f03d8d3297f58"
+    },
+    {
+      "branch": "qa/c15-supply-ui-design",
+      "head": "19dfdba8b639e373efb12027ed964332cdcbb8cc"
+    },
+    {
+      "branch": "qa/c16-design-preflight",
+      "head": "0798c93e78479a2db9fde5a8097bb8e05f6b86e0"
+    },
+    {
+      "branch": "qa/c16-dev-pilot-evidence",
+      "head": "430ddf83159bc3cc6fda4d0a276b14dd9cdb91a2"
+    },
+    {
+      "branch": "qa/c16-independent-pilot",
+      "head": "96efbb0a018aa008e77083925b542374be832955"
+    },
+    {
+      "branch": "qa/c16-integrated-m91-independent",
+      "head": "e761a640ca6b56eb69f8b0c44175650b65d6cc1e"
+    },
+    {
+      "branch": "qa/c16-m91-advisor",
+      "head": "3ef0dd19c18881fc655f461b9a85f702668ed8e9"
+    },
+    {
+      "branch": "qa/c16-m91-final-advisor",
+      "head": "e5ac372e3722ea86e9581f791191ca7fa879f12e"
+    },
+    {
+      "branch": "qa/c16-m91-integrated-visual-hold",
+      "head": "e5a7f58c4a2368de716ab8bc53f893d969160536"
+    },
+    {
+      "branch": "qa/c16-m91-oc-private",
+      "head": "bb6776ab019be305f770046771d69264ea14b98f"
+    },
+    {
+      "branch": "qa/c16-m92-detached-hold",
+      "head": "82cff8350eadb3530e5a01c26e70600519c01080"
+    },
+    {
+      "branch": "qa/chau-chau-p021-design",
+      "head": "9c74a5537d27d5bd7258d5ced98e6403d6812758"
+    },
+    {
+      "branch": "qa/chau-chau-p021-independent",
+      "head": "fbaa9afc7878b372c7a384f55f04e48b15cd24dc"
+    },
+    {
+      "branch": "qa/cua-dong-p025-design",
+      "head": "174aba2ac7376de5535093a5104ddaffc8e30f7c"
+    },
+    {
+      "branch": "qa/cua-san-ho-p027-design",
+      "head": "9b7413a5d778f6475c74284643cc6801df6f3455"
+    },
+    {
+      "branch": "qa/cua-san-ho-p028-design",
+      "head": "2f7b758e5959e9a2630c4db50a5b8c191f15164b"
+    },
+    {
+      "branch": "qa/foe-lead-bat-reuse-20261227",
+      "head": "7c523cd81932889236d5c207745bd89e6496e0ef"
+    },
+    {
+      "branch": "qa/formation-board-advisor",
+      "head": "063f877a1bc8ce2b16cf84b147bedd6506681159"
+    },
+    {
+      "branch": "qa/formation-board-design",
+      "head": "b4c801a1574a13d1128253cd5dd857845b0f5aef"
+    },
+    {
+      "branch": "qa/formation-board-oc",
+      "head": "e6300f34bbb460c2e93de2d45196fc5d6f7a62cc"
+    },
+    {
+      "branch": "qa/oc-buou-patch017-native-evidence",
+      "head": "02414720bad45c58861dcc18dbc784f96ca8c518"
+    },
+    {
+      "branch": "qa/p021-public-touch-smoke",
+      "head": "cf127fc380f65c9c38c54ac407783cf29c3ad93d"
+    },
+    {
+      "branch": "qa/p022-lossless-capacity-probe",
+      "head": "d9f8b7541b29b43fe69982311fe6d7a39081eb6a"
+    },
+    {
+      "branch": "qa/p022-public-touch-smoke",
+      "head": "bb0dabfde97ead848ee4cf3ba7aa04d29c614875"
+    },
+    {
+      "branch": "qa/p022-selective-capacity-probe",
+      "head": "07f371ecd0791ca5119f1f2a01a0da3a2fed0e5e"
+    },
+    {
+      "branch": "qa/p023-advisor",
+      "head": "1997ba53716a2f6f0e56ffbc1a4c6eeaa4cf7aaf"
+    },
+    {
+      "branch": "qa/p023-independent",
+      "head": "3359c497b5296041364b9b971f065744f18c8711"
+    },
+    {
+      "branch": "qa/p023-public-touch-smoke",
+      "head": "3fee5a3698ec9203bc54d176c9de76ac44244897"
+    },
+    {
+      "branch": "qa/p024-advisor",
+      "head": "3429cba0d8ceac807bc6f9442068e7a4215e724a"
+    },
+    {
+      "branch": "qa/p024-dev-local-proof",
+      "head": "416098a0bc91a298ef208f533034ffdefdeb4501"
+    },
+    {
+      "branch": "qa/p024-independent",
+      "head": "024cb62ac57eaf061614f974219b9cef5fcf6b5d"
+    },
+    {
+      "branch": "qa/p024-public-touch-smoke",
+      "head": "61765d8d2a8912ada45248a9923f6e71ac176a3f"
+    },
+    {
+      "branch": "qa/p025-advisor",
+      "head": "65e57c950ab842026ec5c6e1fbc8d47c63011406"
+    },
+    {
+      "branch": "qa/p025-cua-dong-independent",
+      "head": "70275510a2e1e9993e1c205491067a748feebaef"
+    },
+    {
+      "branch": "qa/p025-public-touch-smoke",
+      "head": "468f42efa07ed451111ec9677d9d314332cb2d4b"
+    },
+    {
+      "branch": "qa/p026-public-touch-smoke",
+      "head": "d481dd69aadff5708f4e85c02be657fa96d6c7d4"
+    },
+    {
+      "branch": "qa/p027-coral-crab-independent",
+      "head": "d5eed7c4c6c49977f4c63dae4d34ca1f3504c68f"
+    },
+    {
+      "branch": "qa/p027-public-formation-smoke",
+      "head": "a225fde5e644b7ced6ead5d3e34f4721bc76acbd"
+    },
+    {
+      "branch": "qa/p056-native-independent-e81c23d",
+      "head": "ae0978de4fdcc5c6ea5369f8aa1cce4179c90533"
+    },
+    {
+      "branch": "qa/patch017-cdp-transfer-proof",
+      "head": "1c4fb84c764977ccc00d5858f23f54178ac09f34"
+    },
+    {
+      "branch": "qa/patch017-native-independent-bf1b17",
+      "head": "d3aa173d3bd6b5511b77b97c7e0621152ce02ddf"
+    },
+    {
+      "branch": "qa/patch018-native-independent-84f835",
+      "head": "a228b39358fc3e6afcba4dd8778824f6bd1eeac6"
+    },
+    {
+      "branch": "qa/patch021-chau-chau-actual",
+      "head": "073d5097e953795422e462551ea2b47623611191"
+    },
+    {
+      "branch": "qa/patch023-design-native",
+      "head": "80fe3b665615d64c3af8d193c1093a94d3b9019e"
+    },
+    {
+      "branch": "qa/patch023-ux-clarity",
+      "head": "1e3c4ebc7835da04d5318f8b0d9efd1ea479485e"
+    },
+    {
+      "branch": "qa/patch024-selective-capacity",
+      "head": "87441fa9bb7b85f6215e1714a44e222123f1e4fc"
+    },
+    {
+      "branch": "qa/patch025-cua-dong-actual",
+      "head": "5e54dff7ca8f6b776f645ab3c571c2035a7b32a4"
+    },
+    {
+      "branch": "qa/patch027-advisor-baseline",
+      "head": "caa3901267cfaee3b9d6eb59ea2e3fd4299a5d2a"
+    },
+    {
+      "branch": "qa/patch027-cua-san-ho-actual",
+      "head": "21e73d590c235bc80c4a9b9ed22326d1b9abd433"
+    },
+    {
+      "branch": "qa/patch028-cua-san-ho-actual",
+      "head": "34df3bdc2f8e1a215f6acb5d5580127d591db7bf"
+    },
+    {
+      "branch": "qa/ran-nuoc-patch018-native-evidence",
+      "head": "b78262fbd4bbd178dbda46a24aa8d5278afae41b"
+    },
+    {
+      "branch": "qa/team-formation-independent",
+      "head": "1d326fc7436031575ff7357bd5bfd85c0f87dece"
+    },
+    {
+      "branch": "review/p0a5-04-candidate",
+      "head": "fe8f11d8590878de63956f53e6310d33236c5304"
+    },
+    {
+      "branch": "work/25.12.2026-patch001-milo",
+      "head": "9084fc746ef659ae1c576a0dc0a37d0f747d3e1c"
+    },
+    {
+      "branch": "work/art-backlog-20261226",
+      "head": "a04e9feff26135bad169bdfaa838be56e96a840b"
+    },
+    {
+      "branch": "work/art-recover-run-wear-20261226",
+      "head": "1a7d953de7ebad7c755b36e168ac889346895720"
+    },
+    {
+      "branch": "work/battle-idle-pve-ui",
+      "head": "b11a0887df4149a5ab2b61a69f1b9a3f18f139b5"
+    },
+    {
+      "branch": "work/c13-relay-ui",
+      "head": "f7a43be0edd3d607be6377e9fe8dab3fe568fd52"
+    },
+    {
+      "branch": "work/c14-garden-ui",
+      "head": "a4bd2212b7d837c6d852654852abf31018580939"
+    },
+    {
+      "branch": "work/c14-package-headroom",
+      "head": "730bcbf3ac5d6fe185b9e2f70f0f79a6be9ef9a0"
+    },
+    {
+      "branch": "work/c15-m87-supply-guard-pilot",
+      "head": "e42d81cdadbe437afb8661aa93e74c3287000cb9"
+    },
+    {
+      "branch": "work/c16-m91-route-gates-pilot",
+      "head": "73c2773339643356000dc7d085c8eb29ee0c0b6a"
+    },
+    {
+      "branch": "work/deep-space-ground-imagegen",
+      "head": "69707bddd088f36228355b7b8272863d18ba4d37"
+    },
+    {
+      "branch": "work/do-thi-ground-imagegen",
+      "head": "98d3e3491b9ca506164399899afb6a91adea4f72"
+    },
+    {
+      "branch": "work/doi-kho-idle-imagegen",
+      "head": "7d87246b2064a255f2c15d4efc4187d05822a5b9"
+    },
+    {
+      "branch": "work/dong-nuoc-ground-imagegen",
+      "head": "11656ec1e2806606e72abbb9dacd61bdce8b60ce"
+    },
+    {
+      "branch": "work/first-fight-guided-tutorial",
+      "head": "b587566e683ee6eb23e3b88d1973b47100a51881"
+    },
+    {
+      "branch": "work/gameplay-loop-002",
+      "head": "73a46670eae0cc2cf2c4a21840a24b02d807daf7"
+    },
+    {
+      "branch": "work/gameplay-m9-recovery-study",
+      "head": "d30c8020ae54a89c473c3edf39200a25c46608dc"
+    },
+    {
+      "branch": "work/gameplay-recovery-003",
+      "head": "df14715cb1c1fcf13f4a3e2abec21767b8fc2203"
+    },
+    {
+      "branch": "work/gieng-co-ground-imagegen",
+      "head": "a50ed2f5a1541927a5c144bf301e4f0b0073ffd7"
+    },
+    {
+      "branch": "work/kho-thoc-ground-imagegen",
+      "head": "0f72aee128eccc93c3b64811e93b6539f09457a8"
+    },
+    {
+      "branch": "work/lien-vung-ground-imagegen",
+      "head": "c9160594d332b327d7c49eda54616d2bc525cb35"
+    },
+    {
+      "branch": "work/live-dog-intro-idle",
+      "head": "3b5219d4ff03e6a0a14b4442d967ef78654fe39d"
+    },
+    {
+      "branch": "work/mang-tiep-suc-ground-imagegen",
+      "head": "4c8b3bb1bd2cab08e1065673340a413b5f1234ef"
+    },
+    {
+      "branch": "work/milo-e-run-forge-prep",
+      "head": "2309d05b0e0521f00da4da04dde65198e61672a1"
+    },
+    {
+      "branch": "work/milo-forge-pilot-v003",
+      "head": "69ebb02da6e9747a3174a62e8d34ed85bb02f5c3"
+    },
+    {
+      "branch": "work/milo-idle-diagonals-v003",
+      "head": "05c0726d5d81e861628c4143ef8be452e7a994b2"
+    },
+    {
+      "branch": "work/milo-local-app-diagnostic",
+      "head": "bdc7b0b524fa1fc0535e7b659bc9a61f91cfa23f"
+    },
+    {
+      "branch": "work/milo-v002-run-red-collar-fit",
+      "head": "7c684977e9efd0176b59b3f2c1d525b773fbed43"
+    },
+    {
+      "branch": "work/oc-buou-idle-imagegen-v001",
+      "head": "c15aa4aa20e2891c8c4b4682695eea706926b495"
+    },
+    {
+      "branch": "work/oc-icon-first-integration",
+      "head": "de730ce86b31ee35bfaf35de8bcf6e7a40a76e0b"
+    },
+    {
+      "branch": "work/oc-inventory-patch003",
+      "head": "59a9206b7b330ccf3181b4d5bd7edc4e20ef29d0"
+    },
+    {
+      "branch": "work/oc-onboarding-icons-patch002",
+      "head": "125d057c04663c3c2742d4485dfa62b92157e2f0"
+    },
+    {
+      "branch": "work/oc-overdogs-rounded-p009",
+      "head": "de3630069a80b4d075f4b5606f2c6cc099361cdc"
+    },
+    {
+      "branch": "work/oc-soft-rounded-ui-p009",
+      "head": "91e06ceb0358615d50ad7b96a849cd37ec0fc98d"
+    },
+    {
+      "branch": "work/oc-v4-onboarding-recovery",
+      "head": "1905e72b2f0c9cb5f8fdd08fd53ff975d090ae59"
+    },
+    {
+      "branch": "work/oc010-core-loop-integration",
+      "head": "2920f0bd79effedf550a71021b0207721e9f822c"
+    },
+    {
+      "branch": "work/oc010-core-loop-ux",
+      "head": "94bb26242ff6aa7c7abdcb83bd876fd1d4e0458f"
+    },
+    {
+      "branch": "work/oc010-level-hint-focus",
+      "head": "06b5da8360b920d8bc3ed73fd04a5d84262078a6"
+    },
+    {
+      "branch": "work/oc011-core-loop-integration",
+      "head": "835b687a0e5bb9eec528ab1f5ade5931568fcdd4"
+    },
+    {
+      "branch": "work/oc011-core-loop-plan",
+      "head": "0f99208497f5241367bd95982f3f4e2bf90b0b1f"
+    },
+    {
+      "branch": "work/oc011-engagement-core",
+      "head": "f9eaa15b511f8c433765c8b86610bd7644798b2a"
+    },
+    {
+      "branch": "work/oc011-mobile-clarity",
+      "head": "f78cfae0dd80d440b52fb728bcbe227f94aa15d6"
+    },
+    {
+      "branch": "work/oc012-tactical-learning",
+      "head": "25f110701879726eb0af343a280b2706c07cf070"
+    },
+    {
+      "branch": "work/oc012-tactical-learning-integration",
+      "head": "2b393b4c91add3515738896ac7be892a4709bb14"
+    },
+    {
+      "branch": "work/oc012-tactical-learning-plan",
+      "head": "b845c258430f81bb86f6904e9a8e299c2aae4e5f"
+    },
+    {
+      "branch": "work/od-grid-photo-p004",
+      "head": "8dbb6c8810661a0e5e0f27b34356bfa651a04f49"
+    },
+    {
+      "branch": "work/overdogs-bap-lap-bao-run",
+      "head": "783291f3285ffac01762fd74fe6ba90af00f8f10"
+    },
+    {
+      "branch": "work/overdogs-free-hud-patch007",
+      "head": "71cc41da1da944bdf104641339ad73e6338dafc5"
+    },
+    {
+      "branch": "work/overdogs-full-run-kiln-trial",
+      "head": "832b8b8d8988fb06f78d703416ed8b26e8d22dca"
+    },
+    {
+      "branch": "work/overdogs-icon-art-patch008",
+      "head": "ea2ca31057edf3423c1bbe5e6bf85cfd15c5c72e"
+    },
+    {
+      "branch": "work/overdogs-kiln-gear-media",
+      "head": "8610bc9c6ba4a03b49d8a941a4b95c9ef8f8eddb"
+    },
+    {
+      "branch": "work/overdogs-lap-bao-idle",
+      "head": "17eecad154f5c157ae2a135b17ec2a6477e7fd49"
+    },
+    {
+      "branch": "work/overdogs-media-levels",
+      "head": "f0bacb8d39680b94c77a16b68c3a888e46437248"
+    },
+    {
+      "branch": "work/overdogs-milo-muc-run",
+      "head": "7ef7c870d5021955146a0b7094d4488ffe757347"
+    },
+    {
+      "branch": "work/overdogs-modern-visual-patch006",
+      "head": "9db65013310d7ee91d68fd451a38f2d2f3564976"
+    },
+    {
+      "branch": "work/overdogs-moving-wardrobe",
+      "head": "fe35691d1e2217ff8ca344a27f51687ce9bddf2c"
+    },
+    {
+      "branch": "work/overdogs-muc-bap-idle",
+      "head": "772cfc4ce250375da61fd50af6c5545f1af8752c"
+    },
+    {
+      "branch": "work/overdogs-oc-wave2",
+      "head": "bf4b4bcc6a4a57866fc57ef45955b02d4819e409"
+    },
+    {
+      "branch": "work/overdogs-original-media",
+      "head": "4f84593799d9a02bbd598884d52c6b4d7ff2e97f"
+    },
+    {
+      "branch": "work/overdogs-restoration-map-and-13th-dog-plan",
+      "head": "833de3033ac738b8bf1a2b60d85a495ed0510440"
+    },
+    {
+      "branch": "work/overdogs-run-art-a",
+      "head": "38d98eae7886d80f396337d443e648725fa5a3b5"
+    },
+    {
+      "branch": "work/overdogs-run-art-b",
+      "head": "fd2506eb58bc6b92d9c3046117f1be414ad4f736"
+    },
+    {
+      "branch": "work/overdogs-run-five",
+      "head": "c0167f65c353e78d1248a3b28811fe54e45d6adf"
+    },
+    {
+      "branch": "work/overdogs-run-visual-audit",
+      "head": "584bf2a02d3145b6748200277b4819731ece250f"
+    },
+    {
+      "branch": "work/overdogs-space-foe-concepts-wip",
+      "head": "0bfffbc60b63a57c02d7ba9ebd38187a698e1dd7"
+    },
+    {
+      "branch": "work/overdogs-v14-audio-settings",
+      "head": "b00a5d6596d449ae3909cd49b5aefb9fa80ef54b"
+    },
+    {
+      "branch": "work/overdogs-v15-wardrobe-evidence",
+      "head": "48c31129eb7fc1baaa8b11a0fc5c494db7954f97"
+    },
+    {
+      "branch": "work/overdogs-v16-wardrobe-evidence",
+      "head": "ea60c5941e1edda121af7a309ea7d467d9f1326c"
+    },
+    {
+      "branch": "work/overdogs-v17-wardrobe-evidence",
+      "head": "ffe3f4a8f47b4d19c8d80e8d0f14fb95963505b5"
+    },
+    {
+      "branch": "work/overdogs-v18-wardrobe-evidence",
+      "head": "edc162a6f338e6563cb34cd23e5fe3b968939301"
+    },
+    {
+      "branch": "work/overdogs-vang-idle-beagle",
+      "head": "09b77f6e56ba70a738530b63d9d977986fc30cc1"
+    },
+    {
+      "branch": "work/overdogs-vang-run8-wip",
+      "head": "669436c7e135edbc3d7be685cc3f37c74bd89a72"
+    },
+    {
+      "branch": "work/overdogs-void-art-patch005",
+      "head": "97ad7762086d2217e025a044c949a9a90be8e0ba"
+    },
+    {
+      "branch": "work/p0-fresh-entry-tutorial-20261226",
+      "head": "92efd3fda430e4271eaf8147a265c27bbd890e2f"
+    },
+    {
+      "branch": "work/p0-web-battle-checkpoints-20261226",
+      "head": "10e00c5daab4f5b2e93b624b3c45d8b1e56f97ea"
+    },
+    {
+      "branch": "work/p0-web-battle-defer-20261226",
+      "head": "47f3e13afc30c65449a1c937fdae5279a0ab1953"
+    },
+    {
+      "branch": "work/p0-web-battle-direct-card-20261226",
+      "head": "9b7f5af41d00f5b2e0f8523eab3b7acf767b4a9a"
+    },
+    {
+      "branch": "work/p0-web-battle-reparent-20261226",
+      "head": "2a5b1ea755edebd91200884fac9a12ff348a1411"
+    },
+    {
+      "branch": "work/p0-web-board-motion-type-20261226",
+      "head": "abd182330f04b724cd0db60d8dcde7c50088fd06"
+    },
+    {
+      "branch": "work/p0-web-late-progress-guard-20261226",
+      "head": "da02740f358633cc2dea4a4a457c3b5379d26f28"
+    },
+    {
+      "branch": "work/p056-web-start-patch016",
+      "head": "e81c23d33e319145a91cac8ac798ad8c3b23db45"
+    },
+    {
+      "branch": "work/p0b-compare-boards",
+      "head": "5068298c1686f682e92aa28723a08750462081d0"
+    },
+    {
+      "branch": "work/patch023-ux-clarity",
+      "head": "30a30de2c8f70fbfff625cba78fbdf1077578a21"
+    },
+    {
+      "branch": "work/patch024-selective-lossless-export",
+      "head": "d9027250a12542eb79a6a561e27177916392847a"
+    },
+    {
+      "branch": "work/phong-tuyen-quy-dao-ground-imagegen",
+      "head": "b7030ce0790af09244651f1bb003a495830896d9"
+    },
+    {
+      "branch": "work/playtest-dog-profile-yard-map",
+      "head": "31272ee8faf3ec169565b3a2e78d22ae489e1b73"
+    },
+    {
+      "branch": "work/ran-nuoc-idle-imagegen-v001",
+      "head": "8e46edd8138244e449bf6c6b9a95409664c3c76c"
+    },
+    {
+      "branch": "work/ruong-ngo-ground-imagegen",
+      "head": "02a98d86b2f72d562187c6764bc0238eeb123273"
+    },
+    {
+      "branch": "work/site-pck-size-guard",
+      "head": "fe012e94ae6251d4c25490341a3f36c9b305a197"
+    },
+    {
+      "branch": "work/site-verification-continuation",
+      "head": "9d8fc1658eb7a0d7e5a9033f4fd4f67be406d357"
+    },
+    {
+      "branch": "work/story-recruit-relay",
+      "head": "6a270dcd9c78301f1ad3f8d1e5c2ade90fc0afe8"
+    },
+    {
+      "branch": "work/supper-motion-roster",
+      "head": "05f3781f53b5dcae9e06677fd29a619f65b21508"
+    },
+    {
+      "branch": "work/tower-ground-imagegen",
+      "head": "2fc3504ba9d45fb529f9974f886ab50d37d1364b"
+    },
+    {
+      "branch": "work/vang-four-direction-run",
+      "head": "b8495a924ccc3516fbf03e08958fe93a4f471853"
+    },
+    {
+      "branch": "work/web-terrain-lossless-dedup",
+      "head": "4b6f354580d36f33078c097c8fd72e1994caa25d"
+    },
+    {
+      "branch": "work/xom-nho-playable-assets",
+      "head": "07397b285f2c07addd7c6ff0b702b8f65e1943bc"
+    },
+    {
+      "branch": "frozen-p028-candidate",
+      "head": "7c3ae9e639c33e5650ef89a0ace4b1233af18fb9"
+    }
+  ]
+}

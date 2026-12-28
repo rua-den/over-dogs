@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+cel=0 alpha32 bbox inclusive=(15, 71, 111, 118) digest=230d64b1864990f88eb46c52d5b4f244f51d44bd5b66e89a7aedef40e038d133
+cel=1 alpha32 bbox inclusive=(16, 71, 111, 118) digest=85e0a906abe84e468e374edefca729cb0864a81902a5d758778b30866028c5d0
+cel=2 alpha32 bbox inclusive=(24, 72, 103, 118) digest=c40c6bdf4e4a10aa4519b6fb9e98da20c4f68190b4068dcdab48bc095357e3ad
+cel=3 alpha32 bbox inclusive=(23, 72, 103, 118) digest=dc7be8b0a7394d698b74bcc653fab39c8678df8e3acde968689e00a1bb135f1c
+cel=4 alpha32 bbox inclusive=(23, 71, 104, 118) digest=9cfabe3846a463a6a0b2946e958c7339aa33b466adf2ac1b52f075702eafd37e
+cel=5 alpha32 bbox inclusive=(23, 71, 104, 118) digest=97390c0bfd07745d34ac457a363073770da19f26f52d76cbf3838016ffac0ca3
+cel=6 alpha32 bbox inclusive=(18, 71, 109, 118) digest=0949b7004569d6113348375f6b9bb814c136a35513ee62a0d025360e0060e555
+cel=7 alpha32 bbox inclusive=(18, 71, 109, 118) digest=10ac7452c1ab5da74586b044c2b814ddd3a6602b50338710f4be0425dfcc7bb5
+GODOT_NATIVE_DECODE_PASS 8/8 authentic distinct RGBA cels; paired contact samples stable; NO graphical rendering

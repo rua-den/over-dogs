@@ -1,0 +1,17 @@
+{
+  "s": {
+    "master": "s.png",
+    "decision": "FACING_READABLE_QC_PENDING",
+    "note": "Face stays centered and both forepaws alternate. Their arc is modest at 48 px: inspect during locomotion before approval."
+  },
+  "ne": {
+    "master": "ne.png",
+    "decision": "FACING_READABLE_QC_PENDING",
+    "note": "Rump, back, and forepaw distinguish the away/right diagonal. Evaluate foot travel independently in the yard."
+  },
+  "se": {
+    "master": "se02.png",
+    "decision": "FACING_READABLE_QC_PENDING",
+    "note": "SE02 now shows two eyes, forward chest, off-center muzzle and tail to the left. The original SE01 read as profile; review the pair. Paw overlap still needs independent gameplay QC."
+  }
+}

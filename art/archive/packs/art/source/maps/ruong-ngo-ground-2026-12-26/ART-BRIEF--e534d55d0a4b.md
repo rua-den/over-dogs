@@ -1,0 +1,8 @@
+# Ruộng ngô ground – M41–50
+**Status:** PLANNED · separate source lease, no new image. Base main 9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1 after C12 qualified. Only call after independent C4 dual-context preview art decision; no alternate provider or duplicate. Exact prompt.txt trimmed trailing newline, no changes; transparent_background=false.
+| Ref RGB PNG | Repo path and blob | SHA256 exact decoded PNG |
+|---|---|---|
+| ground-ngo-tre | game/assets/bg/ground-ngo-tre.webp – a77524f18b9efd3e69a44ff2aa0d6b7b719ac5d5 | 400cc3826b19152f3acab83e88d761e0d0c562e8c345e0cd25ef8dacd2680495 |
+| ground-dau-lang | game/assets/bg/ground-dau-lang.webp – ba8b778a8a5c0f7fc7c37579a928a9e5b765c2f4 | 888d6f427f5e8f518db5a32b72b402bd5a6d7a5c4fa2e7c2a52dedf65c513743 |
+| ground-bo-muong | game/assets/bg/ground-bo-muong.webp – bc89376ab4cea9f2d5ce949ff22d14013efe8158 | 811d86fa8033e9b2540289a9fff68eaee61dc99238149108b90d332f81ba92f5 |
+C5 current map/board ground-dau-lang temp, M41–50 no separate stage override; preserve original M8/9. Qualify actual first/map-end, source paths all ten levels, board both 320/412 and genuine existing concealment/hold and scare cue states. Board majority quiet ground with recognizable maize/hut hint retained at both widths; map-only crop derived from same source as needed. Preserve raw, native provenance, original prompt, exact derived hashes; do not change collision, concealment, enemy art, mechanics, economy or save. Keep art_temporary=true until actual dual-role visual review and real native source-specific QA; no version bump until previous batch qualified. Windows/controller/physical Android not run.

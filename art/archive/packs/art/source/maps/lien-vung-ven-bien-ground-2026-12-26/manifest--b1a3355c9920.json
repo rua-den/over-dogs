@@ -1,0 +1,37 @@
+{
+  "status": "DERIVED_AWAITING_NATIVE_BOTH_OVERRIDE_REVIEW",
+  "generated_via": "one genuine distinct coastal ImageGen call after approved C9 chapter map/default M67 native visual",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 2199516,
+    "sha256": "3a694ff0e91fe776064c0d9296b53e5cf34bd9c025ad5d38c3f64349648b230e",
+    "git_blob": "3ed0c2ba2eb50360aa414d2fe6e1a93d50740f83",
+    "archive": "5e0a39600db8db63003254ecfb7f44049e44ef20"
+  },
+  "board": {
+    "path": "ground-lien-vung-ven-bien.webp",
+    "runtime": "game/assets/bg/ground-lien-vung-ven-bien.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 422984,
+    "sha256": "9d4abd84c13de0defbc0fb188a2d6d6b03a33b8d6498e10ac59b4cac0f8671cd",
+    "git_blob": "50f63916c7459c63857273b2d8df08fbb0be0c70",
+    "operation": "full original square 1254² uniform Lanczos lossless WebP method6 RGB; mipmaps true, no map derivative"
+  },
+  "chapter": 9,
+  "stage_override_stages": [
+    68,
+    69
+  ],
+  "baseline_override": "ground-ben-nuoc",
+  "chapter_base_approval": "434844b426d8818b5ee3ac5ab750ceb3522339dc",
+  "map_unchanged": "game/assets/bg/map-lien-vung.webp",
+  "art_temporary": true,
+  "native_qualification": "PENDING_BOTH_ACTUAL_BOARDS"
+}

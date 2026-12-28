@@ -1,0 +1,41 @@
+extends SceneTree
+func _init() -> void:
+    call_deferred("_verify")
+func fail(message: String) -> void:
+    printerr(message); quit(1)
+func _verify() -> void:
+    var data = JSON.parse_string(FileAccess.get_file_as_string("res://manifest.json"))
+    if typeof(data) != TYPE_DICTIONARY:
+        fail("manifest unreadable"); return
+    var res = load("res://sample.tres") as SpriteFrames
+    if res == null:
+        fail("SpriteFrames could not load"); return
+    var dog := AnimatedSprite2D.new()
+    root.add_child(dog)
+    dog.sprite_frames = res
+    dog.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    dog.offset = Vector2(-64, -119)
+    dog.centered = false
+    for d in data.facing_order:
+        var anim = StringName("run_" + str(d))
+        if !res.has_animation(anim) or res.get_frame_count(anim) != 12 or !res.get_animation_loop(anim):
+            fail("bad sequence " + str(d)); return
+        dog.play(anim)
+        var decoded := {}
+        for i in 12:
+            dog.frame = i
+            var tex = res.get_frame_texture(anim,i) as AtlasTexture
+            if tex == null or tex.region != Rect2(i*128,0,128,128):
+                fail("incorrect region " + str(d)); return
+            var pixels = tex.atlas.get_image().get_region(Rect2i(i*128,0,128,128))
+            if pixels.get_used_rect().size.x < 12:
+                fail("empty or invalid decoded cell"); return
+            var digest = HashingContext.new(); digest.start(HashingContext.HASH_SHA256);digest.update(pixels.get_data())
+            var key = digest.finish().hex_encode()
+            if decoded.has(key):
+                fail("duplicate decoded pose " + str(i) + " in " + str(d)); return
+            decoded[key]=true
+        print("PASS Godot direction ",d,": imported atlas, twelve unique decoded poses and SpriteFrames regions")
+    print("PASS ",data.facing_order.size(),"/8 candidate direction(s); static art and orientation require visual review")
+    dog.queue_free(); quit(0)
+

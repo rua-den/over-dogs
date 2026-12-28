@@ -1,0 +1,91 @@
+{
+  "schema": "milo-e-anchored-study-v1",
+  "direction": "E",
+  "cycle_ms": 400,
+  "pivot": [
+    128,
+    238
+  ],
+  "runtime_enrolled": false,
+  "art_verdict": "NOT_ASSESSED",
+  "anchor_atlas_sha256": "22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d",
+  "frames": [
+    {
+      "kind": "anchor",
+      "source": "assets/milo/v002/run.png",
+      "index": 0,
+      "anchor_index": 0,
+      "start_ms": 0,
+      "duration_ms": 50,
+      "pixel_sha256": "413348678972a3242b395f9beb50e0258178e1a5ea7e426bedc1f2191674aa52",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "kind": "inbetween",
+      "source": "pose-1.png",
+      "authored_from": "Pinned Forge ImageGen direct edit, midpoint/raw.png SHA256 0b918729ed4369b35924edf4363e6171bf2955989c360a9bd39f52ef57028d21; raw git blob 766d150640c5b890f63c9e1bd6681e53392f5202; normalize.py fixed inverse canvas, official magenta removal, boundary chroma cleanup; authored whole-cell t50 (no canon replacement/interpolation/warp)",
+      "file_sha256": "28fcc1264c9ab81bae8595180f53fb325ae4ec593f5474c5e34d42ffa3277683",
+      "index": 1,
+      "anchor_index": 0,
+      "start_ms": 50,
+      "duration_ms": 50,
+      "pixel_sha256": "fceb2524ec622abf0202e8928af16489161f7ff589dc8be092486190bc497eb8",
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "kind": "anchor",
+      "source": "assets/milo/v002/run.png",
+      "index": 2,
+      "anchor_index": 1,
+      "start_ms": 100,
+      "duration_ms": 100,
+      "pixel_sha256": "4b216cafe04d97f1a71a6293b47e4c0a9c9501c9af9c4e9cffd6078e30495a9a",
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "kind": "anchor",
+      "source": "assets/milo/v002/run.png",
+      "index": 3,
+      "anchor_index": 2,
+      "start_ms": 200,
+      "duration_ms": 100,
+      "pixel_sha256": "e245aeb3eaada6f754e506213506c84fd2585296e2e0d3c352cf2ae853446882",
+      "rect": [
+        768,
+        0,
+        256,
+        256
+      ]
+    },
+    {
+      "kind": "anchor",
+      "source": "assets/milo/v002/run.png",
+      "index": 4,
+      "anchor_index": 3,
+      "start_ms": 300,
+      "duration_ms": 100,
+      "pixel_sha256": "cb5efe10b9d4bf278c8588620167f25ceae7e3d72e72ede292e1f014bf72851e",
+      "rect": [
+        1024,
+        0,
+        256,
+        256
+      ]
+    }
+  ]
+}

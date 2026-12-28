@@ -1,0 +1,28 @@
+{
+  "status": "PLANNED_SOURCE_ONLY_AWAITING_TRIAL_AND_CALL_GO",
+  "asset": "oc-buou",
+  "raw": null,
+  "source": "164f9ddde4447612e3ca3f209924838fe4968af1",
+  "target": {
+    "cell": 128,
+    "grid": [
+      2,
+      4
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "pivot": [
+      64,
+      119
+    ],
+    "ms": [
+      480,
+      420
+    ]
+  },
+  "max_pck_delta_bytes": 180000
+}

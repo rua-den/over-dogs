@@ -1,0 +1,67 @@
+{
+  "status": "DERIVED_AWAITING_NATIVE_REVIEW",
+  "generated_via": "one genuine native ImageGen call exact prompt.txt after C4–6 preview GO and patch008 candidate freeze; separate isolated C7 lane",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1869686,
+    "sha256": "b1eef0142d47c9ccd7c08737fc5dd5a0c455d30158fa30eb6e93afc1cbb2c0ed",
+    "git_blob": "86af6c7b261529c5de67dfe1f26693ad499d59ad",
+    "archive": "1bab39c0b75c9b04bb0449420d34919df5dd872c"
+  },
+  "board": {
+    "path": "ground-dong-nuoc.webp",
+    "runtime": "game/assets/bg/ground-dong-nuoc.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 365346,
+    "sha256": "66246357d004b1af36d812b11227ef5a438c91c8cb4e22cefd56a733bc0459d0",
+    "git_blob": "5478aa83cf3015132506a932fe38a36d6b4c387b",
+    "operation": "full original square 1254² uniform Lanczos lossless WebP method6 RGB; mipmaps true"
+  },
+  "map": {
+    "path": "map-dong-nuoc.webp",
+    "runtime": "game/assets/bg/map-dong-nuoc.webp",
+    "crop_box": [
+      934,
+      0,
+      1254,
+      320
+    ],
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 326162,
+    "sha256": "359e0f4f5b8196db59820db3c5d6767bc00a34267d554391d39fed0b6a5e543c",
+    "git_blob": "0be44cb6bcb91e167ca1348a3d454e455024eefc",
+    "operation": "Design-chosen upper-right 320² crop preserves reed/mooring river horizon; uniform Lanczos lossless WebP method6 RGB; mipmaps true; unchanged normal tint/parallax",
+    "status": "PENDING_ACTUAL_NATIVE_MAP_REVIEW"
+  },
+  "baseline": "9fc6b0cdb98a4af0bbe60a1058b59a60d0aff9a1",
+  "baseline_actual_commit": "59ef88d312c2c55db9263a5f8386526173f8de6d",
+  "baseline_actual_frame_run": 51917116739,
+  "baseline_checks": 669,
+  "baseline_frames": 26,
+  "chapter": 7,
+  "stages": [
+    61,
+    62,
+    63
+  ],
+  "prior_art": "ground-ben-nuoc",
+  "art_temporary": true,
+  "native_qualification": "PENDING",
+  "en320_cta_baseline": {
+    "commit": "e7243eb01b458191cfaf1ad98dfca2cc56316c04",
+    "run": 51917333818,
+    "checks": 166,
+    "frames": 4,
+    "scope": "M61 actual frontier/replay, 56 logical px CTA rect [68,591,284,56], logical viewport 360×640, bottom647 (7 logical px clipped); center accessible in this witness, real pointer reached setup in both. Existing defect, no claim fixed by art. Final requires entire actual CTA + pointer reachability."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "status": "DESIGN_PREP_GO_NATIVE_RUNTIME_PREVIEW_PENDING",
+  "raw": {
+    "sha": "50590ead5c783b2d2b2bc9e4a70644af74e67859",
+    "sha256": "2f42da24055fa64ef32604f613bd568a9a96225e5682818ec1aab5faf26eae8a",
+    "bytes": 608152,
+    "dimensions": [
+      887,
+      1774
+    ],
+    "rgba": true
+  },
+  "archive": "78618cc611eac5b207c4c39a9d10ac4981a841c6",
+  "derived": {
+    "path": "doi-kho_idle.png",
+    "runtime": "game/assets/sprites/doi-kho_idle.png",
+    "git_blob": "16eb10da6f9344178c7373e5ecb124380d2edd0a",
+    "sha256": "df132177d93ebbcd7c898e0a5dc9762318aa22f7b3ec52d715421170823b589f",
+    "dimensions": [
+      256,
+      512
+    ],
+    "bytes": 66329,
+    "rgba": true,
+    "actual_native_ctex_sha256": "26dbbc405e0eafb2f1e47d3aad47962c0cb365b05e352716dc2d6ce705012bb2",
+    "actual_native_ctex_bytes": 82640,
+    "mode": "lossless0",
+    "mipmaps": true,
+    "cell": 128,
+    "pivot": [
+      64,
+      119
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "ms": [
+      480,
+      420
+    ],
+    "unique_authored_poses": 8,
+    "thumbnail_alpha_threshold": 32,
+    "thumbnail_bounds": [
+      24,
+      70,
+      81,
+      50
+    ]
+  },
+  "actor": {
+    "id": "doi-kho",
+    "old_art": "crow",
+    "new_art": "doi-kho",
+    "scope": "Only art and truthful note; existing tag and all game values exact, 41 other foe refs unchanged"
+  },
+  "expected_native": "actual UnitToken four-facing timed 480/420 loop + 16 same-input stage starts, actual native visible named Map/Board and mixed M40 real summon/swoop at both 320VI/412EN",
+  "technical_qualification": "PENDING",
+  "visual_qualification": "PENDING_ACTUAL_RUNTIME",
+  "package": "PENDING"
+}

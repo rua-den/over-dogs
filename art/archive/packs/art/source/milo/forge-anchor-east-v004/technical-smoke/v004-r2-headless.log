@@ -1,0 +1,9 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+slot=0, ms=50, bbox=[P: (12, 57), S: (232, 181)], sha=413348678972a3242b395f9beb50e0258178e1a5ea7e426bedc1f2191674aa52
+slot=1, ms=50, bbox=[P: (13, 58), S: (231, 180)], sha=fceb2524ec622abf0202e8928af16489161f7ff589dc8be092486190bc497eb8
+slot=2, ms=100, bbox=[P: (14, 54), S: (227, 184)], sha=4b216cafe04d97f1a71a6293b47e4c0a9c9501c9af9c4e9cffd6078e30495a9a
+slot=3, ms=100, bbox=[P: (14, 53), S: (229, 185)], sha=e245aeb3eaada6f754e506213506c84fd2585296e2e0d3c352cf2ae853446882
+slot=4, ms=100, bbox=[P: (14, 56), S: (229, 182)], sha=cb5efe10b9d4bf278c8588620167f25ceae7e3d72e72ede292e1f014bf72851e
+Framebuffer NOT_RUN
+Godot sprite [(0, 0), (1, 51), (2, 101), (3, 200), (4, 300), (0, 400), (1, 450), (2, 500), (3, 600), (4, 700), (0, 800)], failures=0; mobile/runtime/art NOT_RUN

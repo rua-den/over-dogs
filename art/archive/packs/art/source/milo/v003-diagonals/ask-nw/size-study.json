@@ -1,0 +1,20 @@
+{
+  "nominal_master_match": 0.9965454175980492,
+  "raw_image_shape": [
+    1024,
+    1536,
+    3
+  ],
+  "raw_keyed_bbox": [
+    47,
+    74,
+    632,
+    941
+  ],
+  "diagnostic_pixels_size": [
+    146,
+    217
+  ],
+  "raw_sha256": "727d10af65a254726c1aec3060881da31b5f2487607383ac98b15220e4e463ed",
+  "note": "Nominal fixed-grid equality diagnostic, not upstream strict readback. Raw keyed output not accepted palette/rig."
+}

@@ -1,0 +1,100 @@
+{
+  "scope": "OC independent Web package verification, source/art-only patch028",
+  "candidate": "7c3ae9e639c33e5650ef89a0ace4b1233af18fb9",
+  "game_tree": "cd0d94b89fbc50e6f4d1229d4e33073d1a1da91b",
+  "main_before": "9a173848545675b8cdd06aaf6a1ebdaf4ed58f08",
+  "official_run": 52306650796,
+  "official_qa": "34df3bdc2f8e1a215f6acb5d5580127d591db7bf",
+  "artifacts": [
+    {
+      "name": "overdogs-patch028-debug-pck-7c3ae9e639c33e5650ef89a0ace4b1233af18fb9",
+      "id": 18053329440,
+      "size": 23326528,
+      "digest": "sha256:3fe5fb8e23ec45af1426c8483580f043ec246a645bb5607d9bd3959c45b92be7"
+    },
+    {
+      "name": "overdogs-patch028-proof-7c3ae9e639c33e5650ef89a0ace4b1233af18fb9",
+      "id": 18053294459,
+      "size": 16429363,
+      "digest": "sha256:60cce1902a4e6c23666621f8ebe98ea749335da39b761fcde683f548602b090d"
+    },
+    {
+      "name": "overdogs-patch028-deploy-7c3ae9e639c33e5650ef89a0ace4b1233af18fb9",
+      "id": 18053244618,
+      "size": 34161943,
+      "digest": "sha256:46487ef715fedb950487da8653fd45b48c5de7e50239f1d99316516d5ad98d62"
+    },
+    {
+      "name": "overdogs-patch028-repeat-pck-7c3ae9e639c33e5650ef89a0ace4b1233af18fb9",
+      "id": 18053214788,
+      "size": 23326528,
+      "digest": "sha256:cf8f2cedffc5640bbd49a18f4941fcf7196c68ee8b2f1aaed931394d716c9ddf"
+    }
+  ],
+  "proof_zip_sha256": "60cce1902a4e6c23666621f8ebe98ea749335da39b761fcde683f548602b090d",
+  "independent_pck_audit": {
+    "base": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+    "pck": {
+      "deploy": {
+        "hash": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+        "bytes": 23326396,
+        "entries": 797,
+        "old_bit_exact": 789,
+        "changed": [
+          ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+          ".godot/uid_cache.bin",
+          "assets/sprites/idle-catalog.json",
+          "data/foes.json",
+          "project.binary",
+          "ui/screens/foe_preview.gdc"
+        ],
+        "stable_payloads_identical_to_selective_dry": 795
+      },
+      "repeat-pck": {
+        "hash": "740cdd85ce7bc43672beec23b13dcb519c8a41b8e767de64183428f1dc287bad",
+        "bytes": 23326396,
+        "entries": 797,
+        "old_bit_exact": 789,
+        "changed": [
+          ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+          ".godot/uid_cache.bin",
+          "assets/sprites/idle-catalog.json",
+          "data/foes.json",
+          "project.binary",
+          "ui/screens/foe_preview.gdc"
+        ],
+        "stable_payloads_identical_to_selective_dry": 795
+      },
+      "debug-pck": {
+        "hash": "954bb4e77c94063ddf5f611bcd9fccf77c67616da7c92c315b1e2e585123ac00",
+        "bytes": 23326396,
+        "entries": 797,
+        "old_bit_exact": 789,
+        "changed": [
+          ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+          ".godot/uid_cache.bin",
+          "assets/sprites/idle-catalog.json",
+          "data/foes.json",
+          "project.binary",
+          "ui/screens/foe_preview.gdc"
+        ],
+        "stable_payloads_identical_to_selective_dry": 795
+      }
+    },
+    "10_primary_sha256": {
+      "engine.bin": "c69e90b67795bbefcc0346fcf9542fc9182c793ec6c07d0a34333bc53068d486",
+      "index.apple-touch-icon.png": "1d969b73ffc92f8798c19fd3cbd28197d5d28b41262616777736d39c45fa6c02",
+      "index.audio.position.worklet.js": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9",
+      "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+      "index.html": "7b30bc1c67d9cbc6715bf9b44f1e58409cf8cd3c5549a9c659c17a72b370f4d2",
+      "index.icon.png": "aebb196618478f854db2173b3915871a57b3b1b9b3bd0331753aa91443fe77f9",
+      "index.js": "f33cfbaba74a92b9948978f26cbc5ab1cdf3630704d735c3d68c196086f5319e",
+      "index.pck": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+      "index.png": "939d5d8091785cb41780d43376c0de70d45673a4e47051b66f78ca5912ee648d",
+      "milo-run.png": "22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d"
+    },
+    "delta_bytes": 94344,
+    "reserve_remaining": 423604
+  },
+  "independent_check": "Reopened original ZIPs, checked CRC & SHA-256; recomputed content digest and parsed every PCK entry and MD5; compared every game binary path to published patch027 and dry native pack, allowing only parsed UID and 4 bytes scene node IDs; all 298 prior CTEX bit-exact, 380 prior UID mappings unchanged. Native-decoder receipts for all three genuine candidate exports: 299 textures, 1,125 mip/base levels per variant with no difference to native stock same-source import. All six official fresh actual Chromium cases passed with 15 frames each, four release (mouse/touch and reduced/default), two debug. Software Linux only. Real device, user visual acceptance, and public deployment not tested here."
+}

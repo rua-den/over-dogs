@@ -1,0 +1,38 @@
+{
+  "status": "DERIVED_AWAITING_NATIVE_M72_BOARD_REVIEW",
+  "generated_via": "One distinct M72 signal-station native ImageGen call after independent M71 frost actual Board GO",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1938607,
+    "sha256": "ca6a50e10e3d7eea1385b0867a9ccf729347e76a6a324cbbf2e5eed51fd0d466",
+    "git_blob": "5c43d80d5670f3f991cc21b2cfaa6a3d6722163e",
+    "archive": "9a88d98d53f73a544dac0fd7e1dc8cfb4c01e169"
+  },
+  "board": {
+    "path": "ground-tiep-suc-dai-tin-hieu.webp",
+    "runtime": "game/assets/bg/ground-tiep-suc-dai-tin-hieu.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 365920,
+    "sha256": "914001911e2db72785eb20f677620001d4e2976ea4be0bbd6475331e43951a71",
+    "git_blob": "4b283b572c94912d2f51fcb19d9abe270791905a",
+    "operation": "full original square1254² uniform RGB Lanczos lossless WebP method6, native mipmaps true; Board-only, no new chapter map"
+  },
+  "chapter": 10,
+  "stage_override_stages": [
+    72
+  ],
+  "baseline_override": "san-phoi",
+  "chapter_base_approval": "e9fcf9f97498a958e21abeb178254ab9f55d55e2",
+  "prior_frost_approval": "8529319d3cfadad1737643388c0b05af4ae9979d",
+  "map_unchanged": "game/assets/bg/map-mang-tiep-suc.webp",
+  "approved_M71_unchanged": "game/assets/bg/ground-tiep-suc-tram-bang.webp",
+  "art_temporary": true,
+  "native_qualification": "PENDING_M72_ACTUAL_BOARD"
+}

@@ -1,0 +1,381 @@
+{
+  "source": {
+    "filename": "cua-dong-imagegen.png",
+    "sha256": "0be96d93bdd52e8fd2ff4fbc839955af1f7b0402710793e2545d1735e1ad15da",
+    "dimensions": [
+      887,
+      1774
+    ],
+    "mode": "RGBA"
+  },
+  "native": {
+    "filename": "cua-dong_idle.png",
+    "sha256": "66489ae5ff8fdfe1bc7154d92b245ca36b07496f1d0ad6e00314a5b5cfae804f",
+    "dimensions": [
+      256,
+      512
+    ],
+    "cell": 128,
+    "pivot": [
+      64,
+      119
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "ms": [
+      480,
+      420
+    ],
+    "filter": "nearest",
+    "bytes": 81682
+  },
+  "operation": "Each real original measured cell padded transparent to444 square; one common 122/444\u22480.275 uniform premultiplied LANCZOS resample, same per-facing anatomical projected foot-contact anchor\u219264,119 integer offset both poses; zero RGB where alpha=0; no alpha clamp, no repaint, no synthetic pose/copy/mirror/rotation. Original source unchanged; actual native preview still pending.",
+  "frames": [
+    {
+      "direction": "down",
+      "index": 0,
+      "raw_crop": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "source_support_xy": [
+        222.0,
+        385.0
+      ],
+      "shared_scale": 0.2747747747747748,
+      "paste_offset": [
+        3,
+        13
+      ],
+      "native_alpha32_bbox": [
+        13,
+        72,
+        115,
+        119
+      ],
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 480,
+      "pose": "alert",
+      "event": null,
+      "sha256_native_rgba": "c0dee2c0aeb50fc1aa5612fa9fe1623b327b832e50a5a9b0cbea40ef28848b51"
+    },
+    {
+      "direction": "down",
+      "index": 1,
+      "raw_crop": [
+        444,
+        0,
+        887,
+        444
+      ],
+      "source_support_xy": [
+        222.0,
+        385.0
+      ],
+      "shared_scale": 0.2747747747747748,
+      "paste_offset": [
+        3,
+        13
+      ],
+      "native_alpha32_bbox": [
+        13,
+        72,
+        115,
+        119
+      ],
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 420,
+      "pose": "subtle claw/body adjustment",
+      "event": null,
+      "sha256_native_rgba": "b9a323c7c7caa2962f3d08bfc1b93e75e7bdcadab44c0f4b3737ab6f53d61c2c"
+    },
+    {
+      "direction": "left",
+      "index": 0,
+      "raw_crop": [
+        0,
+        444,
+        444,
+        887
+      ],
+      "source_support_xy": [
+        223.5,
+        342.0
+      ],
+      "shared_scale": 0.2747747747747748,
+      "paste_offset": [
+        3,
+        25
+      ],
+      "native_alpha32_bbox": [
+        23,
+        72,
+        106,
+        119
+      ],
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 480,
+      "pose": "alert",
+      "event": null,
+      "sha256_native_rgba": "1249945339045747e95c8295e94366ebe6a4f334ca5d639b0d841ab18aeac4b1"
+    },
+    {
+      "direction": "left",
+      "index": 1,
+      "raw_crop": [
+        444,
+        444,
+        887,
+        887
+      ],
+      "source_support_xy": [
+        223.5,
+        342.0
+      ],
+      "shared_scale": 0.2747747747747748,
+      "paste_offset": [
+        3,
+        25
+      ],
+      "native_alpha32_bbox": [
+        21,
+        72,
+        106,
+        119
+      ],
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 420,
+      "pose": "subtle claw/body adjustment",
+      "event": null,
+      "sha256_native_rgba": "55ba1f0b2155a572e123b2d2f2c0e40ba326cf60a97b19d726759de61dec7423"
+    },
+    {
+      "direction": "right",
+      "index": 0,
+      "raw_crop": [
+        0,
+        887,
+        444,
+        1330
+      ],
+      "source_support_xy": [
+        223.5,
+        342.0
+      ],
+      "shared_scale": 0.2747747747747748,
+      "paste_offset": [
+        3,
+        25
+      ],
+      "native_alpha32_bbox": [
+        23,
+        72,
+        106,
+        119
+      ],
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 480,
+      "pose": "alert",
+      "event": null,
+      "sha256_native_rgba": "24137430ad448eaaefffbedf4683000afd9f05998934fb35cdc3e6fb77a46ff0"
+    },
+    {
+      "direction": "right",
+      "index": 1,
+      "raw_crop": [
+        444,
+        887,
+        887,
+        1330
+      ],
+      "source_support_xy": [
+        223.5,
+        342.0
+      ],
+      "shared_scale": 0.2747747747747748,
+      "paste_offset": [
+        3,
+        25
+      ],
+      "native_alpha32_bbox": [
+        23,
+        72,
+        106,
+        119
+      ],
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 420,
+      "pose": "subtle claw/body adjustment",
+      "event": null,
+      "sha256_native_rgba": "bc1dd4d51151d227952593afbce6cfe832053498cb5366944c08de9bdc4dacf8"
+    },
+    {
+      "direction": "up",
+      "index": 0,
+      "raw_crop": [
+        0,
+        1330,
+        444,
+        1774
+      ],
+      "source_support_xy": [
+        222.0,
+        342.0
+      ],
+      "shared_scale": 0.2747747747747748,
+      "paste_offset": [
+        3,
+        25
+      ],
+      "native_alpha32_bbox": [
+        18,
+        68,
+        110,
+        119
+      ],
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 480,
+      "pose": "alert",
+      "event": null,
+      "sha256_native_rgba": "1b5c6c82890bf2df9c45fa4af9018769710199541650a84635b916dd880596be"
+    },
+    {
+      "direction": "up",
+      "index": 1,
+      "raw_crop": [
+        444,
+        1330,
+        887,
+        1774
+      ],
+      "source_support_xy": [
+        222.0,
+        342.0
+      ],
+      "shared_scale": 0.2747747747747748,
+      "paste_offset": [
+        3,
+        25
+      ],
+      "native_alpha32_bbox": [
+        18,
+        69,
+        110,
+        119
+      ],
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": 420,
+      "pose": "subtle claw/body adjustment",
+      "event": null,
+      "sha256_native_rgba": "9120cbea0789df6051e54c847016d7617a01e6a7d42d34e92d86aa15c7df77f1"
+    }
+  ],
+  "pair_diagnostics": [
+    {
+      "direction": "down",
+      "changed_pixels_native_rgba_over24": 1212,
+      "changed_pixels_nearest48_over24": 186,
+      "same_support_and_scale": true
+    },
+    {
+      "direction": "left",
+      "changed_pixels_native_rgba_over24": 910,
+      "changed_pixels_nearest48_over24": 130,
+      "same_support_and_scale": true
+    },
+    {
+      "direction": "right",
+      "changed_pixels_native_rgba_over24": 984,
+      "changed_pixels_nearest48_over24": 128,
+      "same_support_and_scale": true
+    },
+    {
+      "direction": "up",
+      "changed_pixels_native_rgba_over24": 1378,
+      "changed_pixels_nearest48_over24": 214,
+      "same_support_and_scale": true
+    }
+  ],
+  "source_unique_poses": 8,
+  "native_unique_poses": 8,
+  "left_right_pairs_exact_mirror": false,
+  "visual_approval": "PENDING_ACTUAL_NATIVE_BOARD_MAP_PREVIEW"
+}

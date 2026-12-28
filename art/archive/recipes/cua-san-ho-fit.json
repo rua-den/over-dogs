@@ -1,0 +1,243 @@
+{
+  "source_git": "ebf6a80f166e9f9cab749d05142ac5633bb92f9a",
+  "source_path": "art/source/foes/cua-san-ho-2026-12-28/imagegen-raw.png",
+  "source_hash": "b4732575fb1e5add59815aaca4976049bf5423277da03cdb8f4a7c29c7c8755c",
+  "scale": 0.285,
+  "dimensions": [
+    256,
+    512
+  ],
+  "pivot": [
+    64,
+    119
+  ],
+  "bbox_convention": "half open",
+  "algorithm": "uniform alpha<16 input; pair-shared x midpoint and ground, premultiplied RGBA LANCZOS in square float sample box; uniform post-alpha<8 clears kernel noise; no flips, paint, per-pose scaling or synth",
+  "frames": [
+    {
+      "direction": "down",
+      "frame": 0,
+      "ms": 480,
+      "source_cell_bbox_a32": [
+        52,
+        216,
+        391,
+        382
+      ],
+      "source_pair_registration": [
+        221.75,
+        382
+      ],
+      "out_bbox_a32": [
+        15,
+        71,
+        112,
+        119
+      ],
+      "out_bbox_a1": [
+        15,
+        71,
+        113,
+        119
+      ],
+      "sha256_rgba": "230d64b1864990f88eb46c52d5b4f244f51d44bd5b66e89a7aedef40e038d133"
+    },
+    {
+      "direction": "down",
+      "frame": 1,
+      "ms": 420,
+      "source_cell_bbox_a32": [
+        53,
+        216,
+        391,
+        382
+      ],
+      "source_pair_registration": [
+        221.75,
+        382
+      ],
+      "out_bbox_a32": [
+        16,
+        71,
+        112,
+        119
+      ],
+      "out_bbox_a1": [
+        15,
+        71,
+        113,
+        119
+      ],
+      "sha256_rgba": "85e0a906abe84e468e374edefca729cb0864a81902a5d758778b30866028c5d0"
+    },
+    {
+      "direction": "left",
+      "frame": 0,
+      "ms": 480,
+      "source_cell_bbox_a32": [
+        81,
+        185,
+        361,
+        349
+      ],
+      "source_pair_registration": [
+        220.0,
+        349
+      ],
+      "out_bbox_a32": [
+        24,
+        72,
+        104,
+        119
+      ],
+      "out_bbox_a1": [
+        24,
+        72,
+        104,
+        119
+      ],
+      "sha256_rgba": "c40c6bdf4e4a10aa4519b6fb9e98da20c4f68190b4068dcdab48bc095357e3ad"
+    },
+    {
+      "direction": "left",
+      "frame": 1,
+      "ms": 420,
+      "source_cell_bbox_a32": [
+        77,
+        185,
+        361,
+        349
+      ],
+      "source_pair_registration": [
+        220.0,
+        349
+      ],
+      "out_bbox_a32": [
+        23,
+        72,
+        104,
+        119
+      ],
+      "out_bbox_a1": [
+        23,
+        72,
+        105,
+        119
+      ],
+      "sha256_rgba": "dc7be8b0a7394d698b74bcc653fab39c8678df8e3acde968689e00a1bb135f1c"
+    },
+    {
+      "direction": "right",
+      "frame": 0,
+      "ms": 480,
+      "source_cell_bbox_a32": [
+        81,
+        156,
+        365,
+        324
+      ],
+      "source_pair_registration": [
+        223.75,
+        324
+      ],
+      "out_bbox_a32": [
+        23,
+        71,
+        105,
+        119
+      ],
+      "out_bbox_a1": [
+        23,
+        71,
+        105,
+        119
+      ],
+      "sha256_rgba": "9cfabe3846a463a6a0b2946e958c7339aa33b466adf2ac1b52f075702eafd37e"
+    },
+    {
+      "direction": "right",
+      "frame": 1,
+      "ms": 420,
+      "source_cell_bbox_a32": [
+        80,
+        156,
+        369,
+        324
+      ],
+      "source_pair_registration": [
+        223.75,
+        324
+      ],
+      "out_bbox_a32": [
+        23,
+        71,
+        105,
+        119
+      ],
+      "out_bbox_a1": [
+        23,
+        71,
+        106,
+        119
+      ],
+      "sha256_rgba": "97390c0bfd07745d34ac457a363073770da19f26f52d76cbf3838016ffac0ca3"
+    },
+    {
+      "direction": "up",
+      "frame": 0,
+      "ms": 480,
+      "source_cell_bbox_a32": [
+        59,
+        189,
+        383,
+        356
+      ],
+      "source_pair_registration": [
+        221.25,
+        356
+      ],
+      "out_bbox_a32": [
+        18,
+        71,
+        110,
+        119
+      ],
+      "out_bbox_a1": [
+        17,
+        71,
+        111,
+        119
+      ],
+      "sha256_rgba": "0949b7004569d6113348375f6b9bb814c136a35513ee62a0d025360e0060e555"
+    },
+    {
+      "direction": "up",
+      "frame": 1,
+      "ms": 420,
+      "source_cell_bbox_a32": [
+        60,
+        188,
+        383,
+        356
+      ],
+      "source_pair_registration": [
+        221.25,
+        356
+      ],
+      "out_bbox_a32": [
+        18,
+        71,
+        110,
+        119
+      ],
+      "out_bbox_a1": [
+        18,
+        71,
+        110,
+        119
+      ],
+      "sha256_rgba": "10ac7452c1ab5da74586b044c2b814ddd3a6602b50338710f4be0425dfcc7bb5"
+    }
+  ],
+  "sha256_png": "12f819084808e3645bb7ee755a9979d1ef7682f72d5abdeb9f53467329809dd1"
+}

@@ -1,0 +1,14 @@
+Create exactly ONE wide landscape image (3:2), the same size and layout as the attached image.
+
+One image is attached: on its left half stands a pixel-art game sprite on a flat blue (#0000FF) background, shown enlarged. Every square of 8 px in it is one pixel of the sprite. The right half is empty.
+
+Reproduce the attached image: the same figure on the left, at exactly the same size and in the same place, the same pixel art on the same coarse, regular square pixel grid, one flat colour per pixel, hard edges, the same edges with no outline added, the same colours.
+
+THE ONLY CHANGE: in the empty right half, add a SECOND figure: the SAME character facing northwest (upper left): three-quarter BACK; rump closer to viewer toward lower right, ears and hint of muzzle furthest away in upper left. Rear view rotated 45 degrees; never head-on, never profile, genuinely draw the opposite side, no reflected pose.
+
+The second figure is drawn by the same pixel artist on the same pixel grid, with pixels exactly as large as the first figure's. It is exactly as tall as the first figure: its highest point and the soles of its feet are on the same two horizontal lines as the first figure's. It has the same head size, the same body and legs, the same colours, the same kind of edges (no outline around the figure) and the same kind of shading. It is not taller, not thinner and not more detailed than the first figure.
+
+In this view: Keep back-of-ears shading, Milo's asymmetrical dark copper brindle markings, banded back, pale-tipped short brush tail, pale short paws; nothing added. Fore/aft legs overlap naturally but retain attachment and weight. Exact same pixel density and body size as fixed ruler.
+
+The two figures stand well apart and do not touch. The background stays the same flat pure blue (#0000FF) everywhere, with no shadow, no floor, no text and nothing else in the picture.
+The small second file is actual WEST-side Milo for opposite side coat pattern only. Do not include the second file as a third figure. Keep main reference and add one new NW rear-three-quarter orientation looking away to upper-left, exactly same perspective and relative height.

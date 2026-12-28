@@ -1,0 +1,74 @@
+{
+  "status": "PIXEL_QA_GO_FINAL_FLAG_PENDING",
+  "generated_via": "one genuine native ImageGen call exact prompt.txt after C7 final true EN320 CTA and dual-role GO",
+  "raw": {
+    "path": "imagegen-master.png",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "bytes": 1843625,
+    "sha256": "fc34d15607e14612e968b909440c6a2e01c2e507e9e46d2e49a3d293f14dd2f8",
+    "git_blob": "a4a708cd767f1f349c70062b5cf43ee40878e61b",
+    "archive": "c00b36cfd8a59fcb307c2ee58d2554b33a06c349"
+  },
+  "board": {
+    "path": "ground-do-thi.webp",
+    "runtime": "game/assets/bg/ground-do-thi.webp",
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 361242,
+    "sha256": "a805857b104d7bdde8183f1eb86b7ddb11b8aff24cc9150271e4bbc43a7d799f",
+    "git_blob": "5d1b3db24561ab6ac3e3fe4efe4b8ce110640cdf",
+    "operation": "full original square 1254² uniform Lanczos lossless WebP method6 RGB; mipmaps true",
+    "status": "ACTUAL_NATIVE_BOARD_VISUAL_GO"
+  },
+  "map": {
+    "path": "map-do-thi.webp",
+    "runtime": "game/assets/bg/map-do-thi.webp",
+    "crop_box": [
+      974,
+      0,
+      1254,
+      280
+    ],
+    "dimensions": [
+      640,
+      640
+    ],
+    "bytes": 279428,
+    "sha256": "f867b55605f2846798a8e3ff1d08a8631875aec7b3ec66dfaa1f880913304b1e",
+    "git_blob": "80c18a03288cb1b67e15bdea58488bb260df2073",
+    "operation": "Design-chosen upper-right 280² shutter, steps and awning crop from exact same master; uniform RGB Lanczos lossless WebP method6; native mipmaps true and unchanged map tint/parallax",
+    "status": "ACTUAL_NATIVE_MAP_VISUAL_GO"
+  },
+  "baseline": "d56bbf3ba66507c0f7e736e5b611c63e8b85b0d2",
+  "baseline_actual_commit": "a40dd05667053c6df0063ec6c1bb31ff2db182e3",
+  "baseline_actual_frame_run": 51919238707,
+  "baseline_checks": 671,
+  "baseline_frames": 22,
+  "chapter": 8,
+  "stages": [
+    64,
+    65,
+    66
+  ],
+  "prior_art": "san-phoi",
+  "art_temporary": false,
+  "native_qualification": {
+    "status": "PREVIEW_GO_PENDING_FINAL",
+    "preview": "98d3e3491b9ca506164399899afb6a91adea4f72",
+    "run": 51919714571,
+    "checks": 671,
+    "frames": 22,
+    "route_witnesses": 6,
+    "reviewers": [
+      "Design",
+      "independent QA",
+      "Advisor"
+    ],
+    "full_batch": "PENDING"
+  }
+}

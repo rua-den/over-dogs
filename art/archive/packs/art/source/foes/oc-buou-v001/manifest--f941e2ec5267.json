@@ -1,0 +1,81 @@
+{
+  "status": "DERIVED_PREVIEW_AWAITING_EXACT_NATIVE_AND_PACK",
+  "asset": "oc-buou",
+  "native_imagegen": {
+    "calls": 1,
+    "plan_commit": "de724c7fc60b542eb0990cc413ff619e6a868d6e",
+    "prompt_blob": "f3893c6aa73492243370ad34a621f808c9ed58a0",
+    "prompt_transform": "trimEnd only",
+    "reference_lock_file": "reference-lock.json",
+    "transparent_background": true,
+    "elapsed_seconds": 31.5,
+    "fallback": false
+  },
+  "raw": {
+    "git_blob": "cc20fda987be65accc9ea80c59346759f8c050bd",
+    "sha256": "ee85f612709a3ff9b50f91a41f1a59419095fe2995473348a06923f2b5689e55",
+    "bytes": 785435,
+    "dimensions": [
+      887,
+      1774
+    ],
+    "mode": "RGBA8",
+    "file": "imagegen-master.png"
+  },
+  "target": {
+    "cell": 128,
+    "grid": [
+      2,
+      4
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "pivot": [
+      64,
+      119
+    ],
+    "ms": [
+      480,
+      420
+    ]
+  },
+  "max_pck_delta_bytes": 180000,
+  "derived": {
+    "file": "oc-buou_idle.png",
+    "git_blob": "a02cfdf498b7b7af291ee60247c4879dd612a87e",
+    "sha256": "fa38d876932dfd83e5c6685da0c4496dc60faacdf6db43033447b9d4ac6bf229",
+    "bytes": 80545,
+    "dimensions": [
+      256,
+      512
+    ],
+    "distinct_source_poses": 8,
+    "distinct_native_poses": 8,
+    "native_changed_pixels_gt24": [
+      330,
+      526,
+      651,
+      348
+    ],
+    "nearest48_changed_pixels_gt24": [
+      40,
+      74,
+      90,
+      53
+    ],
+    "native_border_max_alpha": 1,
+    "thumbnail_alpha32_bbox": [
+      34,
+      59,
+      63,
+      65
+    ],
+    "prep_design_review": "Raw GO for measured derivative only; independent exact derivative visual review pending",
+    "actual_import_ctex": null,
+    "actual_PCK_delta": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "Concept only; 6 windup key poses, not 6 animated bosses.",
+  "generator": "ChatGPT ImageGen",
+  "date": "2026-12-24",
+  "inputs": "text only",
+  "prompt": "prompt.txt",
+  "master": "six-boss-windups-master.png",
+  "sha256": "0041c29daa75012b91baa85e4ea930c34f6865eb0fffa4362a26f5b3f5c65e5a",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGB",
+  "preview": "48px-color.png and 48px-gray.png: original master shrunk 1536x1024 to 144x96 (48x48 per cell); not an engine screenshot.",
+  "rights": "Private review only; commercial clearance and project-owner acceptance pending.",
+  "layout": [
+    [
+      "Lươn Mang Lưới",
+      "Nhện Cáp",
+      "Cá Đuối Mùa Gió"
+    ],
+    [
+      "Cự Giáp Cực Quang",
+      "Kén Nhật Thực",
+      "Mẫu Sào Tinh"
+    ]
+  ],
+  "runtime_changes": 0
+}

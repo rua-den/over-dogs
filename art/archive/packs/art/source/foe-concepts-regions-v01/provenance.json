@@ -1,0 +1,28 @@
+{
+  "type": "concept-only, not runtime art",
+  "generator": "ChatGPT ImageGen",
+  "date": "2026-12-24",
+  "reference_inputs": [],
+  "prompt": "prompt.txt",
+  "master": "six-zones-master.png",
+  "sha256": "2eb52161ad966afdd79d4ac932a4b6cfb2237185c5f26a40643e8df8a873bb63",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGBA",
+  "right_status": "Private review only; public rights unverified",
+  "layout": [
+    [
+      "Bọ Bèo",
+      "Bướm Đèn",
+      "Cua San Hô"
+    ],
+    [
+      "Bọ Gương",
+      "Bọ Từ",
+      "Bào Tử Sao"
+    ]
+  ],
+  "playable_stage_changes": 0
+}

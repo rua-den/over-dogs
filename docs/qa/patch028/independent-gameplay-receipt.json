@@ -1,0 +1,982 @@
+{
+  "source": "7c3ae9e639c33e5650ef89a0ace4b1233af18fb9",
+  "game": "cd0d94b89fbc50e6f4d1229d4e33073d1a1da91b",
+  "root": "c63d2d69ec438edbdfe071b2dbe01183a2d0a138",
+  "release": {
+    "run": 52306650796,
+    "deploy": 18053244618,
+    "proof": 18053294459,
+    "PCKSHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+    "PCKbytes": 23326396
+  },
+  "scoped-product-gates": "PASS",
+  "scope": "Canonical complete checkout, native authorities + original save/failure cases, six official fresh logs rechecked, actual official localhost Chromium boot/physical-input; no published URL, human phone/physical Android, Windows or A1000. A passing retry does not relabel either first failure.",
+  "releaseDecision": "OC; separate bounded diagnostic pending at time of this product receipt. Two first ERR_ABORTED entries retained; this file is not public release authorization.",
+  "full": {
+    "passed": 138,
+    "retainedOldNames": 137,
+    "newNames": [
+      "test_cua_san_ho_idle_art.gd"
+    ],
+    "logSha": "d5b77b2ff3ea7d3e34231057bbb843b80aaf4a199d8de977421690d439304309",
+    "scriptErrors": 0,
+    "raw": "full-native138-7c3ae9e639c33e5650ef89a0ace4b1233af18fb9-complete-1798465623197531823.log"
+  },
+  "actor": {
+    "artFieldChangedOnly": [
+      "art",
+      "art_note"
+    ],
+    "ordinaryID": "cua-san-ho",
+    "selectiveClip": {
+      "file": "res://assets/sprites/cua-san-ho_idle.png",
+      "cell": 128,
+      "pivot": [
+        64,
+        119
+      ],
+      "ms": [
+        480,
+        420
+      ]
+    },
+    "oldArt": "kiln-crab",
+    "combat": {
+      "hp": 170,
+      "power": 19,
+      "speed": 90,
+      "range": 1,
+      "pattern": "near",
+      "shell": true
+    },
+    "placements": [
+      [
+        67,
+        [
+          10,
+          14
+        ]
+      ],
+      [
+        68,
+        [
+          10,
+          14
+        ]
+      ],
+      [
+        69,
+        [
+          11,
+          13
+        ]
+      ],
+      [
+        70,
+        [
+          10
+        ]
+      ],
+      [
+        71,
+        [
+          10,
+          14
+        ]
+      ],
+      [
+        72,
+        [
+          11,
+          13
+        ]
+      ],
+      [
+        73,
+        [
+          10
+        ]
+      ],
+      [
+        74,
+        [
+          10,
+          14
+        ]
+      ],
+      [
+        75,
+        [
+          11,
+          13
+        ]
+      ]
+    ],
+    "runAndBiteAssets": false
+  },
+  "retainedTraces": {
+    "rows": 27,
+    "outcomes": {
+      "won": 21,
+      "lost": 6
+    },
+    "ticks": 3837,
+    "bytes": 566401,
+    "rawSha": "d84dea30b6250520c951b0645881f23c40f5da95776992912c61471d539ae347",
+    "oldCrab27sha": "021ebb7dbf9d1cc1db9db0c944557a3d82a37c9c9335c4bb30a58ce4a7ef477c",
+    "old91sha": "adaaa5065bfecc34f85ef681b311ad639af8098e71e4215e935c920f60ae7b1d",
+    "old91rows": 93,
+    "M69nativeSave": "2159d1255defb07a5b484f1356ce945f01efcfcd67aec292ecf2ea316f382643",
+    "M69geometry": "73dd97a5506b6b0c0601ee24d77a2d34b2e544a8f6c154cab8770e7865e32b18"
+  },
+  "regression": {
+    "C15receipts": 32,
+    "C15savesExact": true,
+    "M91": [
+      "PASS C16_AUTHORED_CORE checks=129 failed=0 actual_receipts=14"
+    ],
+    "formation": {
+      "routes": [
+        {
+          "mode": "fresh",
+          "w": 412,
+          "h": 915,
+          "lang": "en",
+          "checks": 119,
+          "errors": []
+        },
+        {
+          "mode": "fresh",
+          "w": 320,
+          "h": 568,
+          "lang": "vi",
+          "checks": 119,
+          "errors": []
+        },
+        {
+          "mode": "old",
+          "w": 412,
+          "h": 915,
+          "lang": "en",
+          "checks": 103,
+          "errors": []
+        },
+        {
+          "mode": "old",
+          "w": 1024,
+          "h": 768,
+          "lang": "en",
+          "checks": 103,
+          "errors": []
+        },
+        {
+          "mode": "old",
+          "w": 320,
+          "h": 568,
+          "lang": "vi",
+          "checks": 103,
+          "errors": []
+        }
+      ],
+      "guards": 175,
+      "lateSparse": 64
+    }
+  },
+  "serialAB": [
+    {
+      "arm": "old027",
+      "route": "yard-en-412",
+      "pass": true,
+      "code": 0,
+      "screens": 12,
+      "inputs": 28,
+      "receipts": [],
+      "transfers": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23232052,
+          "bodySize": 23232052,
+          "bodySHA": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+          "failure": null,
+          "finished": 1798465902991,
+          "cache": false,
+          "worker": false
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23232052,
+          "bodySize": 23232052,
+          "bodySHA": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+          "failure": null,
+          "finished": 1798465931752,
+          "cache": false,
+          "worker": false
+        }
+      ]
+    },
+    {
+      "arm": "new028",
+      "route": "yard-en-412",
+      "pass": true,
+      "code": 0,
+      "screens": 12,
+      "inputs": 28,
+      "receipts": [],
+      "transfers": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23326396,
+          "bodySize": 23326396,
+          "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+          "failure": null,
+          "finished": 1798465954618,
+          "cache": false,
+          "worker": false
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23326396,
+          "bodySize": 23326396,
+          "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+          "failure": null,
+          "finished": 1798465982923,
+          "cache": false,
+          "worker": false
+        }
+      ]
+    },
+    {
+      "arm": "new028",
+      "route": "normal-m91",
+      "pass": true,
+      "code": 0,
+      "screens": 32,
+      "inputs": 6,
+      "receipts": [
+        [
+          "first",
+          {
+            "rice": 1920,
+            "stone": 10
+          }
+        ],
+        [
+          "replay",
+          {
+            "rice": 576,
+            "stone": 3
+          }
+        ]
+      ],
+      "transfers": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23326396,
+          "bodySize": 23326396,
+          "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+          "failure": null,
+          "finished": 1798466001754,
+          "cache": false,
+          "worker": false
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23326396,
+          "bodySize": 23326396,
+          "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+          "failure": null,
+          "finished": 1798466069692,
+          "cache": false,
+          "worker": false
+        }
+      ]
+    },
+    {
+      "arm": "old027",
+      "route": "normal-m91",
+      "pass": true,
+      "code": 0,
+      "screens": 32,
+      "inputs": 6,
+      "receipts": [
+        [
+          "first",
+          {
+            "rice": 1920,
+            "stone": 10
+          }
+        ],
+        [
+          "replay",
+          {
+            "rice": 576,
+            "stone": 3
+          }
+        ]
+      ],
+      "transfers": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23232052,
+          "bodySize": 23232052,
+          "bodySHA": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+          "failure": null,
+          "finished": 1798466077535,
+          "cache": false,
+          "worker": false
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23232052,
+          "bodySize": 23232052,
+          "bodySHA": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+          "failure": null,
+          "finished": 1798466145475,
+          "cache": false,
+          "worker": false
+        }
+      ]
+    },
+    {
+      "arm": "new028",
+      "route": "yard-en-desktop",
+      "pass": true,
+      "code": 0,
+      "screens": 12,
+      "inputs": 28,
+      "receipts": [],
+      "transfers": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23326396,
+          "bodySize": 23326396,
+          "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+          "failure": null,
+          "finished": 1798466155111,
+          "cache": false,
+          "worker": false
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23326396,
+          "bodySize": 23326396,
+          "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+          "failure": null,
+          "finished": 1798466182881,
+          "cache": false,
+          "worker": false
+        }
+      ]
+    },
+    {
+      "arm": "new028",
+      "route": "loss-recover-m91",
+      "pass": true,
+      "code": 0,
+      "screens": 34,
+      "inputs": 6,
+      "receipts": [
+        [
+          "loss",
+          {
+            "rice": 0,
+            "stone": 0
+          }
+        ],
+        [
+          "first",
+          {
+            "rice": 1920,
+            "stone": 10
+          }
+        ]
+      ],
+      "transfers": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23326396,
+          "bodySize": 23326396,
+          "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+          "failure": null,
+          "finished": 1798466203748,
+          "cache": false,
+          "worker": false
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23326396,
+          "bodySize": 23326396,
+          "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+          "failure": null,
+          "finished": 1798466277944,
+          "cache": false,
+          "worker": false
+        }
+      ]
+    }
+  ],
+  "sameActualM91StateIncludingPhysicalInputsAndFullReceipts": {
+    "before": true,
+    "taps": true,
+    "oldAck": true,
+    "physicalDrags": true,
+    "attempts": true,
+    "resultHome": true,
+    "endingAck": true,
+    "preCold": true,
+    "save": true
+  },
+  "same412Yard": {
+    "before": true,
+    "inputs": true,
+    "after": true,
+    "final": true
+  },
+  "originalPackM69And320Yard": [
+    {
+      "route": "M69 first clear and cold reload; four physical drags",
+      "drags": [
+        {
+          "from": 22,
+          "to": 17,
+          "fromXY": [
+            160,
+            352
+          ],
+          "toXY": [
+            160,
+            292
+          ],
+          "planned": [
+            17,
+            16,
+            18,
+            25,
+            29
+          ]
+        },
+        {
+          "from": 18,
+          "to": 27,
+          "fromXY": [
+            220,
+            292
+          ],
+          "toXY": [
+            160,
+            413
+          ],
+          "planned": [
+            17,
+            16,
+            27,
+            25,
+            29
+          ]
+        },
+        {
+          "from": 25,
+          "to": 19,
+          "fromXY": [
+            39,
+            413
+          ],
+          "toXY": [
+            280,
+            292
+          ],
+          "planned": [
+            17,
+            16,
+            27,
+            19,
+            29
+          ]
+        },
+        {
+          "from": 29,
+          "to": 18,
+          "fromXY": [
+            280,
+            413
+          ],
+          "toXY": [
+            220,
+            292
+          ],
+          "planned": [
+            17,
+            16,
+            27,
+            19,
+            18
+          ]
+        }
+      ],
+      "receipt": {
+        "claimed": 69,
+        "rice": 2240,
+        "stone": 40,
+        "formation": [
+          17,
+          16,
+          27,
+          19,
+          18
+        ],
+        "battles": 2
+      },
+      "PNGverified": 13,
+      "directPCK": 2,
+      "browser": "140.0.7339.16",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    {
+      "route": "Yard-vi-320",
+      "input": "touch",
+      "browser": "140.0.7339.16",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "PNGverified": 12,
+      "directPCK": 2,
+      "expectedColdFormation": [
+        16,
+        15,
+        18,
+        25,
+        29
+      ],
+      "finalFormation": [
+        17,
+        15,
+        18,
+        25,
+        29
+      ],
+      "beforeAfterBattles": [
+        1,
+        1
+      ],
+      "beforeAfterClaims": [
+        68,
+        68
+      ],
+      "inputs": 28,
+      "packedNativeChecks": 103
+    }
+  ],
+  "freshYard": {
+    "source": "7c3ae9e639c33e5650ef89a0ace4b1233af18fb9",
+    "harnessSource": "a225fde5e644b7ced6ead5d3e34f4721bc76acbd",
+    "upstreamHarnessSha": "ee72cbeeac375f0598236909a5f4f6eadd3e379b183c25b2cc5937d1002e561a",
+    "localHarnessSha": "12bd7fc61eef3b9e18bd31b18b006873b93f36667eb54a9962955f35189f5120",
+    "officialIndexSHA256": "7b30bc1c67d9cbc6715bf9b44f1e58409cf8cd3c5549a9c659c17a72b370f4d2",
+    "pck": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+    "origin": "isolated loopback HTTP/1.1; PUBLIC NOT_RUN",
+    "results": [
+      {
+        "motion": "reduce",
+        "browser": "140.0.7339.16",
+        "captures": 31,
+        "actualInputs": 30,
+        "formation": {
+          "before": [
+            17,
+            16,
+            18,
+            25,
+            29
+          ],
+          "saved": [
+            16,
+            15,
+            18,
+            25,
+            17
+          ],
+          "stageSaved": [
+            19,
+            15,
+            18,
+            25,
+            17
+          ],
+          "revisionBefore": 4,
+          "revisionSaved": 5,
+          "coldRevision": 5,
+          "noOtherChanges": true
+        },
+        "directPCK": 2,
+        "fatalPagesOrNetwork": 0,
+        "physicalAndroid": "NOT_RUN"
+      },
+      {
+        "motion": "no-preference",
+        "browser": "140.0.7339.16",
+        "captures": 31,
+        "actualInputs": 30,
+        "formation": {
+          "before": [
+            17,
+            16,
+            18,
+            25,
+            29
+          ],
+          "saved": [
+            16,
+            15,
+            18,
+            25,
+            17
+          ],
+          "stageSaved": [
+            19,
+            15,
+            18,
+            25,
+            17
+          ],
+          "revisionBefore": 4,
+          "revisionSaved": 5,
+          "coldRevision": 5,
+          "noOtherChanges": true
+        },
+        "directPCK": 2,
+        "fatalPagesOrNetwork": 0,
+        "physicalAndroid": "NOT_RUN"
+      }
+    ]
+  },
+  "freshSix": {
+    "run": 52306650796,
+    "artifact": 18053294459,
+    "claimedSource": "7c3ae9e639c33e5650ef89a0ace4b1233af18fb9",
+    "verifiedCases": [
+      {
+        "id": "candidate-mouse-reduce",
+        "pass": true,
+        "actualMotionReduce": true,
+        "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+        "size": 23326396,
+        "pngVerified": 15
+      },
+      {
+        "id": "candidate-mouse-no-preference",
+        "pass": true,
+        "actualMotionReduce": false,
+        "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+        "size": 23326396,
+        "pngVerified": 15
+      },
+      {
+        "id": "candidate-touch-reduce",
+        "pass": true,
+        "actualMotionReduce": true,
+        "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+        "size": 23326396,
+        "pngVerified": 15
+      },
+      {
+        "id": "candidate-touch-no-preference",
+        "pass": true,
+        "actualMotionReduce": false,
+        "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+        "size": 23326396,
+        "pngVerified": 15
+      },
+      {
+        "id": "candidate-debug-mouse-reduce",
+        "pass": true,
+        "actualMotionReduce": true,
+        "bodySHA": "954bb4e77c94063ddf5f611bcd9fccf77c67616da7c92c315b1e2e585123ac00",
+        "size": 23326396,
+        "pngVerified": 15
+      },
+      {
+        "id": "candidate-debug-mouse-no-preference",
+        "pass": true,
+        "actualMotionReduce": false,
+        "bodySHA": "954bb4e77c94063ddf5f611bcd9fccf77c67616da7c92c315b1e2e585123ac00",
+        "size": 23326396,
+        "pngVerified": 15
+      }
+    ],
+    "totalPNG": 90,
+    "independentArtifactReviewNotNewExecution": true
+  },
+  "naturalM91Output": {
+    "receipts": [
+      [
+        "loss",
+        {
+          "rice": 0,
+          "stone": 0
+        }
+      ],
+      [
+        "first",
+        {
+          "rice": 1920,
+          "stone": 10
+        }
+      ]
+    ],
+    "nativeRoute": [
+      {
+        "formation": [
+          24,
+          20,
+          27,
+          22,
+          15
+        ],
+        "gate_events": 4,
+        "gate_state": {
+          "desired": 1,
+          "initial": 0,
+          "open": [
+            false,
+            true
+          ],
+          "pending": -1
+        },
+        "kind": "loss",
+        "replays": 0,
+        "result": {
+          "gate_routes": {
+            "desired": 1,
+            "initial": 0,
+            "open": [
+              false,
+              true
+            ],
+            "pending": -1
+          },
+          "outcome": "lost",
+          "reason": "elimination",
+          "stats": [
+            {
+              "damage": 202,
+              "gauge_cut": 0,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "vang",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 610,
+              "unit": 0
+            },
+            {
+              "damage": 807,
+              "gauge_cut": 1350,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "muc",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 554,
+              "unit": 1
+            },
+            {
+              "damage": 404,
+              "gauge_cut": 622,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "milo",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 426,
+              "unit": 2
+            },
+            {
+              "damage": 267,
+              "gauge_cut": 0,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "bap",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 293,
+              "unit": 3
+            },
+            {
+              "damage": 512,
+              "gauge_cut": 0,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "lap",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 354,
+              "unit": 4
+            }
+          ],
+          "ticks": 123,
+          "units_left": 0
+        },
+        "rice": 0,
+        "save_sha": "6dce1a669a74cfae78fa1d02f6ab54f2c064129689eec63ba61cd1988ba0947f",
+        "stone": 0
+      },
+      {
+        "formation": [
+          24,
+          20,
+          27,
+          22,
+          19
+        ],
+        "gate_events": 6,
+        "gate_state": {
+          "desired": 1,
+          "initial": 1,
+          "open": [
+            false,
+            true
+          ],
+          "pending": -1
+        },
+        "kind": "first",
+        "replays": 0,
+        "result": {
+          "gate_routes": {
+            "desired": 1,
+            "initial": 1,
+            "open": [
+              false,
+              true
+            ],
+            "pending": -1
+          },
+          "outcome": "won",
+          "reason": "elimination",
+          "stats": [
+            {
+              "damage": 344,
+              "gauge_cut": 0,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "vang",
+              "set_value": 0,
+              "shielded": 901,
+              "taken": 20,
+              "unit": 0
+            },
+            {
+              "damage": 464,
+              "gauge_cut": 450,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "muc",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 301,
+              "unit": 1
+            },
+            {
+              "damage": 882,
+              "gauge_cut": 1000,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "milo",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 385,
+              "unit": 2
+            },
+            {
+              "damage": 752,
+              "gauge_cut": 0,
+              "gauge_given": 0,
+              "healed": 60,
+              "id": "bap",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 244,
+              "unit": 3
+            },
+            {
+              "damage": 150,
+              "gauge_cut": 0,
+              "gauge_given": 0,
+              "healed": 0,
+              "id": "lap",
+              "set_value": 0,
+              "shielded": 0,
+              "taken": 354,
+              "unit": 4
+            }
+          ],
+          "ticks": 114,
+          "units_left": 4
+        },
+        "rice": 1920,
+        "save_sha": "626f96d90c1e73e109ff72c25cc5a8262b852889cc27e6295c2da033cb6b0e61",
+        "stone": 10
+      }
+    ]
+  },
+  "initialRejectedTestResults": [
+    {
+      "route": "initial candidate EN412 Yard",
+      "rejected": true,
+      "screens": 0,
+      "error": "Error: strict full engine-initiated PCK transfer before input: {\"method\":\"GET\",\"url\":\"http://127.0.0.1:37161/index.pck\",\"bytes\":23326396,\"redirect\":false,\"initiator\":\"script\",\"type\":\"Fetch\",\"status\":200,\"cache\":false,\"worker\":false,\"contentLength\":\"23326396\",\"failure\":\"net::ERR_ABORTED\"}",
+      "PCK": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23326396,
+          "bodySize": null,
+          "bodySHA": null,
+          "failure": "net::ERR_ABORTED",
+          "finished": null
+        }
+      ]
+    },
+    {
+      "route": "initial candidate normal M91",
+      "rejected": true,
+      "screens": 32,
+      "error": "Error: strict actual per-navigation direct PCK body transfer failed",
+      "PCK": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23326396,
+          "bodySize": 23326396,
+          "bodySHA": "b19e0da887ac6438de7aa8b410c0dc80d1ae93920fd6c1a3091e1e14a1393f3a",
+          "failure": null,
+          "finished": 1798465654849
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23326396,
+          "bodySize": null,
+          "bodySHA": null,
+          "failure": "net::ERR_ABORTED",
+          "finished": null
+        }
+      ]
+    }
+  ]
+}

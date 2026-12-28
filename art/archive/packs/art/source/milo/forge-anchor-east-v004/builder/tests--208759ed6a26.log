@@ -1,0 +1,21 @@
+test_changed_anchor (test_assemble.TestLocked.test_changed_anchor) ... ok
+test_changed_source (test_assemble.TestLocked.test_changed_source) ... ok
+test_clipped_frame (test_assemble.TestLocked.test_clipped_frame) ... ok
+test_empty_intervals_hold_original (test_assemble.TestLocked.test_empty_intervals_hold_original) ... ok
+test_missing_file (test_assemble.TestLocked.test_missing_file) ... ok
+test_missing_hash (test_assemble.TestLocked.test_missing_hash) ... ok
+test_no_fifth_interval (test_assemble.TestLocked.test_no_fifth_interval) ... ok
+test_no_mirrored_insert (test_assemble.TestLocked.test_no_mirrored_insert) ... ok
+test_no_overwriting (test_assemble.TestLocked.test_no_overwriting) ... ok
+test_no_shifted_duplicate (test_assemble.TestLocked.test_no_shifted_duplicate) ... ok
+test_no_three_inbetweens (test_assemble.TestLocked.test_no_three_inbetweens) ... ok
+test_no_wrong_direction (test_assemble.TestLocked.test_no_wrong_direction) ... ok
+test_one_insert_in_last_interval (test_assemble.TestLocked.test_one_insert_in_last_interval) ... ok
+test_source_sheet_other_direction_is_not_new (test_assemble.TestLocked.test_source_sheet_other_direction_is_not_new) ... ok
+test_tampered_duration (test_assemble.TestLocked.test_tampered_duration) ... ok
+test_two_insert_only_first_interval (test_assemble.TestLocked.test_two_insert_only_first_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 5.034s
+
+OK

@@ -1,0 +1,27 @@
+{
+  "base": "7c3ae9e639c33e5650ef89a0ace4b1233af18fb9",
+  "snapshot_branch_count": 197,
+  "unique_indexed": 2107,
+  "base_existing": 1657,
+  "archived_blobs": 450,
+  "archived_unique_bytes": 38449161,
+  "base_indexed_unique_bytes": 374583308,
+  "source_visual_objects_archived": 191,
+  "raster_reviewed": 179,
+  "svg_reviewed": 16,
+  "private_photo_found": false,
+  "credential_pattern_findings": 0,
+  "archive_categories": {
+    "HOLD · source / derivative / QC": 209,
+    "Source provenance / export recipe": 107,
+    "Third-party UI · archival CC0 variant": 16,
+    "Legacy prototype · reference only": 69,
+    "HOLD · historical Vàng Run8 study": 13,
+    "HOLD · contract / failed experiment evidence": 11,
+    "HOLD · original ImageGen return": 10,
+    "ImageGen original · source master": 4,
+    "ImageGen original · concept / not a complete sprite": 2,
+    "Concept reference / QC": 8,
+    "Historical source / candidate · HOLD": 1
+  }
+}

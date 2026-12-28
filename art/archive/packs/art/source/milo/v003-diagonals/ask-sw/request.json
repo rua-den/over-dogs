@@ -1,0 +1,31 @@
+{
+ "schema": "generate2dsprite.pixel_look_request.v1",
+ "tool": "pixel_look",
+ "kind": "view",
+ "key": "blue",
+ "cell": 8,
+ "canvas": [
+  1536,
+  1024
+ ],
+ "masterAt": [
+  7,
+  9
+ ],
+ "master": {
+  "file": "master.png",
+  "sha256": "5dd3a2dc7acab16841929451f7addb2a5a0e2ce38fcc78070b7590401b552b8c",
+  "size": [
+   82,
+   109
+  ]
+ },
+ "references": [
+  "reference.png"
+ ],
+ "size": "1536x1024",
+ "next": "route_media.py image --prompt-file prompt.txt --reference reference.png --size 1536x1024 --out-dir <take>; then pixel_look.py view --image <take>/generated.png --request <this folder>",
+ "view": "custom",
+ "viewWords": "facing southwest (viewer LOWER LEFT) in a front three-quarter orthographic stance, muzzle and paws toward lower left, torso receding upper right. NOT head-on or mirrored art; organically turn the entire model and reveal Milo's individual opposite-side markings",
+ "outline": "drawn"
+}

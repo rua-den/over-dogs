@@ -1,0 +1,17 @@
+{
+  "direction": "E",
+  "intervals": {
+    "0": [
+      {
+        "file": "pose-1.png",
+        "authored_from": "Forge ImageGen PNG git blob c22801fe6f51931f3b366a5f0e00eeef2dc1e1c1; clipped lower-limb mask over exact canonical upper pixels: generated interstitial 1, fixed-root normalized by artist",
+        "file_sha256": "af71e25693a21f5a0e79760b7a96d0973562a50cfbb0739947f8caf31f9b3c34"
+      },
+      {
+        "file": "pose-2.png",
+        "authored_from": "Forge ImageGen PNG git blob c22801fe6f51931f3b366a5f0e00eeef2dc1e1c1; clipped lower-limb mask over exact canonical upper pixels: generated interstitial 2, fixed-root normalized by artist",
+        "file_sha256": "58615eae20fe10cf9d2674eb31d8d26693ac8cf12af1437baeded6320c452f63"
+      }
+    ]
+  }
+}
