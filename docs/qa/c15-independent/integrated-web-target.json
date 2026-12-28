@@ -1,13 +1,13 @@
 {
-  "candidate": "e42d81cdadbe437afb8661aa93e74c3287000cb9",
-  "game_tree": "111d6aa2f738f3935736fa77731d22ddf19bed56",
-  "pck_size": 23663112,
-  "pck_sha256_source": "exact successful official candidate-package.sha256",
-  "web_run": "52229069130",
-  "web_harness_sha": "d5a194b65aa8492cbd08b0523de75b9b8cae45ba",
-  "deploy_artifact": "overdogs-patch022-deploy-e42d81cdadbe437afb8661aa93e74c3287000cb9",
-  "proof_artifact": "overdogs-patch022-proof-e42d81cdadbe437afb8661aa93e74c3287000cb9",
-  "native_run": "52229038106",
-  "native_harness_sha": "78cf82c9e4947c5ad3f8d8d9d50adc65a555ef11",
-  "native_artifact": "c15-integrated-native-route-78cf82c9e4947c5ad3f8d8d9d50adc65a555ef11"
+  "candidate": "30a30de2c8f70fbfff625cba78fbdf1077578a21",
+  "game_tree": "6be25c1b1ed2cda2a1bad298826a57840d6baede",
+  "pck_size": 23665240,
+  "pck_sha256_source": "exact successful official candidate-package.sha256, not dry PCK",
+  "web_run": "52232746239",
+  "web_harness_sha": "8c6fed68dde0eb80b0a8bd4b0fed16911465e689",
+  "deploy_artifact": "overdogs-patch023-deploy-30a30de2c8f70fbfff625cba78fbdf1077578a21",
+  "proof_artifact": "overdogs-patch023-proof-30a30de2c8f70fbfff625cba78fbdf1077578a21",
+  "native_run": "52232719728",
+  "native_harness_sha": "a87dce4210331ea18f67bdce2572d34250ed23df",
+  "native_artifact": "p023-independent-native-route-a87dce4210331ea18f67bdce2572d34250ed23df"
 }
