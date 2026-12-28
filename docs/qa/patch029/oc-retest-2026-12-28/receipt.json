@@ -1,0 +1,364 @@
+{
+  "verdict": "PASS scoped actual retest 28.12.2026",
+  "source_main": "7668107854dd9211f3ba2c772036ea34e7240242",
+  "runtime_product": "936b552df151b5804d076db128864f14cb563725",
+  "game_tree": "d568ea6e01d179d7cdaaec88feb7e6d36d8bbb81",
+  "PCKSHA": "8a322cd1be83d9a08f92797fe8e126f2ffc09a5f878a079d24eebb3391d755c4",
+  "PCKbytes": 23348064,
+  "fixture_sha256": "75f16bd9b440c438e7f563f1d9e48542b3198615552620512e4e78df0868b3d4",
+  "fixture": "game/tests/fixtures/c16-pilot/0/save.json; genuine earned acknowledged M90, v5",
+  "web_zip_sha256": "844b108ba9280af7be2cad68ed25b5972927dc2938b9511305010423e762ce70",
+  "browser": "140.0.7339.16",
+  "gpu": {
+    "webgl2": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "input": "touch",
+  "locale": "vi",
+  "physical": [
+    320,
+    568
+  ],
+  "waves": [
+    {
+      "wave": 1,
+      "rice": 470,
+      "stone": 3,
+      "revision": 10,
+      "checksum": "dd673c1e6f5652fa8b6e068b7e93010113a05623193cd6d9c16c0e2c68ae75aa"
+    },
+    {
+      "wave": 2,
+      "rice": 960,
+      "stone": 6,
+      "revision": 11,
+      "checksum": "d681bc3cbe83a049459ac35e7f7b2aa2853c746f75cb139d4462a40b866e3aca"
+    },
+    {
+      "wave": 3,
+      "rice": 1470,
+      "stone": 9,
+      "revision": 12,
+      "checksum": "af551af8cc511a706e881320c97cac31c7b9a8117ed95a8931aada3f4f4e26ec"
+    },
+    {
+      "wave": 4,
+      "rice": 2000,
+      "stone": 12,
+      "revision": 13,
+      "checksum": "b2f83089e451733c4c21d297c9e68837cf0abd74e8f359ac3f54ed8e49093a33"
+    },
+    {
+      "wave": 5,
+      "rice": 2800,
+      "stone": 17,
+      "revision": 14,
+      "checksum": "7e3b954b9a9b9fc7b937cea27ccb370edfca76274dc37cc2337b8a3e55cec7c7"
+    }
+  ],
+  "before_wallet": [
+    24100,
+    160
+  ],
+  "cold_wallet": [
+    26900,
+    177
+  ],
+  "cold_progress": {
+    "cleared": 5,
+    "rules_version": 1,
+    "seed": 20261228
+  },
+  "release_pck_requests": [
+    {
+      "method": "GET",
+      "redirect": false,
+      "initiator": "script",
+      "type": "Fetch",
+      "bytes": 23348064,
+      "status": 200,
+      "cache": false,
+      "worker": false,
+      "contentLength": "23348064",
+      "finished": 1798476654195,
+      "bodySize": 23348064,
+      "bodySHA": "8a322cd1be83d9a08f92797fe8e126f2ffc09a5f878a079d24eebb3391d755c4"
+    },
+    {
+      "method": "GET",
+      "redirect": false,
+      "initiator": "script",
+      "type": "Fetch",
+      "bytes": 23348064,
+      "status": 200,
+      "cache": false,
+      "worker": false,
+      "contentLength": "23348064",
+      "finished": 1798476703424,
+      "bodySize": 23348064,
+      "bodySHA": "8a322cd1be83d9a08f92797fe8e126f2ffc09a5f878a079d24eebb3391d755c4"
+    }
+  ],
+  "actual_inputs": [
+    {
+      "label": "yard-entry",
+      "x": 160,
+      "y": 538
+    },
+    {
+      "label": "preview-start",
+      "x": 187,
+      "y": 538
+    },
+    {
+      "drag": {
+        "from": [
+          160,
+          354.112487792969
+        ],
+        "to": [
+          160,
+          293.762481689453
+        ]
+      }
+    },
+    {
+      "label": "battle-start",
+      "x": 188,
+      "y": 537
+    },
+    {
+      "label": "speed-x4-wave-1",
+      "x": 163,
+      "y": 537
+    },
+    {
+      "label": "next-to-wave-2",
+      "x": 160,
+      "y": 379
+    },
+    {
+      "label": "battle-start",
+      "x": 188,
+      "y": 537
+    },
+    {
+      "label": "speed-x4-wave-2",
+      "x": 163,
+      "y": 537
+    },
+    {
+      "label": "next-to-wave-3",
+      "x": 160,
+      "y": 379
+    },
+    {
+      "label": "battle-start",
+      "x": 188,
+      "y": 537
+    },
+    {
+      "label": "speed-x4-wave-3",
+      "x": 163,
+      "y": 537
+    },
+    {
+      "label": "next-to-wave-4",
+      "x": 160,
+      "y": 379
+    },
+    {
+      "label": "battle-start",
+      "x": 188,
+      "y": 537
+    },
+    {
+      "label": "speed-x4-wave-4",
+      "x": 163,
+      "y": 537
+    },
+    {
+      "label": "next-to-wave-5",
+      "x": 160,
+      "y": 379
+    },
+    {
+      "label": "battle-start",
+      "x": 188,
+      "y": 537
+    },
+    {
+      "label": "speed-x4-wave-5",
+      "x": 163,
+      "y": 537
+    },
+    {
+      "label": "result-yard-after-five",
+      "x": 86,
+      "y": 308
+    },
+    {
+      "label": "resume-yard-entry",
+      "x": 160,
+      "y": 538
+    }
+  ],
+  "frames": [
+    {
+      "label": "01-yard",
+      "sha": "292ffffebd991c41d6cec897afbab789fb35e37b26b0bb396f9ec362bf521623",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476659390
+    },
+    {
+      "label": "02-preview-wave1",
+      "sha": "a85bd135084fbc5cde59af1d45ef0817b2c56df3ed5a37d463267e9d4d7d3a31",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476660435
+    },
+    {
+      "label": "03-setup-wave1",
+      "sha": "f971b0825265a983e9c766421110d12f358a5de6b6be84e52915402569a40302",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476661311
+    },
+    {
+      "label": "04-arranged-wave1",
+      "sha": "95a226e50e074dccda30e1f0b63383c22df057be68f0d24905df0df49d97129a",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476662712
+    },
+    {
+      "label": "live-wave-1",
+      "sha": "f40791b16a2aa409f66685ccdc63fed8c3c568d353c40b6068f89c9717bc2dde",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476664357
+    },
+    {
+      "label": "result-wave-1",
+      "sha": "3bc97cab14ac7ccb2be929b5538c09a158a6bcc4be2176990321a6a5d047b94a",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476669168
+    },
+    {
+      "label": "setup-wave-2",
+      "sha": "651b437aad48250a2838e40c8e797177ba43419996ece95e0842f40885760a14",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476670464
+    },
+    {
+      "label": "live-wave-2",
+      "sha": "e367e7ad7e06040b8da8fca10d3ecd620cd8662119ec6ce76ba891ed85295870",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476672031
+    },
+    {
+      "label": "result-wave-2",
+      "sha": "6e4128654b7d4fcb7a334ec306a1994a190d5eea933a6ae638f9d0c88d564fac",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476677016
+    },
+    {
+      "label": "setup-wave-3",
+      "sha": "d5501208d696635520b90d7da26b2a229fd56f05d8b9c84878e089fb1bde27db",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476678076
+    },
+    {
+      "label": "live-wave-3",
+      "sha": "b62b3927a114374d7a7a61704583db110bfbf52aebefc517b3411466698d9ec2",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476679647
+    },
+    {
+      "label": "result-wave-3",
+      "sha": "bea0a3fb3ec7c055a3f0da22cdaebc91f9b007a0820aac925b8fa9c5a405d57b",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476684553
+    },
+    {
+      "label": "setup-wave-4",
+      "sha": "1c995366a6b12f599c019a3a65b81dd36c036d85668ba5b95ab429d5354cd912",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476685558
+    },
+    {
+      "label": "live-wave-4",
+      "sha": "7c3263eb712fa9ca2655764c0fb125125e03650ab7e018b65c7d07cdeec916b8",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476687122
+    },
+    {
+      "label": "result-wave-4",
+      "sha": "bd1c3348d6aa63ac22e2cc83480baee6fedb186707c7a53bc35dcf5a0cda679c",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476692469
+    },
+    {
+      "label": "setup-wave-5",
+      "sha": "634384e467b637c9a2f731e30f8894391e499c384c19cc3ddf50b24bbdcd0f71",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476693467
+    },
+    {
+      "label": "live-wave-5",
+      "sha": "94a08f5c0742131d20db98b1c0f97f95d2da3dbfdff8c2cb79a90498f7981d2c",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476695024
+    },
+    {
+      "label": "result-wave-5",
+      "sha": "eec1b69daa67e8d20a83e9fcfe7586382a159445ea22ad5f85d3775571fb29c7",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476701292
+    },
+    {
+      "label": "yard-after-five",
+      "sha": "d5421a87a80889d5da4c3153a9a0c3e0245aa1e4904898d86198487c6497d197",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476702635
+    },
+    {
+      "label": "cold-yard",
+      "sha": "4dcdc787708ea728b05872ae39704f872d7cd8dcb0339d8d5051bae5e2cdb0c2",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476707112
+    },
+    {
+      "label": "cold-wave6-preview",
+      "sha": "b64ad1b1908e3bdc540f09c84dfc4d972f4fb20165584634727e694adb02ce39",
+      "width": 320,
+      "height": 568,
+      "wall": 1798476707963
+    }
+  ],
+  "raw_proof_sha256": "d9851b3a0e123c63bcb8f44b9fdcb780e39cfdbb455361d645768646bfab405f",
+  "errors": [],
+  "known_limitations": [
+    "Software-rendered Chromium WebGL2, not user phone/GPU/Windows/Android performance.",
+    "No public deployment or game-source mutation.",
+    "W5 boss shares ordinary foe beetle art; use explicit boss marker as next UX task.",
+    "Displayed foe strength is per-foe scalar, not total encounter threat.",
+    "No independent retest of natural-loss case in this run; prior exact native W3 loss covered it."
+  ]
+}

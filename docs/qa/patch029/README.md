@@ -18,3 +18,7 @@ Giữ nguyên campaign 1–91, Tháp30, trùm tuần và cơ chế farm đã có
 
 ## Ảnh thực (không gen)
 [Xem trước Wave1](native-vi320-wave1-preview.png) · [Thua tự nhiên W3](native-vi320-wave3-natural-loss.png) · [Lỗi lưu và Retry](native-en412-save-failure.png) · [Web trận W1](web-vi320-wave1-live.png) · [Web quà thật](web-vi320-result.png) · [Web EN mở lạnh Wave3](web-en412-cold-wave3.png).
+
+
+### OC trực tiếp chơi lại 28/12, 23:51 ICT
+[W1–W5 boss và mở lạnh W6, ảnh gameplay thật, lỗi UX P2/P3](oc-retest-2026-12-28/README.md). Bản runtime không đổi.
