@@ -268,7 +268,7 @@ static func _check(stage_data: Dictionary, formation: Array[int], squad: Array[D
 	var late_error := LateTerrain.check_stage(stage_data)
 	if late_error != "":
 		return late_error
-	var supply_error := LateTerrain.check_supply(stage_data)
+	var supply_error := LateTerrain.check_supply(stage_data, GameData.data().foes.foes, true) if stage_data.goal == "supply_guard" else LateTerrain.check_supply(stage_data)
 	if supply_error != "": return supply_error
 	var pair_error := LateTerrain.check_pair(stage_data)
 	if pair_error != "": return pair_error

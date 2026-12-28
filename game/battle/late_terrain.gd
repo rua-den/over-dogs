@@ -119,9 +119,11 @@ static func check_pair(stage: Dictionary) -> String:
 
 ## Private C15 supply contract, shared by detached authored rows and runtime
 ## encounters. Crates remain blocked even after a theft; no special-terrain mix.
-static func check_supply(stage: Dictionary, catalog: Variant = []) -> String:
+static func check_supply(stage: Dictionary, catalog: Variant = [], compiled: bool = false) -> String:
 	if stage.get("goal") != "supply_guard":
 		return "supply metadata requires supply_guard" if stage.has("supply") else ""
+	if not _integer(stage.get("id"),1,100000) or not stage.get("name") is String or stage.name.is_empty():
+		return "invalid supply encounter id or name"
 	var spec: Variant = stage.get("supply")
 	if not spec is Dictionary or spec.size() != 3 or not spec.has_all(["cells","keep_min","raider_starts"]):
 		return "invalid supply specification"
@@ -151,11 +153,26 @@ static func check_supply(stage: Dictionary, catalog: Variant = []) -> String:
 		if not blocked.has(cell): return "each supply crate must be a permanent obstacle"
 	var foes: Variant = stage.get("foes")
 	if not foes is Array or foes.is_empty(): return "supply needs authored foes"
+	if not catalog is Array or catalog.is_empty(): return "missing supply foe catalog"
+	var by_id := {}
+	for entry: Variant in catalog:
+		if entry is Dictionary and entry.get("id") is String:
+			if by_id.has(entry.id): return "ambiguous supply foe catalog"
+			by_id[entry.id] = entry
 	var placements := {}
 	for placed: Variant in foes:
 		if not placed is Dictionary or not _integer(placed.get("cell"),0,14): return "invalid supply foe placement"
 		var cell := int(placed.cell)
 		if placements.has(cell) or blocked.has(cell): return "supply foe overlaps wall or unit"
+		var id: Variant = placed.get("id" if compiled else "foe")
+		if not id is String or id.is_empty() or placed.has("foe" if compiled else "id") or not by_id.has(id):
+			return "invalid or unknown supply foe identity or source shape"
+		var canonical: Dictionary = by_id[id]
+		if not canonical.has_all(["id","name","art","tag","hp","power","speed","range","pattern"]):
+			return "incomplete supply foe catalog row"
+		if compiled and not placed.has_all(["id","name","art","tag","hp","power","speed","range","pattern"]):
+			return "incomplete compiled supply foe row"
+		if placed.has("shell_plates"): return "supply pilot cannot use special armored actors"
 		placements[cell] = placed
 	var seen_starts := {}
 	for start: Variant in starts:
@@ -166,14 +183,7 @@ static func check_supply(stage: Dictionary, catalog: Variant = []) -> String:
 		var placed: Dictionary = placements[cell]
 		var id: Variant = placed.get("id",placed.get("foe"))
 		if not id is String or not id in ["chuot","chuot-lau"]: return "supply raider must be ordinary melee rat"
-		var actor: Dictionary = placed
-		if placed.has("foe"):
-			if placed.has("id") or not catalog is Array: return "ambiguous supply foe shape or invalid catalog"
-			actor = {}
-			for entry: Variant in catalog:
-				if entry is Dictionary and entry.get("id") == id:
-					if not actor.is_empty(): return "ambiguous supply catalog actor"
-					actor = entry
+		var actor: Dictionary = placed if compiled else by_id[id]
 		if actor.get("id") != id or actor.get("tag") != "rat" or not _integer(actor.get("range"),1,1) or actor.get("pattern") != ("weak" if id=="chuot-lau" else "near") or placed.has("shell_plates"):
 			return "supply raider catalog must match normal melee rat"
 		# Static connectivity counts distinct stores with a reachable adjacent cell.

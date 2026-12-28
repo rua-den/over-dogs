@@ -64,8 +64,22 @@ func malformed(row: Dictionary) -> void:
 	bad=row.duplicate(true)
 	bad.hot_cells=[21]
 	ck(LateTerrain.check_supply(bad,catalog)!="", "hazards rejected")
+	for bad_actor: Dictionary in [{"cell":10},{"cell":10,"foe":"missing"},{"cell":10,"id":"bo","foe":"bo"}]:
+		bad=row.duplicate(true)
+		bad.foes[1]=bad_actor
+		ck(LateTerrain.check_supply(bad,catalog)!="" and Progression.encounter_from_row(bad).is_empty(),"invalid ordinary authored foe rejected")
+	for bad_id in [null,87.5,true]:
+		bad=row.duplicate(true)
+		bad.id=bad_id
+		ck(Progression.encounter_from_row(bad).is_empty(),"malformed private id rejected")
 	var scene:=Progression.encounter_from_row(row)
 	var dogs:=test_squad()
+	var broken:=scene.duplicate(true)
+	broken.foes[1].id="missing"
+	ck(DogBattle.check(broken,[16],dogs,1000)!="","unknown compiled ordinary foe rejected")
+	broken=scene.duplicate(true)
+	broken.foes[1].erase("name")
+	ck(DogBattle.check(broken,[16],dogs,1000)!="","incomplete compiled ordinary foe rejected")
 	ck(DogBattle.check(scene,[20],dogs,1000)!="", "dog on crate rejected")
 	ck(DogBattle.check(scene,[16],dogs,1000)=="", "legal deployment")
 
