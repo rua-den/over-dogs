@@ -1,0 +1,163 @@
+name: Patch028 preflight — exact already-published formation baseline M91 native routes
+on:
+  push:
+    branches: [qa/p027-coral-crab-independent]
+    paths: [.github/workflows/p028-formation-m91-baseline.yml]
+permissions: {contents: read, actions: read}
+jobs:
+  authored-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/qa/c16-independent
+            docs/qa/p027-coral-crab-independent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: 9a173848545675b8cdd06aaf6a1ebdaf4ed58f08
+          path: product
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: 95dcdc6a06549a9e686d262e21d46c7b35b32dc2
+          path: old025
+          sparse-checkout: game
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: b258a8f81d3770708f68886f1ac13fe21fc022bb
+          path: old024
+          sparse-checkout: game
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: eda806e62cbddac081c07d5eece2ff8c9181b9e7
+          path: old023
+          sparse-checkout: game
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: e0672f51cce7d427f9084bdf901622d3bdf21eac
+          path: old026
+          sparse-checkout: game
+      - name: Exact frozen source and historical actual native M90 fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c16-authored-native-proof"; mkdir -p "$out"
+          test "$(git -C product rev-parse HEAD)" = "9a173848545675b8cdd06aaf6a1ebdaf4ed58f08"
+          test "$(git -C product rev-parse HEAD:game)" = "b278ec2eb9f2d06cda430abd9a04b72a1a73b01d"
+          git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
+          git -C old025 rev-parse HEAD HEAD:game > "$out/old025-tree.txt"
+          git -C old024 rev-parse HEAD HEAD:game > "$out/old024-tree.txt"
+          git -C old023 rev-parse HEAD HEAD:game > "$out/old023-tree.txt"
+          python3 - <<'PY'
+          import json,pathlib
+          a=json.load(open('old025/game/data/campaign.json'));b=json.load(open('product/game/data/campaign.json'))
+          assert len(a['stages'])==90 and len(b['stages'])==91 and a['stages']==b['stages'][:90]
+          assert len(a['chapters'])==15 and len(b['chapters'])==16 and a['chapters']==b['chapters'][:15]
+          assert b['chapters'][-1]=={'id':16,'name':'Lối xóm mở lại','map_art':'res://assets/bg/ground-vuon-den.webp','art_temporary':False}
+          assert b['stages'][-1]=={'id':91,'chapter':16,'name':'Chốt cửa đầu ngõ','boss':False,'goal':'eliminate','foes':[{'foe':'chuot-lau','cell':6},{'foe':'bo','cell':8},{'foe':'coc','cell':12},{'foe':'doi-kho','cell':2}],'tune_pm':404,'tip':'Đặt cún lên một dấu sàn để mở lối đó. Cả hai hoặc không có: mặc định trái. Cún tự đổi lối khi tới dấu bên kia.','blocked_cells':[],'gate_routes':{'gates':[11,13],'plates':[15,19],'initial':'left'},'first_clear_epilogue':{'id':'loi-xom-mo-lai','text':'Lối nhỏ đã thông. Mấy cô chú lại sang sân nhau, và đàn cún chạy qua dưới nắng. Chuyện hôm nay chỉ có vậy, mà vui.'}}
+          a.pop('stages');b.pop('stages');a.pop('chapters');b.pop('chapters');assert a==b
+          for fname in ['data/campaign.json','save/save_store.gd']:
+              assert pathlib.Path('old026/game/'+fname).read_bytes()==pathlib.Path('product/game/'+fname).read_bytes()
+          old=json.load(open('old026/game/data/foes.json'));new=json.load(open('product/game/data/foes.json'))
+          o=next(x for x in old['foes'] if x['id']=='cua-san-ho');assert o['art']=='kiln-crab'
+          assert old==new
+          print('EXACT_P027_FORMATION_CAMPAIGN_AND_ALL_FOES_SAVE_SCHEMA_UNCHANGED')
+          PY
+          f=product/game/tests/fixtures/c16-pilot
+          printf '75f16bd9b440c438e7f563f1d9e48542b3198615552620512e4e78df0868b3d4  %s\n2de7923b01e21e5cb469b9c621106db4defe7d0e6182de1d5788e2a10164e2e5  %s\n91331f66a987ad1e613defd42e6c6a551c35865d26e9a4fdb832e9519764f1bd  %s\nd3a4ad854301115bade3119c772768c663d0bff5fdcf47b282ffd795efc2d5cb  %s\n' "$f/0/save.json" "$f/1/save.json" "$f/2/save.json" "$f/0/unread.json" | sha256sum --check
+          for i in 0 1 2; do mkdir -p "$out/fixtures/$i"; cp "$f/$i/save.json" "$out/fixtures/$i/"; done
+          cp "$f/0/unread.json" "$out/fixtures/0/"
+          sha256sum docs/qa/c16-independent/authored-*.gd > "$out/harness.sha256"
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+      - name: Actual canonical native receipts, legitimate subset loss, invalid proof and cap
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c16-authored-native-proof"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-authored-core-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --editor --import > "$out/import.log" 2>&1
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-authored-core-actual-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script "$GITHUB_WORKSPACE/docs/qa/c16-independent/authored-core-qa.gd" -- "$out/core-receipts.json" "$out/fixtures/0/save.json" "$out/fixtures/1/save.json" "$out/fixtures/2/save.json" "$out/fixtures/0/unread.json" > "$out/core.log" 2>&1
+          cat "$out/core.log"
+          grep -Fx 'PASS C16_AUTHORED_CORE checks=129 failed=0 actual_receipts=14' "$out/core.log"
+          ! grep -E '^FAIL|SCRIPT ERROR|Parse Error' "$out/core.log"
+      - name: Four genuine actual native MainScene X11 UI paths, plus observed physical geometry
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c16-authored-native-proof"; g="$RUNNER_TEMP/godot"
+          run(){
+            local label="$1" mode="$2" fixture="$3" lang="$4" size="$5"
+            local d="/tmp/overdogs-c16-qa-native-$label"
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-route-$label-XXXXXX")"
+            rc=0
+            xvfb-run -a -s '-screen 0 1280x1280x24' "$g" --path product/game --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/c16-independent/authored-native-route.gd" -- "$d" "$fixture" "$mode" framebuffer "$lang" "$size" > "$out/$label.log" 2>&1 || rc=$?
+            test ! -d "$d" || cp -a "$d" "$out/$label"
+            if test "$rc" -ne 0; then tail -n 100 "$out/$label.log"; return "$rc"; fi
+            grep -F 'PASS C16_AUTHORED_ACTUAL_ROUTE' "$out/$label.log"
+            ! grep -E '^ROUTE_FAIL|SCRIPT ERROR|Parse Error' "$out/$label.log"
+          }
+          run unread unread "$out/fixtures/0/unread.json" vi small
+          run read read "$out/fixtures/0/save.json" en large
+          run fail-ack fail-ack "$out/fixtures/0/unread.json" vi small
+          run loss-recover loss-recover "$out/fixtures/0/save.json" vi small
+          jq -e 'length==12 and .[0].kind=="first" and .[0].rice==1920 and .[1].kind=="replay" and .[10].kind=="replay" and .[11].kind=="cap" and .[11].rice==0' "$out/unread/route-results.json"
+          jq -e 'length==2 and .[0].kind=="loss" and .[0].result.ticks==123 and .[0].rice==0 and .[1].kind=="first" and .[1].result.ticks==114 and .[1].rice==1920' "$out/loss-recover/route-results.json"
+          for label in unread read fail-ack loss-recover; do
+            test "$(jq length "$out/$label/native-frames.json")" -gt 0
+          done
+      - name: Actual earned M90/91 v5 six write stops and old025/024/023 future MAIN/TEMP/BAK
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c16-authored-native-proof"; g="$RUNNER_TEMP/godot"; d=/tmp/overdogs-c16-qa-save-authored
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-authored-save-XXXXXX")"
+          "$g" --headless --path product/game --script "$GITHUB_WORKSPACE/docs/qa/c16-independent/authored-save-interruptions.gd" -- "$out/unread/before-91.json" "$out/unread/after-91.json" "$d" > "$out/save-interruptions.log" 2>&1
+          cp -a "$d" "$out/interrupted"
+          grep -Fx 'PASS C16_SAVE_INTERRUPTION_QA 60/60 six stock stops' "$out/save-interruptions.log"
+          for variant in old025 old024 old023; do
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-rollback-import-$variant-XXXXXX")"
+            "$g" --headless --path "$variant/game" --editor --import > "$out/$variant-import.log" 2>&1
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-rollback-$variant-XXXXXX")"
+            rb="/tmp/overdogs-c16-qa-rollback-$variant"
+            "$g" --headless --path "$variant/game" --script "$GITHUB_WORKSPACE/docs/qa/c16-independent/authored-rollback-old.gd" -- "$d" "$rb" > "$out/$variant-rollback.log" 2>&1
+            grep -Fx 'PASS C16_OLD_ROLLBACK_QA 58/58 old stage count90; actual save files untouched' "$out/$variant-rollback.log"
+          done
+      - name: Byte-compare old exact patch026 actual M91 receipts, geometry, native fixtures and saves
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c16-authored-native-proof"; old="$RUNNER_TEMP/p026-m91-native"
+          gh run download 52251711721 --repo rua-den/over-dogs --name c16-authored-independent-native-route-6eb0969cac05a629f19cfbfed3456b55639f057f -D "$old"
+          test "$(sed -n '2p' "$old/source-tree.txt")" = fce49a7cec1296ae3e163d9ce851e5ecec717504
+          cmp "$old/core-receipts.json" "$out/core-receipts.json"
+          for mode in unread read fail-ack loss-recover; do
+            for file in geometry.json route-results.json save.json; do cmp "$old/$mode/$file" "$out/$mode/$file"; done
+          done
+          for mode in unread read loss-recover; do
+            for file in before-91.json after-91.json; do cmp "$old/$mode/$file" "$out/$mode/$file"; done
+          done
+          printf 'P027_OLD_M91_ALL_RAW_RECEIPTS_GEOMETRY_AND_SAVE_BYTES_EXACT\n' | tee "$out/old-m91-parity.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p028-prior-formation-m91-native-${{ github.sha }}
+          path: ${{ runner.temp }}/c16-authored-native-proof
+          retention-days: 14
+          if-no-files-found: error

@@ -1,4 +1,4 @@
-name: Patch027 exact candidate all91 and coral27 real native M69 frame/receipt
+name: Patch028 exact candidate all91 and coral27 real native M69 frame/receipt
 on:
   push:
     branches: [qa/p027-coral-crab-independent]
@@ -29,7 +29,7 @@ jobs:
           ref: ${{ steps.exact.outputs.candidate }}
           path: product
           sparse-checkout: game
-      - name: Exact already published patch026 source and pinned official native Godot
+      - name: Exact frozen unpublished patch028 source and pinned official native Godot
         shell: bash
         run: |
           set -euo pipefail
@@ -37,7 +37,7 @@ jobs:
           test "$(git -C product rev-parse HEAD)" = "${{ steps.exact.outputs.candidate }}"
           test "$(git -C product rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
           git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
-          grep -Fx 'config/version="28.12.2026-patch027"' product/game/project.godot
+          grep -Fx 'config/version="28.12.2026-patch028"' product/game/project.godot
           sha256sum docs/qa/p027-coral-crab-independent/*.gd > "$out/harness.sha256"
           curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/engine.zip"
           unzip -p "$RUNNER_TEMP/engine.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
@@ -129,7 +129,7 @@ jobs:
           test "$(git -C product rev-parse HEAD)" = "${{ steps.exact.outputs.candidate }}"
           test "$(git -C product rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
           git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
-          grep -Fx 'config/version="28.12.2026-patch027"' product/game/project.godot
+          grep -Fx 'config/version="28.12.2026-patch028"' product/game/project.godot
           gh run download 52251711747 --repo rua-den/over-dogs --name c16-authored-independent-old90-pairs-6eb0969cac05a629f19cfbfed3456b55639f057f -D "$RUNNER_TEMP/old-native"
           gh run download 52251711721 --repo rua-den/over-dogs --name c16-authored-independent-native-route-6eb0969cac05a629f19cfbfed3456b55639f057f -D "$RUNNER_TEMP/new-native"
           test "$(sed -n '2p' "$RUNNER_TEMP/old-native/source-tree.txt")" = fce49a7cec1296ae3e163d9ce851e5ecec717504

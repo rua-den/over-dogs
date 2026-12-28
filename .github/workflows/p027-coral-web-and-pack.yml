@@ -195,7 +195,7 @@ jobs:
         run: |
           set -euo pipefail
           out=/tmp/overdogs-p027-qa-web
-          gh run download 52257845151 --repo rua-den/over-dogs --name p027-coral-crab-old-web-d0d997e78dd89e08e6d7f91b3e094fbe045d94b3 -D "$RUNNER_TEMP/old-m69-web"
+          gh run download 52274480315 --repo rua-den/over-dogs --name p027-coral-crab-old-web-d7b1d079c766f0c0642747bd97fdd0fb87f3fbfb -D "$RUNNER_TEMP/old-m69-web"
           cmp "$RUNNER_TEMP/old-m69-web/geometry.json" "$out/geometry.json"
           cmp "$RUNNER_TEMP/old-m69-web/original-seed.json" "$out/original-seed.json"
           python3 - "$RUNNER_TEMP/old-m69-web/old/result.json" "$out/candidate/result.json" <<'PY'
