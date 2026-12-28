@@ -1,0 +1,64 @@
+name: C15 independently exercise frozen private M87 synthetic edge fixtures
+on:
+  push:
+    branches: [qa/c15-independent]
+    paths: [.github/workflows/c15-independent-edges.yml, docs/qa/c15-independent/supply-edges.gd]
+permissions: {contents: read}
+jobs:
+  controlled-actual-actor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CANDIDATE: 0715b74ecc688aabeca61ea3cce7dca9ac8699ec
+      ROOT_TREE: 47d19f7bd828316684a30948a3e36c67df9f50a7
+      GAME_TREE: d6c59824737805dd32c88801d50ece94f644477b
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c15-independent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: product
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c78c7012ed6cee31f6441ba8b60b96e164f6c597
+          path: plan
+          persist-credentials: false
+          sparse-checkout: docs/plans/evidence/frontiers
+      - name: Verify pinned frozen pilot, exact real old seed, official engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-independent-edges"; mkdir -p "$out"
+          test "$(git -C product rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C product rev-parse HEAD^{tree})" = "$ROOT_TREE"
+          test "$(git -C product rev-parse HEAD:game)" = "$GAME_TREE"
+          git -C product rev-parse HEAD HEAD^{tree} HEAD:game > "$out/source-tree.txt"
+          sha256sum docs/qa/c15-independent/supply-edges.gd > "$out/harness.sha256"
+          printf '95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916  %s\n' plan/docs/plans/evidence/frontiers/0/save.json | sha256sum --check
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-edge-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --editor --import > "$out/import.log" 2>&1
+      - name: Actual controlled DogBattle step and no product mutation
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-independent-edges"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-edge-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script "$PWD/docs/qa/c15-independent/supply-edges.gd" -- "$PWD/plan/docs/plans/evidence/frontiers/0/save.json" 2>&1 | tee "$out/edges.log"
+          grep -F 'PASS C15_PRIVATE_EDGE_QA' "$out/edges.log"
+          if grep -E '^EDGE_FAIL|SCRIPT ERROR|Parse Error' "$out/edges.log"; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c15-private-independent-edges-${{ github.sha }}
+          path: ${{ runner.temp }}/c15-independent-edges
+          retention-days: 14
+          if-no-files-found: error
