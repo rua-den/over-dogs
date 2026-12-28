@@ -1,0 +1,105 @@
+name: C15 independent frozen pilot exact full native and old parity
+on:
+  push:
+    branches: [qa/c15-independent]
+    paths: [.github/workflows/c15-independent-pilot.yml]
+permissions: {contents: read}
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      BASE: 0715b74ecc688aabeca61ea3cce7dca9ac8699ec
+      GAME_TREE: d6c59824737805dd32c88801d50ece94f644477b
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c15-independent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: aa54cbaa14457389bc9a4affd64cd29f2f42e041
+          path: archived
+          persist-credentials: false
+          sparse-checkout: |
+            docs/qa/c13-independent
+            docs/qa/c14-independent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.BASE }}
+          path: product
+          persist-credentials: false
+      - name: Verify exact frozen pilot source and official engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-pilot-native"; mkdir -p "$out"
+          test "$(git -C product rev-parse HEAD)" = "$BASE"
+          test "$(git -C product rev-parse HEAD:game)" = "$GAME_TREE"
+          git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
+          test "$(find product/game/tests -maxdepth 1 -name 'test_*.gd' | wc -l)" -eq 132
+          sha256sum docs/qa/c15-independent/* > "$out/harness.sha256"
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+      - name: Import and test strict intro independently, no parallel load
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-pilot-native"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-pilot-native-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --editor --import > "$out/import.log" 2>&1
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-pilot-native-strict-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script res://tests/test_intro_input_guard.gd > "$out/strict.log" 2>&1
+          grep -Fx 'PASS intro input guard' "$out/strict.log"
+          if grep -E '^FAIL|SCRIPT ERROR|Parse Error' "$out/strict.log"; then exit 1; fi
+      - name: Actual old 1–86 native deterministic presentation and receipt baselines
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"; out="$RUNNER_TEMP/c15-pilot-native"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-pilot-native-trace-XXXXXX")"
+          g="$RUNNER_TEMP/godot"; src="$root/product/game"; q13="$root/archived/docs/qa/c13-independent"; q14="$root/archived/docs/qa/c14-independent"; q15="$root/docs/qa/c15-independent"
+          run() { local name="$1"; shift; "$g" --headless --path "$src" -s "$@" > "$out/$name.log" 2>&1 || { tail -n 40 "$out/$name.log"; return 1; }; ! grep -E '^FAIL|SCRIPT ERROR|Parse Error|ROUTE_FAIL' "$out/$name.log"; tail -n 4 "$out/$name.log"; }
+          run old78 "$q13/old78-oracle.gd"
+          grep -F 'OLD78_SUMMARY stages=78 battles=234' "$out/old78.log"
+          seed=/tmp/overdogs-c13-qa-frontier77; mkdir -p "$seed"; cp "$q13/frontier-77/save.json" "$seed/save.json"
+          printf '03123d84fd1119b18685cfb90ae23f73597e9963ab43091c986eacfeb0882ece  %s\n' "$seed/save.json" | sha256sum --check
+          n13=/tmp/overdogs-c13-qa-native-c15baseline
+          run actual-c13 "$q13/native-first-clear.gd" -- "$n13" "$seed/save.json"
+          grep -F 'has_dom=true' "$out/actual-c13.log"
+          run late-c13 "$q14/late12-oracle.gd" -- "$n13"
+          grep -F 'C13_GOLD_SUMMARY cases=12' "$out/late-c13.log"
+          printf 'fc491655cb2b69dd815678663f9cb48d32be4c43c227c5938fd6abf4317581dc  %s\n' "$q15/acknowledged-m82.json" | sha256sum --check
+          n14=/tmp/overdogs-c15-qa-native-c14baseline
+          run actual-c14 "$q15/native-seed-86.gd" -- "$n14" "$q15/acknowledged-m82.json"
+          grep -F 'ACTUAL_CAMPAIGN_ROUTE COMPLETE 83..86' "$out/actual-c14.log"
+          cp "$q15/acknowledged-m82.json" "$n14/after-82.json"
+          run late-c14 "$q15/late-c14-oracle.gd" -- "$n14"
+          grep -F 'C14_GOLD_SUMMARY cases=12' "$out/late-c14.log"
+          cp "$n14/after-86.json" "$out/pre-acknowledgement-m86.json"
+          cp "$n14/save.json" "$out/acknowledged-m86.json"
+          (cd "$out"; sha256sum *m86.json > SEEDS.SHA256)
+          grep -F 'OLD78_STAGE ' "$out/old78.log" > "$out/old78.rows"
+          grep -F 'C13_GOLD_ROW ' "$out/late-c13.log" > "$out/late-c13.rows"
+          grep -F 'C14_GOLD_ROW ' "$out/late-c14.log" > "$out/late-c14.rows"
+          (cd "$out"; sha256sum *.rows > TRACES.SHA256)
+      - name: Frozen actual full native132 test suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-pilot-native"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-pilot-native-native-XXXXXX")"
+          export GODOT="$RUNNER_TEMP/godot"
+          (cd product; bash game/tests/run_all.sh) 2>&1 | tee "$out/run_all.log"
+          test "$(grep -c '^ĐẠT ' "$out/run_all.log")" -eq 132
+          grep -Fx 'Đã chạy 132 tệp kiểm tra' "$out/run_all.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c15-independent-pilot-native-${{ github.sha }}
+          path: ${{ runner.temp }}/c15-pilot-native
+          retention-days: 14
+          if-no-files-found: error
