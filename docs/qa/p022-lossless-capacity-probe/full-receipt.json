@@ -1,0 +1,64 @@
+{
+  "status": "HOLD_DECODED_PIXEL_DRIFT",
+  "scope": "exact isolated fresh source method6 trial, NOT product or publish",
+  "baseline_commit": "e88601fee7280733c788f0d44a5273981f47643e",
+  "baseline_game_tree": "111d6aa2f738f3935736fa77731d22ddf19bed56",
+  "engine_sha": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "baseline_pck_sha": "843824f96964a6974b15c276ddaa5c76fd724dd2c2a0d74f2af0fb06c562c6a2",
+  "trial_pck_sha": "1ee5c4bd080b368fbafaa3b9c665b25c9ac7c3a870be4d33d4f1167fee90d6c3",
+  "baseline_pck_bytes": 23663112,
+  "trial_pck_bytes": 22390760,
+  "unqualified_savings": 1272352,
+  "entries": 791,
+  "added": [],
+  "removed": [],
+  "all_record_md5_valid": true,
+  "old_uids_exact": 378,
+  "changed_ctex": 226,
+  "non_ctex_diff": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/uid_cache.bin",
+    "project.binary"
+  ],
+  "all_297_native_load_and_full_mips_checked": true,
+  "decoded_exact": 278,
+  "decoded_mismatch": 19,
+  "mode_stats": {
+    "0": {
+      "count": 278,
+      "decoded_exact": 278,
+      "byte_savings": 559406
+    },
+    "1": {
+      "count": 19,
+      "decoded_exact": 0,
+      "byte_savings": 713038
+    }
+  },
+  "mismatches": [
+    ".godot/imported/ground-buu-tram.webp-84e4b254f79c07f38d43e2ebb2d18cdb.ctex",
+    ".godot/imported/ground-do-thi.webp-3b4422548ddf49565718bcacab3ec823.ctex",
+    ".godot/imported/ground-dong-nuoc.webp-6eb294888bd08f9b83641c58a1676b8c.ctex",
+    ".godot/imported/ground-gieng-co.webp-7dd54d29f169f23691bbf53fceec9336.ctex",
+    ".godot/imported/ground-kho-thoc.webp-45f1e6c90c2cab5d86f5776192536b87.ctex",
+    ".godot/imported/ground-lien-vung-ven-bien.webp-80b7818860a41b911b098c7a3164f88e.ctex",
+    ".godot/imported/ground-lien-vung.webp-8f766d2de1049e25bc388bdc5caae9a5.ctex",
+    ".godot/imported/ground-mang-tiep-suc.webp-62b00d41ebf6c57422fb2a8a042c9c39.ctex",
+    ".godot/imported/ground-phong-tuyen-quy-dao.webp-eb569663d501af0f6bf6849a510032d7.ctex",
+    ".godot/imported/ground-quy-dao-vanh-dai.webp-fe1259897f120fc949561c56537c0690.ctex",
+    ".godot/imported/ground-ruong-ngo.webp-bc1aa0b481b73841fc88808648a7465c.ctex",
+    ".godot/imported/ground-thap-den.webp-e246f09bcfb2df34972ddaaed3f9c0ba.ctex",
+    ".godot/imported/ground-tiep-suc-dai-tin-hieu.webp-84974cdf7b63ec2019613d22b76f2aa4.ctex",
+    ".godot/imported/ground-tiep-suc-tram-bang.webp-282f6c5f90040f3ca8ec8b856b9a0567.ctex",
+    ".godot/imported/ground-vuon-den.webp-d2df7c1b9140ab8665c6d7791009142e.ctex",
+    ".godot/imported/map-do-thi.webp-aac5bc3488ac9ef430b46d4f4bc3e797.ctex",
+    ".godot/imported/map-dong-nuoc.webp-13e07050f46e9a377e1d13d9646f24f7.ctex",
+    ".godot/imported/map-lien-vung.webp-d2abd3e847cb81c3c60a998cd2f37b1c.ctex",
+    ".godot/imported/map-mang-tiep-suc.webp-f4daf3f842fd3017e8eaf97d1b8e4116.ctex"
+  ],
+  "import_timing": "real 130.61\nuser 398.46\nsys 27.11\n",
+  "pack_timing": "real 26.11\nuser 22.16\nsys 4.16\n",
+  "actual_web_performance_or_transport": "NOT_RUN_PIXELS_DRIFT_HOLD",
+  "device_performance": "NOT_RUN",
+  "capacity_credited": 0
+}

@@ -1,0 +1,366 @@
+{
+  "scope": "read-only isolated sample; no product change; not full PCK or deploy, no device performance claim",
+  "status": "SAMPLE_PASS_FULL_PACK_PENDING",
+  "baseline_live_pck_sha256": "843824f96964a6974b15c276ddaa5c76fd724dd2c2a0d74f2af0fb06c562c6a2",
+  "baseline_live_pck_bytes": 23663112,
+  "engine": "4.8.stable.official.6b1d9928d",
+  "engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "baseline_lossless_factor": 95,
+  "baseline_compression_method": 2,
+  "variants": {
+    "100": {
+      "lossless_factor": 100,
+      "compression_method": 2
+    },
+    "method6": {
+      "lossless_factor": 95,
+      "compression_method": 6
+    }
+  },
+  "baseline_sample_bytes": 7809300,
+  "savings": {
+    "100": 32,
+    "method6": 147668
+  },
+  "all_native_compared": 16,
+  "source_and_metadata_exact": true,
+  "decoded_full_mips_exact": true,
+  "samples": [
+    {
+      "source": "assets/bg/san-nha.png",
+      "ctex": ".godot/imported/san-nha.png-103a035ea50586d132b09fd06911f4f1.ctex",
+      "source_sha256": "c67898753b0a82e9aa7911f5df69d1256afe3803cec434e5e3c22d3cbf798a5e",
+      "import_metadata_sha256": "44a8e322c36c9ef15ec89be43a3745acd705838aeed6710fe34c597ba9a37e0c",
+      "baseline_ctex_sha256": "e4bd0e40fbed0d2fdd328b9af09ae215767c7409a69234bf204089185f17b3ec",
+      "baseline_bytes": 3525932,
+      "variants": {
+        "100": {
+          "ctex_bytes": 3525348,
+          "ctex_sha256": "432bcbd767120caadf1ee237188d22f956fbcb482ef5dd24c921cb4faaab6583",
+          "saved": 584,
+          "decoded": {
+            "bytes": 6290916,
+            "format": 4,
+            "mips": 10,
+            "sha256": "14a57c485ecffc3aae39d473572d5bb8963741de72eb1c8022e0ad04f88c568f",
+            "size": [
+              941,
+              1672
+            ]
+          },
+          "equal_all_mips": true
+        },
+        "method6": {
+          "ctex_bytes": 3488604,
+          "ctex_sha256": "48e3a575aec3c3acd1f38bbee24c28fd7fd836dc2a6d8400a1508081ca207d4f",
+          "saved": 37328,
+          "decoded": {
+            "bytes": 6290916,
+            "format": 4,
+            "mips": 10,
+            "sha256": "14a57c485ecffc3aae39d473572d5bb8963741de72eb1c8022e0ad04f88c568f",
+            "size": [
+              941,
+              1672
+            ]
+          },
+          "equal_all_mips": true
+        }
+      }
+    },
+    {
+      "source": "assets/sprites/milo_run.png",
+      "ctex": ".godot/imported/milo_run.png-5c46349737980b9fbd9fda16e5e1f5ce.ctex",
+      "source_sha256": "22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d",
+      "import_metadata_sha256": "bd90e41406e2c29c5a153ac967cf509164fb4337fdfe8f61e6433725cf2b36b2",
+      "baseline_ctex_sha256": "d403fa986a3ff4b8f055e7da2fa9589764e06a01f943f49c97e601c1aae816a1",
+      "baseline_bytes": 909738,
+      "variants": {
+        "100": {
+          "ctex_bytes": 910514,
+          "ctex_sha256": "0afa9fe2c85ffa87df6fee422f782a2b4dd300cbf1e0b4851a65d4dbfe48e7d2",
+          "saved": -776,
+          "decoded": {
+            "bytes": 5592404,
+            "format": 5,
+            "mips": 10,
+            "sha256": "8784160a1071aff9b2cc56e7877e75aea5a17a4377c6c828655d926ebd30cffa",
+            "size": [
+              1024,
+              1024
+            ]
+          },
+          "equal_all_mips": true
+        },
+        "method6": {
+          "ctex_bytes": 887460,
+          "ctex_sha256": "e61119641883f437842b17d05788732293e40bb8ef043fda2ef820b8ab08cf47",
+          "saved": 22278,
+          "decoded": {
+            "bytes": 5592404,
+            "format": 5,
+            "mips": 10,
+            "sha256": "8784160a1071aff9b2cc56e7877e75aea5a17a4377c6c828655d926ebd30cffa",
+            "size": [
+              1024,
+              1024
+            ]
+          },
+          "equal_all_mips": true
+        }
+      }
+    },
+    {
+      "source": "assets/sprites/milo_bite.png",
+      "ctex": ".godot/imported/milo_bite.png-de5db0b248fafad5ee36a7b997098808.ctex",
+      "source_sha256": "4a6e50d39388825350293b0fd48b0bad172057b5d42e45df7fc46f0a9226dc88",
+      "import_metadata_sha256": "0ef553f069357a22a6529d1d28b732766a0c407c02bb9c44f32720a77d94c879",
+      "baseline_ctex_sha256": "0d509bcddb57acbb0610314bf488f325eebf880662b4675de73bf3cb86c74654",
+      "baseline_bytes": 909068,
+      "variants": {
+        "100": {
+          "ctex_bytes": 909684,
+          "ctex_sha256": "3f27eed5faaefc8f373c1b683ebc46c36881f7cc0eebefea80348e7688f4d681",
+          "saved": -616,
+          "decoded": {
+            "bytes": 5592404,
+            "format": 5,
+            "mips": 10,
+            "sha256": "b03a64e6763f06c2e7e8e5912dc527f506fb2e75ae9e6eef555eba0f0f8cab63",
+            "size": [
+              1024,
+              1024
+            ]
+          },
+          "equal_all_mips": true
+        },
+        "method6": {
+          "ctex_bytes": 877486,
+          "ctex_sha256": "7b28d305251ff7d46d387e5cf5585a805c8062fd7ce28a73c9f597bd8577d665",
+          "saved": 31582,
+          "decoded": {
+            "bytes": 5592404,
+            "format": 5,
+            "mips": 10,
+            "sha256": "b03a64e6763f06c2e7e8e5912dc527f506fb2e75ae9e6eef555eba0f0f8cab63",
+            "size": [
+              1024,
+              1024
+            ]
+          },
+          "equal_all_mips": true
+        }
+      }
+    },
+    {
+      "source": "assets/sprites/milo_idle.png",
+      "ctex": ".godot/imported/milo_idle.png-cc5adac062b98f5e1005c0231576f3d6.ctex",
+      "source_sha256": "3cde1b5cee9eacb7e53a74ae522d117c52a6f1777fd43e4c23d478d69106934d",
+      "import_metadata_sha256": "61fb1106516e1eabfbba7b0402cf1f776072f362406bc5a08bbfa097618c8ebc",
+      "baseline_ctex_sha256": "3fcb594375e100c37aed2db334da171799673085e6b6c29c0b1a1f1ad6c74f57",
+      "baseline_bytes": 445494,
+      "variants": {
+        "100": {
+          "ctex_bytes": 445552,
+          "ctex_sha256": "83faae09bec269d7dc2b221f1264652fc9750150c965ee4bf851f647ee67a8fc",
+          "saved": -58,
+          "decoded": {
+            "bytes": 2796204,
+            "format": 5,
+            "mips": 10,
+            "sha256": "851d4236e6c6e6e95d42a18d8377ca3e0a982fecf9357357aa7a0977073ec36e",
+            "size": [
+              512,
+              1024
+            ]
+          },
+          "equal_all_mips": true
+        },
+        "method6": {
+          "ctex_bytes": 424840,
+          "ctex_sha256": "8bf505bddac52bfc7c63e0b327557e3d3fb9cf9648950072da1c329ed22a843d",
+          "saved": 20654,
+          "decoded": {
+            "bytes": 2796204,
+            "format": 5,
+            "mips": 10,
+            "sha256": "851d4236e6c6e6e95d42a18d8377ca3e0a982fecf9357357aa7a0977073ec36e",
+            "size": [
+              512,
+              1024
+            ]
+          },
+          "equal_all_mips": true
+        }
+      }
+    },
+    {
+      "source": "assets/bg/map-kho-thoc.webp",
+      "ctex": ".godot/imported/map-kho-thoc.webp-a0e52c9429c694bad9df934be367ce95.ctex",
+      "source_sha256": "addca9f3f590dea8ad47d478b600c6bcf6c7eb6d5b783b68d69c0914f9b13b1c",
+      "import_metadata_sha256": "2d416455d688f24df489e0108ca81db7c6975b88e7e60eb8a8825d9b17087782",
+      "baseline_ctex_sha256": "004d2f7b279a59a6633e868624aa38a48465c2c6d7105ae1de5c5bfd3249af6e",
+      "baseline_bytes": 565552,
+      "variants": {
+        "100": {
+          "ctex_bytes": 565504,
+          "ctex_sha256": "63e5f5e98ff4c985940574b30945db3b71ddb6524cb6cdfaf85b3edc34bc204b",
+          "saved": 48,
+          "decoded": {
+            "bytes": 1638390,
+            "format": 4,
+            "mips": 9,
+            "sha256": "0e4c467af349f8b24127c7245a5d4fe4fcaf2c6eb876a3321df06d58709adda3",
+            "size": [
+              640,
+              640
+            ]
+          },
+          "equal_all_mips": true
+        },
+        "method6": {
+          "ctex_bytes": 550374,
+          "ctex_sha256": "e4953739abea2261c947ba1292e83375239bfd2e616113c81e330cc83c1e7992",
+          "saved": 15178,
+          "decoded": {
+            "bytes": 1638390,
+            "format": 4,
+            "mips": 9,
+            "sha256": "0e4c467af349f8b24127c7245a5d4fe4fcaf2c6eb876a3321df06d58709adda3",
+            "size": [
+              640,
+              640
+            ]
+          },
+          "equal_all_mips": true
+        }
+      }
+    },
+    {
+      "source": "assets/bg/map-ruong-ngo.webp",
+      "ctex": ".godot/imported/map-ruong-ngo.webp-bb85e6c440aa5b9a11293eae2ad9ed59.ctex",
+      "source_sha256": "d8eb60861341bc1c4984d75d437944879926d0bb3d923d9bf0dc94faeed1a4d8",
+      "import_metadata_sha256": "6aa71e29a6fa1a863086dba38bbe901d3c600f97bdf5625dc0cef4bf0d75b81a",
+      "baseline_ctex_sha256": "06290c30bf56a2ff8e7721e748277f23861f63beb5b8379fddc086f94ebf8cee",
+      "baseline_bytes": 531562,
+      "variants": {
+        "100": {
+          "ctex_bytes": 530790,
+          "ctex_sha256": "f1f83f624234b79d4b275af1f1304869017437f016e6b89e0376d5a575af7946",
+          "saved": 772,
+          "decoded": {
+            "bytes": 1638390,
+            "format": 4,
+            "mips": 9,
+            "sha256": "bb825b126d0b6d26c91d50f9c2664bb11e4a22e70b372908c489e7051354809b",
+            "size": [
+              640,
+              640
+            ]
+          },
+          "equal_all_mips": true
+        },
+        "method6": {
+          "ctex_bytes": 520680,
+          "ctex_sha256": "ece4989f4ba3b0803d5f78b0ad2851f91510ffc7595c75af75db411ab6292dfe",
+          "saved": 10882,
+          "decoded": {
+            "bytes": 1638390,
+            "format": 4,
+            "mips": 9,
+            "sha256": "bb825b126d0b6d26c91d50f9c2664bb11e4a22e70b372908c489e7051354809b",
+            "size": [
+              640,
+              640
+            ]
+          },
+          "equal_all_mips": true
+        }
+      }
+    },
+    {
+      "source": "assets/bg/san-phoi.webp",
+      "ctex": ".godot/imported/san-phoi.webp-53fe51f18d194a2aeb1861719733f897.ctex",
+      "source_sha256": "406e329cc8ce3905cf97bb37cb169971a2027905e4869f63df5699ae0d7dc50e",
+      "import_metadata_sha256": "b5fe64b383629c6fe58f3c81288bac236115e5c47a6b8e02920c8f87e8bec4ee",
+      "baseline_ctex_sha256": "9171da37dee92ef22da377b87b19b28606fa01373e4cd4463a9aee3fe3d40c65",
+      "baseline_bytes": 508046,
+      "variants": {
+        "100": {
+          "ctex_bytes": 507978,
+          "ctex_sha256": "fb23646540c504b53f19e3ab7d8094c369e1e1f6b27410b276dfc4d0ef38dda0",
+          "saved": 68,
+          "decoded": {
+            "bytes": 1638390,
+            "format": 4,
+            "mips": 9,
+            "sha256": "db7893466699aad4b92cd197cca5c2c6461b8da4eb6fc8efbb949df22106ca37",
+            "size": [
+              640,
+              640
+            ]
+          },
+          "equal_all_mips": true
+        },
+        "method6": {
+          "ctex_bytes": 495864,
+          "ctex_sha256": "a5b52d44ebf7fc17305a0da85e0de944052cf29fa4df4e9ebcf2e4f2975c9639",
+          "saved": 12182,
+          "decoded": {
+            "bytes": 1638390,
+            "format": 4,
+            "mips": 9,
+            "sha256": "db7893466699aad4b92cd197cca5c2c6461b8da4eb6fc8efbb949df22106ca37",
+            "size": [
+              640,
+              640
+            ]
+          },
+          "equal_all_mips": true
+        }
+      }
+    },
+    {
+      "source": "assets/bg/ground-khong-gian-sau.webp",
+      "ctex": ".godot/imported/ground-khong-gian-sau.webp-a33c6eacd1a90b3cff595ad6bcf6f1d0.ctex",
+      "source_sha256": "7e1908f2c168c8dc4c3b2a2411eb41b33f8718c27f84e9c4afcb7081ddd430f7",
+      "import_metadata_sha256": "1d3e1d91582d4d5250741c7ce311524edf86972d8625273008a807f0824225fd",
+      "baseline_ctex_sha256": "43435f9d631a0cb9d02ad6319703032243417e4fe02d2fa7042e980fa03ce3ce",
+      "baseline_bytes": 413908,
+      "variants": {
+        "100": {
+          "ctex_bytes": 413898,
+          "ctex_sha256": "031e76cd93510c247a3159ac62ce9c281a94f39dcaaaff0c74c1c2fe6f57e19f",
+          "saved": 10,
+          "decoded": {
+            "bytes": 1638390,
+            "format": 4,
+            "mips": 9,
+            "sha256": "9f893f77f4173784b30ebc1b34db4049680023e113ecf8818a202a53dd191411",
+            "size": [
+              640,
+              640
+            ]
+          },
+          "equal_all_mips": true
+        },
+        "method6": {
+          "ctex_bytes": 416324,
+          "ctex_sha256": "a2e7635e915b59e32a85aebacaef6aa31328cfd4084bd143ed86f1611ff1eeae",
+          "saved": -2416,
+          "decoded": {
+            "bytes": 1638390,
+            "format": 4,
+            "mips": 9,
+            "sha256": "9f893f77f4173784b30ebc1b34db4049680023e113ecf8818a202a53dd191411",
+            "size": [
+              640,
+              640
+            ]
+          },
+          "equal_all_mips": true
+        }
+      }
+    }
+  ]
+}
