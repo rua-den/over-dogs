@@ -1,0 +1,175 @@
+{
+  "unchanged_stage30_identical_png": [
+    "vi-320x568-m30-map.png",
+    "vi-320x568-m30-setup.png",
+    "vi-320x568-m30-fight.png",
+    "en-412x915-m30-map.png",
+    "en-412x915-m30-setup.png",
+    "en-412x915-m30-fight.png"
+  ],
+  "unchanged_stage30_different_png": [],
+  "all_target_frames": 62,
+  "natural_actions": [
+    {
+      "file": "vi-320x568-m53-action.png",
+      "tick": 11,
+      "active": [
+        {
+          "id": "cua-dong",
+          "cell": 10,
+          "action": "slam",
+          "motion": "",
+          "facing": "right"
+        },
+        {
+          "id": "cua-dong",
+          "cell": 14,
+          "action": "slam",
+          "motion": "",
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "file": "vi-320x568-m55-action.png",
+      "tick": 11,
+      "active": [
+        {
+          "id": "cua-dong",
+          "cell": 10,
+          "action": "slam",
+          "motion": "",
+          "facing": "right"
+        },
+        {
+          "id": "cua-dong",
+          "cell": 14,
+          "action": "slam",
+          "motion": "",
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "file": "vi-320x568-m58-action.png",
+      "tick": 11,
+      "active": [
+        {
+          "id": "cua-dong",
+          "cell": 10,
+          "action": "slam",
+          "motion": "",
+          "facing": "right"
+        },
+        {
+          "id": "cua-dong",
+          "cell": 14,
+          "action": "slam",
+          "motion": "",
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "file": "vi-320x568-m59-action.png",
+      "tick": 11,
+      "active": [
+        {
+          "id": "cua-dong",
+          "cell": 10,
+          "action": "slam",
+          "motion": "",
+          "facing": "right"
+        },
+        {
+          "id": "cua-dong",
+          "cell": 14,
+          "action": "slam",
+          "motion": "",
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "file": "en-412x915-m53-action.png",
+      "tick": 11,
+      "active": [
+        {
+          "id": "cua-dong",
+          "cell": 10,
+          "action": "slam",
+          "motion": "",
+          "facing": "right"
+        },
+        {
+          "id": "cua-dong",
+          "cell": 14,
+          "action": "slam",
+          "motion": "",
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "file": "en-412x915-m55-action.png",
+      "tick": 11,
+      "active": [
+        {
+          "id": "cua-dong",
+          "cell": 10,
+          "action": "slam",
+          "motion": "",
+          "facing": "right"
+        },
+        {
+          "id": "cua-dong",
+          "cell": 14,
+          "action": "slam",
+          "motion": "",
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "file": "en-412x915-m58-action.png",
+      "tick": 11,
+      "active": [
+        {
+          "id": "cua-dong",
+          "cell": 10,
+          "action": "slam",
+          "motion": "",
+          "facing": "right"
+        },
+        {
+          "id": "cua-dong",
+          "cell": 14,
+          "action": "slam",
+          "motion": "",
+          "facing": "left"
+        }
+      ]
+    },
+    {
+      "file": "en-412x915-m59-action.png",
+      "tick": 11,
+      "active": [
+        {
+          "id": "cua-dong",
+          "cell": 10,
+          "action": "slam",
+          "motion": "",
+          "facing": "right"
+        },
+        {
+          "id": "cua-dong",
+          "cell": 14,
+          "action": "slam",
+          "motion": "",
+          "facing": "left"
+        }
+      ]
+    }
+  ],
+  "native_frames_verified": 144
+}

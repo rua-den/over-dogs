@@ -1,0 +1,23 @@
+# Cua đồng patch025 — independent actual Godot visual verdict
+
+**GO for the exact candidate art / existing presentation**, not a release, performance or physical-phone certification.
+
+| Scope | Exact evidence |
+|---|---|
+| Live024 baseline | b258a8f81d3770708f68886f1ac13fe21fc022bb; GAME e0137507bb10c16d3ee42c8172628529a6771446; pinned Godot4.8.0 stable official6b1d9928d |
+| Product candidate | 1bc6c13d9b22c757132a5bcdc6c860967a56ce59; ROOT d952096a869978580e08075b82946ec81b3ac1b4; GAME 5cafd86b140a73d9829e9b4f405f793fd1effd70 |
+| Genuine source archive | [89c270c verified](https://github.com/rua-den/over-dogs/tree/89c270c4f1d46ef04e8b71afed18da6041ec9a56/art/source/foes/cua-dong-2026-12-28), raw SHA 0be96d93...; derivative PNG SHA 66489ae5ff8fdfe1bc7154d92b245ca36b07496f1d0ad6e00314a5b5cfae804f, exactly 81,682B, deterministic independently reproduced from source |
+| Before authentic X11 | [run52238152204](https://github.com/rua-den/over-dogs/actions/runs/52238152204), artifact18027590362, ZIP SHA256 b1f1e06f92af79a4e0feccf2eba54ef03625816797de4495eb013f49c7f78e61, 2192/2192 checks |
+| After authentic X11 | [run52242476074](https://github.com/rua-den/over-dogs/actions/runs/52242476074), artifact18027109323, ZIP SHA256 e051b1d23904407f08b03ed2554e3b4dc76141a0c06597a4bda726b823aef65a, 2224/2224 checks |
+| Matched A/B metadata | all144 actual raw PNG SHA/dimensions, 20 routes each, 62 affected frames each, same real positions/HP/clock/action geometry/ticks and other foe skins, six M30 Cua Gốm unchanged exact PNGs and all older component comparator rows pixel-identical. Scope data: [A-B-audit.json](A-B-audit.json). |
+
+## Aesthetic / readability checks — actual pixels
+
+- **Species and silhouette: GO.** Cua đồng has a compact muddy chestnut/olive brown broad shell, two front claws and coherent lateral walking legs. M55 and M58 retain the unchanged tall teal Cua Đá Cổ alias. This was the real baseline problem: regular field crab and mini-boss used the same pot images. Now distinct immediately at both sizes before entering a fight, in battle setup, and during the natural existing slam pose.
+- **Directions and consistency: GO.** Four actual different down/left/right/up native generations with two actual independent poses in each, anchored64,119, 480/420ms existing UnitToken idle; all A>=32 exclusive bottom119. Source rerun byte-identical. Genuine rear shows occluded claws/back shell, not a front-facing copy; real side views are not mirrored assets. No new run/bite/action frame or gameplay claim.
+- **Native 34/48 and background contrast: GO.** Personally inspected all four actual native directed component screens at true physical pixels on tan/corn and dark/slate. No visible reddish rear fringe after proper alpha composition. The red diamond/triangle are the established allegiance overlays (not foreign image fringe). At 34px individual eye stalks and rear legs naturally become small; the low broad shape remains visibly separate from the tall pot, and native gameplay cells are larger (readable claws and shell). The actual Map crop tight A32 (13,72,102,47) uses the same live atlas, no substitute image. 
+- **All 9 real affected stages: GO.** Independently viewed actual native Map/setup/fight crops at 320×568 VI and 412×915 EN for M51–55,57–60, all 19 canonical placements. Distinct from existing snakes, wisp, rat, grasshopper, bat and boss; no identity leakage, additional name overlay or changed state indicator. M53/M59 hold glyph no longer approaches upper shell; HP bars and allegiance remain unobstructed. Verified 8 extra natural first-slam screenshots at exact tick11, both ordinary crabs oriented left/right, no altered combat.
+- **Unrelated actors: GO on the captured scope.** All six M30 control screenshots byte-identical, old Cua Đá and Cua Gốm comparator rows pixel-identical. No other foe art changed. Pre-existing truncated English stage title in M58 remains unchanged and outside this art-only patch.
+- **Limitations:** authentic desktop X11 with two actual viewport sizes, not physical Android or Web. No CPU/FPS or load-performance claim (normal X11 V-Sync unsupported warning present in both runs, no capture script error). Release packing/runtime, old-combat parity/save/economy and web validation remain independent OC/QA/Advisor gates. Design approval applies to this exact art/presentation only. 
+
+Raw image inventory: [before SHA](BEFORE-SHA256SUMS.txt), [after SHA](AFTER-SHA256SUMS.txt); selected unmodified screenshots in [Gallery](GALLERY.md). Test fixture uses synthetic authored saves, not user's save. No product edits, merge or deploy by Design.
