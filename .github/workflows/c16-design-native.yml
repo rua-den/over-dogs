@@ -46,10 +46,10 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/review"; mkdir -p "$out"
-          test "$REF" = 0f2ffd50c3fd3c36c155f9aa3dc95e8e71ca707f
+          test "$REF" = 73c2773339643356000dc7d085c8eb29ee0c0b6a
           test "$(git -C target rev-parse HEAD)" = "$REF"
-          test "$(git -C target rev-parse 'HEAD^{tree}')" = e2519b8d9aa3d9f3477821a39562566b93cae3a7
-          test "$(git -C target rev-parse HEAD:game)" = 84cf1bc200dbbe08f27c06d893eee60789d1f847
+          test "$(git -C target rev-parse 'HEAD^{tree}')" = 289e2a990488ba4f7b11e73ebb09ac29e0796c83
+          test "$(git -C target rev-parse HEAD:game)" = fce49a7cec1296ae3e163d9ce851e5ecec717504
           git -C target rev-parse HEAD 'HEAD^{tree}' HEAD:game > "$out/pins"
           sha256sum docs/qa/c16-design-preflight/harness/* > "$out/fixture-sha256.txt"
           curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"

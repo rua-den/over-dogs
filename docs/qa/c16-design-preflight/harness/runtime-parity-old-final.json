@@ -1,0 +1,11 @@
+{
+  "visual_checkpoint": "0f2ffd50c3fd3c36c155f9aa3dc95e8e71ca707f",
+  "final": "3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
+  "non_test_non_version_paths": 828,
+  "byte_mode_sha_equal": true,
+  "project_diff": "diff --git a/game/project.godot b/game/project.godot\nindex b653d16..fbe4a14 100644\n--- a/game/project.godot\n+++ b/game/project.godot\n@@ -4,7 +4,7 @@ config_version=5\n [application]\n \n config/name=\"OverDogs\"\n-config/version=\"28.12.2026-patch025\"\n+config/version=\"28.12.2026-patch026\"\n config/features=PackedStringArray(\"4.8\", \"GL Compatibility\")\n run/main_scene=\"res://ui/main.tscn\"\n config/icon=\"res://assets/icon.png\"\n",
+  "only_other_game_changes": [
+    "M\tgame/tests/test_c16_gate_progress.gd",
+    "M\tgame/tests/test_ui_roster.gd"
+  ]
+}
