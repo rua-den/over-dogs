@@ -1,0 +1,61 @@
+{
+  "old_campaign_stages_exact": 90,
+  "old_chapters_exact": 15,
+  "new_chapter": {
+    "id": 16,
+    "name": "Lối xóm mở lại",
+    "map_art": "res://assets/bg/ground-vuon-den.webp",
+    "art_temporary": false
+  },
+  "new_stage": {
+    "id": 91,
+    "chapter": 16,
+    "name": "Chốt cửa đầu ngõ",
+    "boss": false,
+    "goal": "eliminate",
+    "foes": [
+      {
+        "foe": "chuot-lau",
+        "cell": 6
+      },
+      {
+        "foe": "bo",
+        "cell": 8
+      },
+      {
+        "foe": "coc",
+        "cell": 12
+      },
+      {
+        "foe": "doi-kho",
+        "cell": 2
+      }
+    ],
+    "tune_pm": 404,
+    "tip": "Đặt cún lên một dấu sàn để mở lối đó. Cả hai hoặc không có: mặc định trái. Cún tự đổi lối khi tới dấu bên kia.",
+    "blocked_cells": [],
+    "gate_routes": {
+      "gates": [
+        11,
+        13
+      ],
+      "plates": [
+        15,
+        19
+      ],
+      "initial": "left"
+    },
+    "first_clear_epilogue": {
+      "id": "loi-xom-mo-lai",
+      "text": "Lối nhỏ đã thông. Mấy cô chú lại sang sân nhau, và đàn cún chạy qua dưới nắng. Chuyện hôm nay chỉ có vậy, mà vui."
+    }
+  },
+  "unchanged_core_functions": [
+    "gate_state",
+    "_gate_reaches_opponent",
+    "_gate_protected_actor",
+    "_gate_after_turn",
+    "_move",
+    "_turn"
+  ]
+}

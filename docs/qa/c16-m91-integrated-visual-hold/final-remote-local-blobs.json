@@ -1,0 +1,429 @@
+{
+  "candidate": "3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
+  "game": "8b91012e862bce15d0418dbd3509ad0fe3b385f9",
+  "base": "95dcdc6a06549a9e686d262e21d46c7b35b32dc2",
+  "files": [
+    {
+      "path": "game/battle/dog_battle.gd",
+      "sha": "7303e5bb20fd1925f3f5da22528b4dea9cc3f050"
+    },
+    {
+      "path": "game/battle/late_terrain.gd",
+      "sha": "03f74748802c352eddf547d90a05ad2000ec0fcb"
+    },
+    {
+      "path": "game/data/campaign.json",
+      "sha": "8fdfa7ce2011bfe39fc1d44d5241c917c4ec633c"
+    },
+    {
+      "path": "game/meta/game_data.gd",
+      "sha": "fcf779b42c83d4b7118158de2fb286dae924b694"
+    },
+    {
+      "path": "game/meta/player.gd",
+      "sha": "9f522641a345898d3f7aefd639c2dfd63324d212"
+    },
+    {
+      "path": "game/meta/progression.gd",
+      "sha": "0b1b436e90416cbc074c1e0a65edfce553cd4c59"
+    },
+    {
+      "path": "game/project.godot",
+      "sha": "fbe4a142e2b7a2b27bdd87ae0886cad39168ad82"
+    },
+    {
+      "path": "game/tests/fixtures/c16-pilot/0/save.json",
+      "sha": "d422737801ef492347752b45914eb6a08c1a969f"
+    },
+    {
+      "path": "game/tests/fixtures/c16-pilot/0/unread.json",
+      "sha": "fa87718d5f532724ca413dbbc9efd0d7b0ed3bea"
+    },
+    {
+      "path": "game/tests/fixtures/c16-pilot/1/save.json",
+      "sha": "4ded20cd57fe850ccbaf83c162ee4eef55bfbae5"
+    },
+    {
+      "path": "game/tests/fixtures/c16-pilot/2/save.json",
+      "sha": "d791ab755a89a2cd14bdbea1199ef1fe54f17a8a"
+    },
+    {
+      "path": "game/tests/fixtures/c16-pilot/m91-prefix-native-golden.json",
+      "sha": "f85a3df252c1098e11cc5b4d21156b119f0fb4ab"
+    },
+    {
+      "path": "game/tests/test_c13_restoration_progress.gd",
+      "sha": "bdd6c0c995ddb459324dbe8cf62e366eb481921f"
+    },
+    {
+      "path": "game/tests/test_c14_paired_repair.gd",
+      "sha": "834e2f46ccb8f040d58e77f17e6eeb30ac723394"
+    },
+    {
+      "path": "game/tests/test_c15_supply_guard.gd",
+      "sha": "67de2da339cd8520a03dacd552655ae3e61cfcd7"
+    },
+    {
+      "path": "game/tests/test_c15_supply_progress.gd",
+      "sha": "4652594527afa1cac3bdff508e6b2a446ca1a9a6"
+    },
+    {
+      "path": "game/tests/test_c16_gate_pilot.gd",
+      "sha": "954f3c63864f118f7db482e30026dbedb59c4862"
+    },
+    {
+      "path": "game/tests/test_c16_gate_pilot.gd.uid",
+      "sha": "622623a6a04f918fab86cc2490d71ad1071baf9f"
+    },
+    {
+      "path": "game/tests/test_c16_gate_progress.gd",
+      "sha": "ebbb961f9cb534284f0bfaae8a8320bdea114a0d"
+    },
+    {
+      "path": "game/tests/test_c16_gate_progress.gd.uid",
+      "sha": "4c79578c0c48f5985875bbda5d97a21a615f3b10"
+    },
+    {
+      "path": "game/tests/test_space_progress_receipts.gd",
+      "sha": "be3af7da84a5eef8fce2f9de37a2705ecaa2bb15"
+    },
+    {
+      "path": "game/tests/test_terrain_duplicate_export.gd",
+      "sha": "06684099cc98ccfd8b7a4e04e8750c88a3ad481d"
+    },
+    {
+      "path": "game/tests/test_tower_ground_binding.gd",
+      "sha": "524bf1c66e5a743a783f159760c57a38196eb912"
+    },
+    {
+      "path": "game/tests/test_ui_roster.gd",
+      "sha": "10ba3c3f5c0ce8a6c874f67716414b005ba28e08"
+    },
+    {
+      "path": "game/tests/test_zs_broodmother78.gd",
+      "sha": "ecd2dc3b9a4f3d11963e6f1695bc20053b0e7f2c"
+    },
+    {
+      "path": "game/ui/battle_fx/director.gd",
+      "sha": "fa5750acc59c6ffb281fa172bb0c1a15ccf84ed0"
+    },
+    {
+      "path": "game/ui/battle_screen.gd",
+      "sha": "6a5d7fd8f87dadfb33969d0bf9f25e391e6819f2"
+    },
+    {
+      "path": "game/ui/board.gd",
+      "sha": "b0b904c223f732e2c8f5c4a8e50452f783b3e00b"
+    },
+    {
+      "path": "game/ui/gate_display.gd",
+      "sha": "f7e12bcd08e803ce2d7b0a5bacc50d008d5f42b1"
+    },
+    {
+      "path": "game/ui/gate_display.gd.uid",
+      "sha": "7726e5dc70db3018704f51dff83e6e88b879251f"
+    },
+    {
+      "path": "game/ui/i18n/catalog.gd",
+      "sha": "eab4367fe9f8a74367379a78cd7db3abdbf4a8ed"
+    },
+    {
+      "path": "game/ui/main.gd",
+      "sha": "ae95011d44875e6ccc0df394f2d353d78c3c7049"
+    },
+    {
+      "path": "game/ui/screens/home.gd",
+      "sha": "006e6fc32924df293bf19b1b8663c27d5034a77d"
+    },
+    {
+      "path": "game/ui/screens/map.gd",
+      "sha": "32b56227afbfd3acad71f7503802bb0ed02cd559"
+    },
+    {
+      "path": "game/ui/screens/reward.gd",
+      "sha": "dc41589d74b5629f89ed19d6098d9d191424ceb7"
+    }
+  ],
+  "compare": [
+    {
+      "filename": "game/battle/dog_battle.gd",
+      "status": "modified",
+      "additions": 150,
+      "deletions": 4,
+      "changes": 154,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/battle/late_terrain.gd",
+      "status": "modified",
+      "additions": 70,
+      "deletions": 0,
+      "changes": 70,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/data/campaign.json",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/meta/game_data.gd",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 2,
+      "changes": 9,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/meta/player.gd",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 6,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/meta/progression.gd",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/project.godot",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/fixtures/c16-pilot/0/save.json",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/fixtures/c16-pilot/0/unread.json",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/fixtures/c16-pilot/1/save.json",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/fixtures/c16-pilot/2/save.json",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/fixtures/c16-pilot/m91-prefix-native-golden.json",
+      "status": "added",
+      "additions": 918,
+      "deletions": 0,
+      "changes": 918,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_c13_restoration_progress.gd",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_c14_paired_repair.gd",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_c15_supply_guard.gd",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_c15_supply_progress.gd",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_c16_gate_pilot.gd",
+      "status": "added",
+      "additions": 277,
+      "deletions": 0,
+      "changes": 277,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_c16_gate_pilot.gd.uid",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_c16_gate_progress.gd",
+      "status": "added",
+      "additions": 109,
+      "deletions": 0,
+      "changes": 109,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_c16_gate_progress.gd.uid",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_space_progress_receipts.gd",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_terrain_duplicate_export.gd",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_tower_ground_binding.gd",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_ui_roster.gd",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/tests/test_zs_broodmother78.gd",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/ui/battle_fx/director.gd",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/ui/battle_screen.gd",
+      "status": "modified",
+      "additions": 90,
+      "deletions": 8,
+      "changes": 98,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/ui/board.gd",
+      "status": "modified",
+      "additions": 32,
+      "deletions": 2,
+      "changes": 34,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/ui/gate_display.gd",
+      "status": "added",
+      "additions": 239,
+      "deletions": 0,
+      "changes": 239,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/ui/gate_display.gd.uid",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/ui/i18n/catalog.gd",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/ui/main.gd",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 13,
+      "changes": 28,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/ui/screens/home.gd",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/ui/screens/map.gd",
+      "status": "modified",
+      "additions": 25,
+      "deletions": 4,
+      "changes": 29,
+      "previous_filename": null
+    },
+    {
+      "filename": "game/ui/screens/reward.gd",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 2,
+      "changes": 21,
+      "previous_filename": null
+    }
+  ]
+}
