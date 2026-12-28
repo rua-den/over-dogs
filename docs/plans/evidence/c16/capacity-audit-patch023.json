@@ -1,0 +1,95 @@
+{
+  "source": "actual live patch023 public PCK exact downloaded bytes, not new export",
+  "pck_sha256": "51c2d6aa7a3eff7f155e234f75c669a328e03ead767b02887bf1ebca11cdf10d",
+  "size_bytes": 23665240,
+  "paths": 791,
+  "ctex_count": 297,
+  "ctex_bytes": 22154000,
+  "payload_bytes": 23588374,
+  "cap": 24000000,
+  "reserve": 250000,
+  "available_above_reserve": 84760,
+  "duplicate_groups": [
+    {
+      "paths": [
+        ".godot/imported/heart.svg-2c1d065b033a24602fed567c6d7f4615.ctex",
+        ".godot/imported/hp.svg-8c4d7bd654d4af52cafdb27dc070ab7d.ctex"
+      ],
+      "bytes_each": 2662,
+      "theoretical_duplicate_bytes": 2662
+    }
+  ],
+  "duplicate_payload_bytes_sum": 2662,
+  "dormant_catalog_exact_paths": {
+    "co-vang": {
+      "paths": [],
+      "payload_bytes": 0
+    },
+    "cardigan": {
+      "paths": [],
+      "payload_bytes": 0
+    },
+    "chihuahua": {
+      "paths": [],
+      "payload_bytes": 0
+    },
+    "schnauzer": {
+      "paths": [],
+      "payload_bytes": 0
+    },
+    "na": {
+      "paths": [],
+      "payload_bytes": 0
+    }
+  },
+  "largest_payloads": [
+    {
+      "path": ".godot/imported/san-nha.png-103a035ea50586d132b09fd06911f4f1.ctex",
+      "bytes": 3525932
+    },
+    {
+      "path": ".godot/imported/milo_run.png-5c46349737980b9fbd9fda16e5e1f5ce.ctex",
+      "bytes": 909738
+    },
+    {
+      "path": ".godot/imported/milo_bite.png-de5db0b248fafad5ee36a7b997098808.ctex",
+      "bytes": 909068
+    },
+    {
+      "path": ".godot/imported/map-kho-thoc.webp-a0e52c9429c694bad9df934be367ce95.ctex",
+      "bytes": 565552
+    },
+    {
+      "path": ".godot/imported/map-ruong-ngo.webp-bb85e6c440aa5b9a11293eae2ad9ed59.ctex",
+      "bytes": 531562
+    },
+    {
+      "path": ".godot/imported/san-phoi.webp-53fe51f18d194a2aeb1861719733f897.ctex",
+      "bytes": 508046
+    },
+    {
+      "path": ".godot/imported/map-gieng-co.webp-d5862638acddf12ac066733e7730003f.ctex",
+      "bytes": 461360
+    },
+    {
+      "path": ".godot/imported/milo_idle.png-cc5adac062b98f5e1005c0231576f3d6.ctex",
+      "bytes": 445494
+    },
+    {
+      "path": ".godot/imported/ground-khong-gian-sau.webp-a33c6eacd1a90b3cff595ad6bcf6f1d0.ctex",
+      "bytes": 413908
+    },
+    {
+      "path": ".godot/imported/ground-bo-muong.webp-e301619cc2e595115d39c7772ab22f2d.ctex",
+      "bytes": 380260
+    },
+    {
+      "path": ".godot/imported/ground-dau-lang.webp-38d6ee01a8978b2b0eee683bcd840760.ctex",
+      "bytes": 379860
+    },
+    {
+      "path": ".godot/imported/map-khong-gian-sau.webp-f6095cc4cc35164484bb516aa9b4e97b.ctex",
+      "bytes": 375020
+    }
+  ]
+}
