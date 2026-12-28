@@ -1,0 +1,153 @@
+name: C16 private independent old C15 native route and save rollback
+on:
+  push:
+    branches: [qa/c16-independent-pilot]
+    paths: [docs/qa/c16-independent/pilot-target.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  route-save-rollback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c16-independent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e757f086f4541fa3704e804626c2f05ed30cc8a7
+          path: priorqa
+          persist-credentials: false
+          sparse-checkout: |
+            docs/qa/c15-independent
+            docs/qa/p025-cua-dong-independent
+      - name: Reuse exact previously qualified independent old native harness
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -a priorqa/docs/qa/c15-independent docs/qa/
+          cp -a priorqa/docs/qa/p025-cua-dong-independent docs/qa/
+          cp docs/qa/c16-independent/pilot-target.json docs/qa/c15-independent/integrated-target.json
+      - id: exact
+        shell: bash
+        run: |
+          set -euo pipefail
+          for key in candidate game_tree; do
+            v="$(jq -er ".$key" docs/qa/c15-independent/integrated-target.json)"
+            [[ "$v" =~ ^[0-9a-f]{40}$ ]]
+            echo "$key=$v" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.exact.outputs.candidate }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c78c7012ed6cee31f6441ba8b60b96e164f6c597
+          path: plan
+          persist-credentials: false
+          sparse-checkout: docs/plans/evidence/frontiers
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ee4cf4ec6523b20b2f41bd38f0312055c05e0ca4
+          path: old020
+          persist-credentials: false
+          sparse-checkout: game
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 169f11ba3fea538dcb5e00637e79aa1d0069b8e3
+          path: old021
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Exact frozen source and original fixture bytes, pinned official engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-integrated-route"; mkdir -p "$out"
+          test "$(git -C candidate rev-parse HEAD)" = "${{ steps.exact.outputs.candidate }}"
+          test "$(git -C candidate rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
+          test "$(git -C old020 rev-parse HEAD:game)" = 43ff738dbec68b55055097d5a2ed85ac5369ee56
+          test "$(git -C old021 rev-parse HEAD:game)" = 50cf1d6b256e1830807223a966d109b51a562b1c
+          git -C candidate rev-parse HEAD HEAD:game > "$out/source-tree.txt"
+          cp docs/qa/c15-independent/integrated-target.json "$out/"
+          sha256sum docs/qa/c15-independent/{actual-c15-route,save-interruptions,rollback-old}.gd > "$out/harness.sha256"
+          printf '1d94dab240209ab1a690cb61f8e6741df42903aa17593ccdb28e5236023bcd4a  %s\n' plan/docs/plans/evidence/frontiers/0/unread.json | sha256sum --check
+          printf '127b638324ee0ddf014bb50487489606f51f6cad6f7a46740d6707bb7a33b5f1  %s\n' plan/docs/plans/evidence/frontiers/1/save.json | sha256sum --check
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+          for variant in candidate old020 old021; do
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-import-$variant-XXXXXX")"
+            "$RUNNER_TEMP/godot" --headless --path "$variant/game" --editor --import > "$out/$variant-import.log" 2>&1
+          done
+      - name: Genuine native X11 actual route unread gate and old incompatible formation, first/replay/cap and actual retry
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-integrated-route"; root="$PWD"
+          run() {
+            local name="$1" seed="$2" kind="$3"
+            local d="/tmp/overdogs-c15-qa-native-$name"
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-$name-XXXXXX")"
+            local rc=0
+            xvfb-run -a -s '-screen 0 1280x1280x24' "$RUNNER_TEMP/godot" --path candidate/game --rendering-method gl_compatibility --audio-driver Dummy --script "$root/docs/qa/c15-independent/actual-c15-route.gd" -- "$d" "$seed" "$kind" framebuffer small "${4:-vi}" > "$out/$name.log" 2>&1 || rc=$?
+            test ! -d "$d" || cp -a "$d" "$out/$name"
+            if test "$rc" -ne 0; then tail -n 80 "$out/$name.log"; return 1; fi
+            grep -F 'PASS C15_ACTUAL_ROUTE_QA' "$out/$name.log"
+            ! grep -E 'ROUTE_FAIL|SCRIPT ERROR|Parse Error' "$out/$name.log"
+            python3 - "$out/$name.log" "$out/$name/geometry.json" <<'PY'
+          import json,sys
+          lines=[json.loads(x.split("SETUP_GEOMETRY ",1)[1]) for x in open(sys.argv[1]) if x.startswith("SETUP_GEOMETRY ")]
+          assert lines and all(x["width"]==320 and x["height"]==568 for x in lines)
+          open(sys.argv[2],"w").write(json.dumps(lines,indent=2))
+          PY
+          }
+          run full-unread "$root/plan/docs/plans/evidence/frontiers/0/unread.json" full
+          run retry-read "$root/plan/docs/plans/evidence/frontiers/1/save.json" loss-recover
+          run full-unread-en "$root/plan/docs/plans/evidence/frontiers/0/unread.json" full en
+      - name: Six actual SaveStore interruption and retry boundaries; both previous builds refuse newer valid slots
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-integrated-route"; root="$PWD"; d=/tmp/overdogs-c15-qa-save-integrated
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-interrupt-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path candidate/game --script "$root/docs/qa/c15-independent/save-interruptions.gd" -- "$out/full-unread/before-87.json" "$out/full-unread/after-87.json" "$d" | tee "$out/save-interruptions.log"
+          grep -F 'PASS C15_SAVE_INTERRUPTION_QA' "$out/save-interruptions.log"
+          cp -a "$d" "$out/interrupted"
+          for variant in old020 old021; do
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-rollback-$variant-XXXXXX")"
+            "$RUNNER_TEMP/godot" --headless --path "$variant/game" --script "$root/docs/qa/c15-independent/rollback-old.gd" -- "$d" "/tmp/overdogs-c15-qa-rollback-$variant" | tee "$out/$variant-rollback.log"
+            grep -F 'PASS C15_OLD_ROLLBACK_QA' "$out/$variant-rollback.log"
+          done
+          grep -q 'PASS C15_OLD_ROLLBACK_QA' "$out/old020-rollback.log"
+          grep -q 'PASS C15_OLD_ROLLBACK_QA' "$out/old021-rollback.log"
+      - name: Preserve exact previous patch024 actual C15 battle rows and native role/save bytes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-integrated-route"; old="$RUNNER_TEMP/p023-exact-route"
+          gh run download 52242477043 --repo rua-den/over-dogs --name p025-independent-native-route-e757f086f4541fa3704e804626c2f05ed30cc8a7 -D "$old"
+          for mode in full-unread retry-read full-unread-en; do
+            grep -F 'ACTUAL_C15 ' "$old/$mode.log" > "$out/$mode.baseline.rows"
+            grep -F 'ACTUAL_C15 ' "$out/$mode.log" > "$out/$mode.candidate.rows"
+            cmp "$out/$mode.baseline.rows" "$out/$mode.candidate.rows"
+          done
+          for f in full-unread/{before-87,after-87,after-88,after-89,after-90,acknowledged-90,save}.json retry-read/{before-87,after-87,save}.json; do cmp "$old/$f" "$out/$f"; done
+          echo "C16_PRIVATE_ACTUAL_C15_ALL32_RAW_ROWS_TEN_SAVE_BYTES_EXACT" | tee "$out/patch023-receipt-parity.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c16-independent-old-c15-native-route-${{ github.sha }}
+          path: ${{ runner.temp }}/c15-integrated-route
+          retention-days: 14
+          if-no-files-found: error
