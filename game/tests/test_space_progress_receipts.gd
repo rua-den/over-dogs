@@ -47,8 +47,8 @@ func _export_case(name: String) -> void:
 
 
 func _run() -> void:
-	_check(GameData.stage_count() == 90 and GameData.stage(79).chapter == 13 and GameData.stage(82).chapter==13 and GameData.stage(83).chapter==14 and GameData.stage(91).is_empty(), "finite C13 follows preserved 78-stage original campaign")
-	if GameData.stage_count() != 90:
+	_check(GameData.stage_count() == 91 and GameData.stage(79).chapter == 13 and GameData.stage(82).chapter==13 and GameData.stage(83).chapter==14 and GameData.stage(91).has("gate_routes"), "finite C13 follows preserved 78-stage original campaign")
+	if GameData.stage_count() != 91:
 		_finish()
 		return
 	var save := SaveStore.new(case_root)

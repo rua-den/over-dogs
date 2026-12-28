@@ -41,6 +41,7 @@ var wear_buttons: Dictionary = {}
 
 const Lamps := preload("res://ui/paired_lamps.gd")
 const Supply := preload("res://ui/supply_display.gd")
+const Gate := preload("res://ui/gate_display.gd")
 const FINAL_EPILOGUE := "trai-dat-an-toan"
 const Bag := preload("res://ui/screens/bag.gd")
 const YARD := preload("res://assets/bg/san-nha.png")
@@ -209,6 +210,13 @@ func _append_epilogues(parent: Control) -> void:
 		elif epilogue.id == "vuon-den-sang":
 			section.add_child(Lamps.badge(44,30))
 			section.add_child(wrapped(OdLocale.text("Vườn đèn"),18,UiTheme.GOLD,true,true))
+		elif epilogue.id == "loi-xom-mo-lai":
+			var mark:=Control.new()
+			mark.custom_minimum_size=Vector2(44,30)
+			mark.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			mark.draw.connect(func() -> void: Gate.draw_glyph(mark,mark.size*.5,9.,"open"))
+			section.add_child(mark)
+			section.add_child(wrapped(OdLocale.text("Lối xóm mở lại"),18,UiTheme.GOLD,true,true))
 		elif epilogue.id == "bua-com-chung":
 			var mark := Control.new()
 			mark.custom_minimum_size=Vector2(44,30)
@@ -260,7 +268,7 @@ func _next_setup() -> void:
 	if str(app.today.call()) != String(player.state.day) or _next_setup_stage != int(player.state.claimed) + 1 \
 			or _next_setup_stage > app.max_open_stage() or player.frontier_story_pending() \
 			or not BattleScreen.has_campaign_setup_tip(Progression.stage_for_battle(_next_setup_stage)):
-		_continue_from_reward("map", {"stage": mini(int(player.state.claimed) + 1, GameData.stage_count())})
+		_continue_from_reward("map", {"stage": Gate.default_stage(int(player.state.claimed),mini(int(player.state.claimed)+1,GameData.stage_count()))})
 		return
 	app.open_stage(_next_setup_stage)
 
@@ -323,7 +331,11 @@ func _show_rewards() -> void:
 		_animate(dancers)
 		return
 	var goal := player.next_goal()
-	body.add_child(wrapped(OdLocale.text("Kế tiếp: ") + YardDisplay.goal(player, goal) + ".", 14, UiTheme.MUTED, false, true))
+	var meal_closure:=_stage==90 and Gate.postlude_exists() and not replay_only
+	if meal_closure:
+		body.add_child(wrapped(Gate.tr2("Bữa cơm đã trọn. Lối xóm là chuyến tùy chọn.","The shared meal is complete. Neighborhood paths are optional."),14,UiTheme.MUTED,false,true))
+	elif not (_stage==91 and Gate.postlude_exists() and not replay_only):
+		body.add_child(wrapped(OdLocale.text("Kế tiếp: ") + YardDisplay.goal(player, goal) + ".", 14, UiTheme.MUTED, false, true))
 
 	home_button = button(OdLocale.text("Về sân"), _continue_from_reward.bind("home", {}), 52)
 	UiTheme.icon_only(home_button, "home", "Về sân")
@@ -335,6 +347,11 @@ func _show_rewards() -> void:
 	var next: int = int(player.state.claimed) + 1
 	if replay_only:
 		primary(OdLocale.text("Bản đồ"), _continue_from_reward.bind("map", {"stage": _stage}))
+	elif meal_closure:
+		var label:=OdLocale.text("Về bản đồ")
+		var forward:=primary(label,_continue_from_reward.bind("map",{"stage":90}))
+		forward.accessibility_name=label
+		forward.tooltip_text=label
 	elif not capped and _presented_epilogues.is_empty() and not player.frontier_story_pending() \
 			and next <= GameData.stage_count() and next <= app.max_open_stage() \
 			and BattleScreen.has_campaign_setup_tip(Progression.stage_for_battle(next)):

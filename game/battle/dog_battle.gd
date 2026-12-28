@@ -111,6 +111,20 @@ var _relay_strict := {}
 var supply_intact: Dictionary = {}
 var supply_pending: Dictionary = {}
 var supply_raider_ids: Array[int] = []
+# Private M91 route state, absent from every old encounter and saved data.
+const _GATE_CELLS: Array[int]=[11,13]
+const _GATE_PLATES: Array[int]=[15,19]
+var _gate_initial: int=-1
+var _gate_desired: int=-1
+var _gate_pending: int=-1
+var _gate_actor: int=-1
+var _gate_turn_start: int=-1
+var _gate_last_move: String=""
+var _gate_launch_formation: Array[int]=[]
+var _gate_receipt_used:=false
+var _gate_preview:=false
+var _gate_launch_stage: Dictionary={}
+var _gate_terminal_result: Dictionary={}
 var _hold := false
 var _max_ticks := MAX_TICKS
 ## Ô -> mã con đang đứng, -1 khi trống.
@@ -214,6 +228,7 @@ func result() -> Dictionary:
 	if not supply_intact.is_empty():
 		var stolen := _supply_stolen()
 		summary.supply = {"intact":supply_intact.size()-stolen.size(),"required":int(stage.supply.keep_min),"stolen_cells":stolen}
+	if _gate_desired>=0: summary.gate_routes=gate_state()
 	return summary
 
 
@@ -237,13 +252,14 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 ## occupied by a guest. A preview is terminal, never ticks and never pays a reward.
 ## Never mutates caller input and does not weaken create()'s live formation guard.
 static func setup_view(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle:
-	if stage_data.get("goal") not in ["relay","paired_repair"] or _check(stage_data, formation, squad, foe_pm, true) != "":
+	if (stage_data.get("goal") not in ["relay","paired_repair"] and not stage_data.has("gate_routes")) or _check(stage_data, formation, squad, foe_pm, true) != "":
 		return null
 	_build_tables()
 	var view := DogBattle.new()
 	view._setup(stage_data, formation, squad, foe_pm)
 	if view.relay_carrier >= 0 and squad[view.relay_carrier].loaned:
 		view.relay_carrier = -1
+	view._gate_preview=stage_data.has("gate_routes")
 	view._finish("preview", "setup_only")
 	return view
 
@@ -272,6 +288,12 @@ static func _check(stage_data: Dictionary, formation: Array[int], squad: Array[D
 		return late_error
 	var supply_error := LateTerrain.check_supply(stage_data, GameData.data().foes.foes, true) if stage_data.goal == "supply_guard" else LateTerrain.check_supply(stage_data)
 	if supply_error != "": return supply_error
+	if stage_data.has("gate_routes"):
+		var gate_error:=LateTerrain.check_gate_routes(stage_data,GameData.data().foes.foes,true)
+		if gate_error!="": return gate_error
+		if foe_pm!=6631: return "private M91 foe scale changed"
+		for member: Dictionary in squad:
+			if typeof(member.get("loaned"))!=TYPE_BOOL or member.loaned: return "route gates require owned cún"
 	var pair_error := LateTerrain.check_pair(stage_data)
 	if pair_error != "": return pair_error
 	if stage_data.goal == "paired_repair":
@@ -415,7 +437,7 @@ func restoration_matches(canonical: Dictionary, expected: Array[Dictionary], pm:
 
 
 func restoration_formation() -> Array[int]:
-	return _supply_launch_formation.duplicate()
+	return _gate_launch_formation.duplicate() if _gate_desired>=0 else _supply_launch_formation.duplicate()
 
 
 func supply_receipt_consumed() -> bool:
@@ -430,9 +452,46 @@ func consume_supply_receipt() -> bool:
 	return true
 
 
+func gate_receipt_consumed() -> bool:
+	return _gate_receipt_used
+
+
+func gate_launch_valid() -> bool:
+	return _gate_desired>=0 and not _gate_preview and not _gate_launch_formation.is_empty() and stage==_gate_launch_stage and check(stage,_gate_launch_formation,_restoration_squad,_scale_foes)==""
+
+
+func consume_gate_receipt() -> bool:
+	if _gate_desired<0 or _gate_receipt_used or not restoration_finished(): return false
+	_gate_receipt_used=true
+	return true
+
+
+func _gate_terminal_valid() -> bool:
+	if _gate_terminal_result.is_empty() or result()!=_gate_terminal_result or not gate_launch_valid() or _gate_initial not in [0,1] or _gate_desired not in [0,1] or _max_ticks!=300 or tick>_max_ticks: return false
+	var wanted:=_GATE_CELLS[_gate_desired]
+	var opposite:=_GATE_CELLS[1-_gate_desired]
+	if _grid[wanted]==-2 or (_gate_pending==-1 and _grid[opposite]!=-2) or (_gate_pending!=-1 and (_gate_pending!=opposite or _grid[opposite]==-2)): return false
+	var allies:=0
+	var foes:=0
+	for u: DogUnit in units:
+		if u.hp>0:
+			if u.cell<0 or u.cell>=CELLS or _grid[u.cell]!=u.id: return false
+			if u.is_foe: foes+=1
+			else: allies+=1
+	for cell: int in CELLS:
+		var at:=_grid[cell]
+		if at>=0 and (at>=units.size() or units[at].hp<=0 or units[at].cell!=cell): return false
+		if at < -2 or (at==-2 and cell not in _GATE_CELLS): return false
+	if allies!=_ally_alive or foes!=_foe_alive: return false
+	if _foe_alive==0: return outcome=="won" and reason=="elimination"
+	if _ally_alive==0: return outcome=="lost" and reason=="elimination"
+	return outcome=="lost" and reason=="timeout" and tick==_max_ticks
+
+
 func restoration_finished() -> bool:
 	if tick <= 0 or outcome not in ["won","lost"]:
 		return false
+	if _gate_desired>=0: return _gate_terminal_valid()
 	if stage.goal == "supply_guard":
 		var spec: Variant = stage.get("supply")
 		if not spec is Dictionary or not spec.get("cells") is Array or supply_intact.size()!=3 or _max_ticks!=300 or tick>_max_ticks: return false
@@ -472,7 +531,7 @@ func started_with_squad(expected: Array[Dictionary]) -> bool:
 
 
 func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> void:
-	stage = stage_data
+	stage = stage_data.duplicate(true) if stage_data.has("gate_routes") else stage_data
 	_conceal_mask = LateTerrain.cell_mask(stage_data.get("conceal_cells", []))
 	_scare_rule = stage_data.get("scare", {})
 	_current_mask = LateTerrain.cell_mask(stage_data.get("current_cells", []))
@@ -483,9 +542,12 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		_hot_mask |= 1 << cell
 	if stage_data.get("mode") == "weekly":
 		_challenge_start_squad = squad.duplicate(true)
-	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 90 and not stage_data.has("mode"):
+	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 91 and not stage_data.has("mode"):
 		_restoration_squad = squad.duplicate(true)
 		if stage_data.goal=="supply_guard": _supply_launch_formation.assign(formation)
+		if stage_data.has("gate_routes"):
+			_gate_launch_formation.assign(formation)
+			_gate_launch_stage=stage_data.duplicate(true)
 	_hold = stage_data["goal"] == "hold"
 	if stage_data.goal == "paired_repair":
 		_paired_plates.assign(stage_data.paired_plates)
@@ -533,6 +595,12 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		_build_foe(source, int(source.cell))
 	_ally_alive = _allies.size()
 	_foe_alive = _foes.size()
+	if stage_data.has("gate_routes"):
+		var left:=_GATE_PLATES[0] in formation
+		var right:=_GATE_PLATES[1] in formation
+		_gate_initial=(0 if left else 1) if left!=right else (0 if stage_data.gate_routes.initial=="left" else 1)
+		_gate_desired=_gate_initial
+		_grid[_GATE_CELLS[1-_gate_desired]]=-2
 	if stage_data.goal == "supply_guard":
 		for cell: int in stage_data.supply.cells: supply_intact[cell] = true
 		for foe: DogUnit in _foes:
@@ -629,6 +697,7 @@ func _assign_stakes(team: Array[DogUnit]) -> void:
 func _finish(new_outcome: String, new_reason: String) -> void:
 	outcome = new_outcome
 	reason = new_reason
+	if _gate_desired>=0 and not _gate_preview and tick>0: _gate_terminal_result=result()
 
 
 func _update_stakes() -> void:
@@ -667,6 +736,10 @@ func _update_stakes() -> void:
 # --- Một lượt ---
 
 func _turn(u: DogUnit) -> void:
+	if _gate_desired>=0:
+		_gate_actor=u.id
+		_gate_turn_start=u.cell
+		_gate_last_move=""
 	u.gauge -= 1000
 	u.acts += 1
 	u.cuts = 0
@@ -747,8 +820,80 @@ func _turn(u: DogUnit) -> void:
 			_move(u, next, "push")
 			if record_events: _fx.back()["source"] = "current"
 	if not supply_pending.is_empty(): _supply_cancel_invalid()
+	if _gate_desired>=0: _gate_after_turn(u)
 	if record_events:
 		events.append({"tick": tick, "actor": u.id, "kind": _ev_kind, "skill": _ev_skill, "target": _ev_target, "effects": _fx})
+
+
+## Snapshot only, never expose a mutable gate array or write a save/proof.
+func gate_state() -> Dictionary:
+	if _gate_desired<0: return {}
+	return {"desired":_gate_desired,"open":[_grid[_GATE_CELLS[0]]!=-2,_grid[_GATE_CELLS[1]]!=-2],"pending":_gate_pending,"initial":_gate_initial}
+
+
+## Test whether the still-live actor can reach a cardinal neighbor of any live
+## opponent through actual empty cells. Own start counts; all other occupied
+## cells are obstacles. Independent of movement tie-break, attack range or LOS.
+func _gate_reaches_opponent(u: DogUnit, extra_wall: int) -> bool:
+	var seen:=1<<u.cell
+	var queue: Array[int]=[u.cell]
+	var index:=0
+	while index<queue.size():
+		var at:=queue[index]
+		index+=1
+		for near: int in [at-COLS,at-1,at+1,at+COLS]:
+			if LateTerrain.distance(at,near)!=1 or near==extra_wall: continue
+			var occupant:=_grid[near]
+			if occupant>=0:
+				if units[occupant].hp>0 and units[occupant].is_foe!=u.is_foe: return true
+			elif occupant==-1 and not (seen&(1<<near)):
+				seen|=1<<near
+				queue.append(near)
+	return false
+
+
+## Stable unit ID order. Only defer when closing this vacant gate would remove
+## every previously reachable opponent-adjacent cell, not when already isolated.
+func _gate_protected_actor(cell: int) -> int:
+	for u: DogUnit in units:
+		if u.hp>0 and not _gate_reaches_opponent(u,cell) and _gate_reaches_opponent(u,-1): return u.id
+	return -1
+
+
+## Reconcile once after the actual actor completes all usual effects, before
+## its (single) event is appended. Never use _fx to decide: record-off is exact.
+func _gate_after_turn(u: DogUnit) -> void:
+	if not u.is_foe and u.hp>0 and u.cell!=_gate_turn_start and _gate_last_move=="move":
+		var side:=_GATE_PLATES.find(u.cell)
+		if side>=0 and side!=_gate_desired:
+			_effect(u.id,"gate_select",side,_GATE_CELLS[_gate_desired],_GATE_CELLS[side])
+			_gate_desired=side
+			if _gate_pending==_GATE_CELLS[side]:
+				_effect(u.id,"gate_cancel_defer",0,_gate_pending,-1)
+				_gate_pending=-1
+	var wanted:=_GATE_CELLS[_gate_desired]
+	var opposite:=_GATE_CELLS[1-_gate_desired]
+	# Open first so the board never passes through a both-closed state.
+	if _grid[wanted]==-2:
+		_grid[wanted]=-1
+		_effect(u.id,"gate_open",0,wanted,-1)
+	if _grid[opposite]!=-2:
+		var who:=_grid[opposite]
+		var cause:=0
+		if who==-1:
+			who=_gate_protected_actor(opposite)
+			cause=1
+		if who>=0:
+			if _gate_pending!=opposite:
+				_gate_pending=opposite
+				_effect(who,"gate_defer",cause,opposite,-1)
+		else:
+			_grid[opposite]=-2
+			_gate_pending=-1
+			_effect(u.id,"gate_close",0,opposite,-1)
+	_gate_actor=-1
+	_gate_turn_start=-1
+	_gate_last_move=""
 
 
 ## A designated raider can spend its own earned action warning or stealing,
@@ -1456,6 +1601,7 @@ func _effect(unit: int, kind: String, amount: int, from: int, to: int) -> void:
 
 
 func _move(u: DogUnit, cell: int, kind: String) -> void:
+	if _gate_desired>=0 and u.id==_gate_actor: _gate_last_move=kind
 	if u.id == relay_carrier:
 		# Any subsequent forced movement invalidates a prior commitment, even if a second
 		# displacement happens to put the carrier back on the marker in the same tick.

@@ -437,6 +437,7 @@ func max_open_stage() -> int:
 		if player.state.claimed == Player.SPACE_STAGE_COUNT:
 			return mini(next, Player.SPACE_STAGE_COUNT)
 		if player.state.claimed == 86: return mini(next,86)
+		if player.state.claimed == 90: return mini(next,90)
 	return next
 
 
@@ -476,7 +477,7 @@ func open_stage(n: int) -> void:
 			go("team", {"stage": n})
 		else:
 			_leave_battle(n))
-	battle.formation_changed.connect(_on_formation)
+	if n!=91: battle.formation_changed.connect(_on_formation)
 	_moves = 0
 	_attempt_moves = 0
 	var last_cells := battle.formation.duplicate()
@@ -488,8 +489,8 @@ func open_stage(n: int) -> void:
 	battle.fight_started.connect(func() -> void:
 		if n > Player.SPACE_STAGE_COUNT:
 			_restoration_launch = battle.sim if player.restoration_attempt_matches(n, battle.sim) else null
-			if n>=87:
-				if _restoration_launch==null or _restoration_launch.supply_receipt_consumed() or _restoration_launch.restoration_formation()!=battle.formation or DogBattle.check(battle.stage,battle.formation,battle.squad,battle.foe_pm)!="":
+			if n>=87 and n<=91:
+				if _restoration_launch==null or (_restoration_launch.gate_receipt_consumed() if n==91 else _restoration_launch.supply_receipt_consumed()) or _restoration_launch.restoration_formation()!=battle.formation or DogBattle.check(battle.stage,battle.formation,battle.squad,battle.foe_pm)!="":
 					_restoration_launch=null
 					return
 				# Saved M86 slots can touch a C15 crate. Adopt only the actual legal
@@ -628,24 +629,25 @@ func _on_formation(cells: Array[int]) -> void:
 
 func _on_fight_finished(result: Dictionary, n: int) -> void:
 	var restoration := n > Player.SPACE_STAGE_COUNT
-	var supply_settlement := {}
-	var supply_first := false
+	var guarded_settlement := {}
+	var guarded_first := false
+	var guarded := n>=87 and n<=91
 	if restoration:
 		# Only the actually launched native campaign battle may settle this reward once.
 		if battle == null or _restoration_launch == null or _restoration_launch != battle.sim \
 				or not _restoration_launch.restoration_finished() or result != _restoration_launch.result() \
 				or not player.restoration_attempt_matches(n, _restoration_launch) or n > max_open_stage():
 			return
-		if n>=87:
-			if _restoration_launch.supply_receipt_consumed() or _restoration_launch.restoration_formation()!=battle.formation:
+		if guarded:
+			if (_restoration_launch.gate_receipt_consumed() if n==91 else _restoration_launch.supply_receipt_consumed()) or _restoration_launch.restoration_formation()!=battle.formation:
 				return
-			supply_first = n>player.state.claimed
+			guarded_first = n>player.state.claimed
 			if result.outcome=="won":
 				# Validate the canonical current roster before daily refresh can
 				# change state; no counters or meal change for repeated proof.
-				supply_settlement=player.claim_stage(n,battle.sim) if supply_first else player.replay_reward(n,battle.sim)
-				if not _restoration_launch.supply_receipt_consumed(): return
-			elif not _restoration_launch.consume_supply_receipt():
+				guarded_settlement=player.claim_stage(n,battle.sim) if guarded_first else player.replay_reward(n,battle.sim)
+				if not (_restoration_launch.gate_receipt_consumed() if n==91 else _restoration_launch.supply_receipt_consumed()): return
+			elif not (_restoration_launch.consume_gate_receipt() if n==91 else _restoration_launch.consume_supply_receipt()):
 				return
 		_restoration_launch = null
 	player.note_daily_fight(_quest_started_day, battle.sim)
@@ -667,8 +669,8 @@ func _on_fight_finished(result: Dictionary, n: int) -> void:
 	battle.result_first_loss = result.outcome == "lost" and _losses == 1 and n > player.state.claimed
 	var receipt_label := ""
 	if result.outcome == "won":
-		var first: bool = supply_first if n>=87 else n > player.state.claimed
-		var got := supply_settlement if n>=87 else (player.claim_stage(n, battle.sim) if first else player.replay_reward(n))
+		var first: bool = guarded_first if guarded else n > player.state.claimed
+		var got := guarded_settlement if guarded else (player.claim_stage(n, battle.sim) if first else player.replay_reward(n))
 		_pending.append({"stage": n, "first": first, "reward": got.get("reward", {}), "reason": got.reason})
 		if first and got.ok:
 			var loot: Dictionary = got.get("reward", {})

@@ -85,7 +85,7 @@ func malformed(row: Dictionary) -> void:
 
 func rules() -> void:
 	var row:=source()
-	ck(GameData.validate().is_empty() and GameData.stage_count()==90 and GameData.stage(91).is_empty(),"old catalog remains valid through bounded stage90")
+	ck(GameData.validate().is_empty() and GameData.stage_count()==91 and GameData.stage(91).has("gate_routes"),"old catalog remains valid through bounded stage91")
 	ck(Progression.foe_pm_with_tune(87,400)==5855,"exact M87 tune")
 	var scene:=Progression.encounter_from_row(row)
 	ck(not scene.is_empty() and scene.supply==row.supply,"same compiler deep copies validated spec")

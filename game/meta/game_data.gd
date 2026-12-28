@@ -231,6 +231,11 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 		_one_of(entry.goal, GOALS, label + ".goal", errors)
 		var supply_error := LateTerrain.check_supply(entry, foe_holder.get("foes", []))
 		if supply_error != "": errors.append(label + ": " + supply_error)
+		if entry.id==91 and (not entry.has_all(["gate_routes","first_clear_epilogue","boss"]) or entry.chapter!=16):
+			errors.append(label+": missing canonical M91 postlude metadata")
+		if entry.has("gate_routes"):
+			var gate_error:=LateTerrain.check_gate_routes(entry,foe_holder.get("foes",[]))
+			if gate_error!="": errors.append(label+": "+gate_error)
 		var pair_error := LateTerrain.check_pair(entry)
 		if pair_error != "": errors.append(label + ": " + pair_error)
 		var relay_error := LateTerrain.check_relay(entry)
@@ -254,9 +259,9 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 			errors.append(label + ": " + late_error)
 		if entry.has("first_clear_epilogue"):
 			var ep: Variant = entry.first_clear_epilogue
-			if not entry.id in [60,78,86,90] or not ep is Dictionary or not ep.get("id") is String or ep.id.is_empty() or not ep.get("text") is String or ep.text.is_empty():
+			if not entry.id in [60,78,86,90,91] or not ep is Dictionary or not ep.get("id") is String or ep.id.is_empty() or not ep.get("text") is String or ep.text.is_empty():
 				errors.append(label + ": kết truyện sai dạng")
-			elif epilogue_ids.has(ep.id) or (entry.id==78 and ep.id!="trai-dat-an-toan") or (entry.id==86 and ep.id!="vuon-den-sang") or (entry.id==90 and (entry.goal!="supply_guard" or ep.id!="bua-com-chung")):
+			elif epilogue_ids.has(ep.id) or (entry.id==78 and ep.id!="trai-dat-an-toan") or (entry.id==86 and ep.id!="vuon-den-sang") or (entry.id==90 and (entry.goal!="supply_guard" or ep.id!="bua-com-chung")) or (entry.id==91 and (not entry.has("gate_routes") or ep.id!="loi-xom-mo-lai")):
 				errors.append(label + ": mã kết truyện trùng hoặc sai")
 			else:
 				epilogue_ids[ep.id]=true

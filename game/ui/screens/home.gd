@@ -2,6 +2,7 @@ extends "res://ui/screens/screen.gd"
 ## Sân nhà: đàn đi lại; bát cơm, rương, máy ảnh chạm ngay trong sân.
 
 const YardDisplay := preload("res://ui/i18n/yard_display.gd")
+const Gate := preload("res://ui/gate_display.gd")
 const YardDog := preload("res://ui/screens/yard_dog.gd")
 const YardItem := preload("res://ui/screens/yard_item.gd")
 const GearButton := preload("res://ui/screens/gear_button.gd")
@@ -242,7 +243,7 @@ func _build_bottom() -> void:
 		label.offset_bottom = -4
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var next: int = app.max_open_stage()
+	var next: int = Gate.default_stage(int(player.state.claimed),app.max_open_stage())
 	var all_done: bool = player.state.claimed >= GameData.stage_count()
 	if player.frontier_story_pending():
 		primary_button = button(OdLocale.text("Đọc đoạn kết"), func() -> void: app.go("reward", {"epilogue_only": true}))

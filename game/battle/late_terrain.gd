@@ -210,6 +210,76 @@ static func check_supply(stage: Dictionary, catalog: Variant = [], compiled: boo
 	return ""
 
 
+## C16 M91 only, including its detached regression fixtures. Exact authored geometry and ordinary actors. The three physical gate states must
+## connect all passable cells even before actual unit-occupancy safety checks.
+static func check_gate_routes(stage: Dictionary, catalog: Variant = [], compiled: bool = false) -> String:
+	if not stage.has("gate_routes"): return ""
+	if not _integer(stage.get("id"),91,91) or stage.get("goal")!="eliminate" or not stage.get("name") is String or stage.name.is_empty():
+		return "route gates are private M91 eliminate only"
+	var allowed := ["id","name","goal","foes","blocked_cells","gate_routes","max_ticks","first_clear_epilogue"]
+	if not compiled: allowed.append_array(["tune_pm","chapter","tip","boss"])
+	for key: Variant in stage:
+		if not key in allowed: return "route gate pilot cannot combine terrain, modes or rewards"
+	if stage.has("boss") and (not stage.boss is bool or stage.boss): return "M91 cannot be a boss"
+	if stage.has("chapter") and not _integer(stage.chapter,16,16): return "M91 chapter changed"
+	if stage.has("first_clear_epilogue"):
+		var ep: Variant=stage.first_clear_epilogue
+		if not ep is Dictionary or ep.size()!=2 or ep.get("id")!="loi-xom-mo-lai" or not ep.get("text") is String or ep.text.is_empty():
+			return "invalid M91 epilogue"
+	if not compiled and not _integer(stage.get("tune_pm"),404,404): return "private M91 tune changed"
+	if not _integer(stage.get("max_ticks",300),300,300): return "route gate pilot has inclusive 300 ticks"
+	var spec: Variant = stage.gate_routes
+	if not spec is Dictionary or spec.size()!=3 or not spec.has_all(["gates","plates","initial"]):
+		return "invalid route gate specification"
+	if not spec.gates is Array or not spec.plates is Array or spec.gates.size()!=2 or spec.plates.size()!=2:
+		return "route gates require two gates and two plates"
+	if not _integer(spec.gates[0],11,11) or not _integer(spec.gates[1],13,13) or not _integer(spec.plates[0],15,15) or not _integer(spec.plates[1],19,19) or not spec.initial is String or not spec.initial in ["left","right"]:
+		return "route gate cells or authored default changed"
+	var walls: Variant = stage.get("blocked_cells",[])
+	if not walls is Array or not walls.is_empty(): return "private M91 has no static walls"
+	var foes: Variant = stage.get("foes")
+	if not foes is Array or foes.size()!=4 or not catalog is Array: return "route gate pilot needs exact four ordinary foes"
+	var by_id := {}
+	for row: Variant in catalog:
+		if row is Dictionary and row.get("id") is String:
+			if by_id.has(row.id): return "ambiguous route gate foe catalog"
+			by_id[row.id]=row
+	var ids := ["chuot-lau","bo","coc","doi-kho"]
+	var cells := [6,8,12,2]
+	var fields := ["id","name","art","tag","hp","power","speed","range","pattern"]
+	for i: int in 4:
+		var placed: Variant=foes[i]
+		var id: String=ids[i]
+		if not placed is Dictionary or not _integer(placed.get("cell"),cells[i],cells[i]) or not by_id.has(id):
+			return "route gate foe placement changed"
+		var canonical: Dictionary=by_id[id]
+		if not canonical.has_all(fields): return "incomplete route gate foe catalog"
+		if compiled:
+			if placed.size()!=fields.size()+2 or not placed.has_all(fields) or placed.get("id")!=id or typeof(placed.get("shell"))!=TYPE_BOOL or placed.shell!=canonical.get("shell",false):
+				return "invalid compiled route gate foe"
+			for field: String in fields:
+				if placed[field]!=canonical[field]: return "compiled route gate foe must match canonical catalog"
+		elif placed.size()!=2 or placed.get("foe")!=id:
+			return "invalid authored route gate foe"
+	for blocked: int in [0,1<<11,1<<13]:
+		if not _gate_static_connected(blocked): return "route gates disconnect static board"
+	return ""
+
+
+static func _gate_static_connected(blocked: int) -> bool:
+	var seen := 1
+	var queue: Array[int]=[0]
+	var i:=0
+	while i<queue.size():
+		var at:=queue[i]
+		i+=1
+		for near: int in [at-COLS,at-1,at+1,at+COLS]:
+			if distance(at,near)!=1 or (blocked|seen)&(1<<near): continue
+			seen|=1<<near
+			queue.append(near)
+	return (seen|blocked)==((1<<CELLS)-1)
+
+
 static func check_stage(stage: Dictionary) -> String:
 	if stage.has("conceal_cells"):
 		var cells: Variant = stage.conceal_cells

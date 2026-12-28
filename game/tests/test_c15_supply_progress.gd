@@ -36,7 +36,7 @@ func run() -> void:
 	ck(p.frontier_story_pending() and p.max_open_stage()==86 and p.frontier_reason()=="Đọc đoạn kết Vườn đèn để mở Bữa cơm chung.", "unread old garden ending gates M87")
 	var before:=p.state.duplicate(true)
 	ck(p.claim_stage(87).reason=="epilogue_pending" and p.state==before,"unread new entry cannot pay")
-	ck(GameData.stage_count()==90 and GameData.stage(91).is_empty() and GameData.validate().is_empty(),"exact contiguous campaign")
+	ck(GameData.stage_count()==91 and GameData.stage(91).has("gate_routes") and GameData.validate().is_empty(),"exact contiguous campaign")
 	for n:int in range(87,91):
 		ck(Progression.foe_pm(n)==[5855,6085,6278,6635][n-87],"exact selected actual stage PM")
 	p.see("epilogue:vuon-den-sang")

@@ -4,6 +4,7 @@ extends RefCounted
 const Board := preload("res://ui/board.gd")
 const UnitToken := preload("res://ui/unit_token.gd")
 const Supply := preload("res://ui/supply_display.gd")
+const Gate := preload("res://ui/gate_display.gd")
 
 ## Nhịp dừng cho một chiêu ở ×1; ×4 gần như không dừng.
 const BEAT_MS := {1: 500.0, 2: 250.0, 4: 40.0}
@@ -83,6 +84,9 @@ static func play(board: Board, event: Dictionary, speed: int) -> Dictionary:
 		actor.act("hop", length)
 		board.spawn("note",start,start,length,0.0,"Gọi đàn!" if effects.any(func(e: Dictionary) -> bool: return e.kind == "spawn") else "Hết chỗ!")
 	for effect: Dictionary in effects:
+		if String(effect.kind) in Gate.EFFECTS:
+			board.apply_gate_effect(effect)
+			continue
 		if String(effect.kind) in Supply.EFFECTS:
 			board.apply_supply_effect(effect)
 			continue
