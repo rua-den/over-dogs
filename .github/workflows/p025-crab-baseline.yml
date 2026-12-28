@@ -1,0 +1,84 @@
+name: Patch025 independent actual old Cua dong 27 trace and M54 native seed
+on:
+  push:
+    branches: [qa/p025-cua-dong-independent]
+    paths: [.github/workflows/p025-crab-baseline.yml]
+permissions:
+  contents: read
+jobs:
+  old-crab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/p025-cua-dong-independent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: b258a8f81d3770708f68886f1ac13fe21fc022bb
+          path: product
+          sparse-checkout: game
+      - name: Exact already published patch024 source and pinned official native Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p025-cua-dong-baseline"; mkdir -p "$out"
+          test "$(git -C product rev-parse HEAD)" = b258a8f81d3770708f68886f1ac13fe21fc022bb
+          test "$(git -C product rev-parse HEAD:game)" = e0137507bb10c16d3ee42c8172628529a6771446
+          git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
+          grep -Fx 'config/version="28.12.2026-patch024"' product/game/project.godot
+          sha256sum docs/qa/p025-cua-dong-independent/*.gd > "$out/harness.sha256"
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/engine.zip"
+          unzip -p "$RUNNER_TEMP/engine.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/old-crab-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --editor --import > "$out/import.log" 2>&1
+      - name: Actual baseline 27 old affected combat events, receipts and SaveStore trace
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p025-cua-dong-baseline"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/crab-trace-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script "$GITHUB_WORKSPACE/docs/qa/p025-cua-dong-independent/canonical-trace.gd" -- "$out/trace.json" kiln-crab > "$out/trace.log" 2>&1
+          grep -F 'PASS Cua dong campaign trace: 27 actual bouts; 0 failures;9 stages/19 initial placements' "$out/trace.log"
+          ! grep -E '^FAIL|SCRIPT ERROR|Parse Error' "$out/trace.log"
+          printf '021ebb7dbf9d1cc1db9db0c944557a3d82a37c9c9335c4bb30a58ce4a7ef477c  %s\n' "$out/trace.json" | sha256sum --check
+          (cd "$out"; sha256sum trace.json > TRACE.SHA256)
+      - name: Actual prior M54 native win and genuine old-coexist M55 route with X11 evidence
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GODOT_SILENCE_ROOT_WARNING: '1'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p025-cua-dong-baseline"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/old-crab-seed-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script "$GITHUB_WORKSPACE/docs/qa/p025-cua-dong-independent/native-m54-seed.gd" -- /tmp/p025-actual-m54-seed > "$out/seed.log" 2>&1
+          grep -F 'PASS_CUA_DONG_OLD_NATIVE_SEED' "$out/seed.log"
+          ! grep -E 'SEED_FAIL|SCRIPT ERROR|Parse Error' "$out/seed.log"
+          cp -a /tmp/p025-actual-m54-seed "$out/seed"
+          printf '07e428344cfa7e771a43c7154283831254c71141d9c4e7ab9fb9237eed7303f2  %s\n' "$out/seed/save.json" | sha256sum --check
+          jq -e '.m54.ticks==154 and .m55.ticks==227 and .m55.form==[20,16,18,26,28] and .stored_formation==[22,16,18,25,29]' "$out/seed/route-proof.json"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/old-crab-m55-XXXXXX")"
+          rc=0
+          xvfb-run -a -s '-screen 0 1280x1280x24' "$RUNNER_TEMP/godot" --path product/game --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/p025-cua-dong-independent/native-m55-route.gd" -- /tmp/p025-actual-m55-route "$out/seed/save.json" kiln-crab > "$out/native-route.log" 2>&1 || rc=$?
+          test ! -d /tmp/p025-actual-m55-route || cp -a /tmp/p025-actual-m55-route "$out/native"
+          if test "$rc" -ne 0; then tail -n 80 "$out/native-route.log"; exit "$rc"; fi
+          grep -F 'PASS_CUA_DONG_ACTUAL_NATIVE_M55' "$out/native-route.log"
+          ! grep -E 'M55_ROUTE_FAIL|SCRIPT ERROR|Parse Error' "$out/native-route.log"
+          jq -e '.stage==55 and .initial==[22,16,18,25,29] and .target==[20,16,18,26,28] and .width==320 and .height==568 and (.centers|length)==15' "$out/native/geometry.json"
+          jq -e '.result.ticks==227 and .claimed==55 and .rice==1200 and .stone==10' "$out/native/actual-result.json"
+          jq -e 'length==7' "$out/native/frames.json"
+          printf '6f7e386538f57304f1d318912dbd5f10209fd884741294da50305ca777b7a684  %s\n' "$out/native/save.json" | sha256sum --check
+          (cd "$out"; sha256sum seed/save.json native/save.json > SAVES.SHA256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p025-crab-old-baseline-${{ github.sha }}
+          path: ${{ runner.temp }}/p025-cua-dong-baseline
+          retention-days: 14
+          if-no-files-found: error
