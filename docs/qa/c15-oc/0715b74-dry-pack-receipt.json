@@ -1,0 +1,57 @@
+{
+  "candidate_commit": "0715b74ecc688aabeca61ea3cce7dca9ac8699ec",
+  "candidate_root_tree": "47d19f7bd828316684a30948a3e36c67df9f50a7",
+  "candidate_game_tree": "d6c59824737805dd32c88801d50ece94f644477b",
+  "scope": "private M87 fixture only, no campaign row, no deploy; official engine dry pack not self-contained distribution",
+  "engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "baseline_live021_sha256": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+  "baseline_bytes": 23636436,
+  "candidate_dry_pack_sha256": "3dc77fe07ce8e6da2b826ddc1df4997f0996ca73d82976739372c0b149935e21",
+  "candidate_bytes": 23644020,
+  "delta": 7584,
+  "reserve": 355980,
+  "capacity_above_250k": 105980,
+  "pack_paths": 789,
+  "all_md5_valid": true,
+  "unchanged_paths": 783,
+  "changed": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/uid_cache.bin",
+    "battle/dog_battle.gdc",
+    "battle/late_terrain.gdc",
+    "meta/game_data.gdc",
+    "meta/progression.gdc"
+  ],
+  "changed_sizes": {
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn": [
+      861,
+      861
+    ],
+    ".godot/uid_cache.bin": [
+      18279,
+      18279
+    ],
+    "battle/dog_battle.gdc": [
+      44531,
+      47702
+    ],
+    "battle/late_terrain.gdc": [
+      11313,
+      15026
+    ],
+    "meta/game_data.gdc": [
+      12381,
+      12679
+    ],
+    "meta/progression.gdc": [
+      5961,
+      6366
+    ]
+  },
+  "all_UIDs_exact": 377,
+  "candidate_version_unchanged": true,
+  "dry_run": "godot --headless --path game --export-pack \"Web Playtest\" /tmp/od-dev-c15/pilot.pck",
+  "native_direct_smoke": "44/44",
+  "independent_qa": "PENDING",
+  "public_web": "NOT_RUN"
+}
