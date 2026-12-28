@@ -56,6 +56,7 @@ var range_id: int = -1
 var setup_preview: Dictionary = {}
 var fighting: bool = false
 var _split_display_finished := false
+var _stake_accessibility: Dictionary = {}
 var supply_view := Supply.new()
 var supply_suggestion := false
 var banner: Label
@@ -234,6 +235,9 @@ func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = [])
 	_cancel_drag()
 	sim = source
 	supply_view.setup(sim)
+	for cell: int in _stake_accessibility:
+		cell_buttons[cell].accessibility_name = ""
+	_stake_accessibility.clear()
 	fighting = in_fight
 	_split_display_finished = false
 	# Only the explicitly namespaced Tower mode gains its own arena. Numeric
@@ -264,6 +268,7 @@ func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = [])
 		card.visible = false
 		range_id = -1
 	_layout()
+	_sync_stake_accessibility()
 
 
 ## Tạo token đúng thứ tự sự kiện. Không dựng trước quân tiếp viện bị chặn hoặc không sinh.
@@ -684,8 +689,9 @@ func advance(ms: float, speed: int) -> void:
 		banner.visible = _banner_left > 0.0
 	_sort()
 	_overlay.queue_redraw()
-	if sim != null and (sim.stage.goal in ["relay","paired_repair","supply_guard"] or sim.stage.has("gust_pattern") or sim.stage.has("mirror_actor") or sim.stage.has("magnet_actor") or sim.stage.has("split_actor")):
+	if sim != null and (sim.stage.goal in ["relay","paired_repair","supply_guard","hold"] or sim.stage.has("gust_pattern") or sim.stage.has("mirror_actor") or sim.stage.has("magnet_actor") or sim.stage.has("split_actor")):
 		_terrain_marks.queue_redraw()
+		if sim.stage.goal == "hold": _sync_stake_accessibility()
 
 
 func _draw() -> void:
@@ -704,7 +710,10 @@ func _draw() -> void:
 func _draw_terrain_marks() -> void:
 	if sim == null:
 		return
-	if Supply.active(sim.stage):
+	if sim.stage.goal == "hold":
+		for stake: Dictionary in sim.stakes:
+			_draw_stake_glyph(stake)
+	elif Supply.active(sim.stage):
 		supply_view.draw_field(_terrain_marks,origin,cell_px,tokens,not fighting and supply_suggestion)
 	elif sim.stage.goal == "relay":
 		Relay.draw_board(_terrain_marks, sim, origin, cell_px, fighting)
@@ -928,8 +937,8 @@ func _draw_range(unit: DogUnit) -> void:
 			_overlay.draw_rect(rect, colour, false, 2.0)
 
 
-## Cọc: tròn là đàn mình, tam giác là quái, vuông rỗng là chưa ai giữ.
-func _draw_stake(index: int, stake: Dictionary) -> void:
+## Keep the old cell tint/border/owner logic; never paint a label through a body.
+func _draw_stake(_index: int, stake: Dictionary) -> void:
 	var at := cell_position(int(stake.cell))
 	var rect := Rect2(at, Vector2(cell_px, cell_px)).grow(-2)
 	var owner_id := str(stake.get("owner", ""))
@@ -937,9 +946,60 @@ func _draw_stake(index: int, stake: Dictionary) -> void:
 	var color := UiTheme.GOLD if contested else (UiTheme.ALLY if owner_id == "ally" else (UiTheme.FOE if owner_id == "foe" else Color(1, 0.96, 0.85)))
 	_overlay.draw_rect(rect, Color(color, 0.22))
 	_overlay.draw_rect(rect, color, false, 3.0)
-	var text := OdLocale.text("Cọc ") + OdLocale.text(STAKE_NAMES[index % 3])
-	var font_size := 12
-	var width := UiTheme.BOLD.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	var pos := at + Vector2((cell_px - width) * 0.5, cell_px * 0.5 + 4)
-	_overlay.draw_string_outline(UiTheme.BOLD, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 5, Color(0.1, 0.05, 0.02))
-	_overlay.draw_string(UiTheme.BOLD, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+
+
+## Same simulated ownership, explicit shape independent of color.
+static func _stake_glyph_kind(stake: Dictionary) -> String:
+	if stake.get("contested",false): return "contested"
+	return {"ally":"ally","foe":"foe"}.get(str(stake.get("owner","")),"neutral")
+
+
+func _stake_glyph_rect(cell: int) -> Rect2:
+	var r := clampf(cell_px*.085,3.,5.1)
+	# Top center stays away from left faction/right status/HP at the foot.
+	# Include dark outline bounds so actual renderer tests use this footprint.
+	var at := cell_position(cell)+Vector2(cell_px*.5,r+2.5)
+	return Rect2(at-Vector2.ONE*(r+1.5),Vector2.ONE*(r*2.+3.))
+
+
+func _draw_stake_glyph(stake: Dictionary) -> void:
+	var footprint := _stake_glyph_rect(int(stake.cell))
+	var at := footprint.get_center()
+	var r := footprint.size.x*.5-1.5
+	var dark := Color("#13232a")
+	var kind := _stake_glyph_kind(stake)
+	var canvas := _terrain_marks
+	if kind == "ally":
+		canvas.draw_circle(at,r+1.4,dark,true,-1.,true)
+		canvas.draw_circle(at,r,UiTheme.ALLY,true,-1.,true)
+	elif kind == "neutral":
+		var square := Rect2(at-Vector2.ONE*r,Vector2.ONE*r*2.)
+		canvas.draw_rect(square.grow(1.25),dark)
+		canvas.draw_rect(square,Color("#fff4d9"),false,1.5)
+	else:
+		var points := PackedVector2Array()
+		var rim := UiTheme.FOE if kind=="foe" else UiTheme.GOLD
+		if kind=="foe":
+			points=PackedVector2Array([at+Vector2(-r,-r*.74),at+Vector2(r,-r*.74),at+Vector2(0,r)])
+		else:
+			points=PackedVector2Array([at+Vector2(0,-r),at+Vector2(r,0),at+Vector2(0,r),at+Vector2(-r,0)])
+		canvas.draw_colored_polygon(points,rim)
+		points.append(points[0])
+		canvas.draw_polyline(points,dark,2.0,true)
+		if kind=="contested":
+			canvas.draw_line(at+Vector2(-r*.38,-r*.38),at+Vector2(r*.38,r*.38),dark,1.4,true)
+			canvas.draw_line(at+Vector2(-r*.38,r*.38),at+Vector2(r*.38,-r*.38),dark,1.4,true)
+
+
+## Existing touch cells keep their behavior; expose the exact named location
+## and actual state to accessibility without adding text over the battlefield.
+func _sync_stake_accessibility() -> void:
+	if sim == null or sim.stage.goal != "hold": return
+	for i: int in sim.stakes.size():
+		var stake: Dictionary = sim.stakes[i]
+		var cell := int(stake.cell)
+		var kind := _stake_glyph_kind(stake)
+		if _stake_accessibility.get(cell,"")==kind: continue
+		_stake_accessibility[cell]=kind
+		var state: String = {"neutral":"Cọc trống","ally":"Đàn giữ","foe":"Quái giữ","contested":"Cọc tranh chấp"}[kind]
+		cell_buttons[cell].accessibility_name = OdLocale.text("Cọc %s: %s", [OdLocale.text(STAKE_NAMES[i%3]),OdLocale.text(state)])

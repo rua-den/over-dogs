@@ -1,6 +1,12 @@
 extends RefCounted
 ## Exact VI source messages, reviewed EN display only; IDs and proper dog names remain unchanged.
 const EN := {
+	"Về bản đồ": "Back to map",
+	"Cọc %s: %s": "%s post: %s",
+	"Cọc trống": "Unclaimed",
+	"Đàn giữ": "Held by your dogs",
+	"Quái giữ": "Held by foes",
+	"Cọc tranh chấp": "Contested",
 	"Bữa cơm chung": "Shared meal",
 	"Kho dưới mái": "Shelter stores",
 	"Hai lối sân": "Two yard paths",
