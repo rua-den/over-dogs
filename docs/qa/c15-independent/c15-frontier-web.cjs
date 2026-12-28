@@ -113,9 +113,9 @@ let browser;
   chk(JSON.stringify(cur)===JSON.stringify(target),'native geometry action plan reaches intended ordered legal formation');
   return g;
  }
- async function fight(n,target,kind){
+ async function fight(n,target,kind,alreadyMap=false){
   const label=kind+'-M'+n+'-'+routeIndex,before=await readSave(page);keep(before);
-  await tap(271,480);await ss(label+'-map');
+  if(!alreadyMap)await tap(271,480);await ss(label+'-map');
   await tap(179,536);await ss(label+'-initial-setup');
   const geometry=await arrange(target,n);
   await ss(label+'-arranged-setup');
@@ -138,8 +138,11 @@ let browser;
  if(mode==='full-unread'){
   for(let n=87;n<=90;n++)end=await fight(n,defaultForm,'first');
   chk(!end.seen.includes('epilogue:bua-com-chung'),'actual M90 first story awaiting ack');
-  await tap(276,88);await ss('M90-pending-receipt');await tap(31,536);
-  end=await until(s=>s.claimed===90&&s.seen.includes('epilogue:bua-com-chung'),'M90-real-ack');keep(end);await ss('M90-acknowledged-yard');
+  await tap(276,88);await ss('M90-pending-receipt');await tap(219,536);
+  const acked=await until(s=>s.claimed===90&&s.seen.includes('epilogue:bua-com-chung'),'M90-real-ack-map');keep(acked);
+  chk(acked.rice===end.rice&&acked.stone===end.stone&&acked.battles===end.battles&&JSON.stringify(acked.shards)===JSON.stringify(end.shards),'M90 final primary acknowledgment pays no duplicate reward');
+  report.finalMapAck=acked; await ss('M90-acknowledged-map');
+  report.replay=await fight(90,defaultForm,'replay',true); end=report.replay;
  }else{
   chk(start.team.join(',')==='milo,muc,vang,bao,dau','exact same-power P1');
   await fight(87,[15,17,16,25,21],'loss');
@@ -150,7 +153,7 @@ let browser;
  const reopened=await readSave(page);keep(reopened);
  chk(reopened.claimed===pre.claimed&&reopened.battles===pre.battles&&reopened.rice===pre.rice&&reopened.stone===pre.stone&&JSON.stringify(reopened.seen)===JSON.stringify(pre.seen),'cold actual saved reward/story unchanged');
  report.cold=reopened;
- if(mode==='full-unread')report.replay=await fight(90,defaultForm,'replay');
+ if(mode==='full-unread')chk(report.replay&&report.replay.claimed===90&&reopened.claimed===90,'actual final primary opened M90 Map, genuine replay and cold receipt succeeded');
  chk(!report.browserErrors.length&&!report.consoleErrors.length&&!report.failedRequests.length,'strict actual runtime/network errors');
  report.finish='PASS_C15_ACTUAL_WEB_'+mode;
  }catch(e){report.error=String(e.stack||e);process.exitCode=1}finally{
