@@ -1,0 +1,7 @@
+{
+  "candidate": "92d0a00cbe22d6a8ef6b9d4260b7e68337b63d7c",
+  "game_tree": "15a20db421ea9d78530961c2c6d2e61844417f15",
+  "test_count": 136,
+  "version": "28.12.2026-patch025",
+  "scope": "Private exact C16 M91 route gate only; no campaign append or payment. Full136, old258+affected27, old C15 native/save and actual gate oracle."
+}
