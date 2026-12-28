@@ -120,6 +120,11 @@ var _gate_pending: int=-1
 var _gate_actor: int=-1
 var _gate_turn_start: int=-1
 var _gate_last_move: String=""
+var _gate_launch_formation: Array[int]=[]
+var _gate_receipt_used:=false
+var _gate_preview:=false
+var _gate_launch_stage: Dictionary={}
+var _gate_terminal_result: Dictionary={}
 var _hold := false
 var _max_ticks := MAX_TICKS
 ## Ô -> mã con đang đứng, -1 khi trống.
@@ -247,13 +252,14 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 ## occupied by a guest. A preview is terminal, never ticks and never pays a reward.
 ## Never mutates caller input and does not weaken create()'s live formation guard.
 static func setup_view(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle:
-	if stage_data.get("goal") not in ["relay","paired_repair"] or _check(stage_data, formation, squad, foe_pm, true) != "":
+	if (stage_data.get("goal") not in ["relay","paired_repair"] and not stage_data.has("gate_routes")) or _check(stage_data, formation, squad, foe_pm, true) != "":
 		return null
 	_build_tables()
 	var view := DogBattle.new()
 	view._setup(stage_data, formation, squad, foe_pm)
 	if view.relay_carrier >= 0 and squad[view.relay_carrier].loaned:
 		view.relay_carrier = -1
+	view._gate_preview=stage_data.has("gate_routes")
 	view._finish("preview", "setup_only")
 	return view
 
@@ -431,7 +437,7 @@ func restoration_matches(canonical: Dictionary, expected: Array[Dictionary], pm:
 
 
 func restoration_formation() -> Array[int]:
-	return _supply_launch_formation.duplicate()
+	return _gate_launch_formation.duplicate() if _gate_desired>=0 else _supply_launch_formation.duplicate()
 
 
 func supply_receipt_consumed() -> bool:
@@ -446,9 +452,46 @@ func consume_supply_receipt() -> bool:
 	return true
 
 
+func gate_receipt_consumed() -> bool:
+	return _gate_receipt_used
+
+
+func gate_launch_valid() -> bool:
+	return _gate_desired>=0 and not _gate_preview and not _gate_launch_formation.is_empty() and stage==_gate_launch_stage and check(stage,_gate_launch_formation,_restoration_squad,_scale_foes)==""
+
+
+func consume_gate_receipt() -> bool:
+	if _gate_desired<0 or _gate_receipt_used or not restoration_finished(): return false
+	_gate_receipt_used=true
+	return true
+
+
+func _gate_terminal_valid() -> bool:
+	if _gate_terminal_result.is_empty() or result()!=_gate_terminal_result or not gate_launch_valid() or _gate_initial not in [0,1] or _gate_desired not in [0,1] or _max_ticks!=300 or tick>_max_ticks: return false
+	var wanted:=_GATE_CELLS[_gate_desired]
+	var opposite:=_GATE_CELLS[1-_gate_desired]
+	if _grid[wanted]==-2 or (_gate_pending==-1 and _grid[opposite]!=-2) or (_gate_pending!=-1 and (_gate_pending!=opposite or _grid[opposite]==-2)): return false
+	var allies:=0
+	var foes:=0
+	for u: DogUnit in units:
+		if u.hp>0:
+			if u.cell<0 or u.cell>=CELLS or _grid[u.cell]!=u.id: return false
+			if u.is_foe: foes+=1
+			else: allies+=1
+	for cell: int in CELLS:
+		var at:=_grid[cell]
+		if at>=0 and (at>=units.size() or units[at].hp<=0 or units[at].cell!=cell): return false
+		if at < -2 or (at==-2 and cell not in _GATE_CELLS): return false
+	if allies!=_ally_alive or foes!=_foe_alive: return false
+	if _foe_alive==0: return outcome=="won" and reason=="elimination"
+	if _ally_alive==0: return outcome=="lost" and reason=="elimination"
+	return outcome=="lost" and reason=="timeout" and tick==_max_ticks
+
+
 func restoration_finished() -> bool:
 	if tick <= 0 or outcome not in ["won","lost"]:
 		return false
+	if _gate_desired>=0: return _gate_terminal_valid()
 	if stage.goal == "supply_guard":
 		var spec: Variant = stage.get("supply")
 		if not spec is Dictionary or not spec.get("cells") is Array or supply_intact.size()!=3 or _max_ticks!=300 or tick>_max_ticks: return false
@@ -488,7 +531,7 @@ func started_with_squad(expected: Array[Dictionary]) -> bool:
 
 
 func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> void:
-	stage = stage_data
+	stage = stage_data.duplicate(true) if stage_data.has("gate_routes") else stage_data
 	_conceal_mask = LateTerrain.cell_mask(stage_data.get("conceal_cells", []))
 	_scare_rule = stage_data.get("scare", {})
 	_current_mask = LateTerrain.cell_mask(stage_data.get("current_cells", []))
@@ -499,9 +542,12 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		_hot_mask |= 1 << cell
 	if stage_data.get("mode") == "weekly":
 		_challenge_start_squad = squad.duplicate(true)
-	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 90 and not stage_data.has("mode"):
+	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 91 and not stage_data.has("mode"):
 		_restoration_squad = squad.duplicate(true)
 		if stage_data.goal=="supply_guard": _supply_launch_formation.assign(formation)
+		if stage_data.has("gate_routes"):
+			_gate_launch_formation.assign(formation)
+			_gate_launch_stage=stage_data.duplicate(true)
 	_hold = stage_data["goal"] == "hold"
 	if stage_data.goal == "paired_repair":
 		_paired_plates.assign(stage_data.paired_plates)
@@ -651,6 +697,7 @@ func _assign_stakes(team: Array[DogUnit]) -> void:
 func _finish(new_outcome: String, new_reason: String) -> void:
 	outcome = new_outcome
 	reason = new_reason
+	if _gate_desired>=0 and not _gate_preview and tick>0: _gate_terminal_result=result()
 
 
 func _update_stakes() -> void:

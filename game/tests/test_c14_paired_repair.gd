@@ -77,7 +77,7 @@ func rules() -> void:
 	ck(not b._pair_clear(),"swapped dogs do not claim one another's targets")
 	var s:=Progression.stage_for_battle(84)
 	ck(s.goal=="hold" and not s.has("paired_plates"),"M84 is ordinary old hold")
-	ck(GameData.stage(86).first_clear_epilogue.id=="vuon-den-sang" and GameData.stage(91).is_empty(),"exact finite ending")
+	ck(GameData.stage(86).first_clear_epilogue.id=="vuon-den-sang" and GameData.stage(91).has("gate_routes"),"exact finite ending")
 
 func _init() -> void:
 	rules()

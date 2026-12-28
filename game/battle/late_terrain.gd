@@ -210,17 +210,22 @@ static func check_supply(stage: Dictionary, catalog: Variant = [], compiled: boo
 	return ""
 
 
-## C16 private detached M91 only. Exact authored geometry and ordinary actors;
-## no campaign append or reward contract. The three physical gate states must
+## C16 M91 only, including its detached regression fixtures. Exact authored geometry and ordinary actors. The three physical gate states must
 ## connect all passable cells even before actual unit-occupancy safety checks.
 static func check_gate_routes(stage: Dictionary, catalog: Variant = [], compiled: bool = false) -> String:
 	if not stage.has("gate_routes"): return ""
 	if not _integer(stage.get("id"),91,91) or stage.get("goal")!="eliminate" or not stage.get("name") is String or stage.name.is_empty():
 		return "route gates are private M91 eliminate only"
-	var allowed := ["id","name","goal","foes","blocked_cells","gate_routes","max_ticks"]
-	if not compiled: allowed.append_array(["tune_pm","chapter","tip"])
+	var allowed := ["id","name","goal","foes","blocked_cells","gate_routes","max_ticks","first_clear_epilogue"]
+	if not compiled: allowed.append_array(["tune_pm","chapter","tip","boss"])
 	for key: Variant in stage:
 		if not key in allowed: return "route gate pilot cannot combine terrain, modes or rewards"
+	if stage.has("boss") and (not stage.boss is bool or stage.boss): return "M91 cannot be a boss"
+	if stage.has("chapter") and not _integer(stage.chapter,16,16): return "M91 chapter changed"
+	if stage.has("first_clear_epilogue"):
+		var ep: Variant=stage.first_clear_epilogue
+		if not ep is Dictionary or ep.size()!=2 or ep.get("id")!="loi-xom-mo-lai" or not ep.get("text") is String or ep.text.is_empty():
+			return "invalid M91 epilogue"
 	if not compiled and not _integer(stage.get("tune_pm"),404,404): return "private M91 tune changed"
 	if not _integer(stage.get("max_ticks",300),300,300): return "route gate pilot has inclusive 300 ticks"
 	var spec: Variant = stage.gate_routes

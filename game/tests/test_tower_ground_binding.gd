@@ -51,7 +51,7 @@ func route(stage: Dictionary, squad: Array[Dictionary], pm: int, expected: Strin
 	board.free()
 
 func run() -> void:
-	ck(GameData.stage_count()==90 and GameData.stage(78).chapter==12,"frozen M1–78 subset retained in current 90-stage catalog")
+	ck(GameData.stage_count()==91 and GameData.stage(78).chapter==12,"frozen M1–78 subset retained in current 91-stage catalog")
 	var texture := load(TOWER) as Texture2D
 	ck(texture != null and texture.get_size()==Vector2(640,640),"actual imported 640 square Tower plate")
 	var campaign_before := GameData.data().duplicate(true)

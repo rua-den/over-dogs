@@ -49,7 +49,7 @@ func state_check(b:DogBattle)->void:
 func malformed()->void:
 	var r:=row()
 	var cat:Array=GameData.data().foes.foes
-	ck(GameData.validate().is_empty() and GameData.stage_count()==90 and Progression.stage_for_battle(91).is_empty(),"old catalog only90 and valid")
+	ck(GameData.validate().is_empty() and GameData.stage_count()==91 and Progression.stage_for_battle(91).has("gate_routes"),"canonical integrated catalog and separate private fixture")
 	ck(Progression.foe_pm_with_tune(91,404)==PM,"exact private PM")
 	ck(LateTerrain.check_gate_routes(r,cat)=="","valid authored row")
 	var compiled:=Progression.encounter_from_row(r)
