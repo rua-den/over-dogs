@@ -13,8 +13,8 @@ jobs:
     env:
       BASE_COMMIT: 95dcdc6a06549a9e686d262e21d46c7b35b32dc2
       BASE_GAME_TREE: 5cafd86b140a73d9829e9b4f405f793fd1effd70
-      TARGET_COMMIT: 3d1bafb591acf9dfe1862f8b9b16069fecb9c27e
-      TARGET_GAME_TREE: 8b91012e862bce15d0418dbd3509ad0fe3b385f9
+      TARGET_COMMIT: 73c2773339643356000dc7d085c8eb29ee0c0b6a
+      TARGET_GAME_TREE: fce49a7cec1296ae3e163d9ce851e5ecec717504
       GODOT_VERSION: 4.8-stable
       GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
       WEB_TEMPLATE_SHA256: db4f4b1b66353f7e33e0f190dc2e608e50970a1995e8ad9628e8d2852e57105a
@@ -48,7 +48,7 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/p026-web-proof"; mkdir -p "$out"
           git -C candidate rev-parse HEAD HEAD^{tree} HEAD:game | tee "$out/candidate-identity-observed.txt"
-          test "$(git -C candidate rev-parse HEAD^{tree})" = 6a96cb4f29d9ec8f0b372667602416722143eb3c
+          test "$(git -C candidate rev-parse HEAD^{tree})" = 289e2a990488ba4f7b11e73ebb09ac29e0796c83
           test "$(git -C candidate rev-parse HEAD)" = "$TARGET_COMMIT"
           test "$(git -C candidate rev-parse HEAD:game)" = "$TARGET_GAME_TREE"
           test "$(git -C baseline rev-parse HEAD)" = "$BASE_COMMIT"
@@ -69,7 +69,7 @@ jobs:
           test "$(git hash-object docs/qa/oc-buou-art/verify-pck-browser.cjs)" = 6c28fb295b0e02508369690e7761081de4cf0d17
           grep -Fx 'config/version="28.12.2026-patch026"' candidate/game/project.godot
           test "$(git hash-object baseline/game/ui/board.gd)" = 1b260a7e75ad6be214c14aca16a86b070b5a28de
-          test "$(git hash-object candidate/game/ui/board.gd)" = b0b904c223f732e2c8f5c4a8e50452f783b3e00b
+          test "$(git hash-object candidate/game/ui/board.gd)" = 1042acfd2846364719cbfab9d85e1dd8fc6b8c2b
           test "$(git hash-object candidate/game/data/campaign.json)" = 8fdfa7ce2011bfe39fc1d44d5241c917c4ec633c
           for variant in baseline candidate; do
             test "$(git hash-object "$variant/game/tools/web/prepare_lossless_cache.py")" = f96665bbaf069e141ba910be2797d153794e84e5
@@ -154,7 +154,7 @@ jobs:
         run: |
           set -euo pipefail
           dist="$RUNNER_TEMP/p026-dist"; out="$RUNNER_TEMP/p026-web-proof"
-          python3 docs/qa/c16-m91-oc/check-pack.py "$dist" "$out/pck-differential.json" | tee "$out/pck-differential.log"
+          python3 docs/qa/c16-m91-oc/check-release-pack.py "$dist" "$out/pck-differential.json" | tee "$out/pck-differential.log"
           export DIST="$dist"
           python3 - <<'PY'
           import hashlib,os
