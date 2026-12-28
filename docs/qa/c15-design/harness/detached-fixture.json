@@ -1,0 +1,538 @@
+{
+  "rows": [
+    {
+      "id": 87,
+      "chapter": 15,
+      "name": "Kho dưới mái",
+      "boss": false,
+      "goal": "supply_guard",
+      "foes": [
+        {
+          "foe": "chuot-lau",
+          "cell": 14
+        },
+        {
+          "foe": "bo",
+          "cell": 10
+        },
+        {
+          "foe": "coc",
+          "cell": 7
+        },
+        {
+          "foe": "doi-kho",
+          "cell": 2
+        }
+      ],
+      "tune_pm": 400,
+      "tip": "Cún kề cạnh chuột sẽ ngắt lượt lấy. Giữ ít nhất 2/3 thùng và đuổi hết quái.",
+      "blocked_cells": [
+        20,
+        24,
+        27
+      ],
+      "supply": {
+        "cells": [
+          20,
+          24,
+          27
+        ],
+        "keep_min": 2,
+        "raider_starts": [
+          14
+        ]
+      }
+    },
+    {
+      "id": 88,
+      "chapter": 15,
+      "name": "Hai lối sân",
+      "boss": false,
+      "goal": "supply_guard",
+      "foes": [
+        {
+          "foe": "chuot-lau",
+          "cell": 10
+        },
+        {
+          "foe": "chuot",
+          "cell": 14
+        },
+        {
+          "foe": "bo",
+          "cell": 7
+        },
+        {
+          "foe": "qua",
+          "cell": 2
+        }
+      ],
+      "tune_pm": 404,
+      "tip": "Chuột lẻn tới từ hai bên. Chia cún che hai lối, giữ ít nhất hai thùng.",
+      "blocked_cells": [
+        20,
+        24,
+        27
+      ],
+      "supply": {
+        "cells": [
+          20,
+          24,
+          27
+        ],
+        "keep_min": 2,
+        "raider_starts": [
+          10,
+          14
+        ]
+      }
+    },
+    {
+      "id": 89,
+      "chapter": 15,
+      "name": "Những tấm ván",
+      "boss": false,
+      "goal": "supply_guard",
+      "foes": [
+        {
+          "foe": "chuot-lau",
+          "cell": 10
+        },
+        {
+          "foe": "chuot-lau",
+          "cell": 14
+        },
+        {
+          "foe": "coc",
+          "cell": 6
+        },
+        {
+          "foe": "bo",
+          "cell": 8
+        },
+        {
+          "foe": "doi-kho",
+          "cell": 2
+        }
+      ],
+      "tune_pm": 405,
+      "tip": "Ván chắn đổi lối đi. Chừa đường hai cánh cho cún tiếp cận chuột; đừng dồn cả đàn vào giữa.",
+      "blocked_cells": [
+        20,
+        24,
+        27,
+        11,
+        13
+      ],
+      "supply": {
+        "cells": [
+          20,
+          24,
+          27
+        ],
+        "keep_min": 2,
+        "raider_starts": [
+          10,
+          14
+        ]
+      }
+    },
+    {
+      "id": 90,
+      "chapter": 15,
+      "name": "Bữa cơm chung",
+      "boss": false,
+      "goal": "supply_guard",
+      "foes": [
+        {
+          "foe": "chuot",
+          "cell": 10
+        },
+        {
+          "foe": "chuot-lau",
+          "cell": 14
+        },
+        {
+          "foe": "chuot-lau",
+          "cell": 7
+        },
+        {
+          "foe": "bo",
+          "cell": 11
+        },
+        {
+          "foe": "qua",
+          "cell": 13
+        }
+      ],
+      "tune_pm": 400,
+      "tip": "Ba chuột tiến về kho, quái khác cản đường. Che các lối để còn đủ ít nhất hai thùng và đuổi hết quái.",
+      "blocked_cells": [
+        20,
+        24,
+        27
+      ],
+      "supply": {
+        "cells": [
+          20,
+          24,
+          27
+        ],
+        "keep_min": 2,
+        "raider_starts": [
+          7,
+          10,
+          14
+        ]
+      }
+    }
+  ],
+  "pm": [
+    5855,
+    6085,
+    6278,
+    6635
+  ],
+  "profiles": [
+    {
+      "same_owned_squad": [
+        {
+          "armor_pm": 1000,
+          "art": "vang-battle",
+          "hp": 875,
+          "id": "vang",
+          "loaned": false,
+          "name": "Vàng",
+          "power_m": 124593,
+          "range": 1,
+          "role": "do",
+          "set4": "canh",
+          "skill": {
+            "below_pm": 500,
+            "every": 3,
+            "hit_pm": 1100,
+            "kind": "guard",
+            "reach": 4,
+            "self_pm": 900,
+            "shield_pm": 1800
+          },
+          "skill_pm": 1200,
+          "speed": 115,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 880,
+          "art": "border-collie",
+          "hp": 739,
+          "id": "muc",
+          "loaned": false,
+          "name": "Mực",
+          "power_m": 106253,
+          "range": 1,
+          "role": "do",
+          "set4": "",
+          "skill": {
+            "cut": 450,
+            "every": 3,
+            "hit_pm": 1200,
+            "kind": "herd"
+          },
+          "skill_pm": 1400,
+          "speed": 111,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 1000,
+          "art": "milo",
+          "hp": 568,
+          "id": "milo",
+          "loaned": false,
+          "name": "Milo",
+          "power_m": 96185,
+          "range": 1,
+          "role": "can",
+          "set4": "",
+          "skill": {
+            "cut": 500,
+            "every": 3,
+            "hit_pm": 1400,
+            "kind": "nip"
+          },
+          "skill_pm": 1400,
+          "speed": 138,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 1000,
+          "art": "golden-retriever",
+          "hp": 391,
+          "id": "bap",
+          "loaned": false,
+          "name": "Bắp",
+          "power_m": 71537,
+          "range": 3,
+          "role": "sua",
+          "set4": "",
+          "skill": {
+            "every": 3,
+            "fetch_pm": 800,
+            "hit_pm": 1000,
+            "kind": "bark",
+            "splash_pm": 400
+          },
+          "skill_pm": 1400,
+          "speed": 125,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 1000,
+          "art": "dachshund",
+          "hp": 499,
+          "id": "lap",
+          "loaned": false,
+          "name": "Lạp Xưởng",
+          "power_m": 83599,
+          "range": 2,
+          "role": "can",
+          "set4": "",
+          "skill": {
+            "draws": true,
+            "every": 5,
+            "hit_pm": 1900,
+            "kind": "dig"
+          },
+          "skill_pm": 1400,
+          "speed": 113,
+          "start_gauge": 0
+        }
+      ]
+    },
+    {
+      "same_owned_squad": [
+        {
+          "armor_pm": 1000,
+          "art": "milo",
+          "hp": 728,
+          "id": "milo",
+          "loaned": false,
+          "name": "Milo",
+          "power_m": 108731,
+          "range": 1,
+          "role": "can",
+          "set4": "canh",
+          "skill": {
+            "cut": 500,
+            "every": 3,
+            "hit_pm": 1400,
+            "kind": "nip"
+          },
+          "skill_pm": 1400,
+          "speed": 127,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 880,
+          "art": "border-collie",
+          "hp": 780,
+          "id": "muc",
+          "loaned": false,
+          "name": "Mực",
+          "power_m": 106253,
+          "range": 1,
+          "role": "do",
+          "set4": "",
+          "skill": {
+            "cut": 450,
+            "every": 3,
+            "hit_pm": 1200,
+            "kind": "herd"
+          },
+          "skill_pm": 1400,
+          "speed": 111,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 1000,
+          "art": "vang-battle",
+          "hp": 858,
+          "id": "vang",
+          "loaned": false,
+          "name": "Vàng",
+          "power_m": 124593,
+          "range": 1,
+          "role": "do",
+          "set4": "",
+          "skill": {
+            "below_pm": 500,
+            "every": 3,
+            "hit_pm": 1100,
+            "kind": "guard",
+            "reach": 4,
+            "self_pm": 900,
+            "shield_pm": 1800
+          },
+          "skill_pm": 1200,
+          "speed": 125,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 1000,
+          "art": "pug",
+          "hp": 552,
+          "id": "bao",
+          "loaned": false,
+          "name": "Bánh Bao",
+          "power_m": 78040,
+          "range": 2,
+          "role": "ho",
+          "set4": "",
+          "skill": {
+            "every": 3,
+            "heal_pm": 1400,
+            "kind": "nap",
+            "need_pm": 850,
+            "reach": 2
+          },
+          "skill_pm": 1400,
+          "speed": 114,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 1000,
+          "art": "beagle",
+          "hp": 421,
+          "id": "dau",
+          "loaned": false,
+          "name": "Đậu",
+          "power_m": 73149,
+          "range": 3,
+          "role": "sua",
+          "set4": "",
+          "skill": {
+            "every": 2,
+            "hit_pm": 1000,
+            "kind": "mark",
+            "mark_pm": 1200,
+            "turns": 3
+          },
+          "skill_pm": 1400,
+          "speed": 110,
+          "start_gauge": 0
+        }
+      ]
+    },
+    {
+      "same_owned_squad": [
+        {
+          "armor_pm": 1000,
+          "art": "golden-retriever",
+          "hp": 512,
+          "id": "bap",
+          "loaned": false,
+          "name": "Bắp",
+          "power_m": 82485,
+          "range": 3,
+          "role": "sua",
+          "set4": "canh",
+          "skill": {
+            "every": 3,
+            "fetch_pm": 800,
+            "hit_pm": 1000,
+            "kind": "bark",
+            "splash_pm": 400
+          },
+          "skill_pm": 1400,
+          "speed": 115,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 880,
+          "art": "border-collie",
+          "hp": 690,
+          "id": "muc",
+          "loaned": false,
+          "name": "Mực",
+          "power_m": 93993,
+          "range": 1,
+          "role": "do",
+          "set4": "",
+          "skill": {
+            "cut": 450,
+            "every": 3,
+            "hit_pm": 1200,
+            "kind": "herd"
+          },
+          "skill_pm": 1400,
+          "speed": 111,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 1000,
+          "art": "pembroke-corgi",
+          "hp": 526,
+          "id": "bong",
+          "loaned": false,
+          "name": "Bông",
+          "power_m": 79601,
+          "range": 1,
+          "role": "ho",
+          "set4": "",
+          "skill": {
+            "every": 3,
+            "kind": "zoom",
+            "reach": 2,
+            "shield_pm": 1250
+          },
+          "skill_pm": 1200,
+          "speed": 127,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 1000,
+          "art": "vang-battle",
+          "hp": 842,
+          "id": "vang",
+          "loaned": false,
+          "name": "Vàng",
+          "power_m": 122150,
+          "range": 1,
+          "role": "do",
+          "set4": "",
+          "skill": {
+            "below_pm": 500,
+            "every": 3,
+            "hit_pm": 1100,
+            "kind": "guard",
+            "reach": 4,
+            "self_pm": 900,
+            "shield_pm": 1800
+          },
+          "skill_pm": 1200,
+          "speed": 125,
+          "start_gauge": 0
+        },
+        {
+          "armor_pm": 1000,
+          "art": "milo",
+          "hp": 576,
+          "id": "milo",
+          "loaned": false,
+          "name": "Milo",
+          "power_m": 101015,
+          "range": 1,
+          "role": "can",
+          "set4": "",
+          "skill": {
+            "cut": 500,
+            "every": 3,
+            "hit_pm": 1400,
+            "kind": "nip"
+          },
+          "skill_pm": 1400,
+          "speed": 127,
+          "start_gauge": 0
+        }
+      ]
+    }
+  ]
+}
