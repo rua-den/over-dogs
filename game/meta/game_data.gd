@@ -8,7 +8,7 @@ const ROLES: Array[String] = ["do", "can", "sua", "ho"]
 const RANKS: Array[String] = ["quen", "kheo", "doc"]
 const TAGS: Array[String] = ["rat", "toad", "crow", "wisp", "shell", "boss"]
 const PATTERNS: Array[String] = ["near", "weak", "boss", "far"]
-const GOALS: Array[String] = ["eliminate", "hold", "relay"]
+const GOALS: Array[String] = ["eliminate", "hold", "relay", "paired_repair"]
 const SLOTS: Array[String] = ["collar", "vest", "band", "paws"]
 const SKILL_KINDS: Array[String] = [
 	"guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom", "brace",
@@ -229,6 +229,8 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 		_one_of(entry.chapter, chapter_ids, label + ".chapter", errors)
 		_number(entry.tune_pm, 100, 5000, label + ".tune_pm", errors)
 		_one_of(entry.goal, GOALS, label + ".goal", errors)
+		var pair_error := LateTerrain.check_pair(entry)
+		if pair_error != "": errors.append(label + ": " + pair_error)
 		var relay_error := LateTerrain.check_relay(entry)
 		if relay_error != "":
 			errors.append(label + ": " + relay_error)
@@ -250,9 +252,9 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 			errors.append(label + ": " + late_error)
 		if entry.has("first_clear_epilogue"):
 			var ep: Variant = entry.first_clear_epilogue
-			if not entry.id in [60,78] or not ep is Dictionary or not ep.get("id") is String or ep.id.is_empty() or not ep.get("text") is String or ep.text.is_empty():
+			if not entry.id in [60,78,86] or not ep is Dictionary or not ep.get("id") is String or ep.id.is_empty() or not ep.get("text") is String or ep.text.is_empty():
 				errors.append(label + ": kết truyện sai dạng")
-			elif epilogue_ids.has(ep.id) or (entry.id==78 and ep.id!="trai-dat-an-toan"):
+			elif epilogue_ids.has(ep.id) or (entry.id==78 and ep.id!="trai-dat-an-toan") or (entry.id==86 and ep.id!="vuon-den-sang"):
 				errors.append(label + ": mã kết truyện trùng hoặc sai")
 			else:
 				epilogue_ids[ep.id]=true

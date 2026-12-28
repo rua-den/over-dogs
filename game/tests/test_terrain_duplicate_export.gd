@@ -5,7 +5,7 @@ const MAPS:=["ground-ngo-tre","ground-bo-muong","san-lo-gom","map-kho-thoc","map
 const RAW:=["dbe7dc1f72be4f9d60be053ab95cafe6592e650e9d9371398918b5f036a84ea7","9a53e44172edfc74c2e90237dd0b2e7c545eee4fd152048393538a56863b6a81"]
 const TEXPREFIX:="res://assets/bg/"
 const CTE_X:=[["map-1.webp-af36d971cee632f61faf35ffaab35202.ctex","ground-ngo-tre.webp-bda10d48da86773c698aea4bf563db26.ctex"],["map-2.webp-2cff171c48e7125c302392c60c997df5.ctex","ground-bo-muong.webp-e301619cc2e595115d39c7772ab22f2d.ctex"]]
-const CTE_SHA:=["23902c8c5ec117ad733e914769bff531704d63bc6be991adbe44ecfee633431b","2886c7c575e68c906059ad2dae449ce6bdaf75cf27f01487eb49667d602ec841"]
+const CTE_SHA:=["16def7bcd5b98cc34b8e8cd506c7038e22cc2a4801724922cd44d9609fd4b0aa","2d049c730e3e07ecdfc1cc9015df66876cfe9d0d47335a7bdd848927a6a23e29"]
 var app:Control
 var checks:=0
 var failures:=0
@@ -20,7 +20,7 @@ func settle()->void:
 	for i:int in 5:await process_frame
 func raw_source()->void:
 	var catalog:Dictionary=GameData.data().campaign
-	ck(catalog.stages.size()==82 and catalog.chapters.size()==13 and catalog.stages[77].chapter==12,"all original chapters/stages retained")
+	ck(catalog.stages.size()==86 and catalog.chapters.size()==14 and catalog.stages[81].chapter==13 and catalog.stages[85].chapter==14 and catalog.stages[77].chapter==12,"all original chapters/stages retained")
 	for i:int in 2:
 		var alias:=TEXPREFIX+"map-%d.webp"%(i+1)
 		var canon:String=TEXPREFIX+String(MAPS[i])+".webp"

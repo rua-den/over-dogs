@@ -81,7 +81,17 @@ func run() -> void:
 			main.player.state.team=ids
 			for id:String in ids: main.player.state.dogs[id]={"level":50,"star":2,"gear":{}}
 			var cells:Array[int]=[22,15,19,20,24]
-			var b:=DogBattle.create(Progression.stage_for_battle(n),cells,main.player.restoration_squad(n,ids),Progression.foe_pm(n))
+			var encounter := Progression.stage_for_battle(n)
+			if encounter.goal == "paired_repair":
+				# The old C13 satchel layout has neither C14 keeper. Use two real owned keepers.
+				cells.assign([16,18,15,20,24])
+				if n == 85: cells.assign([16,18,15,23,24])
+				if n == 86: cells.assign([16,15,23,18,24])
+			var squad: Array[Dictionary] = main.player.restoration_squad(n,ids)
+			var legal := DogBattle.check(encounter,cells,squad,Progression.foe_pm(n))
+			check(legal.is_empty(),"legal real formation for stage %d: %s" % [n,legal])
+			if not legal.is_empty(): break
+			var b:=DogBattle.create(encounter,cells,squad,Progression.foe_pm(n))
 			b.run()
 			check(main.player.claim_stage(n,b).ok,"finish actual restoration stage %d"%n)
 		else: check(main.player.claim_stage(n).ok, "finish fixture stage %d" % n)

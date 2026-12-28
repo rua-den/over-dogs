@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="OverDogs"
-config/version="27.12.2026-patch019"
+config/version="27.12.2026-patch020"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/main_scene="res://ui/main.tscn"
 config/icon="res://assets/icon.png"
@@ -42,3 +42,5 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0
 textures/vram_compression/import_etc2_astc=true
+
+textures/webp_compression/lossless_compression_factor=95.0

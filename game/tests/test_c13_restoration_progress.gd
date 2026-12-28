@@ -20,7 +20,7 @@ func _init() -> void:
 			ck(p.frontier_story_pending() and p.max_open_stage()==60,"original sixty gate")
 			p.see("epilogue:vet-sang-sau-gieng-co")
 	ck(GameData.validate().is_empty(),"whole authored catalog validates")
-	ck(GameData.stage_count()==82 and GameData.stage(83).is_empty(),"finite optional restoration chapter")
+	ck(GameData.stage_count()==86 and GameData.stage(82).chapter==13 and GameData.stage(83).chapter==14 and GameData.stage(87).is_empty(),"finite, append-only garden and restoration catalog")
 	ck(p.frontier_story_pending() and p.max_open_stage()==78 and p.claim_stage(79).reason=="epilogue_pending","no shortcut before 78 ending")
 	ck(store.save_state(state)==OK,"persist unread ending")
 	var root_ui := preload("res://ui/main.tscn").instantiate()

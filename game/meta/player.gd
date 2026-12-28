@@ -550,7 +550,7 @@ func _join_level() -> int:
 ## neither synergies nor action slots. The saved team/builds and meal are never changed.
 func restoration_squad(n: int, ids: Array) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	if n < 79 or n > 82 or ids.is_empty() or ids.size() > TEAM_SIZE: return out
+	if n < 79 or n > 86 or ids.is_empty() or ids.size() > TEAM_SIZE: return out
 	var previous := -1
 	for id: Variant in ids:
 		if not id is String or not state.dogs.has(id): return []
@@ -567,7 +567,7 @@ func restoration_squad(n: int, ids: Array) -> Array[Dictionary]:
 
 
 func restoration_attempt_matches(n: int, proof: DogBattle) -> bool:
-	return n >= 79 and n <= 82 and proof != null and proof.restoration_matches(Progression.stage_for_battle(n), restoration_squad(n, proof.restoration_ids()), Progression.foe_pm(n))
+	return n >= 79 and n <= 86 and proof != null and proof.restoration_matches(Progression.stage_for_battle(n), restoration_squad(n, proof.restoration_ids()), Progression.foe_pm(n))
 
 
 func claim_stage(n: int, proof: DogBattle = null) -> Dictionary:

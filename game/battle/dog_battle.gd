@@ -91,6 +91,10 @@ var _restoration_squad: Array[Dictionary] = []
 var _conceal_mask: int = 0
 var _scare_rule: Dictionary = {}
 # Relay state exists only in opted-in encounters. relay_next counts delivered checkpoints.
+# Empty outside the paired encounter; in setup missing/guest maps to -1 by slot.
+var paired_holders: Array[int] = []
+var paired_ticks := 0
+var _paired_plates: Array[int] = []
 var relay_carrier := -1
 var relay_next := 0
 var _route: Array[int] = []
@@ -162,13 +166,15 @@ func step() -> void:
 		if u.hp <= 0 or u.gauge < 1000:
 			continue
 		_turn(u)
-		if not _hold and relay_carrier < 0:
+		if not _hold and relay_carrier < 0 and paired_holders.is_empty():
 			if _foe_alive == 0:
 				_finish("won", "elimination")
 				return
 			if _ally_alive == 0:
 				_finish("lost", "elimination")
 				return
+	if not paired_holders.is_empty():
+		_resolve_pair_tick()
 	if relay_carrier >= 0:
 		_resolve_relay_tick()
 	if _hold:
@@ -194,6 +200,8 @@ func result() -> Dictionary:
 	var summary := {"outcome": outcome, "reason": reason, "ticks": tick, "units_left": _ally_alive, "stats": stats}
 	if relay_carrier >= 0:
 		summary.relay = {"carrier": relay_carrier, "visited": relay_next, "total": _route.size()}
+	if not paired_holders.is_empty():
+		summary.paired = {"holders":paired_holders.duplicate(), "ticks":paired_ticks, "needed":stage.paired_need_ticks}
 	return summary
 
 
@@ -217,7 +225,7 @@ static func check(stage_data: Dictionary, formation: Array[int], squad: Array[Di
 ## occupied by a guest. A preview is terminal, never ticks and never pays a reward.
 ## Never mutates caller input and does not weaken create()'s live formation guard.
 static func setup_view(stage_data: Dictionary, formation: Array[int], squad: Array[Dictionary], foe_pm: int) -> DogBattle:
-	if stage_data.get("goal") != "relay" or _check(stage_data, formation, squad, foe_pm, true) != "":
+	if stage_data.get("goal") not in ["relay","paired_repair"] or _check(stage_data, formation, squad, foe_pm, true) != "":
 		return null
 	_build_tables()
 	var view := DogBattle.new()
@@ -250,6 +258,15 @@ static func _check(stage_data: Dictionary, formation: Array[int], squad: Array[D
 	var late_error := LateTerrain.check_stage(stage_data)
 	if late_error != "":
 		return late_error
+	var pair_error := LateTerrain.check_pair(stage_data)
+	if pair_error != "": return pair_error
+	if stage_data.goal == "paired_repair":
+		for cell: int in stage_data.paired_starts:
+			var idx := formation.find(cell)
+			if idx >= 0 and typeof(squad[idx].get("loaned")) != TYPE_BOOL:
+				return "Không xác định được cún giữ đèn."
+			if not preview and (idx < 0 or squad[idx].loaned):
+				return "Đặt hai cún của bạn lên hai dấu đèn."
 	var relay_error := LateTerrain.check_relay(stage_data)
 	if relay_error != "":
 		return relay_error
@@ -385,6 +402,14 @@ func restoration_matches(canonical: Dictionary, expected: Array[Dictionary], pm:
 func restoration_finished() -> bool:
 	if tick <= 0 or outcome not in ["won","lost"]:
 		return false
+	if stage.goal == "paired_repair":
+		if paired_holders.size() != 2 or -1 in paired_holders: return false
+		if outcome == "won":
+			return reason == "paired_complete" and paired_ticks == stage.paired_need_ticks and _pair_clear()
+		return (reason == "holder_ko" and (units[paired_holders[0]].hp <= 0 or units[paired_holders[1]].hp <= 0)) or (reason == "timeout" and tick >= _max_ticks)
+	if stage.goal == "hold":
+		var leader := "won" if hold_ms[0] > hold_ms[1] else "lost"
+		return outcome == leader and ((reason == "hold-target" and maxi(hold_ms[0],hold_ms[1]) >= HOLD_MS) or (reason == "timeout" and tick*TICK_MS >= LIMIT_MS))
 	if stage.goal == "relay":
 		if relay_carrier < 0 or _route.is_empty(): return false
 		if outcome == "won":
@@ -409,9 +434,14 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		_hot_mask |= 1 << cell
 	if stage_data.get("mode") == "weekly":
 		_challenge_start_squad = squad.duplicate(true)
-	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 82 and not stage_data.has("mode"):
+	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 86 and not stage_data.has("mode"):
 		_restoration_squad = squad.duplicate(true)
 	_hold = stage_data["goal"] == "hold"
+	if stage_data.goal == "paired_repair":
+		_paired_plates.assign(stage_data.paired_plates)
+		for cell: int in stage_data.paired_starts:
+			var idx := formation.find(cell)
+			paired_holders.append(idx if idx >= 0 and not squad[idx].loaned else -1)
 	if stage_data["goal"] == "relay":
 		relay_carrier = formation.find(int(stage_data.relay.start))
 		_route.assign(stage_data.relay.waypoints)
@@ -598,6 +628,10 @@ func _turn(u: DogUnit) -> void:
 		# Kéo chú ý hết sau lượt kế, đánh được hay không.
 		if u.focus >= 0:
 			_set_focus(u, -1)
+	elif u.id in paired_holders:
+		_pair_turn(u)
+	elif not paired_holders.is_empty() and _foe_alive == 0:
+		_pair_postwipe_helper(u)
 	elif u.id == relay_carrier:
 		_relay_turn(u)
 	else:
@@ -647,9 +681,9 @@ func _turn(u: DogUnit) -> void:
 			if record_events and u.cell != before_cell:
 				_fx.back()["source"] = "assist"
 	# Gạch nóng tính sau lượt thật, trên ô kết lượt. Không có lượt phụ và không nhân với tốc độ UI.
-	if _hot_mask & (1 << u.cell) and (_hold or relay_carrier >= 0 or (_ally_alive > 0 and _foe_alive > 0)):
+	if _hot_mask & (1 << u.cell) and (_hold or relay_carrier >= 0 or not paired_holders.is_empty() or (_ally_alive > 0 and _foe_alive > 0)):
 		_kiln_heat(u)
-	if _current_mask & (1 << u.cell) and u.hp > 0 and _ally_alive > 0 and (_foe_alive > 0 or relay_carrier >= 0):
+	if _current_mask & (1 << u.cell) and u.hp > 0 and _ally_alive > 0 and (_foe_alive > 0 or relay_carrier >= 0 or not paired_holders.is_empty()):
 		# One cell per actor turn; never chain through the next arrow, displace another unit or walk off board.
 		var next := u.cell - COLS
 		if next >= 0 and _grid[next] == -1 and not (u.is_foe and u.roster_id == "bo-beo" and u.cell in STAKE_CELLS):
@@ -657,6 +691,64 @@ func _turn(u: DogUnit) -> void:
 			if record_events: _fx.back()["source"] = "current"
 	if record_events:
 		events.append({"tick": tick, "actor": u.id, "kind": _ev_kind, "skill": _ev_skill, "target": _ev_target, "effects": _fx})
+
+
+## Every holder gets one ordinary ATB action, never an extra path step, teleport,
+## assist or moving attack. A reachable plate is the first choice; if blocked,
+## fight a target in range. On the plate attacks are stationary.
+func _pair_turn(u: DogUnit) -> void:
+	var p := _paired_plates[paired_holders.find(u.id)]
+	if u.cell != p:
+		var next := _path(u, 1 << p)
+		if next >= 0:
+			_move(u,next,"move")
+			_ev_kind = "move"
+			if record_events: _fx.back()["source"] = "paired_approach"
+			return
+	var target := _pick(u)
+	if target != null: _basic_attack(u,target,Fx.ONE)
+
+
+## On an empty battlefield, give way only if one runner has no available path.
+## Choose a legal cardinal neighbour which reduces occupied cost without parking
+## on either repair plate. Never move an actor on someone else's action.
+func _pair_postwipe_helper(u: DogUnit) -> void:
+	var best := -1
+	var gain := 0
+	for i in 2:
+		var holder := units[paired_holders[i]]
+		var goal := 1 << _paired_plates[i]
+		if holder.cell == _paired_plates[i] or _path(holder,goal) >= 0: continue
+		var old := _relay_route_cost(holder.cell,goal,-1,-1)
+		for to: int in [u.cell+COLS,u.cell-1,u.cell+1,u.cell-COLS]:
+			if not LateTerrain.valid_cell(to) or LateTerrain.distance(u.cell,to) != 1 or _grid[to] != -1 or to in _paired_plates: continue
+			var next := _relay_route_cost(holder.cell,goal,u.cell,to)
+			if old-next > gain:
+				gain = old-next
+				best = to
+	if best >= 0:
+		_move(u,best,"move")
+		_ev_kind = "move"
+		if record_events: _fx.back()["source"] = "paired_yield"
+
+
+func _pair_clear() -> bool:
+	for i in 2:
+		var holder := units[paired_holders[i]]
+		if holder.hp <= 0 or holder.cell != _paired_plates[i]: return false
+		for foe in _foes:
+			if foe.hp > 0 and LateTerrain.distance(foe.cell,holder.cell) == 1: return false
+	return true
+
+
+func _resolve_pair_tick() -> void:
+	for id in paired_holders:
+		if units[id].hp <= 0:
+			paired_ticks = 0
+			_finish("lost","holder_ko")
+			return
+	paired_ticks = paired_ticks + 1 if _pair_clear() else 0
+	if paired_ticks >= stage.paired_need_ticks: _finish("won","paired_complete")
 
 
 ## A carrier spends the entire turn on its route, including a wait if dynamically blocked.
@@ -1401,7 +1493,7 @@ func _brace(u: DogUnit) -> bool:
 	for ally: DogUnit in _allies:
 		var d := LateTerrain.distance(u.cell,ally.cell)
 		if ally == u or ally.hp <= 0 or d > u.reach or ally.brace_until > tick or not _warned_slide(ally): continue
-		var rank := (0 if relay_carrier == ally.id else 1000) + d*32 + ally.id
+		var rank := (0 if (relay_carrier == ally.id or ally.id in paired_holders) else 1000) + d*32 + ally.id
 		if rank < best_rank:
 			best_rank = rank
 			best = ally

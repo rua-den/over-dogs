@@ -75,7 +75,7 @@ func verify_boundaries(stage: Dictionary) -> void:
 func _run() -> void:
 	var previous := Sfx.volume; Sfx.volume=0.0
 	var s := Progression.stage_for_battle(78)
-	ck(GameData.validate().is_empty() and GameData.stage_count()==82 and GameData.stage(79).chapter==13 and GameData.stage(83).is_empty(),"validated finite native stage catalog")
+	ck(GameData.validate().is_empty() and GameData.stage_count()==86 and GameData.stage(79).chapter==13 and GameData.stage(82).chapter==13 and GameData.stage(83).chapter==14 and GameData.stage(87).is_empty(),"validated finite native stage catalog")
 	ck(s.goal=="eliminate" and GameData.stage(78).boss and s.mirror_actor=="mau-sao-tinh" and s.split_actor==s.mirror_actor and s.split_rule.trigger_hp_pm==500 and s.split_rule.candidate_cells==[6,8,11],"authored boss contract")
 	verify_boundaries(s)
 	var player := Player.new(Player.default_state(),func() -> String:return "2026-12-24")

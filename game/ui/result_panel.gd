@@ -9,6 +9,7 @@ signal hint_pressed
 signal recovery_pressed
 
 const UiTheme := preload("res://ui/ui_theme.gd")
+const Lamps := preload("res://ui/paired_lamps.gd")
 const Relay := preload("res://ui/relay_display.gd")
 const Report := preload("res://ui/battle_fx/report.gd")
 const TITLES := {"won": "THẮNG", "lost": "THUA"}
@@ -65,7 +66,7 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	var style := UiTheme.panel_box(UiTheme.PANEL, UiTheme.BORDER)
 	style.set_content_margin_all(12)
 	panel.add_theme_stylebox_override("panel", style)
-	panel.custom_minimum_size = Vector2(292 if sim.stage.goal == "relay" else 336, 0)
+	panel.custom_minimum_size = Vector2(292 if sim.stage.goal == "relay" or Lamps.is_garden(sim.stage) else 336, 0)
 	center.add_child(panel)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 5)
@@ -78,7 +79,8 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	# keep time/first fall but avoid the old unqualified HP+shield total beside it.
 	var observation := Report.first_loss_insight(sim) if first_loss and route == "campaign" and shown.outcome == "lost" else ""
 	var include_top: bool = observation.is_empty() or not sim.stage.get("id") in [6,9,11]
-	reason_label = UiTheme.label(Relay.result(shown) if sim.stage.goal == "relay" else Report.reason_text(sim, start_cells, include_top), 14)
+	var reason := Lamps.result_line(shown,sim) if sim.stage.goal == "paired_repair" else (Relay.result(shown) if sim.stage.goal == "relay" else Report.reason_text(sim, start_cells, include_top))
+	reason_label = UiTheme.label(reason,14)
 	var heading := HBoxContainer.new()
 	heading.alignment = BoxContainer.ALIGNMENT_CENTER
 	heading.add_child(_badge("check" if shown.outcome == "won" else "paw", 32))
@@ -87,7 +89,7 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	for line: Label in [seconds_label, reason_label]:
 		line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		line.custom_minimum_size = Vector2(265 if sim.stage.goal == "relay" else 300, 0)
+		line.custom_minimum_size = Vector2(265 if sim.stage.goal == "relay" or Lamps.is_garden(sim.stage) else 300, 0)
 		column.add_child(line)
 	if not observation.is_empty():
 		learning_label = UiTheme.label(observation, 13, UiTheme.PRIMARY, true)
