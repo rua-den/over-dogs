@@ -1,0 +1,199 @@
+name: Patch025 independent actual pack every old/new mip and genuine M55 Web touch
+on:
+  push:
+    branches: [qa/p025-cua-dong-independent]
+    paths: [docs/qa/p025-cua-dong-independent/web-target.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/p025-cua-dong-independent
+      - id: exact
+        shell: bash
+        run: |
+          set -euo pipefail
+          for key in candidate game_tree; do
+            v="$(jq -er ".$key" docs/qa/p025-cua-dong-independent/web-target.json)"
+            [[ "$v" =~ ^[0-9a-f]{40}$ ]]
+            echo "$key=$v" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.exact.outputs.candidate }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: game
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b258a8f81d3770708f68886f1ac13fe21fc022bb
+          path: prior
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Verify exact one-actor runtime and helper manifest scope, pinned official engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p025-cua-dong-pack"; mkdir -p "$out"
+          test "$(git -C candidate rev-parse HEAD)" = "${{ steps.exact.outputs.candidate }}"
+          test "$(git -C candidate rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
+          test "$(git -C prior rev-parse HEAD:game)" = e0137507bb10c16d3ee42c8172628529a6771446
+          git -C prior ls-tree -r HEAD:game > "$out/source-prior.txt"
+          git -C candidate ls-tree -r HEAD:game > "$out/source-candidate.txt"
+          python3 - "$out" docs/qa/p025-cua-dong-independent/web-target.json <<'PY'
+          import sys,pathlib,json,hashlib
+          p=pathlib.Path(sys.argv[1]);t=json.load(open(sys.argv[2]));new=t["new_source"];ct=t["new_ctex"]
+          def manifest(name):
+              d={}
+              for l in (p/name).read_text().splitlines():
+                  meta,n=l.split('\t',1)
+                  if n.startswith(('tools/','tests/')):continue
+                  d[n]=meta
+              return d
+          a,b=manifest('source-prior.txt'),manifest('source-candidate.txt')
+          assert set(a)<=set(b) and set(b)-set(a)=={new,new+'.import'}
+          assert {k for k in a if a[k]!=b[k]}=={'project.godot','data/foes.json','ui/sprite_db.gd','ui/screens/foe_preview.gd'}
+          ap=pathlib.Path('prior/game/project.godot').read_bytes();bp=pathlib.Path('candidate/game/project.godot').read_bytes()
+          assert ap.count(b'28.12.2026-patch024')==1 and bp==ap.replace(b'28.12.2026-patch024',b'28.12.2026-patch025')
+          assert hashlib.sha256((pathlib.Path('candidate/game')/new).read_bytes()).hexdigest()==t['new_source_sha']
+          fa=json.load(open('prior/game/tools/web/lossless_cache_manifest.json'));fb=json.load(open('candidate/game/tools/web/lossless_cache_manifest.json'))
+          ra={r['source']:r for r in fa.pop('rows')};rb={r['source']:r for r in fb.pop('rows')}
+          assert fa==fb and len(ra)==299 and len(rb)==300 and {k:rb[k] for k in ra}==ra and set(rb)-set(ra)=={'res://'+new}
+          assert rb['res://'+new]=={'source':'res://'+new,'path':ct,'mode':0,'selected':True,'exported':True}
+          assert sum(r["selected"] for r in rb.values())==279 and sum(r["exported"] for r in rb.values())==298 and sum(r["mode"]==1 for r in rb.values())==19
+          print('EXACT_ONE_NEW_SOURCE_IMPORT_AND_MANIFEST_ROW_ALL_OLD_ROWS_IDENTICAL')
+          PY
+          sha256sum docs/qa/p025-cua-dong-independent/* > "$out/harness.sha256"
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s candidate/game/tools/web -v 2>&1 | tee "$out/python-test.log"
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+      - name: Exact successful official package(s) and independent candidate stock native import
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p025-cua-dong-pack"; t=docs/qa/p025-cua-dong-independent/web-target.json
+          cp "$t" "$out/"
+          get(){ jq -er ".$1" "$t"; }
+          for w in "$(get web_run)" "$(get native_run)"; do
+            [[ "$w" =~ ^[0-9]+$ ]]
+            timeout 1800 gh run watch "$w" --repo rua-den/over-dogs --exit-status --interval 10
+            gh run view "$w" --repo rua-den/over-dogs --json headSha,status,conclusion,url > "$out/run-$w.json"
+            test "$(jq -r .conclusion "$out/run-$w.json")" = success
+          done
+          test "$(jq -r .headSha "$out/run-$(get web_run).json")" = "$(get web_harness_sha)"
+          test "$(jq -r .headSha "$out/run-$(get native_run).json")" = "$(get native_harness_sha)"
+          gh run download 52235559849 --repo rua-den/over-dogs --name overdogs-patch024-deploy-d9027250a12542eb79a6a561e27177916392847a -D "$RUNNER_TEMP/old"
+          gh run download 52235559849 --repo rua-den/over-dogs --name overdogs-patch024-proof-d9027250a12542eb79a6a561e27177916392847a -D "$RUNNER_TEMP/old-proof"
+          for role in deploy proof; do gh run download "$(get web_run)" --repo rua-den/over-dogs --name "$(get "$role"_artifact)" -D "$RUNNER_TEMP/$role"; done
+          for role in repeat debug; do
+            if [ -n "$(jq -r ".${role}_artifact // empty" "$t")" ]; then
+              gh run download "$(get web_run)" --repo rua-den/over-dogs --name "$(get "$role"_artifact)" -D "$RUNNER_TEMP/$role"
+              test -f "$RUNNER_TEMP/$role/index.pck"
+            fi
+          done
+          gh run download "$(get native_run)" --repo rua-den/over-dogs --name "$(get native_artifact)" -D "$RUNNER_TEMP/native"
+          grep -Fx "$(get candidate)" "$RUNNER_TEMP/proof/candidate-commit.txt"
+          grep -Fx "$(get game_tree)" "$RUNNER_TEMP/proof/candidate-tree.txt"
+          test "$(sed -n '1p' "$RUNNER_TEMP/native/source-tree.txt")" = "$(get candidate)"
+          test "$(sed -n '2p' "$RUNNER_TEMP/native/source-tree.txt")" = "$(get game_tree)"
+          test "$(sha256sum "$RUNNER_TEMP/native/stock-new.ctex" | cut -d' ' -f1)" = "$(cut -d' ' -f1 "$RUNNER_TEMP/native/stock-new.sha256")"
+          (cd "$RUNNER_TEMP/old"; sha256sum --check "$RUNNER_TEMP/old-proof/candidate-package.sha256")
+          (cd "$RUNNER_TEMP/deploy"; sha256sum --check "$RUNNER_TEMP/proof/candidate-package.sha256")
+          test "$(find "$RUNNER_TEMP/deploy" -maxdepth 1 -type f | wc -l)" = 10
+          test "$(stat -c%s "$RUNNER_TEMP/deploy/index.pck")" = "$(get pck_size)"
+          test "$(gzip -dc "$RUNNER_TEMP/deploy/engine.bin" | sha256sum | cut -d ' ' -f1)" = ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
+          cp "$RUNNER_TEMP/proof/candidate-package.sha256" "$out/"
+      - name: Direct actual old 297 encoded unchanged and new stock-imported native exact every mip
+        shell: bash
+        env:
+          GODOT_SILENCE_ROOT_WARNING: '1'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p025-cua-dong-pack"; audit="$RUNNER_TEMP/p025-pack-audit"
+          files=("$RUNNER_TEMP/deploy/index.pck")
+          for role in repeat debug; do if test -f "$RUNNER_TEMP/$role/index.pck"; then files+=("$RUNNER_TEMP/$role/index.pck"); fi; done
+          python3 docs/qa/p025-cua-dong-independent/verify-pcks.py "$RUNNER_TEMP/old/index.pck" candidate/game "$RUNNER_TEMP/native/stock-new.ctex" docs/qa/p025-cua-dong-independent/web-target.json "$audit" "${files[@]}" | tee "$out/static.log"
+          cp "$audit/receipt.json" "$out/"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/crab-mips-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path docs/qa/p025-cua-dong-independent --script res://native-mips.gd -- "$audit/decode" > "$out/native-mips.log" 2>&1
+          grep -Fx 'INDEPENDENT_NATIVE_TEXTURES 298 mismatch 0' "$out/native-mips.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/native-mips.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p025-independent-native-pack-${{ github.sha }}
+          path: ${{ runner.temp }}/p025-cua-dong-pack
+          retention-days: 14
+          if-no-files-found: error
+  actual-m55-touch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/p025-cua-dong-independent
+      - name: Exact official candidate and independently proven M54 test profile plus native geometry
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=/tmp/overdogs-p025-qa-web; mkdir -p "$out"; t=docs/qa/p025-cua-dong-independent/web-target.json
+          cp "$t" "$out/"
+          get(){ jq -er ".$1" "$t"; }
+          for w in "$(get web_run)" "$(get native_run)"; do
+            [[ "$w" =~ ^[0-9]+$ ]]
+            timeout 1800 gh run watch "$w" --repo rua-den/over-dogs --exit-status --interval 10
+            gh run view "$w" --repo rua-den/over-dogs --json headSha,status,conclusion,url > "$out/run-$w.json"
+            test "$(jq -r .conclusion "$out/run-$w.json")" = success
+          done
+          test "$(jq -r .headSha "$out/run-$(get web_run).json")" = "$(get web_harness_sha)"
+          test "$(jq -r .headSha "$out/run-$(get native_run).json")" = "$(get native_harness_sha)"
+          gh run download "$(get web_run)" --repo rua-den/over-dogs --name "$(get deploy_artifact)" -D "$RUNNER_TEMP/release"
+          gh run download "$(get web_run)" --repo rua-den/over-dogs --name "$(get proof_artifact)" -D "$RUNNER_TEMP/proof"
+          gh run download "$(get native_run)" --repo rua-den/over-dogs --name "$(get native_artifact)" -D "$RUNNER_TEMP/native"
+          grep -Fx "$(get candidate)" "$RUNNER_TEMP/proof/candidate-commit.txt"
+          grep -Fx "$(get game_tree)" "$RUNNER_TEMP/proof/candidate-tree.txt"
+          test "$(sed -n '1p' "$RUNNER_TEMP/native/source-tree.txt")" = "$(get candidate)"
+          test "$(sed -n '2p' "$RUNNER_TEMP/native/source-tree.txt")" = "$(get game_tree)"
+          (cd "$RUNNER_TEMP/release"; sha256sum --check "$RUNNER_TEMP/proof/candidate-package.sha256")
+          test "$(stat -c%s "$RUNNER_TEMP/release/index.pck")" = "$(get pck_size)"
+          test "$(find "$RUNNER_TEMP/release" -maxdepth 1 -type f | wc -l)" = 10
+          test "$(gzip -dc "$RUNNER_TEMP/release/engine.bin" | sha256sum | cut -d ' ' -f1)" = ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
+          printf '07e428344cfa7e771a43c7154283831254c71141d9c4e7ab9fb9237eed7303f2  %s\n' "$RUNNER_TEMP/native/save.json" | sha256sum --check
+          cp "$RUNNER_TEMP/native/native/geometry.json" "$out/"
+          cp "$RUNNER_TEMP/native/save.json" "$out/original-seed.json"
+          sha256sum "$RUNNER_TEMP/release/index.pck" | cut -d' ' -f1 > "$out/official-pck.sha256"
+          cp "$RUNNER_TEMP/proof/candidate-package.sha256" "$out/"
+          sha256sum docs/qa/p025-cua-dong-independent/m55-web.cjs > "$out/harness.sha256"
+          node --check docs/qa/p025-cua-dong-independent/m55-web.cjs
+          npm install --prefix "$RUNNER_TEMP/p025-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/p025-npm/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Real actual M55 UI coexist, three physical drags, natural win and exact cold receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=/tmp/overdogs-p025-qa-web
+          export NODE_PATH="$RUNNER_TEMP/p025-npm/node_modules"
+          node docs/qa/p025-cua-dong-independent/m55-web.cjs "$out/candidate" "$RUNNER_TEMP/release" "$out/original-seed.json" "$(cat "$out/official-pck.sha256")" "$out/geometry.json" | tee "$out/candidate.log"
+          grep -F 'PATCH025_M55_NATURAL_CLEAR_COLD_RELOAD' "$out/candidate.log"
+          (cd "$out"; find candidate -type f -print0 | sort -z | xargs -0 sha256sum > WEB.SHA256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p025-independent-late-web-${{ github.sha }}
+          path: /tmp/overdogs-p025-qa-web
+          retention-days: 14
+          if-no-files-found: error
