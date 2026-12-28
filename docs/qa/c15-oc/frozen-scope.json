@@ -1,0 +1,38 @@
+{
+  "version": "28.12.2026-patch022",
+  "target_commit": "3b889e7e7d9a1e74dd075fd2e7b5e487eb75ad52",
+  "target_root_tree": "995cab4cf5a0f8849840b9af8373de9bc22fea24",
+  "target_game_tree": "565f322436e105e3a5fbf312c4ca676cefab7cd8",
+  "chapter15": {
+    "id": 15,
+    "name": "Bữa cơm chung",
+    "map_art": "res://assets/bg/ground-vuon-den.webp",
+    "art_temporary": false
+  },
+  "added_payloads": [
+    "ui/supply_display.gd.remap",
+    "ui/supply_display.gdc"
+  ],
+  "added_uid_paths": [
+    "res://ui/supply_display.gd"
+  ],
+  "required_changed_payloads": [
+    "battle/dog_battle.gdc",
+    "battle/late_terrain.gdc",
+    "data/campaign.json",
+    "meta/game_data.gdc",
+    "meta/loss_hint.gdc",
+    "meta/player.gdc",
+    "meta/progression.gdc",
+    "ui/main.gdc",
+    "ui/battle_fx/director.gdc",
+    "ui/battle_screen.gdc",
+    "ui/board.gdc",
+    "ui/i18n/catalog.gdc",
+    "ui/result_panel.gdc",
+    "ui/screens/map.gdc",
+    "ui/screens/reward.gdc",
+    "project.binary"
+  ],
+  "qualification": "Source-bound strict expected compiled scope; independently compare actual dry and official exports. No asset payload difference allowed."
+}
