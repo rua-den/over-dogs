@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ROUTE vi-320 M4
+ROUTE vi-320 M8
+ROUTE vi-320 M49
+ROUTE vi-320 M59
+ROUTE vi-320 M84
+FAIL CAPTURE: actual native Yard unlocks target
+ROUTE vi-320 M83
+FAIL CAPTURE: actual native Yard unlocks target
+P023_VISUAL PROBE checks=12519 failed=2 routes=6 frames=31 coverage={ &"neutral": 396, "foe": 5149, "contested": 6786, "ally": 5 }

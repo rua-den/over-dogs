@@ -1,0 +1,9 @@
+# Patch023 Design prefreeze probes (headless, not images)
+
+UI-only checkpoint f2acaac had 1,869/1,869 direct native-engine checks on actual M4/8/49/59/84 hold simulations (natural observed foe 547 / contested 493 / ally 669 / neutral 7; repeated state observations, not distinct battles). Exact geometry stays in top-center cell across 34/41/48/68/78 logical px. No framebuffer claim: headless only.
+
+First MainScene probe (12,519 checks, 2 failures) exposed an overly strict fixture assertion that archived synthetic M86 save opens directly at Yard; the actual valid progression and target M84/M83 stage still opened. Replaced only the fixture condition with actual valid restored progression bound, not product behavior. This probe also revealed a real accessibility issue: state glyph reads newly updated sim in render, while existing-name update in Board.advance occurs before sim.step. Example M49 native tick1 displayed state foe but accessibility text still Cọc Trái: Cọc trống; tick8 actual contested still said Quái giữ. Such one-frame discrepancy could persist through immediate pause.
+
+OC authorized one-line UI-only fix at 494bbf2 (after sim.step through existing Board.begin_tick). Corrected actual headless MainScene probe strict state/name equality at sampled paused renderer phase passed 12,609/12,609 checks, six routes M4/8/49/59/84 + unrelated M83 paired, 31 phase records, no PNG. Exact actual state counts of observations: neutral396 / foe5149 / contested6786 / ally5. Actual controller and real stage renderer were executed headlessly, not declared as photographic proof.
+
+Original failing log, corrected log and source harness are preserved. Existing engine forced-exit Ogg warnings known from previous independent baseline tests; no change to audio. Native final framebuffer gate separately pinned once approved final candidate exists.
