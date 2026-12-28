@@ -1,0 +1,46 @@
+test_bootstrap_receipt_uses_existing_version_or_unknown (test_package_web.BootstrapTest.test_bootstrap_receipt_uses_existing_version_or_unknown) ... ok
+test_existing_brand_before_runner (test_package_web.BootstrapTest.test_existing_brand_before_runner) ... ok
+test_existing_runner_late_progress_guard_upgrade_is_shell_only (test_package_web.BootstrapTest.test_existing_runner_late_progress_guard_upgrade_is_shell_only) ... ok
+test_existing_shell_only_idempotent (test_package_web.BootstrapTest.test_existing_shell_only_idempotent) ... ok
+test_fresh_pack_preserves_start_paths_and_compression (test_package_web.BootstrapTest.test_fresh_pack_preserves_start_paths_and_compression) ... ok
+test_generic_packaging_retains_other_host_support (test_package_web.BootstrapTest.test_generic_packaging_retains_other_host_support) ... ok
+test_incompatible_modes_refused (test_package_web.BootstrapTest.test_incompatible_modes_refused) ... ok
+test_native_boot_color_matches_web_background (test_package_web.BootstrapTest.test_native_boot_color_matches_web_background) ... ok
+test_palette_keeps_text_controls_and_focus_legible (test_package_web.BootstrapTest.test_palette_keeps_text_controls_and_focus_legible) ... ok
+test_palette_refresh_preserves_prior_bootstrap_and_receipt (test_package_web.BootstrapTest.test_palette_refresh_preserves_prior_bootstrap_and_receipt) ... ok
+test_site_cap_checks_non_pck_uploads (test_package_web.BootstrapTest.test_site_cap_checks_non_pck_uploads) ... ok
+test_site_cap_rejects_real_oversize_pck_before_rewrite (test_package_web.BootstrapTest.test_site_cap_rejects_real_oversize_pck_before_rewrite) ... ok
+test_site_existing_bootstrap_is_also_guarded (test_package_web.BootstrapTest.test_site_existing_bootstrap_is_also_guarded) ... ok
+test_site_guard_fails_for_missing_or_empty_pck (test_package_web.BootstrapTest.test_site_guard_fails_for_missing_or_empty_pck) ... ok
+test_site_guard_measures_post_gzip_engine_not_removed_wasm (test_package_web.BootstrapTest.test_site_guard_measures_post_gzip_engine_not_removed_wasm) ... ok
+test_site_release_valid_pck_at_target_and_ancillary_at_cap (test_package_web.BootstrapTest.test_site_release_valid_pck_at_target_and_ancillary_at_cap) ... ok
+test_site_target_rejects_under_cap_without_headroom (test_package_web.BootstrapTest.test_site_target_rejects_under_cap_without_headroom) ... ok
+test_unknown_already_packaged_progress_shape_is_rejected (test_package_web.BootstrapTest.test_unknown_already_packaged_progress_shape_is_rejected) ... ok
+test_unknown_loader_or_shell_is_not_partially_rewritten (test_package_web.BootstrapTest.test_unknown_loader_or_shell_is_not_partially_rewritten) ... ok
+test_v4_old_logo_replaced_without_changing_engine_pck_or_icons (test_package_web.BootstrapTest.test_v4_old_logo_replaced_without_changing_engine_pck_or_icons) ... ok
+test_cache_delta_lossy_excluded_or_unlisted_rejected (test_prepare_lossless_cache.LosslessCacheTests.test_cache_delta_lossy_excluded_or_unlisted_rejected) ... ok
+test_editor_killed_on_timeout (test_prepare_lossless_cache.LosslessCacheTests.test_editor_killed_on_timeout) ... ok
+test_manifest_actual_mode_and_exclusions (test_prepare_lossless_cache.LosslessCacheTests.test_manifest_actual_mode_and_exclusions) ... ok
+test_manifest_duplicate_unsorted_rejected (test_prepare_lossless_cache.LosslessCacheTests.test_manifest_duplicate_unsorted_rejected) ... ok
+test_manifest_path_escape_rejected (test_prepare_lossless_cache.LosslessCacheTests.test_manifest_path_escape_rejected) ... ok
+test_manifest_unknown_import_rejected (test_prepare_lossless_cache.LosslessCacheTests.test_manifest_unknown_import_rejected) ... ok
+test_missing_and_wrong_engine (test_prepare_lossless_cache.LosslessCacheTests.test_missing_and_wrong_engine) ... ok
+test_missing_duplicate_wrong_marker (test_prepare_lossless_cache.LosslessCacheTests.test_missing_duplicate_wrong_marker) ... ok
+test_missing_or_ambiguous_metadata_rejected (test_prepare_lossless_cache.LosslessCacheTests.test_missing_or_ambiguous_metadata_rejected) ... ok
+test_native_decode_rejects_identical_errors_or_wrong_name (test_prepare_lossless_cache.LosslessCacheTests.test_native_decode_rejects_identical_errors_or_wrong_name) ... ok
+test_never_overwrite_existing_addons (test_prepare_lossless_cache.LosslessCacheTests.test_never_overwrite_existing_addons) ... ok
+test_plugin_restores_exact_bytes_on_error_and_interrupt (test_prepare_lossless_cache.LosslessCacheTests.test_plugin_restores_exact_bytes_on_error_and_interrupt) ... ok
+test_post_export_symlink_paths_rejected_before_write (test_prepare_lossless_cache.LosslessCacheTests.test_post_export_symlink_paths_rejected_before_write) ... ok
+test_safe_resource_paths (test_prepare_lossless_cache.LosslessCacheTests.test_safe_resource_paths) ... ok
+test_source_changes_and_uid_exception (test_prepare_lossless_cache.LosslessCacheTests.test_source_changes_and_uid_exception) ... ok
+test_source_symlink_rejected (test_prepare_lossless_cache.LosslessCacheTests.test_source_symlink_rejected) ... ok
+test_stock_config_and_exact_preset (test_prepare_lossless_cache.LosslessCacheTests.test_stock_config_and_exact_preset) ... ok
+test_work_path_safety_before_create (test_prepare_lossless_cache.LosslessCacheTests.test_work_path_safety_before_create) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.948s
+
+OK
+PASS Site release sizes: index.pck=14 bytes (target 24,000,000); 8 files each <= 26,214,400 bytes
+PASS Site release sizes: index.pck=24,000,000 bytes (target 24,000,000); 9 files each <= 26,214,400 bytes
+PASS Site release sizes: index.pck=24,000,000 bytes (target 24,000,000); 9 files each <= 26,214,400 bytes

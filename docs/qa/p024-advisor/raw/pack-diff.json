@@ -1,0 +1,28 @@
+{
+  "baseline_sha": "51c2d6aa7a3eff7f155e234f75c669a328e03ead767b02887bf1ebca11cdf10d",
+  "candidate_sha": "ced8a6ee817b66ebd2c69cad0816b5cf126ddaef8575c5f6ae1e6f1983b78209",
+  "baseline_size": 23665240,
+  "candidate_size": 23105896,
+  "net_saved": 559344,
+  "entries_md5_valid": 791,
+  "lossy_encoded_exact": 19,
+  "lossless_allowed": 278,
+  "changed_lossless_ctex": 207,
+  "all_ctex_original_set": 297,
+  "semantic_uid_pairs_exact": 378,
+  "generated_scene_only_offsets": [
+    685,
+    686,
+    687,
+    688
+  ],
+  "nontexture_changed": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/uid_cache.bin",
+    "project.binary"
+  ],
+  "unchanged_payloads": 581,
+  "project_binary_version_only": true,
+  "new_addons_tests_tools": false,
+  "room_above_250k": 644104
+}

@@ -1,0 +1,17 @@
+PASS official-release exact official SHA ced8a6ee817b66ebd2c69cad0816b5cf126ddaef8575c5f6ae1e6f1983b78209
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR_NATIVE CTEX 297/297, levels 1105, errors 0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR_BASELINE fights=180 stages=90 events=10865 ticks=15751 insect placements=20 aggregate=cf66e151011c054a95abf3dfa32863807da5bcf280f633e8eceba8759faa17fc skipped=[]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+C15_ROLLBACK checks=91 failures=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+INTEGRATED_C15_ADVISOR routes=16 display_prefixes=1914 checks=3959 fail=0
+WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

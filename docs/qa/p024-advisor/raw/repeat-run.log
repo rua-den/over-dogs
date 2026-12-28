@@ -1,0 +1,13 @@
+PASS official-repeat exact official SHA 3ff152592c69451a5f633bdcae83a74d4b937323c78495c352cac36a50c9f0cd
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR_NATIVE CTEX 297/297, levels 1105, errors 0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR_BASELINE fights=180 stages=90 events=10865 ticks=15751 insect placements=20 aggregate=cf66e151011c054a95abf3dfa32863807da5bcf280f633e8eceba8759faa17fc skipped=[]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+C15_ROLLBACK checks=91 failures=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+INTEGRATED_C15_ADVISOR routes=16 display_prefixes=1914 checks=3959 fail=0
