@@ -1,0 +1,240 @@
+name: "Patch028 Cua San Ho selective art actual official Web export, exact payload and transfer proof"
+on:
+  workflow_dispatch:
+  push:
+    branches: ['qa/patch028-cua-san-ho-actual']
+    paths: ['.github/workflows/patch028-web-release.yml','docs/qa/patch028-cua-san-ho/check-pack.py']
+permissions:
+  contents: read
+jobs:
+  actual-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      BASE_COMMIT: 9a173848545675b8cdd06aaf6a1ebdaf4ed58f08
+      BASE_GAME_TREE: b278ec2eb9f2d06cda430abd9a04b72a1a73b01d
+      TARGET_COMMIT: __TARGET_COMMIT__
+      TARGET_GAME_TREE: __TARGET_GAME_TREE__
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      WEB_TEMPLATE_SHA256: db4f4b1b66353f7e33e0f190dc2e608e50970a1995e8ad9628e8d2852e57105a
+      RAW_WASM_SHA256: ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
+      DEBUG_TEMPLATE_SHA256: f258622429b6a5ad361297094655dd1169b5b5137e440c68b9f7536098358bf5
+      DEBUG_WASM_SHA256: 90945496878119c847d371f731962a3a87e3b226631caaa02d4044b972540932
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/qa/patch028-cua-san-ho
+            docs/qa/oc-buou-art
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.TARGET_COMMIT }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: game
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.BASE_COMMIT }}
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Verify exact frozen source and official engine/template bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p028-web-proof"; mkdir -p "$out"
+          git -C candidate rev-parse HEAD HEAD^{tree} HEAD:game | tee "$out/candidate-identity-observed.txt"
+          test "$(git -C candidate rev-parse HEAD^{tree})" = __TARGET_ROOT_TREE__
+          test "$(git -C candidate rev-parse HEAD)" = "$TARGET_COMMIT"
+          test "$(git -C candidate rev-parse HEAD:game)" = "$TARGET_GAME_TREE"
+          test "$(git -C baseline rev-parse HEAD)" = "$BASE_COMMIT"
+          test "$(git -C baseline rev-parse HEAD:game)" = "$BASE_GAME_TREE"
+          test -z "$(git -C baseline status --porcelain -- game)"
+          test -z "$(git -C candidate status --porcelain -- game)"
+          printf '%s\n' "$BASE_COMMIT" > "$out/baseline-commit.txt"
+          printf '%s\n' "$TARGET_COMMIT" > "$out/candidate-commit.txt"
+          git -C baseline rev-parse HEAD:game > "$out/baseline-tree.txt"
+          git -C candidate rev-parse HEAD:game > "$out/candidate-tree.txt"
+          for variant in baseline candidate; do
+            guard="$variant/game/tools/web"
+            test "$(git hash-object "$guard/package_web.py")" = 63358b31199cfae783892f0ba24f2f9bb6f6803f
+            test "$(git hash-object "$guard/smoke_packaged_shell.cjs")" = 7c2d1899b51ff7e2ce683d5ebacdd0a0e14f1c77
+            test "$(git hash-object "$guard/test_package_web.py")" = b666699a27c411c0326d014e152677f1d853803d
+            test "$(git hash-object "$variant/game/tests/test_web_motion_preference.gd")" = b2deda569e31ebf368083e2645b95a49d960bdea
+          done
+          test "$(git hash-object docs/qa/oc-buou-art/verify-pck-browser.cjs)" = 6c28fb295b0e02508369690e7761081de4cf0d17
+          grep -Fx 'config/version="28.12.2026-patch028"' candidate/game/project.godot
+          for variant in baseline candidate; do
+            test "$(git hash-object "$variant/game/ui/board.gd")" = 1042acfd2846364719cbfab9d85e1dd8fc6b8c2b
+          done
+          test "$(git hash-object baseline/game/tools/web/prepare_lossless_cache.py)" = f96665bbaf069e141ba910be2797d153794e84e5
+          test "$(git hash-object candidate/game/tools/web/prepare_lossless_cache.py)" = __TARGET_HELPER_BLOB__
+          test "$(sha256sum candidate/game/assets/sprites/cua-san-ho_idle.png | cut -d ' ' -f1)" = __TARGET_ATLAS_SHA256__
+          grep -Fx 'compress/mode=0' candidate/game/assets/sprites/cua-san-ho_idle.png.import
+          grep -Fx 'mipmaps/generate=true' candidate/game/assets/sprites/cua-san-ho_idle.png.import
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('baseline/game/tools/web/lossless_cache_manifest.json').read_text())
+          b=json.loads(Path('candidate/game/tools/web/lossless_cache_manifest.json').read_text())
+          ar={r['source']:r for r in a.pop('rows')}; br={r['source']:r for r in b.pop('rows')}
+          assert len(ar)==300 and len(br)==301 and a==b
+          assert set(br)-set(ar)=={'res://assets/sprites/cua-san-ho_idle.png'} and set(ar)<=set(br)
+          assert all(br[k]==v for k,v in ar.items())
+          n=br['res://assets/sprites/cua-san-ho_idle.png']
+          assert n['mode']==0 and n['selected'] is True and n['exported'] is True
+          PY
+          # Compare all Git game paths; explicit candidate scope from frozen dry-pck proof.
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          def inv(name):
+              out={}
+              for row in subprocess.check_output(['git','-C',name,'ls-tree','-r','-z','HEAD:game']).split(b'\0'):
+                  if row:
+                      meta,path=row.split(b'\t',1);out[path.decode()]=meta.decode()
+              return out
+          a=inv('baseline');b=inv('candidate')
+          scope=json.loads(Path('docs/qa/patch028-cua-san-ho/frozen-scope.json').read_text())
+          assert set(a)<=set(b)
+          actual={k for k in a.keys()|b.keys() if a.get(k)!=b.get(k)}
+          assert actual==set(scope['game_source_changes']), (actual,scope)
+          assert not any(x.startswith(('battle/','sim/','save/')) or x in ['data/campaign.json','ui/screens/team.gd','ui/battle_screen.gd','ui/main.gd','meta/player.gd','ui/i18n/catalog_yard.gd'] for x in actual)
+          PY
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s candidate/game/tools/web -v
+          url="https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION"
+          curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/godot.zip" "$url/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/godot-version.txt" | grep -F '4.8.stable.official.6b1d9928d'
+          curl -fsSL --retry 2 --max-time 600 -o "$RUNNER_TEMP/godot-templates.tpz" "$url/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          template="$RUNNER_TEMP/web_nothreads_release.zip"
+          unzip -p "$RUNNER_TEMP/godot-templates.tpz" templates/web_nothreads_release.zip > "$template"
+          printf '%s  %s\n' "$WEB_TEMPLATE_SHA256" "$template" | sha256sum --check
+          test "$(unzip -p "$template" godot.wasm | sha256sum | cut -d ' ' -f1)" = "$RAW_WASM_SHA256"
+          debug_template="$RUNNER_TEMP/web_nothreads_debug.zip"
+          unzip -p "$RUNNER_TEMP/godot-templates.tpz" templates/web_nothreads_debug.zip > "$debug_template"
+          printf '%s  %s\n' "$DEBUG_TEMPLATE_SHA256" "$debug_template" | sha256sum --check
+          test "$(unzip -p "$debug_template" godot.wasm | sha256sum | cut -d ' ' -f1)" = "$DEBUG_WASM_SHA256"
+          sha256sum "$template" "$debug_template" > "$out/official-template-sha256.txt"
+          rm "$RUNNER_TEMP/godot-templates.tpz"
+      - name: Actual selective baseline and two fresh art release exports plus debug
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p028-web-proof"
+          dist="$RUNNER_TEMP/p028-dist"; mkdir -p "$dist"
+          for variant in baseline candidate candidate-repeat candidate-debug; do
+            checkout="$GITHUB_WORKSPACE/candidate"; sha="$TARGET_COMMIT"
+            if test "$variant" = baseline; then checkout="$GITHUB_WORKSPACE/baseline"; sha="$BASE_COMMIT"; fi
+            test "$(git -C "$checkout" rev-parse HEAD)" = "$sha"
+            src="$RUNNER_TEMP/p028-src-$variant"; mkdir -p "$dist/$variant"
+            test ! -e "$src"
+            if ! python3 "$checkout/game/tools/web/prepare_lossless_cache.py" prepare --source "$checkout/game" --work-dir "$src" --godot "$RUNNER_TEMP/godot" > "$out/$variant-prepare.log" 2>&1; then
+              if test -d "$src/proof"; then cp -a "$src/proof" "$out/$variant-native-preparation"; fi
+              cat "$out/$variant-prepare.log"
+              exit 1
+            fi
+            export XDG_DATA_HOME="$src/data" XDG_CACHE_HOME="$src/cache" XDG_CONFIG_HOME="$src/config"
+            mkdir -p "$XDG_DATA_HOME/godot/export_templates/4.8.stable"
+            cp "$RUNNER_TEMP/web_nothreads_release.zip" "$RUNNER_TEMP/web_nothreads_debug.zip" "$XDG_DATA_HOME/godot/export_templates/4.8.stable/"
+            flag=--export-release
+            expected_wasm="$RAW_WASM_SHA256"
+            package_args=(--site-release)
+            if test "$variant" = candidate-debug; then
+              flag=--export-debug
+              expected_wasm="$DEBUG_WASM_SHA256"
+              package_args=()
+            fi
+            "$RUNNER_TEMP/godot" --headless --path "$src/game" "$flag" 'Web Playtest' "$dist/$variant/index.html" > "$out/$variant-export.log" 2>&1
+            python3 "$checkout/game/tools/web/prepare_lossless_cache.py" verify-cache --work-dir "$src" | tee "$out/$variant-verify-cache.log"
+            cp -a "$src/proof" "$out/$variant-native-preparation"
+            test "$(sha256sum "$dist/$variant/index.wasm" | cut -d ' ' -f1)" = "$expected_wasm"
+            raw_pck="$(sha256sum "$dist/$variant/index.pck" | cut -d ' ' -f1)"
+            (cd "$src" && python3 game/tools/web/package_web.py "$dist/$variant" "${package_args[@]}") | tee "$out/$variant-package.log"
+            test "$(sha256sum "$dist/$variant/index.pck" | cut -d ' ' -f1)" = "$raw_pck"
+            test "$(gzip -dc "$dist/$variant/engine.bin" | sha256sum | cut -d ' ' -f1)" = "$expected_wasm"
+            grep -F 'if (!initializing) return;' "$dist/$variant/index.html" >/dev/null
+            grep -F 'if (!track || !label || !statusProgress) return;' "$dist/$variant/index.html" >/dev/null
+            (cd "$dist/$variant" && sha256sum *) > "$out/$variant-package.sha256"
+            node "$src/game/tools/web/smoke_packaged_shell.cjs" "$dist/$variant/index.html" | tee "$out/$variant-shell.log"
+            test -z "$(git -C "$checkout" status --porcelain -- game)"
+          done
+      - name: Verify actual compiled payloads, source scope, reserve and exact ten files
+        shell: bash
+        run: |
+          set -euo pipefail
+          dist="$RUNNER_TEMP/p028-dist"; out="$RUNNER_TEMP/p028-web-proof"
+          python3 docs/qa/patch028-cua-san-ho/check-pack.py "$dist" "$out/pck-differential.json" | tee "$out/pck-differential.log"
+          export DIST="$dist"
+          python3 - <<'PY'
+          import hashlib,os
+          from pathlib import Path
+          d=Path(os.environ['DIST'])
+          h={
+            'engine.bin':'c69e90b67795bbefcc0346fcf9542fc9182c793ec6c07d0a34333bc53068d486',
+            'index.apple-touch-icon.png':'1d969b73ffc92f8798c19fd3cbd28197d5d28b41262616777736d39c45fa6c02',
+            'index.audio.position.worklet.js':'9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9',
+            'index.audio.worklet.js':'5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3',
+            'index.icon.png':'aebb196618478f854db2173b3915871a57b3b1b9b3bd0331753aa91443fe77f9',
+            'index.js':'f33cfbaba74a92b9948978f26cbc5ab1cdf3630704d735c3d68c196086f5319e',
+            'index.png':'939d5d8091785cb41780d43376c0de70d45673a4e47051b66f78ca5912ee648d',
+            'milo-run.png':'22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d'}
+          for v in ('baseline','candidate','candidate-repeat'):
+              assert set(x.name for x in (d/v).iterdir())==set(h)|{'index.html','index.pck'}
+              for n,hash in h.items():
+                  assert hashlib.sha256((d/v/n).read_bytes()).hexdigest()==hash,(v,n)
+          b=(d/'baseline/index.html').read_bytes()
+          c=(d/'candidate/index.html').read_bytes()
+          old_size=str((d/'baseline/index.pck').stat().st_size).encode()
+          new_size=str((d/'candidate/index.pck').stat().st_size).encode()
+          assert b.replace(b'28.12.2026-patch027',b'28.12.2026-patch028').replace(old_size,new_size)==c,'unexpected boot shell difference'
+          assert c==(d/'candidate-repeat/index.html').read_bytes(),'repeat shell drift'
+          PY
+      - name: Actual official browser WebGL2 complete fresh campaign route and passive body witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p028-web-proof"
+          npm install --prefix "$RUNNER_TEMP/p028-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/p028-npm/node_modules/.bin/playwright" install --with-deps chromium
+          export NODE_PATH="$RUNNER_TEMP/p028-npm/node_modules"
+          node docs/qa/oc-buou-art/verify-pck-browser.cjs "$RUNNER_TEMP/p028-dist" "$out/browser" | tee "$out/browser.log"
+          (cd "$out"; find browser -type f -print0 | sort -z | xargs -0 sha256sum > browser-sha256sums.txt)
+      - name: Preserve exactly the ten verified playable candidate files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-patch028-deploy-${{ env.TARGET_COMMIT }}
+          path: ${{ runner.temp }}/p028-dist/candidate/*
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Preserve independent second actual release PCK for decoder verification
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-patch028-repeat-pck-${{ env.TARGET_COMMIT }}
+          path: ${{ runner.temp }}/p028-dist/candidate-repeat/index.pck
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Preserve actual debug PCK for independent decoder verification
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-patch028-debug-pck-${{ env.TARGET_COMMIT }}
+          path: ${{ runner.temp }}/p028-dist/candidate-debug/index.pck
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+      - name: Preserve all actual proofs and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-patch028-proof-${{ env.TARGET_COMMIT }}
+          path: ${{ runner.temp }}/p028-web-proof
+          retention-days: 14
+          if-no-files-found: error
