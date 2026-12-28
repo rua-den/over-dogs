@@ -1,0 +1,80 @@
+{
+  "version": "28.12.2026-patch026",
+  "chapter16": {
+    "id": 16,
+    "name": "Lối xóm mở lại",
+    "map_art": "res://assets/bg/ground-vuon-den.webp",
+    "art_temporary": false
+  },
+  "stages": [
+    {
+      "id": 91,
+      "chapter": 16,
+      "name": "Chốt cửa đầu ngõ",
+      "boss": false,
+      "goal": "eliminate",
+      "foes": [
+        {
+          "foe": "chuot-lau",
+          "cell": 6
+        },
+        {
+          "foe": "bo",
+          "cell": 8
+        },
+        {
+          "foe": "coc",
+          "cell": 12
+        },
+        {
+          "foe": "doi-kho",
+          "cell": 2
+        }
+      ],
+      "tune_pm": 404,
+      "tip": "Đặt cún lên một dấu sàn để mở lối đó. Cả hai hoặc không có: mặc định trái. Cún tự đổi lối khi tới dấu bên kia.",
+      "blocked_cells": [],
+      "gate_routes": {
+        "gates": [
+          11,
+          13
+        ],
+        "plates": [
+          15,
+          19
+        ],
+        "initial": "left"
+      },
+      "first_clear_epilogue": {
+        "id": "loi-xom-mo-lai",
+        "text": "Lối nhỏ đã thông. Mấy cô chú lại sang sân nhau, và đàn cún chạy qua dưới nắng. Chuyện hôm nay chỉ có vậy, mà vui."
+      }
+    }
+  ],
+  "required_changed_payloads": [
+    "battle/dog_battle.gdc",
+    "battle/late_terrain.gdc",
+    "data/campaign.json",
+    "meta/game_data.gdc",
+    "meta/player.gdc",
+    "meta/progression.gdc",
+    "project.binary",
+    "ui/battle_fx/director.gdc",
+    "ui/battle_screen.gdc",
+    "ui/board.gdc",
+    "ui/i18n/catalog.gdc",
+    "ui/main.gdc",
+    "ui/screens/home.gdc",
+    "ui/screens/map.gdc",
+    "ui/screens/reward.gdc"
+  ],
+  "added_payloads": [
+    "ui/gate_display.gd.remap",
+    "ui/gate_display.gdc"
+  ],
+  "added_uids": {
+    "res://ui/gate_display.gd": "7427409913079994154"
+  },
+  "dry_pck_size": 23224068,
+  "dry_pck_sha256": "82dbd3666ab7a8bae7fe93aec284ea4dcb1dc6e0a148725add03c59386d85525"
+}
