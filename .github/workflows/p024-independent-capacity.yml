@@ -1,0 +1,176 @@
+name: Patch024 independent native CTEX and paired actual startup timings
+on:
+  push:
+    branches: [qa/p024-independent]
+    paths: [docs/qa/p024-independent/target.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  independently-decode-all-ctex:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/p024-independent
+      - id: exact
+        shell: bash
+        run: |
+          set -euo pipefail
+          for key in candidate game_tree web_harness_sha; do
+            v="$(jq -er ".$key" docs/qa/p024-independent/target.json)"
+            [[ "$v" =~ ^[0-9a-f]{40}$ ]]
+            echo "$key=$v" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.exact.outputs.candidate }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: game
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: eda806e62cbddac081c07d5eece2ff8c9181b9e7
+          path: prior
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Verify exact source, immutable runtime assets and pinned official engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p024-independent-capacity"; mkdir -p "$out"
+          test "$(git -C candidate rev-parse HEAD)" = "${{ steps.exact.outputs.candidate }}"
+          test "$(git -C candidate rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
+          test "$(git -C prior rev-parse HEAD)" = eda806e62cbddac081c07d5eece2ff8c9181b9e7
+          test "$(git -C prior rev-parse HEAD:game)" = 6be25c1b1ed2cda2a1bad298826a57840d6baede
+          git -C prior ls-tree -r HEAD:game > "$out/source-prior.txt"
+          git -C candidate ls-tree -r HEAD:game > "$out/source-candidate.txt"
+          python3 - "$out" <<'PY'
+          import sys,pathlib
+          p=pathlib.Path(sys.argv[1])
+          def manifest(name):
+              d={}
+              for l in (p/name).read_text().splitlines():
+                  meta,n=l.split('\t',1)
+                  if n.startswith(('tools/','tests/')) or n=='project.godot':continue
+                  d[n]=meta
+              return d
+          a,b=manifest('source-prior.txt'),manifest('source-candidate.txt')
+          assert a==b,(set(a)-set(b),set(b)-set(a),[x for x in a.keys()&b.keys() if a[x]!=b[x]])
+          x=pathlib.Path('prior/game/project.godot').read_bytes()
+          y=pathlib.Path('candidate/game/project.godot').read_bytes()
+          assert x.count(b'28.12.2026-patch023')==1 and y==x.replace(b'28.12.2026-patch023',b'28.12.2026-patch024')
+          print('PATCH024_EXACT_RUNTIME_SOURCE_ALL',len(a),'VERSION_ONLY')
+          PY
+          sha256sum docs/qa/p024-independent/* > "$out/harness.sha256"
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+      - name: Exact prior published and real independent release repeat debug PCK exports
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p024-independent-capacity"; t=docs/qa/p024-independent/target.json
+          cp "$t" "$out/target.json"
+          get(){ jq -er ".$1" "$t"; }
+          run="$(get web_run)"; [[ "$run" =~ ^[0-9]+$ ]]
+          timeout 1800 gh run watch "$run" --repo rua-den/over-dogs --exit-status --interval 10
+          gh run view "$run" --repo rua-den/over-dogs --json headSha,status,conclusion,url > "$out/official-run.json"
+          test "$(jq -r .conclusion "$out/official-run.json")" = success
+          test "$(jq -r .headSha "$out/official-run.json")" = "${{ steps.exact.outputs.web_harness_sha }}"
+          gh run download 52232746239 --repo rua-den/over-dogs --name overdogs-patch023-deploy-30a30de2c8f70fbfff625cba78fbdf1077578a21 -D "$RUNNER_TEMP/old"
+          gh run download 52232746239 --repo rua-den/over-dogs --name overdogs-patch023-proof-30a30de2c8f70fbfff625cba78fbdf1077578a21 -D "$RUNNER_TEMP/old-proof"
+          for role in deploy proof repeat debug; do
+            gh run download "$run" --repo rua-den/over-dogs --name "$(get "$role"_artifact)" -D "$RUNNER_TEMP/$role"
+          done
+          grep -Fx "${{ steps.exact.outputs.candidate }}" "$RUNNER_TEMP/proof/candidate-commit.txt"
+          grep -Fx "${{ steps.exact.outputs.game_tree }}" "$RUNNER_TEMP/proof/candidate-tree.txt"
+          (cd "$RUNNER_TEMP/old"; sha256sum --check "$RUNNER_TEMP/old-proof/candidate-package.sha256")
+          (cd "$RUNNER_TEMP/deploy"; sha256sum --check "$RUNNER_TEMP/proof/candidate-package.sha256")
+          test "$(sha256sum "$RUNNER_TEMP/old/index.pck"|cut -d' ' -f1)" = 51c2d6aa7a3eff7f155e234f75c669a328e03ead767b02887bf1ebca11cdf10d
+          for role in old deploy repeat debug; do test -f "$RUNNER_TEMP/$role/index.pck"; done
+          test "$(find "$RUNNER_TEMP/repeat" -maxdepth 1 -type f |wc -l)" -eq 1
+          test "$(find "$RUNNER_TEMP/debug" -maxdepth 1 -type f |wc -l)" -eq 1
+          sha256sum "$RUNNER_TEMP/"{old,deploy,repeat,debug}/index.pck > "$out/actual-pcks.sha256"
+          cp "$RUNNER_TEMP/proof/candidate-package.sha256" "$out/"
+      - name: Independent PCK structural and exact native every-mipmap comparison
+        shell: bash
+        env:
+          GODOT_SILENCE_ROOT_WARNING: '1'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p024-independent-capacity"; audit="$RUNNER_TEMP/independent-audit"
+          mkdir -p "$audit"
+          python3 docs/qa/p024-independent/verify-pcks.py "$RUNNER_TEMP/old/index.pck" candidate/game "$audit" "$RUNNER_TEMP/deploy/index.pck" "$RUNNER_TEMP/repeat/index.pck" "$RUNNER_TEMP/debug/index.pck" | tee "$out/static.log"
+          cp "$audit/encoded-receipt.json" "$out/"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/independent-native-XXXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path docs/qa/p024-independent --script res://native-mips.gd -- "$audit/decode" > "$out/native-mips.log" 2>&1
+          grep -Fx 'INDEPENDENT_NATIVE_TEXTURES 297 mismatch 0' "$out/native-mips.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$out/native-mips.log"; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p024-independent-capacity-native-${{ github.sha }}
+          path: ${{ runner.temp }}/p024-independent-capacity
+          retention-days: 14
+          if-no-files-found: error
+  paired-actual-starter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/p024-independent
+      - name: Exact same-host prior and actual official candidate package
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p024-independent-startup"; mkdir -p "$out"; t=docs/qa/p024-independent/target.json
+          cp "$t" "$out/target.json"
+          get(){ jq -er ".$1" "$t"; }
+          run="$(get web_run)"; [[ "$run" =~ ^[0-9]+$ ]]
+          timeout 1800 gh run watch "$run" --repo rua-den/over-dogs --exit-status --interval 10
+          gh run view "$run" --repo rua-den/over-dogs --json headSha,status,conclusion,url > "$out/official-run.json"
+          test "$(jq -r .headSha "$out/official-run.json")" = "$(get web_harness_sha)"
+          test "$(jq -r .conclusion "$out/official-run.json")" = success
+          gh run download 52232746239 --repo rua-den/over-dogs --name overdogs-patch023-deploy-30a30de2c8f70fbfff625cba78fbdf1077578a21 -D "$RUNNER_TEMP/old"
+          gh run download 52232746239 --repo rua-den/over-dogs --name overdogs-patch023-proof-30a30de2c8f70fbfff625cba78fbdf1077578a21 -D "$RUNNER_TEMP/old-proof"
+          gh run download "$run" --repo rua-den/over-dogs --name "$(get deploy_artifact)" -D "$RUNNER_TEMP/candidate"
+          gh run download "$run" --repo rua-den/over-dogs --name "$(get proof_artifact)" -D "$RUNNER_TEMP/proof"
+          grep -Fx "$(get candidate)" "$RUNNER_TEMP/proof/candidate-commit.txt"
+          grep -Fx "$(get game_tree)" "$RUNNER_TEMP/proof/candidate-tree.txt"
+          (cd "$RUNNER_TEMP/old"; sha256sum --check "$RUNNER_TEMP/old-proof/candidate-package.sha256")
+          (cd "$RUNNER_TEMP/candidate"; sha256sum --check "$RUNNER_TEMP/proof/candidate-package.sha256")
+          oldsha=51c2d6aa7a3eff7f155e234f75c669a328e03ead767b02887bf1ebca11cdf10d
+          test "$(sha256sum "$RUNNER_TEMP/old/index.pck"|cut -d' ' -f1)" = "$oldsha"
+          newsha="$(awk '$2=="index.pck"{print $1}' "$RUNNER_TEMP/proof/candidate-package.sha256")"
+          [[ "$newsha" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s\n' "$oldsha" "$newsha" > "$out/pck-hashes.txt"
+          sha256sum docs/qa/p024-independent/paired-startup.cjs > "$out/harness.sha256"
+          node --check docs/qa/p024-independent/paired-startup.cjs
+          npm install --prefix "$RUNNER_TEMP/p024-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/p024-npm/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Four alternating AB BA fresh actual starter measurements, no performance guarantee
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p024-independent-startup"
+          export NODE_PATH="$RUNNER_TEMP/p024-npm/node_modules"
+          node docs/qa/p024-independent/paired-startup.cjs "$out/browser" "$RUNNER_TEMP/old" "$RUNNER_TEMP/candidate" "$(sed -n '1p' "$out/pck-hashes.txt")" "$(sed -n '2p' "$out/pck-hashes.txt")" | tee "$out/timing.log"
+          grep -F 'PASS_MEASURED_STARTUP_ONLY' "$out/timing.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p024-independent-startup-${{ github.sha }}
+          path: ${{ runner.temp }}/p024-independent-startup
+          retention-days: 14
+          if-no-files-found: error
