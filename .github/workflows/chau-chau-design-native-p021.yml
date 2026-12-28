@@ -1,0 +1,82 @@
+name: Independent design • Châu chấu actual framebuffer
+on:
+  push:
+    branches: ['qa/chau-chau-p021-design']
+    paths:
+      - 'docs/qa/chau-chau-design/capture.gd'
+      - 'docs/qa/chau-chau-design/CANDIDATE.txt'
+      - '.github/workflows/chau-chau-design-native-p021.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    name: Native scene and component glass • ${{ matrix.kind }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [before,after]
+    env:
+      BASE: ee4cf4ec6523b20b2f41bd38f0312055c05e0ca4
+      ENGINE: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/chau-chau-design
+      - id: pin
+        name: Pin exact independently nominated image/game revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test "${{ matrix.kind }}" = before; then ref="$BASE"; skin=beetle; else ref="$(cat docs/qa/chau-chau-design/CANDIDATE.txt)"; skin=chau-chau; fi
+          [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"; echo "skin=$skin" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ steps.pin.outputs.ref }}
+          sparse-checkout: game
+          path: target
+      - name: Pinned Godot binary, source, import
+        shell: bash
+        env:
+          REF: ${{ steps.pin.outputs.ref }}
+          SKIN: ${{ steps.pin.outputs.skin }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/review"; mkdir -p "$out"
+          test "$(git -C target rev-parse HEAD)" = "$REF"
+          git -C target rev-parse HEAD HEAD:game | tee "$out/game-pins.txt"
+          git rev-parse HEAD | tee "$out/harness-pin.txt"
+          sha256sum docs/qa/chau-chau-design/capture.gd > "$out/harness-sha256.txt"
+          if test "$SKIN" = chau-chau; then echo "5a0d9af9ade8ba7aa9d950c2ddb3678e03622c1c06f50ecfb6b7934e3c0f0f48  target/game/assets/sprites/chau-chau_idle.png" | sha256sum -c -; fi
+          curl -fsSL --retry 3 --max-time 180 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          echo "$ENGINE  $RUNNER_TEMP/godot" | sha256sum -c -; chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt"
+          grep -F '4.8.stable.official.6b1d9928d' "$out/engine.txt"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/hopper-import-XXXX")"
+          "$RUNNER_TEMP/godot" --headless --path target/game --editor --import > "$out/import.log" 2>&1
+      - name: Native GLES framebuffer, raw pixels, action witnesses, two phone sizes
+        shell: bash
+        env:
+          SKIN: ${{ steps.pin.outputs.skin }}
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/hopper-design-XXXX")"
+          out="$RUNNER_TEMP/review"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path target/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/chau-chau-design/capture.gd" -- "$out" "$SKIN" 2>&1 | tee "$out/capture.log"
+          ! grep -E 'SCRIPT ERROR|FAIL CAPTURE:' "$out/capture.log"
+          grep -E 'HOPPER-DESIGN ACTUAL_NATIVE checks=[1-9][0-9]* failed=0 routes=22 screens=70' "$out/capture.log"
+          (cd "$out"; sha256sum *.png review.json > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: hopper-design-${{ matrix.kind }}-${{ steps.pin.outputs.ref }}
+          path: ${{ runner.temp }}/review
+          retention-days: 14
+          if-no-files-found: error
