@@ -1,7 +1,7 @@
 {
-  "candidate": "52c967a42db3936f3cdf9be3ef21d2cd45e43461",
-  "root_tree": "e2e94796746f336861e47eb7a40fa56fbdd22d94",
-  "game_tree": "aefa697aaf94c0ebc243464d04265a21cb8aacb8",
+  "candidate": "86fb47a21ae67ddc8419bd21de39d2c918aec15d",
+  "root_tree": "c370dd1e7da27ee2e1d542a67e9eb9e1614ae4c5",
+  "game_tree": "b278ec2eb9f2d06cda430abd9a04b72a1a73b01d",
   "game_source_changes": [
     "meta/player.gd",
     "project.godot",
