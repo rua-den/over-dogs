@@ -82,20 +82,20 @@ python3 game/tools/web/package_web.py "$PWD/build/site-web" --site-release
 ```
 
 Tương tự dùng work root **mới** riêng cho debug và một lần xuất lặp độc lập.
-Helper tạo bản sao source, chạy stock import method2/factor95, kiểm đúng 300
-texture CTEX (279 exported mode0, 19 exported mode1, 2 aliases loại khỏi PCK),
+Helper tạo bản sao source, chạy stock import method2/factor95, kiểm đúng 301
+texture CTEX (280 exported mode0, 19 exported mode1, 2 aliases loại khỏi PCK),
 dùng EditorFileSystem.reimport_files chính thức chỉ với danh sách mode0 sorted
 unique sau khi editor idle. Method6 chỉ dùng trong RAM; khôi phục method2,
 project.godot byte-for-byte và xóa plugin tạm trước xuất Godot bình thường.
 Không sửa .import, không downscale, không sửa PCK. Helper kiểm bằng Godot native
-mọi 298 texture xuất đầy đủ mip/pixel/format/size; giữ cả 19 lossy và hai alias
+mọi 299 texture xuất đầy đủ mip/pixel/format/size; giữ cả 19 lossy và hai alias
 encoded bytes. Bất kỳ lỗi, cache drift, source drift hoặc marker thiếu đều HOLD,
 không fallback sang global method6. Sau export bắt buộc kiểm cache hash lần nữa.
 
 Bằng chứng riêng trong `$WORK/proof/`: receipt.json (stock/selected hash,
 source manifests, timings), default-import.log, selective-import.log,
 native-decode.log, post-export-cache.json. Cần giữ output này trong CI và
-kiểm cả PCK actual: mọi MD5, path/UID, 19 lossy và 298 decoded pixel, runtime
+kiểm cả PCK actual: mọi MD5, path/UID, 19 lossy và 299 decoded pixel, runtime
 bytes cũ (trừ version), các shell/engine templates, lặp lại hai clean builds,
 WebGL2 route và startup/transfer performance. Không dùng helper thay cho
 kiểm định độc lập. Native và host khác dùng đường stock ở phần đầu như cũ.

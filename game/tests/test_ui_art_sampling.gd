@@ -11,6 +11,7 @@ const QUALIFIED_CROPS := {
 	"ran-nuoc": Rect2(38,44,53,76),
 	"chau-chau": Rect2(30,58,68,61),
 	"cua-dong": Rect2(13,72,102,47),
+	"cua-san-ho": Rect2(15,71,97,48),
 }
 var n := 0
 var bad := 0

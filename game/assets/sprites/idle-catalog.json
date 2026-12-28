@@ -312,6 +312,12 @@
       "pivot": [64, 119],
       "ms": [480, 420]
     },
+    "cua-san-ho": {
+      "file": "res://assets/sprites/cua-san-ho_idle.png",
+      "cell": 128,
+      "pivot": [64, 119],
+      "ms": [480, 420]
+    },
     "chau-chau": {
       "file": "res://assets/sprites/chau-chau_idle.png",
       "cell": 128,
