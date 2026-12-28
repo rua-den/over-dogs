@@ -88,6 +88,8 @@ var _called_pack := false
 ## or starting gauge are spent. No dependency on rewards here.
 var _challenge_start_squad: Array[Dictionary] = []
 var _restoration_squad: Array[Dictionary] = []
+var _supply_launch_formation: Array[int] = []
+var _supply_receipt_used := false
 var _conceal_mask: int = 0
 var _scare_rule: Dictionary = {}
 # Relay state exists only in opted-in encounters. relay_next counts delivered checkpoints.
@@ -412,9 +414,43 @@ func restoration_matches(canonical: Dictionary, expected: Array[Dictionary], pm:
 	return _restoration_squad == expected
 
 
+func restoration_formation() -> Array[int]:
+	return _supply_launch_formation.duplicate()
+
+
+func supply_receipt_consumed() -> bool:
+	return _supply_receipt_used
+
+
+## Ephemeral exactly-once token for C15 terminal attempts only. It does not
+## falsify terminal proof, alter the sim result, or become a saved field.
+func consume_supply_receipt() -> bool:
+	if stage.get("goal") != "supply_guard" or _supply_receipt_used or not restoration_finished(): return false
+	_supply_receipt_used = true
+	return true
+
+
 func restoration_finished() -> bool:
 	if tick <= 0 or outcome not in ["won","lost"]:
 		return false
+	if stage.goal == "supply_guard":
+		var spec: Variant = stage.get("supply")
+		if not spec is Dictionary or not spec.get("cells") is Array or supply_intact.size()!=3 or _max_ticks!=300 or tick>_max_ticks: return false
+		for cell: int in spec.cells:
+			if not supply_intact.has(cell) or not supply_intact[cell] is bool or _grid[cell]!=-2: return false
+		if _ally_alive<0 or _foe_alive<0: return false
+		var live_allies := 0
+		var live_foes := 0
+		for u: DogUnit in units:
+			if u.hp>0:
+				if u.is_foe: live_foes+=1
+				else: live_allies+=1
+		if live_allies!=_ally_alive or live_foes!=_foe_alive: return false
+		var intact := supply_intact.size()-_supply_stolen().size()
+		if _ally_alive==0: return outcome=="lost" and reason=="allies_ko"
+		if intact<int(spec.keep_min): return outcome=="lost" and reason=="supplies_lost"
+		if _foe_alive==0: return outcome=="won" and reason=="supplies_secured" and supply_pending.is_empty()
+		return outcome=="lost" and reason=="timeout" and tick==_max_ticks
 	if stage.goal == "paired_repair":
 		if paired_holders.size() != 2 or -1 in paired_holders: return false
 		if outcome == "won":
@@ -447,8 +483,9 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		_hot_mask |= 1 << cell
 	if stage_data.get("mode") == "weekly":
 		_challenge_start_squad = squad.duplicate(true)
-	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 86 and not stage_data.has("mode"):
+	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 90 and not stage_data.has("mode"):
 		_restoration_squad = squad.duplicate(true)
+		if stage_data.goal=="supply_guard": _supply_launch_formation.assign(formation)
 	_hold = stage_data["goal"] == "hold"
 	if stage_data.goal == "paired_repair":
 		_paired_plates.assign(stage_data.paired_plates)

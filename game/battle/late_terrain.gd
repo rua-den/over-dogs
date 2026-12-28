@@ -133,8 +133,12 @@ static func check_supply(stage: Dictionary, catalog: Variant = [], compiled: boo
 		return "supply needs three crates, two intact, and one to three raider starts"
 	if not _integer(stage.get("max_ticks",300),300,300):
 		return "supply has an inclusive 300 tick limit"
-	for key: String in ["hot_cells","conceal_cells","current_cells","light_cells","range_penalty","paired_starts","paired_plates","paired_need_ticks","relay","split_rule","split_actor","summon","scare","magnet_actor","magnet_anchor","magnet_radius","mirror_actor","mirror_initial_side","gust_actor","gust_pattern","net_charge_actor","cable_poles","cable_charge_actor","mode","first_clear_epilogue"]:
+	for key: String in ["hot_cells","conceal_cells","current_cells","light_cells","range_penalty","paired_starts","paired_plates","paired_need_ticks","relay","split_rule","split_actor","summon","scare","magnet_actor","magnet_anchor","magnet_radius","mirror_actor","mirror_initial_side","gust_actor","gust_pattern","net_charge_actor","cable_poles","cable_charge_actor","mode"]:
 		if stage.has(key): return "supply pilot cannot combine special terrain or modes"
+	if stage.has("first_clear_epilogue"):
+		var ep: Variant = stage.first_clear_epilogue
+		if int(stage.id)!=90 or not ep is Dictionary or ep.size()!=2 or ep.get("id")!="bua-com-chung" or ep.get("text")!="Cơm đã đủ cho một bữa. Cả xóm kê ghế dưới mái hiên. Hôm nay, ai cũng có chỗ ăn.":
+			return "only canonical M90 ending is allowed in supply"
 	var crate_set := {}
 	for cell: Variant in crates:
 		if not _integer(cell,15,29) or crate_set.has(int(cell)) or int(cell) in [22,16,18,25,29]:
