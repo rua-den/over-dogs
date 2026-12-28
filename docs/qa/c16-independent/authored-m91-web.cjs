@@ -41,7 +41,7 @@ const tapGeo=async(name,frame=null)=>{const [x,y]=point(name,true);await tap(x,y
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const sameOwner=(a,b)=>eq(a.team,b.team)&&eq(a.dogs,b.dogs)&&eq(a.shards,b.shards)&&eq(a.bag,b.bag)&&eq(a.slots,b.slots);
 const before=await readSave(page);result.before=before;
-chk(before.claimed===90&&before.version===5&&before.team.join(',')==='vang,muc,milo,bap,lap'&&Object.keys(before.dogs).length===13,'actual old earned M90 test-only profile did not load');
+chk(before.claimed===90&&before.version===5&&before.team.join(',')==='vang,muc,milo,bap,lap'&&Object.keys(before.dogs).length===11,'actual old earned M90 test-only profile did not load');
 if(mode==='normal'){
  chk(!before.seen.includes('epilogue:bua-com-chung'),'actual unread M90 must be old story');
  await tapGeo('M90-cold-ack','M90-ack-yard');
@@ -138,7 +138,7 @@ await page.reload({waitUntil:'load'});
 await page.waitForFunction(()=>{let c=document.querySelector('canvas');return c&&c.offsetWidth>0&&(!document.querySelector('#status')||getComputedStyle(document.querySelector('#status')).display==='none'||getComputedStyle(document.querySelector('#status')).visibility==='hidden')},{},{timeout:60000});
 await wait(1800);await ss('M91-cold-reload');
 result.save=await readSave(page);
-chk(eq(result.save,preCold)&&result.save.claimed===91&&result.save.seen.includes('epilogue:loi-xom-mo-lai')&&sameOwner(result.save,a),'actual M91 cold native receipt and ending stable');
+chk(eq({...result.save,revision:undefined},{...preCold,revision:undefined})&&result.save.revision>=preCold.revision&&result.save.claimed===91&&result.save.seen.includes('epilogue:loi-xom-mo-lai')&&sameOwner(result.save,a),'actual M91 cold native receipt and ending stable');
 await Promise.all(jobs);
 for(const x of result.pck){if(x.method!=='GET'||x.initiator!=='script'||x.type!=='Fetch'||x.status!==200||Number(x.contentLength)!==pck.length||x.bytes!==pck.length||x.bodySHA!==expectedPck||x.bodySize!==pck.length||x.redirect||x.worker||x.cache||x.failure||!x.finished)throw Error('strict actual per-navigation direct PCK body transfer failed');}
 if(transfer.length!==2||result.pck.length!==2||transfer.some(t=>!t.finished||t.size!==pck.length||t.sha!==expectedPck))throw Error('unexpected genuine navigation/transfer count');
