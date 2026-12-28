@@ -32,7 +32,7 @@ script="plugin.gd"
 """
 EXCLUDED = {"res://assets/bg/map-1.webp", "res://assets/bg/map-2.webp"}
 COMPLETE_MARKER = "SELECTIVE COMPLETE"
-SOURCE_COUNTS = (299, 278, 19, 297)
+SOURCE_COUNTS = (300, 279, 19, 298)
 SKIP_DIRS = {".godot", "__pycache__"}
 
 
