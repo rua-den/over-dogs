@@ -23,6 +23,7 @@ var lesson := false
 var _lesson_node_picked := false
 var selected: int = 1
 const Lamps := preload("res://ui/paired_lamps.gd")
+const Supply := preload("res://ui/supply_display.gd")
 const Relay := preload("res://ui/relay_display.gd")
 var chapter: int = 1
 var stage_buttons: Dictionary = {}
@@ -230,11 +231,11 @@ func _show_chapter() -> void:
 	var path := String(meta.get("map_art", DEFAULT_MAP_ART.get(chapter, "res://assets/bg/map-%d.webp" % chapter)))
 	var background := load(path) as Texture2D if ResourceLoader.exists(path, "Texture2D") else null
 	_field.texture = background if background != null else TEMP_MAP
-	var fixed_landmark := chapter in [13,14] and background != null
+	var fixed_landmark := chapter in [13,14,15] and background != null
 	if _fixed_landmark != fixed_landmark:
 		_fixed_landmark = fixed_landmark
 		_resize_field()
-	_field.modulate = Color.WHITE if chapter == 14 else (Color("#fff2df") if chapter == 13 else Color(TINT[(chapter - 1) % TINT.size()]))
+	_field.modulate = Color.WHITE if chapter in [14,15] else (Color("#fff2df") if chapter == 13 else Color(TINT[(chapter - 1) % TINT.size()]))
 	var ids: Array = _routes[chapter]
 	var cleared := ids.filter(func(n: int) -> bool: return n <= player.state.claimed).size()
 	route_status.text = OdLocale.text("Chương %d · Đã qua %d/%d màn", [chapter, cleared, ids.size()])
@@ -388,6 +389,8 @@ func _draw_trail() -> void:
 			Lamps.pair_icon(_trail,center+Vector2(32,-19),7.5)
 		elif GameData.stage(id).goal == "relay":
 			_trail.draw_texture_rect(Relay.BAG, Rect2(center + Vector2(22,-26), Vector2(22,22)),false)
+		elif Supply.active(GameData.stage(id)):
+			Supply.crate(_trail,center+Vector2(32,-19),8.,1)
 		elif GameData.stage(id).goal == "hold":
 			_trail.draw_texture_rect(FLAG_ICON, Rect2(center + Vector2(22, -26), Vector2(22, 22)), false)
 	if stage_buttons.has(selected):
@@ -489,7 +492,13 @@ func _show_info() -> void:
 			preview_tip = "Đổi cún máu dày ra trước khi nhắm chuột đầu đàn."
 		elif selected == 52:
 			preview_tip = "Dời cún sủa xa lên gần nhưng vẫn che chắn cho nó."
-	details.add_child(wrapped("%s. %s" % [OdLocale.text(goal), Relay.tip(selected,OdLocale.text(preview_tip))], 14, UiTheme.MUTED))
+	if Supply.active(stage):
+		var copy := OdLocale.text(preview_tip)
+		if selected in [88,89]:
+			copy += " " + Supply.goal_text()
+		details.add_child(wrapped(copy,14,UiTheme.MUTED))
+	else:
+		details.add_child(wrapped("%s. %s" % [OdLocale.text(goal), Relay.tip(selected,OdLocale.text(preview_tip))], 14, UiTheme.MUTED))
 
 	var foes := HFlowContainer.new()
 	foes.add_theme_constant_override("h_separation", 2)

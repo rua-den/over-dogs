@@ -26,7 +26,7 @@ func _init(stage: Dictionary, cells: Array[int], squad: Array[Dictionary], foe_p
 	var moves: Array[Dictionary] = []
 	for i: int in squad.size():
 		for cell: int in range(15, 30):
-			if cells.has(cell):
+			if cells.has(cell) or (stage.get("goal")=="supply_guard" and cell in stage.get("blocked_cells",[])):
 				continue
 			var next := cells.duplicate()
 			next[i] = cell
@@ -43,6 +43,8 @@ func _init(stage: Dictionary, cells: Array[int], squad: Array[Dictionary], foe_p
 	# Cách ít xáo trộn nhất được thử trước.
 	moves.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.cost < b.cost)
 	_queue = moves
+	# C15 protects crates through legal same-power deployment; no grind suggestion.
+	if stage.get("goal")=="supply_guard": return
 	for entry: Dictionary in levels:
 		_queue.append({"cells": cells, "squad": entry.squad, "dog": entry.dog,
 			"text": "Đổi chỗ chưa đủ. Thử nâng %s lên cấp %d" % [entry.name, entry.level],
@@ -61,7 +63,7 @@ func step(slice: int) -> void:
 				return
 			var cells: Array[int] = []
 			cells.assign(_queue[0].cells)
-			if _stage.get("goal") == "relay" and DogBattle.check(_stage, cells, _queue[0].squad, _foe_pm) != "":
+			if _stage.get("goal") in ["relay","supply_guard"] and DogBattle.check(_stage, cells, _queue[0].squad, _foe_pm) != "":
 				_queue.pop_front()
 				continue
 			_sim = DogBattle.create(_stage, cells, _queue[0].squad, _foe_pm)

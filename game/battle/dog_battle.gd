@@ -88,6 +88,8 @@ var _called_pack := false
 ## or starting gauge are spent. No dependency on rewards here.
 var _challenge_start_squad: Array[Dictionary] = []
 var _restoration_squad: Array[Dictionary] = []
+var _supply_launch_formation: Array[int] = []
+var _supply_receipt_used := false
 var _conceal_mask: int = 0
 var _scare_rule: Dictionary = {}
 # Relay state exists only in opted-in encounters. relay_next counts delivered checkpoints.
@@ -105,6 +107,10 @@ var _relay_yield_key := ""
 var _relay_yield_move := Vector2i(-1,-1)
 var _relay_plateau := false
 var _relay_strict := {}
+# Supply state is empty on every other goal; stable actual unit IDs, never species.
+var supply_intact: Dictionary = {}
+var supply_pending: Dictionary = {}
+var supply_raider_ids: Array[int] = []
 var _hold := false
 var _max_ticks := MAX_TICKS
 ## Ô -> mã con đang đứng, -1 khi trống.
@@ -166,7 +172,10 @@ func step() -> void:
 		if u.hp <= 0 or u.gauge < 1000:
 			continue
 		_turn(u)
-		if not _hold and relay_carrier < 0 and paired_holders.is_empty():
+		if not supply_intact.is_empty():
+			_supply_resolve()
+			if outcome != "": return
+		elif not _hold and relay_carrier < 0 and paired_holders.is_empty():
 			if _foe_alive == 0:
 				_finish("won", "elimination")
 				return
@@ -202,6 +211,9 @@ func result() -> Dictionary:
 		summary.relay = {"carrier": relay_carrier, "visited": relay_next, "total": _route.size()}
 	if not paired_holders.is_empty():
 		summary.paired = {"holders":paired_holders.duplicate(), "ticks":paired_ticks, "needed":stage.paired_need_ticks}
+	if not supply_intact.is_empty():
+		var stolen := _supply_stolen()
+		summary.supply = {"intact":supply_intact.size()-stolen.size(),"required":int(stage.supply.keep_min),"stolen_cells":stolen}
 	return summary
 
 
@@ -258,6 +270,8 @@ static func _check(stage_data: Dictionary, formation: Array[int], squad: Array[D
 	var late_error := LateTerrain.check_stage(stage_data)
 	if late_error != "":
 		return late_error
+	var supply_error := LateTerrain.check_supply(stage_data, GameData.data().foes.foes, true) if stage_data.goal == "supply_guard" else LateTerrain.check_supply(stage_data)
+	if supply_error != "": return supply_error
 	var pair_error := LateTerrain.check_pair(stage_data)
 	if pair_error != "": return pair_error
 	if stage_data.goal == "paired_repair":
@@ -326,7 +340,8 @@ static func _check(stage_data: Dictionary, formation: Array[int], squad: Array[D
 		if not walls is Array or walls.size() > 12: return "Danh sách bao thóc sai."
 		var marked := {}
 		for cell: Variant in walls:
-			if not _is_int(cell,0,14) or int(cell) in STAKE_CELLS or marked.has(int(cell)) or used.has(int(cell)):
+			var supply_wall: bool = stage_data.goal == "supply_guard" and _is_int(cell,15,29) and int(cell) in stage_data.supply.cells
+			if not _is_int(cell,0,29 if supply_wall else 14) or int(cell) in STAKE_CELLS or marked.has(int(cell)) or used.has(int(cell)):
 				return "Bao thóc không được chặn cọc, chồng quân hoặc trùng."
 			marked[int(cell)] = true
 	if stage_data.has("split_rule"):
@@ -399,9 +414,43 @@ func restoration_matches(canonical: Dictionary, expected: Array[Dictionary], pm:
 	return _restoration_squad == expected
 
 
+func restoration_formation() -> Array[int]:
+	return _supply_launch_formation.duplicate()
+
+
+func supply_receipt_consumed() -> bool:
+	return _supply_receipt_used
+
+
+## Ephemeral exactly-once token for C15 terminal attempts only. It does not
+## falsify terminal proof, alter the sim result, or become a saved field.
+func consume_supply_receipt() -> bool:
+	if stage.get("goal") != "supply_guard" or _supply_receipt_used or not restoration_finished(): return false
+	_supply_receipt_used = true
+	return true
+
+
 func restoration_finished() -> bool:
 	if tick <= 0 or outcome not in ["won","lost"]:
 		return false
+	if stage.goal == "supply_guard":
+		var spec: Variant = stage.get("supply")
+		if not spec is Dictionary or not spec.get("cells") is Array or supply_intact.size()!=3 or _max_ticks!=300 or tick>_max_ticks: return false
+		for cell: int in spec.cells:
+			if not supply_intact.has(cell) or not supply_intact[cell] is bool or _grid[cell]!=-2: return false
+		if _ally_alive<0 or _foe_alive<0: return false
+		var live_allies := 0
+		var live_foes := 0
+		for u: DogUnit in units:
+			if u.hp>0:
+				if u.is_foe: live_foes+=1
+				else: live_allies+=1
+		if live_allies!=_ally_alive or live_foes!=_foe_alive: return false
+		var intact := supply_intact.size()-_supply_stolen().size()
+		if _ally_alive==0: return outcome=="lost" and reason=="allies_ko"
+		if intact<int(spec.keep_min): return outcome=="lost" and reason=="supplies_lost"
+		if _foe_alive==0: return outcome=="won" and reason=="supplies_secured" and supply_pending.is_empty()
+		return outcome=="lost" and reason=="timeout" and tick==_max_ticks
 	if stage.goal == "paired_repair":
 		if paired_holders.size() != 2 or -1 in paired_holders: return false
 		if outcome == "won":
@@ -434,8 +483,9 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		_hot_mask |= 1 << cell
 	if stage_data.get("mode") == "weekly":
 		_challenge_start_squad = squad.duplicate(true)
-	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 86 and not stage_data.has("mode"):
+	if stage_data.id is int and stage_data.id >= 79 and stage_data.id <= 90 and not stage_data.has("mode"):
 		_restoration_squad = squad.duplicate(true)
+		if stage_data.goal=="supply_guard": _supply_launch_formation.assign(formation)
 	_hold = stage_data["goal"] == "hold"
 	if stage_data.goal == "paired_repair":
 		_paired_plates.assign(stage_data.paired_plates)
@@ -483,6 +533,10 @@ func _setup(stage_data: Dictionary, formation: Array[int], squad: Array[Dictiona
 		_build_foe(source, int(source.cell))
 	_ally_alive = _allies.size()
 	_foe_alive = _foes.size()
+	if stage_data.goal == "supply_guard":
+		for cell: int in stage_data.supply.cells: supply_intact[cell] = true
+		for foe: DogUnit in _foes:
+			if foe.cell in stage_data.supply.raider_starts: supply_raider_ids.append(foe.id)
 	if _hold:
 		_assign_stakes(_allies)
 		_assign_stakes(_foes)
@@ -624,7 +678,10 @@ func _turn(u: DogUnit) -> void:
 		_ev_skill = ""
 		_ev_target = -1
 	if u.is_foe:
-		_foe_turn(u)
+		if u.id in supply_raider_ids:
+			_supply_raider_turn(u)
+		else:
+			_foe_turn(u)
 		# Kéo chú ý hết sau lượt kế, đánh được hay không.
 		if u.focus >= 0:
 			_set_focus(u, -1)
@@ -689,8 +746,115 @@ func _turn(u: DogUnit) -> void:
 		if next >= 0 and _grid[next] == -1 and not (u.is_foe and u.roster_id == "bo-beo" and u.cell in STAKE_CELLS):
 			_move(u, next, "push")
 			if record_events: _fx.back()["source"] = "current"
+	if not supply_pending.is_empty(): _supply_cancel_invalid()
 	if record_events:
 		events.append({"tick": tick, "actor": u.id, "kind": _ev_kind, "skill": _ev_skill, "target": _ev_target, "effects": _fx})
+
+
+## A designated raider can spend its own earned action warning or stealing,
+## never both. Any nearby live dog contests the attempt and forces stock combat.
+func _supply_contested(u: DogUnit) -> bool:
+	for ally: DogUnit in _allies:
+		if ally.hp > 0 and LateTerrain.distance(u.cell,ally.cell) == 1: return true
+	return false
+
+
+func _supply_cancel(u_id: int) -> void:
+	if not supply_pending.has(u_id): return
+	var cell: int = supply_pending[u_id]
+	supply_pending.erase(u_id)
+	_effect(u_id,"supply_cancel",0,cell,-1)
+
+
+func _supply_can_warn(u: DogUnit, cell: int) -> bool:
+	return u.hp > 0 and supply_intact.get(cell,false) and LateTerrain.distance(u.cell,cell) == 1 and not _supply_contested(u)
+
+
+## Called once at the completed action boundary, following all stock changes,
+## before the same actor's event is published. Independent of recording mode.
+func _supply_cancel_invalid() -> void:
+	for id: int in supply_raider_ids:
+		if supply_pending.has(id) and not _supply_can_warn(units[id],supply_pending[id]):
+			_supply_cancel(id)
+
+
+## Return [crate,first step] using one real-grid BFS, shortest distance, lower
+## crate cell tie-break, then stock foe direction +row,left,right,-row.
+func _supply_path(u: DogUnit) -> Vector2i:
+	var dist := PackedInt32Array()
+	dist.resize(CELLS)
+	dist.fill(-1)
+	dist[u.cell] = 0
+	var q: Array[int] = [u.cell]
+	_first[0] = -1
+	var index := 0
+	var best := CELLS + 1
+	var target := -1
+	var step_to := -1
+	while index < q.size():
+		var at := q[index]
+		var first := _first[index]
+		index += 1
+		var cost := dist[at]
+		if cost > best: break
+		for cell: int in [at+COLS,at-1,at+1,at-COLS]:
+			if not LateTerrain.valid_cell(cell) or LateTerrain.distance(at,cell) != 1: continue
+			if supply_intact.get(cell,false) and (cost < best or (cost == best and cell < target)):
+				best = cost
+				target = cell
+				step_to = first
+			if _grid[cell] != -1 or dist[cell] >= 0: continue
+			dist[cell] = cost + 1
+			_first[q.size()] = cell if first < 0 else first
+			q.append(cell)
+	return Vector2i(target,step_to)
+
+
+func _supply_raider_turn(u: DogUnit) -> void:
+	if _supply_contested(u):
+		_supply_cancel(u.id)
+		_foe_turn(u)
+		return
+	if supply_pending.has(u.id):
+		var pending: int = supply_pending[u.id]
+		if _supply_can_warn(u,pending):
+			supply_intact[pending] = false
+			supply_pending.erase(u.id)
+			_ev_kind = "supply_steal"
+			_effect(u.id,"supply_steal",0,pending,-1)
+			return
+		_supply_cancel(u.id)
+	var path := _supply_path(u)
+	if path.x < 0:
+		_foe_turn(u)
+	elif path.y >= 0:
+		_move(u,path.y,"move")
+		_ev_kind = "move"
+		if record_events: _fx.back()["source"] = "supply_approach"
+	elif _supply_can_warn(u,path.x):
+		supply_pending[u.id] = path.x
+		_ev_kind = "supply_warn"
+		_effect(u.id,"supply_warn",0,path.x,-1)
+	else:
+		_foe_turn(u)
+
+
+func _supply_stolen() -> Array[int]:
+	var stolen: Array[int] = []
+	for cell: int in supply_intact:
+		if not supply_intact[cell]: stolen.append(cell)
+	stolen.sort()
+	return stolen
+
+
+## Only after a completed actor action; last eligible tick can win before timeout.
+func _supply_resolve() -> void:
+	if _ally_alive == 0:
+		_finish("lost","allies_ko")
+	elif supply_intact.size() - _supply_stolen().size() < int(stage.supply.keep_min):
+		_finish("lost","supplies_lost")
+	elif _foe_alive == 0:
+		_finish("won","supplies_secured")
 
 
 ## Every holder gets one ordinary ATB action, never an extra path step, teleport,

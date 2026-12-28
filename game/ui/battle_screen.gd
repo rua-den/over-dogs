@@ -12,6 +12,7 @@ signal fight_started
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const Lamps := preload("res://ui/paired_lamps.gd")
+const Supply := preload("res://ui/supply_display.gd")
 const Relay := preload("res://ui/relay_display.gd")
 const Board := preload("res://ui/board.gd")
 const ResultPanel := preload("res://ui/result_panel.gd")
@@ -62,6 +63,11 @@ var speed_buttons: Dictionary = {}
 var confirm: Control
 
 var _selected: int = -1
+var _supply_teach := false
+var _supply_icons: Control
+var _supply_display_tick := 0
+var _supply_notice_left := 0.0
+var _supply_notice_text := ""
 var relay_roster_builder: Callable
 var _reserve: Array[Dictionary] = []
 var _reserve_index := -1
@@ -107,8 +113,9 @@ var _overlay_host: Control
 
 
 func build(source_stage: Dictionary, source_formation: Array[int], source_squad: Array[Dictionary],
-		source_foe_pm: int, source_speed: int, overlay_host: Control) -> void:
+		source_foe_pm: int, source_speed: int, overlay_host: Control, source_supply_teach: bool = false) -> void:
 	stage = source_stage
+	_supply_teach = _is_supply() and int(stage.get("id",0))==87 and source_supply_teach
 	squad = source_squad.duplicate(true)
 	_relay_source = squad.duplicate(true)
 	foe_pm = source_foe_pm
@@ -120,6 +127,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	var needs_assignment := _is_relay() or _is_paired()
 	if (needs_assignment and not _layout_usable()) or (not needs_assignment and DogBattle.check(stage, formation, squad, foe_pm) != ""):
 		formation = DEFAULT_CELLS.slice(0, squad.size())
+	if _is_supply(): _repair_supply_formation()
 	speed = source_speed if source_speed in SPEEDS else 1
 	_overlay_host = overlay_host
 	_preload_art()
@@ -137,7 +145,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	if c13_title or Lamps.is_garden(stage):
+	if c13_title or Lamps.is_garden(stage) or _is_supply():
 		# Keep the whole authored postal-stage title even with the live
 		# counts alongside it on compact phones; max two natural lines.
 		title.name = "RestorationStageHeading"
@@ -172,7 +180,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	_loan_row.hide()
 
 	_hold_box = VBoxContainer.new()
-	_hold_box.visible = stage.goal == "hold" or _tower_deadline() or _is_relay() or _is_paired()
+	_hold_box.visible = stage.goal == "hold" or _tower_deadline() or _is_relay() or _is_paired() or _is_supply()
 	_hold_box.add_theme_constant_override("separation", 0)
 	add_child(_hold_box)
 	_clock_label = UiTheme.label("", 13, UiTheme.GOLD, true)
@@ -209,6 +217,19 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 			_lamp_bar.add_theme_stylebox_override(key,box)
 		pair_head.add_child(_lamp_bar)
 		_hold_box.add_child(pair_head)
+	elif _is_supply():
+		var supply_head := HBoxContainer.new()
+		supply_head.alignment = BoxContainer.ALIGNMENT_CENTER
+		supply_head.add_theme_constant_override("separation",5)
+		_supply_icons = Control.new()
+		_supply_icons.name = "SupplyIcons"
+		_supply_icons.custom_minimum_size = Vector2(51,22)
+		_supply_icons.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_supply_icons.draw.connect(func() -> void:
+			if board != null: board.supply_view.draw_header(_supply_icons))
+		supply_head.add_child(_supply_icons)
+		supply_head.add_child(_clock_label)
+		_hold_box.add_child(supply_head)
 	else:
 		_hold_box.add_child(_clock_label)
 	var clocks := HBoxContainer.new()
@@ -462,7 +483,22 @@ static func has_campaign_setup_tip(encounter: Dictionary) -> bool:
 
 func _refresh_setup() -> void:
 	BattleMusic.begin(self)
-	if _is_relay() or _is_paired():
+	if _is_supply():
+		_supply_display_tick = 0
+		_supply_notice_left = 0.0
+		_supply_notice_text = ""
+		sim = DogBattle.create(stage, formation, squad, foe_pm)
+		start_button.disabled = sim == null
+		UiTheme.set_gold(start_button, not start_button.disabled)
+		start_button.tooltip_text = "" if sim != null else Supply.tr2("Đội hình không hợp lệ. Bấm xếp lại hoặc Đội.", "Invalid formation. Reset or open Team.")
+		if sim == null:
+			board.hide()
+			_text_label.text = start_button.tooltip_text
+			_text_label.accessibility_name = _text_label.text
+			return
+		board.show()
+		board.supply_suggestion = _supply_teach and _selected < 0 and not formation.has(19) and not 19 in stage.get("blocked_cells",[]) and 14 in stage.supply.raider_starts
+	elif _is_relay() or _is_paired():
 		sim = DogBattle.setup_view(stage, formation, squad, foe_pm)
 		var valid := sim != null and (DogBattle.check(stage, formation, squad, foe_pm).is_empty() if _is_paired() else _relay_legal())
 		start_button.disabled = not valid
@@ -499,6 +535,15 @@ func _refresh_setup() -> void:
 		if _selected >= 0: _show_unit_card(_selected)
 		_text_label.text = start_button.tooltip_text if start_button.disabled else (Lamps.tr2("Chạm một ô bên mình để đổi vị trí.", "Tap another allied tile to swap places.") if _selected >= 0 else OdLocale.text(GameData.stage(int(stage.id)).get("tip", "")))
 		_text_label.accessibility_name = _text_label.text
+	elif _is_supply():
+		if _selected >= 0:
+			_show_unit_card(_selected)
+			_text_label.text = Supply.tr2("Chạm ô hợp lệ để dời cún; ô thùng luôn bị chặn.", "Tap an open allied tile; supply tiles stay blocked.")
+		else:
+			var tip := String(stage.get("tip",GameData.stage(int(stage.id)).get("tip","")))
+			_text_label.text = Supply.teaching() if _supply_teach else (OdLocale.text(tip) if not tip.is_empty() else Supply.goal_text())
+		_text_label.tooltip_text = Supply.adjacency()
+		_text_label.accessibility_name = _text_label.text + " " + _text_label.tooltip_text
 	elif _selected >= 0:
 		_text_label.text = OdLocale.text("Ô trắng là tầm đánh. Chạm ô viền vàng để đổi chỗ.")
 		_show_unit_card(_selected)
@@ -611,6 +656,7 @@ func _show_unit_card(id: int) -> void:
 			_text_label.accessibility_name = _text_label.text + " " + _text_label.tooltip_text
 	if unit.is_foe:
 		var detail: String = Texts.FOES.get(unit.roster_id, "Quái.")
+		if _is_supply() and id in sim.supply_raider_ids: detail = Supply.adjacency()
 		if unit.shell_plates > 0:
 			detail = OdLocale.text("Giáp nung %d mảnh: mỗi chiêu gây sát thương phá một mảnh, vỡ hết mới đánh đủ lực.", unit.shell_plates)
 		board.show_card("%s · %s" % [OdLocale.text(unit.name), reach], OdLocale.text(detail), false)
@@ -636,6 +682,17 @@ func tap_cell(cell: int) -> void:
 		return
 	if sim == null or ((_is_relay() or _is_paired()) and cell in stage.get("blocked_cells", [])):
 		return
+	if _is_supply():
+		if cell < 0 or cell>=Board.COLS*Board.ROWS: return
+		if cell in stage.get("blocked_cells",[]):
+			if _selected < 0 and cell in stage.supply.cells:
+				# The inspector is an existing sibling, never a new target on the board.
+				board.range_id = -1
+				board.set_setup_preview({})
+				board.show_card(Supply.tr2("Thùng lương thực", "Food store"), Supply.goal_text(), true)
+			_text_label.text = Supply.tr2("Thùng luôn chặn ô. Chọn ô trống khác.", "Stores stay blocked. Choose an open tile.")
+			_text_label.accessibility_name = _text_label.text
+			return
 	if _is_relay() and _reserve_index >= 0:
 		if cell >= 15 and cell < Board.COLS * Board.ROWS and not formation.has(cell):
 			var ids := squad.map(func(d: Dictionary) -> String: return d.id)
@@ -675,6 +732,10 @@ func tap_cell(cell: int) -> void:
 		if here >= 0:
 			formation[here] = from
 		_selected = -1
+		if _is_supply() and not DogBattle.check(stage,formation,squad,foe_pm).is_empty():
+			formation.assign(previous)
+			_refresh_setup()
+			return
 		if not _is_relay() and not _is_paired(): formation_changed.emit(formation)
 	if coach_step >= 0 and coach_step < 2:
 		if previous != formation:
@@ -695,12 +756,14 @@ func reset_formation() -> void:
 		_reserve.clear()
 		_reserve_index = -1
 	formation = DEFAULT_CELLS.slice(0, squad.size())
+	if _is_supply(): _repair_supply_formation()
 	_selected = -1
-	if not _is_relay() and not _is_paired(): formation_changed.emit(formation)
+	if not _is_relay() and not _is_paired() and (not _is_supply() or DogBattle.check(stage,formation,squad,foe_pm).is_empty()): formation_changed.emit(formation)
 	_refresh_setup()
 
 
 func start() -> void:
+	if _is_supply() and not DogBattle.check(stage,formation,squad,foe_pm).is_empty(): return
 	if (coach_step >= 0 and coach_step < 2) or (_is_relay() and not _relay_legal()) or (_is_paired() and not DogBattle.check(stage, formation, squad, foe_pm).is_empty()):
 		return
 	if _is_relay():
@@ -742,11 +805,16 @@ func start() -> void:
 	board.selected_id = -1
 	board.range_id = -1
 	board.show_sim(sim, true, _start_squad)
+	board.supply_suggestion = false
+	_supply_display_tick = 0
+	_supply_notice_left = 0.0
+	_supply_notice_text = ""
 	_lamp_prev = 0
 	_lamp_reset_until = -1
 	_lamp_reset_text = ""
 	_text_label.text = Relay.tr2("Bảo vệ cún mang thư tới đèn cuối.", "Protect the carrier to the final lamp.") if _is_relay() else OdLocale.text("Thanh vàng (lượt) đầy → cún tự đánh.")
 	if _is_paired(): _text_label.text = Lamps.tr2("Hai cún giữ đúng đèn, không có quái kề bên.", "Keep both dogs on their matching lamps, with no foe beside either.")
+	if _is_supply(): _text_label.text = Supply.goal_text()
 	_update_status()
 	_intro_left = INTRO_MS
 	fight_started.emit()
@@ -804,6 +872,11 @@ func _process(delta: float) -> void:
 			_freeze_left = Director.HITSTOP_MS
 	board.advance(ms, speed)
 	sfx.advance(ms)
+	if _is_supply() and _supply_notice_left>0.0 and mode==Mode.FIGHT:
+		_supply_notice_left = maxf(0.0,_supply_notice_left-ms)
+		if _supply_notice_left==0.0 and _text_label.text==_supply_notice_text:
+			_text_label.text=Supply.goal_text()
+			_text_label.accessibility_name=_text_label.text
 	if _intro_left > 0.0:
 		_intro_left -= ms
 		return
@@ -829,7 +902,10 @@ func _process(delta: float) -> void:
 		_drain()
 	if steps == MAX_STEPS_PER_FRAME:
 		_accumulator = minf(_accumulator, DogBattle.TICK_MS)
-	if steps > 0:
+	var supply_clock_changed := _is_supply() and _queue.is_empty() and _supply_display_tick!=sim.tick
+	if supply_clock_changed:
+		_supply_display_tick=sim.tick
+	if steps > 0 or supply_clock_changed:
 		_update_status()
 	if not sim.outcome.is_empty() and _queue.is_empty() and _hold_left <= 0.0:
 		_end_fight()
@@ -858,13 +934,24 @@ func _drain() -> void:
 
 func _play_next() -> void:
 	var event: Dictionary = _queue.pop_front()
+	var before := board.supply_view.serial
 	var played := Director.play(board, event, speed)
+	if _is_supply():
+		_supply_display_tick = int(event.tick)
+		if board.supply_view.serial != before:
+			_supply_notice_text = Supply.receipt(board.supply_view.last_kind)
+			_supply_notice_left = 1100.0
 	_hold_left = played.beat
 	if played.skill != "":
 		board.show_skill(int(event.actor), played.skill, maxf(700.0 / speed, 350.0))
 		_text_label.text = Texts.live_description(played.skill)
 	if event.kind == "scare":
 		_text_label.text = OdLocale.text("Cú dọa làm cún lùi!")
+	if _is_supply():
+		if board.supply_view.serial!=before or _supply_notice_left>0.0:
+			_text_label.text = _supply_notice_text
+			_text_label.accessibility_name = _text_label.text
+		_update_status()
 	if played.sound != "":
 		sfx.play(played.sound, played.sound_delay)
 	if played.stop_in >= 0.0:
@@ -906,7 +993,16 @@ func _tower_deadline() -> bool:
 
 
 func _update_status() -> void:
-	_count_label.text = OdLocale.text("Cún %d · Quái %d", [_alive(false), _alive(true)])
+	if _is_supply():
+		var dogs := 0
+		var foes := 0
+		for tok: Board.UnitToken in board.tokens:
+			if tok.shown_hp<=0: continue
+			if tok.unit.is_foe: foes+=1
+			else: dogs+=1
+		_count_label.text = OdLocale.text("Cún %d · Quái %d", [dogs,foes])
+	else:
+		_count_label.text = OdLocale.text("Cún %d · Quái %d", [_alive(false), _alive(true)])
 	# Token ownership is the actual starting squad, not the post-win revised roster.
 	var loans := 0
 	for token: Board.UnitToken in board.tokens:
@@ -929,6 +1025,11 @@ func _update_status() -> void:
 		_lamp_bar.value = now
 		_clock_label.text = (Lamps.tr2("Bị ngắt · ", "Reset · ") if reset else "") + Lamps.clock(now,int(stage.paired_need_ticks))
 		_clock_label.accessibility_name = OdLocale.text("Sửa hai đèn") + ": " + _clock_label.text
+	elif _is_supply():
+		_clock_label.text = board.supply_view.status(_supply_display_tick,int(stage.get("max_ticks",DogBattle.MAX_TICKS)))
+		_clock_label.accessibility_name = _clock_label.text + " " + Supply.goal_text()
+		_clock_label.tooltip_text = Supply.goal_text()
+		_supply_icons.queue_redraw()
 	elif stage.goal == "hold":
 		_clock_label.text = OdLocale.text("Trận %s / 90 giây · giữ 2/3 cọc", UiTheme.seconds(sim.tick * DogBattle.TICK_MS))
 		_ally_label.text = OdLocale.text("● Đàn %s / 20s", UiTheme.seconds(sim.hold_ms[0]))
@@ -1021,6 +1122,22 @@ func _exit_tree() -> void:
 		finish_loading()
 	BattleMusic.end(self)
 	_close_overlays()
+
+func _is_supply() -> bool:
+	return Supply.active(stage)
+
+
+## Never persist an invalid saved placement just because a new stage opens.
+## Prefer valid existing cells, else complete a safe ordered fallback.
+func _repair_supply_formation() -> void:
+	if DogBattle.check(stage,formation,squad,foe_pm).is_empty(): return
+	var safe: Array[int] = []
+	for at: int in DEFAULT_CELLS + range(15,30):
+		if at in stage.get("blocked_cells",[]) or safe.has(at): continue
+		safe.append(at)
+		if safe.size()==squad.size(): break
+	if DogBattle.check(stage,safe,squad,foe_pm).is_empty(): formation.assign(safe)
+
 
 func _is_paired() -> bool:
 	return stage.get("goal","") == "paired_repair"

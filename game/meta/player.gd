@@ -448,7 +448,7 @@ func unseen_epilogues() -> Array[Dictionary]:
 ## Ghi nhận kết thúc chặng cũ trước khi mở bất kỳ nội dung sau màn 60.
 func frontier_story_pending() -> bool:
 	var frontier := int(state.claimed)
-	if frontier not in [CORE_STAGE_COUNT, SPACE_STAGE_COUNT] or GameData.stage_count() <= frontier:
+	if frontier not in [CORE_STAGE_COUNT, SPACE_STAGE_COUNT, 86] or GameData.stage_count() <= frontier:
 		return false
 	var meta: Dictionary = GameData.stage(frontier).get("first_clear_epilogue", {})
 	var id := str(meta.get("id", ""))
@@ -456,6 +456,7 @@ func frontier_story_pending() -> bool:
 
 
 func frontier_reason() -> String:
+	if int(state.claimed)==86: return "Đọc đoạn kết Vườn đèn để mở Bữa cơm chung."
 	return "Đọc đoạn kết Tổ mẹ để mở Bưu trạm đường về." if int(state.claimed) == SPACE_STAGE_COUNT else REASONS.epilogue_pending
 
 
@@ -550,7 +551,7 @@ func _join_level() -> int:
 ## neither synergies nor action slots. The saved team/builds and meal are never changed.
 func restoration_squad(n: int, ids: Array) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	if n < 79 or n > 86 or ids.is_empty() or ids.size() > TEAM_SIZE: return out
+	if n < 79 or n > 90 or GameData.stage(n).is_empty() or ids.is_empty() or ids.size() > TEAM_SIZE: return out
 	var previous := -1
 	for id: Variant in ids:
 		if not id is String or not state.dogs.has(id): return []
@@ -567,7 +568,7 @@ func restoration_squad(n: int, ids: Array) -> Array[Dictionary]:
 
 
 func restoration_attempt_matches(n: int, proof: DogBattle) -> bool:
-	return n >= 79 and n <= 86 and proof != null and proof.restoration_matches(Progression.stage_for_battle(n), restoration_squad(n, proof.restoration_ids()), Progression.foe_pm(n))
+	return n >= 79 and n <= 90 and proof != null and proof.restoration_matches(Progression.stage_for_battle(n), restoration_squad(n, proof.restoration_ids()), Progression.foe_pm(n))
 
 
 func claim_stage(n: int, proof: DogBattle = null) -> Dictionary:
@@ -581,6 +582,7 @@ func claim_stage(n: int, proof: DogBattle = null) -> Dictionary:
 		return _no("epilogue_pending")
 	if n > SPACE_STAGE_COUNT and (not restoration_attempt_matches(n, proof) or not proof.restoration_finished() or proof.outcome != "won"):
 		return _no("not_cleared")
+	if n>=87 and not proof.consume_supply_receipt(): return _no("claimed")
 	var eco := GameData.economy()
 	var rule: Dictionary = eco.stage_reward
 	var reward := {"rice": _stage_rice(n), "stone": int(rule.stone), "shards": {}, "item": "", "tier": 0, "dog": ""}
@@ -701,9 +703,14 @@ func claim_daily(kind: String = "chest", displayed_day: String = "") -> Dictiona
 
 
 ## Đánh thắng lại màn n: 30% thưởng màn, 10 trận đầu mỗi ngày.
-func replay_reward(n: int) -> Dictionary:
+func replay_reward(n: int, proof: DogBattle = null) -> Dictionary:
 	if n < 1 or n > state.claimed:
 		return _no("not_cleared")
+	if n>=87:
+		if not restoration_attempt_matches(n,proof) or not proof.restoration_finished() or proof.outcome!="won":
+			return _no("not_cleared")
+		# A real terminal replay is used once even if clock/day cap grants nothing.
+		if not proof.consume_supply_receipt(): return _no("claimed")
 	var record := refresh_day()
 	if record.is_empty():
 		return _no("clock")

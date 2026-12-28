@@ -73,7 +73,7 @@ func run() -> void:
 	# At the actual deployed end, the CTA must still replay the last stage.
 	# Claim remaining test stages once; never equate stage20 to an expanded campaign end.
 	for n: int in range(21, GameData.stage_count() + 1):
-		if n in [Player.CORE_STAGE_COUNT + 1, Player.SPACE_STAGE_COUNT + 1]:
+		if n in [Player.CORE_STAGE_COUNT + 1, Player.SPACE_STAGE_COUNT + 1, 87]:
 			for epilogue: Dictionary in main.player.unseen_epilogues():
 				main.player.see("epilogue:" + epilogue.id)
 		if n > 78:
@@ -87,6 +87,9 @@ func run() -> void:
 				cells.assign([16,18,15,20,24])
 				if n == 85: cells.assign([16,18,15,23,24])
 				if n == 86: cells.assign([16,15,23,18,24])
+			elif encounter.goal == "supply_guard":
+				# Use the authored legal C15 default; the old satchel cells 20/24 are blocked stores.
+				cells.assign([22,16,18,25,29])
 			var squad: Array[Dictionary] = main.player.restoration_squad(n,ids)
 			var legal := DogBattle.check(encounter,cells,squad,Progression.foe_pm(n))
 			check(legal.is_empty(),"legal real formation for stage %d: %s" % [n,legal])

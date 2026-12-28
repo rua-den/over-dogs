@@ -8,7 +8,7 @@ const ROLES: Array[String] = ["do", "can", "sua", "ho"]
 const RANKS: Array[String] = ["quen", "kheo", "doc"]
 const TAGS: Array[String] = ["rat", "toad", "crow", "wisp", "shell", "boss"]
 const PATTERNS: Array[String] = ["near", "weak", "boss", "far"]
-const GOALS: Array[String] = ["eliminate", "hold", "relay", "paired_repair"]
+const GOALS: Array[String] = ["eliminate", "hold", "relay", "paired_repair", "supply_guard"]
 const SLOTS: Array[String] = ["collar", "vest", "band", "paws"]
 const SKILL_KINDS: Array[String] = [
 	"guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom", "brace",
@@ -229,6 +229,8 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 		_one_of(entry.chapter, chapter_ids, label + ".chapter", errors)
 		_number(entry.tune_pm, 100, 5000, label + ".tune_pm", errors)
 		_one_of(entry.goal, GOALS, label + ".goal", errors)
+		var supply_error := LateTerrain.check_supply(entry, foe_holder.get("foes", []))
+		if supply_error != "": errors.append(label + ": " + supply_error)
 		var pair_error := LateTerrain.check_pair(entry)
 		if pair_error != "": errors.append(label + ": " + pair_error)
 		var relay_error := LateTerrain.check_relay(entry)
@@ -252,9 +254,9 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 			errors.append(label + ": " + late_error)
 		if entry.has("first_clear_epilogue"):
 			var ep: Variant = entry.first_clear_epilogue
-			if not entry.id in [60,78,86] or not ep is Dictionary or not ep.get("id") is String or ep.id.is_empty() or not ep.get("text") is String or ep.text.is_empty():
+			if not entry.id in [60,78,86,90] or not ep is Dictionary or not ep.get("id") is String or ep.id.is_empty() or not ep.get("text") is String or ep.text.is_empty():
 				errors.append(label + ": kết truyện sai dạng")
-			elif epilogue_ids.has(ep.id) or (entry.id==78 and ep.id!="trai-dat-an-toan") or (entry.id==86 and ep.id!="vuon-den-sang"):
+			elif epilogue_ids.has(ep.id) or (entry.id==78 and ep.id!="trai-dat-an-toan") or (entry.id==86 and ep.id!="vuon-den-sang") or (entry.id==90 and (entry.goal!="supply_guard" or ep.id!="bua-com-chung")):
 				errors.append(label + ": mã kết truyện trùng hoặc sai")
 			else:
 				epilogue_ids[ep.id]=true
@@ -277,7 +279,8 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 			else:
 				var seen_walls := {}
 				for cell: Variant in walls:
-					_number(cell, 0, 14, label + ".blocked_cells", errors)
+					var supply_wall: bool = entry.goal == "supply_guard" and supply_error == "" and LateTerrain._integer(cell,15,29) and int(cell) in entry.supply.cells
+					_number(cell, 0, 29 if supply_wall else 14, label + ".blocked_cells", errors)
 					if seen_walls.has(cell) or cells.has(cell) or cell in [10,12,14]:
 						errors.append("%s: bao thóc trùng quân, cọc hoặc ô" % label)
 					seen_walls[cell] = true

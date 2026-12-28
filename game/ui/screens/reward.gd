@@ -40,6 +40,7 @@ var arrivals: Array[String] = []
 var wear_buttons: Dictionary = {}
 
 const Lamps := preload("res://ui/paired_lamps.gd")
+const Supply := preload("res://ui/supply_display.gd")
 const FINAL_EPILOGUE := "trai-dat-an-toan"
 const Bag := preload("res://ui/screens/bag.gd")
 const YARD := preload("res://assets/bg/san-nha.png")
@@ -208,6 +209,13 @@ func _append_epilogues(parent: Control) -> void:
 		elif epilogue.id == "vuon-den-sang":
 			section.add_child(Lamps.badge(44,30))
 			section.add_child(wrapped(OdLocale.text("Vườn đèn"),18,UiTheme.GOLD,true,true))
+		elif epilogue.id == "bua-com-chung":
+			var mark := Control.new()
+			mark.custom_minimum_size=Vector2(44,30)
+			mark.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			mark.draw.connect(func() -> void: Supply.crate(mark,mark.size*.5,11.,1))
+			section.add_child(mark)
+			section.add_child(wrapped(OdLocale.text("Bữa cơm chung"),18,UiTheme.GOLD,true,true))
 		else:
 			var beacon := Beacon.new()
 			beacon.custom_minimum_size = Vector2(0, 38)

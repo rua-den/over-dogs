@@ -1,6 +1,16 @@
 extends RefCounted
 ## Exact VI source messages, reviewed EN display only; IDs and proper dog names remain unchanged.
 const EN := {
+	"Bữa cơm chung": "Shared meal",
+	"Kho dưới mái": "Shelter stores",
+	"Hai lối sân": "Two yard paths",
+	"Những tấm ván": "The loose planks",
+	"Đọc đoạn kết Vườn đèn để mở Bữa cơm chung.": "Read the Lantern Garden ending to unlock the Shared Meal.",
+	"Cún kề cạnh chuột sẽ ngắt lượt lấy. Giữ ít nhất 2/3 thùng và đuổi hết quái.": "A dog beside a thief stops theft. Keep at least 2 of 3 stores and clear all foes.",
+	"Chuột lẻn tới từ hai bên. Chia cún che hai lối, giữ ít nhất hai thùng.": "Thieves approach from both sides. Spread your dogs to guard at least two stores.",
+	"Ván chắn đổi lối đi. Chừa đường hai cánh cho cún tiếp cận chuột; đừng dồn cả đàn vào giữa.": "The boards redirect movement. Leave both sides open so dogs can reach thieves; don't crowd the center.",
+	"Ba chuột tiến về kho, quái khác cản đường. Che các lối để còn đủ ít nhất hai thùng và đuổi hết quái.": "Three thieves approach while other foes block paths. Keep two stores safe and clear all foes.",
+	"Cơm đã đủ cho một bữa. Cả xóm kê ghế dưới mái hiên. Hôm nay, ai cũng có chỗ ăn.": "There is enough rice for a meal. The neighbors set out chairs under the eaves. Today, everyone has a place at the table.",
 	"Vườn đèn": "Lantern Garden",
 	"Hai đèn đầu": "First Two Lamps",
 	"Sân hong đèn": "Lantern Yard",

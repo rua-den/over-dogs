@@ -117,6 +117,99 @@ static func check_pair(stage: Dictionary) -> String:
 	return ""
 
 
+## Private C15 supply contract, shared by detached authored rows and runtime
+## encounters. Crates remain blocked even after a theft; no special-terrain mix.
+static func check_supply(stage: Dictionary, catalog: Variant = [], compiled: bool = false) -> String:
+	if stage.get("goal") != "supply_guard":
+		return "supply metadata requires supply_guard" if stage.has("supply") else ""
+	if not _integer(stage.get("id"),1,100000) or not stage.get("name") is String or stage.name.is_empty():
+		return "invalid supply encounter id or name"
+	var spec: Variant = stage.get("supply")
+	if not spec is Dictionary or spec.size() != 3 or not spec.has_all(["cells","keep_min","raider_starts"]):
+		return "invalid supply specification"
+	var crates: Variant = spec.cells
+	var starts: Variant = spec.raider_starts
+	if not crates is Array or crates.size() != 3 or not _integer(spec.keep_min,2,2) or not starts is Array or starts.is_empty() or starts.size() > 3:
+		return "supply needs three crates, two intact, and one to three raider starts"
+	if not _integer(stage.get("max_ticks",300),300,300):
+		return "supply has an inclusive 300 tick limit"
+	for key: String in ["hot_cells","conceal_cells","current_cells","light_cells","range_penalty","paired_starts","paired_plates","paired_need_ticks","relay","split_rule","split_actor","summon","scare","magnet_actor","magnet_anchor","magnet_radius","mirror_actor","mirror_initial_side","gust_actor","gust_pattern","net_charge_actor","cable_poles","cable_charge_actor","mode"]:
+		if stage.has(key): return "supply pilot cannot combine special terrain or modes"
+	if stage.has("first_clear_epilogue"):
+		var ep: Variant = stage.first_clear_epilogue
+		if int(stage.id)!=90 or not ep is Dictionary or ep.size()!=2 or ep.get("id")!="bua-com-chung" or ep.get("text")!="Cơm đã đủ cho một bữa. Cả xóm kê ghế dưới mái hiên. Hôm nay, ai cũng có chỗ ăn.":
+			return "only canonical M90 ending is allowed in supply"
+	var crate_set := {}
+	for cell: Variant in crates:
+		if not _integer(cell,15,29) or crate_set.has(int(cell)) or int(cell) in [22,16,18,25,29]:
+			return "supply crates must be distinct allied-side cells outside default deployment"
+		crate_set[int(cell)] = true
+	var walls: Variant = stage.get("blocked_cells")
+	if not walls is Array or walls.size() > 12: return "invalid supply blocked cells"
+	var blocked := {}
+	for cell: Variant in walls:
+		if not _integer(cell,0,29) or blocked.has(int(cell)):
+			return "invalid or duplicate supply wall"
+		if int(cell) >= 15 and not crate_set.has(int(cell)): return "only supply crates may block allied deployment"
+		if int(cell) in [10,12,14]: return "supply wall on stake"
+		blocked[int(cell)] = true
+	for cell: int in crate_set:
+		if not blocked.has(cell): return "each supply crate must be a permanent obstacle"
+	var foes: Variant = stage.get("foes")
+	if not foes is Array or foes.is_empty(): return "supply needs authored foes"
+	if not catalog is Array or catalog.is_empty(): return "missing supply foe catalog"
+	var by_id := {}
+	for entry: Variant in catalog:
+		if entry is Dictionary and entry.get("id") is String:
+			if by_id.has(entry.id): return "ambiguous supply foe catalog"
+			by_id[entry.id] = entry
+	var placements := {}
+	for placed: Variant in foes:
+		if not placed is Dictionary or not _integer(placed.get("cell"),0,14): return "invalid supply foe placement"
+		var cell := int(placed.cell)
+		if placements.has(cell) or blocked.has(cell): return "supply foe overlaps wall or unit"
+		var id: Variant = placed.get("id" if compiled else "foe")
+		if not id is String or id.is_empty() or placed.has("foe" if compiled else "id") or not by_id.has(id):
+			return "invalid or unknown supply foe identity or source shape"
+		var canonical: Dictionary = by_id[id]
+		if not canonical.has_all(["id","name","art","tag","hp","power","speed","range","pattern"]):
+			return "incomplete supply foe catalog row"
+		if compiled and not placed.has_all(["id","name","art","tag","hp","power","speed","range","pattern"]):
+			return "incomplete compiled supply foe row"
+		if placed.has("shell_plates"): return "supply pilot cannot use special armored actors"
+		placements[cell] = placed
+	var seen_starts := {}
+	for start: Variant in starts:
+		if not _integer(start,0,14) or seen_starts.has(int(start)) or not placements.has(int(start)):
+			return "supply raider start must designate one unique foe"
+		var cell := int(start)
+		seen_starts[cell] = true
+		var placed: Dictionary = placements[cell]
+		var id: Variant = placed.get("id",placed.get("foe"))
+		if not id is String or not id in ["chuot","chuot-lau"]: return "supply raider must be ordinary melee rat"
+		var actor: Dictionary = placed if compiled else by_id[id]
+		if actor.get("id") != id or actor.get("tag") != "rat" or not _integer(actor.get("range"),1,1) or actor.get("pattern") != ("weak" if id=="chuot-lau" else "near") or placed.has("shell_plates"):
+			return "supply raider catalog must match normal melee rat"
+		# Static connectivity counts distinct stores with a reachable adjacent cell.
+		# Ignore movable units here; actual BFS respects all current grid occupancy.
+		var queue: Array[int] = [cell]
+		var reached := {}
+		reached[cell] = true
+		var visited_stores := {}
+		var index := 0
+		while index < queue.size():
+			var at := queue[index]
+			index += 1
+			for near: int in [at+COLS, at-1, at+1, at-COLS]:
+				if not valid_cell(near) or distance(at,near) != 1: continue
+				if crate_set.has(near): visited_stores[near] = true
+				if not blocked.has(near) and not reached.has(near):
+					reached[near] = true
+					queue.append(near)
+		if visited_stores.size() < 2: return "raider cannot reach two distinct supply crates"
+	return ""
+
+
 static func check_stage(stage: Dictionary) -> String:
 	if stage.has("conceal_cells"):
 		var cells: Variant = stage.conceal_cells
