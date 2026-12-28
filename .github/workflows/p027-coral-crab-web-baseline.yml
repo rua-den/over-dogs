@@ -1,4 +1,4 @@
-name: Patch027 independent old official M69 real touch preflight
+name: Patch028 independent old official M69 real touch preflight
 on:
   push:
     branches: [qa/p027-coral-crab-independent]
@@ -22,19 +22,19 @@ jobs:
         run: |
           set -euo pipefail
           out=/tmp/overdogs-p027-qa-web; mkdir -p "$out"
-          gh run download 52252699914 --repo rua-den/over-dogs --name overdogs-patch026-deploy-73c2773339643356000dc7d085c8eb29ee0c0b6a -D "$RUNNER_TEMP/old"
-          gh run download 52252699914 --repo rua-den/over-dogs --name overdogs-patch026-proof-73c2773339643356000dc7d085c8eb29ee0c0b6a -D "$RUNNER_TEMP/proof"
-          timeout 900 gh run watch 52257650253 --repo rua-den/over-dogs --exit-status --interval 10
-          gh run view 52257650253 --repo rua-den/over-dogs --json headSha,conclusion > "$out/native-run.json"
-          test "$(jq -r .headSha "$out/native-run.json")" = 4df14813fcb48cb4fd0b948ca7b0f36ac52670f8
+          gh run download 52270531187 --repo rua-den/over-dogs --name overdogs-formation-patch027-deploy-86fb47a21ae67ddc8419bd21de39d2c918aec15d -D "$RUNNER_TEMP/old"
+          gh run download 52270531187 --repo rua-den/over-dogs --name overdogs-formation-patch027-proof-86fb47a21ae67ddc8419bd21de39d2c918aec15d -D "$RUNNER_TEMP/proof"
+          timeout 900 gh run watch 52274362973 --repo rua-den/over-dogs --exit-status --interval 10
+          gh run view 52274362973 --repo rua-den/over-dogs --json headSha,conclusion > "$out/native-run.json"
+          test "$(jq -r .headSha "$out/native-run.json")" = bd441a0277ca653cc81b9b473421db7457a34aa8
           test "$(jq -r .conclusion "$out/native-run.json")" = success
-          gh run download 52257650253 --repo rua-den/over-dogs --name p027-coral-crab-old-baseline-4df14813fcb48cb4fd0b948ca7b0f36ac52670f8 -D "$RUNNER_TEMP/baseline"
+          gh run download 52274362973 --repo rua-den/over-dogs --name p027-coral-crab-old-baseline-bd441a0277ca653cc81b9b473421db7457a34aa8 -D "$RUNNER_TEMP/baseline"
           (cd "$RUNNER_TEMP/old"; sha256sum --check "$RUNNER_TEMP/proof/candidate-package.sha256")
-          test "$(sha256sum "$RUNNER_TEMP/old/index.pck" | cut -d' ' -f1)" = f86b430230160ea6c91224cd6af19f00293220384e56caf387548dd1eeedeee3
-          test "$(stat -c%s "$RUNNER_TEMP/old/index.pck")" = 23224164
+          test "$(sha256sum "$RUNNER_TEMP/old/index.pck" | cut -d' ' -f1)" = b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936
+          test "$(stat -c%s "$RUNNER_TEMP/old/index.pck")" = 23232052
           test "$(gzip -dc "$RUNNER_TEMP/old/engine.bin" | sha256sum | cut -d ' ' -f1)" = ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0
-          test "$(sed -n '1p' "$RUNNER_TEMP/baseline/source-tree.txt")" = e0672f51cce7d427f9084bdf901622d3bdf21eac
-          test "$(sed -n '2p' "$RUNNER_TEMP/baseline/source-tree.txt")" = fce49a7cec1296ae3e163d9ce851e5ecec717504
+          test "$(sed -n '1p' "$RUNNER_TEMP/baseline/source-tree.txt")" = 9a173848545675b8cdd06aaf6a1ebdaf4ed58f08
+          test "$(sed -n '2p' "$RUNNER_TEMP/baseline/source-tree.txt")" = b278ec2eb9f2d06cda430abd9a04b72a1a73b01d
           (cd "$RUNNER_TEMP/baseline"; sha256sum --check SAVES.SHA256)
           printf '650318bb47d066f5054ced9585c96139d1e7a61c6a1481973aecfed13802be9b  %s\n' "$RUNNER_TEMP/baseline/seed/save.json" | sha256sum --check
           cp "$RUNNER_TEMP/baseline/native/geometry.json" "$out/"
@@ -49,7 +49,7 @@ jobs:
           set -euo pipefail
           out=/tmp/overdogs-p027-qa-web
           export NODE_PATH="$RUNNER_TEMP/p027-npm/node_modules"
-          node docs/qa/p027-coral-crab-independent/m69-web.cjs "$out/old" "$RUNNER_TEMP/old" "$out/original-seed.json" f86b430230160ea6c91224cd6af19f00293220384e56caf387548dd1eeedeee3 "$out/geometry.json" | tee "$out/old.log"
+          node docs/qa/p027-coral-crab-independent/m69-web.cjs "$out/old" "$RUNNER_TEMP/old" "$out/original-seed.json" b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936 "$out/geometry.json" | tee "$out/old.log"
           grep -F 'PATCH027_M69_NATURAL_CLEAR_COLD_RELOAD' "$out/old.log"
           (cd "$out"; find old -type f -print0 | sort -z | xargs -0 sha256sum > WEB.SHA256)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

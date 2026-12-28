@@ -1,4 +1,4 @@
-name: Patch027 independent actual pack every old/new mip and genuine M69 Web touch
+name: Patch028 independent actual pack every old/new mip and genuine M69 Web touch
 on:
   push:
     branches: [qa/p027-coral-crab-independent]
@@ -32,7 +32,7 @@ jobs:
           sparse-checkout: game
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: e0672f51cce7d427f9084bdf901622d3bdf21eac
+          ref: 9a173848545675b8cdd06aaf6a1ebdaf4ed58f08
           path: prior
           persist-credentials: false
           sparse-checkout: game
@@ -43,7 +43,7 @@ jobs:
           out="$RUNNER_TEMP/p027-coral-crab-pack"; mkdir -p "$out"
           test "$(git -C candidate rev-parse HEAD)" = "${{ steps.exact.outputs.candidate }}"
           test "$(git -C candidate rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
-          test "$(git -C prior rev-parse HEAD:game)" = fce49a7cec1296ae3e163d9ce851e5ecec717504
+          test "$(git -C prior rev-parse HEAD:game)" = b278ec2eb9f2d06cda430abd9a04b72a1a73b01d
           git -C prior ls-tree -r HEAD:game > "$out/source-prior.txt"
           git -C candidate ls-tree -r HEAD:game > "$out/source-candidate.txt"
           python3 - "$out" docs/qa/p027-coral-crab-independent/web-target.json <<'PY'
@@ -60,7 +60,7 @@ jobs:
           assert set(a)<=set(b) and set(b)-set(a)=={new,new+'.import'}
           assert {k for k in a if a[k]!=b[k]}=={'project.godot','data/foes.json','assets/sprites/idle-catalog.json','ui/screens/foe_preview.gd','tools/web/lossless_cache_manifest.json'}
           ap=pathlib.Path('prior/game/project.godot').read_bytes();bp=pathlib.Path('candidate/game/project.godot').read_bytes()
-          assert ap.count(b'28.12.2026-patch026')==1 and bp==ap.replace(b'28.12.2026-patch026',b'28.12.2026-patch027')
+          assert ap.count(b'28.12.2026-patch027')==1 and bp==ap.replace(b'28.12.2026-patch027',b'28.12.2026-patch028')
           assert hashlib.sha256((pathlib.Path('candidate/game')/new).read_bytes()).hexdigest()==t['new_source_sha']
           fa=json.load(open('prior/game/tools/web/lossless_cache_manifest.json'));fb=json.load(open('candidate/game/tools/web/lossless_cache_manifest.json'))
           ra={r['source']:r for r in fa.pop('rows')};rb={r['source']:r for r in fb.pop('rows')}
@@ -93,8 +93,8 @@ jobs:
           done
           test "$(jq -r .headSha "$out/run-$(get web_run).json")" = "$(get web_harness_sha)"
           test "$(jq -r .headSha "$out/run-$(get native_run).json")" = "$(get native_harness_sha)"
-          gh run download 52252699914 --repo rua-den/over-dogs --name overdogs-patch026-deploy-73c2773339643356000dc7d085c8eb29ee0c0b6a -D "$RUNNER_TEMP/old"
-          gh run download 52252699914 --repo rua-den/over-dogs --name overdogs-patch026-proof-73c2773339643356000dc7d085c8eb29ee0c0b6a -D "$RUNNER_TEMP/old-proof"
+          gh run download 52270531187 --repo rua-den/over-dogs --name overdogs-formation-patch027-deploy-86fb47a21ae67ddc8419bd21de39d2c918aec15d -D "$RUNNER_TEMP/old"
+          gh run download 52270531187 --repo rua-den/over-dogs --name overdogs-formation-patch027-proof-86fb47a21ae67ddc8419bd21de39d2c918aec15d -D "$RUNNER_TEMP/old-proof"
           for role in deploy proof; do gh run download "$(get web_run)" --repo rua-den/over-dogs --name "$(get "$role"_artifact)" -D "$RUNNER_TEMP/$role"; done
           for role in repeat debug; do
             gh run download "$(get web_run)" --repo rua-den/over-dogs --name "$(get "$role"_artifact)" -D "$RUNNER_TEMP/$role"
