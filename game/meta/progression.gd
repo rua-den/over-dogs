@@ -38,13 +38,18 @@ static func skill_tier(level: int) -> int:
 
 ## Hệ số quái của màn, phần nghìn, gồm cả tune_pm của màn.
 static func foe_pm(stage: int) -> int:
+	return foe_pm_with_tune(stage, int(GameData.stage(stage).get("tune_pm",1000)))
+
+
+## Detached authored fixtures use the same historical integer-round curve.
+static func foe_pm_with_tune(stage: int, tune_pm: int) -> int:
 	var rule: Dictionary = GameData.economy().foe_pm
 	var pm := 1000
 	for n: int in range(2, stage + 1):
 		pm = _mul(pm, rule.early_pm if n <= rule.early_last else rule.late_pm)
 	if stage % int(rule.boss_every) == 0:
 		pm = _mul(pm, rule.boss_pm)
-	return _mul(pm, GameData.stage(stage).get("tune_pm", 1000))
+	return _mul(pm, tune_pm)
 
 
 ## Phần cộng của đồ trên một cún, đơn vị 1/20000 (giữ được nửa của khăn).
@@ -152,6 +157,8 @@ static func stage_for_battle(n: int) -> Dictionary:
 static func encounter_from_row(stage: Dictionary) -> Dictionary:
 	if stage.is_empty():
 		return {}
+	if stage.get("goal") == "supply_guard" or stage.has("supply"):
+		if LateTerrain.check_supply(stage, GameData.data().foes.foes) != "": return {}
 	var foes: Array[Dictionary] = []
 	for placed: Dictionary in stage.foes:
 		var foe := GameData.foe(placed.foe)
@@ -167,6 +174,8 @@ static func encounter_from_row(stage: Dictionary) -> Dictionary:
 	for key: String in ["hot_cells", "blocked_cells", "conceal_cells", "current_cells", "light_cells", "cable_poles", "gust_pattern", "paired_starts", "paired_plates"]:
 		if stage.has(key):
 			encounter[key] = stage[key].duplicate(true)
+	if stage.get("goal") == "supply_guard":
+		encounter.supply = stage.supply.duplicate(true)
 	if stage.has("paired_need_ticks"):
 		encounter.paired_need_ticks = int(stage.paired_need_ticks)
 	if stage.has("split_rule"):

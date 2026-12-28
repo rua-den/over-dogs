@@ -8,7 +8,7 @@ const ROLES: Array[String] = ["do", "can", "sua", "ho"]
 const RANKS: Array[String] = ["quen", "kheo", "doc"]
 const TAGS: Array[String] = ["rat", "toad", "crow", "wisp", "shell", "boss"]
 const PATTERNS: Array[String] = ["near", "weak", "boss", "far"]
-const GOALS: Array[String] = ["eliminate", "hold", "relay", "paired_repair"]
+const GOALS: Array[String] = ["eliminate", "hold", "relay", "paired_repair", "supply_guard"]
 const SLOTS: Array[String] = ["collar", "vest", "band", "paws"]
 const SKILL_KINDS: Array[String] = [
 	"guard", "herd", "aura", "nip", "dig", "leap", "bark", "mark", "trick", "howl", "nap", "zoom", "brace",
@@ -229,6 +229,8 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 		_one_of(entry.chapter, chapter_ids, label + ".chapter", errors)
 		_number(entry.tune_pm, 100, 5000, label + ".tune_pm", errors)
 		_one_of(entry.goal, GOALS, label + ".goal", errors)
+		var supply_error := LateTerrain.check_supply(entry, foe_holder.get("foes", []))
+		if supply_error != "": errors.append(label + ": " + supply_error)
 		var pair_error := LateTerrain.check_pair(entry)
 		if pair_error != "": errors.append(label + ": " + pair_error)
 		var relay_error := LateTerrain.check_relay(entry)
@@ -277,7 +279,8 @@ static func _check_campaign(holder: Dictionary, foe_ids: Array, errors: Array[St
 			else:
 				var seen_walls := {}
 				for cell: Variant in walls:
-					_number(cell, 0, 14, label + ".blocked_cells", errors)
+					var supply_wall: bool = entry.goal == "supply_guard" and supply_error == "" and LateTerrain._integer(cell,15,29) and int(cell) in entry.supply.cells
+					_number(cell, 0, 29 if supply_wall else 14, label + ".blocked_cells", errors)
 					if seen_walls.has(cell) or cells.has(cell) or cell in [10,12,14]:
 						errors.append("%s: bao thóc trùng quân, cọc hoặc ô" % label)
 					seen_walls[cell] = true
