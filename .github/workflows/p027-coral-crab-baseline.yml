@@ -1,4 +1,4 @@
-name: Patch027 independent actual old Cua San Ho 27 trace and M68 native seed
+name: Patch028 independent actual old Cua San Ho 27 trace and M68 native seed
 on:
   push:
     branches: [qa/p027-coral-crab-independent]
@@ -17,18 +17,18 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          ref: e0672f51cce7d427f9084bdf901622d3bdf21eac
+          ref: 9a173848545675b8cdd06aaf6a1ebdaf4ed58f08
           path: product
           sparse-checkout: game
-      - name: Exact already published patch026 source and pinned official native Godot
+      - name: Exact already published patch027 source and pinned official native Godot
         shell: bash
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/p027-coral-crab-baseline"; mkdir -p "$out"
-          test "$(git -C product rev-parse HEAD)" = e0672f51cce7d427f9084bdf901622d3bdf21eac
-          test "$(git -C product rev-parse HEAD:game)" = fce49a7cec1296ae3e163d9ce851e5ecec717504
+          test "$(git -C product rev-parse HEAD)" = 9a173848545675b8cdd06aaf6a1ebdaf4ed58f08
+          test "$(git -C product rev-parse HEAD:game)" = b278ec2eb9f2d06cda430abd9a04b72a1a73b01d
           git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
-          grep -Fx 'config/version="28.12.2026-patch026"' product/game/project.godot
+          grep -Fx 'config/version="28.12.2026-patch027"' product/game/project.godot
           sha256sum docs/qa/p027-coral-crab-independent/*.gd > "$out/harness.sha256"
           curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/engine.zip"
           unzip -p "$RUNNER_TEMP/engine.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
@@ -93,7 +93,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          ref: e0672f51cce7d427f9084bdf901622d3bdf21eac
+          ref: 9a173848545675b8cdd06aaf6a1ebdaf4ed58f08
           path: product
           sparse-checkout: game
       - name: Exact old91 canonical already-published source and archived actual old late fixtures
@@ -104,10 +104,10 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/p027-old91-baseline"; mkdir -p "$out"
-          test "$(git -C product rev-parse HEAD)" = e0672f51cce7d427f9084bdf901622d3bdf21eac
-          test "$(git -C product rev-parse HEAD:game)" = fce49a7cec1296ae3e163d9ce851e5ecec717504
+          test "$(git -C product rev-parse HEAD)" = 9a173848545675b8cdd06aaf6a1ebdaf4ed58f08
+          test "$(git -C product rev-parse HEAD:game)" = b278ec2eb9f2d06cda430abd9a04b72a1a73b01d
           git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
-          grep -Fx 'config/version="28.12.2026-patch026"' product/game/project.godot
+          grep -Fx 'config/version="28.12.2026-patch027"' product/game/project.godot
           gh run download 52251711747 --repo rua-den/over-dogs --name c16-authored-independent-old90-pairs-6eb0969cac05a629f19cfbfed3456b55639f057f -D "$RUNNER_TEMP/old-native"
           gh run download 52251711721 --repo rua-den/over-dogs --name c16-authored-independent-native-route-6eb0969cac05a629f19cfbfed3456b55639f057f -D "$RUNNER_TEMP/new-native"
           test "$(sed -n '2p' "$RUNNER_TEMP/old-native/source-tree.txt")" = fce49a7cec1296ae3e163d9ce851e5ecec717504

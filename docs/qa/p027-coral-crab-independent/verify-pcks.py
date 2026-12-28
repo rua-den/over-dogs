@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Direct actual PCK verifier for one ordinary Cua San Hô art addition. Read-only PCK parsing."""
 import hashlib,json,pathlib,re,struct,sys,zipfile
-BASE_SHA="f86b430230160ea6c91224cd6af19f00293220384e56caf387548dd1eeedeee3"
-BASE_SIZE=23224164
+BASE_SHA="b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936"
+BASE_SIZE=23232052
 UID=".godot/uid_cache.bin"
 SCENE=".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn"
 def sha(x):return hashlib.sha256(x).hexdigest()
@@ -121,6 +121,6 @@ def main():
         row={"path":p,**modes[p],"new":p==new,"baseline_encoded":sha(stock if p==new else base[p]),"candidate_encoded":[sha(v[p]) for v in variants]}
         tex.append(row)
     (out/"receipt.json").write_text(json.dumps({"baseline_sha":sha(base_raw),"baseline_size":len(base_raw),"old_paths":795,"new_paths":797,"old_uids":380,"new_uids":381,"old_ctex":298,"new_ctex":new,"new_source":source,"new_source_sha":new_sha,"candidate":rows,"textures":tex},indent=2)+"\n")
-    print("PATCH027_STATIC_EXACT_795_OLD_PATHS_PLUS2_380_OLD_UIDS_PLUS1_298_OLD_CTEX_ENCODED_19_LOSSY_EXACT")
+    print("PATCH028_STATIC_EXACT_795_OLD_PATHS_PLUS2_380_OLD_UIDS_PLUS1_298_OLD_CTEX_ENCODED_19_LOSSY_EXACT")
     print(json.dumps(rows))
 if __name__=="__main__":main()
