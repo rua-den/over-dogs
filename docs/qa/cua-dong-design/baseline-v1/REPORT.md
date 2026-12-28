@@ -1,0 +1,6 @@
+# Cua đồng baseline live patch024 — first true-frame gate
+- Exact source b258a8f81d3770708f68886f1ac13fe21fc022bb; game e0137507bb10c16d3ee42c8172628529a6771446; pinned Godot4.8 stable official6b1d9928d.
+- Evidence CI [52237817230](https://github.com/rua-den/over-dogs/actions/runs/52237817230), artifact18025219739, ZIP SHA256 389762b65abaa2a11b581cdaae7fdb1e37dd7fb7d60166c02a403d814f6f2013.
+- Genuine X11 framebuffer: 2140/2140 checks, 20 actual MainScene routes, 64 PNGs (all9 affected stages at 320VI and 412EN, M30 control each, four 34/48 physical component scenes), all PNG manifests verified. No runtime capture errors. Raw v1 harness and hashes preserved.
+- Personally inspected actual M55 Map and setup, M58 fight and slate34: regular Cua đồng and mini-boss Cua Đá Cổ share the same teal ceramic crab body, and Cua Gốm's native component row is indistinguishable from both. This is the concrete baseline defect; Cua Đá and Cua Gốm stay untouched. 
+- **After/candidate remains HOLD**: the single permitted authentic ImageGen request returned quota 429; no substitute or generated candidate is claimed. Add second baseline captures of the first natural actual crab attack/move before comparing when genuine art is available. Physical Android NOT_RUN.

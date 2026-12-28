@@ -140,7 +140,7 @@ func target_tokens(b:Control)->Array:
 func boardmeta(b:Control,phase:String)->Dictionary:
 	var tokens:Array=[]
 	for t in b.board.tokens:
-		tokens.append({"id":t.unit.roster_id,"team":t.unit.is_foe,"art":t.art.idle.texture.resource_path,"shape":t.unit.tag,"box":rect_wire(t.get_global_rect()),"cell":t.shown_cell,"hp":t.shown_hp,"facing":t.direction,"frame":t._frame(t.art.idle),"clock":t._clock,"action":t._act.get("style","")})
+		tokens.append({"id":t.unit.roster_id,"team":t.unit.is_foe,"art":t.art.idle.texture.resource_path,"shape":t.unit.tag,"box":rect_wire(t.get_global_rect()),"cell":t.shown_cell,"hp":t.shown_hp,"facing":t.direction,"frame":t._frame(t.art.idle),"clock":t._clock,"action":t._act.get("style",""),"action_t":t._act.get("t",0),"motion":t._move.get("style","")})
 	return {"stage":int(b.stage.id),"phase":phase,"tick":b.sim.tick,"board":rect_wire(b.board.get_global_rect()),"board_origin":[b.board.origin.x,b.board.origin.y],"cell_px":b.board.cell_px,"background":b.board.background.resource_path,"tokens":tokens,"goal":b.stage.goal,"conceal":b.stage.get("conceal_cells",[]),"posts":b.sim.stakes.duplicate(true)}
 
 func stage_frames(n:int,lang:String,sz:Vector2i):
@@ -180,12 +180,18 @@ func stage_frames(n:int,lang:String,sz:Vector2i):
 	await snapshot(tag+"-setup",boardmeta(b,"setup"))
 	if not await tap(b.start_button):return
 	b.skip_intro();b.set_speed(1);var captured:=false
-	for i:int in 500:
+	var require_action:bool=n in [53,55,58,59]
+	var action_captured:=false
+	for i:int in 1600:
 		b._process(.025)
 		if b.mode!=BATTLE.Mode.FIGHT:break
-		if b.sim.tick>=5 and b.board.tokens.any(func(t):return t.unit.roster_id==("cua-gom" if n==CONTROL_STAGE else "cua-dong") and t.shown_hp>0):
-			await snapshot(tag+"-fight",boardmeta(b,"fight"));captured=true;break
+		if not captured and b.sim.tick>=5 and b.board.tokens.any(func(t):return t.unit.roster_id==("cua-gom" if n==CONTROL_STAGE else "cua-dong") and t.shown_hp>0):
+			await snapshot(tag+"-fight",boardmeta(b,"fight"));captured=true
+		if require_action and captured and target_tokens(b).any(func(t):return t.shown_hp>0 and ((not t._act.is_empty() and t._act.t>=0) or (not t._move.is_empty() and t._move.t>=0))):
+			await snapshot(tag+"-action",boardmeta(b,"natural-field-crab-action"));action_captured=true
+		if captured and (not require_action or action_captured):break
 	ck(captured,"actual active encounter at tick >=5")
+	ck(not require_action or action_captured,"natural action or movement with live field crab M%d"%n)
 	routes.append({"stage":n,"lang":lang,"width":sz.x,"formation":form,"crabs":expected})
 	app.free();app=null;await settle()
 
@@ -246,7 +252,7 @@ func run():
 		for n:int in STAGES+[CONTROL_STAGE]:await stage_frames(n,cfg[0],cfg[1])
 	if is_instance_valid(app):app.free();await settle(3)
 	await components()
-	ck(routes.size()==20 and component_frames==4 and frames_out.size()==64,"all 18 relevant plus 2 unchanged control routes x3 phases and four components")
+	ck(routes.size()==20 and component_frames==4 and frames_out.size()==72,"18 relevant plus 2 unchanged control routes x3 phases, eight natural action and four components")
 	var f:=FileAccess.open(out_dir.path_join("review.json"),FileAccess.WRITE)
 	if f==null:failed+=1
 	else:f.store_string(JSON.stringify({"native":not headless_probe,"checks":checks,"failed":failed,"routes":routes,"frames":frames_out},"\t"));f.close()

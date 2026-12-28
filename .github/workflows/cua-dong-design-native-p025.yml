@@ -73,7 +73,7 @@ jobs:
           out="$RUNNER_TEMP/review"
           xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --fixed-fps 60 --path target/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/cua-dong-design/capture.gd" -- "$out" "$SKIN" 2>&1 | tee "$out/capture.log"
           ! grep -E 'SCRIPT ERROR|FAIL CAPTURE:' "$out/capture.log"
-          grep -E 'CRAB-DESIGN ACTUAL_NATIVE checks=[1-9][0-9]* failed=0 routes=20 screens=64' "$out/capture.log"
+          grep -E 'CRAB-DESIGN ACTUAL_NATIVE checks=[1-9][0-9]* failed=0 routes=20 screens=72' "$out/capture.log"
           (cd "$out"; sha256sum *.png review.json > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
