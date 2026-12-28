@@ -6,6 +6,7 @@ var n:=0
 func ck(v:bool,l:String):
  n+=1
  if not v:errs.append(l);printerr("SPARSE_FAIL ",l)
+ return v
 func frames(k:int=5):
  for i in k:await process_frame
 func _initialize():run.call_deferred()
