@@ -129,6 +129,29 @@ jobs:
           assert len(a)==131 and a<=b
           print('C15_NATIVE_OLD131_ALL_RETAINED',len(a),'total',len(b))
           PY
+      - name: Independently preserve every prior exact patch023 native suite name and old trace/save bytes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-integrated-native-all"; old="$RUNNER_TEMP/p023-exact"
+          gh run download 52232719752 --repo rua-den/over-dogs --name p023-independent-all-native-a87dce4210331ea18f67bdce2572d34250ed23df -D "$old"
+          python3 - "$old/run_all.log" "$out/run_all.log" <<'PY'
+          import re,sys
+          a,b=[set(re.findall(r'^ĐẠT +(.+)
+        if: always()
+        with:
+          name: p024-independent-all-native-${{ github.sha }}
+          path: ${{ runner.temp }}/c15-integrated-native-all
+          retention-days: 14
+          if-no-files-found: error
+,open(x).read(),re.M)) for x in sys.argv[1:]]
+          assert len(a)==134 and a<=b
+          print('PATCH024_NATIVE_OLD134_ALL_RETAINED')
+          PY
+          for f in old78.rows late-c13.rows late-c14.rows acknowledged-m86.json pre-acknowledgement-m86.json; do cmp "$old/$f" "$out/$f"; done
+          echo "PATCH024_EXACT_OLD258_AND_M86_SAVE_BYTES" | tee "$out/patch023-parity.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
