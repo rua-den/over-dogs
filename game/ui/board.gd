@@ -741,8 +741,6 @@ func _draw_terrain_marks() -> void:
 	if sim.stage.goal == "hold":
 		for stake: Dictionary in sim.stakes:
 			_draw_stake_glyph(stake)
-	elif Gate.active(sim.stage):
-		gate_view.draw_badges(_terrain_marks,origin,cell_px)
 	elif Supply.active(sim.stage):
 		supply_view.draw_field(_terrain_marks,origin,cell_px,tokens,not fighting and supply_suggestion)
 	elif sim.stage.goal == "relay":
@@ -894,7 +892,10 @@ func _draw_overlay() -> void:
 		var p := rect.position+Vector2(3,rect.size.y-4)
 		_overlay.draw_line(p,p+Vector2(5,0),Color("#d8efff"),2.0,true)
 	# Bao thóc có quai và đường thắt rõ, không chỉ đánh dấu bằng màu.
-	if Gate.active(sim.stage):gate_view.draw_floor(_overlay,origin,cell_px)
+	if Gate.active(sim.stage):
+		gate_view.draw_floor(_overlay,origin,cell_px)
+		# A pup or foe always occludes the small floor badge, never its face.
+		gate_view.draw_badges(_overlay,origin,cell_px)
 	for cell: int in sim.stage.get("blocked_cells", []):
 		if supply_view.intact.has(cell): continue
 		var c := centre(cell)
