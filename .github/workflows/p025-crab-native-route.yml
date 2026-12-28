@@ -1,0 +1,94 @@
+name: Patch025 independent exact M55 native coexist route and stock art import
+on:
+  push:
+    branches: [qa/p025-cua-dong-independent]
+    paths: [docs/qa/c15-independent/integrated-target.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-crab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/qa/p025-cua-dong-independent
+            docs/qa/c15-independent/integrated-target.json
+          sparse-checkout-cone-mode: false
+      - id: exact
+        shell: bash
+        run: |
+          set -euo pipefail
+          for key in candidate game_tree; do
+            v="$(jq -er ".$key" docs/qa/c15-independent/integrated-target.json)"
+            [[ "$v" =~ ^[0-9a-f]{40}$ ]]
+            echo "$key=$v" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ steps.exact.outputs.candidate }}
+          path: product
+      - name: Frozen exact source, old real native seed and independent stock texture import
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p025-cua-dong-native"; mkdir -p "$out"
+          test "$(git -C product rev-parse HEAD)" = "${{ steps.exact.outputs.candidate }}"
+          test "$(git -C product rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
+          git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
+          cp docs/qa/c15-independent/integrated-target.json "$out/"
+          sha256sum docs/qa/p025-cua-dong-independent/*.gd > "$out/harness.sha256"
+          gh run view 52238343569 --repo rua-den/over-dogs --json headSha,conclusion > "$out/baseline-run.json"
+          test "$(jq -r .headSha "$out/baseline-run.json")" = 574d7626d2fc8aa86b29bc5ab1b8524acf2de710
+          test "$(jq -r .conclusion "$out/baseline-run.json")" = success
+          gh run download 52238343569 --repo rua-den/over-dogs --name p025-crab-old-baseline-574d7626d2fc8aa86b29bc5ab1b8524acf2de710 -D "$RUNNER_TEMP/base"
+          (cd "$RUNNER_TEMP/base"; sha256sum --check TRACE.SHA256; sha256sum --check SAVES.SHA256)
+          printf '07e428344cfa7e771a43c7154283831254c71141d9c4e7ab9fb9237eed7303f2  %s\n' "$RUNNER_TEMP/base/seed/save.json" | sha256sum --check
+          cp "$RUNNER_TEMP/base/seed/save.json" "$RUNNER_TEMP/base/seed/route-proof.json" "$out/"
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/engine.zip"
+          unzip -p "$RUNNER_TEMP/engine.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+          test ! -e product/game/.godot
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/crab-native-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --editor --import > "$out/import.log" 2>&1
+          new_ctex="$(jq -er '.new_ctex' docs/qa/c15-independent/integrated-target.json)"
+          [[ "$new_ctex" =~ ^[.]godot/imported/[A-Za-z0-9_.-]+[.]ctex$ ]]
+          test -f "product/game/$new_ctex"
+          cp "product/game/$new_ctex" "$out/stock-new.ctex"
+          sha256sum "$out/stock-new.ctex" > "$out/stock-new.sha256"
+      - name: Real native X11 M55 two ordinary crabs and old boss, unchanged natural clear and receipt
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GODOT_SILENCE_ROOT_WARNING: '1'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p025-cua-dong-native"; d=/tmp/p025-actual-candidate-m55-route
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/crab-candidate-native-XXXXXX")"
+          rc=0
+          xvfb-run -a -s '-screen 0 1280x1280x24' "$RUNNER_TEMP/godot" --path product/game --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/p025-cua-dong-independent/native-m55-route.gd" -- "$d" "$RUNNER_TEMP/base/seed/save.json" cua-dong > "$out/native-route.log" 2>&1 || rc=$?
+          test ! -d "$d" || cp -a "$d" "$out/native"
+          if test "$rc" -ne 0; then tail -n 80 "$out/native-route.log"; exit "$rc"; fi
+          grep -F 'PASS_CUA_DONG_ACTUAL_NATIVE_M55' "$out/native-route.log"
+          ! grep -E 'M55_ROUTE_FAIL|SCRIPT ERROR|Parse Error' "$out/native-route.log"
+          jq -e 'length==7' "$out/native/frames.json"
+          cmp "$RUNNER_TEMP/base/native/geometry.json" "$out/native/geometry.json"
+          cmp "$RUNNER_TEMP/base/native/actual-result.json" "$out/native/actual-result.json"
+          cmp "$RUNNER_TEMP/base/native/save.json" "$out/native/save.json"
+          printf '6f7e386538f57304f1d318912dbd5f10209fd884741294da50305ca777b7a684  %s\n' "$out/native/save.json" | sha256sum --check
+          echo "PATCH025_NATIVE_M55_RESULT_AND_SAVE_EXACT_PRIOR" | tee "$out/parity.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: p025-crab-candidate-native-${{ github.sha }}
+          path: ${{ runner.temp }}/p025-cua-dong-native
+          retention-days: 14
+          if-no-files-found: error
