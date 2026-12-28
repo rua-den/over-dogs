@@ -76,10 +76,12 @@ func ack(label:String)->bool:
 	if app.screen_name=="home":
 		if not await push(app.screen.reward_button,"visible pending reward "+label):return false
 	if not ck(app.screen_name=="reward","actual pending reward scene "+label):return false
+	await take("story-"+label+"-actual")
 	if app.screen.arrivals.size()>0:
 		if not await push(app.screen.skip_button,"actual pending arrival/story dismissal "+label):return false
 	if app.screen_name=="reward":
 		if not await push(app.screen.home_button,"actual acknowledge reward"+label):return false
+	await take("yard-ack-"+label)
 	return ck(app.screen_name=="home","reopened actual Yard "+label)
 func private_proof_guards(n:int,b:BS)->bool:
 	var state:=snapshot_bytes();var h:=file_hash()
