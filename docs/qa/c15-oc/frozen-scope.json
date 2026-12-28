@@ -1,8 +1,8 @@
 {
   "version": "28.12.2026-patch022",
-  "target_commit": "3b889e7e7d9a1e74dd075fd2e7b5e487eb75ad52",
-  "target_root_tree": "995cab4cf5a0f8849840b9af8373de9bc22fea24",
-  "target_game_tree": "565f322436e105e3a5fbf312c4ca676cefab7cd8",
+  "target_commit": "e42d81cdadbe437afb8661aa93e74c3287000cb9",
+  "target_root_tree": "e6a16a26c123fe4a724fd954afdf31c37eff6141",
+  "target_game_tree": "111d6aa2f738f3935736fa77731d22ddf19bed56",
   "chapter15": {
     "id": 15,
     "name": "Bữa cơm chung",
@@ -34,5 +34,12 @@
     "ui/screens/reward.gdc",
     "project.binary"
   ],
-  "qualification": "Source-bound strict expected compiled scope; independently compare actual dry and official exports. No asset payload difference allowed."
+  "qualification": "Exact source lock, independently measured dry pack confirms all listed paths. Revised candidate changes only two tests excluded from production export; 820 non-tests game blobs/modes identical.",
+  "dry_pack": {
+    "sha256": "aafc0dc37d48b1b3927b72cb576da6381474f50e7845cfe6206d60095a9ad3f0",
+    "size": 23663112,
+    "delta": 26676,
+    "reserve": 336888,
+    "added_uid": "7951078209425355210"
+  }
 }
