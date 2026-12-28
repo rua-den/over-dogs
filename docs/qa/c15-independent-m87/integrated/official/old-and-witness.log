@@ -1,0 +1,11 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR_RECEIPTS count=12 final_claimed=52 digest=f2deb9b366f4af72232ec61e20eb73d66c495b5201c094589d4f0640fda9a8f9 failures=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR_BASELINE fights=172 stages=90 events=10249 ticks=14715 insect placements=20 aggregate=9edb67f974943f275256f197cec79c1c14b6fceafb3f9517e2bd00e2983e3783 skipped=[]
+OFFICIAL_OLD_BYTE_EQUAL
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SELECTED WITNESS 12 pairs with actual events, checks=89 bad=0
+OFFICIAL_WITNESS_BYTE_EQUAL

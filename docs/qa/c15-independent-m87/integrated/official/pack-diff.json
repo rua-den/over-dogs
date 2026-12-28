@@ -1,0 +1,25 @@
+{
+  "official_artifact": 18024850311,
+  "official_run": 52229069130,
+  "source": "e42d81cdadbe437afb8661aa93e74c3287000cb9",
+  "old_sha": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+  "dry_sha": "aafc0dc37d48b1b3927b72cb576da6381474f50e7845cfe6206d60095a9ad3f0",
+  "official_sha": "843824f96964a6974b15c276ddaa5c76fd724dd2c2a0d74f2af0fb06c562c6a2",
+  "dry_bytes": 23663112,
+  "official_bytes": 23663112,
+  "old_bytes": 23636436,
+  "delta": 26676,
+  "available_above_reserve": 86888,
+  "payload_count": 791,
+  "dry_stable_payloads": 789,
+  "dry_changed_generated_paths": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/uid_cache.bin"
+  ],
+  "uid_mappings": 378,
+  "old_uid_mappings_unchanged": 377,
+  "old_ctex_exact": 297,
+  "different_scene_bytes": [
+    4
+  ]
+}

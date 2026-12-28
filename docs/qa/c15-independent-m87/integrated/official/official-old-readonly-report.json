@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "hashes": {
+        "save.bak.json": "1d94dab240209ab1a690cb61f8e6741df42903aa17593ccdb28e5236023bcd4a",
+        "save.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.tmp.json": "61c4437163da9581481ca7170edc8f6d3f6de799c808b1f366b8d8f6b1d548ae"
+      },
+      "status": "ok",
+      "stop": "tmp_partial"
+    },
+    {
+      "hashes": {
+        "save.bak.json": "1d94dab240209ab1a690cb61f8e6741df42903aa17593ccdb28e5236023bcd4a",
+        "save.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.tmp.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa"
+      },
+      "status": "newer",
+      "stop": "tmp_written"
+    },
+    {
+      "hashes": {
+        "save.bak.json": "1d94dab240209ab1a690cb61f8e6741df42903aa17593ccdb28e5236023bcd4a",
+        "save.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.tmp.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa"
+      },
+      "status": "newer",
+      "stop": "tmp_verified"
+    },
+    {
+      "hashes": {
+        "save.bak.json": "",
+        "save.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.tmp.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa"
+      },
+      "status": "newer",
+      "stop": "backup_removed"
+    },
+    {
+      "hashes": {
+        "save.bak.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.json": "",
+        "save.tmp.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa"
+      },
+      "status": "newer",
+      "stop": "main_rotated"
+    },
+    {
+      "hashes": {
+        "save.bak.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa",
+        "save.tmp.json": ""
+      },
+      "status": "newer",
+      "stop": "tmp_promoted"
+    }
+  ],
+  "checks": 18,
+  "failure": 0
+}
