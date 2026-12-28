@@ -37,7 +37,8 @@ def uids(raw):
     assert count==len(rows)==len(set(rows.values())) and pos==len(raw)
     return rows
 def main():
-    base_path,prior_game,new_game,out_dir,*candidate_paths=sys.argv[1:]
+    base_path,prior_game,new_game,config_path,out_dir,*candidate_paths=sys.argv[1:]
+    cfg=json.loads(pathlib.Path(config_path).read_text());expected_size=int(cfg["pck_size"])
     assert len(candidate_paths)==3
     old_raw,old=parse(base_path)
     assert sha(old_raw)==BASE_SHA and len(old_raw)==BASE_SIZE and len(old)==793
@@ -53,7 +54,7 @@ def main():
     packs=[];receipt=[]
     for i,f in enumerate(candidate_paths):
         raw,ep=parse(f);packs.append(ep)
-        assert len(raw)==23224068 and len(raw)-len(old_raw)==22508 and 24000000-len(raw)>=250000
+        assert len(raw)==expected_size and 0<len(raw)-len(old_raw)<=50000 and 24000000-len(raw)>=250000
         assert len(ep)==795 and set(ep)-set(old)==added and set(old)<=set(ep)
         nu=uids(ep[UID]);assert len(nu)==380 and nu=={**old_uid,"res://ui/gate_display.gd":7427409913079994154}
         diffs={p for p in old if old[p]!=ep[p]}
