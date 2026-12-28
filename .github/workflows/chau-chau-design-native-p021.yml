@@ -69,7 +69,7 @@ jobs:
           set -euo pipefail
           export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/hopper-design-XXXX")"
           out="$RUNNER_TEMP/review"
-          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path target/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/chau-chau-design/capture.gd" -- "$out" "$SKIN" 2>&1 | tee "$out/capture.log"
+          xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --verbose --path target/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/chau-chau-design/capture.gd" -- "$out" "$SKIN" 2>&1 | tee "$out/capture.log"
           ! grep -E 'SCRIPT ERROR|FAIL CAPTURE:' "$out/capture.log"
           grep -E 'HOPPER-DESIGN ACTUAL_NATIVE checks=[1-9][0-9]* failed=0 routes=22 screens=70' "$out/capture.log"
           (cd "$out"; sha256sum *.png review.json > SHA256SUMS)
