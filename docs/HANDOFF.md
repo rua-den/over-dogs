@@ -1,3 +1,9 @@
+# Cập nhật 28/12/2026 · patch029
+
+Viễn chinh vô tận đã triển khai theo [đặc tả](EXPEDITION.md), sau M90 đã đọc kết; M91 tùy chọn, không thêm màn campaign. Xem [kết quả thật & cách chơi native](qa/patch029/README.md). Đây là game source đã qua cổng native/local Web; không đồng nghĩa public Site đã cập nhật. Save v6 chỉ khi thắng Viễn chinh lần đầu; dùng Godot 4.8 mới, không downgrade.
+
+---
+
 # Bàn giao • 24/12/2026
 
 **Bước 4 có bản kỹ thuật đủ 60 màn, 12 cún và các mode chính** từ đợt phát triển 24/12/2026 (chủ dự án cho code 14:47 ICT). Chưa nghiệm thu phát hành, nghệ thuật/thiết bị/người chơi thật. Bản PC 20 màn tại `14be91d` vẫn là mốc để thử với người lạ, **chưa có kết quả Cổng A**. [Quyết định và phạm vi](PLAN.md).

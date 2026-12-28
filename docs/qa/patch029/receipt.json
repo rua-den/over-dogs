@@ -1,0 +1,688 @@
+{
+  "source": "936b552df151b5804d076db128864f14cb563725",
+  "local_same_tree_pin": "12aee7b3864b385c5c81d0d813dd0c428fa10e44",
+  "source_root_tree": "22a303b96699ae58f94dc61df558e0f10581d4aa",
+  "game_tree": "d568ea6e01d179d7cdaaec88feb7e6d36d8bbb81",
+  "base_main": "60e7b966ec680d7c277f1d43c431365d4a25e165",
+  "version": "28.12.2026-patch029",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "rules": {
+    "version": 1,
+    "seed": 20261228,
+    "config_sha256": "a8c03ab8dcac72451583f2a8827ac4458b48ebb5e459155278eaf6c1773aac23",
+    "stage_fixture_signature": "937b149bc7e0e203cd4d5ce77a07667ea84fcb11cd5aed3ec01c4c5ccc77b657",
+    "new_campaign_ids": 0,
+    "new_art": 0,
+    "biome_arena_stage_ids": [
+      3,
+      12,
+      79
+    ],
+    "wave_cap": 1000000,
+    "threat_plateau": 13500000,
+    "threat_step": 320000
+  },
+  "native": {
+    "passed": 141,
+    "failed": 0,
+    "exit": 0,
+    "raw_log_sha256": "1c8d777a83a4729041362bdc044998013ed1addf9184a4fcb9c8a2cf552c3f8c",
+    "test_files": [
+      "tests/test_balance_stages.gd",
+      "tests/test_battle_inspector_layout.gd",
+      "tests/test_battle_rules.gd",
+      "tests/test_battle_skills.gd",
+      "tests/test_battle_speed.gd",
+      "tests/test_browsing_music.gd",
+      "tests/test_build_version.gd",
+      "tests/test_c13_dom.gd",
+      "tests/test_c13_relay_pilot.gd",
+      "tests/test_c13_relay_ui.gd",
+      "tests/test_c13_relay_ui_dom.gd",
+      "tests/test_c13_relay_vacancy.gd",
+      "tests/test_c13_restoration_progress.gd",
+      "tests/test_c14_paired_repair.gd",
+      "tests/test_c15_supply_guard.gd",
+      "tests/test_c15_supply_progress.gd",
+      "tests/test_c16_gate_pilot.gd",
+      "tests/test_c16_gate_progress.gd",
+      "tests/test_campaign_attempt_log.gd",
+      "tests/test_campaign_corn.gd",
+      "tests/test_campaign_epilogue_ui.gd",
+      "tests/test_campaign_granary.gd",
+      "tests/test_campaign_kiln.gd",
+      "tests/test_campaign_route_save.gd",
+      "tests/test_campaign_well.gd",
+      "tests/test_challenges.gd",
+      "tests/test_chau_chau_idle_art.gd",
+      "tests/test_coach_role_target.gd",
+      "tests/test_coc_tia_art.gd",
+      "tests/test_cua_dong_idle_art.gd",
+      "tests/test_cua_san_ho_idle_art.gd",
+      "tests/test_daily_gameplay.gd",
+      "tests/test_daily_quests.gd",
+      "tests/test_daily_ui.gd",
+      "tests/test_dog_skill_milestones.gd",
+      "tests/test_doi_kho_idle_art.gd",
+      "tests/test_engagement_route.gd",
+      "tests/test_exchange_locale.gd",
+      "tests/test_exchange_shop.gd",
+      "tests/test_expedition_generator.gd",
+      "tests/test_expedition_receipts.gd",
+      "tests/test_expedition_ui.gd",
+      "tests/test_first_fight_coach.gd",
+      "tests/test_floodplain_current.gd",
+      "tests/test_floodplain_route.gd",
+      "tests/test_floodplain_rules.gd",
+      "tests/test_gear_bonus_receipt.gd",
+      "tests/test_golden_legacy_run_assets.gd",
+      "tests/test_golden_yard_run_layers.gd",
+      "tests/test_icon_art_v2.gd",
+      "tests/test_icon_late_nav_lane.gd",
+      "tests/test_icon_nav_lane.gd",
+      "tests/test_intro_input_guard.gd",
+      "tests/test_inventory_dock.gd",
+      "tests/test_inventory_grid_pages.gd",
+      "tests/test_late_terrain.gd",
+      "tests/test_late_terrain_runtime.gd",
+      "tests/test_leather_vest.gd",
+      "tests/test_level_hint_target.gd",
+      "tests/test_locale_daily_photo.gd",
+      "tests/test_locale_playable_route.gd",
+      "tests/test_locale_preferences.gd",
+      "tests/test_locale_yard_route.gd",
+      "tests/test_magnet_launch.gd",
+      "tests/test_magnet_satellite.gd",
+      "tests/test_magnet_shield.gd",
+      "tests/test_meta_meals.gd",
+      "tests/test_meta_player.gd",
+      "tests/test_meta_stats.gd",
+      "tests/test_milo_v002_red_collar.gd",
+      "tests/test_mirror_ice.gd",
+      "tests/test_mirror_port.gd",
+      "tests/test_mirror_signal.gd",
+      "tests/test_mobile_clarity.gd",
+      "tests/test_mobile_meal_art.gd",
+      "tests/test_modern_theme.gd",
+      "tests/test_oc_buou_idle_art.gd",
+      "tests/test_patch023_ui_clarity.gd",
+      "tests/test_photo_download.gd",
+      "tests/test_playtest.gd",
+      "tests/test_raincoat.gd",
+      "tests/test_ran_nuoc_idle_art.gd",
+      "tests/test_recovered_run_wardrobe.gd",
+      "tests/test_recovery_guide.gd",
+      "tests/test_recovery_route.gd",
+      "tests/test_recruit_relay.gd",
+      "tests/test_review_fixes.gd",
+      "tests/test_save_migration.gd",
+      "tests/test_save_store.gd",
+      "tests/test_setup_basic_preview.gd",
+      "tests/test_sim_parity.gd",
+      "tests/test_sim_rules.gd",
+      "tests/test_space_progress_receipts.gd",
+      "tests/test_split_spores.gd",
+      "tests/test_tactical_learning.gd",
+      "tests/test_terrain_duplicate_export.gd",
+      "tests/test_tower_ground_binding.gd",
+      "tests/test_tower_ui_save.gd",
+      "tests/test_ui_art_sampling.gd",
+      "tests/test_ui_bag_pup_names.gd",
+      "tests/test_ui_battle_audio.gd",
+      "tests/test_ui_flow.gd",
+      "tests/test_ui_frame_stats.gd",
+      "tests/test_ui_gear_lookup.gd",
+      "tests/test_ui_gear_shared_art.gd",
+      "tests/test_ui_icon_dog_gear.gd",
+      "tests/test_ui_journey.gd",
+      "tests/test_ui_main.gd",
+      "tests/test_ui_poses.gd",
+      "tests/test_ui_profile.gd",
+      "tests/test_ui_remaining_screens.gd",
+      "tests/test_ui_result_width.gd",
+      "tests/test_ui_roster.gd",
+      "tests/test_ui_shaped_symbols.gd",
+      "tests/test_ui_skills.gd",
+      "tests/test_ui_wardrobe.gd",
+      "tests/test_ui_wardrobe_origin.gd",
+      "tests/test_ui_wardrobe_part2.gd",
+      "tests/test_ui_wardrobe_part3.gd",
+      "tests/test_ui_yard_bounds.gd",
+      "tests/test_urban_cable.gd",
+      "tests/test_urban_light.gd",
+      "tests/test_vang_legacy_run_assets.gd",
+      "tests/test_vang_yard_run_layers.gd",
+      "tests/test_void_contact.gd",
+      "tests/test_web_motion_preference.gd",
+      "tests/test_weekly_main_save.gd",
+      "tests/test_weekly_ui.gd",
+      "tests/test_wind_lagoon.gd",
+      "tests/test_wind_lighthouse.gd",
+      "tests/test_wind_pass.gd",
+      "tests/test_yard_arrival_facing.gd",
+      "tests/test_yard_compact_actions.gd",
+      "tests/test_zn_map_save.gd",
+      "tests/test_zo_map_save.gd",
+      "tests/test_zr_map_save.gd",
+      "tests/test_zs_broodmother78.gd",
+      "tests/test_zs_hold77.gd",
+      "tests/test_zs_map_save.gd",
+      "tests/test_zu_map_save.gd",
+      "tests/test_zw_map_save.gd"
+    ]
+  },
+  "independent_legacy": {
+    "authored_and_side_rows": 93,
+    "battles": 186,
+    "ticks": 21236,
+    "identical_game_trace_sha256": "adaaa5065bfecc34f85ef681b311ad639af8098e71e4215e935c920f60ae7b1d",
+    "scoped_pass": true
+  },
+  "independent_persistent_wave_progress": {
+    "actual_profiles": 3,
+    "paid_waves": 240,
+    "saved_reopened_every_wave": true,
+    "later_v6_stop_cases": 18,
+    "assertions": 2079,
+    "failures": 0,
+    "receipt_test_default": 116,
+    "raw_trace_sha256": "f75e8bf6cb204c58765f68c3188217b01417286c71fa3f1f002ed5c0e30dd23d",
+    "cap_replay_days_model": [
+      5,
+      0,
+      4
+    ],
+    "prior_rejected_budget_days": [
+      29,
+      19,
+      30
+    ]
+  },
+  "generator": {
+    "assertions": 96208,
+    "stages": 4008,
+    "event_on_off_pairs": 44,
+    "actual_battle_win_loss_pairs": [
+      34,
+      10
+    ],
+    "generated_stage_pairs_pinned": true
+  },
+  "native_ui": {
+    "native_cases": [
+      "VI320 WIN",
+      "EN412 WIN",
+      "VI320 W3 natural LOSS and same-wave retry",
+      "EN412 failed save and actual retry"
+    ],
+    "assertions": [
+      111,
+      111,
+      105,
+      102
+    ],
+    "frame_pngs": 30,
+    "scaled_software_renderer": true,
+    "audio_dummy_teardown_warning": "One native VI accelerated test emitted existing battle.ogg release warning; other 3 clean; no audio acceptance."
+  },
+  "packages": {
+    "release": {
+      "pck": "8a322cd1be83d9a08f92797fe8e126f2ffc09a5f878a079d24eebb3391d755c4",
+      "size": 23348064,
+      "delta": 21668,
+      "headroom_above_reserve": 401936,
+      "entries": 802,
+      "preserved_encoded_textures": 299,
+      "old_exact_uids": 381,
+      "new_uids": {
+        "res://meta/expedition.gd": "2029386798881035704",
+        "res://ui/screens/expedition.gd": "3058716821457663973"
+      },
+      "added": [
+        "data/expedition.json",
+        "meta/expedition.gd.remap",
+        "meta/expedition.gdc",
+        "ui/screens/expedition.gd.remap",
+        "ui/screens/expedition.gdc"
+      ],
+      "changed": [
+        ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+        ".godot/global_script_class_cache.cfg",
+        ".godot/uid_cache.bin",
+        "battle/dog_battle.gdc",
+        "meta/player.gdc",
+        "project.binary",
+        "save/save_store.gdc",
+        "ui/battle_screen.gdc",
+        "ui/board.gdc",
+        "ui/i18n/catalog_yard.gdc",
+        "ui/i18n/game_locale.gdc",
+        "ui/main.gdc",
+        "ui/result_panel.gdc",
+        "ui/screens/home.gdc"
+      ],
+      "byte_identical_stable_payloads": 800
+    },
+    "repeat": {
+      "pck": "0cd0f631e2b810812e4a85ba3eb98421f21f1a6e128648a49c5b1a68f14deab5",
+      "size": 23348064,
+      "delta": 21668,
+      "headroom_above_reserve": 401936,
+      "entries": 802,
+      "preserved_encoded_textures": 299,
+      "old_exact_uids": 381,
+      "new_uids": {
+        "res://meta/expedition.gd": "2029386798881035704",
+        "res://ui/screens/expedition.gd": "3058716821457663973"
+      },
+      "added": [
+        "data/expedition.json",
+        "meta/expedition.gd.remap",
+        "meta/expedition.gdc",
+        "ui/screens/expedition.gd.remap",
+        "ui/screens/expedition.gdc"
+      ],
+      "changed": [
+        ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+        ".godot/global_script_class_cache.cfg",
+        ".godot/uid_cache.bin",
+        "battle/dog_battle.gdc",
+        "meta/player.gdc",
+        "project.binary",
+        "save/save_store.gdc",
+        "ui/battle_screen.gdc",
+        "ui/board.gdc",
+        "ui/i18n/catalog_yard.gdc",
+        "ui/i18n/game_locale.gdc",
+        "ui/main.gdc",
+        "ui/result_panel.gdc",
+        "ui/screens/home.gdc"
+      ],
+      "byte_identical_stable_payloads": 800
+    },
+    "debug": {
+      "pck": "21c945ab9c937a3ac3dae1fb3bb69e73b6b4b9e1694989d7f13990d4e494ac58",
+      "size": 23348064,
+      "delta": 21668,
+      "headroom_above_reserve": 401936,
+      "entries": 802,
+      "preserved_encoded_textures": 299,
+      "old_exact_uids": 381,
+      "new_uids": {
+        "res://meta/expedition.gd": "2029386798881035704",
+        "res://ui/screens/expedition.gd": "3058716821457663973"
+      },
+      "added": [
+        "data/expedition.json",
+        "meta/expedition.gd.remap",
+        "meta/expedition.gdc",
+        "ui/screens/expedition.gd.remap",
+        "ui/screens/expedition.gdc"
+      ],
+      "changed": [
+        ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+        ".godot/global_script_class_cache.cfg",
+        ".godot/uid_cache.bin",
+        "battle/dog_battle.gdc",
+        "meta/player.gdc",
+        "project.binary",
+        "save/save_store.gdc",
+        "ui/battle_screen.gdc",
+        "ui/board.gdc",
+        "ui/i18n/catalog_yard.gdc",
+        "ui/i18n/game_locale.gdc",
+        "ui/main.gdc",
+        "ui/result_panel.gdc",
+        "ui/screens/home.gdc"
+      ],
+      "byte_identical_stable_payloads": 800
+    },
+    "each_candidate_native_decoded_textures": 299,
+    "each_candidate_native_mip_base_levels": 1125,
+    "private_primary_zip": {
+      "filename": "OverDogs-patch029-candidate-web-936b552d.zip",
+      "bytes": 34183451,
+      "sha256": "844b108ba9280af7be2cad68ed25b5972927dc2938b9511305010423e762ce70"
+    },
+    "published_site": "NOT_CHANGED"
+  },
+  "actual_web_fresh_regression": {
+    "receipt_sha256": "bdaf5736536be9304bd4e7298d8d8b7212badbdfd17c1ef194b1a24d6378a667",
+    "result": "PASS_ACTUAL_RELEASE_GAMEPLAY",
+    "cases": [
+      {
+        "id": "candidate-mouse-reduce",
+        "status": "PASS",
+        "frames": 15
+      },
+      {
+        "id": "candidate-mouse-no-preference",
+        "status": "PASS",
+        "frames": 15
+      },
+      {
+        "id": "candidate-touch-reduce",
+        "status": "PASS",
+        "frames": 15
+      },
+      {
+        "id": "candidate-touch-no-preference",
+        "status": "PASS",
+        "frames": 15
+      },
+      {
+        "id": "candidate-debug-mouse-reduce",
+        "status": "PASS",
+        "frames": 15
+      },
+      {
+        "id": "candidate-debug-mouse-no-preference",
+        "status": "PASS",
+        "frames": 15
+      }
+    ],
+    "verdict": {
+      "candidatePassed": true,
+      "actualReleasePasses": 4,
+      "actualDebugPasses": 2,
+      "actualTouchPasses": 2
+    }
+  },
+  "actual_web_expedition": [
+    {
+      "case": "vi320-release-official",
+      "receipt_sha256": "e3df0c180e372171861a4ebb38b5b7c745623add0e0c09d0be1d8928e39b6001",
+      "frames": 13,
+      "frame_hashes": [
+        {
+          "label": "01-yard",
+          "sha": "92fd2bb537bdce5eb6d978557817a3c3cef7312e603d3f352617af0963bdf157",
+          "width": 320,
+          "height": 568,
+          "wall": 1798469982413
+        },
+        {
+          "label": "02-preview-wave1",
+          "sha": "a85bd135084fbc5cde59af1d45ef0817b2c56df3ed5a37d463267e9d4d7d3a31",
+          "width": 320,
+          "height": 568,
+          "wall": 1798469983441
+        },
+        {
+          "label": "03-setup-wave1",
+          "sha": "f971b0825265a983e9c766421110d12f358a5de6b6be84e52915402569a40302",
+          "width": 320,
+          "height": 568,
+          "wall": 1798469984376
+        },
+        {
+          "label": "04-arranged-wave1",
+          "sha": "95a226e50e074dccda30e1f0b63383c22df057be68f0d24905df0df49d97129a",
+          "width": 320,
+          "height": 568,
+          "wall": 1798469985732
+        },
+        {
+          "label": "05-live-wave1",
+          "sha": "25abd1fb0bfd6b87e9964a2b187b3e05dbcfaef7a976e4ea8220d94b8ba6695d",
+          "width": 320,
+          "height": 568,
+          "wall": 1798469987798
+        },
+        {
+          "label": "06-result-wave1",
+          "sha": "529a4a6612cab01b2f83951d94a57f1809ca21a321921abec7cbf13e052b5b84",
+          "width": 320,
+          "height": 568,
+          "wall": 1798470003811
+        },
+        {
+          "label": "07-setup-wave2",
+          "sha": "651b437aad48250a2838e40c8e797177ba43419996ece95e0842f40885760a14",
+          "width": 320,
+          "height": 568,
+          "wall": 1798470005050
+        },
+        {
+          "label": "08-live-wave2",
+          "sha": "49c8bd89b4a52c75754acf9cb6a8f620d567280da3d18d3856a52d5efd5a8456",
+          "width": 320,
+          "height": 568,
+          "wall": 1798470007468
+        },
+        {
+          "label": "09-result-wave2",
+          "sha": "c8d724a31473b59ba6d4e7f4c43e454d0faa34983cd76ea8da361a39309d5459",
+          "width": 320,
+          "height": 568,
+          "wall": 1798470023699
+        },
+        {
+          "label": "10-yard-after-two",
+          "sha": "82fc009f7ca0abdebcd5ad9ea0e9f78c8f02f0c8f196ae79a50f1ea6e5e287c1",
+          "width": 320,
+          "height": 568,
+          "wall": 1798470025062
+        },
+        {
+          "label": "11-yard-saved",
+          "sha": "b53f5f1f4e12ac68957aa507c6248119da6cbc1403560083957eea0105e88e57",
+          "width": 320,
+          "height": 568,
+          "wall": 1798470025532
+        },
+        {
+          "label": "12-cold-yard",
+          "sha": "2a083b03267c909bbb0ab586405e297c1eb70c5e3fd05c7a9856892ae6784b32",
+          "width": 320,
+          "height": 568,
+          "wall": 1798470031544
+        },
+        {
+          "label": "13-cold-wave3-preview",
+          "sha": "07a54ef93bef2741a1c15b739155151417a01e09947eae9e77eebb9316c35201",
+          "width": 320,
+          "height": 568,
+          "wall": 1798470032526
+        }
+      ],
+      "body_sha256": "8a322cd1be83d9a08f92797fe8e126f2ffc09a5f878a079d24eebb3391d755c4",
+      "actual_two_gets": 2,
+      "before_wallet": [
+        24100,
+        160
+      ],
+      "w1_wallet": [
+        24570,
+        163
+      ],
+      "w2_wallet": [
+        25060,
+        166
+      ],
+      "cold_wave_watermark": 2,
+      "input": "touch",
+      "fixture_sha256": "75f16bd9b440c438e7f563f1d9e48542b3198615552620512e4e78df0868b3d4",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "case": "en412-debug-official",
+      "receipt_sha256": "a47751e5cb092ced6caec1ef6ea5f770e2ef776a5e023f36befb743896c5aded",
+      "frames": 13,
+      "frame_hashes": [
+        {
+          "label": "01-yard",
+          "sha": "966f0c45092582dbf7ed99c543558ee9f0c53889725633e31ea05a753eaf5391",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470077769
+        },
+        {
+          "label": "02-preview-wave1",
+          "sha": "76e2d344ed70c38d0f7eac158280e981c373941660943a84662f10a51ec702a9",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470079415
+        },
+        {
+          "label": "03-setup-wave1",
+          "sha": "97d138c9fdd23fadbacd53e852bbfc2120e6a76f6d9e39647b6c0285c3743bc1",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470080855
+        },
+        {
+          "label": "04-arranged-wave1",
+          "sha": "68a44cc6bc9ed3cd92a3edd062a83e9a63b3d6fd80f488758f91dad7c5470e9a",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470082652
+        },
+        {
+          "label": "05-live-wave1",
+          "sha": "23113d0ccdf923f91f8d400ca429b4dfd6650e0f68e0bd2b2ebfddf7634e4926",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470085432
+        },
+        {
+          "label": "06-result-wave1",
+          "sha": "fa9c3197d7c7b7714cbca654cee1e0f3b0a0d21061dff5dd79b8190391e23efd",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470101257
+        },
+        {
+          "label": "07-setup-wave2",
+          "sha": "d2371555ab1cd1e93ab2e0ca2b0af6fadf4fceeae866f8063b25c51aa7cf8675",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470102791
+        },
+        {
+          "label": "08-live-wave2",
+          "sha": "9abda34cd4f044ef343b7a69f9d46762ca1aae94f651c58974fe6b159dce88e9",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470105447
+        },
+        {
+          "label": "09-result-wave2",
+          "sha": "df1596f2a5467b9a881592c73627b3e6aa767564a756ccf06e30db45510619de",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470122705
+        },
+        {
+          "label": "10-yard-after-two",
+          "sha": "2702d6293860e7fdde2ca6d01e35e83339143c4b91a269464d13bf8974334315",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470124728
+        },
+        {
+          "label": "11-yard-saved",
+          "sha": "d24706d4f8f50140068770b5567558dcd359e7394695597ea6b6ab1ebeb5c6fc",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470125693
+        },
+        {
+          "label": "12-cold-yard",
+          "sha": "113e0c4fd298368409d8b5c84d87ad343c497166f088e78b7a5e4c610a8b8742",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470133758
+        },
+        {
+          "label": "13-cold-wave3-preview",
+          "sha": "44f35426a0680ce5560b9e245bd21cd20eb3a2ca0cf68e6ca3fdad67f67bc2ab",
+          "width": 412,
+          "height": 915,
+          "wall": 1798470135272
+        }
+      ],
+      "body_sha256": "21c945ab9c937a3ac3dae1fb3bb69e73b6b4b9e1694989d7f13990d4e494ac58",
+      "actual_two_gets": 2,
+      "before_wallet": [
+        24100,
+        160
+      ],
+      "w1_wallet": [
+        24570,
+        163
+      ],
+      "w2_wallet": [
+        25060,
+        166
+      ],
+      "cold_wave_watermark": 2,
+      "input": "mouse",
+      "fixture_sha256": "75f16bd9b440c438e7f563f1d9e48542b3198615552620512e4e78df0868b3d4",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  ],
+  "initial_rejected_transport_preflights": [
+    {
+      "case": "vi320-touch-actual-five",
+      "receipt_sha256": "d448b4ae9123d2b38d518780c7c907d90100ee9871615375c41fd54527a52771",
+      "status": "FAIL",
+      "frames_received": 0,
+      "observed": "no browser executable before launch"
+    },
+    {
+      "case": "vi320-touch-actual-five-r2",
+      "receipt_sha256": "3a4bf76cf8bf31c53c7cff20eb94244766c5f2a72ae64e49888561666d284497",
+      "status": "FAIL",
+      "frames_received": 1,
+      "observed": "after all server bytes, CDP loadingFailed ERR_ABORTED; full body witness missing. Not a pass."
+    }
+  ],
+  "evidence_screens": [
+    {
+      "path": "docs/qa/patch029/native-vi320-wave1-preview.png",
+      "sha256": "7997e4ee88195c8761387ebfd1b9c729d8b716e69a7f6f7387bf38ddd8d395d6",
+      "source": "actual Godot framebuffer or Chromium compositor; QA fixture, not user save"
+    },
+    {
+      "path": "docs/qa/patch029/native-vi320-wave3-natural-loss.png",
+      "sha256": "ce2c3e4dbc49a4d76176c5ee49f731db62fd478fe567cedc6dbfaf1279cdcc7d",
+      "source": "actual Godot framebuffer or Chromium compositor; QA fixture, not user save"
+    },
+    {
+      "path": "docs/qa/patch029/native-en412-save-failure.png",
+      "sha256": "afce38efb21f676e34a0eb159c75e82d98eb46b8c33d854ad7d0bb2446ed6530",
+      "source": "actual Godot framebuffer or Chromium compositor; QA fixture, not user save"
+    },
+    {
+      "path": "docs/qa/patch029/web-vi320-wave1-live.png",
+      "sha256": "25abd1fb0bfd6b87e9964a2b187b3e05dbcfaef7a976e4ea8220d94b8ba6695d",
+      "source": "actual Godot framebuffer or Chromium compositor; QA fixture, not user save"
+    },
+    {
+      "path": "docs/qa/patch029/web-vi320-result.png",
+      "sha256": "529a4a6612cab01b2f83951d94a57f1809ca21a321921abec7cbf13e052b5b84",
+      "source": "actual Godot framebuffer or Chromium compositor; QA fixture, not user save"
+    },
+    {
+      "path": "docs/qa/patch029/web-en412-cold-wave3.png",
+      "sha256": "44f35426a0680ce5560b9e245bd21cd20eb3a2ca0cf68e6ca3fdad67f67bc2ab",
+      "source": "actual Godot framebuffer or Chromium compositor; QA fixture, not user save"
+    }
+  ],
+  "not_run": [
+    "physical Android",
+    "Windows exporter/play",
+    "human retention",
+    "public Site deployment",
+    "new eight-direction art",
+    "independent W5 graphical bonus capture"
+  ],
+  "scope_notes": [
+    "Fixed v1 deterministic integer generator, not one million authored unique scenes; versioned save rule and finite threat plateau.",
+    "A checksum-valid old v5 progress is never clamped by new schema; first successful wave writes v6, older binary refuses write; real old-reader stop cases14/14.",
+    "No guarantee of hardware FPS; no personal user profile injected in QA; only existing earned fixture."
+  ],
+  "verdict": "GO scoped source/native & local official Web release/debug. Maintain public deployment hold."
+}

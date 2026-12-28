@@ -26,3 +26,6 @@
 - So sánh thật tại cùng 3 profile M90, bằng chi tiêu Player và giới hạn replay cũ, tới wave80: profile 17.6m/440k (29/19/30 ngày replay-cap trong phép thử) bị loại. Chọn tổng threat plateau 13.5m và bước 320k, tutorial riêng W1–W3; kết quả có thể vượt W1–80 với 5/0/4 ngày replay-cap trong mô hình native. Đây không phải số ngày người thật đã chơi.
 - Generator khóa SHA256 cấu hình `a8c03ab8dcac72451583f2a8827ac4458b48ebb5e459155278eaf6c1773aac23`; trong thử nghiệm trước tích hợp, 96.208/96.208 checks, 4.008 encounter. Ở plateau các đội LV40/45 với đồ cũ có nhiều kết quả khác nhau theo đội hình; đội giả lập Lv60 max-build không đại diện người chơi đã đạt cấp60.
 - Quyết định với một triệu wave là giới hạn kỹ thuật, không phải một triệu kịch bản đã viết tay, không phải cam kết số màn mới sau M90. Chỉ tham số và logic sinh được lưu trong runtime.
+
+## Nghiệm thu patch029
+Các quy tắc V1 đã được thực thi. Xem [receipt exact, screenshot thật và hướng dẫn Pull/F5](qa/patch029/README.md). Kết quả ở đó thay cho trạng thái gợi ý trước khi tích hợp; không có public deploy.
