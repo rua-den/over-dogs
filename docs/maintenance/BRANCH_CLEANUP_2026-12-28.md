@@ -7,16 +7,18 @@ Kiểm kê bắt đầu ở main `9a173848`, 197 đầu nhánh và 1.008 commit.
 Patch028 đã fast-forward vào main ở `7c3ae9e6`; toàn bộ nội dung game được giữ nguyên trong commit lưu trữ. Nguồn duy nhất chưa được tích hợp không đồng nghĩa với nội dung nên phát hành: `feature/oc010-octant-contract` là bộ thử nghiệm trình diễn tám hướng, danh sách nhân vật áp dụng còn trống; `qa/foe-lead-bat-reuse-20261227` là thử nghiệm hình dơi đã bị từ chối. Không gộp code/cấu hình cũ của hai nhánh đó vào game. Các PR thử lỗi Web #57, #58 và #60 không đạt; #61 chỉ ghi chẩn đoán; cách sửa thực tế của #59/#62 đã có trên main. #56 là đề xuất tài liệu trước khi C13 và Đốm được triển khai.
 
 ## Chạy trên bản clone của chủ repo
-Dùng Git, GitHub CLI đã đăng nhập và PowerShell 7. Đảm bảo đang ở repo `rua-den/over-dogs` và đã lấy phiên bản script từ main. [Script kiểm tra/xoá 92 nhánh](../../tools/maintenance/cleanup-overdogs-92.ps1), SHA-256 `8b442413ec4bbd8f12482242bb4719aa3098af62dafb774ec2f021f754bba611`.
+Dùng Git và Windows PowerShell 5.1+ / PowerShell 7. **Không cần cài hay đăng nhập GitHub CLI (`gh`).** Script đọc REST công khai của GitHub để kiểm tra repo, toàn bộ danh sách nhánh/SHA/protection và PR mở qua phân trang; không dùng token. Git tự dùng cơ chế xác thực push mà máy chủ repo đã thiết lập. Đảm bảo đang ở repo `rua-den/over-dogs`, đang ở main và đã lấy phiên bản script mới nhất. [Script kiểm tra/xoá 92 nhánh](../../tools/maintenance/cleanup-overdogs-92.ps1), SHA-256 `b3ab1122b070704cb2f89d32874c2041c1f691b019e37c4b4dcd5dc8f0da0a2e`.
 
 ```powershell
-pwsh -File .\tools\maintenance\cleanup-overdogs-92.ps1
+powershell.exe -NoProfile -File .\tools\maintenance\cleanup-overdogs-92.ps1
 ```
 
 Lệnh mặc định chỉ liệt kê. Nếu đã kiểm tra đúng nhánh và đúng trạng thái, chủ repo mới chạy:
 
 ```powershell
-pwsh -File .\tools\maintenance\cleanup-overdogs-92.ps1 -Execute
+powershell.exe -NoProfile -File .\tools\maintenance\cleanup-overdogs-92.ps1 -Execute
 ```
 
-Script chỉ thao tác đúng các tên + SHA trong danh sách cố định, kiểm tra lại main, quan hệ tổ tiên, PR mở, nhánh được bảo vệ và khả năng ghi. Khi tên/SHA đổi, có nhánh di động hoặc quyền không đủ, xem báo cáo thay vì dùng lệnh xoá hàng loạt khác. Tệp này không chứng nhận nhánh nào đã bị xoá khỏi GitHub.
+Script chỉ thao tác đúng các tên + SHA trong danh sách cố định, kiểm tra lại main, quan hệ tổ tiên, PR mở, nhánh được bảo vệ; chỉ `git push --delete` theo lease SHA chính xác và theo lô nguyên tử tối đa 10 nhánh. Quyền push được Git kiểm tại lúc thực thi. Khi tên/SHA đổi, có nhánh di động hoặc quyền không đủ, xem báo cáo thay vì dùng lệnh xoá hàng loạt khác. Tệp này không chứng nhận nhánh nào đã bị xoá khỏi GitHub.
+
+REST công khai có giới hạn lượt đọc. Nếu API trả lỗi 403/429, không đủ dữ liệu bảo vệ hoặc thông tin khác với Git, script dừng an toàn; không bỏ qua kiểm tra để tiếp tục xoá. Nếu dùng PowerShell 7, có thể thay `powershell.exe` bằng `pwsh`. Đã kiểm parser PowerShell 7.4.6, REST thật chỉ đọc và chạy thử luồng xóa trên mô phỏng cách ly; chưa chạy xoá thật. Windows PowerShell 5.1 chưa được thử trực tiếp.

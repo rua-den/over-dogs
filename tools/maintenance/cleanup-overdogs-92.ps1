@@ -1,10 +1,10 @@
 ﻿# OverDogs: exact 92 approved ancestor branches only.
-# Windows PowerShell 5.1+ / PowerShell 7+, git and authenticated gh CLI.
+# Windows PowerShell 5.1+ / PowerShell 7+ and Git only. GitHub REST reads are public; Git uses your usual push authentication.
 # Default is DRY-RUN. Use -Execute only after checking the dry-run report.
 [CmdletBinding()]
 param(
     [switch]$Execute,
-    [ValidateRange(1,10)][int]$BatchSize = 5
+    [ValidateRange(1,10)][int]$BatchSize = 10
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -170,16 +170,49 @@ function Get-Heads {
     if (-not $map.ContainsKey('main')) { throw 'Remote main not found.' }
     return ,$map
 }
-function Read-GhPages {
+# GitHub public reads only: hard-coded host/repo, no token or credential access.
+# The default batch size 10 normally stays below the unauthenticated API quota
+# (max 60 requests/hour). A rate limit, redirect, auth challenge or uncertain
+# metadata stops the run rather than skipping protection checks.
+$script:PublicHeaders = @{
+    'Accept' = 'application/vnd.github+json'
+    'X-GitHub-Api-Version' = '2022-11-28'
+    'User-Agent' = 'OverDogs-Branch-Cleanup'
+    'Cache-Control' = 'no-cache'
+}
+function Invoke-PublicRest {
+    param([string]$Endpoint)
+    if (-not ($Endpoint -ceq "repos/$RepoName" -or
+              $Endpoint.StartsWith("repos/$RepoName/branches?per_page=100&page=", [System.StringComparison]::Ordinal) -or
+              $Endpoint.StartsWith("repos/$RepoName/pulls?state=open&per_page=100&page=", [System.StringComparison]::Ordinal))) {
+        throw 'Unexpected public REST endpoint; stop.'
+    }
+    try {
+        $response = Invoke-RestMethod -Method Get -Uri ("https://api.github.com/" + $Endpoint) `
+            -Headers $script:PublicHeaders -UseBasicParsing -TimeoutSec 30 -MaximumRedirection 0 -ErrorAction Stop
+    } catch {
+        throw ("Public GitHub REST verification unavailable (HTTP/rate limit/network). " +
+            "No further deletion can be justified; wait and rerun. " + $_.Exception.Message)
+    }
+    if ($null -eq $response) { throw "Empty/ambiguous GitHub response for $Endpoint." }
+    return ,$response
+}
+function Read-PublicPages {
     param([string]$Endpoint)
     $all = @()
     for ($page=1; $page -le 100; $page++) {
         $sep = if ($Endpoint.Contains('?')) { '&' } else { '?' }
         $path = "$Endpoint${sep}per_page=100&page=$page"
-        $lines = @(Must-Cli -Program gh -Argv @('api','--hostname','github.com','--method','GET',$path))
-        $json = ($lines -join "`n").Trim()
-        if (-not $json.StartsWith('[')) { throw "Expected GitHub list response for $Endpoint" }
-        $items = @(ConvertFrom-Json -InputObject $json | Where-Object { $null -ne $_ })
+        $response = Invoke-PublicRest -Endpoint $path
+        if ($response -isnot [System.Array]) {
+            throw "Expected array response from GitHub for $Endpoint; stop."
+        }
+        $items = @()
+        foreach ($item in $response) {
+            if ($null -eq $item) { throw "Null row in GitHub response for $Endpoint." }
+            $items += $item
+        }
+        if ($items.Count -gt 100) { throw "Invalid page size for $Endpoint." }
         $all += $items
         if ($items.Count -lt 100) { return $all }
     }
@@ -187,7 +220,7 @@ function Read-GhPages {
 }
 function Get-BranchMeta {
     $result = [System.Collections.Generic.Dictionary[string,object]]::new([System.StringComparer]::Ordinal)
-    foreach ($item in @(Read-GhPages -Endpoint "repos/$RepoName/branches")) {
+    foreach ($item in @(Read-PublicPages -Endpoint "repos/$RepoName/branches")) {
         if ($null -eq $item.PSObject.Properties['protected'] -or
             $item.protected -isnot [bool] -or
             $item.commit.sha -notmatch '^[0-9a-f]{40}$') {
@@ -202,7 +235,14 @@ function Get-BranchMeta {
 }
 function Get-PRProtected {
     $set = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
-    foreach ($pr in @(Read-GhPages -Endpoint "repos/$RepoName/pulls?state=open")) {
+    $seen = [System.Collections.Generic.HashSet[int]]::new()
+    foreach ($pr in @(Read-PublicPages -Endpoint "repos/$RepoName/pulls?state=open")) {
+        if ($null -eq $pr.PSObject.Properties['number'] -or
+            $null -eq $pr.PSObject.Properties['state'] -or
+            $pr.state -cne 'open' -or
+            -not $seen.Add([int]$pr.number)) {
+            throw 'Invalid/duplicate open PR row; cannot safely rule out an active review.'
+        }
         # Conservatively protect every open PR source and base name, including drafts.
         if ($null -eq $pr.head -or $null -eq $pr.base -or
             [string]::IsNullOrWhiteSpace([string]$pr.head.ref) -or
@@ -293,8 +333,9 @@ $report = [ordered]@{
 $failure = $null
 try {
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'Install Git first.' }
-    if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
-        throw 'Install GitHub CLI (gh), then run gh auth login --hostname github.com.'
+    # Enable TLS 1.2 for Windows PowerShell 5.1's .NET HTTP client.
+    if ($PSVersionTable.PSVersion.Major -le 5) {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     }
     [void](Must-Cli -Program git -Argv @('rev-parse','--show-toplevel'))
     # Refuse any clone/fetch/push endpoint other than the intended repository.
@@ -305,13 +346,20 @@ try {
         $fetchUrls[0] -notmatch $legalUrl -or $pushUrls[0] -notmatch $legalUrl) {
         throw 'Origin must resolve exactly to GitHub rua-den/over-dogs for fetch and push.'
     }
-    [void](Must-Cli -Program gh -Argv @('auth','status','--hostname','github.com'))
-    # Verify authenticated account has push access (do not expose credentials).
-    $permJson = @(Must-Cli -Program gh -Argv @('api','--hostname','github.com','--method','GET',"repos/$RepoName")) -join "`n"
-    $repoMeta = ConvertFrom-Json -InputObject $permJson
-    if ($repoMeta.full_name -ine $RepoName -or $null -eq $repoMeta.PSObject.Properties['permissions'] -or
-        $repoMeta.permissions.push -ne $true) {
-        throw 'Authenticated gh account lacks verified push access to the intended repository.'
+    # Public REST reads must actually describe the intended public repo. No
+    # private-protection assumptions. Actual push access is decided by normal Git
+    # authentication and atomically checked by the remote during -Execute.
+    $repoMeta = Invoke-PublicRest -Endpoint "repos/$RepoName"
+    foreach ($field in @('full_name','private','visibility','archived','disabled','default_branch')) {
+        if ($null -eq $repoMeta.PSObject.Properties[$field]) {
+            throw "Repository metadata incomplete: $field"
+        }
+    }
+    if ($repoMeta.full_name -ine $RepoName -or $repoMeta.private -isnot [bool] -or
+        $repoMeta.private -or $repoMeta.visibility -cne 'public' -or
+        $repoMeta.archived -isnot [bool] -or $repoMeta.disabled -isnot [bool] -or
+        $repoMeta.archived -or $repoMeta.disabled -or $repoMeta.default_branch -cne 'main') {
+        throw 'Expected the exact active public rua-den/over-dogs repository with default main.'
     }
     $snap = Get-Snapshot
     $report.LastVerifiedMain = $snap.Main
