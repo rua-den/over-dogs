@@ -16,6 +16,7 @@ signal skipped
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const Lamps := preload("res://ui/paired_lamps.gd")
+const Supply := preload("res://ui/supply_display.gd")
 const Relay := preload("res://ui/relay_display.gd")
 const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
@@ -55,6 +56,8 @@ var range_id: int = -1
 var setup_preview: Dictionary = {}
 var fighting: bool = false
 var _split_display_finished := false
+var supply_view := Supply.new()
+var supply_suggestion := false
 var banner: Label
 var card: PanelContainer
 
@@ -230,11 +233,14 @@ func _notification(what: int) -> void:
 func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = []) -> void:
 	_cancel_drag()
 	sim = source
+	supply_view.setup(sim)
 	fighting = in_fight
 	_split_display_finished = false
 	# Only the explicitly namespaced Tower mode gains its own arena. Numeric
 	# campaign and weekly/other string IDs retain their original paths.
 	background = load("res://assets/bg/ground-thap-den.webp") if source.stage.get("mode") == "tower" else background_for(int(source.stage.id) if source.stage.id is int or source.stage.id is float else 0)
+	if Supply.active(source.stage):
+		background = load("res://assets/bg/ground-vuon-den.webp")
 	queue_redraw()
 	clear_effects()
 	_sweep_left.clear()
@@ -588,7 +594,15 @@ func begin_tick() -> void:
 
 
 ## Trả chuỗi mô tả chỗ lệch đầu tiên so với trận, rỗng khi khớp.
+func apply_supply_effect(effect: Dictionary) -> void:
+	supply_view.apply(effect)
+	_terrain_marks.queue_redraw()
+
+
 func mismatch() -> String:
+	if sim != null:
+		var supply_fault := supply_view.mismatch(sim)
+		if not supply_fault.is_empty(): return supply_fault
 	for token: UnitToken in tokens:
 		var unit := token.unit
 		var shown := [token.shown_hp, token.shown_shield, token.shown_gauge, token.shown_cell, token.shown_mark,
@@ -631,7 +645,7 @@ func _layout() -> void:
 
 static func background_for(stage_id: int) -> Texture2D:
 	var chapter := int(GameData.stage(stage_id).get("chapter", 1))
-	if chapter == 14 and ResourceLoader.exists("res://assets/bg/ground-vuon-den.webp"):
+	if chapter in [14,15] and ResourceLoader.exists("res://assets/bg/ground-vuon-den.webp"):
 		return load("res://assets/bg/ground-vuon-den.webp")
 	if chapter == 13 and ResourceLoader.exists("res://assets/bg/ground-buu-tram.webp"):
 		return load("res://assets/bg/ground-buu-tram.webp")
@@ -670,7 +684,7 @@ func advance(ms: float, speed: int) -> void:
 		banner.visible = _banner_left > 0.0
 	_sort()
 	_overlay.queue_redraw()
-	if sim != null and (sim.stage.goal in ["relay","paired_repair"] or sim.stage.has("gust_pattern") or sim.stage.has("mirror_actor") or sim.stage.has("magnet_actor") or sim.stage.has("split_actor")):
+	if sim != null and (sim.stage.goal in ["relay","paired_repair","supply_guard"] or sim.stage.has("gust_pattern") or sim.stage.has("mirror_actor") or sim.stage.has("magnet_actor") or sim.stage.has("split_actor")):
 		_terrain_marks.queue_redraw()
 
 
@@ -690,7 +704,9 @@ func _draw() -> void:
 func _draw_terrain_marks() -> void:
 	if sim == null:
 		return
-	if sim.stage.goal == "relay":
+	if Supply.active(sim.stage):
+		supply_view.draw_field(_terrain_marks,origin,cell_px,tokens,not fighting and supply_suggestion)
+	elif sim.stage.goal == "relay":
 		Relay.draw_board(_terrain_marks, sim, origin, cell_px, fighting)
 	elif sim.stage.goal == "paired_repair":
 		Lamps.draw_board(_terrain_marks,sim,origin,cell_px,fighting)
@@ -840,6 +856,7 @@ func _draw_overlay() -> void:
 		_overlay.draw_line(p,p+Vector2(5,0),Color("#d8efff"),2.0,true)
 	# Bao thóc có quai và đường thắt rõ, không chỉ đánh dấu bằng màu.
 	for cell: int in sim.stage.get("blocked_cells", []):
+		if supply_view.intact.has(cell): continue
 		var c := centre(cell)
 		_overlay.draw_colored_polygon(PackedVector2Array([c+Vector2(-.25,.25)*cell_px,c+Vector2(-.22,-.10)*cell_px,c+Vector2(-.10,-.20)*cell_px,c+Vector2(-.15,-.32)*cell_px,c+Vector2(.14,-.32)*cell_px,c+Vector2(.10,-.20)*cell_px,c+Vector2(.23,-.10)*cell_px,c+Vector2(.26,.25)*cell_px]),Color("#9a703e"))
 		_overlay.draw_line(c+Vector2(-.14,-.18)*cell_px,c+Vector2(.14,-.18)*cell_px,Color("#ffe0a3"),2)
@@ -875,6 +892,7 @@ func _draw_overlay() -> void:
 		_overlay.draw_rect(landing, UiTheme.GOLD, false, 3.0)
 	if not fighting and (selected_id >= 0 or _drag != null):
 		for cell: int in range(PLAYER_FIRST_CELL, COLS * ROWS):
+			if Supply.active(sim.stage) and cell in sim.stage.get("blocked_cells", []): continue
 			_overlay.draw_rect(Rect2(cell_position(cell), Vector2(cell_px, cell_px)).grow(-3), Color(UiTheme.GOLD, 0.7), false, 1.5)
 	var alarm := 0.5 + 0.5 * sin(_pulse * 0.014)
 	for cell: int in danger_cells():
