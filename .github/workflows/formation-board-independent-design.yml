@@ -60,10 +60,11 @@ jobs:
         shell: bash
         env:
           KIND: ${{ steps.pin.outputs.kind }}
+          REF: ${{ steps.pin.outputs.ref }}
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/evidence"; export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/formation-design-XXXX")"
-          xvfb-run -a -s '-screen 0 1920x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --fixed-fps 60 --path target/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/formation-board-design/capture.gd" -- "$out" "$KIND" 2>&1 | tee "$out/capture.log"
+          xvfb-run -a -s '-screen 0 1920x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --fixed-fps 60 --path target/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/formation-board-design/capture.gd" -- "$out" "$KIND" "$REF" 2>&1 | tee "$out/capture.log"
           ! grep -E 'SCRIPT ERROR|FAIL DESIGN:' "$out/capture.log"
           grep -E 'FORMATION DESIGN ACTUAL_NATIVE kind=(before|after) checks=[1-9][0-9]* failures=0 frames=(15|17)' "$out/capture.log"
           (cd "$out"; sha256sum *.png visual.json > SHA256SUMS)

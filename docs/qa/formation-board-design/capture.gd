@@ -189,21 +189,127 @@ func late_pack():
 	if not ck(t.picked[0]==chosen and t.dog_at(source)==chosen,"new reserve replaces old position with one tap"):return
 	m=stats(t);m["selected_reserve"]=chosen
 	await shot("vi-320-568-earned11-applied",m)
+var fit_samples:Array=[]
+var fit_mode:bool=false
+func full_roster():
+	# Structural visual stress as in test_ui_roster.gd, not a claim of earning all 13 on this run.
+	if not await mount(4,"all13-body-stress"):return
+	for d:Dictionary in GameData.dogs():
+		if not app.player.state.dogs.has(d.id):
+			app.player.state.dogs[d.id]=Player._new_dog(1)
+	if not ck(app.player.state.dogs.size()==13,"13 authored identities in disposable visual fixture"):return
+	if not await tap(app.screen.team_button):return
+	var t:Control=app.screen
+	for d:Dictionary in GameData.dogs():
+		var id:String=d.id
+		var cell:int=t.cells[0]
+		if t.picked.has(id):
+			cell=t.cells[t.picked.find(id)]
+		else:
+			if not await tap(t.dog_buttons[id]) or not await tap(t.board_cells[cell]):return
+		if not ck(t.dog_at(cell)==id,"placed canonical dog on real board "+id):return
+		await fit_identity(t,cell,id,false)
+	# A second real early save uses actual loan rules; all three real guests are checked,
+	# including Milo under its badge compared against its owned sample.
+	if not await mount(1,"loan-body-stress"):return
+	if not await tap(app.screen.team_button):return
+	t=app.screen
+	for id:String in app.player.team_for_stage(2):
+		if app.player.state.dogs.has(id):continue
+		var found:=-1
+		for cell:int in t.board_cells:
+			if t.dog_at(cell)==id:found=cell
+		if not ck(found>=15,"real guest found "+id):return
+		await fit_identity(t,found,id,true)
+
+func fit_identity(t:Control,cell:int,id:String,is_loan:bool):
+	var slot:Button=t.board_cells[cell]
+	var token:Control=slot.get_node_or_null(("Loan_" if is_loan else "Token_")+id)
+	if not ck(token!=null,"actual product occupied token "+id):return
+	var dog:Control
+	for ch:Node in token.get_children():
+		if ch.has_method("_draw_plan"):dog=ch;break
+	if not ck(dog!=null and dog.facing=="up" and dog.art==GameData.dog(id).art,"real authored/pivot asset "+id):return
+	var badge:TextureRect=token.get_node_or_null("LoanBadge") as TextureRect
+	if not ck((badge!=null)==is_loan,"real loan badge distinction "+id):return
+	dog.animate=false;dog._ms=0.0
+	var clip:Dictionary=dog._clip()
+	var atlas:Image=clip.texture.get_image()
+	if atlas.is_compressed() and not ck(atlas.decompress()==OK,"decompress authored native pixels"):return
+	var icon_im:Image
+	if is_loan:
+		icon_im=badge.texture.get_image()
+		if icon_im.is_compressed() and not ck(icon_im.decompress()==OK,"badge imported RGBA"):return
+	for f:int in clip.ms.size():
+		dog.frame_offset=f;dog.queue_redraw();await settle(2);await RenderingServer.frame_post_draw
+		var plan:Dictionary=dog._draw_plan()
+		var reg:=Rect2i(plan.region)
+		var alpha_image:=atlas.get_region(reg)
+		var silhouette:=alpha_image.get_used_rect()
+		if not ck(silhouette.has_area() and reg.position.x==f*int(clip.cell),"all real facing atlas columns "+id):return
+		var tr:Transform2D=root.get_final_transform()*dog.get_global_transform()
+		var dst:Rect2=plan.target
+		var localbody:=Rect2(dst.position+Vector2(silhouette.position)*dst.size/Vector2(reg.size),Vector2(silhouette.size)*dst.size/Vector2(reg.size))
+		var body:Rect2=tr*localbody
+		var area:=phys(slot)
+		var left:=body.position.x-area.position.x
+		var top:=body.position.y-area.position.y
+		var right:=area.end.x-body.end.x
+		var bottom:=area.end.y-body.end.y
+		var minpad:=minf(minf(left,right),minf(top,bottom))
+		var frame:=root.get_texture().get_image()
+		var cuti:=Rect2i(Vector2i(area.position.ceil()),Vector2i(area.end.floor())-Vector2i(area.position.ceil()))
+		var raw:=frame.get_region(cuti)
+		var label:=("loan-" if is_loan else "owned-")+id+"-"+str(f)
+		var jpg_path:=out.path_join("fit-"+label+".png")
+		if not ck(raw.save_png(jpg_path)==OK,"genuine untouched occupied-cell framebuffer crop"):return
+		# Compare the same real control with its DogView hidden; only witnesses, not published as art.
+		dog.hide();await settle(2);await RenderingServer.frame_post_draw
+		var ground:=root.get_texture().get_image().get_region(cuti)
+		dog.show();await settle(1)
+		var pixel_n:=0
+		var changed:=Rect2i();var overlap:=0
+		var iconrect:Rect2=phys(badge) if is_loan else Rect2()
+		var sc:Vector2=Vector2.ZERO
+		if is_loan:
+			var fac:=minf(iconrect.size.x/icon_im.get_width(),iconrect.size.y/icon_im.get_height())
+			sc=Vector2(icon_im.get_size())*fac
+			iconrect=Rect2(iconrect.get_center()-sc*0.5,sc)
+		for y:int in raw.get_height():
+			for x:int in raw.get_width():
+				var loc:=Vector2i(x,y)
+				if raw.get_pixelv(loc).to_rgba32()!=ground.get_pixelv(loc).to_rgba32():
+					changed=Rect2i(loc,Vector2i.ONE) if pixel_n==0 else changed.merge(Rect2i(loc,Vector2i.ONE))
+					pixel_n+=1
+				if not is_loan:continue
+				var pp:=Vector2(cuti.position+loc)+Vector2(0.5,0.5)
+				if not body.has_point(pp) or not iconrect.has_point(pp):continue
+				var uv:=Vector2i(((tr.affine_inverse()*pp-dst.position)*Vector2(reg.size)/dst.size).floor())
+				var iv:=Vector2i(((pp-iconrect.position)*Vector2(icon_im.get_size())/iconrect.size).floor())
+				if Rect2i(Vector2i.ZERO,reg.size).has_point(uv) and Rect2i(Vector2i.ZERO,icon_im.get_size()).has_point(iv) and alpha_image.get_pixelv(uv).a>=0.2 and icon_im.get_pixelv(iv).a>=0.2:overlap+=1
+		ck(pixel_n>40,"real visible pixels in actual occupied cell "+label)
+		if fit_mode:ck(minpad>=0.90,"nontransparent atlas/pivot clears all bounds "+label+" pad="+str(minpad))
+		if fit_mode:ck(overlap==0,"opaque physical loan badge does not cover dog's actual pixels "+label+" overlap="+str(overlap))
+		fit_samples.append({"case":label,"head_margin_px":top,"minimum_margin_px":minpad,"draw_bounds":wire(body),"slot":wire(area),"changed_bounds_xywh":[changed.position.x,changed.position.y,changed.size.x,changed.size.y],"changed_px":pixel_n,"badge_overlap_px":overlap,"file":jpg_path.get_file(),"png_sha256":FileAccess.get_sha256(jpg_path)})
+		print("FIT ",label," margins=",left,",",top,",",right,",",bottom," witness=",pixel_n," badge=",overlap)
 func run():
 	var args:=OS.get_cmdline_user_args()
 	var h:=OS.get_environment("XDG_DATA_HOME")
-	if args.size()!=2 or not args[0].is_absolute_path() or args[1] not in ["before","after"] or not h.get_file().begins_with("formation-design-") or not ProjectSettings.globalize_path("user://").begins_with(h+"/") or DisplayServer.get_name()!="X11":
+	if args.size()!=3 or not args[0].is_absolute_path() or args[1] not in ["before","after"] or not h.get_file().begins_with("formation-design-") or not ProjectSettings.globalize_path("user://").begins_with(h+"/") or DisplayServer.get_name()!="X11":
 		printerr("FAIL DESIGN: invalid args/profile/driver ",DisplayServer.get_name());quit(2);return
-	out=args[0]; kind=args[1]
+	out=args[0]; kind=args[1];fit_mode=args[2]!="52c967a42db3936f3cdf9be3ef21d2cd45e43461"
 	if DirAccess.make_dir_recursive_absolute(out)!=OK:quit(2);return
 	OdLocale.preference_path="user://formation-design-locale.cfg"
 	for cfg:Array in [["vi",Vector2i(320,568),4],["en",Vector2i(412,915),4],["vi",Vector2i(412,915),1],["en",Vector2i(320,568),1],["vi",Vector2i(1872,1079),4]]:
 		await route(cfg[0],cfg[1],cfg[2])
-	if kind=="after":await late_pack()
+	if kind=="after":
+		await late_pack()
+		await full_roster()
+		ck(fit_samples.size()==32,"13 owned +3 authentic borrowed x2 idle phases")
 	await dispose_app()
 	ck(frames.size()==(17 if kind=="after" else 15),"five real routes: first fold, focused draft, actual Battle")
 	var f:=FileAccess.open(out.path_join("visual.json"),FileAccess.WRITE)
-	if f!=null:f.store_string(JSON.stringify({"kind":kind,"checks":checks,"failures":errors,"display":DisplayServer.get_name(),"frames":frames,"test_profile":"early test profiles use synthetic Player claims; the long-roster case is the pinned earned M90 test fixture; no user data. Unmodified native MainScene."}, "\t"));f.close()
+	if f!=null:f.store_string(JSON.stringify({"kind":kind,"require_all_fit":fit_mode,"fit_samples":fit_samples,"checks":checks,"failures":errors,"display":DisplayServer.get_name(),"frames":frames,"test_profile":"early test profiles use synthetic Player claims; the long-roster case is the pinned earned M90 test fixture; no user data. Unmodified native MainScene."}, "\t"));f.close()
 	else:errors+=1
 	print("FORMATION DESIGN ACTUAL_NATIVE kind=",kind," checks=",checks," failures=",errors," frames=",frames.size())
 	quit(0 if errors==0 else 1)
