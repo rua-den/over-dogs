@@ -99,6 +99,12 @@ func attempt(n:int,target:Array,kind:String,detail:Dictionary={})->bool:
 	if not await selected_stage(n):return false
 	var b:BS=app.battle
 	if not ck(is_instance_valid(b) and b.stage.id==n and b.stage.goal=="supply_guard","actual C15 supplied setup"):return false
+	if not ck(b.sim!=null and not b.start_button.disabled and DogBattle.check(b.stage,b.formation,b.squad,b.foe_pm).is_empty(),"genuine old saved formation adapted to valid supply setup before any user click"):return false
+	var centers:Array=[]
+	for cell:int in range(15,30):
+		var global_pos:Vector2=b.board.get_global_transform()*b.board.centre(cell)
+		centers.append([cell,roundi(global_pos.x),roundi(global_pos.y)])
+	print("SETUP_GEOMETRY ",JSON.stringify({"stage":n,"initial":b.formation,"width":root.size.x,"height":root.size.y,"centers":centers}))
 	if not await layout(b,target):return false
 	# Exercise a real blocked crate tap while one dog selected; the dog must
 	# remain in place and valid setup cannot be hidden/invalidated.
@@ -118,9 +124,9 @@ func attempt(n:int,target:Array,kind:String,detail:Dictionary={})->bool:
 	var old_focus:String=app.player.state.focus
 	var old_record:Dictionary=app.player.refresh_day()
 	var replay_before:int=int(old_record.get("replays",0))
-	var before_launch:=snapshot_bytes()
 	if not await push(b.start_button,"actual Start on legal setup"):return false
 	b.set_process(false)
+	var before_launch:=snapshot_bytes()
 	# A launched but unfinished native proof and arbitrary result must still
 	# not settle the real session or increment battles before an actual result.
 	app._on_fight_finished(b.sim.result(),n)
