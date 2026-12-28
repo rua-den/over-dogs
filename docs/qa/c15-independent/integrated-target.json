@@ -1,7 +1,8 @@
 {
-  "candidate": "d9027250a12542eb79a6a561e27177916392847a",
-  "game_tree": "e0137507bb10c16d3ee42c8172628529a6771446",
-  "test_count": 134,
-  "version": "28.12.2026-patch024",
-  "scope": "capacity build tooling only, runtime source version-only. Independent native all134 + exact prior old258/M86 and actual C15 32 rows and ten save bytes + old rollback."
+  "candidate": "1bc6c13d9b22c757132a5bcdc6c860967a56ce59",
+  "game_tree": "5cafd86b140a73d9829e9b4f405f793fd1effd70",
+  "test_count": 135,
+  "version": "28.12.2026-patch025",
+  "new_ctex": ".godot/imported/cua-dong_idle.png-76db017b62538ff3f5a82f9004d63a0f.ctex",
+  "scope": "Cua đồng ordinary dedicated Idle art only; full135, exact old258 (cua-dong.art normalized only) and M86 saves, affected27 canonical rows, actual unchanged C15 route and rollback; true M55 native result and save."
 }
