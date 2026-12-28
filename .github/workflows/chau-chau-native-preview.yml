@@ -1,0 +1,125 @@
+name: "Châu chấu exact native A/B captures"
+on:
+  workflow_dispatch:
+  push:
+    branches: ['qa/patch021-chau-chau-actual']
+    paths: ['.github/workflows/chau-chau-native-preview.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BASE_COMMIT: ee4cf4ec6523b20b2f41bd38f0312055c05e0ca4
+      BASE_GAME_TREE: 43ff738dbec68b55055097d5a2ed85ac5369ee56
+      TARGET_COMMIT: 67c80a8137f5374136e58d7698c827e0029f7a44
+      TARGET_GAME_TREE: a10a9848a63b98aafc15ba6bfd10f51552b9f86b
+      GODOT_VERSION: 4.8-stable
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      GODOT_SILENCE_ROOT_WARNING: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/chau-chau-art
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.TARGET_COMMIT }}
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: game
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.BASE_COMMIT }}
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Verify exact clean source and real Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/grasshopper-native"; mkdir -p "$out"
+          test "$(git -C candidate rev-parse HEAD)" = "$TARGET_COMMIT"
+          test "$(git -C candidate rev-parse HEAD:game)" = "$TARGET_GAME_TREE"
+          test "$(git -C baseline rev-parse HEAD)" = "$BASE_COMMIT"
+          test "$(git -C baseline rev-parse HEAD:game)" = "$BASE_GAME_TREE"
+          test -z "$(git -C candidate status --porcelain -- game)"
+          test -z "$(git -C baseline status --porcelain -- game)"
+          printf '%s\n' "$TARGET_COMMIT" > "$out/candidate-commit.txt"
+          git -C candidate rev-parse HEAD:game > "$out/candidate-tree.txt"
+          printf '%s\n' "$BASE_COMMIT" > "$out/baseline-commit.txt"
+          git -C baseline rev-parse HEAD:game > "$out/baseline-tree.txt"
+          test "$(sha256sum candidate/game/assets/sprites/chau-chau_idle.png | cut -d ' ' -f1)" = 5a0d9af9ade8ba7aa9d950c2ddb3678e03622c1c06f50ecfb6b7934e3c0f0f48
+          python3 - <<'PY'
+          import pathlib,json
+          b=json.loads(pathlib.Path('baseline/game/data/foes.json').read_text())
+          c=json.loads(pathlib.Path('candidate/game/data/foes.json').read_text())
+          row=next(x for x in b['foes'] if x['id']=='chau-chau')
+          assert row['art']=='beetle'
+          row['art']='chau-chau'
+          row['art_note']='Châu chấu v001 · atlas Idle riêng, 4 hướng × 2 pose; chưa có Run/Bite riêng.'
+          assert b==c
+          b=json.loads(pathlib.Path('baseline/game/assets/sprites/idle-catalog.json').read_text())
+          c=json.loads(pathlib.Path('candidate/game/assets/sprites/idle-catalog.json').read_text())
+          b['foes']['chau-chau']={"file":"res://assets/sprites/chau-chau_idle.png","cell":128,"pivot":[64,119],"ms":[480,420]}
+          assert b==c
+          for f in ['data/campaign.json','battle/dog_battle.gd','ui/board.gd','ui/unit_token.gd','ui/sprite_db.gd']:
+              assert pathlib.Path('baseline/game',f).read_bytes()==pathlib.Path('candidate/game',f).read_bytes(),f
+          PY
+          curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" "Godot_v${GODOT_VERSION}_linux.x86_64" > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | grep -F '4.8.stable.official.6b1d9928d'
+      - name: Actual Godot lossless import and all original directions & pose timing
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/grasshopper-native"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/grasshopper-native-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path candidate/game --editor --import > "$out/import.log" 2>&1
+          "$RUNNER_TEMP/godot" --headless --path baseline/game --editor --import > "$out/base-import.log" 2>&1
+          import=candidate/game/assets/sprites/chau-chau_idle.png.import
+          grep -Fx 'mipmaps/generate=true' "$import"
+          grep -Fx 'compress/mode=0' "$import"
+          grep -Fx 'uid="uid://5iuy5i08uaam"' "$import"
+          cp "$import" "$out/chau-chau_idle.png.import"
+          ctex="$(sed -n 's/^path="res:\/\/\(.*\)"$/\1/p' "$import")"
+          test "$(wc -c < "candidate/game/$ctex")" = 97976
+          printf '%s  %s\n' f33b7e724a3160994005cf691661e2fdde9a31439958cc467a1db32f79381cc9 "candidate/game/$ctex" | sha256sum --check | tee "$out/new-ctex.txt"
+          for t in test_chau_chau_idle_art test_ran_nuoc_idle_art test_oc_buou_idle_art test_doi_kho_idle_art test_ui_art_sampling; do
+            "$RUNNER_TEMP/godot" --headless --path candidate/game --script "res://tests/$t.gd" 2>&1 | tee "$out/$t.log"
+            grep -q '^PASS' "$out/$t.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|^FAIL' "$out/$t.log"; then exit 1; fi
+          done
+          test -z "$(git -C candidate status --porcelain --untracked-files=no -- game)"
+      - name: Actual same-input gameplay traces and native viewport evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/grasshopper-native"
+          for label in baseline candidate; do
+            expected=chau-chau
+            if test "$label" = baseline; then expected=beetle; fi
+            mkdir -p "$out/$label"
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/grasshopper-trace-$label-XXXXXX")"
+            "$RUNNER_TEMP/godot" --headless --path "$label/game" --script "$GITHUB_WORKSPACE/docs/qa/chau-chau-art/trace.gd" -- "$out/$label/trace.json" "$expected" 2>&1 | tee "$out/$label/trace.log"
+            grep -F 'PASS Grasshopper campaign trace: 11 actual bouts; 0 failures' "$out/$label/trace.log"
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/grasshopper-ground-capture-$label-XXXXXX")"
+            xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path "$label/game" --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/chau-chau-art/capture.gd" -- "$out/$label" "$expected" 2>&1 | tee "$out/$label/capture.log"
+            grep -E 'GRASSHOPPER_CAPTURE NATIVE_FRAMEBUFFER .*failures=0 routes=10 captures=40' "$out/$label/capture.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|FAIL CAPTURE:' "$out/$label/capture.log"; then exit 1; fi
+            (cd "$out/$label"; sha256sum *.png grasshopper-report.json trace.json > SHA256SUMS)
+          done
+          cmp "$out/baseline/trace.json" "$out/candidate/trace.json"
+          sha256sum "$out/"{baseline,candidate}/trace.json
+      - name: Retain exact genuine evidence, including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-grasshopper-native-${{ env.TARGET_COMMIT }}
+          path: ${{ runner.temp }}/grasshopper-native
+          retention-days: 14
+          if-no-files-found: error
