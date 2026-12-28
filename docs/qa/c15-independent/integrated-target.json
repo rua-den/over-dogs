@@ -1,0 +1,7 @@
+{
+  "candidate": "3b889e7e7d9a1e74dd075fd2e7b5e487eb75ad52",
+  "game_tree": "565f322436e105e3a5fbf312c4ca676cefab7cd8",
+  "test_count": 133,
+  "version": "28.12.2026-patch022",
+  "scope": "actual integrated old M86 frontier native first/loss/replay/cap, full old258 byte parity, old020/021 rollback; QA no product change"
+}
