@@ -45,3 +45,57 @@ Sau export, giữ SHA-256 của PCK thô và đã đóng gói bằng nhau; kiể
 trong PCK/metadata HTML, gzip giải nén engine đúng WebAssembly từ template
 chính thức, và các checksum resource PCK. Cổng dung lượng chỉ là một kiểm tra
 phát hành, không thay kiểm tra Godot native hoặc hình ảnh.
+
+### Site build tiết kiệm dung lượng, giữ nguyên pixel (patch024+)
+
+Chỉ dùng đường xuất dưới đây cho bản Web Site playtest khi kiểm đủ các cổng
+release. Không dùng global WebP method6 cho cả project: phép thử từng texture
+đã phát hiện 19 texture lossy thay đổi pixel. Phép thử riêng method6 cho đúng
+278 texture lossless mode0 đã xuất được hai PCK 23.103.768 byte từ patch022
+(gain thực 559.344 byte), với toàn bộ 297 texture xuất giữ nguyên pixel/mipmap,
+19 lossy giữ nguyên byte. Đây là báo cáo khả thi, không phải chứng nhận
+release: [bằng chứng QA](https://github.com/rua-den/over-dogs/tree/07f371ecd0791ca5119f1f2a01a0da3a2fed0e5e/docs/qa/p022-selective-capacity-probe).
+
+Cần bản Linux x86_64 **Godot 4.8 official.6b1d9928d** đúng SHA-256
+`282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a`,
+Python 3.10+ và template Web chính thức cùng phiên bản. Không tái sử dụng
+cache có sẵn, thư mục làm việc phải là một đường dẫn mới, thật, nằm ngoài
+checkout game. Không tự chọn mode6 nếu danh sách art/import/preset thay đổi:
+cần review cập nhật `lossless_cache_manifest.json` và xác minh lại bản xuất.
+
+Ví dụ chạy từ repo root trên Linux. `GODOT` phải trỏ engine chính xác,
+`TEMPLATES` trỏ thư mục template 4.8.stable đã được đối chiếu hash, và
+`WORK` không tồn tại trước khi chuẩn bị:
+```bash
+GODOT=/path/to/official/Godot_v4.8-stable_linux.x86_64
+TEMPLATES=/path/to/verified/4.8.stable
+WORK="$PWD/build/site-lossless-release"
+python3 game/tools/web/prepare_lossless_cache.py prepare \
+  --source "$PWD/game" --work-dir "$WORK" --godot "$GODOT"
+mkdir -p "$WORK/data/godot/export_templates/4.8.stable" "$PWD/build/site-web"
+cp -a "$TEMPLATES"/. "$WORK/data/godot/export_templates/4.8.stable/"
+XDG_CONFIG_HOME="$WORK/config" XDG_CACHE_HOME="$WORK/cache" \
+  XDG_DATA_HOME="$WORK/data" "$GODOT" --headless --path "$WORK/game" \
+  --export-release "Web Playtest" "$PWD/build/site-web/index.html"
+python3 game/tools/web/prepare_lossless_cache.py verify-cache --work-dir "$WORK"
+python3 game/tools/web/package_web.py "$PWD/build/site-web" --site-release
+```
+
+Tương tự dùng work root **mới** riêng cho debug và một lần xuất lặp độc lập.
+Helper tạo bản sao source, chạy stock import method2/factor95, kiểm đúng 299
+texture CTEX (278 exported mode0, 19 exported mode1, 2 aliases loại khỏi PCK),
+dùng EditorFileSystem.reimport_files chính thức chỉ với danh sách mode0 sorted
+unique sau khi editor idle. Method6 chỉ dùng trong RAM; khôi phục method2,
+project.godot byte-for-byte và xóa plugin tạm trước xuất Godot bình thường.
+Không sửa .import, không downscale, không sửa PCK. Helper kiểm bằng Godot native
+mọi 297 texture xuất đầy đủ mip/pixel/format/size; giữ cả 19 lossy và hai alias
+encoded bytes. Bất kỳ lỗi, cache drift, source drift hoặc marker thiếu đều HOLD,
+không fallback sang global method6. Sau export bắt buộc kiểm cache hash lần nữa.
+
+Bằng chứng riêng trong `$WORK/proof/`: receipt.json (stock/selected hash,
+source manifests, timings), default-import.log, selective-import.log,
+native-decode.log, post-export-cache.json. Cần giữ output này trong CI và
+kiểm cả PCK actual: mọi MD5, path/UID, 19 lossy và 297 decoded pixel, runtime
+bytes cũ (trừ version), các shell/engine templates, lặp lại hai clean builds,
+WebGL2 route và startup/transfer performance. Không dùng helper thay cho
+kiểm định độc lập. Native và host khác dùng đường stock ở phần đầu như cũ.

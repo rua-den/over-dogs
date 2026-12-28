@@ -1,0 +1,45 @@
+@tool
+extends EditorPlugin
+const FACTOR := "rendering/textures/webp_compression/lossless_compression_factor"
+const SETTING := "rendering/textures/webp_compression/compression_method"
+var waited := 0
+func _enter_tree() -> void:
+	call_deferred("_await_idle")
+func _await_idle() -> void:
+	var fs := get_editor_interface().get_resource_filesystem()
+	if not fs.is_scanning() and fs.get_filesystem() != null and fs.get_filesystem().get_subdir_count() > 0:
+		waited += 1
+	else:
+		waited = 0
+	if waited < 5:
+		get_tree().create_timer(0.2).timeout.connect(_await_idle, CONNECT_ONE_SHOT)
+		return
+	var paths := PackedStringArray()
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://addons/overdogs_release_lossless/lossless-only.json"))
+	if not parsed is Array or parsed.size() != 278:
+		push_error("SELECTIVE invalid allowlist"); get_tree().quit(2); return
+	var seen := {}
+	for p in parsed:
+		var config := ConfigFile.new()
+		if not p is String or not p.begins_with("res://") or p.contains("..") or p in seen or p in ["res://assets/bg/map-1.webp", "res://assets/bg/map-2.webp"] or config.load(p+".import") != OK or config.get_value("params", "compress/mode", -1) != 0:
+			push_error("SELECTIVE invalid lossless mode: "+str(p)); get_tree().quit(3); return
+		seen[p]=true
+		paths.append(p)
+	var sorted := paths.duplicate(); sorted.sort()
+	if paths != sorted or (ProjectSettings.get_setting(SETTING) != 2 or ProjectSettings.get_setting(FACTOR) != 95.0):
+		push_error("SELECTIVE sorted list or baseline method invalid"); get_tree().quit(4); return
+	print("SELECTIVE begin ",paths.size()," baseline=",ProjectSettings.get_setting(SETTING))
+	ProjectSettings.set_setting(SETTING, 6)
+	var t := Time.get_ticks_msec()
+	fs.reimport_files(paths)
+	var duration := Time.get_ticks_msec()-t
+	ProjectSettings.set_setting(SETTING, 2)
+	print("SELECTIVE reimport returned ",duration,"ms restored=",ProjectSettings.get_setting(SETTING))
+	# No ProjectSettings.save(). Outer script restores byte-identical project file before export.
+	get_tree().create_timer(1).timeout.connect(_complete, CONNECT_ONE_SHOT)
+func _complete() -> void:
+	if ProjectSettings.get_setting(SETTING) != 2:
+		get_tree().quit(5)
+		return
+	print("SELECTIVE COMPLETE")
+	get_tree().quit()

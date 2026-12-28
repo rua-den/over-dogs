@@ -1,0 +1,2100 @@
+{
+  "schema": 1,
+  "engine_version": "4.8.stable.official.6b1d9928d",
+  "engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "rows": [
+    {
+      "source": "res://assets/bg/ground-ben-nuoc.webp",
+      "path": ".godot/imported/ground-ben-nuoc.webp-74d24df51b7f0d544610f3ed017850a7.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-bo-muong.webp",
+      "path": ".godot/imported/ground-bo-muong.webp-e301619cc2e595115d39c7772ab22f2d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-buu-tram.webp",
+      "path": ".godot/imported/ground-buu-tram.webp-84e4b254f79c07f38d43e2ebb2d18cdb.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-dau-lang.webp",
+      "path": ".godot/imported/ground-dau-lang.webp-38d6ee01a8978b2b0eee683bcd840760.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-do-thi.webp",
+      "path": ".godot/imported/ground-do-thi.webp-3b4422548ddf49565718bcacab3ec823.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-dong-nuoc.webp",
+      "path": ".godot/imported/ground-dong-nuoc.webp-6eb294888bd08f9b83641c58a1676b8c.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-gieng-co.webp",
+      "path": ".godot/imported/ground-gieng-co.webp-7dd54d29f169f23691bbf53fceec9336.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-kho-thoc.webp",
+      "path": ".godot/imported/ground-kho-thoc.webp-45f1e6c90c2cab5d86f5776192536b87.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-khong-gian-sau.webp",
+      "path": ".godot/imported/ground-khong-gian-sau.webp-a33c6eacd1a90b3cff595ad6bcf6f1d0.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-lien-vung-ven-bien.webp",
+      "path": ".godot/imported/ground-lien-vung-ven-bien.webp-80b7818860a41b911b098c7a3164f88e.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-lien-vung.webp",
+      "path": ".godot/imported/ground-lien-vung.webp-8f766d2de1049e25bc388bdc5caae9a5.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-mang-tiep-suc.webp",
+      "path": ".godot/imported/ground-mang-tiep-suc.webp-62b00d41ebf6c57422fb2a8a042c9c39.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-ngo-tre.webp",
+      "path": ".godot/imported/ground-ngo-tre.webp-bda10d48da86773c698aea4bf563db26.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-phong-tuyen-quy-dao.webp",
+      "path": ".godot/imported/ground-phong-tuyen-quy-dao.webp-eb569663d501af0f6bf6849a510032d7.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-quy-dao-vanh-dai.webp",
+      "path": ".godot/imported/ground-quy-dao-vanh-dai.webp-fe1259897f120fc949561c56537c0690.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-ruong-ngo.webp",
+      "path": ".godot/imported/ground-ruong-ngo.webp-bc1aa0b481b73841fc88808648a7465c.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-thap-den.webp",
+      "path": ".godot/imported/ground-thap-den.webp-e246f09bcfb2df34972ddaaed3f9c0ba.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-tiep-suc-dai-tin-hieu.webp",
+      "path": ".godot/imported/ground-tiep-suc-dai-tin-hieu.webp-84974cdf7b63ec2019613d22b76f2aa4.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-tiep-suc-tram-bang.webp",
+      "path": ".godot/imported/ground-tiep-suc-tram-bang.webp-282f6c5f90040f3ca8ec8b856b9a0567.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/ground-vuon-den.webp",
+      "path": ".godot/imported/ground-vuon-den.webp-d2df7c1b9140ab8665c6d7791009142e.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/map-1.webp",
+      "path": ".godot/imported/map-1.webp-af36d971cee632f61faf35ffaab35202.ctex",
+      "mode": 0,
+      "selected": false,
+      "exported": false
+    },
+    {
+      "source": "res://assets/bg/map-2.webp",
+      "path": ".godot/imported/map-2.webp-2cff171c48e7125c302392c60c997df5.ctex",
+      "mode": 0,
+      "selected": false,
+      "exported": false
+    },
+    {
+      "source": "res://assets/bg/map-do-thi.webp",
+      "path": ".godot/imported/map-do-thi.webp-aac5bc3488ac9ef430b46d4f4bc3e797.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/map-dong-nuoc.webp",
+      "path": ".godot/imported/map-dong-nuoc.webp-13e07050f46e9a377e1d13d9646f24f7.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/map-gieng-co.webp",
+      "path": ".godot/imported/map-gieng-co.webp-d5862638acddf12ac066733e7730003f.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/map-kho-thoc.webp",
+      "path": ".godot/imported/map-kho-thoc.webp-a0e52c9429c694bad9df934be367ce95.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/map-khong-gian-sau.webp",
+      "path": ".godot/imported/map-khong-gian-sau.webp-f6095cc4cc35164484bb516aa9b4e97b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/map-lien-vung.webp",
+      "path": ".godot/imported/map-lien-vung.webp-d2abd3e847cb81c3c60a998cd2f37b1c.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/map-mang-tiep-suc.webp",
+      "path": ".godot/imported/map-mang-tiep-suc.webp-f4daf3f842fd3017e8eaf97d1b8e4116.ctex",
+      "mode": 1,
+      "selected": false,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/map-phong-tuyen-quy-dao.webp",
+      "path": ".godot/imported/map-phong-tuyen-quy-dao.webp-6aac613ffdbd40517ed2bb79bfe61cd3.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/map-ruong-ngo.webp",
+      "path": ".godot/imported/map-ruong-ngo.webp-bb85e6c440aa5b9a11293eae2ad9ed59.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/san-lo-gom.webp",
+      "path": ".godot/imported/san-lo-gom.webp-08668664b8cf43d52bd346129ffa2e58.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/san-nha.png",
+      "path": ".godot/imported/san-nha.png-103a035ea50586d132b09fd06911f4f1.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/bg/san-phoi.webp",
+      "path": ".godot/imported/san-phoi.webp-53fe51f18d194a2aeb1861719733f897.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/blue-band.png",
+      "path": ".godot/imported/blue-band.png-c353502ba98255db92bfb25f85b1ea23.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/cloth-band.png",
+      "path": ".godot/imported/cloth-band.png-4ba37286826edad247f8f99f2d7d7898.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/field-vest.png",
+      "path": ".godot/imported/field-vest.png-add585c1822fa071e97caa899cba7044.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/guard-band.png",
+      "path": ".godot/imported/guard-band.png-75fa4bba151c960b197784360c93d5ac.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/leather-paws.png",
+      "path": ".godot/imported/leather-paws.png-657b0fb5f05b66b7b02a143a97c338a0.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/red-collar.png",
+      "path": ".godot/imported/red-collar.png-947b6c309812cb603d981dd52d1222be.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/reed-collar.png",
+      "path": ".godot/imported/reed-collar.png-3b7558747451ad564c3ec1d10beb0884.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/run/blue-band.png",
+      "path": ".godot/imported/blue-band.png-b8ed2c64035412f09c85a30b5549260f.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/run/cloth-band.png",
+      "path": ".godot/imported/cloth-band.png-319f3a8013a59d89ce10a2797fcbc870.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/run/field-vest.png",
+      "path": ".godot/imported/field-vest.png-d38ade4ee9fb99039d2877a793a7809d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/run/guard-band.png",
+      "path": ".godot/imported/guard-band.png-afd82e0f8c13a70f8582aaf1d75dc344.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/run/leather-paws.png",
+      "path": ".godot/imported/leather-paws.png-790bf0547a17d69b07b7de694d5b263b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/run/red-collar.png",
+      "path": ".godot/imported/red-collar.png-4481c360e063a32864547bc3bf35e11b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/run/reed-collar.png",
+      "path": ".godot/imported/reed-collar.png-c1003b3c8e84914d65e5f2a4878c799f.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/run/runner-paws.png",
+      "path": ".godot/imported/runner-paws.png-fbc99dbe77a4119e9ee11f13a83687d4.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/run/soft-paws.png",
+      "path": ".godot/imported/soft-paws.png-869c99f5d1c5d13d752119f82027c46b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/run/tin-collar.png",
+      "path": ".godot/imported/tin-collar.png-a93fd3e846b80db12c3dca35a8bc6d3b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/runner-paws.png",
+      "path": ".godot/imported/runner-paws.png-4018f3710dfdf290869f0af6076242ef.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/soft-paws.png",
+      "path": ".godot/imported/soft-paws.png-3ab7f6aa1d44a044e56aa7e74d794b63.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/border-collie/tin-collar.png",
+      "path": ".godot/imported/tin-collar.png-5ea9973f0c7be681cd50f3017293c761.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/blue-band.png",
+      "path": ".godot/imported/blue-band.png-d871a912e0e1ea9958ba5f6adba23bab.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/cloth-band.png",
+      "path": ".godot/imported/cloth-band.png-7cb79ea316c12728a9b052ee02dd04ec.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/field-vest.png",
+      "path": ".godot/imported/field-vest.png-43c06924cb80a31873dd99495231e83e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/guard-band.png",
+      "path": ".godot/imported/guard-band.png-67f69a45f2b36e660bfb61ef30761906.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/leather-paws.png",
+      "path": ".godot/imported/leather-paws.png-d155742625c39638b01376e4eff216be.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/red-collar.png",
+      "path": ".godot/imported/red-collar.png-7db589a9eda2318ea8ac17410b5b9bb9.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/reed-collar.png",
+      "path": ".godot/imported/reed-collar.png-add888490aa8a750c7d48191fb7c9c1a.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/run/blue-band.png",
+      "path": ".godot/imported/blue-band.png-0a19a9af60d55c0f378dd8ffd289cbfc.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/run/cloth-band.png",
+      "path": ".godot/imported/cloth-band.png-522c452488e366670902ad241ac70680.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/run/field-vest.png",
+      "path": ".godot/imported/field-vest.png-802bdb002f4041abc3fcfd8ffabd8d25.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/run/guard-band.png",
+      "path": ".godot/imported/guard-band.png-0c7826b62fd7efd09066383cb633d05d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/run/leather-paws.png",
+      "path": ".godot/imported/leather-paws.png-827b7577136e08b7b743135c2490b643.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/run/red-collar.png",
+      "path": ".godot/imported/red-collar.png-6bf27ee86e3b37a1f76d91904170e8a8.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/run/reed-collar.png",
+      "path": ".godot/imported/reed-collar.png-4f0e52365c97252415a58a47b0dbbdaa.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/run/runner-paws.png",
+      "path": ".godot/imported/runner-paws.png-4a04795f0b16aa35a87a39b56c7614c4.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/run/soft-paws.png",
+      "path": ".godot/imported/soft-paws.png-6501001cc9450bce70bed85a338c8551.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/run/tin-collar.png",
+      "path": ".godot/imported/tin-collar.png-dbb0beabd34e0df884838e8729c971cc.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/runner-paws.png",
+      "path": ".godot/imported/runner-paws.png-be2ef2ea42863f4c7d798df2bf6a25b9.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/soft-paws.png",
+      "path": ".godot/imported/soft-paws.png-9212bf99d8e274146066aa462c9f48be.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/dachshund/tin-collar.png",
+      "path": ".godot/imported/tin-collar.png-de101c055b625ad334eba0ef9afafad1.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/blue-band.png",
+      "path": ".godot/imported/blue-band.png-7647828df490e6c1a164a152f3f64191.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/cloth-band.png",
+      "path": ".godot/imported/cloth-band.png-0c3054023358b01903b53f95619e7d41.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/field-vest.png",
+      "path": ".godot/imported/field-vest.png-0048ca7f677c5dbded88f679af9eea21.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/guard-band.png",
+      "path": ".godot/imported/guard-band.png-39e7c77bebae27a6eae33a3d6a28419e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/leather-paws.png",
+      "path": ".godot/imported/leather-paws.png-d8caa997d26c5206bd74ce0ebb576d06.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/red-collar.png",
+      "path": ".godot/imported/red-collar.png-f63dfdc4d5401b8dd9c8f89aab475c7c.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/reed-collar.png",
+      "path": ".godot/imported/reed-collar.png-2f083fc58329752ca448a71e982e012b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/run/blue-band.png",
+      "path": ".godot/imported/blue-band.png-f5ab968e2e195f6c2bd528e57083ab47.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/run/cloth-band.png",
+      "path": ".godot/imported/cloth-band.png-c3ebc1081a9a7ed1638d3d8dccff1ccd.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/run/field-vest.png",
+      "path": ".godot/imported/field-vest.png-43f1a23fecc3152ba1daca7a8859cff8.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/run/guard-band.png",
+      "path": ".godot/imported/guard-band.png-c55e283c83fd90f58bc0dade6a5dc46b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/run/leather-paws.png",
+      "path": ".godot/imported/leather-paws.png-e0d1e81f99040fbd4715ed50220efae7.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/run/red-collar.png",
+      "path": ".godot/imported/red-collar.png-69110b185e6b8fb7582dd8f6ac4203e1.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/run/reed-collar.png",
+      "path": ".godot/imported/reed-collar.png-2393d609587653e5070e6cdc1305a156.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/run/runner-paws.png",
+      "path": ".godot/imported/runner-paws.png-b696cf0127df86c08bf80b13e9ed122d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/run/soft-paws.png",
+      "path": ".godot/imported/soft-paws.png-de4229e370fb7497398b4c97b18e2aaf.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/run/tin-collar.png",
+      "path": ".godot/imported/tin-collar.png-90babb435a64ced3d695b1ec78b04e0c.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/runner-paws.png",
+      "path": ".godot/imported/runner-paws.png-8d6fe01e73011d33f18ce746cd95f052.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/soft-paws.png",
+      "path": ".godot/imported/soft-paws.png-368914d8999c826896dc240e7d5cff3f.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/golden-retriever/tin-collar.png",
+      "path": ".godot/imported/tin-collar.png-3894d036a52c1a68e178f69415b2eea9.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/blue-band.webp",
+      "path": ".godot/imported/blue-band.webp-035c4165f77f7c4b7c197b91bc581bce.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/cloth-band.webp",
+      "path": ".godot/imported/cloth-band.webp-c2c0144644639c14ae844d4643041d80.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/field-vest.webp",
+      "path": ".godot/imported/field-vest.webp-7749ba777147f4297ca61b572ba31ba6.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/guard-band.webp",
+      "path": ".godot/imported/guard-band.webp-c2fb3e6d5f0969d785e3ad36f0efbbc9.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/leather-paws.webp",
+      "path": ".godot/imported/leather-paws.webp-b85fccaa8189501aff5a6ecb9c4cb4f4.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/leather-vest.svg",
+      "path": ".godot/imported/leather-vest.svg-9828becf977a402b06c2a4845dd042ff.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/leather-vest.webp",
+      "path": ".godot/imported/leather-vest.webp-0d0f3f8171b730a0c905dd908210668e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/rain-coat.svg",
+      "path": ".godot/imported/rain-coat.svg-a18c124110340fb1087c228d3485afa4.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/rain-coat.webp",
+      "path": ".godot/imported/rain-coat.webp-01e43bf3f3de16ffd71b19efb1e22132.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/red-collar.webp",
+      "path": ".godot/imported/red-collar.webp-8add87d602b908ff65c5c4c7cdb1ab7b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/reed-collar.webp",
+      "path": ".godot/imported/reed-collar.webp-590bf0ed573d00cee0a6c3d342033d59.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/runner-paws.webp",
+      "path": ".godot/imported/runner-paws.webp-b5cc356988c2d99c7c55387ec64948ab.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/soft-paws.webp",
+      "path": ".godot/imported/soft-paws.webp-7c9e4adddbb8ceed22329b0ffa78b384.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/icon/tin-collar.webp",
+      "path": ".godot/imported/tin-collar.webp-83c7fe0081ae57b0f02ae621f3d6fe8d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/blue-band.png",
+      "path": ".godot/imported/blue-band.png-41c76dd0b1ba78b39468c0864020dab0.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/cloth-band.png",
+      "path": ".godot/imported/cloth-band.png-a97fb7e399a8a711d74c36871efe80f7.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/field-vest.png",
+      "path": ".godot/imported/field-vest.png-2bbd2f8c8efd8578cf005e520ee28e65.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/guard-band.png",
+      "path": ".godot/imported/guard-band.png-50bed2720859d56e1f1ec22c68b8aa2b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/leather-paws.png",
+      "path": ".godot/imported/leather-paws.png-96ba5ad2df9334be494b471275c771ab.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/leather-vest.png",
+      "path": ".godot/imported/leather-vest.png-5ec8b5a37788e7dc79b4d611d2c5282b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/rain-coat.png",
+      "path": ".godot/imported/rain-coat.png-bea0395c313a1be999e5cfca82da1e4d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/red-collar.png",
+      "path": ".godot/imported/red-collar.png-7518c0c23fe8f699c1e6b998ce519c62.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/reed-collar.png",
+      "path": ".godot/imported/reed-collar.png-aa9d6eda819727ea70707d19a6ed669c.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/run/red-collar.png",
+      "path": ".godot/imported/red-collar.png-2c5f6d3c380f3db5d9facdd0566067b4.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/runner-paws.png",
+      "path": ".godot/imported/runner-paws.png-94bc83f3f06af17a5d7f385ac51fab17.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/soft-paws.png",
+      "path": ".godot/imported/soft-paws.png-7ee485c85c24351611f896d3b27c7cf9.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/milo/tin-collar.png",
+      "path": ".godot/imported/tin-collar.png-8ef8beb91f208c841e6d9bf37129c7f0.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/blue-band.png",
+      "path": ".godot/imported/blue-band.png-07f80f5f8bf59504e8823d72e11f906b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/cloth-band.png",
+      "path": ".godot/imported/cloth-band.png-1c4aaf295c7e6a995b70efe34b074d65.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/field-vest.png",
+      "path": ".godot/imported/field-vest.png-8b636926093e71b7bbec0329e8c8eecf.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/guard-band.png",
+      "path": ".godot/imported/guard-band.png-69d2388fd88bb8ec40c5801591214f51.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/leather-paws.png",
+      "path": ".godot/imported/leather-paws.png-d1d382c8cfcb599f55e9e0bcbd610b8c.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/red-collar.png",
+      "path": ".godot/imported/red-collar.png-d88e9b4a2242761c8c3e1dfa4f4d9c56.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/reed-collar.png",
+      "path": ".godot/imported/reed-collar.png-633e8257cfdddbff5ddad6c4abb7e734.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/run/blue-band.png",
+      "path": ".godot/imported/blue-band.png-a4d3c3b9f06f93404680e377e37d6da8.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/run/cloth-band.png",
+      "path": ".godot/imported/cloth-band.png-3337b8eb486ea4438839de4c42512d23.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/run/field-vest.png",
+      "path": ".godot/imported/field-vest.png-adcd171df5f41e91e725c6d42fd140fc.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/run/guard-band.png",
+      "path": ".godot/imported/guard-band.png-67681f5308cbeb8adc0da4bd530f297a.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/run/leather-paws.png",
+      "path": ".godot/imported/leather-paws.png-a8bd7dd136d1414b73421d8869902a48.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/run/red-collar.png",
+      "path": ".godot/imported/red-collar.png-6811121eaff75491dc57d0fc68fc9256.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/run/reed-collar.png",
+      "path": ".godot/imported/reed-collar.png-ba511f60abb67c755352c3892be89516.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/run/runner-paws.png",
+      "path": ".godot/imported/runner-paws.png-3b3cd89a7556ff2e9884fce1df9a8ef7.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/run/soft-paws.png",
+      "path": ".godot/imported/soft-paws.png-531bba761d8eb63f25abc1ab8063ab66.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/run/tin-collar.png",
+      "path": ".godot/imported/tin-collar.png-6c182032db664ecbe63b452d01a7a12d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/runner-paws.png",
+      "path": ".godot/imported/runner-paws.png-ba2eb0712fd78e097e14b5f8655a8a02.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/soft-paws.png",
+      "path": ".godot/imported/soft-paws.png-949afc55bf33187a219e02ab0c923b2e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/pug/tin-collar.png",
+      "path": ".godot/imported/tin-collar.png-6e8c55079fd57b64d775285c3f4b2662.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/blue-band.png",
+      "path": ".godot/imported/blue-band.png-d9cf5290a3e573ffeaff192f51ccaf83.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/cloth-band.png",
+      "path": ".godot/imported/cloth-band.png-79ed277b7f580697b15575ee816185e0.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/field-vest.png",
+      "path": ".godot/imported/field-vest.png-86169dff36ef40d3bbf44b1618f6befe.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/guard-band.png",
+      "path": ".godot/imported/guard-band.png-668a02e0673748bcd7eeee516d467adb.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/leather-paws.png",
+      "path": ".godot/imported/leather-paws.png-890e5bfb60ef70bbf5bad16da2430fb7.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/leather-vest.png",
+      "path": ".godot/imported/leather-vest.png-9bbe08516cf13cc1c6e2d4ae6725432c.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/rain-coat.png",
+      "path": ".godot/imported/rain-coat.png-6cf363b90cabb20a4c1049b19113fc2e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/red-collar.png",
+      "path": ".godot/imported/red-collar.png-1385c14061024fb3327acbfaf2b919a7.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/reed-collar.png",
+      "path": ".godot/imported/reed-collar.png-5b66ae9030874c7401d6ed6894e34652.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/run/blue-band.png",
+      "path": ".godot/imported/blue-band.png-c8aedcf2ea6f0e6a36c4c8984859f777.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/run/cloth-band.png",
+      "path": ".godot/imported/cloth-band.png-b52458ccd54f14b121a48b071b6c856c.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/run/field-vest.png",
+      "path": ".godot/imported/field-vest.png-b10d8d2ec6134788e2abeaca17fe6321.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/run/guard-band.png",
+      "path": ".godot/imported/guard-band.png-a54a238c60a308b1c0ddd6687fb6e9e6.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/run/leather-paws.png",
+      "path": ".godot/imported/leather-paws.png-7699651d73adf74226b1adcc3eecdcff.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/run/red-collar.png",
+      "path": ".godot/imported/red-collar.png-7700b815f8691876a5ff475bfd8e4b03.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/run/reed-collar.png",
+      "path": ".godot/imported/reed-collar.png-64fce0067a865e4e06d301629a71b9cf.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/run/runner-paws.png",
+      "path": ".godot/imported/runner-paws.png-4e9a08fc2331c0631e0422c361a75070.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/run/soft-paws.png",
+      "path": ".godot/imported/soft-paws.png-d58c4ef4c0e684127f8a8a0f759de0dd.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/run/tin-collar.png",
+      "path": ".godot/imported/tin-collar.png-0d5124ca0a1840e581a3d3c6d5b2a47c.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/runner-paws.png",
+      "path": ".godot/imported/runner-paws.png-7c18269d9b457d786631eea448c10a22.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/soft-paws.png",
+      "path": ".godot/imported/soft-paws.png-c783df3a493932e9155617d6266f52c5.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/gear/vang-battle/tin-collar.png",
+      "path": ".godot/imported/tin-collar.png-bf6827dc06c1241346e9c70211ec3c9e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/button_depth.svg",
+      "path": ".godot/imported/button_depth.svg-4d197759ddfdd90da75704e5e99b351e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/button_pressed.svg",
+      "path": ".godot/imported/button_pressed.svg-f1ae6bb5a6a7f48875a8234ecb6c8075.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/meter.svg",
+      "path": ".godot/imported/meter.svg-8940689223a2f98257477ef1d04997ee.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/meter_soft.svg",
+      "path": ".godot/imported/meter_soft.svg-3f94092ac009d4577e78797b72cc0ded.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/panel.svg",
+      "path": ".godot/imported/panel.svg-72d48fd51ec20d2a7e47a1eb13b4e92b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_disabled.svg",
+      "path": ".godot/imported/skin_disabled.svg-220c19b9a401c29e87586eb6d0e44131.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_header.svg",
+      "path": ".godot/imported/skin_header.svg-6a7749298577fcc380589c8953d09f9b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_hover.svg",
+      "path": ".godot/imported/skin_hover.svg-1d4b0df5330960e6aa1c630418b8e438.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_normal.svg",
+      "path": ".godot/imported/skin_normal.svg-647e68bbe82da24019e0224eadfb76a1.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_panel.svg",
+      "path": ".godot/imported/skin_panel.svg-78b649fb1badfc21185a848252c48cbf.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_panel_active.svg",
+      "path": ".godot/imported/skin_panel_active.svg-01f071ace1e7be438d07a63b6489abcd.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_panel_danger.svg",
+      "path": ".godot/imported/skin_panel_danger.svg-6c1507befc5bfaf4164354ee0f090310.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_panel_reward.svg",
+      "path": ".godot/imported/skin_panel_reward.svg-7efa47e562ef9f9a15d0b14f47ce22a2.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_paper.svg",
+      "path": ".godot/imported/skin_paper.svg-b2c37b68d561c4fbcb98e4c1551c5c31.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_paper_active.svg",
+      "path": ".godot/imported/skin_paper_active.svg-bfedc0bb08108df7d469d5205dcb06c3.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_paper_reward.svg",
+      "path": ".godot/imported/skin_paper_reward.svg-1ee057230ed852106e6ef142e7b168ad.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_pressed.svg",
+      "path": ".godot/imported/skin_pressed.svg-646037bfa983361356efdacef1d511b1.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_primary.svg",
+      "path": ".godot/imported/skin_primary.svg-c6690a05b634293517f530efd4c43f4a.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_primary_hover.svg",
+      "path": ".godot/imported/skin_primary_hover.svg-bfc8ecd823123b001c58bcec2ea79959.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_primary_pressed.svg",
+      "path": ".godot/imported/skin_primary_pressed.svg-c4d1a90d9b3bddda1287d24c920db5ab.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/hud/kenney-ui-pack/skin_selected_tile.svg",
+      "path": ".godot/imported/skin_selected_tile.svg-304103e5c3747a4d69bcf575e150a7ec.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/icon.png",
+      "path": ".godot/imported/icon.png-b6a7fb2db36edd3d95dc42f1dc8c1c5d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/beagle.webp",
+      "path": ".godot/imported/beagle.webp-0b031ab5e6e05df8a453715cb78b5052.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/border-collie.webp",
+      "path": ".godot/imported/border-collie.webp-5dc62bfd69f11d74df3d4611b1d0804d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/dachshund.webp",
+      "path": ".godot/imported/dachshund.webp-ed840e380baa4fcea9b95521f1678f90.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/dalmatian.webp",
+      "path": ".godot/imported/dalmatian.webp-3aecf9888e823a7e1c54172ecc52596e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/golden-retriever.webp",
+      "path": ".godot/imported/golden-retriever.webp-b8a65e9c80ed17003edb60c4e6a78908.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/milo.webp",
+      "path": ".godot/imported/milo.webp-4507e2f2bd6a8cdda64c0ab17c19175d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/pembroke-corgi.webp",
+      "path": ".godot/imported/pembroke-corgi.webp-d8fabbabc9ae2af3200add8fc6de620a.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/phu-quoc.webp",
+      "path": ".godot/imported/phu-quoc.webp-40b2f532a0ef9bf040b16f54c91d7bcc.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/poodle.webp",
+      "path": ".godot/imported/poodle.webp-02bcdd82cefe9490c8d4bf0df526e460.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/pug.webp",
+      "path": ".godot/imported/pug.webp-517eb9c8c996ab574acafa84cba455df.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/samoyed.webp",
+      "path": ".godot/imported/samoyed.webp-656086a66ab1806f9bf77497745df922.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/siberian-husky.webp",
+      "path": ".godot/imported/siberian-husky.webp-43a401ab4f5355b3611199af72a8de99.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/portraits/vang-battle.webp",
+      "path": ".godot/imported/vang-battle.webp-1df47d75dde100f56af0ae37ca29ef77.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/beagle_idle.png",
+      "path": ".godot/imported/beagle_idle.png-6217aeff7bd7c79aaf802c309780959e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/beagle_run.png",
+      "path": ".godot/imported/beagle_run.png-077e385aadd03c13abf11da5e4954b8c.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/beetle_idle.png",
+      "path": ".godot/imported/beetle_idle.png-ac19824aab3d5bc02c07cabd03b3a800.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/bog-toad_idle.png",
+      "path": ".godot/imported/bog-toad_idle.png-2e2713fae7732f329e6013e309ba9d7e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/border-collie_idle.png",
+      "path": ".godot/imported/border-collie_idle.png-d3f84e26df6cd5ddb8ad883156207960.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/border-collie_run.webp",
+      "path": ".godot/imported/border-collie_run.webp-cc1448b4b98bb0b37813822df01967e3.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/chau-chau_idle.png",
+      "path": ".godot/imported/chau-chau_idle.png-aabdda8b9095a370518e44d161c9c4c1.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/coc-tia_idle.png",
+      "path": ".godot/imported/coc-tia_idle.png-35cf95ae6ccaecf60c7f217805ec3812.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/crow_idle.png",
+      "path": ".godot/imported/crow_idle.png-77288197afcff39b6f89e128433938d5.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/dachshund_idle.png",
+      "path": ".godot/imported/dachshund_idle.png-5fbd254deba30eb3a9a605db2e8aae4d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/dachshund_run.webp",
+      "path": ".godot/imported/dachshund_run.webp-be254bddefa62e84ff5e4b47ba7742a0.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/dalmatian_idle.png",
+      "path": ".godot/imported/dalmatian_idle.png-ca4fef6f22f7e866eb5f9591f9358e46.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/dalmatian_run.png",
+      "path": ".godot/imported/dalmatian_run.png-d52c004ecd122ef1553337fc2400caf4.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/doi-kho_idle.png",
+      "path": ".godot/imported/doi-kho_idle.png-9c603b1f1734c047646c2afb90379549.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/golden-retriever_idle.png",
+      "path": ".godot/imported/golden-retriever_idle.png-bd6e73f84518b30cb75b3dd5e21ada78.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/golden-retriever_run.webp",
+      "path": ".godot/imported/golden-retriever_run.webp-53c8d9b92dd6193094b7cbf3b82eabf7.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/kiln-crab_idle.png",
+      "path": ".godot/imported/kiln-crab_idle.png-774d5e328cd518acfff6175ff8d72fd6.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/milo_bite.png",
+      "path": ".godot/imported/milo_bite.png-de5db0b248fafad5ee36a7b997098808.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/milo_idle.png",
+      "path": ".godot/imported/milo_idle.png-cc5adac062b98f5e1005c0231576f3d6.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/milo_run.png",
+      "path": ".godot/imported/milo_run.png-5c46349737980b9fbd9fda16e5e1f5ce.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/oc-buou_idle.png",
+      "path": ".godot/imported/oc-buou_idle.png-c3d254a6b9909fb325a62933491491a9.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/pembroke-corgi_idle.png",
+      "path": ".godot/imported/pembroke-corgi_idle.png-1b274048fd5e68fafe88affeb45e723b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/pembroke-corgi_run.png",
+      "path": ".godot/imported/pembroke-corgi_run.png-4a63179f507acb60213ca9f1b46b0af3.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/phu-quoc_idle.png",
+      "path": ".godot/imported/phu-quoc_idle.png-b3f69ea96cb134f3598dedbf96d351fd.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/phu-quoc_run.png",
+      "path": ".godot/imported/phu-quoc_run.png-0ac07399487fe7ec8b433728b203fcd9.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/poodle_idle.png",
+      "path": ".godot/imported/poodle_idle.png-4847556267e9b05d5ede326fca11618d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/poodle_run.png",
+      "path": ".godot/imported/poodle_run.png-ccd9a5c8a91737e947520f7d416b971d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/pug_idle.png",
+      "path": ".godot/imported/pug_idle.png-7b34677050d4762952dd7e1a9d10d6f5.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/pug_run.webp",
+      "path": ".godot/imported/pug_run.webp-4d755671adc5918a451168b07590f8f1.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/ran-nuoc_idle.png",
+      "path": ".godot/imported/ran-nuoc_idle.png-0d691cd2d41bbe9aaac25b0ca75edeb5.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/rat_idle.png",
+      "path": ".godot/imported/rat_idle.png-97d3d59f2d99c495d9011416dfb4bc15.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/root-guardian_idle.png",
+      "path": ".godot/imported/root-guardian_idle.png-a4be72ec7e13989b8ca2083c06dadefb.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/samoyed_idle.png",
+      "path": ".godot/imported/samoyed_idle.png-82b32a02e3bf234a773c38b2dac02164.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/samoyed_run.png",
+      "path": ".godot/imported/samoyed_run.png-6918e84ac940eea88ec27c2bf0e2039f.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/siberian-husky_idle.png",
+      "path": ".godot/imported/siberian-husky_idle.png-6a7c4c8db36d12878834d786c79cd8c3.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/siberian-husky_run.png",
+      "path": ".godot/imported/siberian-husky_run.png-8b8de8d4f7eada260f13488fdd35f5e9.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/vang-battle_idle.png",
+      "path": ".godot/imported/vang-battle_idle.png-c61ca8f40cdff77a9c01886f39e95e01.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/vang-battle_run.png",
+      "path": ".godot/imported/vang-battle_run.png-f75299d98ed6b7e12ee7d07928abfbd3.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/sprites/wisp_idle.png",
+      "path": ".godot/imported/wisp_idle.png-83e030c8e1a5b1497cac1cc175e44f5b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://assets/vfx/void_gloves_contact.png",
+      "path": ".godot/imported/void_gloves_contact.png-d94f94ba544eaf70bfd1847653bbd5d1.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/back.svg",
+      "path": ".godot/imported/back.svg-be243cbf581eeec4baa2f89b7f9b5a22.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/bag.svg",
+      "path": ".godot/imported/bag.svg-47fc1562b6da680d7804aa5046dc68a7.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/band.svg",
+      "path": ".godot/imported/band.svg-8fb51605de95edb844ad72fa5f66e6e3.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/bolt.svg",
+      "path": ".godot/imported/bolt.svg-2bb5cfb26ef02637c8f8b57a86abb285.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/camera.svg",
+      "path": ".godot/imported/camera.svg-24d94462c36a04111f434c007aa85153.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/check.svg",
+      "path": ".godot/imported/check.svg-cdba3b11c00e515dcfff71eea6e1fe11.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/chest.svg",
+      "path": ".godot/imported/chest.svg-5587770d6b405a641877709936a0ac90.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/clock.svg",
+      "path": ".godot/imported/clock.svg-c0d9bf6def8f2fc00edc6d77dee450f7.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/close.svg",
+      "path": ".godot/imported/close.svg-9ed0327b7032f5fb91493b961aef16d1.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/coin.svg",
+      "path": ".godot/imported/coin.svg-d26f3d19464ddc11c3e0a4af81e60a77.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/collar.svg",
+      "path": ".godot/imported/collar.svg-998049ea2e067447b526deb7a8420a84.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/download.svg",
+      "path": ".godot/imported/download.svg-ff3888735e85a4bfb18176ca3faca4c2.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/flag.svg",
+      "path": ".godot/imported/flag.svg-77e2ebc4abd7fe892cd55c26d8605ae2.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/gear.svg",
+      "path": ".godot/imported/gear.svg-2f1480d242365e57dccba9f4f57177ae.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/guide.svg",
+      "path": ".godot/imported/guide.svg-60f21dc7dd66b12a6a8e9d112da8da6f.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/heart.svg",
+      "path": ".godot/imported/heart.svg-2c1d065b033a24602fed567c6d7f4615.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/home.svg",
+      "path": ".godot/imported/home.svg-50bb1e33b3747802b50aef6f654ce457.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/loan.svg",
+      "path": ".godot/imported/loan.svg-16e35125d3eb96b627551bd7476a8c46.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/lock.svg",
+      "path": ".godot/imported/lock.svg-7d7f4a9bb2f3af79f4e0d10b8d97b9b1.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/log.svg",
+      "path": ".godot/imported/log.svg-ec5046187492dcd0320a1a55a78b6584.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/log_off.svg",
+      "path": ".godot/imported/log_off.svg-a5cfbaa253f3afe05231480b3a663f50.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/map.svg",
+      "path": ".godot/imported/map.svg-32fe81edcb013659e2abcd3b53327f9b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/meal_chao.svg",
+      "path": ".godot/imported/meal_chao.svg-773d6fd67215074bbf40c422655a73fd.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/meal_comnam.svg",
+      "path": ".godot/imported/meal_comnam.svg-350149e9d8b3867d287ec4ac631c7d4a.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/meal_xuong.svg",
+      "path": ".godot/imported/meal_xuong.svg-2a177042c2fd693b309eae35e641d093.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/mute.svg",
+      "path": ".godot/imported/mute.svg-246af7db80c4c38d8becacf79b55555c.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/pause.svg",
+      "path": ".godot/imported/pause.svg-cb48082e30acc7a312c538cbbaef64ce.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/paw.svg",
+      "path": ".godot/imported/paw.svg-54331dfedcbc8c36388d137a03d00daa.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/paws.svg",
+      "path": ".godot/imported/paws.svg-28ee79c5b791281912b5bced4f86a4da.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/play.svg",
+      "path": ".godot/imported/play.svg-b5545308c6f4739920d83d200126206e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/plus.svg",
+      "path": ".godot/imported/plus.svg-48996fd09fe48008fc647336a95694f4.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/pose.svg",
+      "path": ".godot/imported/pose.svg-c588e4a29e580f5d36aac47b990131dc.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/remove.svg",
+      "path": ".godot/imported/remove.svg-4432d54ca829324fa648e831b0fc753a.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/reset.svg",
+      "path": ".godot/imported/reset.svg-db8efa3a8e1a3bd683ea399c572fbb37.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/rice.svg",
+      "path": ".godot/imported/rice.svg-287f6399bcf4ead5ede7438e6fb7d6eb.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/shield.svg",
+      "path": ".godot/imported/shield.svg-da31c241fba673d3a9b344fb6390fe32.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/skip.svg",
+      "path": ".godot/imported/skip.svg-6ef3283c8267ec5db144b98a05dbacdf.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/star.svg",
+      "path": ".godot/imported/star.svg-74c430f5a90e7cd9c2e9cc78340633b4.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/stats/hp.svg",
+      "path": ".godot/imported/hp.svg-8c4d7bd654d4af52cafdb27dc070ab7d.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/stats/power.svg",
+      "path": ".godot/imported/power.svg-5eb4d0a7bcdebc591184bcd520fcdf66.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/stats/speed.svg",
+      "path": ".godot/imported/speed.svg-7e6e4228bfce6caad991cdf2af69fc48.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/stone.svg",
+      "path": ".godot/imported/stone.svg-2bb1cd206c7a3b6ac41835d2db47faa0.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/sword.svg",
+      "path": ".godot/imported/sword.svg-49783c05e98f3cbc2ec95ba1d813fce8.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/team.svg",
+      "path": ".godot/imported/team.svg-f7bd14c9620b12603c09f0fb1ebd9f9a.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/treat.svg",
+      "path": ".godot/imported/treat.svg-dca0a70bfc0811c72c97fc014673d17b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/upgrade.svg",
+      "path": ".godot/imported/upgrade.svg-fa9a05e073e62111ba292aab25e91ec7.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/vest.svg",
+      "path": ".godot/imported/vest.svg-b9fe5b0d1072574423e37f1c24d6bbd2.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/attr_agi.png",
+      "path": ".godot/imported/attr_agi.png-ca515eaa466579fe8e831fb4c6a87299.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/attr_vit.png",
+      "path": ".godot/imported/attr_vit.png-501a17cdc77d7a3943d9e16f1cfaeba2.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/hp.png",
+      "path": ".godot/imported/hp.png-847420f71fc2e89f99acab04113a18b5.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/icon_shield_physical.svg",
+      "path": ".godot/imported/icon_shield_physical.svg-d20120907203f81f216fe561d4171757.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/icon_wave.svg",
+      "path": ".godot/imported/icon_wave.svg-04204e0429114d2b76e46c1e773cc28b.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/lock.png",
+      "path": ".godot/imported/lock.png-f80473c1e22c52d371aa148f181f6ac9.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/role_active.png",
+      "path": ".godot/imported/role_active.png-03f6d480d13a2c060faeadfbd73fc5c3.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/skill_dagger_active.png",
+      "path": ".godot/imported/skill_dagger_active.png-f56afa5032217aa9b90700aa430c0645.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/skill_dagger_passive.png",
+      "path": ".godot/imported/skill_dagger_passive.png-a0868e9acd2bb3e50c7659d9b881c2db.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/skill_gloves_active.png",
+      "path": ".godot/imported/skill_gloves_active.png-7e3ece4bc240628e43c43269a7bba764.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/skill_slingshot_active.png",
+      "path": ".godot/imported/skill_slingshot_active.png-07c7465a799e776f54327a5acf081b3e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/skill_wand_active.png",
+      "path": ".godot/imported/skill_wand_active.png-298dadd3fe04451533aeeab8cd552ca3.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/void_skills/speed.png",
+      "path": ".godot/imported/speed.png-f423d168a7a59d7b7ee826d7d6262d42.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    },
+    {
+      "source": "res://ui/icons/volume.svg",
+      "path": ".godot/imported/volume.svg-0fd9526e2a074907dba98cf5863c007e.ctex",
+      "mode": 0,
+      "selected": true,
+      "exported": true
+    }
+  ]
+}
