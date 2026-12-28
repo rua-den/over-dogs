@@ -1,0 +1,8 @@
+{
+  "candidate": "3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
+  "game_tree": "8b91012e862bce15d0418dbd3509ad0fe3b385f9",
+  "test_count": 137,
+  "version": "28.12.2026-patch026",
+  "gold_sha": "c62c858aa1b902457fe7b8d68e1f45f5d6237cee03084741e1d32e839af78ce8",
+  "scope": "Exact authored optional singleton M91 with old90/old258/affected27 + C15 real old receipts, new actual four native UI routes/core receipts and old v5 rollback. No M92 or assets."
+}
