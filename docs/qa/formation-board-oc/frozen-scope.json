@@ -1,0 +1,25 @@
+{
+  "candidate": "52c967a42db3936f3cdf9be3ef21d2cd45e43461",
+  "root_tree": "e2e94796746f336861e47eb7a40fa56fbdd22d94",
+  "game_tree": "aefa697aaf94c0ebc243464d04265a21cb8aacb8",
+  "game_source_changes": [
+    "meta/player.gd",
+    "project.godot",
+    "tests/test_ui_journey.gd",
+    "tests/test_ui_roster.gd",
+    "ui/battle_screen.gd",
+    "ui/i18n/catalog_yard.gd",
+    "ui/main.gd",
+    "ui/screens/team.gd"
+  ],
+  "required_changed_payloads": [
+    "meta/player.gdc",
+    "project.binary",
+    "ui/battle_screen.gdc",
+    "ui/i18n/catalog_yard.gdc",
+    "ui/main.gdc",
+    "ui/screens/team.gdc"
+  ],
+  "added_payloads": [],
+  "added_uidpaths": []
+}
