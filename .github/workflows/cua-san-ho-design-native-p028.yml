@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [before]
+        kind: [after]
     env:
       BASE: 9a173848545675b8cdd06aaf6a1ebdaf4ed58f08
       ENGINE: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
@@ -32,7 +32,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if test "${{ matrix.kind }}" = before; then ref="$BASE"; skin=kiln-crab; else ref="$(cat docs/qa/cua-san-ho-design/CANDIDATE.txt)"; skin=cua-san-ho; fi
+          ref=7c3ae9e639c33e5650ef89a0ace4b1233af18fb9; skin=cua-san-ho
           [[ "$ref" =~ ^[0-9a-f]{40}$ ]]
           echo "ref=$ref" >> "$GITHUB_OUTPUT"; echo "skin=$skin" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -41,6 +41,7 @@ jobs:
           ref: ${{ steps.pin.outputs.ref }}
           sparse-checkout: game
           path: target
+          fetch-depth: 2
       - name: Pinned Godot binary, source, import
         shell: bash
         env:
@@ -53,11 +54,13 @@ jobs:
           git -C target rev-parse HEAD HEAD:game | tee "$out/game-pins.txt"
           git rev-parse HEAD | tee "$out/harness-pin.txt"
           sha256sum docs/qa/cua-san-ho-design/capture.gd > "$out/harness-sha256.txt"
-          test "$REF" = "$BASE"
-          test "$(git -C target rev-parse HEAD^{tree})" = c370dd1e7da27ee2e1d542a67e9eb9e1614ae4c5
+          test "$REF" = 7c3ae9e639c33e5650ef89a0ace4b1233af18fb9
+          test "$(git -C target log -1 --format=%P)" = "$BASE"
+          echo "12f819084808e3645bb7ee755a9979d1ef7682f72d5abdeb9f53467329809dd1  target/game/assets/sprites/cua-san-ho_idle.png" | sha256sum -c -
+          test "$(git -C target rev-parse HEAD^{tree})" = c63d2d69ec438edbdfe071b2dbe01183a2d0a138
           echo "66489ae5ff8fdfe1bc7154d92b245ca36b07496f1d0ad6e00314a5b5cfae804f  target/game/assets/sprites/cua-dong_idle.png" | sha256sum -c -
           echo "91331f66a987ad1e613defd42e6c6a551c35865d26e9a4fdb832e9519764f1bd  docs/qa/cua-san-ho-design/earned-m90-read.json" | sha256sum -c -
-          test "$(git -C target rev-parse HEAD:game)" = b278ec2eb9f2d06cda430abd9a04b72a1a73b01d
+          test "$(git -C target rev-parse HEAD:game)" = cd0d94b89fbc50e6f4d1229d4e33073d1a1da91b
           echo "bba71a4106d2d332dc93e62aa05e8a48017874fe3545722aff05ae7b6766f9ba  target/game/assets/sprites/kiln-crab_idle.png" | sha256sum -c -
           curl -fsSL --retry 3 --max-time 180 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
           unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
