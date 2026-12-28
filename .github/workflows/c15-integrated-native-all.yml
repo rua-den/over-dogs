@@ -121,26 +121,18 @@ jobs:
           export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-native-all-native-XXXXXX")"
           export GODOT="$RUNNER_TEMP/godot"
           (cd product; bash game/tests/run_all.sh) 2>&1 | tee "$out/run_all.log"
-          test "$(grep -c '^ĐẠT ' "$out/run_all.log")" -eq 132
+          test "$(grep -c '^ĐẠT ' "$out/run_all.log")" -eq "${{ steps.exact.outputs.count }}"
           grep -Fx "Đã chạy ${{ steps.exact.outputs.count }} tệp kiểm tra" "$out/run_all.log"
           python3 - "$out/pinned-old131-run_all.log" "$out/run_all.log" <<'PY'
           import re,sys
-          a,b=[set(re.findall(r'^ĐẠT +(.+)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: c15-integrated-all-native-${{ github.sha }}
-          path: ${{ runner.temp }}/c15-integrated-native-all
-          retention-days: 14
-          if-no-files-found: error
-,open(x).read(),re.M)) for x in sys.argv[1:]]
+          a,b=[set(re.findall(r'^ĐẠT +(.+)$',open(x).read(),re.M)) for x in sys.argv[1:]]
           assert len(a)==131 and a<=b
           print('C15_NATIVE_OLD131_ALL_RETAINED',len(a),'total',len(b))
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: c15-independent-pilot-native-${{ github.sha }}
+          name: c15-integrated-all-native-${{ github.sha }}
           path: ${{ runner.temp }}/c15-integrated-native-all
           retention-days: 14
           if-no-files-found: error
