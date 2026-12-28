@@ -1,0 +1,15 @@
+{
+  "candidate": "d9027250a12542eb79a6a561e27177916392847a",
+  "game_tree": "e0137507bb10c16d3ee42c8172628529a6771446",
+  "web_run": "52235559849",
+  "web_harness_sha": "d2fb10c39c863239249a7d5b598bcc96914f75b3",
+  "deploy_artifact": "overdogs-patch024-deploy-d9027250a12542eb79a6a561e27177916392847a",
+  "proof_artifact": "overdogs-patch024-proof-d9027250a12542eb79a6a561e27177916392847a",
+  "repeat_artifact": "overdogs-patch024-repeat-pck-d9027250a12542eb79a6a561e27177916392847a",
+  "debug_artifact": "overdogs-patch024-debug-pck-d9027250a12542eb79a6a561e27177916392847a",
+  "baseline": "eda806e62cbddac081c07d5eece2ff8c9181b9e7",
+  "baseline_pck": "51c2d6aa7a3eff7f155e234f75c669a328e03ead767b02887bf1ebca11cdf10d",
+  "baseline_size": 23665240,
+  "expected_size_from_actual_local_dry": 23105896,
+  "scope": "Independent official clean outputs release/repeat/debug, all791 paths,378 UID,297 native every mip+format+dimensions+RGBA,19 lossy encoded exact, stable payloads and same-host eight measured browser starts."
+}
