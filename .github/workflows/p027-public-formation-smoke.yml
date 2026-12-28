@@ -1,0 +1,49 @@
+name: OverDogs patch027 independently verify published formation
+on:
+  push:
+    branches: [qa/p027-public-formation-smoke]
+permissions:
+  contents: read
+jobs:
+  public-touch:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        motion: [reduce, no-preference]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/team-formation-independent/public-p027.cjs
+          sparse-checkout-cone-mode: false
+      - name: Actual normal HTTPS public browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/overdogs-public-formation"; mkdir -p "$out"
+          printf '%s\n' 'Published merge 9a173848545675b8cdd06aaf6a1ebdaf4ed58f08' 'Expected patch027 PCK b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936 23232052 bytes' > "$out/target.txt"
+          node --check docs/qa/team-formation-independent/public-p027.cjs
+          sha256sum docs/qa/team-formation-independent/public-p027.cjs > "$out/harness.sha256"
+          npm install --prefix "$RUNNER_TEMP/public-qa-npm" --no-save --ignore-scripts --no-fund --no-audit playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/public-qa-npm/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/public-qa-npm/node_modules/.bin/playwright" --version | tee "$out/playwright-version.txt"
+      - name: Genuine public M1, Muc, formation placement and cold reload
+        shell: bash
+        env:
+          OD_MOTION: ${{ matrix.motion }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/overdogs-public-formation"
+          export NODE_PATH="$RUNNER_TEMP/public-qa-npm/node_modules"
+          node docs/qa/team-formation-independent/public-p027.cjs "$out/browser" 2>&1 | tee "$out/public.log"
+          grep -F 'PASS_ACTUAL_PUBLIC_TOUCH_GAMEPLAY' "$out/public.log"
+      - name: Preserve genuine public evidence even if route fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: overdogs-public-patch027-formation-${{ matrix.motion }}-${{ github.sha }}
+          path: ${{ runner.temp }}/overdogs-public-formation
+          retention-days: 14
+          if-no-files-found: error
