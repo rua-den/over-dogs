@@ -1,0 +1,125 @@
+{
+  "candidate": "3d1bafb591acf9dfe1862f8b9b16069fecb9c27e",
+  "root": "6a96cb4f29d9ec8f0b372667602416722143eb3c",
+  "game": "8b91012e862bce15d0418dbd3509ad0fe3b385f9",
+  "base_private": "92d0a00cbe22d6a8ef6b9d4260b7e68337b63d7c",
+  "changed": {
+    "battle/dog_battle.gd": {
+      "old": "ace7e4326c7343be6cfd5dc969afba3db52161daba77af29dafdfdc60bf6b65f",
+      "new": "51559fb2820f06bbb046d44b1cd266d2bf63a39028a89e39815aca786ac59e1c"
+    },
+    "battle/late_terrain.gd": {
+      "old": "85ec8f5d0d1a5c7e179f6e9e91e9877bc9e4128c48a3cf8d99c98989ce6024ad",
+      "new": "dece444431dac4c36ea1a8378ee56f963a7ec19e47eb605b40208318969dd2cf"
+    },
+    "data/campaign.json": {
+      "old": "557a0874ea14c43b85ef02454230065413d4ce393d2b482368daf36534f88418",
+      "new": "baf6d8a1659c035d1ff9621ca748a1a94d4e3015fda0677dcdd4fbb42518445e"
+    },
+    "meta/game_data.gd": {
+      "old": "ae6f9a162f174cf94237d1e98933851c81c3b297886aca0390612868304df3dd",
+      "new": "2b0f7aac48911c78679639b5b471d54e8a6b91e0441f8f5fb7fddb71b2bb0c51"
+    },
+    "meta/player.gd": {
+      "old": "4fba8f12a435db73340235b8f5a909edb085b51c262bad9b0aaf0cc0fecce411",
+      "new": "86cafe52e2f29923a12ff03dcdc32392d9bf75dcd851bb70a5574513f67c743d"
+    },
+    "project.godot": {
+      "old": "d61b0137ae49a304572552abf95450b21b4d9a301503f713efbc3f17cb3d77bc",
+      "new": "60c72e981641ab2460fa33d1c5922ceb5bf5ebb240a95acb916f4ce84208fae9"
+    },
+    "tests/fixtures/c16-pilot/0/unread.json": {
+      "old": null,
+      "new": "d3a4ad854301115bade3119c772768c663d0bff5fdcf47b282ffd795efc2d5cb"
+    },
+    "tests/test_c13_restoration_progress.gd": {
+      "old": "443a26716b00d669260f3fe264749191d5be7dd86546040281f405ab6281e1ef",
+      "new": "ca944bdab035a299cd18bd382fb1557ece24384c8b2505cdeb052750760a5ea5"
+    },
+    "tests/test_c14_paired_repair.gd": {
+      "old": "c6be606526011b46dbba87952f48b6e08c446c34aa3d602c1da628a1dfe57cc4",
+      "new": "225f00da63a6c5da22ed270eeadb8c098ed8a1e5fea6bb625e3f5e242c80e423"
+    },
+    "tests/test_c15_supply_guard.gd": {
+      "old": "9daf1fb43476abc30a7e2a99af396c43c34575dfc318f31fe6d2c7a98af8e4a7",
+      "new": "8828a6710c2ace5eb945bea558e298ce15b9134cc7b21b4388f8fc64b0975f83"
+    },
+    "tests/test_c15_supply_progress.gd": {
+      "old": "bd340f08dd9c1e32ace8b1a802cb4cd0d740008c7d0f8aff01bfd94a11c45de0",
+      "new": "90c9f25c3b63267db49917e42eabac36cd100f0f8a619b9dd3e104304d180994"
+    },
+    "tests/test_c16_gate_pilot.gd": {
+      "old": "8e3e3133ebcb0abc8d8a963ba33540a1f201879a8bbda175db82b54100b25a5a",
+      "new": "e6808ae2c4378ea6a9d68fa53442bffc39c5fdcee7b51a3d727b3e9f5bd9e1dc"
+    },
+    "tests/test_c16_gate_progress.gd": {
+      "old": null,
+      "new": "03e239f1609c20661827c8bb80ebbda4eaa7ba3e39e7fe3b857a64b66172d0ee"
+    },
+    "tests/test_c16_gate_progress.gd.uid": {
+      "old": null,
+      "new": "126207a7f172226509a3ce720fa236951ad47898a9433c0aeba0e7a6525ed5df"
+    },
+    "tests/test_space_progress_receipts.gd": {
+      "old": "b152506ebdffb5e43cc243b04a9cb369198e1db0747e7909f7c1afa3b322bb81",
+      "new": "db937578deb4b887e806aa6e58d35783e78cbfed22060f94a3b0a1f6cb521846"
+    },
+    "tests/test_terrain_duplicate_export.gd": {
+      "old": "e1fce95632a976fa7279904469ef2a1aa4c29d58060cc5b89790e2faa2980b0d",
+      "new": "4c084fef38a22305d84a1ddcd9c04fffcef386b140e4f88699d5fb15e5b31c8f"
+    },
+    "tests/test_tower_ground_binding.gd": {
+      "old": "1891d4a1a22312facb1e6b4273974db4b6aaadf35b6e3187de2308794c87bc71",
+      "new": "5571e7337c2d3e8fc82be70134f975a26eb875eada479dfe20b7c6ff9e41a49b"
+    },
+    "tests/test_ui_roster.gd": {
+      "old": "dd1d8cb78dc7658f5bf463516b7b95fafa8981be18913786c519b6570f8d05b2",
+      "new": "c701480cf3f55500817620e3f88ee901fbe4ac31c3e2cefb3f38ab5db579de3e"
+    },
+    "tests/test_zs_broodmother78.gd": {
+      "old": "a424b8b9a8edfa8f58986862f1138de82cf8e8d45372c5c185a2feea6aa97b72",
+      "new": "96ea9049690c98e00908bc254c954a92f7c2c5d7512ffef5ce6dfe2af480759f"
+    },
+    "ui/battle_fx/director.gd": {
+      "old": "b96bddde4163937bbc321fd2df54f46d2c90e9d1edee4baefe2480464f061a1d",
+      "new": "41f2c8016a0256d4fb4450e290ef8d800471d2558777c87855c1358bb199589e"
+    },
+    "ui/battle_screen.gd": {
+      "old": "38045ba6ca384e5602d07d14267ae185cedab22094de7f18a578a4ace63b743c",
+      "new": "62ece95b91ef623730bfd1e7a65e11a82b10a45085c586b3ad5ed88a2fa7b2e5"
+    },
+    "ui/board.gd": {
+      "old": "d5b1acefd4342954907b9b757391afac93b82567d3a765df5d1820595f22624b",
+      "new": "160031b96a080a1294b416f2f703204ef9b6c5253e64f712492f8e93fd1257b9"
+    },
+    "ui/gate_display.gd": {
+      "old": null,
+      "new": "d38dea766d2af956714da9c05d5509bc8d1192cc68557cd1a4edf7524b066717"
+    },
+    "ui/gate_display.gd.uid": {
+      "old": null,
+      "new": "269850f8642a984f1a15f355ad5d7366ce98585845eb4ef371e3c12bef45f0a3"
+    },
+    "ui/i18n/catalog.gd": {
+      "old": "7ed85f4dc0ecf6a20ad65dc90784bef1eb60154d88af27854b71d1a301da3e96",
+      "new": "c08f8c08adef759249fae3dce95882abd9c503c885110dac720143f8641a368b"
+    },
+    "ui/main.gd": {
+      "old": "99aee0729d6b55d6507f9543d3be86559caa5f04383deeb75eda00307e59429c",
+      "new": "23544a24c8c3c1f51d1347b03726892f8a7c856d2f3b7ae76bb54eb55a28b349"
+    },
+    "ui/screens/home.gd": {
+      "old": "39df974124d8bd2d4d450c36e6933743e1d65db27b358d78ca325b3490906a1c",
+      "new": "cb507dbacdde7930af23af56a2b4eca39d494bd111dddcf3c973f8280a65d1b1"
+    },
+    "ui/screens/map.gd": {
+      "old": "840d754908c5ce61ddd1cdeba285a19dc1d32c7c05895b2899266975881e61a6",
+      "new": "b2fec3f4396a8908088d008db1fd6ef7995cfbce29c751423c71c6fd8f84d74b"
+    },
+    "ui/screens/reward.gd": {
+      "old": "934a2eac7330bf1277286680ba2d17111136ec5ac4844750a57f4f6b4566947a",
+      "new": "cbf46113ac1f01e4ffbc7205f95d2eedd2f7a99dc6aca8263e329b725e8c1412"
+    }
+  },
+  "removed": []
+}
