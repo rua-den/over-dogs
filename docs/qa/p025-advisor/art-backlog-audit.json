@@ -1,0 +1,188 @@
+{
+  "rule": "Only art_note literal Vietnamese tạm (case-insensitive) counts explicit temporary; unfinished Run/Bite note is not temporary Idle. Shared count is IDs minus unique art keys, not all temporary.",
+  "before": {
+    "foe_ids": 42,
+    "distinct_atlas_keys": 12,
+    "extra_shared_id_count": 30,
+    "explicit_temporary_note_count": 27,
+    "explicit_temporary_ids": [
+      "oc-me",
+      "doi-dau-dan",
+      "vua-chuot",
+      "ran-dau-dan",
+      "bu-nhin-rom",
+      "cua-dong",
+      "cua-da",
+      "thuong-luong",
+      "bo-beo",
+      "co-suong",
+      "luon-mang-luoi",
+      "buom-den",
+      "cua-sat",
+      "nhen-cap",
+      "cua-san-ho",
+      "bo-ken-gio",
+      "ca-duoi-mua-gio",
+      "bo-guong",
+      "sua-den",
+      "cu-giap-cuc-quang",
+      "bo-tu",
+      "sua-quy-dao",
+      "ken-nhat-thuc",
+      "bao-tu-sao",
+      "bao-tu-con",
+      "bo-vo-trang",
+      "mau-sao-tinh"
+    ],
+    "shared_group_members": {
+      "rat": [
+        "chuot",
+        "chuot-lau",
+        "chuot-dau-dan",
+        "vua-chuot"
+      ],
+      "beetle": [
+        "bo",
+        "oc-me",
+        "bo-beo",
+        "bo-ken-gio",
+        "bo-guong",
+        "bo-tu",
+        "bo-vo-trang"
+      ],
+      "crow": [
+        "qua",
+        "qua-den",
+        "doi-dau-dan",
+        "co-suong",
+        "buom-den"
+      ],
+      "bog-toad": [
+        "coc",
+        "ran-dau-dan"
+      ],
+      "wisp": [
+        "lua",
+        "sua-den",
+        "sua-quy-dao",
+        "bao-tu-sao",
+        "bao-tu-con"
+      ],
+      "root-guardian": [
+        "ho-ve",
+        "bu-nhin-rom",
+        "cu-giap-cuc-quang",
+        "ken-nhat-thuc",
+        "mau-sao-tinh"
+      ],
+      "kiln-crab": [
+        "cua-gom",
+        "cua-dong",
+        "cua-da",
+        "cua-sat",
+        "cua-san-ho"
+      ],
+      "coc-tia": [
+        "coc-tia",
+        "thuong-luong",
+        "luon-mang-luoi",
+        "nhen-cap",
+        "ca-duoi-mua-gio"
+      ]
+    }
+  },
+  "candidate": {
+    "foe_ids": 42,
+    "distinct_atlas_keys": 13,
+    "extra_shared_id_count": 29,
+    "explicit_temporary_note_count": 26,
+    "explicit_temporary_ids": [
+      "oc-me",
+      "doi-dau-dan",
+      "vua-chuot",
+      "ran-dau-dan",
+      "bu-nhin-rom",
+      "cua-da",
+      "thuong-luong",
+      "bo-beo",
+      "co-suong",
+      "luon-mang-luoi",
+      "buom-den",
+      "cua-sat",
+      "nhen-cap",
+      "cua-san-ho",
+      "bo-ken-gio",
+      "ca-duoi-mua-gio",
+      "bo-guong",
+      "sua-den",
+      "cu-giap-cuc-quang",
+      "bo-tu",
+      "sua-quy-dao",
+      "ken-nhat-thuc",
+      "bao-tu-sao",
+      "bao-tu-con",
+      "bo-vo-trang",
+      "mau-sao-tinh"
+    ],
+    "shared_group_members": {
+      "rat": [
+        "chuot",
+        "chuot-lau",
+        "chuot-dau-dan",
+        "vua-chuot"
+      ],
+      "beetle": [
+        "bo",
+        "oc-me",
+        "bo-beo",
+        "bo-ken-gio",
+        "bo-guong",
+        "bo-tu",
+        "bo-vo-trang"
+      ],
+      "crow": [
+        "qua",
+        "qua-den",
+        "doi-dau-dan",
+        "co-suong",
+        "buom-den"
+      ],
+      "bog-toad": [
+        "coc",
+        "ran-dau-dan"
+      ],
+      "wisp": [
+        "lua",
+        "sua-den",
+        "sua-quy-dao",
+        "bao-tu-sao",
+        "bao-tu-con"
+      ],
+      "root-guardian": [
+        "ho-ve",
+        "bu-nhin-rom",
+        "cu-giap-cuc-quang",
+        "ken-nhat-thuc",
+        "mau-sao-tinh"
+      ],
+      "kiln-crab": [
+        "cua-gom",
+        "cua-da",
+        "cua-sat",
+        "cua-san-ho"
+      ],
+      "coc-tia": [
+        "coc-tia",
+        "thuong-luong",
+        "luon-mang-luoi",
+        "nhen-cap",
+        "ca-duoi-mua-gio"
+      ]
+    },
+    "shared_without_explicit_temp_note": [
+      "chuot-lau",
+      "chuot-dau-dan",
+      "qua-den"
+    ]
+  }
+}

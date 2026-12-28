@@ -1,0 +1,20 @@
+PASS official-debug exact candidate SHA bb55cf46db9a1d16a5694798279e7fba7b655a93b78a40743d134a996b5d4779
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ATLAS_GEOMETRY [[13,72,102,47,3227],[13,72,102,47,3139],[23,72,83,47,2488],[21,72,85,47,2441],[23,72,83,47,2396],[23,72,83,47,2281],[18,68,92,51,2842],[18,69,92,50,2777]]
+ART PROBE 144/144 stages [51, 52, 53, 54, 55, 57, 58, 59, 60] regular19 boss/plural 23
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR_NATIVE CTEX 298/298, levels 1115, errors 0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR_BASELINE fights=180 stages=90 events=10865 ticks=15751 insect placements=20 aggregate=cf66e151011c054a95abf3dfa32863807da5bcf280f633e8eceba8759faa17fc skipped=[]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ART PROBE 135/135 stages [51, 52, 53, 54, 55, 57, 58, 59, 60] regular19 boss/plural 23
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+C15_ROLLBACK checks=91 failures=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+INTEGRATED_C15_ADVISOR routes=16 display_prefixes=1914 checks=3959 fail=0

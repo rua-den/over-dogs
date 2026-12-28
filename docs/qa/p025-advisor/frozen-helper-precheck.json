@@ -1,0 +1,106 @@
+{
+  "actual_manifest_rows": 300,
+  "case_count": 20,
+  "cases": [
+    {
+      "case": "lossy-selected",
+      "rejected": true,
+      "message": "Lossy/excluded resource selected"
+    },
+    {
+      "case": "excluded-selected",
+      "rejected": true,
+      "message": "Lossy/excluded resource selected"
+    },
+    {
+      "case": "wrong-mode",
+      "rejected": true,
+      "message": "Lossy/excluded resource selected"
+    },
+    {
+      "case": "duplicate-row",
+      "rejected": true,
+      "message": "Manifest must use sorted unique exact texture sources and caches"
+    },
+    {
+      "case": "bad-schema",
+      "rejected": true,
+      "message": "Unknown lossless manifest or engine pin"
+    },
+    {
+      "case": "bad-pin",
+      "rejected": true,
+      "message": "Unknown lossless manifest or engine pin"
+    },
+    {
+      "case": "bad-path-traversal",
+      "rejected": true,
+      "message": "Unsafe relative path: .godot/imported/../escape.ctex"
+    },
+    {
+      "case": "bad-source-traversal",
+      "rejected": true,
+      "message": "Unsafe relative path: ../escape.png"
+    },
+    {
+      "case": "wrong-count",
+      "rejected": true,
+      "message": "Texture manifest count changed; review required"
+    },
+    {
+      "case": "not-sorted",
+      "rejected": true,
+      "message": "Manifest must use sorted unique exact texture sources and caches"
+    },
+    {
+      "case": "unchanged-cache",
+      "rejected": true,
+      "message": "No compression or unexpected encoded lossy/excluded drift"
+    },
+    {
+      "case": "lossy-cache-drift",
+      "rejected": true,
+      "message": "No compression or unexpected encoded lossy/excluded drift"
+    },
+    {
+      "case": "excluded-cache-drift",
+      "rejected": true,
+      "message": "No compression or unexpected encoded lossy/excluded drift"
+    },
+    {
+      "case": "missing-cache",
+      "rejected": true,
+      "message": "Imported CTEX membership changed"
+    },
+    {
+      "case": "symlink-work-ancestor",
+      "rejected": true,
+      "message": "Work root must be new and outside source"
+    },
+    {
+      "case": "noncanonical-work",
+      "rejected": true,
+      "message": "Work root must be new and outside source"
+    },
+    {
+      "case": "existing-work-dir",
+      "rejected": true,
+      "message": "Work root must be new and outside source"
+    },
+    {
+      "case": "source-child-work",
+      "rejected": true,
+      "message": "Work root must be new and outside source"
+    },
+    {
+      "case": "source-ancestor-work",
+      "rejected": true,
+      "message": "Work root must be new and outside source"
+    },
+    {
+      "case": "temporary-plugin-interrupt-restores",
+      "rejected": true,
+      "message": "config exact, own addon removed"
+    }
+  ]
+}

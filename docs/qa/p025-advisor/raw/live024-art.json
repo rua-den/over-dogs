@@ -1,0 +1,446 @@
+{
+  "actual_setup_placements": [
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 12,
+      "hp": 656,
+      "id": "cua-gom",
+      "pattern": "near",
+      "power_m": 60528,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 15
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 7,
+      "hp": 1047,
+      "id": "cua-gom",
+      "pattern": "boss",
+      "power_m": 96624,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 30
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 11,
+      "hp": 925,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 111042,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 51
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 13,
+      "hp": 925,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 111042,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 51
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 10,
+      "hp": 855,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 102654,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 52
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 14,
+      "hp": 855,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 102654,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 52
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 10,
+      "hp": 963,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 115596,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 53
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 14,
+      "hp": 963,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 115596,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 53
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 11,
+      "hp": 846,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 101520,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 54
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 12,
+      "hp": 846,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 101520,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 54
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 13,
+      "hp": 846,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 101520,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 54
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 7,
+      "hp": 1326,
+      "id": "cua-da",
+      "pattern": "near",
+      "power_m": 109728,
+      "range": 1,
+      "shell": true,
+      "speed": 95,
+      "stage": 55
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 10,
+      "hp": 686,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 82296,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 55
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 14,
+      "hp": 686,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 82296,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 55
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 11,
+      "hp": 903,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 108378,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 57
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 13,
+      "hp": 903,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 108378,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 57
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 7,
+      "hp": 1574,
+      "id": "cua-da",
+      "pattern": "near",
+      "power_m": 130296,
+      "range": 1,
+      "shell": true,
+      "speed": 95,
+      "stage": 58
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 10,
+      "hp": 814,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 97722,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 58
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 14,
+      "hp": 814,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 97722,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 58
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 10,
+      "hp": 789,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 94644,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 59
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 14,
+      "hp": 789,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 94644,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 59
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 11,
+      "hp": 823,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 98766,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 60
+    },
+    {
+      "armor_pm": 1000,
+      "art": "kiln-crab",
+      "cell": 13,
+      "hp": 823,
+      "id": "cua-dong",
+      "pattern": "near",
+      "power_m": 98766,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "stage": 60
+    }
+  ],
+  "checks": 135,
+  "definitions": {
+    "cua-da": {
+      "art": "kiln-crab",
+      "art_note": "Trùm nhỏ; tạm dùng atlas Cua Gốm",
+      "hp": 290,
+      "id": "cua-da",
+      "name": "Cua Đá Cổ",
+      "pattern": "near",
+      "power": 24,
+      "range": 1,
+      "shell": true,
+      "speed": 95,
+      "tag": "shell"
+    },
+    "cua-dong": {
+      "art": "kiln-crab",
+      "art_note": "Tạm dùng atlas Cua Gốm; chưa có tranh cua đồng",
+      "hp": 150,
+      "id": "cua-dong",
+      "name": "Cua đồng",
+      "pattern": "near",
+      "power": 18,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "tag": "shell"
+    },
+    "cua-gom": {
+      "art": "kiln-crab",
+      "hp": 260,
+      "id": "cua-gom",
+      "name": "Cua Gốm",
+      "pattern": "near",
+      "power": 24,
+      "range": 1,
+      "shell": true,
+      "speed": 94,
+      "tag": "shell"
+    }
+  },
+  "expected_ordinary_art": "kiln-crab",
+  "fails": 0,
+  "ordinary_stages": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    57,
+    58,
+    59,
+    60
+  ],
+  "preview": {
+    "cua-da": {
+      "art": "kiln-crab",
+      "ms": [
+        620.0,
+        260.0
+      ],
+      "pivot": [
+        64.0,
+        119.0
+      ],
+      "preview": [
+        17.0,
+        19.0,
+        93.0,
+        98.0
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "size": [
+        256,
+        512
+      ],
+      "texture_data_sha": "c896f6997ba5de96bd3108f71480192c8f7ebd4999c9f049a75e2e10e839f2e0",
+      "texture_path": "res://assets/sprites/kiln-crab_idle.png"
+    },
+    "cua-dong": {
+      "art": "kiln-crab",
+      "ms": [
+        620.0,
+        260.0
+      ],
+      "pivot": [
+        64.0,
+        119.0
+      ],
+      "preview": [
+        17.0,
+        19.0,
+        93.0,
+        98.0
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "size": [
+        256,
+        512
+      ],
+      "texture_data_sha": "c896f6997ba5de96bd3108f71480192c8f7ebd4999c9f049a75e2e10e839f2e0",
+      "texture_path": "res://assets/sprites/kiln-crab_idle.png"
+    },
+    "cua-gom": {
+      "art": "kiln-crab",
+      "ms": [
+        620.0,
+        260.0
+      ],
+      "pivot": [
+        64.0,
+        119.0
+      ],
+      "preview": [
+        17.0,
+        19.0,
+        93.0,
+        98.0
+      ],
+      "rows": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "size": [
+        256,
+        512
+      ],
+      "texture_data_sha": "c896f6997ba5de96bd3108f71480192c8f7ebd4999c9f049a75e2e10e839f2e0",
+      "texture_path": "res://assets/sprites/kiln-crab_idle.png"
+    }
+  }
+}

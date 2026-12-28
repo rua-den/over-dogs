@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "before_recovery_sha": {
+        "save.bak.json": "1d94dab240209ab1a690cb61f8e6741df42903aa17593ccdb28e5236023bcd4a",
+        "save.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.tmp.json": "61c4437163da9581481ca7170edc8f6d3f6de799c808b1f366b8d8f6b1d548ae"
+      },
+      "final_sha": {
+        "save.bak.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa",
+        "save.tmp.json": ""
+      },
+      "recovered_frontier": 86,
+      "recovered_state_sha": "d2047e4087850ab6fa794756ca9aad2261b5a638a2edf9450b5589e9d98d90d9",
+      "stop": "tmp_partial"
+    },
+    {
+      "before_recovery_sha": {
+        "save.bak.json": "1d94dab240209ab1a690cb61f8e6741df42903aa17593ccdb28e5236023bcd4a",
+        "save.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.tmp.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa"
+      },
+      "final_sha": {
+        "save.bak.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.json": "0dc64c450c85df1792e595f62c0d5875e1ab3f237587b0761a01fe7152fd1809",
+        "save.tmp.json": ""
+      },
+      "recovered_frontier": 86,
+      "recovered_state_sha": "d2047e4087850ab6fa794756ca9aad2261b5a638a2edf9450b5589e9d98d90d9",
+      "stop": "tmp_written"
+    },
+    {
+      "before_recovery_sha": {
+        "save.bak.json": "1d94dab240209ab1a690cb61f8e6741df42903aa17593ccdb28e5236023bcd4a",
+        "save.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.tmp.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa"
+      },
+      "final_sha": {
+        "save.bak.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.json": "0dc64c450c85df1792e595f62c0d5875e1ab3f237587b0761a01fe7152fd1809",
+        "save.tmp.json": ""
+      },
+      "recovered_frontier": 86,
+      "recovered_state_sha": "d2047e4087850ab6fa794756ca9aad2261b5a638a2edf9450b5589e9d98d90d9",
+      "stop": "tmp_verified"
+    },
+    {
+      "before_recovery_sha": {
+        "save.bak.json": "",
+        "save.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.tmp.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa"
+      },
+      "final_sha": {
+        "save.bak.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.json": "0dc64c450c85df1792e595f62c0d5875e1ab3f237587b0761a01fe7152fd1809",
+        "save.tmp.json": ""
+      },
+      "recovered_frontier": 86,
+      "recovered_state_sha": "d2047e4087850ab6fa794756ca9aad2261b5a638a2edf9450b5589e9d98d90d9",
+      "stop": "backup_removed"
+    },
+    {
+      "before_recovery_sha": {
+        "save.bak.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.json": "",
+        "save.tmp.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa"
+      },
+      "final_sha": {
+        "save.bak.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa",
+        "save.json": "0dc64c450c85df1792e595f62c0d5875e1ab3f237587b0761a01fe7152fd1809",
+        "save.tmp.json": ""
+      },
+      "recovered_frontier": 87,
+      "recovered_state_sha": "d2047e4087850ab6fa794756ca9aad2261b5a638a2edf9450b5589e9d98d90d9",
+      "stop": "main_rotated"
+    },
+    {
+      "before_recovery_sha": {
+        "save.bak.json": "95a7886c4e28f3aca325575b1271bf5a92506a4848f0bf099073cefd3b67b916",
+        "save.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa",
+        "save.tmp.json": ""
+      },
+      "final_sha": {
+        "save.bak.json": "55b20c7cacc80436a5c1c7a3b3ba78ebb41086b4547db6e71adc562d319246aa",
+        "save.json": "0dc64c450c85df1792e595f62c0d5875e1ab3f237587b0761a01fe7152fd1809",
+        "save.tmp.json": ""
+      },
+      "recovered_frontier": 87,
+      "recovered_state_sha": "d2047e4087850ab6fa794756ca9aad2261b5a638a2edf9450b5589e9d98d90d9",
+      "stop": "tmp_promoted"
+    }
+  ],
+  "checks": 91,
+  "failure": 0
+}

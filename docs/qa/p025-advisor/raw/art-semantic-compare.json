@@ -1,0 +1,46 @@
+{
+  "setup_placements": 23,
+  "ordinary_new_art": 19,
+  "ordinary_stages": [
+    51,
+    52,
+    53,
+    54,
+    55,
+    57,
+    58,
+    59,
+    60
+  ],
+  "old_boss_gom_art_preview_texture_exact": true,
+  "stats_and_placement_exact": true,
+  "candidate_preview": {
+    "art": "cua-dong",
+    "ms": [
+      480.0,
+      420.0
+    ],
+    "pivot": [
+      64.0,
+      119.0
+    ],
+    "preview": [
+      13.0,
+      72.0,
+      102.0,
+      47.0
+    ],
+    "rows": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "size": [
+      256,
+      512
+    ],
+    "texture_data_sha": "800117ca3d80e81ef65f4af4b56bd2d02f3fe87f99021354bf5f356f71f847f7",
+    "texture_path": "res://assets/sprites/cua-dong_idle.png"
+  }
+}

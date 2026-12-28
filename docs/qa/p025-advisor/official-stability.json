@@ -1,0 +1,58 @@
+{
+  "reference": {
+    "path": "index.pck",
+    "size": 23201560,
+    "sha": "4f7fd56cd6fd1b3f5c45e90fd70fc2851e3c254373002ea0fab4a63349f3c595"
+  },
+  "variants": [
+    {
+      "file": "repeat",
+      "size": 23201560,
+      "sha": "36147a174af19fd3bcb06633a0233eb1e712dfb27766b43f69359bc8270d0563",
+      "stable_payloads_exact": 791,
+      "uid_matches": 379,
+      "generated_changed": [
+        ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn"
+      ],
+      "scene_offsets": [
+        685,
+        686,
+        687,
+        688
+      ]
+    },
+    {
+      "file": "debug",
+      "size": 23201560,
+      "sha": "bb55cf46db9a1d16a5694798279e7fba7b655a93b78a40743d134a996b5d4779",
+      "stable_payloads_exact": 791,
+      "uid_matches": 379,
+      "generated_changed": [
+        ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn"
+      ],
+      "scene_offsets": [
+        685,
+        686,
+        687,
+        688
+      ]
+    },
+    {
+      "file": "run2",
+      "size": 23201560,
+      "sha": "79af5c220cfd358337637f88a22890238e992a555c543d4c6fcc7b2aefa06dfe",
+      "stable_payloads_exact": 791,
+      "uid_matches": 379,
+      "generated_changed": [
+        ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+        ".godot/uid_cache.bin"
+      ],
+      "scene_offsets": [
+        685,
+        686,
+        687,
+        688
+      ]
+    }
+  ]
+}

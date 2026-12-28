@@ -1,0 +1,35 @@
+{
+  "baseline_sha": "ced8a6ee817b66ebd2c69cad0816b5cf126ddaef8575c5f6ae1e6f1983b78209",
+  "candidate_sha": "bb55cf46db9a1d16a5694798279e7fba7b655a93b78a40743d134a996b5d4779",
+  "baseline_size": 23105896,
+  "candidate_size": 23201560,
+  "art_net_delta": 95664,
+  "old_encoded_CTEX_exact": 297,
+  "old_UID_pairs_exact": 378,
+  "new_UID_count": 379,
+  "new_native_ctex": {
+    "path": ".godot/imported/cua-dong_idle.png-76db017b62538ff3f5a82f9004d63a0f.ctex",
+    "size": 94968,
+    "sha": "1e208fb901cdefe574e01b39c12d7ad45829f802c98c087da282c315eb817242"
+  },
+  "new_meta": "assets/sprites/cua-dong_idle.png.import",
+  "added": [
+    ".godot/imported/cua-dong_idle.png-76db017b62538ff3f5a82f9004d63a0f.ctex",
+    "assets/sprites/cua-dong_idle.png.import"
+  ],
+  "changed_old_payloads": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/uid_cache.bin",
+    "assets/sprites/idle-catalog.json",
+    "data/foes.json",
+    "project.binary",
+    "ui/screens/foe_preview.gdc"
+  ],
+  "nonart_foe_data_exact": true,
+  "old_catalog_exact": true,
+  "old_manifest_rows_exact": 299,
+  "new_selected_lossless": 279,
+  "encoded_lossy_unchanged": 19,
+  "room_above_250k": 548440,
+  "room_after_c16_50k_reservation": 498440
+}

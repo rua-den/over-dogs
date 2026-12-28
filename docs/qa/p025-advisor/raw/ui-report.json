@@ -1,0 +1,1507 @@
+{
+  "actual_ui_routes": 16,
+  "checks": 3959,
+  "display_prefix_observations": 1914,
+  "failures": 0,
+  "headless_functional": true,
+  "routes": [
+    {
+      "disk_sha256": "9b0452c57646a8c739761c6d96e1fa3d49867fe4b041dcd832d2ed410efd02d6",
+      "effects": {},
+      "events_sha256": "c013c2814f5469199d6f6bde22b074254aedebcc48169aa418417760e6781873",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1840,
+          "shards": {},
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 87
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 250,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 404,
+            "taken": 0,
+            "unit": 0
+          },
+          {
+            "damage": 439,
+            "gauge_cut": 408,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 166,
+            "unit": 1
+          },
+          {
+            "damage": 862,
+            "gauge_cut": 964,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 339,
+            "unit": 2
+          },
+          {
+            "damage": 285,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 80,
+            "id": "bap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 453,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "lap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 82,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 62,
+        "units_left": 5
+      },
+      "stage": 87
+    },
+    {
+      "disk_sha256": "0b1361f30b5821c07dd52baca5e41df69316b0a280ab336ded8184b83b1bced0",
+      "effects": {},
+      "events_sha256": "168f57b06c58ba791b21855ebff56ecb661c1c04636f6299869e56307d7b4642",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1860,
+          "shards": {},
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 88
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 212,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 750,
+            "taken": 0,
+            "unit": 0
+          },
+          {
+            "damage": 391,
+            "gauge_cut": 182,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 64,
+            "unit": 1
+          },
+          {
+            "damage": 729,
+            "gauge_cut": 200,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 449,
+            "unit": 2
+          },
+          {
+            "damage": 275,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 80,
+            "id": "bap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 401,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "lap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 62,
+        "units_left": 5
+      },
+      "stage": 88
+    },
+    {
+      "disk_sha256": "dfffd77fd6460621513d7cbd1156e11099dd65857cb046b18617782db23b5813",
+      "effects": {},
+      "events_sha256": "548b9c72da91af9c2fb021adcf7e165a4162b3870bd82c1296c2291dd231eece",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1880,
+          "shards": {},
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 89
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 414,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 176,
+            "unit": 0
+          },
+          {
+            "damage": 782,
+            "gauge_cut": 504,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 269,
+            "unit": 1
+          },
+          {
+            "damage": 1059,
+            "gauge_cut": 964,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 375,
+            "unit": 2
+          },
+          {
+            "damage": 505,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 160,
+            "id": "bap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 134,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "lap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 202,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 66,
+        "units_left": 5
+      },
+      "stage": 89
+    },
+    {
+      "disk_sha256": "d3a4ad854301115bade3119c772768c663d0bff5fdcf47b282ffd795efc2d5cb",
+      "effects": {},
+      "events_sha256": "d5ae63058d054f0132d52fee0468fa5c7813e4fec060d76eea64a15ce1129b81",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1900,
+          "shards": {
+            "milo": 10,
+            "vang": 15
+          },
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 90
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 541,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 264,
+            "unit": 0
+          },
+          {
+            "damage": 555,
+            "gauge_cut": 450,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 346,
+            "unit": 1
+          },
+          {
+            "damage": 741,
+            "gauge_cut": 500,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 264,
+            "unit": 2
+          },
+          {
+            "damage": 407,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 80,
+            "id": "bap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 409,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "lap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 233,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 53,
+        "units_left": 5
+      },
+      "stage": 90
+    },
+    {
+      "disk_sha256": "1263597ccd0349fa1f4213fe05bae821df13f24ae1104969a92d3afb1c8c801f",
+      "effects": {},
+      "events_sha256": "d5ae63058d054f0132d52fee0468fa5c7813e4fec060d76eea64a15ce1129b81",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": false,
+        "reason": "",
+        "reward": {
+          "rice": 570,
+          "stone": 3
+        },
+        "stage": 90
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 541,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 264,
+            "unit": 0
+          },
+          {
+            "damage": 555,
+            "gauge_cut": 450,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 346,
+            "unit": 1
+          },
+          {
+            "damage": 741,
+            "gauge_cut": 500,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 264,
+            "unit": 2
+          },
+          {
+            "damage": 407,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 80,
+            "id": "bap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 409,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "lap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 233,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 53,
+        "units_left": 5
+      },
+      "stage": 90
+    },
+    {
+      "disk_sha256": "1e8d854fad4c730929732bc2749047adb8582e4f254d00f31a170cfe21546d3f",
+      "effects": {
+        "supply_steal": 2,
+        "supply_warn": 2
+      },
+      "events_sha256": "639f5ec1dce722461e7c8986cfade9250cccf9d24fa8dac4db35d6ed924129d7",
+      "formation": [
+        15,
+        17,
+        16,
+        25,
+        21
+      ],
+      "receipt": {},
+      "result": {
+        "outcome": "lost",
+        "reason": "supplies_lost",
+        "stats": [
+          {
+            "damage": 374,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 107,
+            "unit": 0
+          },
+          {
+            "damage": 676,
+            "gauge_cut": 704,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 581,
+            "unit": 1
+          },
+          {
+            "damage": 533,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 404,
+            "taken": 0,
+            "unit": 2
+          },
+          {
+            "damage": 172,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "bao",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 398,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "dau",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 1,
+          "required": 2,
+          "stolen_cells": [
+            24,
+            27
+          ]
+        },
+        "ticks": 72,
+        "units_left": 5
+      },
+      "stage": 87
+    },
+    {
+      "disk_sha256": "7a871bb9bcd7de9b6e66569ed6039205a0245af292b9cf8349ad661e04444e6a",
+      "effects": {
+        "supply_cancel": 1,
+        "supply_warn": 1
+      },
+      "events_sha256": "f0d5d86f672197e24278f403812d28b1b109ba1ad4c9df9792eb095fd412455d",
+      "formation": [
+        29,
+        17,
+        16,
+        25,
+        21
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1840,
+          "shards": {},
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 87
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 724,
+            "gauge_cut": 884,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 161,
+            "unit": 0
+          },
+          {
+            "damage": 771,
+            "gauge_cut": 408,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 509,
+            "unit": 1
+          },
+          {
+            "damage": 530,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 404,
+            "taken": 189,
+            "unit": 2
+          },
+          {
+            "damage": 0,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "bao",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 264,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "dau",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 64,
+        "units_left": 5
+      },
+      "stage": 87
+    },
+    {
+      "disk_sha256": "f84c29c3697b1c71f29e5932555c6f21d05f98666f9ccc8e4ec11bd56966fb10",
+      "effects": {},
+      "events_sha256": "ebd5050c53427e5637295c0b32093fdc6d7826efa330e3c0056aa886033c0c68",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1860,
+          "shards": {},
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 88
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 702,
+            "gauge_cut": 1000,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 449,
+            "unit": 0
+          },
+          {
+            "damage": 440,
+            "gauge_cut": 136,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 128,
+            "unit": 1
+          },
+          {
+            "damage": 656,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 182,
+            "unit": 2
+          },
+          {
+            "damage": 35,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 217,
+            "id": "bao",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 175,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "dau",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 79,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 64,
+        "units_left": 5
+      },
+      "stage": 88
+    },
+    {
+      "disk_sha256": "60160e5b8cd6272b4d4e760393df30c799d87f128d2931b379c81dec72cad8c6",
+      "effects": {},
+      "events_sha256": "2932acb33a1cc7967214c7a9304282541fdc03e61d5f0f21ad2fbf1f98dcc8b8",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1880,
+          "shards": {},
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 89
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 884,
+            "gauge_cut": 500,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 390,
+            "unit": 0
+          },
+          {
+            "damage": 646,
+            "gauge_cut": 450,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 247,
+            "unit": 1
+          },
+          {
+            "damage": 853,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 463,
+            "unit": 2
+          },
+          {
+            "damage": 234,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 132,
+            "id": "bao",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 277,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "dau",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 71,
+        "units_left": 5
+      },
+      "stage": 89
+    },
+    {
+      "disk_sha256": "cccfb9eba23bd688d693a44061a6781ee00d60b88d3007d8bc0e845318f17edb",
+      "effects": {},
+      "events_sha256": "b660bfdb42c97b45388225f625ee8c7d9cc9e1b7bc76581df2f236bc56db35ec",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1900,
+          "shards": {
+            "bao": 10,
+            "vang": 15
+          },
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 90
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 835,
+            "gauge_cut": 628,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 278,
+            "unit": 0
+          },
+          {
+            "damage": 750,
+            "gauge_cut": 675,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 528,
+            "unit": 1
+          },
+          {
+            "damage": 542,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 264,
+            "unit": 2
+          },
+          {
+            "damage": 140,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 459,
+            "id": "bao",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 386,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "dau",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 56,
+        "units_left": 5
+      },
+      "stage": 90
+    },
+    {
+      "disk_sha256": "ae55c8d38e15ba20a18472668f96aebffb4e210b7a438e4643211fe5753ac0ce",
+      "effects": {},
+      "events_sha256": "b660bfdb42c97b45388225f625ee8c7d9cc9e1b7bc76581df2f236bc56db35ec",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": false,
+        "reason": "",
+        "reward": {
+          "rice": 570,
+          "stone": 3
+        },
+        "stage": 90
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 835,
+            "gauge_cut": 628,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 278,
+            "unit": 0
+          },
+          {
+            "damage": 750,
+            "gauge_cut": 675,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 528,
+            "unit": 1
+          },
+          {
+            "damage": 542,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 264,
+            "unit": 2
+          },
+          {
+            "damage": 140,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 459,
+            "id": "bao",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 386,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "dau",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 56,
+        "units_left": 5
+      },
+      "stage": 90
+    },
+    {
+      "disk_sha256": "34023897593e7cac8688f3f18909a81cc673dc9e470fcb089b3a4e81656a2886",
+      "effects": {},
+      "events_sha256": "6342e637bb13aad6fe057877aba7121dab2e27bf18afb54e68e05250c853019c",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1840,
+          "shards": {},
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 87
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 600,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 184,
+            "id": "bap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 0
+          },
+          {
+            "damage": 636,
+            "gauge_cut": 858,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 213,
+            "unit": 1
+          },
+          {
+            "damage": 400,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "bong",
+            "set_value": 0,
+            "shielded": 787,
+            "taken": 370,
+            "unit": 2
+          },
+          {
+            "damage": 366,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 636,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 287,
+            "gauge_cut": 250,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 79,
+        "units_left": 5
+      },
+      "stage": 87
+    },
+    {
+      "disk_sha256": "22704c2cb66c952a1b15cfb1929d6a227ba981dd9e366ff64dfeba966b1494a5",
+      "effects": {},
+      "events_sha256": "590c3a85481982e8ab89718fc15b27b3ece6dc321635aea62e6cc3f1b46da5ea",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1860,
+          "shards": {},
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 88
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 395,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "bap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 0
+          },
+          {
+            "damage": 598,
+            "gauge_cut": 586,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 128,
+            "unit": 1
+          },
+          {
+            "damage": 284,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "bong",
+            "set_value": 0,
+            "shielded": 476,
+            "taken": 373,
+            "unit": 2
+          },
+          {
+            "damage": 324,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 580,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 407,
+            "gauge_cut": 200,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 73,
+        "units_left": 5
+      },
+      "stage": 88
+    },
+    {
+      "disk_sha256": "490cf32e7268d57f647be4a40716bd92007cc6075613d1519a30ec8f4f674c3f",
+      "effects": {},
+      "events_sha256": "29951b8226d9e2fcafc64b1ce25c8a35f788f980eb95a39435f34c2c89d93a5a",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1880,
+          "shards": {},
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 89
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 1145,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 184,
+            "id": "bap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 305,
+            "unit": 0
+          },
+          {
+            "damage": 910,
+            "gauge_cut": 962,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 191,
+            "unit": 1
+          },
+          {
+            "damage": 320,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "bong",
+            "set_value": 0,
+            "shielded": 833,
+            "taken": 504,
+            "unit": 2
+          },
+          {
+            "damage": 0,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 541,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 519,
+            "gauge_cut": 500,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 576,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 114,
+        "units_left": 4
+      },
+      "stage": 89
+    },
+    {
+      "disk_sha256": "f00a8ae10016d049e53599979d23de0d0a342b513c1eb39c358b085a1b416dd3",
+      "effects": {},
+      "events_sha256": "481561e7029e72338581530defba57b6bbb20f6a04f2e950c8eaad453eb5d2dd",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": true,
+        "reason": "",
+        "reward": {
+          "dog": "",
+          "item": "",
+          "rice": 1900,
+          "shards": {
+            "muc": 10,
+            "vang": 15
+          },
+          "stone": 10,
+          "tier": 0
+        },
+        "stage": 90
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 949,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "bap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 245,
+            "unit": 0
+          },
+          {
+            "damage": 1063,
+            "gauge_cut": 586,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 508,
+            "unit": 1
+          },
+          {
+            "damage": 641,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "bong",
+            "set_value": 0,
+            "shielded": 928,
+            "taken": 290,
+            "unit": 2
+          },
+          {
+            "damage": 0,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 422,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 0,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 91,
+        "units_left": 5
+      },
+      "stage": 90
+    },
+    {
+      "disk_sha256": "0d91e098903919527a810280bbc747ce520076ab6956e19e9b8a86d478f2cb98",
+      "effects": {},
+      "events_sha256": "481561e7029e72338581530defba57b6bbb20f6a04f2e950c8eaad453eb5d2dd",
+      "formation": [
+        22,
+        16,
+        18,
+        25,
+        29
+      ],
+      "receipt": {
+        "first": false,
+        "reason": "",
+        "reward": {
+          "rice": 570,
+          "stone": 3
+        },
+        "stage": 90
+      },
+      "result": {
+        "outcome": "won",
+        "reason": "supplies_secured",
+        "stats": [
+          {
+            "damage": 949,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "bap",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 245,
+            "unit": 0
+          },
+          {
+            "damage": 1063,
+            "gauge_cut": 586,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "muc",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 508,
+            "unit": 1
+          },
+          {
+            "damage": 641,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "bong",
+            "set_value": 0,
+            "shielded": 928,
+            "taken": 290,
+            "unit": 2
+          },
+          {
+            "damage": 0,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "vang",
+            "set_value": 0,
+            "shielded": 422,
+            "taken": 0,
+            "unit": 3
+          },
+          {
+            "damage": 0,
+            "gauge_cut": 0,
+            "gauge_given": 0,
+            "healed": 0,
+            "id": "milo",
+            "set_value": 0,
+            "shielded": 0,
+            "taken": 0,
+            "unit": 4
+          }
+        ],
+        "supply": {
+          "intact": 3,
+          "required": 2,
+          "stolen_cells": []
+        },
+        "ticks": 91,
+        "units_left": 5
+      },
+      "stage": 90
+    }
+  ]
+}

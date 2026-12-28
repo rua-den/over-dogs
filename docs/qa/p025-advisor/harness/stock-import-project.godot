@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="Independent Cua dong stock texture import"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/webp_compression/lossless_compression_factor=95.0
