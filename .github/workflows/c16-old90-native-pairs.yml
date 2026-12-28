@@ -1,0 +1,89 @@
+name: C16 private pilot independent actual old90+side native record-on-off golden
+on:
+  push:
+    branches: [qa/c16-independent-pilot]
+    paths: [docs/qa/c16-independent/old90-target.json, .github/workflows/c16-old90-native-pairs.yml]
+permissions: {contents: read, actions: read}
+jobs:
+  actual-old90:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c16-independent
+      - id: exact
+        shell: bash
+        run: |
+          set -euo pipefail
+          for key in candidate game_tree; do
+            v="$(jq -er ".$key" docs/qa/c16-independent/old90-target.json)"
+            [[ "$v" =~ ^[0-9a-f]{40}$ ]]
+            echo "$key=$v" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ steps.exact.outputs.candidate }}
+          path: product
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: e757f086f4541fa3704e804626c2f05ed30cc8a7
+          path: oracle
+          sparse-checkout: docs/qa/c15-independent/acknowledged-m82.json
+          sparse-checkout-cone-mode: false
+      - name: Exact frozen source and archived historical actual native fixture bytes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c16-old90-proof"; mkdir -p "$out"
+          t=docs/qa/c16-independent/old90-target.json
+          cp "$t" "$out/"
+          test "$(git -C product rev-parse HEAD)" = "${{ steps.exact.outputs.candidate }}"
+          test "$(git -C product rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
+          git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
+          cp oracle/docs/qa/c15-independent/acknowledged-m82.json "$out/m82.json"
+          gh run view 52242477063 --repo rua-den/over-dogs --json headSha,conclusion > "$out/p025-full-run.json"
+          gh run view 52242477043 --repo rua-den/over-dogs --json headSha,conclusion > "$out/p025-c15-run.json"
+          for f in "$out/p025-full-run.json" "$out/p025-c15-run.json"; do
+            test "$(jq -r .headSha "$f")" = e757f086f4541fa3704e804626c2f05ed30cc8a7
+            test "$(jq -r .conclusion "$f")" = success
+          done
+          gh run download 52242477063 --repo rua-den/over-dogs --name p025-independent-all-native-e757f086f4541fa3704e804626c2f05ed30cc8a7 -D "$RUNNER_TEMP/full"
+          gh run download 52242477043 --repo rua-den/over-dogs --name p025-independent-native-route-e757f086f4541fa3704e804626c2f05ed30cc8a7 -D "$RUNNER_TEMP/late"
+          cp "$RUNNER_TEMP/full/acknowledged-m86.json" "$out/m86.json"
+          cp "$RUNNER_TEMP/late/full-unread/acknowledged-90.json" "$out/m90.json"
+          (cd "$out"; printf 'fc491655cb2b69dd815678663f9cb48d32be4c43c227c5938fd6abf4317581dc  m82.json\n86239cc587fbfdc3b96e4f1ec785ef0029b00d4d9da6c21ee1bb9bce1ae21539  m86.json\n75f16bd9b440c438e7f563f1d9e48542b3198615552620512e4e78df0868b3d4  m90.json\n' | sha256sum --check)
+          sha256sum docs/qa/c16-independent/*.gd > "$out/harness.sha256"
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+      - name: Actual native old 90+side per-tick states, receipts, recorded/unrecorded and exact golden
+        shell: bash
+        env:
+          GODOT_SILENCE_ROOT_WARNING: '1'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c16-old90-proof"; t=docs/qa/c16-independent/old90-target.json
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-old90-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --editor --import > "$out/import.log" 2>&1
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-old90-actual-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script "$GITHUB_WORKSPACE/docs/qa/c16-independent/old90-native-pairs.gd" -- "$out/old90-pairs.json" "$out/m82.json" "$out/m86.json" "$out/m90.json" > "$out/pairs.log" 2>&1
+          cat "$out/pairs.log"
+          grep -Fx 'PASS C16_OLD90_AND_SIDE_NATIVE_PAIRS rows=92 battles=184 ticks=21062 failures=0' "$out/pairs.log"
+          ! grep -E '^FAIL|SCRIPT ERROR|Parse Error' "$out/pairs.log"
+          printf '%s  %s\n' "$(jq -er .gold_sha "$t")" "$out/old90-pairs.json" | sha256sum --check
+          (cd "$out"; sha256sum old90-pairs.json m82.json m86.json m90.json > GOLD.SHA256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c16-independent-old90-pairs-${{ github.sha }}
+          path: ${{ runner.temp }}/c16-old90-proof
+          retention-days: 14
+          if-no-files-found: error
