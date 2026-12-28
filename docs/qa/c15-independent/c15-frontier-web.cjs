@@ -126,7 +126,7 @@ let browser;
  if(mode==='full-unread'){
   for(let n=87;n<=90;n++)end=await fight(n,defaultForm,'first');
   chk(!end.seen.includes('epilogue:bua-com-chung'),'actual M90 first story awaiting ack');
-  await tap(276,88);await ss('M90-pending-receipt');await tap(162,536);
+  await tap(276,88);await ss('M90-pending-receipt');await tap(31,536);
   end=await until(s=>s.claimed===90&&s.seen.includes('epilogue:bua-com-chung'),'M90-real-ack');keep(end);await ss('M90-acknowledged-yard');
  }else{
   chk(start.team.join(',')==='milo,muc,vang,bao,dau','exact same-power P1');
