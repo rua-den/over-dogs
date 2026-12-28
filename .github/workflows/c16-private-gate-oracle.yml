@@ -1,0 +1,97 @@
+name: C16 private independent actual gate event safety and natural roster witnesses
+on:
+  push:
+    branches: [qa/c16-independent-pilot]
+    paths: [docs/qa/c16-independent/pilot-target.json]
+permissions: {contents: read}
+jobs:
+  gate-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c16-independent
+      - id: exact
+        shell: bash
+        run: |
+          set -euo pipefail
+          for key in candidate game_tree; do
+            v="$(jq -er ".$key" docs/qa/c16-independent/pilot-target.json)"
+            [[ "$v" =~ ^[0-9a-f]{40}$ ]]
+            echo "$key=$v" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ steps.exact.outputs.candidate }}
+          path: product
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: 95dcdc6a06549a9e686d262e21d46c7b35b32dc2
+          path: prior
+          sparse-checkout: game
+      - name: Exact frozen private source scope, actual historical test-only M90 fixture provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c16-private-gate-proof"; mkdir -p "$out"
+          cp docs/qa/c16-independent/pilot-target.json "$out/"
+          test "$(git -C product rev-parse HEAD)" = "${{ steps.exact.outputs.candidate }}"
+          test "$(git -C product rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
+          git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
+          test "$(git -C prior rev-parse HEAD:game)" = 5cafd86b140a73d9829e9b4f405f793fd1effd70
+          git -C prior ls-tree -r HEAD:game > "$out/prior-tree.txt"
+          git -C product ls-tree -r HEAD:game > "$out/candidate-tree.txt"
+          python3 - "$out" <<'PY'
+          import pathlib,sys,json
+          p=pathlib.Path(sys.argv[1])
+          def parse(n):
+              r={}
+              for l in (p/n).read_text().splitlines():
+                  meta,path=l.split('\t',1)
+                  if not path.startswith('tests/'): r[path]=meta
+              return r
+          a,b=parse('prior-tree.txt'),parse('candidate-tree.txt')
+          assert set(a)==set(b)
+          assert {k for k in a if a[k]!=b[k]}=={'battle/dog_battle.gd','battle/late_terrain.gd','meta/game_data.gd','meta/progression.gd'}
+          assert len(json.load(open('product/game/data/campaign.json'))['stages'])==90
+          print('PRIVATE_EXACT_FOUR_CORE_PATHS_ONLY_NO_GAME_DATA_RECEIPT_UI_VERSION_EDITS')
+          PY
+          f=product/game/tests/fixtures/c16-pilot
+          printf '75f16bd9b440c438e7f563f1d9e48542b3198615552620512e4e78df0868b3d4  %s\n2de7923b01e21e5cb469b9c621106db4defe7d0e6182de1d5788e2a10164e2e5  %s\n91331f66a987ad1e613defd42e6c6a551c35865d26e9a4fdb832e9519764f1bd  %s\n' "$f/0/save.json" "$f/1/save.json" "$f/2/save.json" | sha256sum --check
+          for i in 0 1 2; do mkdir -p "$out/fixtures/$i"; cp "$f/$i/save.json" "$out/fixtures/$i/"; done
+          sha256sum docs/qa/c16-independent/gate-independent.gd > "$out/harness.sha256"
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+      - name: Genuine native synthetic edge safety and external actor event oracle 27 ordinary bouts
+        shell: bash
+        env:
+          GODOT_SILENCE_ROOT_WARNING: '1'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c16-private-gate-proof"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-edge-import-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --editor --import > "$out/import.log" 2>&1
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c16-edge-actual-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script "$GITHUB_WORKSPACE/docs/qa/c16-independent/gate-independent.gd" -- "$out/gate-oracle.json" "$out/fixtures/0/save.json" "$out/fixtures/1/save.json" "$out/fixtures/2/save.json" > "$out/gate-oracle.log" 2>&1
+          cat "$out/gate-oracle.log"
+          grep -F 'PASS C16_GATE_INDEPENDENT checks=74014 failed=0 natural=27 actions=1622' "$out/gate-oracle.log"
+          ! grep -E '^FAIL|SCRIPT ERROR|Parse Error' "$out/gate-oracle.log"
+          test "$(grep -c '^ERROR:' "$out/gate-oracle.log")" = 2
+          grep -Fx 'ERROR: route gates are private M91 eliminate only' "$out/gate-oracle.log"
+          grep -Fx 'ERROR: route gates require owned cún' "$out/gate-oracle.log"
+          jq -e '.checks==74014 and .failures==0 and .actions==1622 and (.actual_natural|length)==27 and .gate_counts.gate_select==42 and .gate_counts.gate_defer==30 and .gate_counts.gate_cancel_defer==9' "$out/gate-oracle.json"
+          (cd "$out"; sha256sum gate-oracle.json fixtures/*/save.json > DATA.SHA256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c16-independent-gate-oracle-${{ github.sha }}
+          path: ${{ runner.temp }}/c16-private-gate-proof
+          retention-days: 14
+          if-no-files-found: error
