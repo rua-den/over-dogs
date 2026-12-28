@@ -1,7 +1,7 @@
-name: Patch023 integrated independent exact official Web late touch route
+name: Patch024 integrated independent exact official Web late touch route
 on:
   push:
-    branches: [qa/p023-independent]
+    branches: [qa/p024-independent]
     paths: [docs/qa/c15-independent/integrated-web-target.json]
 permissions:
   contents: read
@@ -82,7 +82,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: p023-independent-late-web-${{ github.sha }}
+          name: p024-independent-late-web-${{ github.sha }}
           path: /tmp/overdogs-c15-qa-web
           retention-days: 14
           if-no-files-found: error
