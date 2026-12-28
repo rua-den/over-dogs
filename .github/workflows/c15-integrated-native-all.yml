@@ -1,8 +1,8 @@
-name: Patch024 integrated exact full native and preserved old258 oracle
+name: Patch025 integrated exact full native and preserved old258 oracle
 on:
   push:
-    branches: [qa/p024-independent]
-    paths: [docs/qa/c15-independent/integrated-target.json, .github/workflows/c15-integrated-native-all.yml]
+    branches: [qa/p025-cua-dong-independent]
+    paths: [docs/qa/c15-independent/integrated-target.json]
 permissions: {contents: read, actions: read}
 jobs:
   baseline:
@@ -12,7 +12,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          sparse-checkout: docs/qa/c15-independent
+          sparse-checkout: |
+            docs/qa/c15-independent
+            docs/qa/p025-cua-dong-independent
       - id: exact
         shell: bash
         run: |
@@ -47,7 +49,7 @@ jobs:
           test "$(git -C product rev-parse HEAD:game)" = "${{ steps.exact.outputs.game_tree }}"
           git -C product rev-parse HEAD HEAD:game > "$out/source-tree.txt"
           test "$(find product/game/tests -maxdepth 1 -name 'test_*.gd' | wc -l)" -eq "${{ steps.exact.outputs.count }}"
-          sha256sum docs/qa/c15-independent/* > "$out/harness.sha256"
+          sha256sum docs/qa/c15-independent/* docs/qa/p025-cua-dong-independent/*.gd > "$out/harness.sha256"
           curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
           unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
           printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
@@ -72,7 +74,7 @@ jobs:
           export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-integrated-native-all-trace-XXXXXX")"
           g="$RUNNER_TEMP/godot"; src="$root/product/game"; q13="$root/archived/docs/qa/c13-independent"; q14="$root/archived/docs/qa/c14-independent"; q15="$root/docs/qa/c15-independent"
           run() { local name="$1"; shift; "$g" --headless --path "$src" -s "$@" > "$out/$name.log" 2>&1 || { tail -n 40 "$out/$name.log"; return 1; }; ! grep -E '^FAIL|SCRIPT ERROR|Parse Error|ROUTE_FAIL' "$out/$name.log"; tail -n 4 "$out/$name.log"; }
-          run old78 "$q13/old78-oracle.gd"
+          run old78 "$root/docs/qa/p025-cua-dong-independent/old78-art-normalized.gd"
           grep -F 'OLD78_SUMMARY stages=78 battles=234' "$out/old78.log"
           seed=/tmp/overdogs-c13-qa-frontier77; mkdir -p "$seed"; cp "$q13/frontier-77/save.json" "$seed/save.json"
           printf '03123d84fd1119b18685cfb90ae23f73597e9963ab43091c986eacfeb0882ece  %s\n' "$seed/save.json" | sha256sum --check
@@ -113,6 +115,16 @@ jobs:
           done
           cp "$base/run_all.log" "$out/pinned-old131-run_all.log"
           echo "C15_OLD258_EXACT_ALL_OLD_M86_BYTES" | tee "$out/old-parity.txt"
+      - name: Actual affected Cua dong 27 same-input bouts, only selected presentation field normalized
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-integrated-native-all"
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/crab-trace-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path product/game --script "$GITHUB_WORKSPACE/docs/qa/p025-cua-dong-independent/canonical-trace.gd" -- "$out/crab-trace.json" cua-dong > "$out/crab-trace.log" 2>&1
+          grep -F 'PASS Cua dong campaign trace: 27 actual bouts; 0 failures;9 stages/19 initial placements' "$out/crab-trace.log"
+          ! grep -E '^FAIL|SCRIPT ERROR|Parse Error' "$out/crab-trace.log"
+          printf '021ebb7dbf9d1cc1db9db0c944557a3d82a37c9c9335c4bb30a58ce4a7ef477c  %s\n' "$out/crab-trace.json" | sha256sum --check
       - name: Frozen exact full candidate native suite
         shell: bash
         run: |
@@ -129,26 +141,26 @@ jobs:
           assert len(a)==131 and a<=b
           print('C15_NATIVE_OLD131_ALL_RETAINED',len(a),'total',len(b))
           PY
-      - name: Independently preserve every prior exact patch023 native suite name and old trace/save bytes
+      - name: Independently preserve every prior exact patch024 native suite name and old trace/save bytes
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/c15-integrated-native-all"; old="$RUNNER_TEMP/p023-exact"
-          gh run download 52232719752 --repo rua-den/over-dogs --name p023-independent-all-native-a87dce4210331ea18f67bdce2572d34250ed23df -D "$old"
+          gh run download 52235678963 --repo rua-den/over-dogs --name p024-independent-all-native-67c3ec42e2acf051447964ef99947eb9b2aaca4b -D "$old"
           python3 - "$old/run_all.log" "$out/run_all.log" <<'PY'
           import re,sys
           a,b=[set(re.findall(r'^ĐẠT +(.+)$',open(x).read(),re.M)) for x in sys.argv[1:]]
           assert len(a)==134 and a<=b
-          print('PATCH024_NATIVE_OLD134_ALL_RETAINED')
+          print('PATCH025_NATIVE_OLD134_ALL_RETAINED')
           PY
           for f in old78.rows late-c13.rows late-c14.rows acknowledged-m86.json pre-acknowledgement-m86.json; do cmp "$old/$f" "$out/$f"; done
-          echo "PATCH024_EXACT_OLD258_AND_M86_SAVE_BYTES" | tee "$out/patch023-parity.txt"
+          echo "PATCH025_EXACT_OLD258_AND_M86_SAVE_BYTES" | tee "$out/patch023-parity.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: p024-independent-all-native-${{ github.sha }}
+          name: p025-independent-all-native-${{ github.sha }}
           path: ${{ runner.temp }}/c15-integrated-native-all
           retention-days: 14
           if-no-files-found: error
