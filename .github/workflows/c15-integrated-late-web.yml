@@ -2,7 +2,7 @@ name: C15 integrated independent exact official Web late touch route
 on:
   push:
     branches: [qa/c15-independent]
-    paths: [docs/qa/c15-independent/integrated-web-target.json]
+    paths: [docs/qa/c15-independent/integrated-web-target.json, docs/qa/c15-independent/c15-frontier-web.cjs, .github/workflows/c15-integrated-late-web.yml]
 permissions:
   contents: read
   actions: read
@@ -75,7 +75,7 @@ jobs:
           for mode in full-unread retry-read; do
             seed=plan/docs/plans/evidence/frontiers/0/unread.json
             if test "$mode" = retry-read; then seed=plan/docs/plans/evidence/frontiers/1/save.json; fi
-            node docs/qa/c15-independent/c15-frontier-web.cjs "$out/$mode" "$RUNNER_TEMP/release" "$seed" "$out/$mode-geometry.json" "$mode" | tee "$out/$mode.log"
+            node docs/qa/c15-independent/c15-frontier-web.cjs "$out/$mode" "$RUNNER_TEMP/release" "$seed" "$pack" "$out/$mode-geometry.json" "$mode" | tee "$out/$mode.log"
             grep -F "PASS_C15_ACTUAL_WEB_$mode" "$out/$mode.log"
           done
           (cd "$out"; find full-unread retry-read -type f -print0 | sort -z | xargs -0 sha256sum > WEB.SHA256)
