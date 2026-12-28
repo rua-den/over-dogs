@@ -91,7 +91,7 @@ func private_proof_guards(n:int,b:BS)->bool:
 	# Deliberate invalid boundary: neither sim step nor terminal action occurred;
 	# changing public summary scalars must not pass native receipt verification.
 	forged.outcome="won";forged.reason="supplies_secured";forged.tick=1
-	ck(not app.player.claim_stage(n,forged).ok and snapshot_bytes()==state,"forged undecided battle cannot claim")
+	ck(not app.player.claim_stage(n,forged).ok and not forged.supply_receipt_consumed() and snapshot_bytes()==state,"forged undecided battle cannot claim or consume")
 	app._on_fight_finished({"outcome":"won","reason":"supplies_secured","ticks":1,"supply":{"intact":3,"required":2,"stolen_cells":[]}},n)
 	ck(snapshot_bytes()==state and file_hash()==h,"unlaunched fabricated callback no receipt/battle/save")
 	return failures==0
@@ -130,7 +130,7 @@ func attempt(n:int,target:Array,kind:String,detail:Dictionary={})->bool:
 	# A launched but unfinished native proof and arbitrary result must still
 	# not settle the real session or increment battles before an actual result.
 	app._on_fight_finished(b.sim.result(),n)
-	if not ck(snapshot_bytes()==before_launch,"unfinished actual launched result rejected"):return false
+	if not ck(snapshot_bytes()==before_launch and not b.sim.supply_receipt_consumed(),"unfinished actual launched result rejected and not consumed"):return false
 	var iter:=0
 	var shown_count:int=0
 	var markers:Dictionary={}
@@ -153,7 +153,7 @@ func attempt(n:int,target:Array,kind:String,detail:Dictionary={})->bool:
 	var expected_rice:int=100+20*n
 	var should_win:bool=kind!="loss"
 	ck(b.sim.outcome==("won" if should_win else "lost"),"natural expected route outcome "+kind)
-	ck(res.has("supply") and app.state.battles==old_battles+1,"one real terminal result/battle only")
+	ck(res.has("supply") and app.state.battles==old_battles+1 and b.sim.supply_receipt_consumed(),"one real terminal result/battle only, native proof consumed")
 	if kind=="first":
 		ck(b.sim.reason=="supplies_secured" and res.supply.intact>=2 and app.player.state.claimed==n and got_rice==expected_rice and got_stone==10,"exact first clear rice/stone/progress M"+str(n))
 		var shard_delta:=old_shards.duplicate(true)
@@ -177,6 +177,8 @@ func attempt(n:int,target:Array,kind:String,detail:Dictionary={})->bool:
 	ck(snapshot_bytes()==after and file_hash()==saved,"same terminal callback consumed, no second receipt/save")
 	if kind=="first" or kind=="loss":
 		ck(not app.player.claim_stage(n,b.sim).ok and snapshot_bytes()==after,"already claimed/actual loss direct proof cannot pay twice")
+	if kind in ["first","replay","cap"]:
+		ck(not app.player.replay_reward(n,b.sim).ok and snapshot_bytes()==after,"consumed same actual win proof cannot earn another replay")
 	prior=b.sim
 	attempt_count+=1
 	if kind=="first":
