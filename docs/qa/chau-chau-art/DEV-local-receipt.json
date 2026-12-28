@@ -1,0 +1,56 @@
+{
+  "candidate_commit": "67c80a8137f5374136e58d7698c827e0029f7a44",
+  "scope": "Dev local export-pack, not release, not live deployment or other roles’ signoff",
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "old_ver": "27.12.2026-patch020",
+  "new_ver": "28.12.2026-patch021",
+  "old_pck_bytes": 23537812,
+  "old_sha256": "a1ff112f28354e2fe98fc1cf7a2927d95899204b33a01de054a98c9803dcb753",
+  "new_pck_bytes": 23636436,
+  "new_sha256": "d15592962209dbbd9809de83dbbb2e02831f6d223cc01eaa17b4a46dbe82723d",
+  "delta": 98624,
+  "reserve": 363564,
+  "pass_budget": true,
+  "old_entry_count": 787,
+  "new_entry_count": 789,
+  "old_payloads_byte_identical": 781,
+  "changes": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/uid_cache.bin",
+    "assets/sprites/idle-catalog.json",
+    "data/foes.json",
+    "project.binary",
+    "ui/screens/foe_preview.gdc"
+  ],
+  "all_old_uids_preserved": 376,
+  "new_uid_text": "uid://5iuy5i08uaam",
+  "new_uid_numeric": 2123439119322207000,
+  "new_uid_count": 1,
+  "new_payloads": [
+    ".godot/imported/chau-chau_idle.png-aabdda8b9095a370518e44d161c9c4c1.ctex",
+    "assets/sprites/chau-chau_idle.png.import"
+  ],
+  "ctex": {
+    "bytes": 97976,
+    "sha256": "f33b7e724a3160994005cf691661e2fdde9a31439958cc467a1db32f79381cc9",
+    "format": "GST2 native lossless mipmapped"
+  },
+  "compiled_board_sha256": "8368e715cff2e5c04b3d724a3b269d96c7e8ee1cb7a97b8f2fdd921e2ff72584",
+  "compiled_preview_sha256": "4e10cb5b88531b41d857fe8f225ad33f0115f58d13e602a73c80b2fdadc30903",
+  "art_sha256": "5a0d9af9ade8ba7aa9d950c2ddb3678e03622c1c06f50ecfb6b7934e3c0f0f48",
+  "main_scene_only_nonstable_node_id_bytes_checked": true,
+  "tests": [
+    "PASS Châu chấu authored idle art: 164/164 checks, actual four facings x two source frames and native timed loop",
+    "PASS Dơi kho authored idle art: 161/161 checks, actual four facings x two source frames and native timed loop",
+    "PASS Ốc bươu authored idle art: 161/161 checks, actual four facings x two source frames and native timed loop",
+    "PASS Rắn nước authored idle art: 162/162 checks, actual four facings x two source frames and native timed loop",
+    "PASS art sampling: 42/42",
+    "PASS 75/75 build version checks"
+  ],
+  "counts": "765/765 direct including 164/164 new; 130 or 131 groups independent full suite NOT_RUN by Dev",
+  "distribution_web_html_wasm_not_run_local_pack_only": true,
+  "candidate_root_tree": "a10a9848a63b98aafc15ba6bfd10f51552b9f86b",
+  "candidate_game_tree": "50cf1d6b256e1830807223a966d109b51a562b1c",
+  "identity_note": "Actual local and remote root tree identical; all 1081 recursive game blob paths, modes and Git SHAs equal. Only first CI pin mislabeled root tree as game subtree; failed source-preflight retained; no product edits."
+}
