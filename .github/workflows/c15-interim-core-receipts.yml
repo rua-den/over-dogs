@@ -1,0 +1,97 @@
+name: C15 independent interim exact core receipts and interruption rehearsal
+on:
+  push:
+    branches: [qa/c15-independent]
+    paths: [.github/workflows/c15-interim-core-receipts.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  route-save-rollback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GODOT_SILENCE_ROOT_WARNING: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/qa/c15-independent
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: dbbcdcfc91dabea170c4bc0da280fcddc6808d2b
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c78c7012ed6cee31f6441ba8b60b96e164f6c597
+          path: plan
+          persist-credentials: false
+          sparse-checkout: docs/plans/evidence/frontiers
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ee4cf4ec6523b20b2f41bd38f0312055c05e0ca4
+          path: old020
+          persist-credentials: false
+          sparse-checkout: game
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 169f11ba3fea538dcb5e00637e79aa1d0069b8e3
+          path: old021
+          persist-credentials: false
+          sparse-checkout: game
+      - name: Exact frozen source and original fixture bytes, pinned official engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-interim-core"; mkdir -p "$out"
+          test "$(git -C candidate rev-parse HEAD)" = "dbbcdcfc91dabea170c4bc0da280fcddc6808d2b"
+          test "$(git -C candidate rev-parse HEAD:game)" = "80040ebae324c8dfb437b5d24dc700cd6cbd15a8"
+          test "$(git -C old020 rev-parse HEAD:game)" = 43ff738dbec68b55055097d5a2ed85ac5369ee56
+          test "$(git -C old021 rev-parse HEAD:game)" = 50cf1d6b256e1830807223a966d109b51a562b1c
+          git -C candidate rev-parse HEAD HEAD:game > "$out/source-tree.txt"
+          sha256sum docs/qa/c15-independent/{core-next-qa,save-interruptions,rollback-old}.gd > "$out/harness.sha256"
+          printf '1d94dab240209ab1a690cb61f8e6741df42903aa17593ccdb28e5236023bcd4a  %s\n' plan/docs/plans/evidence/frontiers/0/unread.json | sha256sum --check
+          printf '127b638324ee0ddf014bb50487489606f51f6cad6f7a46740d6707bb7a33b5f1  %s\n' plan/docs/plans/evidence/frontiers/1/save.json | sha256sum --check
+          curl -fsSL --retry 2 --max-time 240 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a  %s\n' "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | tee "$out/engine.txt" | grep -Fx '4.8.stable.official.6b1d9928d'
+          for variant in candidate old020 old021; do
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-interim-import-$variant-XXXXXX")"
+            "$RUNNER_TEMP/godot" --headless --path "$variant/game" --editor --import > "$out/$variant-import.log" 2>&1
+          done
+      - name: Interim actual native core M87–90 receipt route (not UI)
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-interim-core"; root="$PWD"; d=/tmp/overdogs-c15-qa-core-interim
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-interim-core-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path candidate/game --script "$root/docs/qa/c15-independent/core-next-qa.gd" -- "$root/plan/docs/plans/evidence/frontiers/0/unread.json" "$d" 2>&1 | tee "$out/core.log"
+          grep -F 'PASS C15_INDEPENDENT_CORE' "$out/core.log"
+          cp -a "$d" "$out/earned"
+      - name: Six actual SaveStore interruption and retry boundaries; both previous builds refuse newer valid slots
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/c15-interim-core"; root="$PWD"; d=/tmp/overdogs-c15-qa-save-integrated
+          export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-interim-interrupt-XXXXXX")"
+          "$RUNNER_TEMP/godot" --headless --path candidate/game --script "$root/docs/qa/c15-independent/save-interruptions.gd" -- "$out/earned/before-87.json" "$out/earned/after-87.json" "$d" | tee "$out/save-interruptions.log"
+          grep -F 'PASS C15_SAVE_INTERRUPTION_QA' "$out/save-interruptions.log"
+          cp -a "$d" "$out/interrupted"
+          for variant in old020 old021; do
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/c15-interim-rollback-$variant-XXXXXX")"
+            "$RUNNER_TEMP/godot" --headless --path "$variant/game" --script "$root/docs/qa/c15-independent/rollback-old.gd" -- "$d" "/tmp/overdogs-c15-qa-rollback-$variant" | tee "$out/$variant-rollback.log"
+            grep -F 'PASS C15_OLD_ROLLBACK_QA' "$out/$variant-rollback.log"
+          done
+          grep -q 'PASS C15_OLD_ROLLBACK_QA' "$out/old020-rollback.log"
+          grep -q 'PASS C15_OLD_ROLLBACK_QA' "$out/old021-rollback.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c15-interim-core-receipts-${{ github.sha }}
+          path: ${{ runner.temp }}/c15-interim-core
+          retention-days: 14
+          if-no-files-found: error
