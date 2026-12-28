@@ -50,7 +50,8 @@ func rail()->void:
 	print("%s C15_ACTUAL_ROUTE_QA checks=%d failures=%d attempts=%d frames=%d"%["PASS" if ok and failures==0 else "FAIL",checks,failures,attempt_count,captures.size()])
 	quit(0 if ok and failures==0 else 1)
 func selected_stage(n:int)->bool:
-	if not await push(app.screen.map_button,"visible home Map"):return false
+	if app.screen_name=="home":
+		if not await push(app.screen.map_button,"visible home Map"):return false
 	if not ck(app.screen_name=="map","actual Map screen"):return false
 	if app.screen.selected!=n:
 		var chap:int=GameData.stage(n).chapter
@@ -81,6 +82,18 @@ func ack(label:String)->bool:
 		if not await push(app.screen.skip_button,"actual pending arrival/story dismissal "+label):return false
 	if app.screen_name=="reward":
 		await take("story-"+label+"-after-old-owners")
+		if label=="M90":
+			var primary:Button=app.screen.primary_button
+			var expected_text:="Về bản đồ" if OdLocale.language=="vi" else "Back to map"
+			if not ck(is_instance_valid(primary) and primary.text==expected_text and primary.tooltip_text==expected_text and primary.accessibility_name==expected_text,"M90 final map label, tooltip and accessible name"):return false
+			var rice:int=app.player.state.rice;var stone:int=app.player.state.stone;var battles:int=app.state.battles
+			var shards:Dictionary=app.player.state.shards.duplicate(true)
+			await take("M90-final-primary-map-label")
+			if not await push(primary,"actual final receipt primary Back to map"):return false
+			if not ck(app.screen_name=="map" and app.screen.selected==90 and app.player.state.claimed==90 and app.player.state.seen.has("epilogue:bua-com-chung"),"real M90 final reward acknowledgment returns selected Map M90"):return false
+			ck(app.player.state.rice==rice and app.player.state.stone==stone and app.state.battles==battles and app.player.state.shards==shards,"final Map acknowledgement pays nothing twice")
+			await take("M90-final-acknowledged-map")
+			return failures==0
 		if not await push(app.screen.home_button,"actual acknowledge reward"+label):return false
 	await take("yard-ack-"+label)
 	return ck(app.screen_name=="home","reopened actual Yard "+label)
@@ -199,6 +212,9 @@ func test_route()->bool:
 	if args.size()>=5 and args[4]=="large":root.size=Vector2i(412,915)
 	DirAccess.make_dir_recursive_absolute(output)
 	if DirAccess.copy_absolute(args[1],output.path_join("save.json"))!=OK:return false
+	if args.size()>=6 and args[5]=="en":
+		OdLocale.preference_path=output.path_join("locale.cfg")
+		if not ck(OdLocale.change("en")==OK,"isolated actual English language preference"):return false
 	app=MAIN.instantiate();app.save_directory=output;app.playtest_enabled=false;app.today=func()->String:return DAY
 	root.add_child(app);await waitframes()
 	if not ck(GameData.stage_count()==90 and app.player.state.claimed==86 and app.player.owns_dom(),"exact previous M86 owned frontier, 90 authored candidate"):return false
