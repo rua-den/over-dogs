@@ -132,7 +132,7 @@ func route()->bool:
   for id in p.dog_buttons:mark(p.dog_buttons[id],"bench-"+id)
   var scroll=p.body.get_parent()
   geo["bench-viewport"]=rect(scroll)
-  var reserve="xoay" if size0.x==320 else "bong"
+  var reserve="bong" if size0.x==412 else "xoay"
   if not await press(p.dog_buttons[reserve],"reserve-active"):return false
   if not await press(p.board_cells[expect[2]],"reserve-to-slot"):return false
   kept[2]=reserve
