@@ -2,7 +2,7 @@ name: C15 integrated independent actual native route and save rollback
 on:
   push:
     branches: [qa/c15-independent]
-    paths: [docs/qa/c15-independent/integrated-target.json]
+    paths: [docs/qa/c15-independent/integrated-target.json, docs/qa/c15-independent/actual-c15-route.gd, .github/workflows/c15-integrated-native-route.yml]
 permissions:
   contents: read
   actions: read
