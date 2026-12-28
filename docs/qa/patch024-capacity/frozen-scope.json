@@ -1,0 +1,16 @@
+{
+  "version": "28.12.2026-patch024",
+  "target_commit": "d9027250a12542eb79a6a561e27177916392847a",
+  "target_root_tree": "b2baf6d221f3e992d28ef4bca049fadbe9961515",
+  "target_game_tree": "e0137507bb10c16d3ee42c8172628529a6771446",
+  "helper_blob": "b6e7dbfc2469cd0ddfeec48c66ef91830ac04b67",
+  "baseline_live_pck_sha256": "51c2d6aa7a3eff7f155e234f75c669a328e03ead767b02887bf1ebca11cdf10d",
+  "measured_local_dry_size": 23105896,
+  "measured_local_dry_saving": 559344,
+  "selected_exported_lossless": 278,
+  "required_encoded_lossy_unchanged": 19,
+  "all_native_decoded_textures": 297,
+  "minimum_actual_saving": 500000,
+  "canonical_workflow": ".github/workflows/web-site-package.yml",
+  "native_decoder_independent": true
+}
