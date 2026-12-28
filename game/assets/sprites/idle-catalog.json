@@ -306,6 +306,12 @@
       "pivot": [64, 119],
       "ms": [480, 420]
     },
+    "chau-chau": {
+      "file": "res://assets/sprites/chau-chau_idle.png",
+      "cell": 128,
+      "pivot": [64, 119],
+      "ms": [480, 420]
+    },
     "ran-nuoc": {
       "file": "res://assets/sprites/ran-nuoc_idle.png",
       "cell": 128,

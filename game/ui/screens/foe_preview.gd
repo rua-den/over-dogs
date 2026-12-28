@@ -12,6 +12,8 @@ const BOUNDS := {
 	"oc-buou": Rect2(34,59,63,65),
 	# v001 authentic legless snake. Explicit meaningful alpha threshold.
 	"ran-nuoc": Rect2(38,44,53,76),
+	# Dedicated grasshopper v001: tight A>=32 bounds of the first down pose.
+	"chau-chau": Rect2(30,58,68,61),
 	"bog-toad": Rect2(18,52,93,68),
 	"wisp": Rect2(38,37,52,83),
 	"root-guardian": Rect2(7,44,115,76),

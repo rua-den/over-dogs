@@ -209,3 +209,5 @@ Lossless alias preview `ae70e86f` independent source/visual/QA GO (36 genuine na
 
 
 - Rắn nước regular v001: one genuine transparent ImageGen master and calibrated four-facing ×2 Idle source in `art/source/foes/ran-nuoc-v001`, exact native source SHA256 e583949da88e06060f1c6193bcd175f725006f0e89526722ca291d837ec17baf. Design derivative GO, actual native/pack/release gates pending. Rắn Đầu Đàn and Thuồng Luồng remain old explicit placeholders, no Run/Bite, no combat animation claim.
+
+- Châu chấu regular v001: one original transparent ImageGen master (SHA256 86a6922777f64552f32878d17353b99ec20167041f3ff8ce15fb3475ce87ab2d), calibrated 256×512 four-facing × two-pose Idle derivative SHA256 5a0d9af9ade8ba7aa9d950c2ddb3678e03622c1c06f50ecfb6b7934e3c0f0f48. Source review archive: separate art branch, not distributed in the Web pack. This is presentation for the ordinary grasshopper only; no Run, Bite or new combat behavior.
