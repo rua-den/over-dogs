@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [before]
+        kind: [after]
     env:
       BASE: b258a8f81d3770708f68886f1ac13fe21fc022bb
       ENGINE: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
@@ -53,8 +53,10 @@ jobs:
           git -C target rev-parse HEAD HEAD:game | tee "$out/game-pins.txt"
           git rev-parse HEAD | tee "$out/harness-pin.txt"
           sha256sum docs/qa/cua-dong-design/capture.gd > "$out/harness-sha256.txt"
-          test "$REF" = "$BASE"
-          test "$(git -C target rev-parse HEAD:game)" = e0137507bb10c16d3ee42c8172628529a6771446
+          test "$REF" = "1bc6c13d9b22c757132a5bcdc6c860967a56ce59"
+          test "$(git -C target rev-parse HEAD^{tree})" = d952096a869978580e08075b82946ec81b3ac1b4
+          test "$(git -C target rev-parse HEAD:game)" = "5cafd86b140a73d9829e9b4f405f793fd1effd70"
+          echo "66489ae5ff8fdfe1bc7154d92b245ca36b07496f1d0ad6e00314a5b5cfae804f  target/game/assets/sprites/cua-dong_idle.png" | sha256sum -c -
           echo "bba71a4106d2d332dc93e62aa05e8a48017874fe3545722aff05ae7b6766f9ba  target/game/assets/sprites/kiln-crab_idle.png" | sha256sum -c -
           curl -fsSL --retry 3 --max-time 180 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
           unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
