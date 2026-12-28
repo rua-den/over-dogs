@@ -28,6 +28,7 @@ func run()->void:
 	var original:=FIX.path_join("0/unread.json")
 	var original_hash:=FileAccess.get_sha256(original)
 	var read_hash:=FileAccess.get_sha256(FIX.path_join("0/save.json"))
+	ck(original_hash=="d3a4ad854301115bade3119c772768c663d0bff5fdcf47b282ffd795efc2d5cb" and read_hash=="75f16bd9b440c438e7f563f1d9e48542b3198615552620512e4e78df0868b3d4","immutable genuinely earned unread/read M90 fixtures")
 	var scratch:=OS.get_user_data_dir().path_join("c16-native-proof-%d"%OS.get_process_id())
 	DirAccess.make_dir_recursive_absolute(scratch)
 	ck(DirAccess.copy_absolute(ProjectSettings.globalize_path(original),scratch.path_join(SaveStore.MAIN))==OK,"copy actual old unread save")

@@ -73,7 +73,7 @@ func run() -> void:
 	# At the actual deployed end, the CTA must still replay the last stage.
 	# Claim remaining test stages once; never equate stage20 to an expanded campaign end.
 	for n: int in range(21, GameData.stage_count() + 1):
-		if n in [Player.CORE_STAGE_COUNT + 1, Player.SPACE_STAGE_COUNT + 1, 87]:
+		if n in [Player.CORE_STAGE_COUNT + 1, Player.SPACE_STAGE_COUNT + 1, 87, 91]:
 			for epilogue: Dictionary in main.player.unseen_epilogues():
 				main.player.see("epilogue:" + epilogue.id)
 		if n > 78:
