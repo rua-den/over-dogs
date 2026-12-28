@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "sha": "843824f96964a6974b15c276ddaa5c76fd724dd2c2a0d74f2af0fb06c562c6a2",
+    "bytes": 23663112,
+    "entries": 791
+  },
+  "candidate": {
+    "sha": "51c2d6aa7a3eff7f155e234f75c669a328e03ead767b02887bf1ebca11cdf10d",
+    "bytes": 23665240,
+    "entries": 791
+  },
+  "unchanged": 785,
+  "changed": [
+    {
+      "path": ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+      "old": 861,
+      "new": 861,
+      "old_sha": "6e063ab1b1b80e2bda48258589c4a54c85d30620b807b18aac39c87f6bb211dd",
+      "new_sha": "7277ee4cb4a03537cb4bfb89edf75e1b35653e57eccc46f846ebd4d20db767ce"
+    },
+    {
+      "path": ".godot/uid_cache.bin",
+      "old": 18317,
+      "new": 18317,
+      "old_sha": "2b008b19fe8b71ec1aa22b0fd8017be4581f7a2cd534b226bcfba08a94be43a2",
+      "new_sha": "a781f24f6f6d89452109410121d38d227c19af3294ef480e898b78c1e42e3a82"
+    },
+    {
+      "path": "project.binary",
+      "old": 1465,
+      "new": 1465,
+      "old_sha": "cded0207ac4594acf58cc1162343640dfae7363c0fea835152a045ac6ac03fb0",
+      "new_sha": "c5b20addce542e5e30f3abdd80617cf720f889226b4f1611f83663513b08b4de"
+    },
+    {
+      "path": "ui/board.gdc",
+      "old": 31429,
+      "new": 33186,
+      "old_sha": "7ffc07cfaed09e49b1132cb6460b5c3d56e05a8efd14f02cb875847f5f8c4f9d",
+      "new_sha": "5f3cb6eaa18f141ba3158650dcb9d54422dc3f0682fc3bc7ba1632374ac11d3c"
+    },
+    {
+      "path": "ui/i18n/catalog.gdc",
+      "old": 40900,
+      "new": 41105,
+      "old_sha": "209216756cbffe72c74cfbbed84e14319c6accf16a60202cffa397a3b80497a7",
+      "new_sha": "a5aa43391c02bf24806e00b2b9b2f86533a165fa113ad815e5a749af5e66ff67"
+    },
+    {
+      "path": "ui/screens/reward.gdc",
+      "old": 14396,
+      "new": 14550,
+      "old_sha": "08c0dfe9f4a7042552d9b3d2c17362bba134938ccbc8885154aa3f507a8bf732",
+      "new_sha": "56faf52d9069e681197ec25a732911a311fc0f4a046684cdca8981d8ea34c32f"
+    }
+  ],
+  "added": [],
+  "deleted": []
+}
+{
+  "scene_only_serialization_byte_offsets": [
+    685,
+    686,
+    687,
+    688
+  ],
+  "uid_mappings_exact": 378,
+  "project_binary_version_only": true,
+  "all_core_data_assets_imports_exact": true
+}
