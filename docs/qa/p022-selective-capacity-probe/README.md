@@ -24,7 +24,7 @@ Full process timings in run receipts (no hardware/device extrapolation). Output 
 **Capacity credited: zero** pending separate candidate branch, real official CI build recipe, independent QA, actual WebGL2 gameplay/transfer/native exact pack and matched cold-start performance verification. This is feasibility against exact live022, not against later patch023 or a release. Global method6 remains HOLD because 19 lossy images drifted. No product/release changes here.
 
 ## Reproduction
-Use a fully materialized authorized Git checkout and actual official pinned engine; never use existing project cache or custom PCK repacking. Copy this folder to a private workspace. Baseline PCK is exact trusted prior official patch022 artifact. Run:
+Use a fully materialized authorized Git checkout and actual official pinned engine; never use existing project cache or custom PCK repacking. Copy this folder to a private workspace. Extract harness.tar.gz to obtain harness/ and decoder/; the run1.tar.gz and run2.tar.gz files are historical raw evidence only, so inspect them in a separate directory and do not extract them into a fresh rerun work area. MANIFEST.json hashes each original archived file after extraction. Baseline PCK is exact trusted prior official patch022 artifact. Run:
 
 ```bash
 bash harness/prepare.sh /path/to/complete/authorized/checkout
