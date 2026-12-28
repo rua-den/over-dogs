@@ -204,7 +204,10 @@ func _refresh() -> void:
 			token.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			slot.add_child(token)
 			token.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			var dog := DogView.make(GameData.dog(id).art, 60, {}, "up")
+			# All authored upward Idle poses fit their alpha bounds at these
+			# sizes. Long ears/maned breeds need more headroom above the paw pivot.
+			var side: float = 52 if id in ["milo", "tuyet", "may", "dau", "dom"] else 60
+			var dog := DogView.make(GameData.dog(id).art, side, {}, "up")
 			dog.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			token.add_child(dog)
 			# Existing art has transparent margins: scale around its foot pivot,
