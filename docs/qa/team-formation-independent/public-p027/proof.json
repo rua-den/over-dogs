@@ -1,0 +1,1571 @@
+{
+  "targetMain": "9a173848545675b8cdd06aaf6a1ebdaf4ed58f08",
+  "gameTree": "b278ec2eb9f2d06cda430abd9a04b72a1a73b01d",
+  "run": 52274220536,
+  "actualChromium": "140.0.7339.16",
+  "physicalAndroid": "NOT_RUN",
+  "cases": [
+    {
+      "mode": "reduce",
+      "status": "PASS",
+      "frames": [
+        {
+          "phase": "starter",
+          "file": "01-starter-ready.png",
+          "sha256": "3f851df8b7856b4434e126d1b58855ed0106a33587edf8ebb13ecb9f2b810250",
+          "headerWarm": 0.6099806201550387,
+          "backGold": 0.15939922480620156,
+          "midWarm": 0.5463624338624339,
+          "lowerWarm": 0.03539445628997868,
+          "lowerDark": 0.701865671641791,
+          "ctaMint": 0.9656381486676017,
+          "primaryRightMint": 1,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.07107142857142858,
+          "resultHomeMint": 0.5922899643829876,
+          "resultReceiptDark": 0.7154127923358693
+        },
+        {
+          "phase": "adopt",
+          "file": "02-feed-ready.png",
+          "sha256": "91fffb00494be34b726d5e11f35b02ab0ff820cb36036ecaadbad3f6bdd2c4d8",
+          "headerWarm": 0.6099806201550387,
+          "backGold": 0.15939922480620156,
+          "midWarm": 0.8366798941798942,
+          "lowerWarm": 0.4041044776119403,
+          "lowerDark": 0.242590618336887,
+          "ctaMint": 0.9505610098176718,
+          "primaryRightMint": 0.9867097701149425,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.013149243918474688
+        },
+        {
+          "phase": "feed",
+          "file": "03-learn-ready.png",
+          "sha256": "f883cdc315da85d00119a91acd6e90313efe65178692b42dba48239e735bdafa",
+          "headerWarm": 0.6099806201550387,
+          "backGold": 0.15939922480620156,
+          "midWarm": 0.7103968253968254,
+          "lowerWarm": 0.1621002132196162,
+          "lowerDark": 0.6261727078891258,
+          "ctaMint": 0.94109396914446,
+          "primaryRightMint": 0.9841954022988506,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.0125,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.3877148492533108
+        },
+        {
+          "phase": "learn",
+          "file": "04-map-unselected.png",
+          "sha256": "f058133969b2e2c14e15ab1146ff6aad1fc2d1df0fa241c31166d817079c5a1e",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.8765608465608465,
+          "lowerWarm": 0,
+          "lowerDark": 0.876226012793177,
+          "ctaMint": 0,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.0650595238095238,
+          "resultHomeMint": 0.1110412738319715,
+          "resultReceiptDark": 0.38461538461538464
+        },
+        {
+          "phase": "select-m1",
+          "file": "05-map-selected.png",
+          "sha256": "c6d334e72e0d7780e519e1e632157fba8b1a12b8115409a5ea7cd8967695012d",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.8765608465608465,
+          "lowerWarm": 0,
+          "lowerDark": 0.876226012793177,
+          "ctaMint": 0.9600280504908836,
+          "primaryRightMint": 0.9716235632183908,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.0650595238095238,
+          "resultHomeMint": 0.1110412738319715,
+          "resultReceiptDark": 0.38461538461538464
+        },
+        {
+          "phase": "open-m1",
+          "file": "06-board-coach.png",
+          "sha256": "deac7c2e95cc26a8dbf9b3542bf967ad041bea0dee38dc00b02b3af2f6656fcd",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9685714285714285,
+          "lowerWarm": 0.9751066098081024,
+          "lowerDark": 0.0026652452025586353,
+          "ctaMint": 0,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.013095238095238096,
+          "resultHomeMint": 0.012151686570291222,
+          "resultReceiptDark": 0.022635484173945713
+        },
+        {
+          "phase": "inspect-dog",
+          "file": "07-inspector.png",
+          "sha256": "8ae168118422c3b484047cedba42efea29dc790b3b7bb993c4b3a693b377b35f",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9137433862433862,
+          "lowerWarm": 0,
+          "lowerDark": 0.8732942430703625,
+          "ctaMint": 0,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0.004068857589984351,
+          "resultBodyDark": 0.01767857142857143,
+          "resultHomeMint": 0.011942174732872407,
+          "resultReceiptDark": 0.4550577627500704
+        },
+        {
+          "phase": "place-dog",
+          "file": "08-start-ready.png",
+          "sha256": "86cc1769a6dafc2d1cf77e8b8217fb3be6ea865cb39360d5cd73038609c69330",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9735449735449735,
+          "lowerWarm": 0.9751066098081024,
+          "lowerDark": 0.0026652452025586353,
+          "ctaMint": 0.9575736325385694,
+          "primaryRightMint": 0.9640804597701149,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01625,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.0011270780501549732
+        },
+        {
+          "phase": "start",
+          "file": "09-battle-started.png",
+          "sha256": "67cd243ff7fe8e07aa66891207fdac244673f1fabd6d026f34016d2aac7b887b",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9317857142857143,
+          "lowerWarm": 0.9148720682302772,
+          "lowerDark": 0.0355543710021322,
+          "ctaMint": 0,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.04345238095238095,
+          "resultHomeMint": 0.0339409176618479,
+          "resultReceiptDark": 0
+        },
+        {
+          "phase": "speed4",
+          "file": "10-battle-speed4.png",
+          "sha256": "797f401d616e0a3b3aa5d032943c54cedf64ab4f612b56b2a4f5c9161bfd0c05",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9311507936507937,
+          "lowerWarm": 0.9270255863539446,
+          "lowerDark": 0.03566098081023454,
+          "ctaMint": 0.29751051893408137,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.055535714285714285,
+          "resultHomeMint": 0.023255813953488372,
+          "resultReceiptDark": 0
+        },
+        {
+          "phase": "natural-m1-result",
+          "file": "11-m1-natural-win.png",
+          "sha256": "48a0267d4bcf16c6280f3a9cf37e1ce2b6e2f11be06be24ec8a54edbcb8a5284",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.015767195767195766,
+          "lowerWarm": 0,
+          "lowerDark": 0.16588486140724948,
+          "ctaMint": 0,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0.1589984350547731,
+          "resultBodyDark": 0.9055357142857143,
+          "resultHomeMint": 0.9249947622040645,
+          "resultReceiptDark": 0.8719827181365642
+        },
+        {
+          "phase": "claim-receipt",
+          "file": "12-muc-arrival-story.png",
+          "sha256": "41c0fec8ba10575ca6592f1259cae0dce92d9694f0039ed29773827930b40d2b",
+          "headerWarm": 0.6099806201550387,
+          "backGold": 0.15939922480620156,
+          "midWarm": 0.7957804232804233,
+          "lowerWarm": 0.17190831556503197,
+          "lowerDark": 0.7303304904051172,
+          "ctaMint": 0.9209326788218793,
+          "primaryRightMint": 0.9216954022988506,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.008869047619047618,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0
+        },
+        {
+          "phase": "ack-muc",
+          "file": "13-m1-receipt-summary.png",
+          "sha256": "07c88f44b148d2db49fc4e7563a2864a82941c4845c1b3ae69c3d723f188eb2a",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.03981481481481482,
+          "lowerWarm": 0.045149253731343285,
+          "lowerDark": 0.892004264392324,
+          "ctaMint": 0.6316619915848527,
+          "primaryRightMint": 0.8825431034482759,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.9642261904761905,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9383863999248615
+        },
+        {
+          "phase": "ack-muc",
+          "file": "14-m1-receipt-settled.png",
+          "sha256": "c6b712dc5c08735c4284efba1ae7d0e6c2eee550347681cdb59f953d37d695c2",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.05462962962962963,
+          "lowerWarm": 0.0423773987206823,
+          "lowerDark": 0.895682302771855,
+          "ctaMint": 0.6316619915848527,
+          "primaryRightMint": 0.8825431034482759,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.8395833333333333,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9304968535737766
+        },
+        {
+          "phase": "return-yard",
+          "file": "15-yard-next-m2.png",
+          "sha256": "abca5e1a4f27fd1bd4ace0def5c9a1a256b008e3f62a62db90730a4e693cab5f",
+          "headerWarm": 0.07848837209302326,
+          "backGold": 0.03391472868217054,
+          "midWarm": 0.8232010582010582,
+          "lowerWarm": 0.9598081023454158,
+          "lowerDark": 0.00010660980810234541,
+          "ctaMint": 0.8958625525946704,
+          "primaryRightMint": 0.9608477011494253,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01130952380952381,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.001221001221001221
+        },
+        {
+          "phase": "yard-team",
+          "file": "16-team-first-fold.png",
+          "sha256": "6a61ff5758cb648c8e80c889c59cca6b3b3c808019c7ec39dd011fc93cf21dd3",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.017843915343915343,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "cancel-draft",
+          "file": "17-team-draft-move.png",
+          "sha256": "abc1f0feb44b0886f8114a32ca0ba04fad4a2547eb7895d51607480597c757c4",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.017843915343915343,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "cancel-draft",
+          "file": "18-cancel-yard.png",
+          "sha256": "abca5e1a4f27fd1bd4ace0def5c9a1a256b008e3f62a62db90730a4e693cab5f",
+          "headerWarm": 0.07848837209302326,
+          "backGold": 0.03391472868217054,
+          "midWarm": 0.8232010582010582,
+          "lowerWarm": 0.9598081023454158,
+          "lowerDark": 0.00010660980810234541,
+          "ctaMint": 0.8958625525946704,
+          "primaryRightMint": 0.9608477011494253,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01130952380952381,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.001221001221001221
+        },
+        {
+          "phase": "move-swap-guest",
+          "file": "19-reopen-team-clean.png",
+          "sha256": "6a61ff5758cb648c8e80c889c59cca6b3b3c808019c7ec39dd011fc93cf21dd3",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.017843915343915343,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "move-swap-guest",
+          "file": "20-published-drag.png",
+          "sha256": "a0d4c88ab7344295e2a6ef87b5e8239103184e6cf79e6606834c2a586e1c860a",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.017843915343915343,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "move-swap-guest",
+          "file": "21-published-swap.png",
+          "sha256": "f233249d3b25dbd5bd897e191ef21e9968ec931a22907a975ed681b57d32101e",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.017923280423280424,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "move-swap-guest",
+          "file": "22-published-guest-move.png",
+          "sha256": "b89574ae805341670a2a25f28ec231cce5d2d80a5fb6f56d83f984689166ffbf",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.015277777777777777,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "formation-save",
+          "file": "23-team-saved-yard.png",
+          "sha256": "82c99391232d20a8acc6e1d5596cdafa45ac883744d81967d61449e2c4aab551",
+          "headerWarm": 0.07848837209302326,
+          "backGold": 0.03391472868217054,
+          "midWarm": 0.8232010582010582,
+          "lowerWarm": 0.9598081023454158,
+          "lowerDark": 0.00010660980810234541,
+          "ctaMint": 0.8958625525946704,
+          "primaryRightMint": 0.9608477011494253,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01130952380952381,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.001221001221001221
+        },
+        {
+          "phase": "cold-reload",
+          "file": "24-cold-yard.png",
+          "sha256": "abca5e1a4f27fd1bd4ace0def5c9a1a256b008e3f62a62db90730a4e693cab5f",
+          "headerWarm": 0.07848837209302326,
+          "backGold": 0.03391472868217054,
+          "midWarm": 0.8232010582010582,
+          "lowerWarm": 0.9598081023454158,
+          "lowerDark": 0.00010660980810234541,
+          "ctaMint": 0.8958625525946704,
+          "primaryRightMint": 0.9608477011494253,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01130952380952381,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.001221001221001221
+        },
+        {
+          "phase": "cold-team-confirm",
+          "file": "25-cold-team.png",
+          "sha256": "95aba213eb217471f9fee584e2a9c7103b6d934af004a7f0a64750cc1d96576c",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.015277777777777777,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "cold-team-confirm",
+          "file": "26-cold-return-yard.png",
+          "sha256": "abca5e1a4f27fd1bd4ace0def5c9a1a256b008e3f62a62db90730a4e693cab5f",
+          "headerWarm": 0.07848837209302326,
+          "backGold": 0.03391472868217054,
+          "midWarm": 0.8232010582010582,
+          "lowerWarm": 0.9598081023454158,
+          "lowerDark": 0.00010660980810234541,
+          "ctaMint": 0.8958625525946704,
+          "primaryRightMint": 0.9608477011494253,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01130952380952381,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.001221001221001221
+        },
+        {
+          "phase": "next-real-M2",
+          "file": "27-next-map-selected.png",
+          "sha256": "0981d176e84425350b786db88cc95fe619a1783cf17fda97fd621dc27fafef94",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.6511507936507936,
+          "lowerWarm": 0.11577825159914712,
+          "lowerDark": 0.8130063965884862,
+          "ctaMint": 0.9414446002805049,
+          "primaryRightMint": 0.9525862068965517,
+          "resultTitleMint": 0.012206572769953052,
+          "resultBodyDark": 0.0013095238095238095,
+          "resultHomeMint": 0.085690341504295,
+          "resultReceiptDark": 0.8208885131962055
+        },
+        {
+          "phase": "next-real-M2",
+          "file": "28-real-M2-setup.png",
+          "sha256": "24a4a95bf6105742a50b721b796684255acb8db073aefa568bed7b43635b0055",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9630820105820106,
+          "lowerWarm": 0.9973880597014926,
+          "lowerDark": 0.00042643923240938164,
+          "ctaMint": 0.9104137447405329,
+          "primaryRightMint": 0.9238505747126436,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.019107142857142857,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.00009392317084624777
+        },
+        {
+          "phase": "next-real-M2",
+          "file": "29-actual-M2-relocation.png",
+          "sha256": "b1fb18e602cc9b64f849b97c552d0f522a75665ffeb1be117bdac14538d545ff",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9626851851851852,
+          "lowerWarm": 0.9973880597014926,
+          "lowerDark": 0.00042643923240938164,
+          "ctaMint": 0.9104137447405329,
+          "primaryRightMint": 0.9238505747126436,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.019107142857142857,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.00009392317084624777
+        },
+        {
+          "phase": "next-real-M2",
+          "file": "30-M2-pending-Team.png",
+          "sha256": "e01817980f044c1abc3952c7fe7a40544d1d42fcb3838937e08436cddd95c6df",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.015277777777777777,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "next-real-M2",
+          "file": "31-M2-stage-save.png",
+          "sha256": "68d7883e5675d5882ed86257c310a9483dcf7df52ddf7e87a63506209153526d",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9640079365079365,
+          "lowerWarm": 0.9973880597014926,
+          "lowerDark": 0.00042643923240938164,
+          "ctaMint": 0.9104137447405329,
+          "primaryRightMint": 0.9238505747126436,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.019404761904761904,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.00009392317084624777
+        }
+      ],
+      "inputs": [
+        {
+          "type": "tap",
+          "phase": "adopt",
+          "x": 160,
+          "y": 529
+        },
+        {
+          "type": "tap",
+          "phase": "feed",
+          "x": 160,
+          "y": 529
+        },
+        {
+          "type": "tap",
+          "phase": "learn",
+          "x": 160,
+          "y": 529
+        },
+        {
+          "type": "tap",
+          "phase": "select-m1",
+          "x": 81,
+          "y": 307
+        },
+        {
+          "type": "tap",
+          "phase": "open-m1",
+          "x": 186,
+          "y": 535
+        },
+        {
+          "type": "tap",
+          "phase": "inspect-dog",
+          "x": 160,
+          "y": 355
+        },
+        {
+          "type": "tap",
+          "phase": "place-dog",
+          "x": 160,
+          "y": 237
+        },
+        {
+          "type": "tap",
+          "phase": "start",
+          "x": 218,
+          "y": 537
+        },
+        {
+          "type": "tap",
+          "phase": "speed4",
+          "x": 163,
+          "y": 535
+        },
+        {
+          "type": "tap",
+          "phase": "claim-receipt",
+          "x": 160,
+          "y": 370
+        },
+        {
+          "type": "tap",
+          "phase": "ack-muc",
+          "x": 225,
+          "y": 535
+        },
+        {
+          "type": "tap",
+          "phase": "return-yard",
+          "x": 31,
+          "y": 535
+        },
+        {
+          "type": "tap",
+          "phase": "yard-team",
+          "x": 196,
+          "y": 486
+        },
+        {
+          "type": "tap",
+          "phase": "cancel-draft",
+          "x": 161,
+          "y": 86
+        },
+        {
+          "type": "tap",
+          "phase": "cancel-draft",
+          "x": 37,
+          "y": 86
+        },
+        {
+          "type": "tap",
+          "phase": "cancel-draft",
+          "x": 30,
+          "y": 538
+        },
+        {
+          "type": "tap",
+          "phase": "move-swap-guest",
+          "x": 196,
+          "y": 486
+        },
+        {
+          "type": "drag",
+          "phase": "move-swap-guest",
+          "from": [
+            161,
+            86
+          ],
+          "to": [
+            37,
+            86
+          ]
+        },
+        {
+          "type": "tap",
+          "phase": "move-swap-guest",
+          "x": 37,
+          "y": 86
+        },
+        {
+          "type": "tap",
+          "phase": "move-swap-guest",
+          "x": 99,
+          "y": 86
+        },
+        {
+          "type": "tap",
+          "phase": "move-swap-guest",
+          "x": 284,
+          "y": 184
+        },
+        {
+          "type": "tap",
+          "phase": "move-swap-guest",
+          "x": 161,
+          "y": 86
+        },
+        {
+          "type": "tap",
+          "phase": "formation-save",
+          "x": 187,
+          "y": 538
+        },
+        {
+          "type": "tap",
+          "phase": "cold-team-confirm",
+          "x": 196,
+          "y": 486
+        },
+        {
+          "type": "tap",
+          "phase": "cold-team-confirm",
+          "x": 30,
+          "y": 538
+        },
+        {
+          "type": "tap",
+          "phase": "next-real-M2",
+          "x": 269,
+          "y": 486
+        },
+        {
+          "type": "tap",
+          "phase": "next-real-M2",
+          "x": 187,
+          "y": 536
+        },
+        {
+          "type": "drag",
+          "phase": "next-real-M2",
+          "from": [
+            100,
+            292
+          ],
+          "to": [
+            281,
+            292
+          ]
+        },
+        {
+          "type": "tap",
+          "phase": "next-real-M2",
+          "x": 31,
+          "y": 537
+        },
+        {
+          "type": "tap",
+          "phase": "next-real-M2",
+          "x": 187,
+          "y": 538
+        }
+      ],
+      "formationProof": {
+        "before": [
+          17,
+          16,
+          18,
+          25,
+          29
+        ],
+        "saved": [
+          16,
+          15,
+          18,
+          25,
+          17
+        ],
+        "stageSaved": [
+          19,
+          15,
+          18,
+          25,
+          17
+        ],
+        "revisionBefore": 4,
+        "revisionSaved": 5,
+        "coldRevision": 5,
+        "noOtherChanges": true
+      },
+      "readOnlySavedRoster": [
+        "vang",
+        "muc"
+      ],
+      "coldEqualsSaved": true,
+      "wallet": {
+        "rice": 120,
+        "stone": 10
+      },
+      "battles": 1,
+      "pckNetwork": [
+        {
+          "phase": "startup",
+          "method": "GET",
+          "status": 200,
+          "protocol": "h2",
+          "bodyBytes": 23232052,
+          "bodySHA256": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "phase": "cold-reload",
+          "method": "GET",
+          "status": 200,
+          "protocol": "h2",
+          "bodyBytes": 23232052,
+          "bodySHA256": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        }
+      ],
+      "initialTransfer": {
+        "exact": true,
+        "receivedBytes": 23232052,
+        "bodySHA256": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+        "completedBeforeStarter": true
+      },
+      "fatal": [],
+      "failedRequests": [],
+      "pageerrors": [],
+      "firstFoldCellBackgroundFractions": [
+        1,
+        0.7367567567567568,
+        0.6724324324324324,
+        0.5989189189189189,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.6032432432432432,
+        1,
+        1,
+        1,
+        0.734142305570877
+      ]
+    },
+    {
+      "mode": "no-preference",
+      "status": "PASS",
+      "frames": [
+        {
+          "phase": "starter",
+          "file": "01-starter-ready.png",
+          "sha256": "3f851df8b7856b4434e126d1b58855ed0106a33587edf8ebb13ecb9f2b810250",
+          "headerWarm": 0.6099806201550387,
+          "backGold": 0.15939922480620156,
+          "midWarm": 0.5463624338624339,
+          "lowerWarm": 0.03539445628997868,
+          "lowerDark": 0.701865671641791,
+          "ctaMint": 0.9656381486676017,
+          "primaryRightMint": 1,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.07107142857142858,
+          "resultHomeMint": 0.5922899643829876,
+          "resultReceiptDark": 0.7154127923358693
+        },
+        {
+          "phase": "adopt",
+          "file": "02-feed-ready.png",
+          "sha256": "91fffb00494be34b726d5e11f35b02ab0ff820cb36036ecaadbad3f6bdd2c4d8",
+          "headerWarm": 0.6099806201550387,
+          "backGold": 0.15939922480620156,
+          "midWarm": 0.8366798941798942,
+          "lowerWarm": 0.4041044776119403,
+          "lowerDark": 0.242590618336887,
+          "ctaMint": 0.9505610098176718,
+          "primaryRightMint": 0.9867097701149425,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.013149243918474688
+        },
+        {
+          "phase": "feed",
+          "file": "03-learn-ready.png",
+          "sha256": "cdf4ab8a1fa8bffe6f57de628cac2c3b1148df48a34d909df3a5d5db05db325f",
+          "headerWarm": 0.6099806201550387,
+          "backGold": 0.15939922480620156,
+          "midWarm": 0.711468253968254,
+          "lowerWarm": 0.1621002132196162,
+          "lowerDark": 0.6261727078891258,
+          "ctaMint": 0.94109396914446,
+          "primaryRightMint": 0.9841954022988506,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.009285714285714286,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.3877148492533108
+        },
+        {
+          "phase": "learn",
+          "file": "04-map-unselected.png",
+          "sha256": "015658b7437b09c7ac983b4ccd84cc794619c5bc86ea3840e7025e7bc4e19435",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.8765608465608465,
+          "lowerWarm": 0,
+          "lowerDark": 0.876226012793177,
+          "ctaMint": 0,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.0650595238095238,
+          "resultHomeMint": 0.1110412738319715,
+          "resultReceiptDark": 0.38461538461538464
+        },
+        {
+          "phase": "select-m1",
+          "file": "05-map-selected.png",
+          "sha256": "49b66ffe9081e862dabb5ff1543807e76dc969c467ef41e082b905a1cbd93118",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.8765608465608465,
+          "lowerWarm": 0,
+          "lowerDark": 0.876226012793177,
+          "ctaMint": 0.9600280504908836,
+          "primaryRightMint": 0.9716235632183908,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.0650595238095238,
+          "resultHomeMint": 0.1110412738319715,
+          "resultReceiptDark": 0.38461538461538464
+        },
+        {
+          "phase": "open-m1",
+          "file": "06-board-coach.png",
+          "sha256": "fc8a0dc327999fe3d678991c9e43ebd36bea2b0094fba39dada89861392ad1e6",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9675925925925926,
+          "lowerWarm": 0.9759061833688699,
+          "lowerDark": 0.002771855010660981,
+          "ctaMint": 0,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01375,
+          "resultHomeMint": 0.012151686570291222,
+          "resultReceiptDark": 0.022635484173945713
+        },
+        {
+          "phase": "inspect-dog",
+          "file": "07-inspector.png",
+          "sha256": "874af163b64fbfb18a884e517492bd7edbb754259746dc497214b6c6bdb02d9e",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9137830687830688,
+          "lowerWarm": 0,
+          "lowerDark": 0.8732942430703625,
+          "ctaMint": 0,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0.004068857589984351,
+          "resultBodyDark": 0.01767857142857143,
+          "resultHomeMint": 0.011942174732872407,
+          "resultReceiptDark": 0.4550577627500704
+        },
+        {
+          "phase": "place-dog",
+          "file": "08-start-ready.png",
+          "sha256": "90981b96d65c3c7d6356f9cf773ab52cd67e9975916390830983844d1cd0ce0c",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9735317460317461,
+          "lowerWarm": 0.9751066098081024,
+          "lowerDark": 0.0026652452025586353,
+          "ctaMint": 0.9575736325385694,
+          "primaryRightMint": 0.9640804597701149,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01625,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.0011270780501549732
+        },
+        {
+          "phase": "start",
+          "file": "09-battle-started.png",
+          "sha256": "dffc26ba41c003a9fc1491105ffc103d40838e7aaec8146b19f70344453b70c1",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9333201058201058,
+          "lowerWarm": 0.9259594882729211,
+          "lowerDark": 0.0355543710021322,
+          "ctaMint": 0,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.05601190476190476,
+          "resultHomeMint": 0.023255813953488372,
+          "resultReceiptDark": 0
+        },
+        {
+          "phase": "speed4",
+          "file": "10-battle-speed4.png",
+          "sha256": "1f34cc8d7f0172b7884e23f484b9e23a5a4ae4b077d6363678aa7c983bef3c4d",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9442989417989418,
+          "lowerWarm": 0.9377931769722815,
+          "lowerDark": 0.023827292110874202,
+          "ctaMint": 0.29751051893408137,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.042023809523809526,
+          "resultHomeMint": 0.023255813953488372,
+          "resultReceiptDark": 0
+        },
+        {
+          "phase": "natural-m1-result",
+          "file": "11-m1-natural-win.png",
+          "sha256": "e34313399f880bda256347c468628cc1f637e0b668a2c3010ae113e752262f3f",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.015767195767195766,
+          "lowerWarm": 0,
+          "lowerDark": 0.16588486140724948,
+          "ctaMint": 0,
+          "primaryRightMint": 0,
+          "resultTitleMint": 0.1589984350547731,
+          "resultBodyDark": 0.9055357142857143,
+          "resultHomeMint": 0.9249947622040645,
+          "resultReceiptDark": 0.8719827181365642
+        },
+        {
+          "phase": "claim-receipt",
+          "file": "12-muc-arrival-story.png",
+          "sha256": "c9356caba1e4ec79344e22cd58651ceecdde63320c3772fc2d0fb5a4db0ab517",
+          "headerWarm": 0.6099806201550387,
+          "backGold": 0.15939922480620156,
+          "midWarm": 0.790952380952381,
+          "lowerWarm": 0.17190831556503197,
+          "lowerDark": 0.7303304904051172,
+          "ctaMint": 0.9209326788218793,
+          "primaryRightMint": 0.9216954022988506,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.003869047619047619,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0
+        },
+        {
+          "phase": "ack-muc",
+          "file": "13-m1-receipt-summary.png",
+          "sha256": "92b39ad1f67fc5a24ae04d7f6d5a447eb53004d1dc50570a9a73e5706043d3fe",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.052142857142857144,
+          "lowerWarm": 0.0423773987206823,
+          "lowerDark": 0.895682302771855,
+          "ctaMint": 0.6316619915848527,
+          "primaryRightMint": 0.8825431034482759,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.8395833333333333,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9332206255283179
+        },
+        {
+          "phase": "ack-muc",
+          "file": "14-m1-receipt-settled.png",
+          "sha256": "c6b712dc5c08735c4284efba1ae7d0e6c2eee550347681cdb59f953d37d695c2",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.05462962962962963,
+          "lowerWarm": 0.0423773987206823,
+          "lowerDark": 0.895682302771855,
+          "ctaMint": 0.6316619915848527,
+          "primaryRightMint": 0.8825431034482759,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.8395833333333333,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9304968535737766
+        },
+        {
+          "phase": "return-yard",
+          "file": "15-yard-next-m2.png",
+          "sha256": "abca5e1a4f27fd1bd4ace0def5c9a1a256b008e3f62a62db90730a4e693cab5f",
+          "headerWarm": 0.07848837209302326,
+          "backGold": 0.03391472868217054,
+          "midWarm": 0.8232010582010582,
+          "lowerWarm": 0.9598081023454158,
+          "lowerDark": 0.00010660980810234541,
+          "ctaMint": 0.8958625525946704,
+          "primaryRightMint": 0.9608477011494253,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01130952380952381,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.001221001221001221
+        },
+        {
+          "phase": "yard-team",
+          "file": "16-team-first-fold.png",
+          "sha256": "6a61ff5758cb648c8e80c889c59cca6b3b3c808019c7ec39dd011fc93cf21dd3",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.017843915343915343,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "cancel-draft",
+          "file": "17-team-draft-move.png",
+          "sha256": "37b3c533ee07e6b6634ab12076a535c8fbc3c2ee34633a493f31e4847e37eccc",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.017843915343915343,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "cancel-draft",
+          "file": "18-cancel-yard.png",
+          "sha256": "b803481be99caa7dbe8b803f8b8857784d7cd7274135e4d699b5d12bada68462",
+          "headerWarm": 0.07848837209302326,
+          "backGold": 0.03391472868217054,
+          "midWarm": 0.8160714285714286,
+          "lowerWarm": 0.9598081023454158,
+          "lowerDark": 0.00010660980810234541,
+          "ctaMint": 0.8958625525946704,
+          "primaryRightMint": 0.9608477011494253,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.012380952380952381,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.001221001221001221
+        },
+        {
+          "phase": "move-swap-guest",
+          "file": "19-reopen-team-clean.png",
+          "sha256": "6a61ff5758cb648c8e80c889c59cca6b3b3c808019c7ec39dd011fc93cf21dd3",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.017843915343915343,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "move-swap-guest",
+          "file": "20-published-drag.png",
+          "sha256": "a0d4c88ab7344295e2a6ef87b5e8239103184e6cf79e6606834c2a586e1c860a",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.017843915343915343,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "move-swap-guest",
+          "file": "21-published-swap.png",
+          "sha256": "f233249d3b25dbd5bd897e191ef21e9968ec931a22907a975ed681b57d32101e",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.017923280423280424,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "move-swap-guest",
+          "file": "22-published-guest-move.png",
+          "sha256": "b89574ae805341670a2a25f28ec231cce5d2d80a5fb6f56d83f984689166ffbf",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.015277777777777777,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "formation-save",
+          "file": "23-team-saved-yard.png",
+          "sha256": "bfd4b9f19bd5559830476e303de5f013417f4ef7159b06b466722ee80b2cbed7",
+          "headerWarm": 0.07848837209302326,
+          "backGold": 0.03391472868217054,
+          "midWarm": 0.81505291005291,
+          "lowerWarm": 0.9598081023454158,
+          "lowerDark": 0.00010660980810234541,
+          "ctaMint": 0.8958625525946704,
+          "primaryRightMint": 0.9608477011494253,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.02130952380952381,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.001221001221001221
+        },
+        {
+          "phase": "cold-reload",
+          "file": "24-cold-yard.png",
+          "sha256": "abca5e1a4f27fd1bd4ace0def5c9a1a256b008e3f62a62db90730a4e693cab5f",
+          "headerWarm": 0.07848837209302326,
+          "backGold": 0.03391472868217054,
+          "midWarm": 0.8232010582010582,
+          "lowerWarm": 0.9598081023454158,
+          "lowerDark": 0.00010660980810234541,
+          "ctaMint": 0.8958625525946704,
+          "primaryRightMint": 0.9608477011494253,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01130952380952381,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.001221001221001221
+        },
+        {
+          "phase": "cold-team-confirm",
+          "file": "25-cold-team.png",
+          "sha256": "95aba213eb217471f9fee584e2a9c7103b6d934af004a7f0a64750cc1d96576c",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.015277777777777777,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "cold-team-confirm",
+          "file": "26-cold-return-yard.png",
+          "sha256": "abca5e1a4f27fd1bd4ace0def5c9a1a256b008e3f62a62db90730a4e693cab5f",
+          "headerWarm": 0.07848837209302326,
+          "backGold": 0.03391472868217054,
+          "midWarm": 0.8232010582010582,
+          "lowerWarm": 0.9598081023454158,
+          "lowerDark": 0.00010660980810234541,
+          "ctaMint": 0.8958625525946704,
+          "primaryRightMint": 0.9608477011494253,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01130952380952381,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.001221001221001221
+        },
+        {
+          "phase": "next-real-M2",
+          "file": "27-next-map-selected.png",
+          "sha256": "42a063c5abed6893ceaeed099b91a2f670fa1e4449c72238973569dfc920d2e0",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.6510185185185186,
+          "lowerWarm": 0.11577825159914712,
+          "lowerDark": 0.8130063965884862,
+          "ctaMint": 0.9414446002805049,
+          "primaryRightMint": 0.9525862068965517,
+          "resultTitleMint": 0.012050078247261346,
+          "resultBodyDark": 0.0013095238095238095,
+          "resultHomeMint": 0.085690341504295,
+          "resultReceiptDark": 0.8208885131962055
+        },
+        {
+          "phase": "next-real-M2",
+          "file": "28-real-M2-setup.png",
+          "sha256": "aa7c6f604f8c1bbecdc435b3acc41f9060a6bdaafa71e9a5898d886d9fe51f9e",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9626455026455026,
+          "lowerWarm": 0.9973880597014926,
+          "lowerDark": 0.00042643923240938164,
+          "ctaMint": 0.9104137447405329,
+          "primaryRightMint": 0.9238505747126436,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.01892857142857143,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.00009392317084624777
+        },
+        {
+          "phase": "next-real-M2",
+          "file": "29-actual-M2-relocation.png",
+          "sha256": "b1fb18e602cc9b64f849b97c552d0f522a75665ffeb1be117bdac14538d545ff",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9626851851851852,
+          "lowerWarm": 0.9973880597014926,
+          "lowerDark": 0.00042643923240938164,
+          "ctaMint": 0.9104137447405329,
+          "primaryRightMint": 0.9238505747126436,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.019107142857142857,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.00009392317084624777
+        },
+        {
+          "phase": "next-real-M2",
+          "file": "30-M2-pending-Team.png",
+          "sha256": "e01817980f044c1abc3952c7fe7a40544d1d42fcb3838937e08436cddd95c6df",
+          "headerWarm": 0,
+          "backGold": 0,
+          "midWarm": 0.015277777777777777,
+          "lowerWarm": 0.024520255863539446,
+          "lowerDark": 0.8544776119402985,
+          "ctaMint": 0.9609046283309958,
+          "primaryRightMint": 0.961566091954023,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.92375,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.9211984596599981
+        },
+        {
+          "phase": "next-real-M2",
+          "file": "31-M2-stage-save.png",
+          "sha256": "68d7883e5675d5882ed86257c310a9483dcf7df52ddf7e87a63506209153526d",
+          "headerWarm": 0.04408914728682171,
+          "backGold": 0.040697674418604654,
+          "midWarm": 0.9640079365079365,
+          "lowerWarm": 0.9973880597014926,
+          "lowerDark": 0.00042643923240938164,
+          "ctaMint": 0.9104137447405329,
+          "primaryRightMint": 0.9238505747126436,
+          "resultTitleMint": 0,
+          "resultBodyDark": 0.019404761904761904,
+          "resultHomeMint": 0,
+          "resultReceiptDark": 0.00009392317084624777
+        }
+      ],
+      "inputs": [
+        {
+          "type": "tap",
+          "phase": "adopt",
+          "x": 160,
+          "y": 529
+        },
+        {
+          "type": "tap",
+          "phase": "feed",
+          "x": 160,
+          "y": 529
+        },
+        {
+          "type": "tap",
+          "phase": "learn",
+          "x": 160,
+          "y": 529
+        },
+        {
+          "type": "tap",
+          "phase": "select-m1",
+          "x": 81,
+          "y": 307
+        },
+        {
+          "type": "tap",
+          "phase": "open-m1",
+          "x": 186,
+          "y": 535
+        },
+        {
+          "type": "tap",
+          "phase": "inspect-dog",
+          "x": 160,
+          "y": 355
+        },
+        {
+          "type": "tap",
+          "phase": "place-dog",
+          "x": 160,
+          "y": 237
+        },
+        {
+          "type": "tap",
+          "phase": "start",
+          "x": 218,
+          "y": 537
+        },
+        {
+          "type": "tap",
+          "phase": "speed4",
+          "x": 163,
+          "y": 535
+        },
+        {
+          "type": "tap",
+          "phase": "claim-receipt",
+          "x": 160,
+          "y": 370
+        },
+        {
+          "type": "tap",
+          "phase": "ack-muc",
+          "x": 225,
+          "y": 535
+        },
+        {
+          "type": "tap",
+          "phase": "return-yard",
+          "x": 31,
+          "y": 535
+        },
+        {
+          "type": "tap",
+          "phase": "yard-team",
+          "x": 196,
+          "y": 486
+        },
+        {
+          "type": "tap",
+          "phase": "cancel-draft",
+          "x": 161,
+          "y": 86
+        },
+        {
+          "type": "tap",
+          "phase": "cancel-draft",
+          "x": 37,
+          "y": 86
+        },
+        {
+          "type": "tap",
+          "phase": "cancel-draft",
+          "x": 30,
+          "y": 538
+        },
+        {
+          "type": "tap",
+          "phase": "move-swap-guest",
+          "x": 196,
+          "y": 486
+        },
+        {
+          "type": "drag",
+          "phase": "move-swap-guest",
+          "from": [
+            161,
+            86
+          ],
+          "to": [
+            37,
+            86
+          ]
+        },
+        {
+          "type": "tap",
+          "phase": "move-swap-guest",
+          "x": 37,
+          "y": 86
+        },
+        {
+          "type": "tap",
+          "phase": "move-swap-guest",
+          "x": 99,
+          "y": 86
+        },
+        {
+          "type": "tap",
+          "phase": "move-swap-guest",
+          "x": 284,
+          "y": 184
+        },
+        {
+          "type": "tap",
+          "phase": "move-swap-guest",
+          "x": 161,
+          "y": 86
+        },
+        {
+          "type": "tap",
+          "phase": "formation-save",
+          "x": 187,
+          "y": 538
+        },
+        {
+          "type": "tap",
+          "phase": "cold-team-confirm",
+          "x": 196,
+          "y": 486
+        },
+        {
+          "type": "tap",
+          "phase": "cold-team-confirm",
+          "x": 30,
+          "y": 538
+        },
+        {
+          "type": "tap",
+          "phase": "next-real-M2",
+          "x": 269,
+          "y": 486
+        },
+        {
+          "type": "tap",
+          "phase": "next-real-M2",
+          "x": 187,
+          "y": 536
+        },
+        {
+          "type": "drag",
+          "phase": "next-real-M2",
+          "from": [
+            100,
+            292
+          ],
+          "to": [
+            281,
+            292
+          ]
+        },
+        {
+          "type": "tap",
+          "phase": "next-real-M2",
+          "x": 31,
+          "y": 537
+        },
+        {
+          "type": "tap",
+          "phase": "next-real-M2",
+          "x": 187,
+          "y": 538
+        }
+      ],
+      "formationProof": {
+        "before": [
+          17,
+          16,
+          18,
+          25,
+          29
+        ],
+        "saved": [
+          16,
+          15,
+          18,
+          25,
+          17
+        ],
+        "stageSaved": [
+          19,
+          15,
+          18,
+          25,
+          17
+        ],
+        "revisionBefore": 4,
+        "revisionSaved": 5,
+        "coldRevision": 5,
+        "noOtherChanges": true
+      },
+      "readOnlySavedRoster": [
+        "vang",
+        "muc"
+      ],
+      "coldEqualsSaved": true,
+      "wallet": {
+        "rice": 120,
+        "stone": 10
+      },
+      "battles": 1,
+      "pckNetwork": [
+        {
+          "phase": "startup",
+          "method": "GET",
+          "status": 200,
+          "protocol": "h2",
+          "bodyBytes": 23232052,
+          "bodySHA256": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        },
+        {
+          "phase": "cold-reload",
+          "method": "GET",
+          "status": 200,
+          "protocol": "h2",
+          "bodyBytes": 23232052,
+          "bodySHA256": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+          "fromDiskCache": false,
+          "fromServiceWorker": false
+        }
+      ],
+      "initialTransfer": {
+        "exact": true,
+        "receivedBytes": 23232052,
+        "bodySHA256": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+        "completedBeforeStarter": true
+      },
+      "fatal": [],
+      "failedRequests": [],
+      "pageerrors": [],
+      "firstFoldCellBackgroundFractions": [
+        1,
+        0.7367567567567568,
+        0.6724324324324324,
+        0.5989189189189189,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.6032432432432432,
+        1,
+        1,
+        1,
+        0.734142305570877
+      ]
+    }
+  ]
+}
