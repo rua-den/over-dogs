@@ -1,0 +1,51 @@
+Native exact package transactions complete
+Campaign parity rows exact
+Tower weekly simulation/save parity exact
+Actual 364 setup routes exact
+{
+  "baseline_sha": "f86b430230160ea6c91224cd6af19f00293220384e56caf387548dd1eeedeee3",
+  "candidate_sha": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+  "baseline_size": 23224164,
+  "candidate_size": 23232052,
+  "delta": 7888,
+  "softHeadroom": 767948,
+  "protectedReserveAdditional": 517948,
+  "entries_MD5_exact_integrity": 795,
+  "changed": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    "meta/player.gdc",
+    "project.binary",
+    "ui/battle_screen.gdc",
+    "ui/i18n/catalog_yard.gdc",
+    "ui/main.gdc",
+    "ui/screens/team.gdc"
+  ],
+  "generatedMainSceneDifferentByteOffsets": [
+    685,
+    686,
+    687,
+    688
+  ],
+  "encodedTexturesExact": 298,
+  "unchanged_UID": 380
+}
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+FORMATION_SETUP_BASELINE rows=364 sha=4943e55505ea603f7537f9058cdf097897c4cb036d3f2e5f22e32a0fb327cfb2 checks=10563 fails=0 adjusted={ "87": 1, "88": 1, "89": 1, "90": 1 }
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+WARNING: Không ghi được bản lưu: Can't open file
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] save_now (res://ui/main.gd:1039)
+         [1] save_team_formation (res://ui/main.gd:1057)
+         [2] _save (res://ui/screens/team.gd:337)
+         [3] run (/tmp/od-formation-advisor-20261228/transactions.gd:61)
+         [4] frame (/tmp/od-formation-advisor-20261228/transactions.gd:10)
+ADVISOR_TRANSACTIONS checks=127 fails=0
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ADVISOR_BASELINE fights=182 stages=91 events=10997 ticks=15953 insect placements=20 aggregate=30df901c5c32525fb65721f9c1fd0c025056d80da757675500fc1667bc8a4218 skipped=[]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+P027_SIDE_PAIRS 204 ticks=10075 events=7306 checks=1126 failures=0

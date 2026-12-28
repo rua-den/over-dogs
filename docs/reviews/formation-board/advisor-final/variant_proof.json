@@ -1,0 +1,36 @@
+[
+  {
+    "archive": "p027-final-release.zip",
+    "archive_sha": "7d40c89159818186ad45273b2ad3d84645aad3b395cfce9a01ed44301b292d5d",
+    "pack_sha": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+    "pack_entries": 795,
+    "all_other_payloads_exact": 795,
+    "main_scene_only_offsets": []
+  },
+  {
+    "archive": "p027-repeat.zip",
+    "archive_sha": "beb2a87f2442fdb0318335fd59d804580ec42729b0802943d4a40812dadae8ec",
+    "pack_sha": "786237fa4ef33c7b56d911bee0e508881266e68037180bc507597b6bb599cdcc",
+    "pack_entries": 795,
+    "all_other_payloads_exact": 794,
+    "main_scene_only_offsets": [
+      685,
+      686,
+      687,
+      688
+    ]
+  },
+  {
+    "archive": "p027-debug.zip",
+    "archive_sha": "31879cc1523e85215e3c60012e6e7e35d7296f8cd8c535c1e405038931472a26",
+    "pack_sha": "ccecd5d34e29ec0b1ea7bad335e5d5a5c93fbc21a2e767f86b5e12b81e64f26b",
+    "pack_entries": 795,
+    "all_other_payloads_exact": 794,
+    "main_scene_only_offsets": [
+      685,
+      686,
+      687,
+      688
+    ]
+  }
+]

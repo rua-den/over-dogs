@@ -1,0 +1,27 @@
+{
+  "baseline_sha": "f86b430230160ea6c91224cd6af19f00293220384e56caf387548dd1eeedeee3",
+  "candidate_sha": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+  "baseline_size": 23224164,
+  "candidate_size": 23232052,
+  "delta": 7888,
+  "softHeadroom": 767948,
+  "protectedReserveAdditional": 517948,
+  "entries_MD5_exact_integrity": 795,
+  "changed": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    "meta/player.gdc",
+    "project.binary",
+    "ui/battle_screen.gdc",
+    "ui/i18n/catalog_yard.gdc",
+    "ui/main.gdc",
+    "ui/screens/team.gdc"
+  ],
+  "generatedMainSceneDifferentByteOffsets": [
+    685,
+    686,
+    687,
+    688
+  ],
+  "encodedTexturesExact": 298,
+  "unchanged_UID": 380
+}

@@ -1,0 +1,61 @@
+{
+  "campaign": {
+    "base_sha256": "1a86c1958b8d566750aa086eefddb28769506fd2d9a430f9a5e105c5e2134e0f",
+    "candidate_sha256": "1a86c1958b8d566750aa086eefddb28769506fd2d9a430f9a5e105c5e2134e0f",
+    "exact": true
+  },
+  "side": {
+    "base_sha256": "3856edf5d35ef304e9d601e33914d52da5ee3c45bc58c3b2e14d923d3c196be4",
+    "candidate_sha256": "3856edf5d35ef304e9d601e33914d52da5ee3c45bc58c3b2e14d923d3c196be4",
+    "exact": true
+  },
+  "setup": {
+    "base_sha256": "4943e55505ea603f7537f9058cdf097897c4cb036d3f2e5f22e32a0fb327cfb2",
+    "candidate_sha256": "4943e55505ea603f7537f9058cdf097897c4cb036d3f2e5f22e32a0fb327cfb2",
+    "exact": true
+  },
+  "side_saves": [
+    {
+      "fixture_index": "0",
+      "name": "save.json",
+      "base_sha256": "91bc24f25a28d018e5062ee1e2bdc964ed8fe31ccbd42b5502e8310925b7ea44",
+      "candidate_sha256": "91bc24f25a28d018e5062ee1e2bdc964ed8fe31ccbd42b5502e8310925b7ea44",
+      "exact": true
+    },
+    {
+      "fixture_index": "0",
+      "name": "save.bak.json",
+      "base_sha256": "fd52fc911fc47b46ff21376a44de218fdca8200b1a14135de5f3f6d270123653",
+      "candidate_sha256": "fd52fc911fc47b46ff21376a44de218fdca8200b1a14135de5f3f6d270123653",
+      "exact": true
+    },
+    {
+      "fixture_index": "1",
+      "name": "save.json",
+      "base_sha256": "84ec248da76b2f03c27264358c6f01718aec5f891964cfc0ca053647580b28fa",
+      "candidate_sha256": "84ec248da76b2f03c27264358c6f01718aec5f891964cfc0ca053647580b28fa",
+      "exact": true
+    },
+    {
+      "fixture_index": "1",
+      "name": "save.bak.json",
+      "base_sha256": "c2cc0fcc8ba078e547d630b326d8572142a6a31db00472a2edfe942df6755223",
+      "candidate_sha256": "c2cc0fcc8ba078e547d630b326d8572142a6a31db00472a2edfe942df6755223",
+      "exact": true
+    },
+    {
+      "fixture_index": "2",
+      "name": "save.json",
+      "base_sha256": "cefc5b5c2958f48ee51dd7883eeb7d48442418af4c184b38aec2b73b44e39162",
+      "candidate_sha256": "cefc5b5c2958f48ee51dd7883eeb7d48442418af4c184b38aec2b73b44e39162",
+      "exact": true
+    },
+    {
+      "fixture_index": "2",
+      "name": "save.bak.json",
+      "base_sha256": "ed9c09c8b113ff8a9840377c5dd2bf2c28ab92a3aafe74a85baba1439c20ff5b",
+      "candidate_sha256": "ed9c09c8b113ff8a9840377c5dd2bf2c28ab92a3aafe74a85baba1439c20ff5b",
+      "exact": true
+    }
+  ]
+}
