@@ -1,0 +1,1784 @@
+{
+  ".godot/imported/ground-ben-nuoc.webp-74d24df51b7f0d544610f3ed017850a7.ctex": {
+    "source": "assets/bg/ground-ben-nuoc.webp",
+    "mode": 0,
+    "sha256": "1b366977fcc86332e0bc32b592997fe92ed5d943985088dad8e78861acf05096",
+    "bytes": 323386
+  },
+  ".godot/imported/ground-bo-muong.webp-e301619cc2e595115d39c7772ab22f2d.ctex": {
+    "source": "assets/bg/ground-bo-muong.webp",
+    "mode": 0,
+    "sha256": "2d049c730e3e07ecdfc1cc9015df66876cfe9d0d47335a7bdd848927a6a23e29",
+    "bytes": 380260
+  },
+  ".godot/imported/ground-buu-tram.webp-84e4b254f79c07f38d43e2ebb2d18cdb.ctex": {
+    "source": "assets/bg/ground-buu-tram.webp",
+    "mode": 1,
+    "sha256": "5f7baad2f604032bb9c0f4a8764d27991179f338015b02013d91fd6e0da37dfd",
+    "bytes": 123388
+  },
+  ".godot/imported/ground-dau-lang.webp-38d6ee01a8978b2b0eee683bcd840760.ctex": {
+    "source": "assets/bg/ground-dau-lang.webp",
+    "mode": 0,
+    "sha256": "1f1402cfaa8240fd4cc6b51170ab5e3839c51730fb7fe726c3297f0f00417a41",
+    "bytes": 379860
+  },
+  ".godot/imported/ground-do-thi.webp-3b4422548ddf49565718bcacab3ec823.ctex": {
+    "source": "assets/bg/ground-do-thi.webp",
+    "mode": 1,
+    "sha256": "b3f235ec768d0b3b771e7b66cfbfe0e501b5d7617c9388bf33ba805f52a35436",
+    "bytes": 195514
+  },
+  ".godot/imported/ground-dong-nuoc.webp-6eb294888bd08f9b83641c58a1676b8c.ctex": {
+    "source": "assets/bg/ground-dong-nuoc.webp",
+    "mode": 1,
+    "sha256": "f30050996595592ee7f2bc2c6a4a18a594095922f7d604f54fd32d5ab51e0f61",
+    "bytes": 205174
+  },
+  ".godot/imported/ground-gieng-co.webp-7dd54d29f169f23691bbf53fceec9336.ctex": {
+    "source": "assets/bg/ground-gieng-co.webp",
+    "mode": 1,
+    "sha256": "dea8af78bcc3b873daf564d82e34596a550c4a0bf0f86c2747b49edd6df0a411",
+    "bytes": 167934
+  },
+  ".godot/imported/ground-kho-thoc.webp-45f1e6c90c2cab5d86f5776192536b87.ctex": {
+    "source": "assets/bg/ground-kho-thoc.webp",
+    "mode": 1,
+    "sha256": "8c25988de594db8ae42be3efea2b528d38903fd8d032beda5be0d96d0c5cad0c",
+    "bytes": 196818
+  },
+  ".godot/imported/ground-khong-gian-sau.webp-a33c6eacd1a90b3cff595ad6bcf6f1d0.ctex": {
+    "source": "assets/bg/ground-khong-gian-sau.webp",
+    "mode": 0,
+    "sha256": "43435f9d631a0cb9d02ad6319703032243417e4fe02d2fa7042e980fa03ce3ce",
+    "bytes": 413908
+  },
+  ".godot/imported/ground-lien-vung-ven-bien.webp-80b7818860a41b911b098c7a3164f88e.ctex": {
+    "source": "assets/bg/ground-lien-vung-ven-bien.webp",
+    "mode": 1,
+    "sha256": "bf82825af431b5eec7317754e4bdc862a429297211275122596930ee7c358241",
+    "bytes": 288584
+  },
+  ".godot/imported/ground-lien-vung.webp-8f766d2de1049e25bc388bdc5caae9a5.ctex": {
+    "source": "assets/bg/ground-lien-vung.webp",
+    "mode": 1,
+    "sha256": "9f8279aa92da3c9e1375882c1cd3aed84c3c637a079b0c526bae06189ffd3dc8",
+    "bytes": 201940
+  },
+  ".godot/imported/ground-mang-tiep-suc.webp-62b00d41ebf6c57422fb2a8a042c9c39.ctex": {
+    "source": "assets/bg/ground-mang-tiep-suc.webp",
+    "mode": 1,
+    "sha256": "1b0fafbaba1891ed5e393dc08860aa286c7c81a54b6250eb46adaa943f443d53",
+    "bytes": 209784
+  },
+  ".godot/imported/ground-ngo-tre.webp-bda10d48da86773c698aea4bf563db26.ctex": {
+    "source": "assets/bg/ground-ngo-tre.webp",
+    "mode": 0,
+    "sha256": "16def7bcd5b98cc34b8e8cd506c7038e22cc2a4801724922cd44d9609fd4b0aa",
+    "bytes": 356196
+  },
+  ".godot/imported/ground-phong-tuyen-quy-dao.webp-eb569663d501af0f6bf6849a510032d7.ctex": {
+    "source": "assets/bg/ground-phong-tuyen-quy-dao.webp",
+    "mode": 1,
+    "sha256": "249fe9c049eecdf30af01936ffb76b1eaebcd610648dc03b022b85bd2f85a437",
+    "bytes": 144318
+  },
+  ".godot/imported/ground-quy-dao-vanh-dai.webp-fe1259897f120fc949561c56537c0690.ctex": {
+    "source": "assets/bg/ground-quy-dao-vanh-dai.webp",
+    "mode": 1,
+    "sha256": "2800a8fb403381105d759c6eecaf41fbdc8c9e1f078061da9fa9771ee924b78f",
+    "bytes": 111020
+  },
+  ".godot/imported/ground-ruong-ngo.webp-bc1aa0b481b73841fc88808648a7465c.ctex": {
+    "source": "assets/bg/ground-ruong-ngo.webp",
+    "mode": 1,
+    "sha256": "8d2f2847c4d280d5a575c7840eb793c641084e2f6703e61c624d352d362db069",
+    "bytes": 206100
+  },
+  ".godot/imported/ground-thap-den.webp-e246f09bcfb2df34972ddaaed3f9c0ba.ctex": {
+    "source": "assets/bg/ground-thap-den.webp",
+    "mode": 1,
+    "sha256": "62a32ca2a6c74a6ca9d062dba046806e5b54b7f565d650a4134b1cacd9d0db6a",
+    "bytes": 183250
+  },
+  ".godot/imported/ground-tiep-suc-dai-tin-hieu.webp-84974cdf7b63ec2019613d22b76f2aa4.ctex": {
+    "source": "assets/bg/ground-tiep-suc-dai-tin-hieu.webp",
+    "mode": 1,
+    "sha256": "c67fe6849374bf7cc4912ce834c47533adae31d697599cb124f2797b4154acad",
+    "bytes": 199286
+  },
+  ".godot/imported/ground-tiep-suc-tram-bang.webp-282f6c5f90040f3ca8ec8b856b9a0567.ctex": {
+    "source": "assets/bg/ground-tiep-suc-tram-bang.webp",
+    "mode": 1,
+    "sha256": "a2fba53191784ae2fd4fe660b3d9cbd245cba2769bc667e5a3bbd6cdd9554e58",
+    "bytes": 157426
+  },
+  ".godot/imported/ground-vuon-den.webp-d2df7c1b9140ab8665c6d7791009142e.ctex": {
+    "source": "assets/bg/ground-vuon-den.webp",
+    "mode": 1,
+    "sha256": "e83d74b832a0d735a92f436d20a39b15123745dea6d3a27596001a5570a2aae9",
+    "bytes": 116918
+  },
+  ".godot/imported/map-do-thi.webp-aac5bc3488ac9ef430b46d4f4bc3e797.ctex": {
+    "source": "assets/bg/map-do-thi.webp",
+    "mode": 1,
+    "sha256": "0c2430d5f547d9b4c5cb70a702dbbb93e2caa1c2996e7b73aad802f974dc802e",
+    "bytes": 168288
+  },
+  ".godot/imported/map-dong-nuoc.webp-13e07050f46e9a377e1d13d9646f24f7.ctex": {
+    "source": "assets/bg/map-dong-nuoc.webp",
+    "mode": 1,
+    "sha256": "049567c438f9aaf48e03103f1d4368699dc1f937a4436df4b4e105d0e17bbc6f",
+    "bytes": 163520
+  },
+  ".godot/imported/map-gieng-co.webp-d5862638acddf12ac066733e7730003f.ctex": {
+    "source": "assets/bg/map-gieng-co.webp",
+    "mode": 0,
+    "sha256": "99a21f3a7e719c47f8ec449f3df6693fcd1e7cef86a1a8cb8b220af311587f9e",
+    "bytes": 461360
+  },
+  ".godot/imported/map-kho-thoc.webp-a0e52c9429c694bad9df934be367ce95.ctex": {
+    "source": "assets/bg/map-kho-thoc.webp",
+    "mode": 0,
+    "sha256": "004d2f7b279a59a6633e868624aa38a48465c2c6d7105ae1de5c5bfd3249af6e",
+    "bytes": 565552
+  },
+  ".godot/imported/map-khong-gian-sau.webp-f6095cc4cc35164484bb516aa9b4e97b.ctex": {
+    "source": "assets/bg/map-khong-gian-sau.webp",
+    "mode": 0,
+    "sha256": "6365b24b035b026de7070bdecf88d26f496b5049869b5d12d2ac73434058d978",
+    "bytes": 375020
+  },
+  ".godot/imported/map-lien-vung.webp-d2abd3e847cb81c3c60a998cd2f37b1c.ctex": {
+    "source": "assets/bg/map-lien-vung.webp",
+    "mode": 1,
+    "sha256": "29f24cd4ed018593fbae26be7daf65f1329594a07365f589bed57466e56c41ee",
+    "bytes": 98396
+  },
+  ".godot/imported/map-mang-tiep-suc.webp-f4daf3f842fd3017e8eaf97d1b8e4116.ctex": {
+    "source": "assets/bg/map-mang-tiep-suc.webp",
+    "mode": 1,
+    "sha256": "781ba89ce2c25922018d60fb81ebba821dbf5895dbb9f15c3a097d626b512dbe",
+    "bytes": 170572
+  },
+  ".godot/imported/map-phong-tuyen-quy-dao.webp-6aac613ffdbd40517ed2bb79bfe61cd3.ctex": {
+    "source": "assets/bg/map-phong-tuyen-quy-dao.webp",
+    "mode": 0,
+    "sha256": "57f38761853606d0024c3be7587ab403bdc28a9220359db48a7c338abe0148eb",
+    "bytes": 220874
+  },
+  ".godot/imported/map-ruong-ngo.webp-bb85e6c440aa5b9a11293eae2ad9ed59.ctex": {
+    "source": "assets/bg/map-ruong-ngo.webp",
+    "mode": 0,
+    "sha256": "06290c30bf56a2ff8e7721e748277f23861f63beb5b8379fddc086f94ebf8cee",
+    "bytes": 531562
+  },
+  ".godot/imported/san-lo-gom.webp-08668664b8cf43d52bd346129ffa2e58.ctex": {
+    "source": "assets/bg/san-lo-gom.webp",
+    "mode": 0,
+    "sha256": "eb30be40bad941d7a90323609c7bb038f71f2c829cff3f6576017c1eeedf7cd6",
+    "bytes": 231244
+  },
+  ".godot/imported/san-nha.png-103a035ea50586d132b09fd06911f4f1.ctex": {
+    "source": "assets/bg/san-nha.png",
+    "mode": 0,
+    "sha256": "e4bd0e40fbed0d2fdd328b9af09ae215767c7409a69234bf204089185f17b3ec",
+    "bytes": 3525932
+  },
+  ".godot/imported/san-phoi.webp-53fe51f18d194a2aeb1861719733f897.ctex": {
+    "source": "assets/bg/san-phoi.webp",
+    "mode": 0,
+    "sha256": "9171da37dee92ef22da377b87b19b28606fa01373e4cd4463a9aee3fe3d40c65",
+    "bytes": 508046
+  },
+  ".godot/imported/blue-band.png-c353502ba98255db92bfb25f85b1ea23.ctex": {
+    "source": "assets/gear/border-collie/blue-band.png",
+    "mode": 0,
+    "sha256": "03ff2c07a97bc115acf83ffb0ad9b23171ecbeb0d1e4f1789c72c5121ef0c2f0",
+    "bytes": 23396
+  },
+  ".godot/imported/cloth-band.png-4ba37286826edad247f8f99f2d7d7898.ctex": {
+    "source": "assets/gear/border-collie/cloth-band.png",
+    "mode": 0,
+    "sha256": "9d6b85a2b0863f81e45c1e760bdc67a36f0484ecfaef17856c2e9cc6aca900a2",
+    "bytes": 23490
+  },
+  ".godot/imported/field-vest.png-add585c1822fa071e97caa899cba7044.ctex": {
+    "source": "assets/gear/border-collie/field-vest.png",
+    "mode": 0,
+    "sha256": "4d8ed476e86178d71d6c6325b533c80c7d16c8f52065d20fa298131a727a6fd9",
+    "bytes": 48296
+  },
+  ".godot/imported/guard-band.png-75fa4bba151c960b197784360c93d5ac.ctex": {
+    "source": "assets/gear/border-collie/guard-band.png",
+    "mode": 0,
+    "sha256": "ed219c059221b8ea7132a78ff5553954054fd8f54bfd38a02221c63e2c15b367",
+    "bytes": 21334
+  },
+  ".godot/imported/leather-paws.png-657b0fb5f05b66b7b02a143a97c338a0.ctex": {
+    "source": "assets/gear/border-collie/leather-paws.png",
+    "mode": 0,
+    "sha256": "85b0f9b4b3f004595db9926db03a06b871402731d0998c7a2768b45a73b9955e",
+    "bytes": 21896
+  },
+  ".godot/imported/red-collar.png-947b6c309812cb603d981dd52d1222be.ctex": {
+    "source": "assets/gear/border-collie/red-collar.png",
+    "mode": 0,
+    "sha256": "2edcd47ba846d533397d37f586b46dd7ab276505362614a767582b61bbfe5cbc",
+    "bytes": 13178
+  },
+  ".godot/imported/reed-collar.png-3b7558747451ad564c3ec1d10beb0884.ctex": {
+    "source": "assets/gear/border-collie/reed-collar.png",
+    "mode": 0,
+    "sha256": "16521cc32ac57c1491b10ad74c531473f6e9933529b5bb403381c00148cbdf99",
+    "bytes": 13338
+  },
+  ".godot/imported/blue-band.png-b8ed2c64035412f09c85a30b5549260f.ctex": {
+    "source": "assets/gear/border-collie/run/blue-band.png",
+    "mode": 0,
+    "sha256": "be7eca73168f4fe94148e4d5b072d53b629636bcd2894051b99f998f3654bb9e",
+    "bytes": 21266
+  },
+  ".godot/imported/cloth-band.png-319f3a8013a59d89ce10a2797fcbc870.ctex": {
+    "source": "assets/gear/border-collie/run/cloth-band.png",
+    "mode": 0,
+    "sha256": "a4f76e3aeb8996417c9cc0e5f0e0d1599e5f4cf00bb5cd71f4ac771a41d8acd7",
+    "bytes": 18236
+  },
+  ".godot/imported/field-vest.png-d38ade4ee9fb99039d2877a793a7809d.ctex": {
+    "source": "assets/gear/border-collie/run/field-vest.png",
+    "mode": 0,
+    "sha256": "11133c730959b58db5bcc616a0ae079da716938a161ab0d7a824e7653c5d686a",
+    "bytes": 40450
+  },
+  ".godot/imported/guard-band.png-afd82e0f8c13a70f8582aaf1d75dc344.ctex": {
+    "source": "assets/gear/border-collie/run/guard-band.png",
+    "mode": 0,
+    "sha256": "4fc6c7d31a5f1cc1021aef079a3f5bb9cfcbc40a9c9bb55a98f8686b3fbdc852",
+    "bytes": 21600
+  },
+  ".godot/imported/leather-paws.png-790bf0547a17d69b07b7de694d5b263b.ctex": {
+    "source": "assets/gear/border-collie/run/leather-paws.png",
+    "mode": 0,
+    "sha256": "6e52bf0ab417881ef24d717c55d565f64cd43348636a5d7fa4bffd48964d8c03",
+    "bytes": 29420
+  },
+  ".godot/imported/red-collar.png-4481c360e063a32864547bc3bf35e11b.ctex": {
+    "source": "assets/gear/border-collie/run/red-collar.png",
+    "mode": 0,
+    "sha256": "b5094a1b9a30a2847391a06993678c6f2625351943a0b9cb1f2169dcee119793",
+    "bytes": 15476
+  },
+  ".godot/imported/reed-collar.png-c1003b3c8e84914d65e5f2a4878c799f.ctex": {
+    "source": "assets/gear/border-collie/run/reed-collar.png",
+    "mode": 0,
+    "sha256": "3ff6b1938b0688c79fec02fe9d3396b983315780454c83abb9da850b6bde74ec",
+    "bytes": 14886
+  },
+  ".godot/imported/runner-paws.png-fbc99dbe77a4119e9ee11f13a83687d4.ctex": {
+    "source": "assets/gear/border-collie/run/runner-paws.png",
+    "mode": 0,
+    "sha256": "3926a79558c08d3381ebf3c71aa3bcfec552dfc939a6450915eeda42b35c2637",
+    "bytes": 28756
+  },
+  ".godot/imported/soft-paws.png-869c99f5d1c5d13d752119f82027c46b.ctex": {
+    "source": "assets/gear/border-collie/run/soft-paws.png",
+    "mode": 0,
+    "sha256": "f46b73a53c2c266c5bf1586e8a3d1ee0feb667cb1a7fbef6661501a02332cbcc",
+    "bytes": 28882
+  },
+  ".godot/imported/tin-collar.png-a93fd3e846b80db12c3dca35a8bc6d3b.ctex": {
+    "source": "assets/gear/border-collie/run/tin-collar.png",
+    "mode": 0,
+    "sha256": "d592656e01ff7c5bdf5b1aa0e74b45993b3b523ac552efd5c638412793130956",
+    "bytes": 16052
+  },
+  ".godot/imported/runner-paws.png-4018f3710dfdf290869f0af6076242ef.ctex": {
+    "source": "assets/gear/border-collie/runner-paws.png",
+    "mode": 0,
+    "sha256": "0c5317caea850bcb56837dee40c1bd3724ede172069bdb4668951f993fc3da81",
+    "bytes": 21768
+  },
+  ".godot/imported/soft-paws.png-3ab7f6aa1d44a044e56aa7e74d794b63.ctex": {
+    "source": "assets/gear/border-collie/soft-paws.png",
+    "mode": 0,
+    "sha256": "dc26e71d764491af2f3cd9949c1104b03dd932249f5dbc8d4ed838ec2a39563e",
+    "bytes": 21220
+  },
+  ".godot/imported/tin-collar.png-5ea9973f0c7be681cd50f3017293c761.ctex": {
+    "source": "assets/gear/border-collie/tin-collar.png",
+    "mode": 0,
+    "sha256": "f3c2ef5fe37cff84e71ddca067132c80c5d3580d0577306d4732e5254c78c7c5",
+    "bytes": 13766
+  },
+  ".godot/imported/blue-band.png-d871a912e0e1ea9958ba5f6adba23bab.ctex": {
+    "source": "assets/gear/dachshund/blue-band.png",
+    "mode": 0,
+    "sha256": "1dac08cfbbd811053c59701a916b6eb66272b43639afd9104eab16664178f8f9",
+    "bytes": 5036
+  },
+  ".godot/imported/cloth-band.png-7cb79ea316c12728a9b052ee02dd04ec.ctex": {
+    "source": "assets/gear/dachshund/cloth-band.png",
+    "mode": 0,
+    "sha256": "45af1c0337c73356848546a5e9d5e77f100950ffade49d33b21819fb0dea8f91",
+    "bytes": 4814
+  },
+  ".godot/imported/field-vest.png-43c06924cb80a31873dd99495231e83e.ctex": {
+    "source": "assets/gear/dachshund/field-vest.png",
+    "mode": 0,
+    "sha256": "ba5870bc99038b0676c06c231d9b21f0f6cdf8b071300a0fdf8b0bab1236d587",
+    "bytes": 10330
+  },
+  ".godot/imported/guard-band.png-67f69a45f2b36e660bfb61ef30761906.ctex": {
+    "source": "assets/gear/dachshund/guard-band.png",
+    "mode": 0,
+    "sha256": "2bc3508abeec7594262ebd7d2102d4277ca397c18dc09379e89f62327052fa19",
+    "bytes": 5948
+  },
+  ".godot/imported/leather-paws.png-d155742625c39638b01376e4eff216be.ctex": {
+    "source": "assets/gear/dachshund/leather-paws.png",
+    "mode": 0,
+    "sha256": "5e144d65ec636cd5b8ffbe8f379bdae12d204e212479282a8e7edb3647e62384",
+    "bytes": 6638
+  },
+  ".godot/imported/red-collar.png-7db589a9eda2318ea8ac17410b5b9bb9.ctex": {
+    "source": "assets/gear/dachshund/red-collar.png",
+    "mode": 0,
+    "sha256": "7307e89387b059df02a2e77acce51ef91d14291d0b5750e222d7797889ce1739",
+    "bytes": 3228
+  },
+  ".godot/imported/reed-collar.png-add888490aa8a750c7d48191fb7c9c1a.ctex": {
+    "source": "assets/gear/dachshund/reed-collar.png",
+    "mode": 0,
+    "sha256": "cb83a151736bf07bc274153787dd8e04b56999b506895005aaa8f6ed5a4389f7",
+    "bytes": 4028
+  },
+  ".godot/imported/blue-band.png-0a19a9af60d55c0f378dd8ffd289cbfc.ctex": {
+    "source": "assets/gear/dachshund/run/blue-band.png",
+    "mode": 0,
+    "sha256": "6d05f8bd55790ada70bffb7e1955ddf7b24c74a219279771bdbfc34a0f797401",
+    "bytes": 20032
+  },
+  ".godot/imported/cloth-band.png-522c452488e366670902ad241ac70680.ctex": {
+    "source": "assets/gear/dachshund/run/cloth-band.png",
+    "mode": 0,
+    "sha256": "3ea057022f449cab30281ddc96b0044569e51b0de987482df8a54bdb1c955f2f",
+    "bytes": 19560
+  },
+  ".godot/imported/field-vest.png-802bdb002f4041abc3fcfd8ffabd8d25.ctex": {
+    "source": "assets/gear/dachshund/run/field-vest.png",
+    "mode": 0,
+    "sha256": "80f1b1de861de21afc696413bf87c755aad99de588e336af3ecc38df6688833a",
+    "bytes": 33870
+  },
+  ".godot/imported/guard-band.png-0c7826b62fd7efd09066383cb633d05d.ctex": {
+    "source": "assets/gear/dachshund/run/guard-band.png",
+    "mode": 0,
+    "sha256": "49235ae9132239d2f290b7cd7c3f42d532b037ceeda76dc71eb0568c636b5e54",
+    "bytes": 19486
+  },
+  ".godot/imported/leather-paws.png-827b7577136e08b7b743135c2490b643.ctex": {
+    "source": "assets/gear/dachshund/run/leather-paws.png",
+    "mode": 0,
+    "sha256": "4df13f2519c02b542e5fe45aa2b6b5de756085e938bfcd9e0f1d42c0f8bd2040",
+    "bytes": 21322
+  },
+  ".godot/imported/red-collar.png-6bf27ee86e3b37a1f76d91904170e8a8.ctex": {
+    "source": "assets/gear/dachshund/run/red-collar.png",
+    "mode": 0,
+    "sha256": "5087b55b0be34b26f09a8f3d441bd0903b775b2a0f0e68261bc3ac52d051551b",
+    "bytes": 11774
+  },
+  ".godot/imported/reed-collar.png-4f0e52365c97252415a58a47b0dbbdaa.ctex": {
+    "source": "assets/gear/dachshund/run/reed-collar.png",
+    "mode": 0,
+    "sha256": "47181d4faab7d840d97026c881827197085ee21d3d492639ade0e7a322207b3c",
+    "bytes": 11264
+  },
+  ".godot/imported/runner-paws.png-4a04795f0b16aa35a87a39b56c7614c4.ctex": {
+    "source": "assets/gear/dachshund/run/runner-paws.png",
+    "mode": 0,
+    "sha256": "6a8526cd10eece8c686339bc7315358baf4f1a72fca971f26216dc9d4fa8cf8f",
+    "bytes": 22454
+  },
+  ".godot/imported/soft-paws.png-6501001cc9450bce70bed85a338c8551.ctex": {
+    "source": "assets/gear/dachshund/run/soft-paws.png",
+    "mode": 0,
+    "sha256": "3c9e207ab5cd9ab6a6db3f333a7a912f7bee40980298756d5824fd080355f5c8",
+    "bytes": 21084
+  },
+  ".godot/imported/tin-collar.png-dbb0beabd34e0df884838e8729c971cc.ctex": {
+    "source": "assets/gear/dachshund/run/tin-collar.png",
+    "mode": 0,
+    "sha256": "21a69d6664ea655c77f24314e2ed505275dcefa224fd486a2c35fa5753709b5a",
+    "bytes": 13850
+  },
+  ".godot/imported/runner-paws.png-be2ef2ea42863f4c7d798df2bf6a25b9.ctex": {
+    "source": "assets/gear/dachshund/runner-paws.png",
+    "mode": 0,
+    "sha256": "f8e4441b47d6b9641b8fedced34edbca1ae839ce0b27ea4efa19f3ae07480d97",
+    "bytes": 6932
+  },
+  ".godot/imported/soft-paws.png-9212bf99d8e274146066aa462c9f48be.ctex": {
+    "source": "assets/gear/dachshund/soft-paws.png",
+    "mode": 0,
+    "sha256": "4ff8b69128148a18fe861685d5db727829036e8efcbd7492b40682d8c080bee0",
+    "bytes": 6368
+  },
+  ".godot/imported/tin-collar.png-de101c055b625ad334eba0ef9afafad1.ctex": {
+    "source": "assets/gear/dachshund/tin-collar.png",
+    "mode": 0,
+    "sha256": "272264d327fe0ac5ade1a5824a41010f1898433d737330b60d70785a483258f3",
+    "bytes": 4680
+  },
+  ".godot/imported/blue-band.png-7647828df490e6c1a164a152f3f64191.ctex": {
+    "source": "assets/gear/golden-retriever/blue-band.png",
+    "mode": 0,
+    "sha256": "4ed0af7082138bad74585d658b27d8160389de40c05e48c42c830e498ab5d206",
+    "bytes": 10454
+  },
+  ".godot/imported/cloth-band.png-0c3054023358b01903b53f95619e7d41.ctex": {
+    "source": "assets/gear/golden-retriever/cloth-band.png",
+    "mode": 0,
+    "sha256": "a8ae6e5383f5abf582e6b99d4e993a7c5f3d99a9f6bc9b7aef1ec36600b723f2",
+    "bytes": 10230
+  },
+  ".godot/imported/field-vest.png-0048ca7f677c5dbded88f679af9eea21.ctex": {
+    "source": "assets/gear/golden-retriever/field-vest.png",
+    "mode": 0,
+    "sha256": "f9aa627e41e612b88739d1ac717d3a4d547e8326145cfa96fc1de82bb40f0000",
+    "bytes": 23384
+  },
+  ".godot/imported/guard-band.png-39e7c77bebae27a6eae33a3d6a28419e.ctex": {
+    "source": "assets/gear/golden-retriever/guard-band.png",
+    "mode": 0,
+    "sha256": "a86f82ee2bdeaedd94252a4e12b2ad2182eca912e16671822b82a3733e667101",
+    "bytes": 12700
+  },
+  ".godot/imported/leather-paws.png-d8caa997d26c5206bd74ce0ebb576d06.ctex": {
+    "source": "assets/gear/golden-retriever/leather-paws.png",
+    "mode": 0,
+    "sha256": "12fd51ee9fd29ca5f98f00aa501e18b6ab5dcfec3a1a170f2e834b809fdd6106",
+    "bytes": 11028
+  },
+  ".godot/imported/red-collar.png-f63dfdc4d5401b8dd9c8f89aab475c7c.ctex": {
+    "source": "assets/gear/golden-retriever/red-collar.png",
+    "mode": 0,
+    "sha256": "2637907db29958d9c070aef584935c74fb833c3def5c17dc9372505d7265e1ed",
+    "bytes": 8950
+  },
+  ".godot/imported/reed-collar.png-2f083fc58329752ca448a71e982e012b.ctex": {
+    "source": "assets/gear/golden-retriever/reed-collar.png",
+    "mode": 0,
+    "sha256": "60ddf4057153f94cb4d257696959fa4b863838af17ede78f24e1fc43704fa0ef",
+    "bytes": 11914
+  },
+  ".godot/imported/blue-band.png-f5ab968e2e195f6c2bd528e57083ab47.ctex": {
+    "source": "assets/gear/golden-retriever/run/blue-band.png",
+    "mode": 0,
+    "sha256": "989ac3f1a2713ec5905abe6609412ff10e8a848bca13d2e0d51304a2f54ba909",
+    "bytes": 14656
+  },
+  ".godot/imported/cloth-band.png-c3ebc1081a9a7ed1638d3d8dccff1ccd.ctex": {
+    "source": "assets/gear/golden-retriever/run/cloth-band.png",
+    "mode": 0,
+    "sha256": "01d44ed8c7d566cfd8d3d74d5e996d902d53b27f365129422d8450998fecd026",
+    "bytes": 13970
+  },
+  ".godot/imported/field-vest.png-43f1a23fecc3152ba1daca7a8859cff8.ctex": {
+    "source": "assets/gear/golden-retriever/run/field-vest.png",
+    "mode": 0,
+    "sha256": "8433eb72e6a458d78040dcb83890ccd5c8fd40d389ee0dd2f3ba46dcc33d7f59",
+    "bytes": 38098
+  },
+  ".godot/imported/guard-band.png-c55e283c83fd90f58bc0dade6a5dc46b.ctex": {
+    "source": "assets/gear/golden-retriever/run/guard-band.png",
+    "mode": 0,
+    "sha256": "db83d639279b24ff98629c8ad2ee34d11bc9936b764d1c6e90b96792e4989638",
+    "bytes": 17390
+  },
+  ".godot/imported/leather-paws.png-e0d1e81f99040fbd4715ed50220efae7.ctex": {
+    "source": "assets/gear/golden-retriever/run/leather-paws.png",
+    "mode": 0,
+    "sha256": "eec250350b7a79f6c8bbc0225dc204d825ce8f06386c62e4ca5edb0a38c77cb9",
+    "bytes": 27834
+  },
+  ".godot/imported/red-collar.png-69110b185e6b8fb7582dd8f6ac4203e1.ctex": {
+    "source": "assets/gear/golden-retriever/run/red-collar.png",
+    "mode": 0,
+    "sha256": "5a09808ce30b4d49b8a66036ff4a92a69f68c8bc37f7815ef040cb3f7907f90e",
+    "bytes": 11058
+  },
+  ".godot/imported/reed-collar.png-2393d609587653e5070e6cdc1305a156.ctex": {
+    "source": "assets/gear/golden-retriever/run/reed-collar.png",
+    "mode": 0,
+    "sha256": "0496364624e6a6e7c7cd41756b6df76aa3199aed7d5160100dd0cf01f8008cfa",
+    "bytes": 10926
+  },
+  ".godot/imported/runner-paws.png-b696cf0127df86c08bf80b13e9ed122d.ctex": {
+    "source": "assets/gear/golden-retriever/run/runner-paws.png",
+    "mode": 0,
+    "sha256": "e4b980ae9841f0656a5b7157ae9a80742cc1981808a888866e466b0b6eaad6ba",
+    "bytes": 30064
+  },
+  ".godot/imported/soft-paws.png-de4229e370fb7497398b4c97b18e2aaf.ctex": {
+    "source": "assets/gear/golden-retriever/run/soft-paws.png",
+    "mode": 0,
+    "sha256": "20a3fe12faf27deee7f5fb462433941b39807f03d76066e50b10b799e3a77bea",
+    "bytes": 27710
+  },
+  ".godot/imported/tin-collar.png-90babb435a64ced3d695b1ec78b04e0c.ctex": {
+    "source": "assets/gear/golden-retriever/run/tin-collar.png",
+    "mode": 0,
+    "sha256": "d2e9566ee674c93d643f9c5a7b3d9d7e407defddf95be70ce6445bbe8d3f12d0",
+    "bytes": 14208
+  },
+  ".godot/imported/runner-paws.png-8d6fe01e73011d33f18ce746cd95f052.ctex": {
+    "source": "assets/gear/golden-retriever/runner-paws.png",
+    "mode": 0,
+    "sha256": "8aad491b39524bacf5a6190655a23dcadcfe861da9da675c862e5e434cef254f",
+    "bytes": 10288
+  },
+  ".godot/imported/soft-paws.png-368914d8999c826896dc240e7d5cff3f.ctex": {
+    "source": "assets/gear/golden-retriever/soft-paws.png",
+    "mode": 0,
+    "sha256": "8aab82943dcb070b69c515702e08316721977c7c286d2d317ecb57bc42db6c8b",
+    "bytes": 10372
+  },
+  ".godot/imported/tin-collar.png-3894d036a52c1a68e178f69415b2eea9.ctex": {
+    "source": "assets/gear/golden-retriever/tin-collar.png",
+    "mode": 0,
+    "sha256": "48a0a180c6452ed95032fab45fd02c68088f2f8527fc068a117be77cce13fa6a",
+    "bytes": 11520
+  },
+  ".godot/imported/blue-band.webp-035c4165f77f7c4b7c197b91bc581bce.ctex": {
+    "source": "assets/gear/icon/blue-band.webp",
+    "mode": 0,
+    "sha256": "ed08d78796a0e2345d6b2a53c842c2906562fb7a20740de3053197470ed47e04",
+    "bytes": 26154
+  },
+  ".godot/imported/cloth-band.webp-c2c0144644639c14ae844d4643041d80.ctex": {
+    "source": "assets/gear/icon/cloth-band.webp",
+    "mode": 0,
+    "sha256": "bc678c0965bb9e5ae417b05179893447290426baa0b93e421e5b4ead69e0e7d3",
+    "bytes": 29514
+  },
+  ".godot/imported/field-vest.webp-7749ba777147f4297ca61b572ba31ba6.ctex": {
+    "source": "assets/gear/icon/field-vest.webp",
+    "mode": 0,
+    "sha256": "5cfcafb1b6c83926387d021f44db2970ee29e1010bd37d7b2e6de1355eed1221",
+    "bytes": 30252
+  },
+  ".godot/imported/guard-band.webp-c2fb3e6d5f0969d785e3ad36f0efbbc9.ctex": {
+    "source": "assets/gear/icon/guard-band.webp",
+    "mode": 0,
+    "sha256": "e6d793380735481e52a928ba21fdbe824ec0b83f2204e2dd9d131260e5d15623",
+    "bytes": 28154
+  },
+  ".godot/imported/leather-paws.webp-b85fccaa8189501aff5a6ecb9c4cb4f4.ctex": {
+    "source": "assets/gear/icon/leather-paws.webp",
+    "mode": 0,
+    "sha256": "898dc20ffc03a5c73f300751376d22da4c7421a9b6e81fedad178b2fbfdacd39",
+    "bytes": 28766
+  },
+  ".godot/imported/leather-vest.svg-9828becf977a402b06c2a4845dd042ff.ctex": {
+    "source": "assets/gear/icon/leather-vest.svg",
+    "mode": 0,
+    "sha256": "588750f713546553ca1b868b0357358839a5964fe77b898b14e6628bc81d8420",
+    "bytes": 11908
+  },
+  ".godot/imported/leather-vest.webp-0d0f3f8171b730a0c905dd908210668e.ctex": {
+    "source": "assets/gear/icon/leather-vest.webp",
+    "mode": 0,
+    "sha256": "796391ee34f1ac443589b9e1264f6df6a110ac8e08cc006645bda15038d08147",
+    "bytes": 25026
+  },
+  ".godot/imported/rain-coat.svg-a18c124110340fb1087c228d3485afa4.ctex": {
+    "source": "assets/gear/icon/rain-coat.svg",
+    "mode": 0,
+    "sha256": "335272ee87bc297d4339b5b68481aae1cfc35dff298d91822745a20f72a760ad",
+    "bytes": 11462
+  },
+  ".godot/imported/rain-coat.webp-01e43bf3f3de16ffd71b19efb1e22132.ctex": {
+    "source": "assets/gear/icon/rain-coat.webp",
+    "mode": 0,
+    "sha256": "d1d4c1a7c16844b8a66a6abf2ee9c0cb0979413760ee1f0cc6cf66b0120d6627",
+    "bytes": 27644
+  },
+  ".godot/imported/red-collar.webp-8add87d602b908ff65c5c4c7cdb1ab7b.ctex": {
+    "source": "assets/gear/icon/red-collar.webp",
+    "mode": 0,
+    "sha256": "131f2947f909ca72d65dd852439bf1dad15dfcfaa3170c86d9ffd81cb9f5a989",
+    "bytes": 28280
+  },
+  ".godot/imported/reed-collar.webp-590bf0ed573d00cee0a6c3d342033d59.ctex": {
+    "source": "assets/gear/icon/reed-collar.webp",
+    "mode": 0,
+    "sha256": "5eab8e114cc0c4ad6569859f70098bc1e24de436b753e93511cab958128e2817",
+    "bytes": 26824
+  },
+  ".godot/imported/runner-paws.webp-b5cc356988c2d99c7c55387ec64948ab.ctex": {
+    "source": "assets/gear/icon/runner-paws.webp",
+    "mode": 0,
+    "sha256": "da5ffdda55aa1e94c0c40433c26a74545d53d9bc240109b43e88c45436c0a8bf",
+    "bytes": 29264
+  },
+  ".godot/imported/soft-paws.webp-7c9e4adddbb8ceed22329b0ffa78b384.ctex": {
+    "source": "assets/gear/icon/soft-paws.webp",
+    "mode": 0,
+    "sha256": "518b57f5247eab0e8dd30c095fb8407ce273af56229a992b67ceba7f61d9366e",
+    "bytes": 29122
+  },
+  ".godot/imported/tin-collar.webp-83c7fe0081ae57b0f02ae621f3d6fe8d.ctex": {
+    "source": "assets/gear/icon/tin-collar.webp",
+    "mode": 0,
+    "sha256": "4e4cc210d04ca29cbae29364b47e2d4d6e3beaff56aa21ef413cdd7084bab14a",
+    "bytes": 21886
+  },
+  ".godot/imported/blue-band.png-41c76dd0b1ba78b39468c0864020dab0.ctex": {
+    "source": "assets/gear/milo/blue-band.png",
+    "mode": 0,
+    "sha256": "e410da439f11666eafb1f9dd520cdfb7f5229283d902806e853fa58b701d0157",
+    "bytes": 11166
+  },
+  ".godot/imported/cloth-band.png-a97fb7e399a8a711d74c36871efe80f7.ctex": {
+    "source": "assets/gear/milo/cloth-band.png",
+    "mode": 0,
+    "sha256": "9a7bad245f8c9db4e1921c50084f1fdef2083ddc790af671bdb072b515a52e0e",
+    "bytes": 10670
+  },
+  ".godot/imported/field-vest.png-2bbd2f8c8efd8578cf005e520ee28e65.ctex": {
+    "source": "assets/gear/milo/field-vest.png",
+    "mode": 0,
+    "sha256": "dbcaa45c70360c618c698b616b70dd1b6c0109a88539333917a84244f3ea334a",
+    "bytes": 28608
+  },
+  ".godot/imported/guard-band.png-50bed2720859d56e1f1ec22c68b8aa2b.ctex": {
+    "source": "assets/gear/milo/guard-band.png",
+    "mode": 0,
+    "sha256": "047d17117af8d65efc2760adb8baea35e5535c171e1deddcbe9c4e728980c2b6",
+    "bytes": 14124
+  },
+  ".godot/imported/leather-paws.png-96ba5ad2df9334be494b471275c771ab.ctex": {
+    "source": "assets/gear/milo/leather-paws.png",
+    "mode": 0,
+    "sha256": "99bda7f02e360f73d380d09d9c715ee8988daf803c8cb7ffe61dbb6c0fe7c6e1",
+    "bytes": 17214
+  },
+  ".godot/imported/leather-vest.png-5ec8b5a37788e7dc79b4d611d2c5282b.ctex": {
+    "source": "assets/gear/milo/leather-vest.png",
+    "mode": 0,
+    "sha256": "376ddf420b701ef36453bff508aaabe1f3a0e04285d6022f018a7b80894881f9",
+    "bytes": 55198
+  },
+  ".godot/imported/rain-coat.png-bea0395c313a1be999e5cfca82da1e4d.ctex": {
+    "source": "assets/gear/milo/rain-coat.png",
+    "mode": 0,
+    "sha256": "2e0d25f4317136481c589d75b1e2b273cf313f7a20cff52369411634d781cf15",
+    "bytes": 56154
+  },
+  ".godot/imported/red-collar.png-7518c0c23fe8f699c1e6b998ce519c62.ctex": {
+    "source": "assets/gear/milo/red-collar.png",
+    "mode": 0,
+    "sha256": "ecc56e404b87958b8908546a042b03355b5f79e95cd30f70fc662110613ce121",
+    "bytes": 12946
+  },
+  ".godot/imported/reed-collar.png-aa9d6eda819727ea70707d19a6ed669c.ctex": {
+    "source": "assets/gear/milo/reed-collar.png",
+    "mode": 0,
+    "sha256": "1c8a44dee4b433d43695738671288095e53f9ee745cd271ab7251c0f8241efaa",
+    "bytes": 13412
+  },
+  ".godot/imported/red-collar.png-2c5f6d3c380f3db5d9facdd0566067b4.ctex": {
+    "source": "assets/gear/milo/run/red-collar.png",
+    "mode": 0,
+    "sha256": "c38e9478312613ea6e238a0d7207813b5af4ae710151c4132299f09c4f4ffb15",
+    "bytes": 24798
+  },
+  ".godot/imported/runner-paws.png-94bc83f3f06af17a5d7f385ac51fab17.ctex": {
+    "source": "assets/gear/milo/runner-paws.png",
+    "mode": 0,
+    "sha256": "27ae9ebbdefcfebdb65ea0d8edde3420b2856b2ea0188b38f1a14ddc1a6e58cb",
+    "bytes": 17176
+  },
+  ".godot/imported/soft-paws.png-7ee485c85c24351611f896d3b27c7cf9.ctex": {
+    "source": "assets/gear/milo/soft-paws.png",
+    "mode": 0,
+    "sha256": "800b9c1ccfc7b138bd3bc410b7315a195e5e1beed75802e99f58bab10c296787",
+    "bytes": 17028
+  },
+  ".godot/imported/tin-collar.png-8ef8beb91f208c841e6d9bf37129c7f0.ctex": {
+    "source": "assets/gear/milo/tin-collar.png",
+    "mode": 0,
+    "sha256": "c9ab261db75712dcb454c1d335df546d8767a7415e3c4c171be90cc1a6c211bc",
+    "bytes": 12962
+  },
+  ".godot/imported/blue-band.png-07f80f5f8bf59504e8823d72e11f906b.ctex": {
+    "source": "assets/gear/pug/blue-band.png",
+    "mode": 0,
+    "sha256": "b639eb121c7846aa8687234e59586759d2c192f726683312b1a7e55b8f32eee1",
+    "bytes": 5972
+  },
+  ".godot/imported/cloth-band.png-1c4aaf295c7e6a995b70efe34b074d65.ctex": {
+    "source": "assets/gear/pug/cloth-band.png",
+    "mode": 0,
+    "sha256": "d5ef5d1e189f593f4b6b30a97ac343af65bae3e0051d5b867cd134cc8105a04f",
+    "bytes": 5638
+  },
+  ".godot/imported/field-vest.png-8b636926093e71b7bbec0329e8c8eecf.ctex": {
+    "source": "assets/gear/pug/field-vest.png",
+    "mode": 0,
+    "sha256": "decb975e3e5e01ebf38bbd95ebe05e28cdd26fea751f78cec669ced7ba3272c3",
+    "bytes": 14202
+  },
+  ".godot/imported/guard-band.png-69d2388fd88bb8ec40c5801591214f51.ctex": {
+    "source": "assets/gear/pug/guard-band.png",
+    "mode": 0,
+    "sha256": "21a6898e8aecaf9a55e0745c27343fd1d4f218cfcbf0b64a3c206c1ae43fa619",
+    "bytes": 7580
+  },
+  ".godot/imported/leather-paws.png-d1d382c8cfcb599f55e9e0bcbd610b8c.ctex": {
+    "source": "assets/gear/pug/leather-paws.png",
+    "mode": 0,
+    "sha256": "181fb6743962d78f6bb4a6dc558f28f0f7a28ab17a1db2295e2d43b6883b3b02",
+    "bytes": 8706
+  },
+  ".godot/imported/red-collar.png-d88e9b4a2242761c8c3e1dfa4f4d9c56.ctex": {
+    "source": "assets/gear/pug/red-collar.png",
+    "mode": 0,
+    "sha256": "48d98b87cc5fff8acb00ea1feee6e22b71f28280287d540d6a1ab3387bca9dc6",
+    "bytes": 5900
+  },
+  ".godot/imported/reed-collar.png-633e8257cfdddbff5ddad6c4abb7e734.ctex": {
+    "source": "assets/gear/pug/reed-collar.png",
+    "mode": 0,
+    "sha256": "943f9e3bf7eda31b4e5ca2bc302b5a0611c3a436b5b97d89b855346067bacff3",
+    "bytes": 5978
+  },
+  ".godot/imported/blue-band.png-a4d3c3b9f06f93404680e377e37d6da8.ctex": {
+    "source": "assets/gear/pug/run/blue-band.png",
+    "mode": 0,
+    "sha256": "acc483c4f861535f0cae4ec45d44be2954178d95d0d25a38d2d8d414ed8f428c",
+    "bytes": 12144
+  },
+  ".godot/imported/cloth-band.png-3337b8eb486ea4438839de4c42512d23.ctex": {
+    "source": "assets/gear/pug/run/cloth-band.png",
+    "mode": 0,
+    "sha256": "85834c18c4792be745a904a0b11c4f873c365481f870427701b4a2421d5548f8",
+    "bytes": 11568
+  },
+  ".godot/imported/field-vest.png-adcd171df5f41e91e725c6d42fd140fc.ctex": {
+    "source": "assets/gear/pug/run/field-vest.png",
+    "mode": 0,
+    "sha256": "928c250ead08cb72dc337043c3c60863218f68f9489c1d4f5115cc32d4b46b4b",
+    "bytes": 30318
+  },
+  ".godot/imported/guard-band.png-67681f5308cbeb8adc0da4bd530f297a.ctex": {
+    "source": "assets/gear/pug/run/guard-band.png",
+    "mode": 0,
+    "sha256": "8ec50e77ffdb966e6d5d45c6d0ffbb662060536b1e3caf5a063d9e5aeb37facf",
+    "bytes": 14348
+  },
+  ".godot/imported/leather-paws.png-a8bd7dd136d1414b73421d8869902a48.ctex": {
+    "source": "assets/gear/pug/run/leather-paws.png",
+    "mode": 0,
+    "sha256": "bf98e0b08d79bdce45a499df779fc0382649635c2309cd2cbc2f54190a0ecebd",
+    "bytes": 23574
+  },
+  ".godot/imported/red-collar.png-6811121eaff75491dc57d0fc68fc9256.ctex": {
+    "source": "assets/gear/pug/run/red-collar.png",
+    "mode": 0,
+    "sha256": "91fa366712106be0ea3dfed3f6edba284b20224fef3b1f4c6b7447450f0eb790",
+    "bytes": 9156
+  },
+  ".godot/imported/reed-collar.png-ba511f60abb67c755352c3892be89516.ctex": {
+    "source": "assets/gear/pug/run/reed-collar.png",
+    "mode": 0,
+    "sha256": "f1c888a84a14c0f6676b95b4ad7f0d5f1410c7884d200130ee3399a9abfa14ba",
+    "bytes": 9378
+  },
+  ".godot/imported/runner-paws.png-3b3cd89a7556ff2e9884fce1df9a8ef7.ctex": {
+    "source": "assets/gear/pug/run/runner-paws.png",
+    "mode": 0,
+    "sha256": "f168f724407f380b8b37221f4ac6e43f18cc5f5e2936400a562e8c48a3b59003",
+    "bytes": 22434
+  },
+  ".godot/imported/soft-paws.png-531bba761d8eb63f25abc1ab8063ab66.ctex": {
+    "source": "assets/gear/pug/run/soft-paws.png",
+    "mode": 0,
+    "sha256": "508bf8c04d59ea6af2b17568f6d509ac87876e4cb7aca9ad437d45d655bea408",
+    "bytes": 22952
+  },
+  ".godot/imported/tin-collar.png-6c182032db664ecbe63b452d01a7a12d.ctex": {
+    "source": "assets/gear/pug/run/tin-collar.png",
+    "mode": 0,
+    "sha256": "d8911b016c247ac5af0e1cd5ab2c4a06498895139454ab724a3356df13f9c13a",
+    "bytes": 12788
+  },
+  ".godot/imported/runner-paws.png-ba2eb0712fd78e097e14b5f8655a8a02.ctex": {
+    "source": "assets/gear/pug/runner-paws.png",
+    "mode": 0,
+    "sha256": "5f4d235f916396eabcd0bbdc8b7c0c993590e60fd284d0ea2e891175f2c05c55",
+    "bytes": 9302
+  },
+  ".godot/imported/soft-paws.png-949afc55bf33187a219e02ab0c923b2e.ctex": {
+    "source": "assets/gear/pug/soft-paws.png",
+    "mode": 0,
+    "sha256": "1f0945f31e63b499f66947d08751b24d29a749c480cd9a5535abc928f3e1fd20",
+    "bytes": 7922
+  },
+  ".godot/imported/tin-collar.png-6e8c55079fd57b64d775285c3f4b2662.ctex": {
+    "source": "assets/gear/pug/tin-collar.png",
+    "mode": 0,
+    "sha256": "809a95b15a92667d19d0e530d6c93cf891df363c099872a1b0dd53dd043942a2",
+    "bytes": 7532
+  },
+  ".godot/imported/blue-band.png-d9cf5290a3e573ffeaff192f51ccaf83.ctex": {
+    "source": "assets/gear/vang-battle/blue-band.png",
+    "mode": 0,
+    "sha256": "533cfb388ff8eeed690ee2f34c0cda5c06d3cc3a577692e1390ba7e7e48b71eb",
+    "bytes": 7342
+  },
+  ".godot/imported/cloth-band.png-79ed277b7f580697b15575ee816185e0.ctex": {
+    "source": "assets/gear/vang-battle/cloth-band.png",
+    "mode": 0,
+    "sha256": "a426aa0ce6c8c728157631cbba158b9ab0dee652937f7720fbd8a8524c60718c",
+    "bytes": 5996
+  },
+  ".godot/imported/field-vest.png-86169dff36ef40d3bbf44b1618f6befe.ctex": {
+    "source": "assets/gear/vang-battle/field-vest.png",
+    "mode": 0,
+    "sha256": "8c6bbb04f375714f055d1c58e3517148e60611202b1ca63e64f7082e249334b4",
+    "bytes": 12928
+  },
+  ".godot/imported/guard-band.png-668a02e0673748bcd7eeee516d467adb.ctex": {
+    "source": "assets/gear/vang-battle/guard-band.png",
+    "mode": 0,
+    "sha256": "1e1ecb31e0d9e59783202265f1596d0f40ecde18af13b16e29a4b3f852b15c86",
+    "bytes": 7748
+  },
+  ".godot/imported/leather-paws.png-890e5bfb60ef70bbf5bad16da2430fb7.ctex": {
+    "source": "assets/gear/vang-battle/leather-paws.png",
+    "mode": 0,
+    "sha256": "ed7d48f1022f232f9344d4bf88676d4dc0ab6fcbc7cc19868186e390400343b1",
+    "bytes": 8434
+  },
+  ".godot/imported/leather-vest.png-9bbe08516cf13cc1c6e2d4ae6725432c.ctex": {
+    "source": "assets/gear/vang-battle/leather-vest.png",
+    "mode": 0,
+    "sha256": "a3b17a46439224053dbaaca27d707dfe5c58e8f6956b6f6853cfd11254b4597f",
+    "bytes": 13888
+  },
+  ".godot/imported/rain-coat.png-6cf363b90cabb20a4c1049b19113fc2e.ctex": {
+    "source": "assets/gear/vang-battle/rain-coat.png",
+    "mode": 0,
+    "sha256": "f2232bea932771c160bcf917a7628863f34907a08c89093551286efc69350863",
+    "bytes": 17646
+  },
+  ".godot/imported/red-collar.png-1385c14061024fb3327acbfaf2b919a7.ctex": {
+    "source": "assets/gear/vang-battle/red-collar.png",
+    "mode": 0,
+    "sha256": "1442b5af93ec5dc2f80e040242dfc57293a936f4227d14d0ab7e5df27fb61b6a",
+    "bytes": 5306
+  },
+  ".godot/imported/reed-collar.png-5b66ae9030874c7401d6ed6894e34652.ctex": {
+    "source": "assets/gear/vang-battle/reed-collar.png",
+    "mode": 0,
+    "sha256": "2005f7a8f7e4ef38cce61ecd0385bddc9df9ab265c6ddce4537035624ce23b9d",
+    "bytes": 4970
+  },
+  ".godot/imported/blue-band.png-c8aedcf2ea6f0e6a36c4c8984859f777.ctex": {
+    "source": "assets/gear/vang-battle/run/blue-band.png",
+    "mode": 0,
+    "sha256": "e18cf12b720c15fcb29d1ec76c5ef49a1f4c21317eae690c18a9e67c84d3df2a",
+    "bytes": 18170
+  },
+  ".godot/imported/cloth-band.png-b52458ccd54f14b121a48b071b6c856c.ctex": {
+    "source": "assets/gear/vang-battle/run/cloth-band.png",
+    "mode": 0,
+    "sha256": "29a0eb8fa333c2546c6fe9c124e8981aa0cd8deba7d90e459efa36a945aef798",
+    "bytes": 17890
+  },
+  ".godot/imported/field-vest.png-b10d8d2ec6134788e2abeaca17fe6321.ctex": {
+    "source": "assets/gear/vang-battle/run/field-vest.png",
+    "mode": 0,
+    "sha256": "89088b44fcd795fe3f1878df88ceb93a3daa953e9e9e2259dbc9f256ccf99eb4",
+    "bytes": 27104
+  },
+  ".godot/imported/guard-band.png-a54a238c60a308b1c0ddd6687fb6e9e6.ctex": {
+    "source": "assets/gear/vang-battle/run/guard-band.png",
+    "mode": 0,
+    "sha256": "f1dd00fa39cc74c4e00c8445f48acbb9514af6ccc1bd341fd39352ec0b3da7d8",
+    "bytes": 17978
+  },
+  ".godot/imported/leather-paws.png-7699651d73adf74226b1adcc3eecdcff.ctex": {
+    "source": "assets/gear/vang-battle/run/leather-paws.png",
+    "mode": 0,
+    "sha256": "e3beecb80a725d2762122bb86f7ac0f741c5304b2837fb706e6fb2f3d6b058c2",
+    "bytes": 30184
+  },
+  ".godot/imported/red-collar.png-7700b815f8691876a5ff475bfd8e4b03.ctex": {
+    "source": "assets/gear/vang-battle/run/red-collar.png",
+    "mode": 0,
+    "sha256": "1a23b10199daab4270ec97d1a87772c31b9583b3025292be67c17fc3182ee383",
+    "bytes": 12716
+  },
+  ".godot/imported/reed-collar.png-64fce0067a865e4e06d301629a71b9cf.ctex": {
+    "source": "assets/gear/vang-battle/run/reed-collar.png",
+    "mode": 0,
+    "sha256": "7c8c0bb8a018ae4fb093177460fa53549998e8a03c4ea54c8b6de89626b091aa",
+    "bytes": 13644
+  },
+  ".godot/imported/runner-paws.png-4e9a08fc2331c0631e0422c361a75070.ctex": {
+    "source": "assets/gear/vang-battle/run/runner-paws.png",
+    "mode": 0,
+    "sha256": "a6213ab6b64a3158e55514ce2df8c7de320edfde03ff463f3763ec73bb2c5282",
+    "bytes": 31496
+  },
+  ".godot/imported/soft-paws.png-d58c4ef4c0e684127f8a8a0f759de0dd.ctex": {
+    "source": "assets/gear/vang-battle/run/soft-paws.png",
+    "mode": 0,
+    "sha256": "e440683ee6bab2b8619ed1e76618cd23a3a7b994c8755b248bf914ac067a96df",
+    "bytes": 29602
+  },
+  ".godot/imported/tin-collar.png-0d5124ca0a1840e581a3d3c6d5b2a47c.ctex": {
+    "source": "assets/gear/vang-battle/run/tin-collar.png",
+    "mode": 0,
+    "sha256": "c7b00d40f935548c6cd3057ad48081a51d7167b5d0297ae14c98542a162e95ac",
+    "bytes": 14340
+  },
+  ".godot/imported/runner-paws.png-7c18269d9b457d786631eea448c10a22.ctex": {
+    "source": "assets/gear/vang-battle/runner-paws.png",
+    "mode": 0,
+    "sha256": "14e40e937f543b01471d7ec12006643495d0ac5a8204103bca843a60b85d4020",
+    "bytes": 9380
+  },
+  ".godot/imported/soft-paws.png-c783df3a493932e9155617d6266f52c5.ctex": {
+    "source": "assets/gear/vang-battle/soft-paws.png",
+    "mode": 0,
+    "sha256": "76a4653b99c499cddd1698a42c063c332c593652cdc147e9ae3de56962430e1a",
+    "bytes": 7780
+  },
+  ".godot/imported/tin-collar.png-bf6827dc06c1241346e9c70211ec3c9e.ctex": {
+    "source": "assets/gear/vang-battle/tin-collar.png",
+    "mode": 0,
+    "sha256": "699e3a71a80fdbc6f0e3b8e89076264c2224ffa4c8a0a5b545cf987b468873cb",
+    "bytes": 6072
+  },
+  ".godot/imported/button_depth.svg-4d197759ddfdd90da75704e5e99b351e.ctex": {
+    "source": "assets/hud/kenney-ui-pack/button_depth.svg",
+    "mode": 0,
+    "sha256": "3c984c21b06c024f7168c211ad310341762a597932796aba95248145cd2732b8",
+    "bytes": 600
+  },
+  ".godot/imported/button_pressed.svg-f1ae6bb5a6a7f48875a8234ecb6c8075.ctex": {
+    "source": "assets/hud/kenney-ui-pack/button_pressed.svg",
+    "mode": 0,
+    "sha256": "0034243504232a81bd0ef9136c08b0287cfe53a2daa076c3ed31c20b3b9963c7",
+    "bytes": 580
+  },
+  ".godot/imported/meter.svg-8940689223a2f98257477ef1d04997ee.ctex": {
+    "source": "assets/hud/kenney-ui-pack/meter.svg",
+    "mode": 0,
+    "sha256": "779522965f1b89ca5051c2fc14f6460c4d688ea0ff506e7dba7c2df116db7626",
+    "bytes": 396
+  },
+  ".godot/imported/meter_soft.svg-3f94092ac009d4577e78797b72cc0ded.ctex": {
+    "source": "assets/hud/kenney-ui-pack/meter_soft.svg",
+    "mode": 0,
+    "sha256": "1df2ddf77c2295dbebfd24350d8e7d0da22104e4d9305d7a2c7229eed387133e",
+    "bytes": 810
+  },
+  ".godot/imported/panel.svg-72d48fd51ec20d2a7e47a1eb13b4e92b.ctex": {
+    "source": "assets/hud/kenney-ui-pack/panel.svg",
+    "mode": 0,
+    "sha256": "c96476828dfcb285d069909a0e7c051db68147e3d98616913a74a0635bb245a7",
+    "bytes": 326
+  },
+  ".godot/imported/skin_disabled.svg-220c19b9a401c29e87586eb6d0e44131.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_disabled.svg",
+    "mode": 0,
+    "sha256": "235d685c2bbe6e10bc3a2ba5096661bddffbb80927a6f489f9990f6412239b3a",
+    "bytes": 974
+  },
+  ".godot/imported/skin_header.svg-6a7749298577fcc380589c8953d09f9b.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_header.svg",
+    "mode": 0,
+    "sha256": "eeac8bfd9be87835c4d0b5af83104cbdc11f8eb1594e1616993903b4d7d690ef",
+    "bytes": 748
+  },
+  ".godot/imported/skin_hover.svg-1d4b0df5330960e6aa1c630418b8e438.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_hover.svg",
+    "mode": 0,
+    "sha256": "c2eaa31432fd364a0d6ebee963b7c4d8a697261cacf100ad644df4c4dcd3c030",
+    "bytes": 1192
+  },
+  ".godot/imported/skin_normal.svg-647e68bbe82da24019e0224eadfb76a1.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_normal.svg",
+    "mode": 0,
+    "sha256": "276c4dddaeb28583a8e8dd2a0dc92a937e861b2c6eec25a239cdb2e35134e328",
+    "bytes": 974
+  },
+  ".godot/imported/skin_panel.svg-78b649fb1badfc21185a848252c48cbf.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_panel.svg",
+    "mode": 0,
+    "sha256": "f304fe8c757a43f6100ffedb89e618e8b499bb17394a23304bcc13630e134292",
+    "bytes": 748
+  },
+  ".godot/imported/skin_panel_active.svg-01f071ace1e7be438d07a63b6489abcd.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_panel_active.svg",
+    "mode": 0,
+    "sha256": "f945b35df14d3afbfc48f0089986e7eb6718c895d9f3c257c1526ddbcc562971",
+    "bytes": 768
+  },
+  ".godot/imported/skin_panel_danger.svg-6c1507befc5bfaf4164354ee0f090310.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_panel_danger.svg",
+    "mode": 0,
+    "sha256": "e268cca7b315718006ef621b8bb222abd3ef9fcc31a85dce193a73c4056b0b5a",
+    "bytes": 736
+  },
+  ".godot/imported/skin_panel_reward.svg-7efa47e562ef9f9a15d0b14f47ce22a2.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_panel_reward.svg",
+    "mode": 0,
+    "sha256": "807c300ea5d6a4ed19849bf6ecf1625bc3349bd55939b994cca578d875f67264",
+    "bytes": 738
+  },
+  ".godot/imported/skin_paper.svg-b2c37b68d561c4fbcb98e4c1551c5c31.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_paper.svg",
+    "mode": 0,
+    "sha256": "06ff5e868593c6ac9411a2cc1f322ac8e56da00e0ac0c4c0c4c5d390a98551c1",
+    "bytes": 700
+  },
+  ".godot/imported/skin_paper_active.svg-bfedc0bb08108df7d469d5205dcb06c3.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_paper_active.svg",
+    "mode": 0,
+    "sha256": "71ae427dd79a91cb51d78910afd9b7319a901c89a5e629c03afb16cd4e5d1783",
+    "bytes": 758
+  },
+  ".godot/imported/skin_paper_reward.svg-1ee057230ed852106e6ef142e7b168ad.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_paper_reward.svg",
+    "mode": 0,
+    "sha256": "9afe8bed437d726f989949480c9f47d7313ad378fb56fe2f25b530eed093787e",
+    "bytes": 702
+  },
+  ".godot/imported/skin_pressed.svg-646037bfa983361356efdacef1d511b1.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_pressed.svg",
+    "mode": 0,
+    "sha256": "371e6b4ef6ac4d9ef3cab2c91cf1bdb758289b128fa244be7af34a5955b1c511",
+    "bytes": 832
+  },
+  ".godot/imported/skin_primary.svg-c6690a05b634293517f530efd4c43f4a.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_primary.svg",
+    "mode": 0,
+    "sha256": "89f79d537d3c7f8024f9d590bd17726dbd267c0111394cfcafc2a09052323b1e",
+    "bytes": 1142
+  },
+  ".godot/imported/skin_primary_hover.svg-bfc8ecd823123b001c58bcec2ea79959.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_primary_hover.svg",
+    "mode": 0,
+    "sha256": "927799a42edd9e5f3ce28ab4d407b1c5fe1c04d69ee1103874815368697b420e",
+    "bytes": 1202
+  },
+  ".godot/imported/skin_primary_pressed.svg-c4d1a90d9b3bddda1287d24c920db5ab.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_primary_pressed.svg",
+    "mode": 0,
+    "sha256": "7d27415c13e209a38be83455a6e86db2ce2d46920669068b6268e069be5affdf",
+    "bytes": 978
+  },
+  ".godot/imported/skin_selected_tile.svg-304103e5c3747a4d69bcf575e150a7ec.ctex": {
+    "source": "assets/hud/kenney-ui-pack/skin_selected_tile.svg",
+    "mode": 0,
+    "sha256": "ee16240dae561bf08110818115788f1b7d597ac43c71f77c4649dc3dd8e7f991",
+    "bytes": 1368
+  },
+  ".godot/imported/icon.png-b6a7fb2db36edd3d95dc42f1dc8c1c5d.ctex": {
+    "source": "assets/icon.png",
+    "mode": 0,
+    "sha256": "7c6fb09722fd6c0dd2d3cea0973eab565f577fc52f379803b231095b1ae27e82",
+    "bytes": 49182
+  },
+  ".godot/imported/beagle.webp-0b031ab5e6e05df8a453715cb78b5052.ctex": {
+    "source": "assets/portraits/beagle.webp",
+    "mode": 0,
+    "sha256": "246ed636b5ed24b2001b8395967b8e053837d12a98334385d59b304ec041abc0",
+    "bytes": 30202
+  },
+  ".godot/imported/border-collie.webp-5dc62bfd69f11d74df3d4611b1d0804d.ctex": {
+    "source": "assets/portraits/border-collie.webp",
+    "mode": 0,
+    "sha256": "9f0464c34b92c5e0f135cc13ea9eae3e0d7834805cdfc8541c62522a435dfb02",
+    "bytes": 9436
+  },
+  ".godot/imported/dachshund.webp-ed840e380baa4fcea9b95521f1678f90.ctex": {
+    "source": "assets/portraits/dachshund.webp",
+    "mode": 0,
+    "sha256": "8d8e3d9566e8d330978b3ba8f22ed1badbfdc23c5b74514e8933b26d66293c6f",
+    "bytes": 3296
+  },
+  ".godot/imported/dalmatian.webp-3aecf9888e823a7e1c54172ecc52596e.ctex": {
+    "source": "assets/portraits/dalmatian.webp",
+    "mode": 0,
+    "sha256": "f0de301674807cf85ddfffe7add6819964e8daea4fd8a443ccda9882f804cb8f",
+    "bytes": 3414
+  },
+  ".godot/imported/golden-retriever.webp-b8a65e9c80ed17003edb60c4e6a78908.ctex": {
+    "source": "assets/portraits/golden-retriever.webp",
+    "mode": 0,
+    "sha256": "96ddc437b6f917831c43a79f616ba3daf3424b95b762c7d5aaad259bf918a5d9",
+    "bytes": 11148
+  },
+  ".godot/imported/milo.webp-4507e2f2bd6a8cdda64c0ab17c19175d.ctex": {
+    "source": "assets/portraits/milo.webp",
+    "mode": 0,
+    "sha256": "c7639a60434010f3826c7fc37986c7e3aab57bbcc21ca2e300dd37fb53e89124",
+    "bytes": 12052
+  },
+  ".godot/imported/pembroke-corgi.webp-d8fabbabc9ae2af3200add8fc6de620a.ctex": {
+    "source": "assets/portraits/pembroke-corgi.webp",
+    "mode": 0,
+    "sha256": "82276d570f2a87a99bb22dcd9b52d37563977809074024cc1f268b9bc941b727",
+    "bytes": 8488
+  },
+  ".godot/imported/phu-quoc.webp-40b2f532a0ef9bf040b16f54c91d7bcc.ctex": {
+    "source": "assets/portraits/phu-quoc.webp",
+    "mode": 0,
+    "sha256": "e5c9175cc4f3ed951ba24cfd51c9de24c02b12a241b56437260d244677f9e0d8",
+    "bytes": 38754
+  },
+  ".godot/imported/poodle.webp-02bcdd82cefe9490c8d4bf0df526e460.ctex": {
+    "source": "assets/portraits/poodle.webp",
+    "mode": 0,
+    "sha256": "7aabde006aa25f5ffe5b29adaf3151b3a872eacf5576efe56c9803d48eb4ddc3",
+    "bytes": 4446
+  },
+  ".godot/imported/pug.webp-517eb9c8c996ab574acafa84cba455df.ctex": {
+    "source": "assets/portraits/pug.webp",
+    "mode": 0,
+    "sha256": "d99972cdce54cce0d966e4a572dd0bb300c8241208407a0a3e8c94bec3526df0",
+    "bytes": 32356
+  },
+  ".godot/imported/samoyed.webp-656086a66ab1806f9bf77497745df922.ctex": {
+    "source": "assets/portraits/samoyed.webp",
+    "mode": 0,
+    "sha256": "c6bb28bb0b4ffa6040220c1f373fb5efbedbeda92f79370444359ea21e539f93",
+    "bytes": 4478
+  },
+  ".godot/imported/siberian-husky.webp-43a401ab4f5355b3611199af72a8de99.ctex": {
+    "source": "assets/portraits/siberian-husky.webp",
+    "mode": 0,
+    "sha256": "bb9c62fd8685513754293d50121d72cb6aacc10f7c81919b03863afe9da4168b",
+    "bytes": 11564
+  },
+  ".godot/imported/vang-battle.webp-1df47d75dde100f56af0ae37ca29ef77.ctex": {
+    "source": "assets/portraits/vang-battle.webp",
+    "mode": 0,
+    "sha256": "3aaa028fd12d391bf281cf649d1833e4b1f3974e03c9eba4b925ebce1c915548",
+    "bytes": 22262
+  },
+  ".godot/imported/beagle_idle.png-6217aeff7bd7c79aaf802c309780959e.ctex": {
+    "source": "assets/sprites/beagle_idle.png",
+    "mode": 0,
+    "sha256": "97af6be91242d1d64e415c2732849a74bf8575c60dc3962b536aba0530672e7d",
+    "bytes": 77022
+  },
+  ".godot/imported/beagle_run.png-077e385aadd03c13abf11da5e4954b8c.ctex": {
+    "source": "assets/sprites/beagle_run.png",
+    "mode": 0,
+    "sha256": "dd2658bc80e9cadfdb57f29d652ea57d4bc319ebb806eb32edd2acbd82e5fd6f",
+    "bytes": 247654
+  },
+  ".godot/imported/beetle_idle.png-ac19824aab3d5bc02c07cabd03b3a800.ctex": {
+    "source": "assets/sprites/beetle_idle.png",
+    "mode": 0,
+    "sha256": "c861d834462b9aa653a562ca913e25149180d05ffdad44b5e8a0e5716dc5ca22",
+    "bytes": 77674
+  },
+  ".godot/imported/bog-toad_idle.png-2e2713fae7732f329e6013e309ba9d7e.ctex": {
+    "source": "assets/sprites/bog-toad_idle.png",
+    "mode": 0,
+    "sha256": "78489ca0057f184826fd9e8f314016792781f232cf8421e35dd4ece92c2bfa45",
+    "bytes": 126074
+  },
+  ".godot/imported/border-collie_idle.png-d3f84e26df6cd5ddb8ad883156207960.ctex": {
+    "source": "assets/sprites/border-collie_idle.png",
+    "mode": 0,
+    "sha256": "4f010bdb217a01a1a05b0ea5790cb3345c2185c1f7f5f9038872aef83d10ba74",
+    "bytes": 269416
+  },
+  ".godot/imported/border-collie_run.webp-cc1448b4b98bb0b37813822df01967e3.ctex": {
+    "source": "assets/sprites/border-collie_run.webp",
+    "mode": 0,
+    "sha256": "9eaee8117563deea56675677c88b5ac8d9136b47ddbe01cd974f068743b611f7",
+    "bytes": 182760
+  },
+  ".godot/imported/chau-chau_idle.png-aabdda8b9095a370518e44d161c9c4c1.ctex": {
+    "source": "assets/sprites/chau-chau_idle.png",
+    "mode": 0,
+    "sha256": "f33b7e724a3160994005cf691661e2fdde9a31439958cc467a1db32f79381cc9",
+    "bytes": 97976
+  },
+  ".godot/imported/coc-tia_idle.png-35cf95ae6ccaecf60c7f217805ec3812.ctex": {
+    "source": "assets/sprites/coc-tia_idle.png",
+    "mode": 0,
+    "sha256": "5d447ddd102306aacf346d8f560f113dd3c5d21a54a6c4201437a231b8b40ef7",
+    "bytes": 140688
+  },
+  ".godot/imported/crow_idle.png-77288197afcff39b6f89e128433938d5.ctex": {
+    "source": "assets/sprites/crow_idle.png",
+    "mode": 0,
+    "sha256": "6e0c9b6645a4eb5fe4ad8ebf32dd02f8db4078f701d9c3d13e7eb142c44b4f68",
+    "bytes": 84092
+  },
+  ".godot/imported/dachshund_idle.png-5fbd254deba30eb3a9a605db2e8aae4d.ctex": {
+    "source": "assets/sprites/dachshund_idle.png",
+    "mode": 0,
+    "sha256": "7f18d827a929f15df67a1f8eb9dd098bebf3968b5e70f2fcbcbfd2176432aec5",
+    "bytes": 76782
+  },
+  ".godot/imported/dachshund_run.webp-be254bddefa62e84ff5e4b47ba7742a0.ctex": {
+    "source": "assets/sprites/dachshund_run.webp",
+    "mode": 0,
+    "sha256": "5f6fe5cd6b0e1021fe91eab3e7e5234e6cc99d22e8e5ea958981e826a363c010",
+    "bytes": 134556
+  },
+  ".godot/imported/dalmatian_idle.png-ca4fef6f22f7e866eb5f9591f9358e46.ctex": {
+    "source": "assets/sprites/dalmatian_idle.png",
+    "mode": 0,
+    "sha256": "320c17f95d1a76a67a6b02d590f6a67f5220d41d50ffeb78c8b79fbef7b3f20c",
+    "bytes": 65644
+  },
+  ".godot/imported/dalmatian_run.png-d52c004ecd122ef1553337fc2400caf4.ctex": {
+    "source": "assets/sprites/dalmatian_run.png",
+    "mode": 0,
+    "sha256": "0449a1d757d169ce9347f1cae5b6384e81a211f641d600581dd81b75b648bf68",
+    "bytes": 198872
+  },
+  ".godot/imported/doi-kho_idle.png-9c603b1f1734c047646c2afb90379549.ctex": {
+    "source": "assets/sprites/doi-kho_idle.png",
+    "mode": 0,
+    "sha256": "4fa083f94730b373bbbcbb586e7810d08ba5c3f9453fb8eea5bfa813d0744c1e",
+    "bytes": 81450
+  },
+  ".godot/imported/golden-retriever_idle.png-bd6e73f84518b30cb75b3dd5e21ada78.ctex": {
+    "source": "assets/sprites/golden-retriever_idle.png",
+    "mode": 0,
+    "sha256": "d439b132cb03537196f16c5b9f710938de11a29732d514d91001aec151aa5f2f",
+    "bytes": 348376
+  },
+  ".godot/imported/golden-retriever_run.webp-53c8d9b92dd6193094b7cbf3b82eabf7.ctex": {
+    "source": "assets/sprites/golden-retriever_run.webp",
+    "mode": 0,
+    "sha256": "667133b8457953e2865fc3e5f02f3c6e125e9b2c04730411360aa5062c5742b8",
+    "bytes": 196984
+  },
+  ".godot/imported/kiln-crab_idle.png-774d5e328cd518acfff6175ff8d72fd6.ctex": {
+    "source": "assets/sprites/kiln-crab_idle.png",
+    "mode": 0,
+    "sha256": "6a16d9eff92520f9b03f79b919a9524992af772576f05948667f068e90c58a18",
+    "bytes": 159716
+  },
+  ".godot/imported/milo_bite.png-de5db0b248fafad5ee36a7b997098808.ctex": {
+    "source": "assets/sprites/milo_bite.png",
+    "mode": 0,
+    "sha256": "0d509bcddb57acbb0610314bf488f325eebf880662b4675de73bf3cb86c74654",
+    "bytes": 909068
+  },
+  ".godot/imported/milo_idle.png-cc5adac062b98f5e1005c0231576f3d6.ctex": {
+    "source": "assets/sprites/milo_idle.png",
+    "mode": 0,
+    "sha256": "3fcb594375e100c37aed2db334da171799673085e6b6c29c0b1a1f1ad6c74f57",
+    "bytes": 445494
+  },
+  ".godot/imported/milo_run.png-5c46349737980b9fbd9fda16e5e1f5ce.ctex": {
+    "source": "assets/sprites/milo_run.png",
+    "mode": 0,
+    "sha256": "d403fa986a3ff4b8f055e7da2fa9589764e06a01f943f49c97e601c1aae816a1",
+    "bytes": 909738
+  },
+  ".godot/imported/oc-buou_idle.png-c3d254a6b9909fb325a62933491491a9.ctex": {
+    "source": "assets/sprites/oc-buou_idle.png",
+    "mode": 0,
+    "sha256": "e88c5c763fe2d2af397c0b0068704e967464d23268bf3f6a5733eceb2cb9cecd",
+    "bytes": 100290
+  },
+  ".godot/imported/pembroke-corgi_idle.png-1b274048fd5e68fafe88affeb45e723b.ctex": {
+    "source": "assets/sprites/pembroke-corgi_idle.png",
+    "mode": 0,
+    "sha256": "92ff6f3b0c2e11c86954d9b9cf5d5e826ed20818cea574bcf547d370075b314c",
+    "bytes": 268246
+  },
+  ".godot/imported/pembroke-corgi_run.png-4a63179f507acb60213ca9f1b46b0af3.ctex": {
+    "source": "assets/sprites/pembroke-corgi_run.png",
+    "mode": 0,
+    "sha256": "3bef699d4294ac5b6814bc8d253d65fbe25fd7ec32754021f20f217bef5da790",
+    "bytes": 179730
+  },
+  ".godot/imported/phu-quoc_idle.png-b3f69ea96cb134f3598dedbf96d351fd.ctex": {
+    "source": "assets/sprites/phu-quoc_idle.png",
+    "mode": 0,
+    "sha256": "f9c7338afbd6cfa8ea019c8a44cb457d6048a89f3a7ea9aee7667017aaf9a715",
+    "bytes": 96028
+  },
+  ".godot/imported/phu-quoc_run.png-0ac07399487fe7ec8b433728b203fcd9.ctex": {
+    "source": "assets/sprites/phu-quoc_run.png",
+    "mode": 0,
+    "sha256": "7d385a6cc4f601c7e40c347b8da78692b1318fa76a5b7711d273c2af67906424",
+    "bytes": 143440
+  },
+  ".godot/imported/poodle_idle.png-4847556267e9b05d5ede326fca11618d.ctex": {
+    "source": "assets/sprites/poodle_idle.png",
+    "mode": 0,
+    "sha256": "0acd9972e63cde4df935f13c85babf02d8f5c2b5de4e8c74e90ca65b35062a85",
+    "bytes": 103730
+  },
+  ".godot/imported/poodle_run.png-ccd9a5c8a91737e947520f7d416b971d.ctex": {
+    "source": "assets/sprites/poodle_run.png",
+    "mode": 0,
+    "sha256": "48c86967fa81ac5de302fc558b083cec188beadfaeddf764d13c7b73090f080b",
+    "bytes": 175930
+  },
+  ".godot/imported/pug_idle.png-7b34677050d4762952dd7e1a9d10d6f5.ctex": {
+    "source": "assets/sprites/pug_idle.png",
+    "mode": 0,
+    "sha256": "d0817e68a398951879ec2e2f5d9c4da2e99da85ef66160b7c135542db03a78f7",
+    "bytes": 107148
+  },
+  ".godot/imported/pug_run.webp-4d755671adc5918a451168b07590f8f1.ctex": {
+    "source": "assets/sprites/pug_run.webp",
+    "mode": 0,
+    "sha256": "8f8d3daa867faca75906840756578bf29c30a980a94c3b72aeef1578884d9432",
+    "bytes": 161180
+  },
+  ".godot/imported/ran-nuoc_idle.png-0d691cd2d41bbe9aaac25b0ca75edeb5.ctex": {
+    "source": "assets/sprites/ran-nuoc_idle.png",
+    "mode": 0,
+    "sha256": "1b4e3b62ca90349d7f34a1508abfeb168e88d6c72daf6f1e97e16e89c6a31fd7",
+    "bytes": 84364
+  },
+  ".godot/imported/rat_idle.png-97d3d59f2d99c495d9011416dfb4bc15.ctex": {
+    "source": "assets/sprites/rat_idle.png",
+    "mode": 0,
+    "sha256": "c0b625679ed1666a19c5c98d12812c82014aa432fa2ee99eebcc8d16b7e338f9",
+    "bytes": 62952
+  },
+  ".godot/imported/root-guardian_idle.png-a4be72ec7e13989b8ca2083c06dadefb.ctex": {
+    "source": "assets/sprites/root-guardian_idle.png",
+    "mode": 0,
+    "sha256": "0ce671089f8b27a158fbebeecd400bfb76d9125a197e9f2bb9bd2b6338fae19e",
+    "bytes": 169180
+  },
+  ".godot/imported/samoyed_idle.png-82b32a02e3bf234a773c38b2dac02164.ctex": {
+    "source": "assets/sprites/samoyed_idle.png",
+    "mode": 0,
+    "sha256": "702efd060e9b19fa580c6e0a367e7997342b182f127e527c607b6cf9d8a19c9d",
+    "bytes": 91780
+  },
+  ".godot/imported/samoyed_run.png-6918e84ac940eea88ec27c2bf0e2039f.ctex": {
+    "source": "assets/sprites/samoyed_run.png",
+    "mode": 0,
+    "sha256": "6251b99a7935d2518670def4f4aa8ca5aa5ae4648f0f8f4695aefb112b488b0b",
+    "bytes": 261746
+  },
+  ".godot/imported/siberian-husky_idle.png-6a7c4c8db36d12878834d786c79cd8c3.ctex": {
+    "source": "assets/sprites/siberian-husky_idle.png",
+    "mode": 0,
+    "sha256": "a310c5ecd3d473d69f60bf7e0b0d0c69e6a8b733dd12845eaaf667fdf5f456e1",
+    "bytes": 338852
+  },
+  ".godot/imported/siberian-husky_run.png-8b8de8d4f7eada260f13488fdd35f5e9.ctex": {
+    "source": "assets/sprites/siberian-husky_run.png",
+    "mode": 0,
+    "sha256": "e1e83b506bf0f0e686e08304bfd686c6da35dc416d46b18b521d6b49b38d9682",
+    "bytes": 221828
+  },
+  ".godot/imported/vang-battle_idle.png-c61ca8f40cdff77a9c01886f39e95e01.ctex": {
+    "source": "assets/sprites/vang-battle_idle.png",
+    "mode": 0,
+    "sha256": "fb3fbbc0e76905389e88f665b9ec064f8f8260eac88ece4d86debd20a761fc98",
+    "bytes": 69492
+  },
+  ".godot/imported/vang-battle_run.png-f75299d98ed6b7e12ee7d07928abfbd3.ctex": {
+    "source": "assets/sprites/vang-battle_run.png",
+    "mode": 0,
+    "sha256": "fbd47da182b81298937df0d588c7b8449003db0b986ea1bb23f9927f3e1475f9",
+    "bytes": 244258
+  },
+  ".godot/imported/wisp_idle.png-83e030c8e1a5b1497cac1cc175e44f5b.ctex": {
+    "source": "assets/sprites/wisp_idle.png",
+    "mode": 0,
+    "sha256": "db906eacfbb6644dd8ac5fda2435f8b095b720914716bab1cbb9a9de095c4763",
+    "bytes": 80358
+  },
+  ".godot/imported/void_gloves_contact.png-d94f94ba544eaf70bfd1847653bbd5d1.ctex": {
+    "source": "assets/vfx/void_gloves_contact.png",
+    "mode": 0,
+    "sha256": "96d400e8d3ca9e231bdd505e81e3e4d2679831266bf5676fa30937dcd4ad3b1e",
+    "bytes": 10656
+  },
+  ".godot/imported/back.svg-be243cbf581eeec4baa2f89b7f9b5a22.ctex": {
+    "source": "ui/icons/back.svg",
+    "mode": 0,
+    "sha256": "91870c55ee5ce7d1947e0eed65787c15e79c3130c09e9b50fe732ef3b28269d0",
+    "bytes": 1724
+  },
+  ".godot/imported/bag.svg-47fc1562b6da680d7804aa5046dc68a7.ctex": {
+    "source": "ui/icons/bag.svg",
+    "mode": 0,
+    "sha256": "cdeb99f9b7a5354419f59d430205311f7aa4f6dc34fb13a4a0f6203e772b7071",
+    "bytes": 2628
+  },
+  ".godot/imported/band.svg-8fb51605de95edb844ad72fa5f66e6e3.ctex": {
+    "source": "ui/icons/band.svg",
+    "mode": 0,
+    "sha256": "f4c6f0ba511855be01228039113483912fa34d9ece188241e02f79634884c270",
+    "bytes": 2496
+  },
+  ".godot/imported/bolt.svg-2bb5cfb26ef02637c8f8b57a86abb285.ctex": {
+    "source": "ui/icons/bolt.svg",
+    "mode": 0,
+    "sha256": "82668ed154ac12710bb8a237432d0b549037e20400ce71f75ebcf188af29df6b",
+    "bytes": 2200
+  },
+  ".godot/imported/camera.svg-24d94462c36a04111f434c007aa85153.ctex": {
+    "source": "ui/icons/camera.svg",
+    "mode": 0,
+    "sha256": "0e0094f9e9841161b5f6392bd8a595cc801ce3f1da2e8dfacb4f3a80baa7d39a",
+    "bytes": 2900
+  },
+  ".godot/imported/check.svg-cdba3b11c00e515dcfff71eea6e1fe11.ctex": {
+    "source": "ui/icons/check.svg",
+    "mode": 0,
+    "sha256": "677506b3109c877e3e25a33dee8bafced7e2a9a90dcab162d5bf8943aa9444a5",
+    "bytes": 1608
+  },
+  ".godot/imported/chest.svg-5587770d6b405a641877709936a0ac90.ctex": {
+    "source": "ui/icons/chest.svg",
+    "mode": 0,
+    "sha256": "1f5a652faf51bf777414c8c1d1a5efa84480f8a18a3208a61118370d38683f48",
+    "bytes": 2438
+  },
+  ".godot/imported/clock.svg-c0d9bf6def8f2fc00edc6d77dee450f7.ctex": {
+    "source": "ui/icons/clock.svg",
+    "mode": 0,
+    "sha256": "db2fc267709bde281cd0b94e27be593d8db0ac39fb9461a95026fa63ac974103",
+    "bytes": 3448
+  },
+  ".godot/imported/close.svg-9ed0327b7032f5fb91493b961aef16d1.ctex": {
+    "source": "ui/icons/close.svg",
+    "mode": 0,
+    "sha256": "fc8ab6551cfbe31d1e17f160d44b35eb89cb4046817afd886361b3f263c714a5",
+    "bytes": 988
+  },
+  ".godot/imported/coin.svg-d26f3d19464ddc11c3e0a4af81e60a77.ctex": {
+    "source": "ui/icons/coin.svg",
+    "mode": 0,
+    "sha256": "0e1b92b1dce13af1641f25f1b24c150d57cdd517c93fab30cf42a9265e3cb225",
+    "bytes": 4320
+  },
+  ".godot/imported/collar.svg-998049ea2e067447b526deb7a8420a84.ctex": {
+    "source": "ui/icons/collar.svg",
+    "mode": 0,
+    "sha256": "338dbb17041cd05e90b5846252633dd3bcfb140e1b6df75bdc13e95cc1f55f75",
+    "bytes": 3118
+  },
+  ".godot/imported/download.svg-ff3888735e85a4bfb18176ca3faca4c2.ctex": {
+    "source": "ui/icons/download.svg",
+    "mode": 0,
+    "sha256": "d30bfb5616d10241a8b05bf566a96ae8f5e00f34ee48329cc465a69609449f1b",
+    "bytes": 1142
+  },
+  ".godot/imported/flag.svg-77e2ebc4abd7fe892cd55c26d8605ae2.ctex": {
+    "source": "ui/icons/flag.svg",
+    "mode": 0,
+    "sha256": "cfe29758f4145f67037b8f9cca91571de663a7edcbd9aeee42527e0877f41e34",
+    "bytes": 1310
+  },
+  ".godot/imported/gear.svg-2f1480d242365e57dccba9f4f57177ae.ctex": {
+    "source": "ui/icons/gear.svg",
+    "mode": 0,
+    "sha256": "e7c41d37a1a3837ec6bc2eb27fe092f6512f5ee72c328ab3f6073b8325d8df88",
+    "bytes": 4070
+  },
+  ".godot/imported/guide.svg-60f21dc7dd66b12a6a8e9d112da8da6f.ctex": {
+    "source": "ui/icons/guide.svg",
+    "mode": 0,
+    "sha256": "8ab10de3ea0f725c83d491a3ee2b489600cfa7dd08c93caf9d6b12dbf92bf9c7",
+    "bytes": 3630
+  },
+  ".godot/imported/heart.svg-2c1d065b033a24602fed567c6d7f4615.ctex": {
+    "source": "ui/icons/heart.svg",
+    "mode": 0,
+    "sha256": "3135a37399f33d05aa1f4311c304d45461cb115f36f72b51dab23c5ef4a47d93",
+    "bytes": 2662
+  },
+  ".godot/imported/home.svg-50bb1e33b3747802b50aef6f654ce457.ctex": {
+    "source": "ui/icons/home.svg",
+    "mode": 0,
+    "sha256": "3361f7e0559922814ec68a3642107a4d533de3b8a567d0b95a31126b2e41b59f",
+    "bytes": 2196
+  },
+  ".godot/imported/loan.svg-16e35125d3eb96b627551bd7476a8c46.ctex": {
+    "source": "ui/icons/loan.svg",
+    "mode": 0,
+    "sha256": "e760dba341ac3697b93a8e718e35e9b4e67103ccf8e871ac194be2ac5f8c6f67",
+    "bytes": 2202
+  },
+  ".godot/imported/lock.svg-7d7f4a9bb2f3af79f4e0d10b8d97b9b1.ctex": {
+    "source": "ui/icons/lock.svg",
+    "mode": 0,
+    "sha256": "128c41f149001ee76df2d4f68c6263722d977c173f154274202ccc3f6d1caa59",
+    "bytes": 2076
+  },
+  ".godot/imported/log.svg-ec5046187492dcd0320a1a55a78b6584.ctex": {
+    "source": "ui/icons/log.svg",
+    "mode": 0,
+    "sha256": "3497b3f1df35d38dd539678d0d9cb60e54a926c6cdd5fadc395f24a03ad5628e",
+    "bytes": 1082
+  },
+  ".godot/imported/log_off.svg-a5cfbaa253f3afe05231480b3a663f50.ctex": {
+    "source": "ui/icons/log_off.svg",
+    "mode": 0,
+    "sha256": "a003f8e9de25e56cfe968eb6009987fbf9b0775aaebc9d2379a74b3b5f4615b0",
+    "bytes": 1748
+  },
+  ".godot/imported/map.svg-32fe81edcb013659e2abcd3b53327f9b.ctex": {
+    "source": "ui/icons/map.svg",
+    "mode": 0,
+    "sha256": "83a5518773af5e543c994f919022e869575698c21d7fce3b8b86c58a54bacffe",
+    "bytes": 3344
+  },
+  ".godot/imported/meal_chao.svg-773d6fd67215074bbf40c422655a73fd.ctex": {
+    "source": "ui/icons/meal_chao.svg",
+    "mode": 0,
+    "sha256": "6b88b67634f870eb001691e15818cb5c596de7fbe5dba1f5c85f3a735060d3a0",
+    "bytes": 5326
+  },
+  ".godot/imported/meal_comnam.svg-350149e9d8b3867d287ec4ac631c7d4a.ctex": {
+    "source": "ui/icons/meal_comnam.svg",
+    "mode": 0,
+    "sha256": "99e3f74ae22f82bab9623bfc12ab4ac418233f2133e1454bf16fb1be60a9fe62",
+    "bytes": 4092
+  },
+  ".godot/imported/meal_xuong.svg-2a177042c2fd693b309eae35e641d093.ctex": {
+    "source": "ui/icons/meal_xuong.svg",
+    "mode": 0,
+    "sha256": "729f8af2a2682f086cb6577f0ba9a683bf8f7c7c9a41ed3c71e8bf401649c049",
+    "bytes": 4618
+  },
+  ".godot/imported/mute.svg-246af7db80c4c38d8becacf79b55555c.ctex": {
+    "source": "ui/icons/mute.svg",
+    "mode": 0,
+    "sha256": "c82df03428dd08aed67a816e4b88095f98d36f9c7d93fc030e3adb7e86f8c12e",
+    "bytes": 1674
+  },
+  ".godot/imported/pause.svg-cb48082e30acc7a312c538cbbaef64ce.ctex": {
+    "source": "ui/icons/pause.svg",
+    "mode": 0,
+    "sha256": "b7b7192120055df1f0b085209c03cf554ab887ba020ad87e91b3b7fe868ee30e",
+    "bytes": 696
+  },
+  ".godot/imported/paw.svg-54331dfedcbc8c36388d137a03d00daa.ctex": {
+    "source": "ui/icons/paw.svg",
+    "mode": 0,
+    "sha256": "fd0005da4b8fd768009cdb4a37d1daa097f8d0719c0e52e1ec783c6eac677c30",
+    "bytes": 4512
+  },
+  ".godot/imported/paws.svg-28ee79c5b791281912b5bced4f86a4da.ctex": {
+    "source": "ui/icons/paws.svg",
+    "mode": 0,
+    "sha256": "1de95993325365564faf22774fe48a3c8ade54c2dd5d2d2fa3c2c9c826665d75",
+    "bytes": 1604
+  },
+  ".godot/imported/play.svg-b5545308c6f4739920d83d200126206e.ctex": {
+    "source": "ui/icons/play.svg",
+    "mode": 0,
+    "sha256": "e5442a2f3d95d49aaa5435439c89119f3c32ef2cdcb3717617ca2be37a2de341",
+    "bytes": 1780
+  },
+  ".godot/imported/plus.svg-48996fd09fe48008fc647336a95694f4.ctex": {
+    "source": "ui/icons/plus.svg",
+    "mode": 0,
+    "sha256": "acdd83b72a98db2e39baa57d668fae68b750383692a9ec3bfa266fcc0135ddda",
+    "bytes": 484
+  },
+  ".godot/imported/pose.svg-c588e4a29e580f5d36aac47b990131dc.ctex": {
+    "source": "ui/icons/pose.svg",
+    "mode": 0,
+    "sha256": "47fe972164a676d6afdab4e2161e4b632b4b0a45d971739d6685e786496ab4a5",
+    "bytes": 3282
+  },
+  ".godot/imported/remove.svg-4432d54ca829324fa648e831b0fc753a.ctex": {
+    "source": "ui/icons/remove.svg",
+    "mode": 0,
+    "sha256": "a21a358aa4684a36500fa748c86d56a5cd94604fda76fba39c68bada6afe3d37",
+    "bytes": 306
+  },
+  ".godot/imported/reset.svg-db8efa3a8e1a3bd683ea399c572fbb37.ctex": {
+    "source": "ui/icons/reset.svg",
+    "mode": 0,
+    "sha256": "f60180ee2044205320b4522a7b82af1d0bee16294278ea251275540159137e3d",
+    "bytes": 3632
+  },
+  ".godot/imported/rice.svg-287f6399bcf4ead5ede7438e6fb7d6eb.ctex": {
+    "source": "ui/icons/rice.svg",
+    "mode": 0,
+    "sha256": "4ceac96bf601952b7a9df8a966711ae4c18acdaff26e02a229e6074829062d82",
+    "bytes": 5458
+  },
+  ".godot/imported/shield.svg-da31c241fba673d3a9b344fb6390fe32.ctex": {
+    "source": "ui/icons/shield.svg",
+    "mode": 0,
+    "sha256": "5ec9cf6e3ef4916809b47f00e63c7d190f30fcc4f8a50515462c38ac77884760",
+    "bytes": 3208
+  },
+  ".godot/imported/skip.svg-6ef3283c8267ec5db144b98a05dbacdf.ctex": {
+    "source": "ui/icons/skip.svg",
+    "mode": 0,
+    "sha256": "7871aec000eb8eb7c155b8da9a0d7b9bf39db95959e5f73c78dd6937e5a25009",
+    "bytes": 1758
+  },
+  ".godot/imported/star.svg-74c430f5a90e7cd9c2e9cc78340633b4.ctex": {
+    "source": "ui/icons/star.svg",
+    "mode": 0,
+    "sha256": "97befdc253f40d817d78b046f7fa30f06c4dc5a2dd87acae3308d005d8a6c311",
+    "bytes": 2176
+  },
+  ".godot/imported/hp.svg-8c4d7bd654d4af52cafdb27dc070ab7d.ctex": {
+    "source": "ui/icons/stats/hp.svg",
+    "mode": 0,
+    "sha256": "3135a37399f33d05aa1f4311c304d45461cb115f36f72b51dab23c5ef4a47d93",
+    "bytes": 2662
+  },
+  ".godot/imported/power.svg-5eb4d0a7bcdebc591184bcd520fcdf66.ctex": {
+    "source": "ui/icons/stats/power.svg",
+    "mode": 0,
+    "sha256": "ef3b086c0029651fe21cb3f099738bdba128b0b18667ad3bbce5a79b2b71fe33",
+    "bytes": 3180
+  },
+  ".godot/imported/speed.svg-7e6e4228bfce6caad991cdf2af69fc48.ctex": {
+    "source": "ui/icons/stats/speed.svg",
+    "mode": 0,
+    "sha256": "c6e48a1a3d7ab9db3b48c866e96b38830ab1c27360999c4b83446c2ccb5f9036",
+    "bytes": 1172
+  },
+  ".godot/imported/stone.svg-2bb1cd206c7a3b6ac41835d2db47faa0.ctex": {
+    "source": "ui/icons/stone.svg",
+    "mode": 0,
+    "sha256": "f66197ba4de83e9b635ca13bddd812c912176c2b3591537dca51ce7c1131a17f",
+    "bytes": 2576
+  },
+  ".godot/imported/sword.svg-49783c05e98f3cbc2ec95ba1d813fce8.ctex": {
+    "source": "ui/icons/sword.svg",
+    "mode": 0,
+    "sha256": "03c992aa251696dcd810cabdbab893295923ed9ccc99e9c1f25a5a84ee4b035d",
+    "bytes": 2230
+  },
+  ".godot/imported/team.svg-f7bd14c9620b12603c09f0fb1ebd9f9a.ctex": {
+    "source": "ui/icons/team.svg",
+    "mode": 0,
+    "sha256": "c3736b91787239b7f3ee3eb9f33bc6044cab7983181c4b1bbd6c87c665b79bd3",
+    "bytes": 5018
+  },
+  ".godot/imported/treat.svg-dca0a70bfc0811c72c97fc014673d17b.ctex": {
+    "source": "ui/icons/treat.svg",
+    "mode": 0,
+    "sha256": "7a644b0c1d8f6dd201559d8ecc3c3ad784a9e807c0eab8100c454962a38c1076",
+    "bytes": 2070
+  },
+  ".godot/imported/upgrade.svg-fa9a05e073e62111ba292aab25e91ec7.ctex": {
+    "source": "ui/icons/upgrade.svg",
+    "mode": 0,
+    "sha256": "e6716b698cb6339227c9a789abcaf9b96670449b44bbb823562fb558ec99a099",
+    "bytes": 2202
+  },
+  ".godot/imported/vest.svg-b9fe5b0d1072574423e37f1c24d6bbd2.ctex": {
+    "source": "ui/icons/vest.svg",
+    "mode": 0,
+    "sha256": "55cb98bfd172be56d7a51599b1cd0c8c22ab5ed3cc469a2d7ef2f67f50b1c60e",
+    "bytes": 1556
+  },
+  ".godot/imported/attr_agi.png-ca515eaa466579fe8e831fb4c6a87299.ctex": {
+    "source": "ui/icons/void_skills/attr_agi.png",
+    "mode": 0,
+    "sha256": "9d48ef94e0d1913050cc486c60d1d62ddc4a3dc61e9f6b3119e041263acefdd1",
+    "bytes": 9226
+  },
+  ".godot/imported/attr_vit.png-501a17cdc77d7a3943d9e16f1cfaeba2.ctex": {
+    "source": "ui/icons/void_skills/attr_vit.png",
+    "mode": 0,
+    "sha256": "ada8bc3f81c33dd073d975bbd876097727cbecad67fee5ea433305601778d32d",
+    "bytes": 10020
+  },
+  ".godot/imported/hp.png-847420f71fc2e89f99acab04113a18b5.ctex": {
+    "source": "ui/icons/void_skills/hp.png",
+    "mode": 0,
+    "sha256": "e8bae1098434ac10f82407446e3863de0d4299b9e7e2ecb84c1520a9ec71395d",
+    "bytes": 6892
+  },
+  ".godot/imported/icon_shield_physical.svg-d20120907203f81f216fe561d4171757.ctex": {
+    "source": "ui/icons/void_skills/icon_shield_physical.svg",
+    "mode": 0,
+    "sha256": "4d5ac901e000898e0c26b5693fdb481abfdb78baeeef60ab7040774ccfc7e89c",
+    "bytes": 1702
+  },
+  ".godot/imported/icon_wave.svg-04204e0429114d2b76e46c1e773cc28b.ctex": {
+    "source": "ui/icons/void_skills/icon_wave.svg",
+    "mode": 0,
+    "sha256": "e642de1a2b4b1ed0c7336f7a24d62be3d872d0adbe8620d86c794b0b72c3059d",
+    "bytes": 622
+  },
+  ".godot/imported/lock.png-f80473c1e22c52d371aa148f181f6ac9.ctex": {
+    "source": "ui/icons/void_skills/lock.png",
+    "mode": 0,
+    "sha256": "6ec0abc267cc24e58b7ee14c84d19f73ea74dee45fb5e7dc746684b543449f8a",
+    "bytes": 5900
+  },
+  ".godot/imported/role_active.png-03f6d480d13a2c060faeadfbd73fc5c3.ctex": {
+    "source": "ui/icons/void_skills/role_active.png",
+    "mode": 0,
+    "sha256": "617d09f380d6eb8583ae3dfa2663eaabab3943dfcac9171370231b78f3887e23",
+    "bytes": 8114
+  },
+  ".godot/imported/skill_dagger_active.png-f56afa5032217aa9b90700aa430c0645.ctex": {
+    "source": "ui/icons/void_skills/skill_dagger_active.png",
+    "mode": 0,
+    "sha256": "7ba1d82849f813f3ced05eb4908d7b86d69f48c8f7f9a5508be1c5ac9c90415a",
+    "bytes": 20556
+  },
+  ".godot/imported/skill_dagger_passive.png-a0868e9acd2bb3e50c7659d9b881c2db.ctex": {
+    "source": "ui/icons/void_skills/skill_dagger_passive.png",
+    "mode": 0,
+    "sha256": "85ed305e28f0c3161a0f7002227d8e2cc43d8875d2c3e4c6a38c898e9a7325ba",
+    "bytes": 15100
+  },
+  ".godot/imported/skill_gloves_active.png-7e3ece4bc240628e43c43269a7bba764.ctex": {
+    "source": "ui/icons/void_skills/skill_gloves_active.png",
+    "mode": 0,
+    "sha256": "32487b1d218a52fdfb5d56f76d1e33624df8c7f129c6dbc248bd9ec1069e8ee2",
+    "bytes": 20914
+  },
+  ".godot/imported/skill_slingshot_active.png-07c7465a799e776f54327a5acf081b3e.ctex": {
+    "source": "ui/icons/void_skills/skill_slingshot_active.png",
+    "mode": 0,
+    "sha256": "4a67dd2039ff8ed8f00ddc848b02d93a15eb81d8d0cf7fa6b33bbd19245ae916",
+    "bytes": 19246
+  },
+  ".godot/imported/skill_wand_active.png-298dadd3fe04451533aeeab8cd552ca3.ctex": {
+    "source": "ui/icons/void_skills/skill_wand_active.png",
+    "mode": 0,
+    "sha256": "8f17f7fe64568185835ad8704a5f266e00b1b1a6e6f754d2b75a36e1b409c1e1",
+    "bytes": 11944
+  },
+  ".godot/imported/speed.png-f423d168a7a59d7b7ee826d7d6262d42.ctex": {
+    "source": "ui/icons/void_skills/speed.png",
+    "mode": 0,
+    "sha256": "e46a03ae0973e4714ac60f3adb568c1a7b8f54cc741538f8d742c54f4dce3e4b",
+    "bytes": 9754
+  },
+  ".godot/imported/volume.svg-0fd9526e2a074907dba98cf5863c007e.ctex": {
+    "source": "ui/icons/volume.svg",
+    "mode": 0,
+    "sha256": "84d990f91e5829af257ad24784f1304d0089705435be33b6d527d5f622b9f2df",
+    "bytes": 2528
+  }
+}
