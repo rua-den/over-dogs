@@ -1,0 +1,93 @@
+Job 161494168478 :: Native scene and component glass • after
+Listing only native strict test summary, retained-resource and normal forced-exit lines from the original CI log in original order.
+
+HOPPER-DESIGN ACTUAL_NATIVE checks=2178 failed=0 routes=22 screens=70
+HOPPER-DESIGN ACTUAL_NATIVE checks=2178 failed=0 routes=22 screens=70
+ORDINARY native quit-after=90 status=0 pass=1
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 2 resources still in use at exit.
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372144262514427 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223372144279291644 - Reference count: 1
+Leaked instance: OggPacketSequence:9223372144178628349 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372144195405566 - Reference count: 1
+Resource still in use: res://assets/audio/yard.ogg::OggPacketSequence_aouyl (OggPacketSequence)
+Resource still in use: res://assets/audio/yard.ogg (AudioStreamOggVorbis)
+ORDINARY native quit-after=90 status=0 pass=2
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 2 resources still in use at exit.
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372144262514427 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223372144279291644 - Reference count: 1
+Leaked instance: OggPacketSequence:9223372144178628349 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372144195405566 - Reference count: 1
+Resource still in use: res://assets/audio/yard.ogg::OggPacketSequence_aouyl (OggPacketSequence)
+Resource still in use: res://assets/audio/yard.ogg (AudioStreamOggVorbis)
+ORDINARY native quit-after=90 status=0 pass=3
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 2 resources still in use at exit.
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372144262514427 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223372144279291644 - Reference count: 1
+Leaked instance: OggPacketSequence:9223372144178628349 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372144195405566 - Reference count: 1
+Resource still in use: res://assets/audio/yard.ogg::OggPacketSequence_aouyl (OggPacketSequence)
+Resource still in use: res://assets/audio/yard.ogg (AudioStreamOggVorbis)
+HOPPER-DESIGN ACTUAL_NATIVE checks=2178 failed=0 routes=22 screens=70
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 2 resources still in use at exit.
+Leaked instance: OggPacketSequence:9223372112905897604 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372112922674821 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223373423844001624 - Reference count: 1
+Leaked instance: AudioStreamPlaybackOggVorbis:9223373423827224510 - Reference count: 1
+Resource still in use: res://assets/audio/battle.ogg::OggPacketSequence_4myj2 (OggPacketSequence)
+Resource still in use: res://assets/audio/battle.ogg (AudioStreamOggVorbis)
+HOPPER-DESIGN ACTUAL_NATIVE checks=2178 failed=0 routes=22 screens=70
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 2 resources still in use at exit.
+Leaked instance: OggPacketSequence:9223372112905897604 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372112922674821 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223373423407793925 - Reference count: 1
+Leaked instance: AudioStreamPlaybackOggVorbis:9223373423391017231 - Reference count: 1
+Resource still in use: res://assets/audio/battle.ogg::OggPacketSequence_4myj2 (OggPacketSequence)
+Resource still in use: res://assets/audio/battle.ogg (AudioStreamOggVorbis)
+
+Job 161494168751 :: Native scene and component glass • before
+Listing only native strict test summary, retained-resource and normal forced-exit lines from the original CI log in original order.
+
+HOPPER-DESIGN ACTUAL_NATIVE checks=2146 failed=0 routes=22 screens=70
+HOPPER-DESIGN ACTUAL_NATIVE checks=2146 failed=0 routes=22 screens=70
+ORDINARY native quit-after=90 status=0 pass=1
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 2 resources still in use at exit.
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372144262514427 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223372144279291644 - Reference count: 1
+Leaked instance: OggPacketSequence:9223372144178628349 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372144195405566 - Reference count: 1
+Resource still in use: res://assets/audio/yard.ogg::OggPacketSequence_aouyl (OggPacketSequence)
+Resource still in use: res://assets/audio/yard.ogg (AudioStreamOggVorbis)
+ORDINARY native quit-after=90 status=0 pass=2
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 2 resources still in use at exit.
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372144262514427 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223372144279291644 - Reference count: 1
+Leaked instance: OggPacketSequence:9223372144178628349 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372144195405566 - Reference count: 1
+Resource still in use: res://assets/audio/yard.ogg::OggPacketSequence_aouyl (OggPacketSequence)
+Resource still in use: res://assets/audio/yard.ogg (AudioStreamOggVorbis)
+ORDINARY native quit-after=90 status=0 pass=3
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 2 resources still in use at exit.
+Leaked instance: AudioStreamPlaybackOggVorbis:9223372144262514427 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223372144279291644 - Reference count: 1
+Leaked instance: OggPacketSequence:9223372144178628349 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372144195405566 - Reference count: 1
+Resource still in use: res://assets/audio/yard.ogg::OggPacketSequence_aouyl (OggPacketSequence)
+Resource still in use: res://assets/audio/yard.ogg (AudioStreamOggVorbis)
+HOPPER-DESIGN ACTUAL_NATIVE checks=2146 failed=0 routes=22 screens=70
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 2 resources still in use at exit.
+Leaked instance: OggPacketSequence:9223372112905897604 - Reference count: 3
+Leaked instance: AudioStreamOggVorbis:9223372112922674821 - Reference count: 1
+Leaked instance: AudioStreamPlaybackOggVorbis:9223373431360194209 - Reference count: 1
+Leaked instance: OggPacketSequencePlayback:9223373431376971739 - Reference count: 1
+Resource still in use: res://assets/audio/battle.ogg::OggPacketSequence_4myj2 (OggPacketSequence)
+Resource still in use: res://assets/audio/battle.ogg (AudioStreamOggVorbis)
+HOPPER-DESIGN ACTUAL_NATIVE checks=2146 failed=0 routes=22 screens=70

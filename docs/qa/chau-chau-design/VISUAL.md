@@ -1,6 +1,6 @@
 # Châu chấu v001 · independent visual review
 
-**VISUAL GO** for product commit `67c80a8137f5374136e58d7698c827e0029f7a44` against patch020 `ee4cf4ec6523b20b2f41bd38f0312055c05e0ca4`. Only the ordinary cricket-like field grasshopper’s idle is assessed. This is neither a performance, QA nor release sign-off.
+**VISUAL GO** for product commit `67c80a8137f5374136e58d7698c827e0029f7a44` against patch020 `ee4cf4ec6523b20b2f41bd38f0312055c05e0ca4`. Only the ordinary field grasshopper’s idle is assessed. This is neither a performance, QA nor release sign-off.
 
 **The player-visible change:** M44 used to show the same blue beetle twice. Now the grasshopper has olive wings, a narrowing tail, two antennae and raised angular knees; the horned beetle beside it stays blue and glossy, and the two coiled snakes keep their S silhouette. See the actual [old map](native/m44-before-map.png), [new map](native/m44-after-map.png) and [new setup](native/m44-after-setup.png). The following image is a labelled A/B by column: untouched full-size game frames joined on a three-pixel gutter, baseline left and candidate right.
 
@@ -20,3 +20,7 @@
 
 ### Exit triage (initial)
 The first X11 comparative runner produced 4 ObjectDB / 2 resources still in use on candidate **after capture/quit**, not a SCRIPT ERROR during the 22 played routes. The repeated candidate with the unchanged fixture in independent native headless mode completed 1,898/1,898 including clock and component checks, with no ObjectDB/Resource exit warning. Headless is not a substitute for graphical triage: the otherwise identical X11 verbose [comparison run](https://github.com/rua-den/over-dogs/actions/runs/52223102634) records both revisions; further findings below when available.
+
+**Final disposition: inherited audio teardown, not a Châu chấu asset regression in these tests.** The full graphical verbose repeat passed 2,146/2,178 and exited without that warning on either revision. A further [repeat and ordinary-start/exit control](https://github.com/rua-den/over-dogs/actions/runs/52223341064) identified the objects. Three of three normal Yard starts forced to exit after 90 frames on **each** revision retained exactly four Ogg audio playback/packet objects associated with `res://assets/audio/yard.ogg`. With battle as the last scene, the same object classes referenced `battle.ogg` on baseline as well as candidate. No sprite, texture, renderer, combat or HUD resource was named. Both jobs completed successfully; all repeat framebuffer assertions passed. [Verbatim selected before/after log lines](EXIT-TRIAGE.txt). This does not fix the inherited observation or establish leak-free live play. It is qualified to these X11 + Dummy audio shutdown controls; no in-session growth measurement or physical hardware claim.
+
+[Open the phone-friendly comparison gallery](GALLERY.md).
