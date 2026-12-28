@@ -1,7 +1,7 @@
 {
-  "candidate": "30a30de2c8f70fbfff625cba78fbdf1077578a21",
-  "game_tree": "6be25c1b1ed2cda2a1bad298826a57840d6baede",
+  "candidate": "d9027250a12542eb79a6a561e27177916392847a",
+  "game_tree": "e0137507bb10c16d3ee42c8172628529a6771446",
   "test_count": 134,
-  "version": "28.12.2026-patch023",
-  "scope": "presentation only hold glyph and honest final receipt primary; production navigation unchanged. Actual full old258, native old/full134, X11 VI+EN final -> Map M90 and same-reward replay, P1 loss-retry, six save interruptions and old020/021 rollback."
+  "version": "28.12.2026-patch024",
+  "scope": "capacity build tooling only, runtime source version-only. Independent native all134 + exact prior old258/M86 and actual C15 32 rows and ten save bytes + old rollback."
 }
