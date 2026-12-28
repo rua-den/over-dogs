@@ -20,8 +20,8 @@ jobs:
     env:
       GODOT_SILENCE_ROOT_WARNING: '1'
       QA: docs/qa/team-formation-independent
-      SOURCE: 52c967a42db3936f3cdf9be3ef21d2cd45e43461
-      PRODUCER: '52269585663'
+      SOURCE: 86fb47a21ae67ddc8419bd21de39d2c918aec15d
+      PRODUCER: '52270531187'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
