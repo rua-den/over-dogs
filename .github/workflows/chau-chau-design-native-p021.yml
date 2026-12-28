@@ -73,6 +73,29 @@ jobs:
           ! grep -E 'SCRIPT ERROR|FAIL CAPTURE:' "$out/capture.log"
           grep -E 'HOPPER-DESIGN ACTUAL_NATIVE checks=[1-9][0-9]* failed=0 routes=22 screens=70' "$out/capture.log"
           (cd "$out"; sha256sum *.png review.json > SHA256SUMS)
+      - name: Repeated normal project exit and repeated independent fixture exit (no game changes)
+        shell: bash
+        env:
+          SKIN: ${{ steps.pin.outputs.skin }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/review"; gd="$RUNNER_TEMP/godot"; proofs="$out/exit-triage"; mkdir -p "$proofs"
+          for n in 1 2 3; do
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/normal-game-$n-XXXX")"
+            log="$proofs/ordinary-$n.log"
+            xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$gd" --verbose --path target/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --quit-after 90 > "$log" 2>&1
+            ! grep -E '^SCRIPT ERROR:' "$log"
+            echo "ORDINARY native quit-after=90 status=0 pass=$n"
+            grep -E 'leaked|[Ll]eaked instance|2 resources still in use|[Oo]rphan resource|[Rr]esource still in use|^ERROR:' "$log" || true
+          done
+          for n in 1 2; do
+            export XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/hopper-design-$n-XXXX")"
+            dir="$RUNNER_TEMP/frames-exit-$n"; mkdir -p "$dir"; log="$proofs/full-fixture-$n.log"
+            xvfb-run -a -s '-screen 0 1280x1200x24 -nolisten tcp' "$gd" --verbose --path target/game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$GITHUB_WORKSPACE/docs/qa/chau-chau-design/capture.gd" -- "$dir" "$SKIN" > "$log" 2>&1
+            ! grep -E 'SCRIPT ERROR|FAIL CAPTURE:' "$log"
+            grep -E 'HOPPER-DESIGN ACTUAL_NATIVE checks=[1-9][0-9]* failed=0 routes=22 screens=70' "$log"
+            grep -E 'leaked|[Ll]eaked instance|[Rr]esources? still in use|^ERROR:' "$log" || true
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
