@@ -1,0 +1,58 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ERROR: route gates are private M91 eliminate only
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] create (res://battle/dog_battle.gd:163)
+       [1] validate (/tmp/c16-gate-independent.gd:261)
+       [2] run (/tmp/c16-gate-independent.gd:298)
+ERROR: route gates require owned cún
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] create (res://battle/dog_battle.gd:163)
+       [1] validate (/tmp/c16-gate-independent.gd:263)
+       [2] run (/tmp/c16-gate-independent.gd:298)
+FAIL canonical initial left gates occupied ally
+FAIL exact independent gate event oracle occupied ally tick 1 actor 0 got [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 1, "kind": "gate_defer", "amount": 0, "from": 11, "to": -1 }] expected [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 0, "kind": "gate_open", "amount": 0, "from": 13, "to": -1 }, { "unit": 1, "kind": "gate_defer", "amount": 0, "from": 11, "to": -1 }]
+FAIL canonical initial left gates occupied foe KO
+FAIL exact independent gate event oracle occupied foe tick 1 actor 0 got [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 6, "kind": "gate_defer", "amount": 0, "from": 11, "to": -1 }] expected [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 0, "kind": "gate_open", "amount": 0, "from": 13, "to": -1 }, { "unit": 6, "kind": "gate_defer", "amount": 0, "from": 11, "to": -1 }]
+FAIL canonical initial left gates sole route
+FAIL exact independent gate event oracle sole route protected tick 1 actor 0 got [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 6, "kind": "gate_defer", "amount": 1, "from": 11, "to": -1 }] expected [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 0, "kind": "gate_open", "amount": 0, "from": 13, "to": -1 }, { "unit": 6, "kind": "gate_defer", "amount": 1, "from": 11, "to": -1 }]
+FAIL canonical initial left gates switch back
+FAIL exact independent gate event oracle switch-back first tick 1 actor 0 got [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 1, "kind": "gate_defer", "amount": 0, "from": 11, "to": -1 }] expected [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 0, "kind": "gate_open", "amount": 0, "from": 13, "to": -1 }, { "unit": 1, "kind": "gate_defer", "amount": 0, "from": 11, "to": -1 }]
+FAIL canonical initial left gates multiple same tick
+FAIL exact independent gate event oracle two same tick actor actions tick 1 actor 0 got [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 1, "kind": "gate_defer", "amount": 0, "from": 11, "to": -1 }] expected [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 0, "kind": "gate_open", "amount": 0, "from": 13, "to": -1 }, { "unit": 1, "kind": "gate_defer", "amount": 0, "from": 11, "to": -1 }]
+FAIL canonical initial left gates forced push
+FAIL exact independent gate event oracle external push onto alternate plate tick 1 actor 5 got [{ "unit": 5, "kind": "gate_close", "amount": 0, "from": 13, "to": -1 }] expected []
+FAIL canonical initial left gates own move then forced
+FAIL exact independent gate event oracle compound own step forced off plate tick 1 actor 0 got [{ "unit": 0, "kind": "gate_close", "amount": 0, "from": 13, "to": -1 }] expected []
+FAIL canonical initial left gates terminal deferred
+FAIL exact independent gate event oracle terminal prior actual defer tick 1 actor 0 got [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 1, "kind": "gate_defer", "amount": 0, "from": 11, "to": -1 }] expected [{ "unit": 0, "kind": "gate_select", "amount": 1, "from": 11, "to": 13 }, { "unit": 0, "kind": "gate_open", "amount": 0, "from": 13, "to": -1 }, { "unit": 1, "kind": "gate_defer", "amount": 0, "from": 11, "to": -1 }]
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL true finite private result, no canonical receipt
+FAIL C16_GATE_INDEPENDENT checks=74014 failed=43 natural=27 actions=1622 gates={ "gate_select": 42, "gate_defer": 30, "gate_close": 33, "gate_cancel_defer": 9, "gate_open": 27 }
