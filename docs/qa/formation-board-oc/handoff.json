@@ -1,0 +1,58 @@
+{
+  "merge": {
+    "main": "9a173848545675b8cdd06aaf6a1ebdaf4ed58f08",
+    "merge": "9a173848545675b8cdd06aaf6a1ebdaf4ed58f08",
+    "tree": "c370dd1e7da27ee2e1d542a67e9eb9e1614ae4c5",
+    "files": [],
+    "merged": true,
+    "head": "86fb47a21ae67ddc8419bd21de39d2c918aec15d",
+    "parents": [
+      "e0672f51cce7d427f9084bdf901622d3bdf21eac",
+      "86fb47a21ae67ddc8419bd21de39d2c918aec15d"
+    ]
+  },
+  "official": {
+    "candidate": "86fb47a21ae67ddc8419bd21de39d2c918aec15d",
+    "game_tree": "b278ec2eb9f2d06cda430abd9a04b72a1a73b01d",
+    "version": "28.12.2026-patch027",
+    "zip_sha256": "7d40c89159818186ad45273b2ad3d84645aad3b395cfce9a01ed44301b292d5d",
+    "zip_bytes": 34067599,
+    "artifact_id": 18040815271,
+    "proof_id": 18039437586,
+    "proof_zip_sha256": "2b968fcacb71d8814bfc0a6c378e8ba98cc599733226e3c87d4c320248fd49d7",
+    "package_file_count": 10,
+    "pck_sha256": "b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936",
+    "pck_bytes": 23232052,
+    "delta": 7888,
+    "headroom": 767948,
+    "usable": 517948,
+    "engine_gzip_sha256": "c69e90b67795bbefcc0346fcf9542fc9182c793ec6c07d0a34333bc53068d486",
+    "raw_wasm_sha256": "ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0"
+  },
+  "archives": {
+    "deploy": {
+      "id": 18040815271,
+      "size_in_bytes": 34067599,
+      "digest": "sha256:7d40c89159818186ad45273b2ad3d84645aad3b395cfce9a01ed44301b292d5d",
+      "local_name": "p027-final-release.zip"
+    },
+    "proof": {
+      "id": 18039437586,
+      "size_in_bytes": 16350133,
+      "digest": "sha256:2b968fcacb71d8814bfc0a6c378e8ba98cc599733226e3c87d4c320248fd49d7",
+      "local_name": "p027-proof.zip"
+    },
+    "repeat": {
+      "id": 18039473482,
+      "size_in_bytes": 23232184,
+      "digest": "sha256:beb2a87f2442fdb0318335fd59d804580ec42729b0802943d4a40812dadae8ec",
+      "local_name": "p027-repeat.zip"
+    },
+    "debug": {
+      "id": 18040566269,
+      "size_in_bytes": 23232184,
+      "digest": "sha256:31879cc1523e85215e3c60012e6e7e35d7296f8cd8c535c1e405038931472a26",
+      "local_name": "p027-debug.zip"
+    }
+  }
+}

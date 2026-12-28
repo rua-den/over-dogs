@@ -1,0 +1,12 @@
+# Formation board — integration verdict
+
+Product: [merged PR 82](https://github.com/rua-den/over-dogs/pull/82), candidate `86fb47a21ae67ddc8419bd21de39d2c918aec15d` and main `9a173848545675b8cdd06aaf6a1ebdaf4ed58f08` have identical root tree `c370dd1e7da27ee2e1d542a67e9eb9e1614ae4c5` (zero files differ). The candidate only changes eight reviewed, existing paths. This record is on an evidence branch, not game code.
+
+**GO for the official package.** The Yard Team screen shows 15 home cells with actual squad and loans; two taps move or swap a dog and a reserve can replace an occupied member. Original ownership/membership cap and ordered positions are preserved. Saving is atomic, Cancel restores unfinished map setup, and a stage with unusable cells may adapt the preset. A player with at least five owned dogs still fields five, not an arbitrary smaller team.
+
+* [Design screenshots, including 320px before/after/actual battle](https://github.com/rua-den/over-dogs/tree/b4c801a1574a13d1128253cd5dd857845b0f5aef/docs/qa/formation-board-design): 908 checks, 17 full frames and 32 alpha-qualified occupied cells (13 owned + 3 loans × two idle phases). No cropped ears, tails, or badge occlusion. Never republished the player's private reference image.
+* [Independent QA](https://github.com/rua-den/over-dogs/blob/1d326fc7436031575ff7357bd5bfd85c0f87dece/docs/qa/team-formation-independent/86fb47a/REVIEW.md): 786 native checks, 186 battle traces (21,236 ticks) byte-identical, and [three Chromium touch/mouse routes](https://github.com/rua-den/over-dogs/actions/runs/52270600890) with 36 real PNGs and six full-PCK transfers.
+* Advisor qualified the exact primary pack, all 364 map/preset combinations with 10,563 UI checks, 127 refusal/retry/loan transactions, 31 side-entry/exit cases and 182 campaign/204 Tower+weekly traces with all six side save files identical. Physical Android NOT_RUN.
+* [Official pinned 4.8 export, six fresh browser campaign routes and payload proof](https://github.com/rua-den/over-dogs/actions/runs/52270531187): baseline/primary/repeat/debug; no new resources, all original 298 textures and 380 UID mappings intact. OC independently verified whole ZIP, CRC, all ten recognized filenames and SHA-256s; primary PCK **23232052 B** SHA `b8a8fc74fd02e63d0b41f2812ef4ea485e39df30bd728fdd01fc4bc6d8e96936`, old→new **+7888 B**. 250,000-byte reserve retained. See `handoff.json`.
+
+This is a code/primary artifact verdict. Site publication is performed separately with the exact tested archive, not implied by merging this PR.
