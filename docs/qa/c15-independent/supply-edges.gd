@@ -203,6 +203,49 @@ func timeout_and_wipe()->void:
 	a.hp=1;a.shield=0
 	actor_turn(b,[r.id])
 	ck(a.hp==0 and b.outcome=="lost" and b.reason=="allies_ko" and intact(b,3,[]),"actual final ally KO loses even all stores intact")
+func actual_herd_displacement()->void:
+	var b:=make(only_rat(),[29,17])
+	if b==null:return
+	var r:=raider(b);var a:DogUnit=b.units[1]
+	if not place(b,r,15):return
+	ck(a.roster_id=="muc" and a.kind==DogBattle.Kind.HERD,"actual Mực stock HERD skill fixture")
+	# Deliberate controlled range and HP to isolate real displacement (not balance).
+	a.range=2;a.charge=maxi(a.first,a.every)
+	r.hp=100000;r.max_hp=100000;r.shield=0
+	var w:=actor_turn(b,[r.id])
+	ck(marker(w,"supply_warn",r.id,r.id,20),"pre-displacement genuine warning")
+	var hit:=actor_turn(b,[a.id])
+	var pushes:=effects(hit,"push")
+	ck(pushes.size()==1 and pushes[0].actor==a.id and pushes[0].effect.unit==r.id and pushes[0].effect.from==15 and pushes[0].effect.to==16 and r.cell==16,"actual Mực HERD moved warned raider away from crate")
+	ck(marker(hit,"supply_cancel",a.id,r.id,20) and not b.supply_pending.has(r.id) and intact(b,3,[]),"post-real skill displacement cancels pending exactly once")
+	if not place(b,r,15):return
+	var again:=actor_turn(b,[r.id])
+	ck(marker(again,"supply_warn",r.id,r.id,20) and intact(b,3,[]),"return to old tile after displacement needs full new warn turn")
+func path_tie_and_dynamic_fallback()->void:
+	var b:=make(only_rat(),[15,19])
+	if b==null:return
+	var r:=raider(b)
+	if not place(b,r,26):return
+	ck(marker(actor_turn(b,[r.id]),"supply_warn",r.id,r.id,27),"warn isolated lower crate")
+	ck(marker(actor_turn(b,[r.id]),"supply_steal",r.id,r.id,27) and intact(b,2,[27]),"actual first lower crate theft")
+	if not place(b,r,17):return
+	var tie:=actor_turn(b,[r.id])
+	ck(r.cell==22 and effects(tie,"move").size()==1 and effects(tie,"supply_warn").is_empty(),"equal-distance stores choose lower store, stock forward first step")
+	var approach:=actor_turn(b,[r.id])
+	ck(r.cell==21 and effects(approach,"move").size()==1 and effects(approach,"supply_warn").is_empty(),"one legal left approach toward lower-numbered store")
+	ck(marker(actor_turn(b,[r.id]),"supply_warn",r.id,r.id,20),"equal shortest route selects crate20 not24")
+	var trapped:=authored([7],[{"foe":"chuot-lau","cell":7},{"foe":"bo","cell":2},{"foe":"bo","cell":6},{"foe":"bo","cell":8},{"foe":"bo","cell":12}])
+	b=make(trapped,[25,29])
+	if b==null:return
+	r=raider(b)
+	var stalled:=actor_turn(b,[r.id])
+	ck(stalled.size()==1 and r.cell==7 and r.acts==1 and r.gauge==0 and intact(b,3,[]) and b.supply_pending.is_empty() and stalled[0].kind=="wait","no reachable target falls back to one ordinary wait, no path teleport/free turn")
+	var blocker:DogUnit
+	for u:DogUnit in b.units:
+		if u.cell==12:blocker=u
+	if blocker==null or not place(b,blocker,0):return
+	var release:=actor_turn(b,[r.id])
+	ck(r.cell==12 and r.acts==2 and effects(release,"move").size()==1,"dynamic route reopens on next real actor action")
 func run()->void:
 	var args:=OS.get_cmdline_user_args()
 	var home:=OS.get_environment("XDG_DATA_HOME").simplify_path()
@@ -223,6 +266,8 @@ func run()->void:
 	ck(not recorded.is_empty() and recorded==quiet,"record-on/off matched controlled final state, no event-driven rules")
 	adjacent_edges()
 	interrupt_actual_advance()
+	actual_herd_displacement()
+	path_tie_and_dynamic_fallback()
 	simultaneous_same_target()
 	kill_warning(false)
 	kill_warning(true)
