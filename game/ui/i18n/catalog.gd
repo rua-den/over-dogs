@@ -1,6 +1,11 @@
 extends RefCounted
 ## Exact VI source messages, reviewed EN display only; IDs and proper dog names remain unchanged.
 const EN := {
+	"Lối xóm mở lại": "Neighborhood paths",
+	"Chốt cửa đầu ngõ": "The lane gate",
+	"Đọc đoạn kết Bữa cơm chung để mở lối xóm tùy chọn.": "Read the Shared Meal ending to unlock the optional neighborhood paths.",
+	"Đặt cún lên một dấu sàn để mở lối đó. Cả hai hoặc không có: mặc định trái. Cún tự đổi lối khi tới dấu bên kia.": "Place a pup on one plate to open its path. Both or neither: left is the default. Dogs switch routes when they reach the other plate.",
+	"Lối nhỏ đã thông. Mấy cô chú lại sang sân nhau, và đàn cún chạy qua dưới nắng. Chuyện hôm nay chỉ có vậy, mà vui.": "The little path is open. The neighbors visit each other's yards again, and the dogs run through the sunshine. A small, happy day.",
 	"Về bản đồ": "Back to map",
 	"Cọc %s: %s": "%s post: %s",
 	"Cọc trống": "Unclaimed",

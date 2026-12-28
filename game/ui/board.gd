@@ -17,6 +17,7 @@ signal skipped
 const UiTheme := preload("res://ui/ui_theme.gd")
 const Lamps := preload("res://ui/paired_lamps.gd")
 const Supply := preload("res://ui/supply_display.gd")
+const Gate := preload("res://ui/gate_display.gd")
 const Relay := preload("res://ui/relay_display.gd")
 const UnitToken := preload("res://ui/unit_token.gd")
 const Effect := preload("res://ui/battle_fx/effect.gd")
@@ -58,6 +59,8 @@ var fighting: bool = false
 var _split_display_finished := false
 var _stake_accessibility: Dictionary = {}
 var supply_view := Supply.new()
+var gate_view := Gate.new()
+var _gate_accessibility: Array[int] = []
 var supply_suggestion := false
 var banner: Label
 var card: PanelContainer
@@ -235,6 +238,11 @@ func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = [])
 	_cancel_drag()
 	sim = source
 	supply_view.setup(sim)
+	gate_view.setup(sim)
+	for cell: int in _gate_accessibility:
+		cell_buttons[cell].accessibility_name = ""
+		cell_buttons[cell].tooltip_text = ""
+	_gate_accessibility.clear()
 	for cell: int in _stake_accessibility:
 		cell_buttons[cell].accessibility_name = ""
 	_stake_accessibility.clear()
@@ -243,7 +251,7 @@ func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = [])
 	# Only the explicitly namespaced Tower mode gains its own arena. Numeric
 	# campaign and weekly/other string IDs retain their original paths.
 	background = load("res://assets/bg/ground-thap-den.webp") if source.stage.get("mode") == "tower" else background_for(int(source.stage.id) if source.stage.id is int or source.stage.id is float else 0)
-	if Supply.active(source.stage):
+	if Supply.active(source.stage) or Gate.active(source.stage):
 		background = load("res://assets/bg/ground-vuon-den.webp")
 	queue_redraw()
 	clear_effects()
@@ -269,6 +277,7 @@ func show_sim(source: DogBattle, in_fight: bool, roster: Array[Dictionary] = [])
 		range_id = -1
 	_layout()
 	_sync_stake_accessibility()
+	_sync_gate_accessibility()
 
 
 ## Tạo token đúng thứ tự sự kiện. Không dựng trước quân tiếp viện bị chặn hoặc không sinh.
@@ -605,8 +614,26 @@ func apply_supply_effect(effect: Dictionary) -> void:
 	_terrain_marks.queue_redraw()
 
 
+func apply_gate_effect(effect: Dictionary) -> void:
+	gate_view.apply(effect)
+	_sync_gate_accessibility()
+	_overlay.queue_redraw()
+	_terrain_marks.queue_redraw()
+
+
+func _sync_gate_accessibility() -> void:
+	if sim==null or not Gate.active(sim.stage): return
+	for cell: int in Gate.GATES+Gate.PLATES:
+		var label:=gate_view.cell_name(cell)
+		cell_buttons[cell].accessibility_name=label
+		cell_buttons[cell].tooltip_text=label+" · "+gate_view.cell_detail(cell)
+		if cell not in _gate_accessibility:_gate_accessibility.append(cell)
+
+
 func mismatch() -> String:
 	if sim != null:
+		var gate_fault:=gate_view.mismatch(sim)
+		if not gate_fault.is_empty():return gate_fault
 		var supply_fault := supply_view.mismatch(sim)
 		if not supply_fault.is_empty(): return supply_fault
 	for token: UnitToken in tokens:
@@ -651,7 +678,7 @@ func _layout() -> void:
 
 static func background_for(stage_id: int) -> Texture2D:
 	var chapter := int(GameData.stage(stage_id).get("chapter", 1))
-	if chapter in [14,15] and ResourceLoader.exists("res://assets/bg/ground-vuon-den.webp"):
+	if (chapter in [14,15] or (stage_id==91 and Gate.postlude_exists())) and ResourceLoader.exists("res://assets/bg/ground-vuon-den.webp"):
 		return load("res://assets/bg/ground-vuon-den.webp")
 	if chapter == 13 and ResourceLoader.exists("res://assets/bg/ground-buu-tram.webp"):
 		return load("res://assets/bg/ground-buu-tram.webp")
@@ -714,6 +741,8 @@ func _draw_terrain_marks() -> void:
 	if sim.stage.goal == "hold":
 		for stake: Dictionary in sim.stakes:
 			_draw_stake_glyph(stake)
+	elif Gate.active(sim.stage):
+		gate_view.draw_badges(_terrain_marks,origin,cell_px)
 	elif Supply.active(sim.stage):
 		supply_view.draw_field(_terrain_marks,origin,cell_px,tokens,not fighting and supply_suggestion)
 	elif sim.stage.goal == "relay":
@@ -865,6 +894,7 @@ func _draw_overlay() -> void:
 		var p := rect.position+Vector2(3,rect.size.y-4)
 		_overlay.draw_line(p,p+Vector2(5,0),Color("#d8efff"),2.0,true)
 	# Bao thóc có quai và đường thắt rõ, không chỉ đánh dấu bằng màu.
+	if Gate.active(sim.stage):gate_view.draw_floor(_overlay,origin,cell_px)
 	for cell: int in sim.stage.get("blocked_cells", []):
 		if supply_view.intact.has(cell): continue
 		var c := centre(cell)

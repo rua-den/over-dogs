@@ -24,6 +24,7 @@ var _lesson_node_picked := false
 var selected: int = 1
 const Lamps := preload("res://ui/paired_lamps.gd")
 const Supply := preload("res://ui/supply_display.gd")
+const Gate := preload("res://ui/gate_display.gd")
 const Relay := preload("res://ui/relay_display.gd")
 var chapter: int = 1
 var stage_buttons: Dictionary = {}
@@ -57,7 +58,7 @@ func build() -> void:
 	lesson = args.get("lesson", false) or (player.state.claimed == 0 and player.state.seen.has("fed"))
 	frame("Học chơi · Bản đồ" if lesson else "Bản đồ", false)
 	var next: int = app.max_open_stage()
-	selected = clampi(int(args.get("stage", next)), 1, next)
+	selected = clampi(int(args.get("stage", Gate.default_stage(int(player.state.claimed),next))), 1, next)
 	chapter = int(GameData.stage(selected).chapter)
 	for stage: Dictionary in GameData.data().campaign.stages:
 		var ids: Array = _routes.get_or_add(int(stage.chapter), [])
@@ -79,7 +80,11 @@ func build() -> void:
 	for id: int in _routes:
 		var name_text: String = OdLocale.text(_chapters[id].name) if _chapters.has(id) else OdLocale.text("Chương %d", id)
 		if id == 13: name_text = Relay.tr2(name_text,"Homeward Post")
+		if id==16 and Gate.postlude_exists():name_text=Gate.tr2("Lối xóm · Tùy chọn","Optional paths")
 		var tab := button(name_text, _pick_chapter.bind(id), 56, 52)
+		if id==16 and Gate.postlude_exists():
+			tab.accessibility_name=Gate.tr2("Lối xóm mở lại · tùy chọn","Neighborhood paths · optional")
+			tab.tooltip_text=tab.accessibility_name
 		tab.set_meta("chapter_id", id)
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tab.disabled = int(_routes[id].front()) > next
@@ -231,14 +236,16 @@ func _show_chapter() -> void:
 	var path := String(meta.get("map_art", DEFAULT_MAP_ART.get(chapter, "res://assets/bg/map-%d.webp" % chapter)))
 	var background := load(path) as Texture2D if ResourceLoader.exists(path, "Texture2D") else null
 	_field.texture = background if background != null else TEMP_MAP
-	var fixed_landmark := chapter in [13,14,15] and background != null
+	var same_path_garden:=chapter==16 and Gate.postlude_exists()
+	var fixed_landmark := (chapter in [13,14,15] or same_path_garden) and background != null
 	if _fixed_landmark != fixed_landmark:
 		_fixed_landmark = fixed_landmark
 		_resize_field()
-	_field.modulate = Color.WHITE if chapter in [14,15] else (Color("#fff2df") if chapter == 13 else Color(TINT[(chapter - 1) % TINT.size()]))
+	_field.modulate = Color.WHITE if chapter in [14,15] or same_path_garden else (Color("#fff2df") if chapter == 13 else Color(TINT[(chapter - 1) % TINT.size()]))
 	var ids: Array = _routes[chapter]
 	var cleared := ids.filter(func(n: int) -> bool: return n <= player.state.claimed).size()
 	route_status.text = OdLocale.text("Chương %d · Đã qua %d/%d màn", [chapter, cleared, ids.size()])
+	if same_path_garden:route_status.text=Gate.tr2("Tùy chọn · %d/%d màn","Optional · %d/%d cleared")%[cleared,ids.size()]
 	if background == null or meta.get("art_temporary", false) == true:
 		route_status.text += OdLocale.text(" · Nền tạm")
 	if player.frontier_story_pending():
@@ -389,6 +396,8 @@ func _draw_trail() -> void:
 			Lamps.pair_icon(_trail,center+Vector2(32,-19),7.5)
 		elif GameData.stage(id).goal == "relay":
 			_trail.draw_texture_rect(Relay.BAG, Rect2(center + Vector2(22,-26), Vector2(22,22)),false)
+		elif Gate.active(GameData.stage(id)):
+			Gate.draw_glyph(_trail,center+Vector2(32,-19),6.5,"closed")
 		elif Supply.active(GameData.stage(id)):
 			Supply.crate(_trail,center+Vector2(32,-19),8.,1)
 		elif GameData.stage(id).goal == "hold":
@@ -430,6 +439,13 @@ func _scroll_to_current(ticket: int) -> void:
 			if int(tab.get_meta("chapter_id")) == chapter:
 				chapter_scroll.ensure_control_visible(tab)
 				break
+		# At the old completed frontier show the adjacent optional tab without
+		# selecting it or changing the established default Map90.
+		if selected==90 and int(player.state.claimed)==90 and app.max_open_stage()>=91 and Gate.postlude_exists():
+			for tab: Button in chapter_buttons:
+				if int(tab.get_meta("chapter_id"))==16:
+					chapter_scroll.ensure_control_visible(tab)
+					break
 	_place()
 	var target: Button = stage_buttons[selected]
 	var top := target.position.y - SELECT_PAD
@@ -492,7 +508,12 @@ func _show_info() -> void:
 			preview_tip = "Đổi cún máu dày ra trước khi nhắm chuột đầu đàn."
 		elif selected == 52:
 			preview_tip = "Dời cún sủa xa lên gần nhưng vẫn che chắn cho nó."
-	if Supply.active(stage):
+	if Gate.active(stage):
+		var hint:=wrapped(Gate.tr2("Đuổi hết quái. Chọn lối bằng dấu sàn.","Clear foes. Use floor plates to choose a route."),14,UiTheme.MUTED)
+		hint.tooltip_text=OdLocale.text(preview_tip)
+		hint.accessibility_name=hint.text+" "+hint.tooltip_text
+		details.add_child(hint)
+	elif Supply.active(stage):
 		var copy := OdLocale.text(preview_tip)
 		if selected in [88,89]:
 			copy += " " + Supply.goal_text()

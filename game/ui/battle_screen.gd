@@ -13,6 +13,7 @@ signal fight_started
 const UiTheme := preload("res://ui/ui_theme.gd")
 const Lamps := preload("res://ui/paired_lamps.gd")
 const Supply := preload("res://ui/supply_display.gd")
+const Gate := preload("res://ui/gate_display.gd")
 const Relay := preload("res://ui/relay_display.gd")
 const Board := preload("res://ui/board.gd")
 const ResultPanel := preload("res://ui/result_panel.gd")
@@ -68,6 +69,9 @@ var _supply_icons: Control
 var _supply_display_tick := 0
 var _supply_notice_left := 0.0
 var _supply_notice_text := ""
+var _gate_icons: Control
+var _gate_notice_left := 0.0
+var _gate_notice_text := ""
 var relay_roster_builder: Callable
 var _reserve: Array[Dictionary] = []
 var _reserve_index := -1
@@ -145,7 +149,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	if c13_title or Lamps.is_garden(stage) or _is_supply():
+	if c13_title or Lamps.is_garden(stage) or _is_supply() or _is_gate():
 		# Keep the whole authored postal-stage title even with the live
 		# counts alongside it on compact phones; max two natural lines.
 		title.name = "RestorationStageHeading"
@@ -180,7 +184,7 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	_loan_row.hide()
 
 	_hold_box = VBoxContainer.new()
-	_hold_box.visible = stage.goal == "hold" or _tower_deadline() or _is_relay() or _is_paired() or _is_supply()
+	_hold_box.visible = stage.goal == "hold" or _tower_deadline() or _is_relay() or _is_paired() or _is_supply() or _is_gate()
 	_hold_box.add_theme_constant_override("separation", 0)
 	add_child(_hold_box)
 	_clock_label = UiTheme.label("", 13, UiTheme.GOLD, true)
@@ -217,6 +221,19 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 			_lamp_bar.add_theme_stylebox_override(key,box)
 		pair_head.add_child(_lamp_bar)
 		_hold_box.add_child(pair_head)
+	elif _is_gate():
+		var gate_head:=HBoxContainer.new()
+		gate_head.alignment=BoxContainer.ALIGNMENT_CENTER
+		gate_head.add_theme_constant_override("separation",5)
+		_gate_icons=Control.new()
+		_gate_icons.name="GateIcons"
+		_gate_icons.custom_minimum_size=Vector2(42,22)
+		_gate_icons.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		_gate_icons.draw.connect(func() -> void:
+			if board!=null: board.gate_view.draw_header(_gate_icons))
+		gate_head.add_child(_gate_icons)
+		gate_head.add_child(_clock_label)
+		_hold_box.add_child(gate_head)
 	elif _is_supply():
 		var supply_head := HBoxContainer.new()
 		supply_head.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -475,7 +492,7 @@ static func has_campaign_setup_tip(encounter: Dictionary) -> bool:
 			or encounter.get("goal", "") != "eliminate" or int(encounter.get("range_penalty", 0)) > 0:
 		return false
 	for key: String in ["split_actor", "magnet_actor", "mirror_actor", "gust_pattern", "cable_poles", \
-			"light_cells", "current_cells", "net_charge_actor", "blocked_cells", "hot_cells", "conceal_cells"]:
+			"light_cells", "current_cells", "net_charge_actor", "blocked_cells", "hot_cells", "conceal_cells", "gate_routes"]:
 		if encounter.has(key):
 			return false
 	return not String(GameData.stage(encounter.id).get("tip", "")).is_empty()
@@ -483,7 +500,22 @@ static func has_campaign_setup_tip(encounter: Dictionary) -> bool:
 
 func _refresh_setup() -> void:
 	BattleMusic.begin(self)
-	if _is_supply():
+	if _is_gate():
+		_gate_notice_left=0.0
+		_gate_notice_text=""
+		# This is a terminal non-payable setup sim. Start builds a fresh real sim.
+		sim=DogBattle.setup_view(stage,formation,squad,foe_pm)
+		var valid:=sim!=null and DogBattle.check(stage,formation,squad,foe_pm)==""
+		start_button.disabled=not valid
+		UiTheme.set_gold(start_button,valid)
+		start_button.tooltip_text="" if valid else Gate.tr2("Đội hình không hợp lệ. Bấm xếp lại.","Invalid formation. Reset to arrange your dogs.")
+		if sim==null:
+			board.hide()
+			_text_label.text=start_button.tooltip_text
+			_text_label.accessibility_name=_text_label.text
+			return
+		board.show()
+	elif _is_supply():
 		_supply_display_tick = 0
 		_supply_notice_left = 0.0
 		_supply_notice_text = ""
@@ -535,6 +567,14 @@ func _refresh_setup() -> void:
 		if _selected >= 0: _show_unit_card(_selected)
 		_text_label.text = start_button.tooltip_text if start_button.disabled else (Lamps.tr2("Chạm một ô bên mình để đổi vị trí.", "Tap another allied tile to swap places.") if _selected >= 0 else OdLocale.text(GameData.stage(int(stage.id)).get("tip", "")))
 		_text_label.accessibility_name = _text_label.text
+	elif _is_gate():
+		if _selected>=0:
+			_show_unit_card(_selected)
+			_text_label.text=Gate.tr2("Chạm ô dấu hoặc ô trống để dời cún.","Tap a plate or open tile to move.")
+		else:
+			_text_label.text=board.gate_view.teaching()
+		_text_label.tooltip_text=(_text_label.tooltip_text+" "+Gate.detail()).strip_edges()
+		_text_label.accessibility_name=_text_label.text+" "+_text_label.tooltip_text
 	elif _is_supply():
 		if _selected >= 0:
 			_show_unit_card(_selected)
@@ -682,6 +722,20 @@ func tap_cell(cell: int) -> void:
 		return
 	if sim == null or ((_is_relay() or _is_paired()) and cell in stage.get("blocked_cells", [])):
 		return
+	if _is_gate():
+		if cell<0 or cell>=Board.COLS*Board.ROWS:return
+		# A gate (opponent half) or an empty unselected plate only explains,
+		# never changes formation or routes. Occupied allied plates select pups.
+		if cell in Gate.GATES or (cell in Gate.PLATES and _selected<0 and not formation.has(cell)):
+			_selected=-1
+			_refresh_setup()
+			if sim==null:return
+			board.range_id=-1
+			board.set_setup_preview({})
+			board.show_card(board.gate_view.cell_name(cell),board.gate_view.cell_detail(cell),true)
+			_text_label.text=Gate.tr2("Đặt cún lên dấu để chọn lối.","Place a pup on a plate to choose a route.")
+			_text_label.accessibility_name=_text_label.text+" "+Gate.detail()
+			return
 	if _is_supply():
 		if cell < 0 or cell>=Board.COLS*Board.ROWS: return
 		if cell in stage.get("blocked_cells",[]):
@@ -732,7 +786,7 @@ func tap_cell(cell: int) -> void:
 		if here >= 0:
 			formation[here] = from
 		_selected = -1
-		if _is_supply() and not DogBattle.check(stage,formation,squad,foe_pm).is_empty():
+		if (_is_supply() or _is_gate()) and not DogBattle.check(stage,formation,squad,foe_pm).is_empty():
 			formation.assign(previous)
 			_refresh_setup()
 			return
@@ -758,12 +812,12 @@ func reset_formation() -> void:
 	formation = DEFAULT_CELLS.slice(0, squad.size())
 	if _is_supply(): _repair_supply_formation()
 	_selected = -1
-	if not _is_relay() and not _is_paired() and (not _is_supply() or DogBattle.check(stage,formation,squad,foe_pm).is_empty()): formation_changed.emit(formation)
+	if not _is_relay() and not _is_paired() and (not (_is_supply() or _is_gate()) or DogBattle.check(stage,formation,squad,foe_pm).is_empty()): formation_changed.emit(formation)
 	_refresh_setup()
 
 
 func start() -> void:
-	if _is_supply() and not DogBattle.check(stage,formation,squad,foe_pm).is_empty(): return
+	if (_is_supply() or _is_gate()) and not DogBattle.check(stage,formation,squad,foe_pm).is_empty(): return
 	if (coach_step >= 0 and coach_step < 2) or (_is_relay() and not _relay_legal()) or (_is_paired() and not DogBattle.check(stage, formation, squad, foe_pm).is_empty()):
 		return
 	if _is_relay():
@@ -809,12 +863,17 @@ func start() -> void:
 	_supply_display_tick = 0
 	_supply_notice_left = 0.0
 	_supply_notice_text = ""
+	_gate_notice_left=0.0
+	_gate_notice_text=""
 	_lamp_prev = 0
 	_lamp_reset_until = -1
 	_lamp_reset_text = ""
 	_text_label.text = Relay.tr2("Bảo vệ cún mang thư tới đèn cuối.", "Protect the carrier to the final lamp.") if _is_relay() else OdLocale.text("Thanh vàng (lượt) đầy → cún tự đánh.")
 	if _is_paired(): _text_label.text = Lamps.tr2("Hai cún giữ đúng đèn, không có quái kề bên.", "Keep both dogs on their matching lamps, with no foe beside either.")
 	if _is_supply(): _text_label.text = Supply.goal_text()
+	if _is_gate():
+		_text_label.text=Gate.goal_text()
+		_text_label.accessibility_name=_text_label.text+" "+Gate.detail()
 	_update_status()
 	_intro_left = INTRO_MS
 	fight_started.emit()
@@ -872,6 +931,11 @@ func _process(delta: float) -> void:
 			_freeze_left = Director.HITSTOP_MS
 	board.advance(ms, speed)
 	sfx.advance(ms)
+	if _is_gate() and _gate_notice_left>0.0 and mode==Mode.FIGHT:
+		_gate_notice_left=maxf(0.0,_gate_notice_left-ms)
+		if _gate_notice_left==0.0 and _text_label.text==_gate_notice_text:
+			_text_label.text=Gate.goal_text()
+			_text_label.accessibility_name=_text_label.text+" "+Gate.detail()
 	if _is_supply() and _supply_notice_left>0.0 and mode==Mode.FIGHT:
 		_supply_notice_left = maxf(0.0,_supply_notice_left-ms)
 		if _supply_notice_left==0.0 and _text_label.text==_supply_notice_text:
@@ -935,7 +999,11 @@ func _drain() -> void:
 func _play_next() -> void:
 	var event: Dictionary = _queue.pop_front()
 	var before := board.supply_view.serial
+	var gate_before:=board.gate_view.serial
 	var played := Director.play(board, event, speed)
+	if _is_gate() and board.gate_view.serial!=gate_before:
+		_gate_notice_text=board.gate_view.receipt()
+		_gate_notice_left=1100.0
 	if _is_supply():
 		_supply_display_tick = int(event.tick)
 		if board.supply_view.serial != before:
@@ -951,6 +1019,11 @@ func _play_next() -> void:
 		if board.supply_view.serial!=before or _supply_notice_left>0.0:
 			_text_label.text = _supply_notice_text
 			_text_label.accessibility_name = _text_label.text
+		_update_status()
+	if _is_gate():
+		if board.gate_view.serial!=gate_before or _gate_notice_left>0.0:
+			_text_label.text=_gate_notice_text
+			_text_label.accessibility_name=_text_label.text+" "+Gate.detail()
 		_update_status()
 	if played.sound != "":
 		sfx.play(played.sound, played.sound_delay)
@@ -993,7 +1066,7 @@ func _tower_deadline() -> bool:
 
 
 func _update_status() -> void:
-	if _is_supply():
+	if _is_supply() or _is_gate():
 		var dogs := 0
 		var foes := 0
 		for tok: Board.UnitToken in board.tokens:
@@ -1030,6 +1103,11 @@ func _update_status() -> void:
 		_clock_label.accessibility_name = _clock_label.text + " " + Supply.goal_text()
 		_clock_label.tooltip_text = Supply.goal_text()
 		_supply_icons.queue_redraw()
+	elif _is_gate():
+		_clock_label.text=board.gate_view.status(mode==Mode.SETUP,formation)
+		_clock_label.accessibility_name=board.gate_view.accessible()
+		_clock_label.tooltip_text=_clock_label.accessibility_name+" "+Gate.detail()
+		_gate_icons.queue_redraw()
 	elif stage.goal == "hold":
 		_clock_label.text = OdLocale.text("Trận %s / 90 giây · giữ 2/3 cọc", UiTheme.seconds(sim.tick * DogBattle.TICK_MS))
 		_ally_label.text = OdLocale.text("● Đàn %s / 20s", UiTheme.seconds(sim.hold_ms[0]))
@@ -1122,6 +1200,10 @@ func _exit_tree() -> void:
 		finish_loading()
 	BattleMusic.end(self)
 	_close_overlays()
+
+func _is_gate() -> bool:
+	return Gate.active(stage)
+
 
 func _is_supply() -> bool:
 	return Supply.active(stage)
