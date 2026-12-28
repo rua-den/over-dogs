@@ -1,0 +1,171 @@
+{
+  "source_root": "a10a9848a63b98aafc15ba6bfd10f51552b9f86b",
+  "source_game_tree": "50cf1d6b256e1830807223a966d109b51a562b1c",
+  "source_commit": "67c80a8137f5374136e58d7698c827e0029f7a44",
+  "run_id": 52223150264,
+  "artifact_zip_crc": "PASS",
+  "artifact_metadata": {
+    "deploy": {
+      "id": 18021211670,
+      "digest": "sha256:b56986ae6ee3614884c91d32dc23746be2090385ffa3e8550db8e4e62c4f7b43",
+      "size_in_bytes": 34471983
+    },
+    "proof": {
+      "id": 18019659631,
+      "digest": "sha256:33842a0a8c6d9d08b582464d989bec991a44e7e84f4efa7658c8a0320e82fa6c",
+      "size_in_bytes": 15733820
+    }
+  },
+  "files_verified": {
+    "engine.bin": "c69e90b67795bbefcc0346fcf9542fc9182c793ec6c07d0a34333bc53068d486",
+    "index.apple-touch-icon.png": "1d969b73ffc92f8798c19fd3cbd28197d5d28b41262616777736d39c45fa6c02",
+    "index.audio.position.worklet.js": "9563a71ccf01e408b2ca37f5a0c9945a49f03c24971c3c7b88bc0c8f047a74a9",
+    "index.audio.worklet.js": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+    "index.html": "ed9de5cea91ef738625ecd7f9d5bc2045348fca49ba1cb9fe0115cef618a3790",
+    "index.icon.png": "aebb196618478f854db2173b3915871a57b3b1b9b3bd0331753aa91443fe77f9",
+    "index.js": "f33cfbaba74a92b9948978f26cbc5ab1cdf3630704d735c3d68c196086f5319e",
+    "index.pck": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+    "index.png": "939d5d8091785cb41780d43376c0de70d45673a4e47051b66f78ca5912ee648d",
+    "milo-run.png": "22defb5a60603b496adc946fc3161bd1c66e47969f82485ac91534f8ba6ba47d"
+  },
+  "pck_size": 23636436,
+  "pck_sha256": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+  "all_pck_md5": "PASS",
+  "previous_payloads_byte_identical": 781,
+  "delta": 98624,
+  "reserve": 363564,
+  "old_uids": 376,
+  "new_ctex_sha256": "f33b7e724a3160994005cf691661e2fdde9a31439958cc467a1db32f79381cc9",
+  "browser_cases": [
+    {
+      "case": "candidate-mouse-reduce",
+      "variant": "candidate",
+      "input": "mouse",
+      "motion": "reduce",
+      "snapshots": 15,
+      "exact_transfer_sha256": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+      "exact_transfer_bytes": 23636436,
+      "result": "PASS"
+    },
+    {
+      "case": "candidate-mouse-no-preference",
+      "variant": "candidate",
+      "input": "mouse",
+      "motion": "no-preference",
+      "snapshots": 15,
+      "exact_transfer_sha256": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+      "exact_transfer_bytes": 23636436,
+      "result": "PASS"
+    },
+    {
+      "case": "candidate-touch-reduce",
+      "variant": "candidate",
+      "input": "touch",
+      "motion": "reduce",
+      "snapshots": 15,
+      "exact_transfer_sha256": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+      "exact_transfer_bytes": 23636436,
+      "result": "PASS"
+    },
+    {
+      "case": "candidate-touch-no-preference",
+      "variant": "candidate",
+      "input": "touch",
+      "motion": "no-preference",
+      "snapshots": 15,
+      "exact_transfer_sha256": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+      "exact_transfer_bytes": 23636436,
+      "result": "PASS"
+    },
+    {
+      "case": "candidate-debug-mouse-reduce",
+      "variant": "candidate-debug",
+      "input": "mouse",
+      "motion": "reduce",
+      "snapshots": 15,
+      "exact_transfer_sha256": "d81ebb0ed0139d0987c9b7ecc4d4ba20c886044c0d34eaebf41ee45e0a5fc4c2",
+      "exact_transfer_bytes": 23636436,
+      "result": "PASS"
+    },
+    {
+      "case": "candidate-debug-mouse-no-preference",
+      "variant": "candidate-debug",
+      "input": "mouse",
+      "motion": "no-preference",
+      "snapshots": 15,
+      "exact_transfer_sha256": "d81ebb0ed0139d0987c9b7ecc4d4ba20c886044c0d34eaebf41ee45e0a5fc4c2",
+      "exact_transfer_bytes": 23636436,
+      "result": "PASS"
+    }
+  ],
+  "browser": "140.0.7339.16",
+  "capabilities": {
+    "webgl2": true,
+    "wasm": true,
+    "gzip": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "status": "PASS",
+  "physical_android": "NOT_RUN",
+  "actual_deployed_candidate_native_decode": {
+    "additional_mips": 9,
+    "bounds": [
+      [
+        30,
+        58,
+        98,
+        119
+      ],
+      [
+        30,
+        56,
+        98,
+        119
+      ],
+      [
+        14,
+        67,
+        114,
+        120
+      ],
+      [
+        14,
+        64,
+        114,
+        119
+      ],
+      [
+        16,
+        63,
+        112,
+        120
+      ],
+      [
+        16,
+        60,
+        111,
+        120
+      ],
+      [
+        33,
+        47,
+        95,
+        120
+      ],
+      [
+        33,
+        44,
+        95,
+        120
+      ]
+    ],
+    "bytes_decoded": 699052,
+    "format": 5,
+    "sha256_decoded_all_mips": "1d664851595f23d73bab74e88a17677ecc163ff8a86eab8b537a2482b7be77bf",
+    "size": [
+      256,
+      512
+    ]
+  },
+  "engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a"
+}

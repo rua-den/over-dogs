@@ -1,0 +1,69 @@
+{
+  "base_game": "ee4cf4ec6523b20b2f41bd38f0312055c05e0ca4",
+  "candidate_game": "67c80a8137f5374136e58d7698c827e0029f7a44",
+  "verdict": "GO — independently repeated gameplay/economy/save parity on official CI artifact18021211670 after prior local candidate; not actual public deployment or physical Android.",
+  "official_engine": "4.8.stable.official.6b1d9928d",
+  "base_bytes": 23537812,
+  "base_sha256": "a1ff112f28354e2fe98fc1cf7a2927d95899204b33a01de054a98c9803dcb753",
+  "candidate_local_bytes": 23636436,
+  "candidate_local_sha256": "d15592962209dbbd9809de83dbbb2e02831f6d223cc01eaa17b4a46dbe82723d",
+  "old_stages": 86,
+  "represented_formations": 172,
+  "event_off_runs_per_build": 172,
+  "event_on_runs_per_build": 172,
+  "ticks_in_recorded_fights_per_build": 14715,
+  "events_per_build": 10249,
+  "result_and_event_rows_byte_equal": true,
+  "rows_file_sha256": "96f0ec4b5b4b8e2bd95eb16c69ed7bb5404b02c42afe5818895d7ff68ef49b98",
+  "affected": {
+    "41": 2,
+    "42": 2,
+    "43": 2,
+    "44": 1,
+    "45": 2,
+    "46": 2,
+    "47": 2,
+    "48": 2,
+    "49": 2,
+    "50": 2,
+    "52": 1
+  },
+  "receipt_stage_range": [
+    41,
+    52
+  ],
+  "receipt_count": 12,
+  "receipt_and_save_rows_byte_equal": true,
+  "receipt_json_sha256": "f2deb9b366f4af72232ec61e20eb73d66c495b5201c094589d4f0640fda9a8f9",
+  "receipt_limitations": "Receipt lane used natural victories under selected overleveled fixture, not a player progression/balance claim; base scenario parity uses a level26 star1 five-dog fixture. First-stage provisioning through M40 used receipt helpers only. No human or physical device test.",
+  "allowance": {
+    "cap": 24000000,
+    "reserve": 250000,
+    "after_candidate_available_above_reserve": 113564,
+    "provisional_C15_budget": 95000,
+    "after_C15_contingency_above_reserve": 18564
+  },
+  "scripts": {
+    "old_gameplay.gd": "fd042f8de9ae796dae76d98032731534909bf0a84ade1b69514834393ae6ff8a",
+    "old_receipts.gd": "3823ade8adb53d877d95ca97bf03d2cc7c81a0f8b6e36322549722d064a902fd"
+  },
+  "candidate_tree_files_changed": 13,
+  "official_ci_run": 52223150264,
+  "official_deploy_artifact": 18021211670,
+  "official_candidate_sha256": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+  "local_vs_official_pack": {
+    "local_sha": "d15592962209dbbd9809de83dbbb2e02831f6d223cc01eaa17b4a46dbe82723d",
+    "official_sha": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+    "paths": 789,
+    "same_payloads": 787,
+    "uids_equal": 377,
+    "generated_differing_paths": [
+      ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+      ".godot/uid_cache.bin"
+    ]
+  },
+  "official_repeat_trace_equal": true,
+  "official_repeat_receipts_save_equal": true,
+  "c15_pilot_handoff_sha256": "e30be984f1327721aff5a6b8571270f72d2d62e4a901f8daa081faf2e6f738d3",
+  "c15_old_frontier_fixture_checks": 349
+}

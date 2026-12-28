@@ -1,0 +1,11 @@
+{
+  "local_sha": "d15592962209dbbd9809de83dbbb2e02831f6d223cc01eaa17b4a46dbe82723d",
+  "official_sha": "ad001b40a92f778d2576c39600274c02f9bdf04e803c303ef81b8db5175e5172",
+  "paths": 789,
+  "same_payloads": 787,
+  "uids_equal": 377,
+  "generated_differing_paths": [
+    ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+    ".godot/uid_cache.bin"
+  ]
+}
