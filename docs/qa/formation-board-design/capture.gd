@@ -53,8 +53,16 @@ func tap(b: Button) -> bool:
 	var release:=press.duplicate() as InputEventMouseButton
 	release.pressed=false;root.push_input(release,true);await settle()
 	return true
+func dispose_app():
+	if not is_instance_valid(app):return
+	for node:Node in app.find_children("*","AudioStreamPlayer",true,false):
+		node.stop()
+		node.stream=null
+	await create_timer(0.1,true,false,true).timeout
+	app.free()
+	await settle(2)
 func mount(claimed:int, suffix:String) -> bool:
-	if is_instance_valid(app): app.free();await settle(2)
+	await dispose_app()
 	var data:Dictionary=SaveStore.default_state()
 	var p:=Player.new(data.player,func():return DAY)
 	p.set_dog_name("Vàng")
@@ -148,6 +156,39 @@ func route(lang:String,sz:Vector2i,n:int):
 	for u:Dictionary in b.squad:ids.append(u.id)
 	ck(ids==original_roster and b.formation==original.slice(0,ids.size()),"same identities and saved cells on battle")
 	await shot(tag+"-battle",{"stage":stage,"team":ids,"cells":b.formation.duplicate(),"screen":"battle setup","board":wire(phys(b.board))})
+func late_pack():
+	# Existing earned M90 test fixture, not an owner's save and not a newly earned playthrough.
+	root.size=Vector2i(320,568);await settle()
+	if not ck(OdLocale.change("vi")==OK,"VN bench review"):return
+	await dispose_app()
+	app=MAIN.instantiate();app.save_directory="user://formation-design-earned-m90"
+	var src:="res://tests/fixtures/c16-pilot/2/save.json"
+	if not ck(FileAccess.get_sha256(src)=="91331f66a987ad1e613defd42e6c6a551c35865d26e9a4fdb832e9519764f1bd","actual earned fixture pin"):return
+	if not ck(DirAccess.make_dir_recursive_absolute(app.save_directory)==OK and DirAccess.copy_absolute(ProjectSettings.globalize_path(src),ProjectSettings.globalize_path(app.save_directory.path_join("save.json")))==OK,"disposable copy"):return
+	app.today=func():return DAY
+	app.playtest_enabled=false;app.bench_enabled=false;root.add_child(app);await settle()
+	if not ck(app.screen_name=="home" and app.state.player.claimed==90 and app.state.player.dogs.size()==11,"earned 11-dog Yard"):return
+	if not await tap(app.screen.team_button):return
+	var t:Control=app.screen
+	board_assert(t)
+	var visibleRect:=Rect2(Vector2.ZERO,Vector2(root.size))
+	var farthest:Button
+	var chosen:=""
+	for id:String in t.dog_buttons:
+		if id in t.picked:continue
+		var b:Button=t.dog_buttons[id]
+		if farthest==null or phys(b).position.y>phys(farthest).position.y:
+			farthest=b;chosen=id
+	if not ck(farthest!=null and phys(farthest).position.y>phys(t.board_cells[29]).end.y,"real distant reserve in long roster"):return
+	if not await tap(farthest):return
+	var source:=int(t.cells[0])
+	if not ck(visibleRect.grow(1.0).encloses(phys(t.board_cells[source])),"chosen reserve: old position still fully visible at 320"):return
+	var m:=stats(t);m["selected_reserve"]=chosen;m["scrolling_long_roster"]=true
+	await shot("vi-320-568-earned11-reserve",m)
+	if not await tap(t.board_cells[source]):return
+	if not ck(t.picked[0]==chosen and t.dog_at(source)==chosen,"new reserve replaces old position with one tap"):return
+	m=stats(t);m["selected_reserve"]=chosen
+	await shot("vi-320-568-earned11-applied",m)
 func run():
 	var args:=OS.get_cmdline_user_args()
 	var h:=OS.get_environment("XDG_DATA_HOME")
@@ -158,10 +199,11 @@ func run():
 	OdLocale.preference_path="user://formation-design-locale.cfg"
 	for cfg:Array in [["vi",Vector2i(320,568),4],["en",Vector2i(412,915),4],["vi",Vector2i(412,915),1],["en",Vector2i(320,568),1],["vi",Vector2i(1872,1079),4]]:
 		await route(cfg[0],cfg[1],cfg[2])
-	if is_instance_valid(app):app.free();await settle(2)
-	ck(frames.size()==15,"five real routes: first fold, focused draft, actual Battle")
+	if kind=="after":await late_pack()
+	await dispose_app()
+	ck(frames.size()==(17 if kind=="after" else 15),"five real routes: first fold, focused draft, actual Battle")
 	var f:=FileAccess.open(out.path_join("visual.json"),FileAccess.WRITE)
-	if f!=null:f.store_string(JSON.stringify({"kind":kind,"checks":checks,"failures":errors,"display":DisplayServer.get_name(),"frames":frames,"test_profile":"synthetic early claims via Player, no user data; screenshot and UI inputs from unmodified MainScene"}, "\t"));f.close()
+	if f!=null:f.store_string(JSON.stringify({"kind":kind,"checks":checks,"failures":errors,"display":DisplayServer.get_name(),"frames":frames,"test_profile":"early test profiles use synthetic Player claims; the long-roster case is the pinned earned M90 test fixture; no user data. Unmodified native MainScene."}, "\t"));f.close()
 	else:errors+=1
 	print("FORMATION DESIGN ACTUAL_NATIVE kind=",kind," checks=",checks," failures=",errors," frames=",frames.size())
 	quit(0 if errors==0 else 1)
