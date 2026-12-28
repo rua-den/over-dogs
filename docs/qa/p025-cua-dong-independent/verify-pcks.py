@@ -74,7 +74,7 @@ def main():
     before_foes=json.loads(base["data/foes.json"]);old_uid=uids(base[UID]);assert len(old_uid)==378
     stock=pathlib.Path(stock_new).read_bytes();assert stock[:4]==b"GST2"
     rows=[];variants=[]
-    required={"data/foes.json","ui/sprite_db.gdc","ui/screens/foe_preview.gdc","project.binary"}
+    required={"data/foes.json","assets/sprites/idle-catalog.json","ui/screens/foe_preview.gdc","project.binary"}
     allowed=required|{UID,SCENE}
     added={new,source+".import"}
     for i,p in enumerate(candidate_files):
@@ -94,6 +94,11 @@ def main():
         assert len(chosen)==1 and chosen[0]["art"]=="kiln-crab"
         chosen[0]["art"]="cua-dong";chosen[0]["art_note"]="Cua đồng v001 · atlas Idle riêng, 4 hướng × 2 pose; chưa có Run/Bite riêng."
         assert old_copy==new_foes
+        old_catalog=json.loads(base["assets/sprites/idle-catalog.json"])
+        new_catalog=json.loads(ep["assets/sprites/idle-catalog.json"])
+        assert "cua-dong" not in old_catalog["foes"]
+        old_catalog["foes"]["cua-dong"]={"file":"res://"+source,"cell":128,"pivot":[64,119],"ms":[480,420]}
+        assert old_catalog==new_catalog
         for id in ["cua-gom","cua-da"]:
             assert [x for x in new_rows if x["id"]==id][0]["art"]=="kiln-crab"
         delta=len(raw)-len(base_raw)
