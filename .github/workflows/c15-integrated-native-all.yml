@@ -1,7 +1,7 @@
-name: C15 integrated exact full native and preserved old258 oracle
+name: Patch023 integrated exact full native and preserved old258 oracle
 on:
   push:
-    branches: [qa/c15-independent]
+    branches: [qa/p023-independent]
     paths: [docs/qa/c15-independent/integrated-target.json]
 permissions: {contents: read, actions: read}
 jobs:
@@ -132,7 +132,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: c15-integrated-all-native-${{ github.sha }}
+          name: p023-independent-all-native-${{ github.sha }}
           path: ${{ runner.temp }}/c15-integrated-native-all
           retention-days: 14
           if-no-files-found: error
