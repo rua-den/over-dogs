@@ -1,0 +1,117 @@
+{
+  "actual_png_count": 140,
+  "artifact": 18114325842,
+  "artifact_sha256": "8f7a3b82695545686d660f55baf82d3aa5dcd33cdba06952b52217a8ffc54f74",
+  "before_screenshots": {
+    "../patch029/oc-retest-2026-12-28/live-wave-5.png": "94a08f5c0742131d20db98b1c0f97f95d2da3dbfdff8c2cb79a90498f7981d2c",
+    "../patch029/oc-retest-2026-12-28/setup-wave-5.png": "634384e467b637c9a2f731e30f8894391e499c384c19cc3ddf50b24bbdcd0f71",
+    "../patch029/oc-retest-2026-12-28/yard-after-five.png": "d5421a87a80889d5da4c3153a9a0c3e0245aa1e4904898d86198487c6497d197"
+  },
+  "bytes": 23346016,
+  "candidate": "4eaffcb60fc055fbcf2862887104b385c9df25e9",
+  "game_tree": "f3ef17f5ceabac35d323b2310919c397bd5c474f",
+  "hosted_pck_sha256": "fc76b4a05aadf2ae775a0002a83f8f950e8407dfe2b2253c01a73075e998078c",
+  "main_ancestor": "a60086798e2fe75be2322f861608e74dc741ab5f",
+  "native": {
+    "design-en-320": {
+      "checks": 228,
+      "dock_logical_px": 110,
+      "dock_physical_px": 97.6250305175781,
+      "failures": [],
+      "frames": 14,
+      "render": "X11"
+    },
+    "design-en-412": {
+      "checks": 228,
+      "dock_logical_px": 110,
+      "dock_physical_px": 125.969970703125,
+      "failures": [],
+      "frames": 14,
+      "render": "X11"
+    },
+    "design-vi-1280": {
+      "checks": 228,
+      "dock_logical_px": 110,
+      "dock_physical_px": 123.75,
+      "failures": [],
+      "frames": 14,
+      "render": "X11"
+    },
+    "design-vi-320": {
+      "checks": 228,
+      "dock_logical_px": 110,
+      "dock_physical_px": 97.6250305175781,
+      "failures": [],
+      "frames": 14,
+      "render": "X11"
+    },
+    "design-vi-412": {
+      "checks": 228,
+      "dock_logical_px": 110,
+      "dock_physical_px": 125.969970703125,
+      "failures": [],
+      "frames": 14,
+      "render": "X11"
+    }
+  },
+  "run": 52446877031,
+  "runner_source": "f78e1ac679a9c79d8eefd87a8472ee943637521e",
+  "screenshots": {
+    "design-vi-320/modes.png": "3ad57f70dcaf33d6b0d5953343951bb8f78d01517b0ee83c947fe92f8aef1980",
+    "design-vi-320/w5-boss-inspector.png": "7e7dd4dd2da2d4930e0c553416eb06e059402e6e86ab534638decb9e064f83d2",
+    "design-vi-320/w5-live-initial.png": "8832e25273da3f9ad8af142da915fc68666380ca974c5a445a12f0c28cc3d948",
+    "design-vi-320/w5-paused-speed-4.png": "6cf3a5d9039ee6a515fb812c5a19f6f506287a76d9a3109ff3531add1c901a97",
+    "design-vi-320/w5-setup.png": "b854df60c98267d8a8051400bc8cd8978aac8970d0f402426f89cdb2f9117ed2",
+    "design-vi-320/yard.png": "00ad2243727628112221ac8fa913f80274c83d4a19544b69f3ad48ab686f13d1",
+    "web-small-vi/01-yard.png": "5fa6d77334d378fad825dbeed180f215794b6af21d139511fb868f7a8cf9864b",
+    "independent-web-vi320/yard-five.png": "c883136e0846ae61d571e909090ee6cf3ab8d0b15673653257477047bd680231",
+    "independent-web-vi320/live-x4-wave-5.png": "176173e780514bd9e46017ca9d1dbbf5605b08e3f7fbf163cc626ca21903e3c9",
+    "independent-web-vi320/cold-wave6.png": "9c22161065be2e438ba791d89bee788006608daceb748c8d847c8d6eb524b238"
+  },
+  "source_tracking": "Git compare main→candidate: ahead 4, behind 0, 28 files (including plan) before evidence-only documentation.",
+  "version": "29.12.2026-patch001",
+  "web": {
+    "web-large-en": {
+      "browser": "140.0.7339.16",
+      "earned_wave_watermark": 2,
+      "errors": [],
+      "frames": 15,
+      "input": "mouse",
+      "locale": "en",
+      "matched_complete_response_bodies": 2,
+      "pck_full_gets": 2,
+      "verdict": "PASS"
+    },
+    "web-small-vi": {
+      "browser": "140.0.7339.16",
+      "earned_wave_watermark": 2,
+      "errors": [],
+      "frames": 15,
+      "input": "touch",
+      "locale": "vi",
+      "matched_complete_response_bodies": 2,
+      "pck_full_gets": 2,
+      "verdict": "PASS"
+    }
+  },
+  "local_independent_qa": {
+    "pck_sha256": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+    "pck_bytes": 23346016,
+    "source": "Separate official local exports at exact final SHA, not the CI artifact.",
+    "routes": [
+      "Release / VI320 touch",
+      "Debug / EN412 mouse"
+    ],
+    "per_route": {
+      "full_gets": 2,
+      "inputs": 34,
+      "frames": 31,
+      "wins": 5,
+      "cold_wave": 6,
+      "rice_earned": 2800,
+      "stone_earned": 17
+    },
+    "trace_set": "91 campaign + 30 tower + 3 weekly + 6 expedition",
+    "trace_sha256": "0c2487618ea064f2037f1a0b9eff7c22fc991d489515af68fb7ec7cc071755a8"
+  }
+}
