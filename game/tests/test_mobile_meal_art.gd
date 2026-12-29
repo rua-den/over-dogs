@@ -59,7 +59,11 @@ func run() -> void:
 			await settle()
 			var nav: Button = app.screen.map_button
 			var scale_by := root.get_screen_transform().get_scale().abs()
-			ck(nav.size.x == 76 and nav.size.y >= 52, "compact labeled yard toolbar")
+			var dock := nav.get_parent() as HBoxContainer
+			var available := dock.size.x - 3 * dock.get_theme_constant("separation")
+			ck(dock.get_child_count() == 4 and absf(nav.size.x - available / 4.0) <= 1 and nav.size.y >= 52, "four destinations evenly share the available dock")
+			for destination: Button in [app.screen.dogs_button, app.screen.bag_button, app.screen.team_button, nav]:
+				ck(absf(destination.size.x - nav.size.x) <= 1 and dock.get_global_rect().encloses(destination.get_global_rect()), "each destination fits its equal share")
 			ck(minf(nav.size.x*scale_by.x,nav.size.y*scale_by.y)>=44, "yard map tap >=44 physical px")
 			ck(nav.icon.get_width()>=64 and nav.texture_filter==CanvasItem.TEXTURE_FILTER_LINEAR,"sharp hi-DPI nav")
 			for id: String in Player.MEALS:

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # A read-only evidence collector. Outputs never become game assets. No publish credentials.
 set -euo pipefail
-ref=d482e7db8ad81f80149743d43a8350c941f65b76
+ref=4eaffcb60fc055fbcf2862887104b385c9df25e9
 test "$(git rev-parse "$ref:game")" = "$(git rev-parse HEAD:game)"
 git diff --exit-code "$ref" -- game
 out="$RUNNER_TEMP/proof"
@@ -39,6 +39,12 @@ for mode in 'small vi' 'small en' 'large vi' 'large en'; do
   xvfb-run -a -s '-screen 0 1440x1200x24 -nolisten tcp' "$godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script res://tests/test_expedition_ui.gd -- "$dest" "$size" "$lang" win > "$dest/run.log" 2>&1
   grep -q 'PASS Expedition UI' "$dest/run.log"
   test -s "$dest/yard.png" && test -s "$dest/yard-entry-modes.png" && test -s "$dest/setup.png"
+done
+for design in 'vi 320 568' 'en 320 568' 'vi 412 915' 'en 412 915' 'vi 1280 720'; do
+  read -r lang width height <<< "$design"
+  dest="$out/design-$lang-$width"; mkdir -p "$dest"
+  xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' "$godot" --path game --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$PWD/docs/qa/p030-review/probe.gd" -- "$dest" "$lang" "$width" "$height" > "$dest/run.log" 2>&1
+  python3 -c 'import sys,json; d=json.load(open(sys.argv[1])); assert not d["failures"] and d["render"]!="headless" and len(d["captures"])>=8,d' "$dest/design-receipt.json"
 done
 npm install --prefix "$RUNNER_TEMP/js" --ignore-scripts --no-audit --no-fund --no-save playwright@1.55.0 pngjs@7.0.0
 export NODE_PATH="$RUNNER_TEMP/js/node_modules"
