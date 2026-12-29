@@ -1,0 +1,2986 @@
+{
+  "version": "29.12.2026-patch003",
+  "candidate": {
+    "source": "29a870baf06e59c5febeaaff10807daf37cf596b",
+    "game_tree": "de2df3fdb6d036ad5a7c208c3efa59a0cba5702e"
+  },
+  "baseline": {
+    "source": "ccf0b61929cec0d35e20c5fb963d5910bf385a72",
+    "game_tree": "5572e590578a9ec98432fab83ef1d1fee3ac9975"
+  },
+  "branch": "work/ux-profile-settings-p032",
+  "publication": "HOLD — exact private candidate; no public deploy",
+  "hosted": {
+    "run_id": 52454198963,
+    "url": "https://github.com/rua-den/over-dogs/actions/runs/52454198963",
+    "runner_commit": "438cc94b815cc7b411fc5dfde3357e6f044d6123",
+    "artifact_id": 18117516045,
+    "artifact_bytes": 25435879,
+    "artifact_sha256": "c1f1a8af0ce316558dcda2597bdb2f90ca9e0ebb854895222e7ad9279cdc0d34",
+    "godot_binary_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+    "godot_version": "4.8.stable.official.6b1d9928d",
+    "probe_sha256": "14df01866fc30e32897c6de05d57716f4e3a7bfe625a1975ec32e3a0aecbff03",
+    "matrices": 10,
+    "checks": 5502,
+    "actual_framebuffers": 180,
+    "matrix_receipts": [
+      {
+        "case": "after-en-320",
+        "checks": 604,
+        "frames": 18,
+        "renderer": "X11",
+        "failures": 0,
+        "profile_hero": [
+          110.222221374512,
+          44.375,
+          99.555549621582,
+          99.3999938964844
+        ],
+        "profile_pinned": [
+          7.11111116409302,
+          44.375,
+          305.777770996094,
+          99.3999938964844
+        ],
+        "profile_loadout": [
+          7.11111116409302,
+          44.375,
+          305.777770996094,
+          99.3999938964844
+        ],
+        "profile_skill": [
+          16,
+          295.537506103516,
+          280.888885498047,
+          141.112518310547
+        ],
+        "profile_skill_details": [
+          16,
+          295.537506103516,
+          280.888885498047,
+          49.7000122070312
+        ],
+        "profile_slot_rects": {
+          "collar": [
+            7.11111116409302,
+            52.3624992370605,
+            99.5555572509766,
+            40.8250007629395
+          ],
+          "band": [
+            7.11111116409302,
+            94.9625015258789,
+            99.5555572509766,
+            40.8250045776367
+          ],
+          "vest": [
+            213.33332824707,
+            52.3624992370605,
+            99.5555572509766,
+            40.8250007629395
+          ],
+          "paws": [
+            213.33332824707,
+            94.9625015258789,
+            99.5555572509766,
+            40.8250045776367
+          ]
+        },
+        "settings_locale": [
+          16,
+          76.3249969482422,
+          140.444442749023,
+          46.1499938964844
+        ],
+        "settings_sound": [
+          16,
+          145.550003051758,
+          288,
+          46.1499938964844
+        ],
+        "settings_pace": [
+          16,
+          237.849990844727,
+          90.6666641235352,
+          46.1500091552734
+        ],
+        "settings_handbook": [
+          7.11111116409302,
+          298.199981689453,
+          305.777770996094,
+          46.1499938964844
+        ],
+        "settings_version": [
+          60.4444465637207,
+          528.950012207031,
+          252.444442749023,
+          17.75
+        ],
+        "exit_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "after-en-412",
+        "checks": 593,
+        "frames": 18,
+        "renderer": "X11",
+        "failures": 0,
+        "profile_hero": [
+          125.888893127441,
+          57.2590713500977,
+          160.222229003906,
+          160.325408935547
+        ],
+        "profile_pinned": [
+          9.15555572509766,
+          57.2590713500977,
+          393.688903808594,
+          160.325408935547
+        ],
+        "profile_loadout": [
+          9.15555572509766,
+          57.2590713500977,
+          393.688903808594,
+          160.325408935547
+        ],
+        "profile_skill": [
+          20.6000003814697,
+          413.410491943359,
+          370.800018310547,
+          182.083831787109
+        ],
+        "profile_skill_details": [
+          20.6000003814697,
+          413.410491943359,
+          370.800018310547,
+          64.1301574707031
+        ],
+        "profile_slot_rects": {
+          "collar": [
+            9.15555572509766,
+            83.5982437133789,
+            112.155555725098,
+            52.678337097168
+          ],
+          "band": [
+            9.15555572509766,
+            138.566955566406,
+            112.155555725098,
+            52.6783447265625
+          ],
+          "vest": [
+            290.688903808594,
+            83.5982437133789,
+            112.155548095703,
+            52.678337097168
+          ],
+          "paws": [
+            290.688903808594,
+            138.566955566406,
+            112.155548095703,
+            52.6783447265625
+          ]
+        },
+        "settings_locale": [
+          20.6000003814697,
+          98.4856033325195,
+          180.822219848633,
+          59.549430847168
+        ],
+        "settings_sound": [
+          20.6000003814697,
+          187.809753417969,
+          370.800018310547,
+          59.5494384765625
+        ],
+        "settings_pace": [
+          20.6000003814697,
+          306.908630371094,
+          116.733345031738,
+          59.5494384765625
+        ],
+        "settings_handbook": [
+          9.15555572509766,
+          384.780944824219,
+          393.688903808594,
+          59.5494384765625
+        ],
+        "settings_version": [
+          77.8222198486328,
+          864.611999511719,
+          325.022216796875,
+          22.9036254882812
+        ],
+        "exit_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "after-vi-1280",
+        "checks": 593,
+        "frames": 18,
+        "renderer": "X11",
+        "failures": 0,
+        "profile_hero": [
+          576.39404296875,
+          56.25,
+          126.086181640625,
+          126
+        ],
+        "profile_pinned": [
+          445.804779052734,
+          56.25,
+          388.390533447266,
+          126
+        ],
+        "profile_loadout": [
+          445.804779052734,
+          56.25,
+          388.390533447266,
+          126
+        ],
+        "profile_skill": [
+          457.062469482422,
+          374.625,
+          356.868927001953,
+          178.875
+        ],
+        "profile_skill_details": [
+          457.062469482422,
+          374.625,
+          356.868927001953,
+          63
+        ],
+        "profile_slot_rects": {
+          "collar": [
+            445.804779052734,
+            66.375,
+            126.086212158203,
+            51.75
+          ],
+          "band": [
+            445.804779052734,
+            120.375,
+            126.086212158203,
+            51.75
+          ],
+          "vest": [
+            706.983337402344,
+            66.375,
+            127.211975097656,
+            51.75
+          ],
+          "paws": [
+            706.983337402344,
+            120.375,
+            127.211975097656,
+            51.75
+          ]
+        },
+        "settings_locale": [
+          457.062469482422,
+          96.75,
+          177.871612548828,
+          58.5
+        ],
+        "settings_sound": [
+          457.062469482422,
+          184.5,
+          365.875152587891,
+          58.5
+        ],
+        "settings_pace": [
+          457.062469482422,
+          301.5,
+          115.954254150391,
+          58.5
+        ],
+        "settings_handbook": [
+          445.804779052734,
+          378,
+          388.390533447266,
+          58.5
+        ],
+        "settings_version": [
+          513.350952148438,
+          670.5,
+          320.844360351562,
+          22.5
+        ],
+        "exit_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "after-vi-320",
+        "checks": 604,
+        "frames": 18,
+        "renderer": "X11",
+        "failures": 0,
+        "profile_hero": [
+          110.222221374512,
+          44.375,
+          99.555549621582,
+          99.3999938964844
+        ],
+        "profile_pinned": [
+          7.11111116409302,
+          44.375,
+          305.777770996094,
+          99.3999938964844
+        ],
+        "profile_loadout": [
+          7.11111116409302,
+          44.375,
+          305.777770996094,
+          99.3999938964844
+        ],
+        "profile_skill": [
+          16,
+          295.537506103516,
+          280.888885498047,
+          141.112518310547
+        ],
+        "profile_skill_details": [
+          16,
+          295.537506103516,
+          280.888885498047,
+          49.7000122070312
+        ],
+        "profile_slot_rects": {
+          "collar": [
+            7.11111116409302,
+            52.3624992370605,
+            99.5555572509766,
+            40.8250007629395
+          ],
+          "band": [
+            7.11111116409302,
+            94.9625015258789,
+            99.5555572509766,
+            40.8250045776367
+          ],
+          "vest": [
+            213.33332824707,
+            52.3624992370605,
+            99.5555572509766,
+            40.8250007629395
+          ],
+          "paws": [
+            213.33332824707,
+            94.9625015258789,
+            99.5555572509766,
+            40.8250045776367
+          ]
+        },
+        "settings_locale": [
+          16,
+          76.3249969482422,
+          140.444442749023,
+          46.1499938964844
+        ],
+        "settings_sound": [
+          16,
+          145.550003051758,
+          288,
+          46.1499938964844
+        ],
+        "settings_pace": [
+          16,
+          237.849990844727,
+          90.6666641235352,
+          46.1500091552734
+        ],
+        "settings_handbook": [
+          7.11111116409302,
+          298.199981689453,
+          305.777770996094,
+          46.1499938964844
+        ],
+        "settings_version": [
+          60.4444465637207,
+          528.950012207031,
+          252.444442749023,
+          17.75
+        ],
+        "exit_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "after-vi-412",
+        "checks": 593,
+        "frames": 18,
+        "renderer": "X11",
+        "failures": 0,
+        "profile_hero": [
+          125.888893127441,
+          57.2590713500977,
+          160.222229003906,
+          160.325408935547
+        ],
+        "profile_pinned": [
+          9.15555572509766,
+          57.2590713500977,
+          393.688903808594,
+          160.325408935547
+        ],
+        "profile_loadout": [
+          9.15555572509766,
+          57.2590713500977,
+          393.688903808594,
+          160.325408935547
+        ],
+        "profile_skill": [
+          20.6000003814697,
+          413.410491943359,
+          370.800018310547,
+          182.083831787109
+        ],
+        "profile_skill_details": [
+          20.6000003814697,
+          413.410491943359,
+          370.800018310547,
+          64.1301574707031
+        ],
+        "profile_slot_rects": {
+          "collar": [
+            9.15555572509766,
+            83.5982437133789,
+            112.155555725098,
+            52.678337097168
+          ],
+          "band": [
+            9.15555572509766,
+            138.566955566406,
+            112.155555725098,
+            52.6783447265625
+          ],
+          "vest": [
+            290.688903808594,
+            83.5982437133789,
+            112.155548095703,
+            52.678337097168
+          ],
+          "paws": [
+            290.688903808594,
+            138.566955566406,
+            112.155548095703,
+            52.6783447265625
+          ]
+        },
+        "settings_locale": [
+          20.6000003814697,
+          98.4856033325195,
+          180.822219848633,
+          59.549430847168
+        ],
+        "settings_sound": [
+          20.6000003814697,
+          187.809753417969,
+          370.800018310547,
+          59.5494384765625
+        ],
+        "settings_pace": [
+          20.6000003814697,
+          306.908630371094,
+          116.733345031738,
+          59.5494384765625
+        ],
+        "settings_handbook": [
+          9.15555572509766,
+          384.780944824219,
+          393.688903808594,
+          59.5494384765625
+        ],
+        "settings_version": [
+          77.8222198486328,
+          864.611999511719,
+          325.022216796875,
+          22.9036254882812
+        ],
+        "exit_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "before-en-320",
+        "checks": 503,
+        "frames": 18,
+        "renderer": "X11",
+        "failures": 0,
+        "profile_hero": [
+          110.222221374512,
+          44.375,
+          99.555549621582,
+          99.3999938964844
+        ],
+        "profile_pinned": [
+          7.11111116409302,
+          44.375,
+          305.777770996094,
+          99.3999938964844
+        ],
+        "profile_loadout": [
+          16,
+          466.824981689453,
+          280.888885498047,
+          66.5624694824219
+        ],
+        "profile_skill": [
+          16,
+          300.862487792969,
+          280.888885498047,
+          141.112487792969
+        ],
+        "profile_skill_details": [
+          16,
+          300.862487792969,
+          280.888885498047,
+          49.7000122070312
+        ],
+        "profile_slot_rects": {
+          "collar": [
+            16,
+            466.824981689453,
+            67.5555572509766,
+            66.5624694824219
+          ],
+          "band": [
+            157.33332824707,
+            466.824981689453,
+            68.4444427490234,
+            66.5624694824219
+          ],
+          "vest": [
+            86.2222213745117,
+            466.824981689453,
+            68.4444351196289,
+            66.5624694824219
+          ],
+          "paws": [
+            228.444442749023,
+            466.824981689453,
+            68.4444427490234,
+            66.5624694824219
+          ]
+        },
+        "settings_locale": [
+          16,
+          177.5,
+          136.888885498047,
+          46.1499938964844
+        ],
+        "settings_sound": [
+          16,
+          248.5,
+          280.888885498047,
+          46.1499938964844
+        ],
+        "settings_pace": [
+          16,
+          344.350006103516,
+          88.8888931274414,
+          46.1499938964844
+        ],
+        "settings_handbook": null,
+        "settings_version": [
+          60.4444465637207,
+          528.950012207031,
+          252.444442749023,
+          17.75
+        ],
+        "exit_warning": false,
+        "vsync_warning": true
+      },
+      {
+        "case": "before-en-412",
+        "checks": 503,
+        "frames": 18,
+        "renderer": "X11",
+        "failures": 0,
+        "profile_hero": [
+          125.888893127441,
+          57.2590713500977,
+          160.222229003906,
+          160.325408935547
+        ],
+        "profile_pinned": [
+          9.15555572509766,
+          57.2590713500977,
+          393.688903808594,
+          160.325408935547
+        ],
+        "profile_loadout": [
+          20.6000003814697,
+          634.430480957031,
+          361.644439697266,
+          85.8886108398438
+        ],
+        "profile_skill": [
+          20.6000003814697,
+          420.281585693359,
+          361.644439697266,
+          182.083831787109
+        ],
+        "profile_skill_details": [
+          20.6000003814697,
+          420.281585693359,
+          361.644439697266,
+          64.1301574707031
+        ],
+        "profile_slot_rects": {
+          "collar": [
+            20.6000003814697,
+            634.430480957031,
+            86.977783203125,
+            85.8886108398438
+          ],
+          "band": [
+            202.566665649414,
+            634.430480957031,
+            88.1222381591797,
+            85.8886108398438
+          ],
+          "vest": [
+            111.011116027832,
+            634.430480957031,
+            88.1222152709961,
+            85.8886108398438
+          ],
+          "paws": [
+            294.122222900391,
+            634.430480957031,
+            88.1222229003906,
+            85.8886108398438
+          ]
+        },
+        "settings_locale": [
+          20.6000003814697,
+          281.714630126953,
+          180.822219848633,
+          59.5494384765625
+        ],
+        "settings_sound": [
+          20.6000003814697,
+          373.329132080078,
+          370.800018310547,
+          59.5494384765625
+        ],
+        "settings_pace": [
+          20.6000003814697,
+          497.008728027344,
+          116.733345031738,
+          59.5494384765625
+        ],
+        "settings_handbook": null,
+        "settings_version": [
+          77.8222198486328,
+          864.611999511719,
+          325.022216796875,
+          22.9036254882812
+        ],
+        "exit_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "before-vi-1280",
+        "checks": 503,
+        "frames": 18,
+        "renderer": "X11",
+        "failures": 0,
+        "profile_hero": [
+          576.39404296875,
+          56.25,
+          126.086181640625,
+          126
+        ],
+        "profile_pinned": [
+          445.804779052734,
+          56.25,
+          388.390533447266,
+          126
+        ],
+        "profile_loadout": [
+          457.062469482422,
+          591.75,
+          356.868927001953,
+          84.375
+        ],
+        "profile_skill": [
+          457.062469482422,
+          381.375,
+          356.868927001953,
+          178.875
+        ],
+        "profile_skill_details": [
+          457.062469482422,
+          381.375,
+          356.868927001953,
+          63
+        ],
+        "profile_slot_rects": {
+          "collar": [
+            457.062469482422,
+            591.75,
+            86.6842346191406,
+            84.375
+          ],
+          "band": [
+            637.185607910156,
+            591.75,
+            86.6842651367188,
+            84.375
+          ],
+          "vest": [
+            547.1240234375,
+            591.75,
+            86.6842651367188,
+            84.375
+          ],
+          "paws": [
+            727.247192382812,
+            591.75,
+            86.6842651367188,
+            84.375
+          ]
+        },
+        "settings_locale": [
+          457.062469482422,
+          225,
+          173.368499755859,
+          58.5
+        ],
+        "settings_sound": [
+          457.062469482422,
+          315,
+          356.868927001953,
+          58.5
+        ],
+        "settings_pace": [
+          457.062469482422,
+          436.5,
+          112.576934814453,
+          58.5
+        ],
+        "settings_handbook": null,
+        "settings_version": [
+          513.350952148438,
+          670.5,
+          320.844360351562,
+          22.5
+        ],
+        "exit_warning": false,
+        "vsync_warning": true
+      },
+      {
+        "case": "before-vi-320",
+        "checks": 503,
+        "frames": 18,
+        "renderer": "X11",
+        "failures": 0,
+        "profile_hero": [
+          110.222221374512,
+          44.375,
+          99.555549621582,
+          99.3999938964844
+        ],
+        "profile_pinned": [
+          7.11111116409302,
+          44.375,
+          305.777770996094,
+          99.3999938964844
+        ],
+        "profile_loadout": [
+          16,
+          466.824981689453,
+          280.888885498047,
+          66.5624694824219
+        ],
+        "profile_skill": [
+          16,
+          300.862487792969,
+          280.888885498047,
+          141.112487792969
+        ],
+        "profile_skill_details": [
+          16,
+          300.862487792969,
+          280.888885498047,
+          49.7000122070312
+        ],
+        "profile_slot_rects": {
+          "collar": [
+            16,
+            466.824981689453,
+            67.5555572509766,
+            66.5624694824219
+          ],
+          "band": [
+            157.33332824707,
+            466.824981689453,
+            68.4444427490234,
+            66.5624694824219
+          ],
+          "vest": [
+            86.2222213745117,
+            466.824981689453,
+            68.4444351196289,
+            66.5624694824219
+          ],
+          "paws": [
+            228.444442749023,
+            466.824981689453,
+            68.4444427490234,
+            66.5624694824219
+          ]
+        },
+        "settings_locale": [
+          16,
+          177.5,
+          136.888885498047,
+          46.1499938964844
+        ],
+        "settings_sound": [
+          16,
+          248.5,
+          280.888885498047,
+          46.1499938964844
+        ],
+        "settings_pace": [
+          16,
+          344.350006103516,
+          88.8888931274414,
+          46.1499938964844
+        ],
+        "settings_handbook": null,
+        "settings_version": [
+          60.4444465637207,
+          528.950012207031,
+          252.444442749023,
+          17.75
+        ],
+        "exit_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "before-vi-412",
+        "checks": 503,
+        "frames": 18,
+        "renderer": "X11",
+        "failures": 0,
+        "profile_hero": [
+          125.888893127441,
+          57.2590713500977,
+          160.222229003906,
+          160.325408935547
+        ],
+        "profile_pinned": [
+          9.15555572509766,
+          57.2590713500977,
+          393.688903808594,
+          160.325408935547
+        ],
+        "profile_loadout": [
+          20.6000003814697,
+          634.430480957031,
+          361.644439697266,
+          85.8886108398438
+        ],
+        "profile_skill": [
+          20.6000003814697,
+          420.281585693359,
+          361.644439697266,
+          182.083831787109
+        ],
+        "profile_skill_details": [
+          20.6000003814697,
+          420.281585693359,
+          361.644439697266,
+          64.1301574707031
+        ],
+        "profile_slot_rects": {
+          "collar": [
+            20.6000003814697,
+            634.430480957031,
+            86.977783203125,
+            85.8886108398438
+          ],
+          "band": [
+            202.566665649414,
+            634.430480957031,
+            88.1222381591797,
+            85.8886108398438
+          ],
+          "vest": [
+            111.011116027832,
+            634.430480957031,
+            88.1222152709961,
+            85.8886108398438
+          ],
+          "paws": [
+            294.122222900391,
+            634.430480957031,
+            88.1222229003906,
+            85.8886108398438
+          ]
+        },
+        "settings_locale": [
+          20.6000003814697,
+          281.714630126953,
+          180.822219848633,
+          59.5494384765625
+        ],
+        "settings_sound": [
+          20.6000003814697,
+          373.329132080078,
+          370.800018310547,
+          59.5494384765625
+        ],
+        "settings_pace": [
+          20.6000003814697,
+          497.008728027344,
+          116.733345031738,
+          59.5494384765625
+        ],
+        "settings_handbook": null,
+        "settings_version": [
+          77.8222198486328,
+          864.611999511719,
+          325.022216796875,
+          22.9036254882812
+        ],
+        "exit_warning": true,
+        "vsync_warning": true
+      }
+    ],
+    "all_frame_receipts": [
+      {
+        "matrix": "after-en-320",
+        "file": "profile-muc-entry.png",
+        "height": 568,
+        "sha256": "c2cb973d99fa68bc102309c426411a4212c2fe5a2de37ae30afa020c7ea15bf1",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "profile-muc-skill-current.png",
+        "height": 568,
+        "sha256": "ae1fd910311de411d181d5ab4f01d79cf1beba670d0476afb0fb4c4557c8b731",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "profile-muc-skill-future.png",
+        "height": 568,
+        "sha256": "03f843a53446dcfdfb0a87350889352a536200e0c69d3e4bb8de1e59a9b4cd51",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "profile-muc-bottom.png",
+        "height": 568,
+        "sha256": "18146b9d97c7887e312d60c9131802c35641b813bbbd5f46d684980ee1bd0bd0",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "profile-vang-entry.png",
+        "height": 568,
+        "sha256": "cf44645c3b26389d1a8e2536ff3691669201a7d144ba944c2b3299eae751cad0",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "profile-empty-entry.png",
+        "height": 568,
+        "sha256": "3eac2e3bfac08211315de8dbdedcb86205426b96eba508631421fe8396423b50",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "profile-hint.png",
+        "height": 568,
+        "sha256": "7f39435e9668743c3d447e87819fa54898b23a3e3eaa842c2f2e5c5133646b7c",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "settings-normal-entry.png",
+        "height": 568,
+        "sha256": "c861a79e3c4067fbc845384fae29f8a835dbfc7a88591c892efff1d454fd62a9",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "settings-normal-erase-confirm1.png",
+        "height": 568,
+        "sha256": "35bd0a63c5533c5983e7fe5af5acb12c16f38c3d8c47719451aff185bcba1d9c",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "settings-normal-erase-confirm2.png",
+        "height": 568,
+        "sha256": "b824837ffed4835bba19a937db360e5e6e5569c5bb900abb93ded1f92d7d6098",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "settings-normal-bottom.png",
+        "height": 568,
+        "sha256": "c861a79e3c4067fbc845384fae29f8a835dbfc7a88591c892efff1d454fd62a9",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "profile-long-name.png",
+        "height": 568,
+        "sha256": "d79d0e7f0688699931057a1a2ba0a01a442732980f4252fa92fbef1506bb44fe",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "settings-debug-entry.png",
+        "height": 568,
+        "sha256": "81ee1945b2b7b0da98214a2be66c025679d115cdb43f7146bb24e9ce71a31d9c",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "settings-debug-new-player-confirm1.png",
+        "height": 568,
+        "sha256": "f6c9c936696f8623f7616e50dff1c0de9348971a3ee2b4e4280799af8a2a85fd",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "settings-debug-new-player-confirm2.png",
+        "height": 568,
+        "sha256": "854df1f182caaf712ce385f8a3b9a21d78fa0a2999de5269d34e1f89da7ae7bc",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "settings-debug-erase-confirm1.png",
+        "height": 568,
+        "sha256": "bd41aaf74911206e9e012c2026e47722358371be5c2dee1f68512ddc9cef4cc7",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "settings-debug-erase-confirm2.png",
+        "height": 568,
+        "sha256": "394bf4bef6abdbfca11d1e5c741ff93e3584adabf74397a2c76db69274a00ec9",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "settings-debug-bottom.png",
+        "height": 568,
+        "sha256": "c3f55836bbcd4560e3c39c06d1a23cd99ab2fbd8c4d9aaaf568e22c136946254",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "profile-muc-entry.png",
+        "height": 915,
+        "sha256": "e949b694a777b22d572fedfe6b7f859aaa5014a635875c973575115733126662",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "profile-muc-skill-current.png",
+        "height": 915,
+        "sha256": "666fb8e5baf37cd34892b9783a16b13f35ac6efa1d63cfce7f5949848a450042",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "profile-muc-skill-future.png",
+        "height": 915,
+        "sha256": "2f9a465f7ebfc2414c01101e386be16a567f4236c15d2955647c615b98d2aa03",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "profile-muc-bottom.png",
+        "height": 915,
+        "sha256": "fa7457dc1bbb2237835c4e91cab8e7a739dfc5b4f935afd8c9261120d9e81bd5",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "profile-vang-entry.png",
+        "height": 915,
+        "sha256": "753d9d1800fce41f741bfd36e8c75cad716645fe5c9628be8a0d8703a614a64e",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "profile-empty-entry.png",
+        "height": 915,
+        "sha256": "f977e58d64c0e65ae731314fe7d2f596d4d32a437dc45706394d0f1dd1a80c28",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "profile-hint.png",
+        "height": 915,
+        "sha256": "685baf365abae2937345ca079c9a14ea9251bcaf38b119d1deb7b976d1cffc6a",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "settings-normal-entry.png",
+        "height": 915,
+        "sha256": "d4dffc49c41a532c4ab04b3f01074c90d3a5677b842126e219393fc73cf2a96b",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "settings-normal-erase-confirm1.png",
+        "height": 915,
+        "sha256": "8fca185130879bee43c54db2841c4dc7d8eb1c46bf1280516e122600f4a8d8cb",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "settings-normal-erase-confirm2.png",
+        "height": 915,
+        "sha256": "b4640ad2d6be737b093fa2161a829ee661e91da0f5a17a39f0721e3f70f85169",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "settings-normal-bottom.png",
+        "height": 915,
+        "sha256": "d4dffc49c41a532c4ab04b3f01074c90d3a5677b842126e219393fc73cf2a96b",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "profile-long-name.png",
+        "height": 915,
+        "sha256": "af38b00ab90c5016ef5834efefb9b8d8344a039435ce6115ddef35d6c42330fd",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "settings-debug-entry.png",
+        "height": 915,
+        "sha256": "4e28c5113d36f833cedfcbcd5a8522e853807da09d0aeb98b7acce83c6cb2c8c",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "settings-debug-new-player-confirm1.png",
+        "height": 915,
+        "sha256": "5e31f0a4205b2a7d775f57d1cf1ca7551307914b4c5ae291d4f9019996263172",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "settings-debug-new-player-confirm2.png",
+        "height": 915,
+        "sha256": "953f65b134f59e36bc297fd1b9d280b3c8deb149cae70f93ddcf31046445d126",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "settings-debug-erase-confirm1.png",
+        "height": 915,
+        "sha256": "8b662049956e587810f83362d85b9ce74edbaf5e2a6c35c9e59974485afa79d0",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "settings-debug-erase-confirm2.png",
+        "height": 915,
+        "sha256": "a8ae52793c0d80d935ae2c6fa8850b38ae88ae03be73533ea10f3f491888ecd4",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "settings-debug-bottom.png",
+        "height": 915,
+        "sha256": "66dafb8099dd1c70de1a9f55f49705b4139c469e5e71bc44d2eb5da627bd55d2",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "profile-muc-entry.png",
+        "height": 720,
+        "sha256": "13f23d6f3bba12f779bda382da248820486f0bb32a546aac9d093cf95890de2f",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "profile-muc-skill-current.png",
+        "height": 720,
+        "sha256": "aa22e5ebfafb1822b6ab2a3dd07ff113aac28a699a62767da840cc4538af8bb4",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "profile-muc-skill-future.png",
+        "height": 720,
+        "sha256": "393bf2a4c2026744648a794544ff862ad2f98fd29092c1925a1ebacb30f030ef",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "profile-muc-bottom.png",
+        "height": 720,
+        "sha256": "521d1cc43f7a8706d3eb625ad085943755e5f19c16b01bed6278775a37c12620",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "profile-vang-entry.png",
+        "height": 720,
+        "sha256": "0683664053b60545643e9a385e2074b7f08b25a0b4b73e25b32baefe3143c5cf",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "profile-empty-entry.png",
+        "height": 720,
+        "sha256": "8a854da4edc6f5d44be590ece90878264748afd20bc8541a2981c759cb445e00",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "profile-hint.png",
+        "height": 720,
+        "sha256": "7c89e6f5099f7a5a64cb8a687618c6a0440002e408472d8b9eff1c7ccd1b246e",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "settings-normal-entry.png",
+        "height": 720,
+        "sha256": "e718a8a75c8a941f538834a617c6780c3e1c065f2cd6025f335f0312615265de",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "settings-normal-erase-confirm1.png",
+        "height": 720,
+        "sha256": "00b73cf3af2dd04cf017236d1754c60cdf409253a64a7cde92a0eb40b316c315",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "settings-normal-erase-confirm2.png",
+        "height": 720,
+        "sha256": "b3f93d2b8a1c0e868cd4a65ed1b7562614006b6b217dafc4f18704d5f0a2cefb",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "settings-normal-bottom.png",
+        "height": 720,
+        "sha256": "e718a8a75c8a941f538834a617c6780c3e1c065f2cd6025f335f0312615265de",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "profile-long-name.png",
+        "height": 720,
+        "sha256": "daa5c2b231bc0c12c9be2d8586114c63c8bd19e01e6bcde257cdd7c8d0233f95",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "settings-debug-entry.png",
+        "height": 720,
+        "sha256": "96d705bc24f8811949a33bf2c0d604beae829eed10f2d24d922960dfb0e2333d",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "settings-debug-new-player-confirm1.png",
+        "height": 720,
+        "sha256": "a358866c164c9a4cc9bba3de41b5e40410595bc1e32d5681489e954c5953b486",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "settings-debug-new-player-confirm2.png",
+        "height": 720,
+        "sha256": "64949bf78cea1b8965133ec10533c40cdfcdf1d5c8cee9e3def0aac1b3ec684c",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "settings-debug-erase-confirm1.png",
+        "height": 720,
+        "sha256": "31587f547de77423287a3ba2daf6707281e6528c1a13a737291eaeaf22a7c1d8",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "settings-debug-erase-confirm2.png",
+        "height": 720,
+        "sha256": "423bec16e0674b6cef79071401273b4ffe2fdb0d897fca307dfe1d0986526baf",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "settings-debug-bottom.png",
+        "height": 720,
+        "sha256": "0309562b29da4c8ebd0562da766a25ddac56d0c248aff5bef378ac6b30a8a8a2",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "profile-muc-entry.png",
+        "height": 568,
+        "sha256": "fffca4f0487ea937512c81e5e6d43b0ebe0b8c96b20d309d47b906d5aa50a3cd",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "profile-muc-skill-current.png",
+        "height": 568,
+        "sha256": "2d3e4344c6f868e44759592b6741610678d1e88d3ffe3781b11c3382671f59df",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "profile-muc-skill-future.png",
+        "height": 568,
+        "sha256": "0ab99f473e0c79b99a49ce5262d7c5160b2f713a515cb455988e83e828a412d2",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "profile-muc-bottom.png",
+        "height": 568,
+        "sha256": "1a111710943ee4caf37ec83b3009636b4b7cf755aa1dcae8979b1afe6b415b06",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "profile-vang-entry.png",
+        "height": 568,
+        "sha256": "5dbaae6850040c46a19e548d6ff2d7cdba1fc1db0e1a604a458887c58dd44d1e",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "profile-empty-entry.png",
+        "height": 568,
+        "sha256": "90e099576d2e0825de5b09d29c8addea8a9de60cdaf9c144f9d78ec812a3c04e",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "profile-hint.png",
+        "height": 568,
+        "sha256": "226074e8ad6b721a08681787c84c7f2dc9c53a6d2540c3fc547908a253786573",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "settings-normal-entry.png",
+        "height": 568,
+        "sha256": "44d092a1f258ccc8cfca13dac6712f51ea736703101ddd78c58a5a84eb8f7193",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "settings-normal-erase-confirm1.png",
+        "height": 568,
+        "sha256": "864461d58feacd66fa9a8e436803324b91d01fc6ca35a47503a524f5efca1440",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "settings-normal-erase-confirm2.png",
+        "height": 568,
+        "sha256": "f755e9755d354c00285739945f74376f0fef2b65754d08f4a2d710e5ed782a75",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "settings-normal-bottom.png",
+        "height": 568,
+        "sha256": "44d092a1f258ccc8cfca13dac6712f51ea736703101ddd78c58a5a84eb8f7193",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "profile-long-name.png",
+        "height": 568,
+        "sha256": "6a1acefbbd13a395c6d658cc27310cc6e704d205ec06bc7a53c575ef10d95a67",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "settings-debug-entry.png",
+        "height": 568,
+        "sha256": "fac0a36fbd41c7470bbfbefb83cc2a1d2ab9bd2c73daa0da00db3651bcaa561c",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "settings-debug-new-player-confirm1.png",
+        "height": 568,
+        "sha256": "81f4a6d21db1973e504bd1c5872e5a4a7078dc8b275d310e1352a5e3a14e76d0",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "settings-debug-new-player-confirm2.png",
+        "height": 568,
+        "sha256": "28aba41ef002a38d8fe020722ab7bb6d227041e15b6c342d3f95e25d726c94a0",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "settings-debug-erase-confirm1.png",
+        "height": 568,
+        "sha256": "1fe1323863ae5667ef53e1a5d5c2e79c4804ef847ef9a55f1c82f68659494935",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "settings-debug-erase-confirm2.png",
+        "height": 568,
+        "sha256": "dc7d406620caf58fd023be514605d66a7ab368436bda53ba7da18afaa3f92962",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "settings-debug-bottom.png",
+        "height": 568,
+        "sha256": "079d250bc94cdcb19cb632f9a32051739eed7ad8b1043d07cb6a31d9bfb3c482",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "profile-muc-entry.png",
+        "height": 915,
+        "sha256": "96aca1f4f616ce7f1c507fe413f16a54d412ea2d96126c8a85ead9f5f97a82e9",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "profile-muc-skill-current.png",
+        "height": 915,
+        "sha256": "2a5c18b993108c03f49cd3b70d0f725bee709e381bac6ed955c6cb27c50ad395",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "profile-muc-skill-future.png",
+        "height": 915,
+        "sha256": "0e0d0eaf0d03f4db3c3649db8a214de8cf9beddf2cd2415966c52666b7931a11",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "profile-muc-bottom.png",
+        "height": 915,
+        "sha256": "b0511cfe9d4a480c5a2a71095bf5ca39c3a0a99a2a6285ca055986c6ee741470",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "profile-vang-entry.png",
+        "height": 915,
+        "sha256": "06c8181b719c128e76361c9dd5c905d4963c71bf2caa9f723d27c1e86e8502ab",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "profile-empty-entry.png",
+        "height": 915,
+        "sha256": "2bec2dc92f1b85bd263de2e8eba5eb32a4bf7abce01e0d96cb35674f664d63c6",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "profile-hint.png",
+        "height": 915,
+        "sha256": "efcde953938ba0b1ee045731ae60884d194fad4fd2b6219bfa75e63100c501e2",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "settings-normal-entry.png",
+        "height": 915,
+        "sha256": "1a7217e9b3dd2b3c054d6d1db967b84ab8ec63f6e0c0de3b962ca18820f714aa",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "settings-normal-erase-confirm1.png",
+        "height": 915,
+        "sha256": "487f35fc786b27dbb0fe431abc36c5f8ceff71bf501df88c23d0389e889374fa",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "settings-normal-erase-confirm2.png",
+        "height": 915,
+        "sha256": "4c95a8fc6d4efc6f3de3337fd080f4203a604231cb5832d81db68ef3fe009516",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "settings-normal-bottom.png",
+        "height": 915,
+        "sha256": "1a7217e9b3dd2b3c054d6d1db967b84ab8ec63f6e0c0de3b962ca18820f714aa",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "profile-long-name.png",
+        "height": 915,
+        "sha256": "eda3a997f62fe421d89bdb4f76d651fadb201c384e8d123aab902621ec7df690",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "settings-debug-entry.png",
+        "height": 915,
+        "sha256": "f1d90671906376ef35024b793961ce87fca60511d5fcfb3f01aa9863e70bee9e",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "settings-debug-new-player-confirm1.png",
+        "height": 915,
+        "sha256": "e6f70e18a324669c4cd3f7fb05cf9e1783b7d9d9cb744933f85c3d5798aecb6e",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "settings-debug-new-player-confirm2.png",
+        "height": 915,
+        "sha256": "276fa76987f39c314d045d72127dfa79e764f550fea4053c4ce2360ea7245790",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "settings-debug-erase-confirm1.png",
+        "height": 915,
+        "sha256": "34c6ff100b87d73357ca62631ef3e623f7ca8defb1ad5c8fe2d54cd71c68255d",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "settings-debug-erase-confirm2.png",
+        "height": 915,
+        "sha256": "b7ece08dd5acb0091a481b0b077e4a1d11e779b4d91fd5a89c6442b8b3f9676b",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "settings-debug-bottom.png",
+        "height": 915,
+        "sha256": "003bde0b83a42c045de1537027e205d85cc2d8533fa6bcbdb03fff49ece330d9",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "profile-muc-entry.png",
+        "height": 568,
+        "sha256": "f07adab373ce6f436482c3afcca8a7c4baaecc54e2b2203da0cea27e660cfd59",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "profile-muc-skill-current.png",
+        "height": 568,
+        "sha256": "57f9b297c25c64279500be45c12038dafa97ce3e6a7f02b854a889d0a5465c29",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "profile-muc-skill-future.png",
+        "height": 568,
+        "sha256": "135f1e1d036e02997e21525360f7f5de0f37bb33b2ffef40ea0b7ee5c0e0cf31",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "profile-muc-bottom.png",
+        "height": 568,
+        "sha256": "82920fd5f62799952e85799825f0476756cfe20d52762e36d798395e7a107586",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "profile-vang-entry.png",
+        "height": 568,
+        "sha256": "e2a138f728cad185cd73193ebd33bbefbfdd3b87042618521dca1023ddf2566d",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "profile-empty-entry.png",
+        "height": 568,
+        "sha256": "98f12852843f9a5d0afbee307607ca6d29e6fef4e3d9e318d8cc8208d8b38f72",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "profile-hint.png",
+        "height": 568,
+        "sha256": "17112f9429f0bd33775beb6b061fda0913a3367d1febe2fc0234b14629ae6fec",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "settings-normal-entry.png",
+        "height": 568,
+        "sha256": "77b7cebc45a761bc948132e349cf81fa72053f2f2190ac7851d20dbaf3066ebe",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "settings-normal-erase-confirm1.png",
+        "height": 568,
+        "sha256": "004d99c6ec02d7bae1aab6e6b7a9c737dad9be549f2f5d63c512d6eeda527a1b",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "settings-normal-erase-confirm2.png",
+        "height": 568,
+        "sha256": "3f6a421fc0c068a2350b01c8c8520491ff3775a046fa629a8abc464838bf0da0",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "settings-normal-bottom.png",
+        "height": 568,
+        "sha256": "50491272fc38689f43709c96daa06f8cf7f14225653f70e3ac88366add2f5459",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "profile-long-name.png",
+        "height": 568,
+        "sha256": "a3a399f8b5c7ee1b2a7216006fddee9d10061bda4be57bc54668c8820acaf6e5",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "settings-debug-entry.png",
+        "height": 568,
+        "sha256": "b401b0cbd84f6f2a4c7d4cd84c073b209132bf91d9bd4dc06c1c55c68ed652c8",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "settings-debug-new-player-confirm1.png",
+        "height": 568,
+        "sha256": "a8aa92c9e30e46f85d31f5cc63851b08203fe5399bb792cf90abe70d121c3653",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "settings-debug-new-player-confirm2.png",
+        "height": 568,
+        "sha256": "d64e78391fb5049695fb748a2a57f49853a7f008614139d91ee369d5bd0a1d61",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "settings-debug-erase-confirm1.png",
+        "height": 568,
+        "sha256": "8b64210259a4cf5a05a22490338177c72b2e049522c2f61dac6e664b35f0cdee",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "settings-debug-erase-confirm2.png",
+        "height": 568,
+        "sha256": "e5583b6c24a251e604db3010b4c0569b812f0306626041a2d462af6081176879",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "settings-debug-bottom.png",
+        "height": 568,
+        "sha256": "3a31e815539eb1151af3a89e8ca609c53d8c4e778ce80eaa8915a0473d573cc4",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "profile-muc-entry.png",
+        "height": 915,
+        "sha256": "39b592b7292ebaa80e74aed099cb60665e7119db60fe7b05c0b32627777ba4d7",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "profile-muc-skill-current.png",
+        "height": 915,
+        "sha256": "731c95a84502b2a5b4d8398c26f530ae0407afd314a7ba5375058f942b67b247",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "profile-muc-skill-future.png",
+        "height": 915,
+        "sha256": "edf0947af036406f38c101e16e7d0eedad8397811c00df2277e41526f3bd1b89",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "profile-muc-bottom.png",
+        "height": 915,
+        "sha256": "8176f65c0a40959a6ce3f1d7921c703db8900a7e513612779950808322007ea9",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "profile-vang-entry.png",
+        "height": 915,
+        "sha256": "89f535ddc8c96cdf37592ee451aa9608bb7870263e6e15f36bed354dc9559db9",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "profile-empty-entry.png",
+        "height": 915,
+        "sha256": "f625d059ba2971cf943597a1248ae47651eb39ccbe34044d1fb94af83f2caa6d",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "profile-hint.png",
+        "height": 915,
+        "sha256": "c7bab10e95bdc6a25ac897e33db385e82dfc0b7f6027222e90e9f4e03985dcfb",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "settings-normal-entry.png",
+        "height": 915,
+        "sha256": "e714571a003bee6abb30741f5b309380ea62bbf5b4df6383dc166f482bcbf34c",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "settings-normal-erase-confirm1.png",
+        "height": 915,
+        "sha256": "e9233b90bb37edb3ebb25afe3dcf9bbf3d0539b6351cb2881fc0699210800b18",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "settings-normal-erase-confirm2.png",
+        "height": 915,
+        "sha256": "87d43ba096f76ab50b5805afdcd7dc905191d42eab771ea38983b9c2df3b5e8d",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "settings-normal-bottom.png",
+        "height": 915,
+        "sha256": "e714571a003bee6abb30741f5b309380ea62bbf5b4df6383dc166f482bcbf34c",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "profile-long-name.png",
+        "height": 915,
+        "sha256": "eeca7fb15327ffeebdfd62c45fdc3dd982ce7bf7d01bff802e7b96717970fd15",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "settings-debug-entry.png",
+        "height": 915,
+        "sha256": "c5e7de0732d9bb1923de3ac4c20849d38399f5c0b3d01ec86a10ac36758f0182",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "settings-debug-new-player-confirm1.png",
+        "height": 915,
+        "sha256": "9b12cf64dbdc827bf185be7566165fe2bafecf323a7426149da25aaebace2539",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "settings-debug-new-player-confirm2.png",
+        "height": 915,
+        "sha256": "e92b9bd85258a220cdfbb9174694780cbd3a993f7219d35c6c0d1bcb70b411c0",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "settings-debug-erase-confirm1.png",
+        "height": 915,
+        "sha256": "722bdac0e7e6d1c12a992f4a594f6883603bd566fa8fe6dd89ee12b24ab2a92d",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "settings-debug-erase-confirm2.png",
+        "height": 915,
+        "sha256": "da5e50427158a27b1326e3d2435c46aebb2aa47f956fc300c99e9824fa0cf59c",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "settings-debug-bottom.png",
+        "height": 915,
+        "sha256": "daf74f08e4f6d040604b2e6e53a8ba8b209c2d66b9658de2dcddab3a45da2770",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "profile-muc-entry.png",
+        "height": 720,
+        "sha256": "cfecd4a8144739465dc38a5f6e389b50efd07f4f0327d870ec761e41a9b25e01",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "profile-muc-skill-current.png",
+        "height": 720,
+        "sha256": "05b0957044e6c82b52efcf8ce2ed94beac4862fc9a185a677628aa01e1ce149d",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "profile-muc-skill-future.png",
+        "height": 720,
+        "sha256": "48af280a80dc3d27b94e184b0ba5388ec5ed07705ab8fdcb34345e7beee64d4c",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "profile-muc-bottom.png",
+        "height": 720,
+        "sha256": "25a6206be195be62301f20e1eda8993b39ca00015aa360599ca997c169d12057",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "profile-vang-entry.png",
+        "height": 720,
+        "sha256": "1ec6abdfdb561132f3a8d7f91505c4276117c0509ed36d897475d67108212349",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "profile-empty-entry.png",
+        "height": 720,
+        "sha256": "e3fc1a1daa993d14d206aef57f893445f8741fe4e347e7411e881d25ae04787e",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "profile-hint.png",
+        "height": 720,
+        "sha256": "dae26a25113e40e93205f8d4c7437d31adac8ee2e80c2dbc0d4f3977d6607450",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "settings-normal-entry.png",
+        "height": 720,
+        "sha256": "aadb4103624595ae4fffea8a121b01619f96d1a411b1f5dd35eda53194f8e31d",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "settings-normal-erase-confirm1.png",
+        "height": 720,
+        "sha256": "db40c4678279017f5624c2fff68d196c23714018007bc3d9ee2f1bf98eb4fd1a",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "settings-normal-erase-confirm2.png",
+        "height": 720,
+        "sha256": "24d112f1586d43b8b16fe12813d54cc49672a2db0c8500a5a827d3aa1acca0a6",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "settings-normal-bottom.png",
+        "height": 720,
+        "sha256": "86aa0bc34cb9f48c11ddc2f0fbec8149b0af1d1c2279c6ecb5941748e8fa9f02",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "profile-long-name.png",
+        "height": 720,
+        "sha256": "418da31bca661de642ebddf10fd5d99e6d124a599394bda3f3582a7fd6c86b31",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "settings-debug-entry.png",
+        "height": 720,
+        "sha256": "4b946c4ea17d462d33b390745c2f5e8944f3d521c3cb93040f5c7bcbb0e02d6c",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "settings-debug-new-player-confirm1.png",
+        "height": 720,
+        "sha256": "d5212cf16e76daa3fa9f0a4ed769dc95b107de339aac711b32f0f9c85959cc90",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "settings-debug-new-player-confirm2.png",
+        "height": 720,
+        "sha256": "2d3c0192e975b4288539d721486b72326f85af8194b6f649e7b35e764f0f21fa",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "settings-debug-erase-confirm1.png",
+        "height": 720,
+        "sha256": "1cc263828c06e7d688d514e3aed44615ed5218c58a7e6f9257dfa9787945e3b4",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "settings-debug-erase-confirm2.png",
+        "height": 720,
+        "sha256": "e8ab4ef5924908734e18daedef53fc17635fa464e60165af1d81651c1f808a7d",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "settings-debug-bottom.png",
+        "height": 720,
+        "sha256": "3b007da3f4b916e846163b5161594db6632b7b316478dd2b2bc472ed45e75871",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "profile-muc-entry.png",
+        "height": 568,
+        "sha256": "0df3a79e776fccccd28c735294e5cbc574726717991a93113d4f4ac39f7652b9",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "profile-muc-skill-current.png",
+        "height": 568,
+        "sha256": "846c2484072e7bb56d6e2e1d90f0698e1764f999be1e97f383b72544b3c30746",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "profile-muc-skill-future.png",
+        "height": 568,
+        "sha256": "a52611230f03861483a97f2ad092a695936a968eebc9c082d5f330d228ad7f1f",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "profile-muc-bottom.png",
+        "height": 568,
+        "sha256": "9decbb2356839a1301577e42bb03b944f92baf476b875dbf7a9c27b15ed5932a",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "profile-vang-entry.png",
+        "height": 568,
+        "sha256": "64ecb53f43b20f346cc582a0ef7b6208a213ec6b10f831583d29b9825e7e5e63",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "profile-empty-entry.png",
+        "height": 568,
+        "sha256": "07090f90cda11fba8810c93e7b2f4f33c7764206a99daaa53829e18733b9f6a3",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "profile-hint.png",
+        "height": 568,
+        "sha256": "23c5928b39ff22c95eda807fd1e687b0b144d2cd3d9221a00fe136b2da3c315e",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "settings-normal-entry.png",
+        "height": 568,
+        "sha256": "53419424a03e179a372ba221f88217d79ab47639eb8118a5417c72fec7cf10eb",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "settings-normal-erase-confirm1.png",
+        "height": 568,
+        "sha256": "2668e0c339ce5655682f8277262db9f978d93799aaf3d02e84ad1345d2cf7f32",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "settings-normal-erase-confirm2.png",
+        "height": 568,
+        "sha256": "27ea6b59eca3e529df71ef72ecbe67a825b1067b88dd92e33d92407241ec9e71",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "settings-normal-bottom.png",
+        "height": 568,
+        "sha256": "fa950cfa52533f2b3f017b9836c0a41394b5bf0b27b9afc0e6d443a770af7fb8",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "profile-long-name.png",
+        "height": 568,
+        "sha256": "40ddd01fc4df7c40db196d0809e0476ccaff17cdf0a1198dfba340acaa00767a",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "settings-debug-entry.png",
+        "height": 568,
+        "sha256": "dff4d9e489a76ae033bac82d5ce5a321e70e89b658cae7bafed320550e9e8e96",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "settings-debug-new-player-confirm1.png",
+        "height": 568,
+        "sha256": "f277bb410e18e5c419dbb5e7417085151c5153eb65ef83acc1541cba8b600102",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "settings-debug-new-player-confirm2.png",
+        "height": 568,
+        "sha256": "753892d6a5b8cba11a7146c4a4e11ef4302d988a4be3c57a7555716beb825b33",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "settings-debug-erase-confirm1.png",
+        "height": 568,
+        "sha256": "fbab8643a56c01fe385f254c9840a2a13a335f9149a852f4a8b95a0a08bb8bcf",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "settings-debug-erase-confirm2.png",
+        "height": 568,
+        "sha256": "c77c8883f7a3b5c23a71d677e339053b19c5b6c981b0de1c23337a5e3b071ff8",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "settings-debug-bottom.png",
+        "height": 568,
+        "sha256": "f8c7941631e6217dcdfbbce6e72b7fc2ce0a1e571e9c5b7c7f086f5ed443db23",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "profile-muc-entry.png",
+        "height": 915,
+        "sha256": "6329dc480553f6e77fc29ff74f5b66080656ff923fd9aa2725699a075066318a",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "profile-muc-skill-current.png",
+        "height": 915,
+        "sha256": "fa06e3c0461c6a802458d06df20573f718c9c3907fbea1f81c9a91507fab9087",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "profile-muc-skill-future.png",
+        "height": 915,
+        "sha256": "6397177a403c6efd9be21af000ebe86d165702f34dc84d7dd1bb88bdd0641c4e",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "profile-muc-bottom.png",
+        "height": 915,
+        "sha256": "8fcc3283da09b7d052726ce55510fcbf12344c1d41afdc792f4af4645649a0c4",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "profile-vang-entry.png",
+        "height": 915,
+        "sha256": "3a52aea4e63b4ac9ca8b723fa2ebd44741608003c95d09a8149cafc5a2b1515d",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "profile-empty-entry.png",
+        "height": 915,
+        "sha256": "c0d68b40f1bd6dfc0f18eef8df2873481d6043978c2b871880428d2313aab8cd",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "profile-hint.png",
+        "height": 915,
+        "sha256": "cf94b044da9598fb3678117bb06941e34614a9b214486cde9585b542b010dfb0",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "settings-normal-entry.png",
+        "height": 915,
+        "sha256": "87c10f7610325139b9c4731bde45e81bb0142fdabaa04385815347d3e07dcd27",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "settings-normal-erase-confirm1.png",
+        "height": 915,
+        "sha256": "39da97159049665410d27ea264aadea6efac10ed69f462294bdc745ac36d4e2f",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "settings-normal-erase-confirm2.png",
+        "height": 915,
+        "sha256": "0703b4461e49f4759cafb897b1ce0f8811c803e804697784e553665a913c90a1",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "settings-normal-bottom.png",
+        "height": 915,
+        "sha256": "87c10f7610325139b9c4731bde45e81bb0142fdabaa04385815347d3e07dcd27",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "profile-long-name.png",
+        "height": 915,
+        "sha256": "b5b31fa8e7c75bde67d7d7ea1f5d5ba1f1c84395948a05676c4c6f72728e16f4",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "settings-debug-entry.png",
+        "height": 915,
+        "sha256": "1077778aaa7b273a083eb9f17f2a10d39821a80091a322a17abfde515f909abb",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "settings-debug-new-player-confirm1.png",
+        "height": 915,
+        "sha256": "85dedc56475a9e859c676da425fae834db428977e3f5c65ef8faab950d48f2d8",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "settings-debug-new-player-confirm2.png",
+        "height": 915,
+        "sha256": "886666dfd4f997c69a939384fcc79047af93ae8a87f979fa1dd269525613cdca",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "settings-debug-erase-confirm1.png",
+        "height": 915,
+        "sha256": "ef580c5be6d34d2e25a419325759d154a14e14803c0ec3e028b0ecd88295be18",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "settings-debug-erase-confirm2.png",
+        "height": 915,
+        "sha256": "fd2bb4707849f16e0dc0f51d1a0a33f3a6b0cd036a2ecf2e473812992821b74f",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "settings-debug-bottom.png",
+        "height": 915,
+        "sha256": "11887be53faadadfaa56cc7bf1b6b3321f9d5c59a75e8098698fc1a1e9ffc9e1",
+        "width": 412
+      }
+    ]
+  },
+  "archived_frames": [
+    {
+      "source": "before-vi-320/profile-muc-entry.png",
+      "name": "before-profile-vi320.png",
+      "bytes": 191677,
+      "sha256": "0df3a79e776fccccd28c735294e5cbc574726717991a93113d4f4ac39f7652b9",
+      "blob": "1caedf16e31c954d8edb5a08f3022deae925b3ca"
+    },
+    {
+      "source": "after-vi-320/profile-muc-entry.png",
+      "name": "after-profile-vi320.png",
+      "bytes": 165374,
+      "sha256": "fffca4f0487ea937512c81e5e6d43b0ebe0b8c96b20d309d47b906d5aa50a3cd",
+      "blob": "8d3a0829a6c251b122e59caf0a4902b756000ffe"
+    },
+    {
+      "source": "before-vi-320/settings-normal-entry.png",
+      "name": "before-settings-vi320.png",
+      "bytes": 55355,
+      "sha256": "53419424a03e179a372ba221f88217d79ab47639eb8118a5417c72fec7cf10eb",
+      "blob": "f291a567560d01e2e5578cf5d554e54589d984c4"
+    },
+    {
+      "source": "after-vi-320/settings-normal-entry.png",
+      "name": "after-settings-vi320.png",
+      "bytes": 55519,
+      "sha256": "44d092a1f258ccc8cfca13dac6712f51ea736703101ddd78c58a5a84eb8f7193",
+      "blob": "ecf75f9234e21ad99e9638b1e5c1c32c3e288688"
+    },
+    {
+      "source": "after-vi-320/profile-vang-entry.png",
+      "name": "after-profile-vang-vi320.png",
+      "bytes": 165586,
+      "sha256": "5dbaae6850040c46a19e548d6ff2d7cdba1fc1db0e1a604a458887c58dd44d1e",
+      "blob": "cf38a04e8ed28524684c090c580c9adf38ecd5df"
+    },
+    {
+      "source": "after-vi-320/profile-empty-entry.png",
+      "name": "after-profile-empty-vi320.png",
+      "bytes": 157487,
+      "sha256": "90e099576d2e0825de5b09d29c8addea8a9de60cdaf9c144f9d78ec812a3c04e",
+      "blob": "aceb77038ac82edeac878151497200debea0bd90"
+    },
+    {
+      "source": "after-en-412/profile-long-name.png",
+      "name": "after-profile-long-name-en412.png",
+      "bytes": 313997,
+      "sha256": "af38b00ab90c5016ef5834efefb9b8d8344a039435ce6115ddef35d6c42330fd",
+      "blob": "8b8214ab1865cd3d5eb19f5386f7082ca00e3ed0"
+    },
+    {
+      "source": "after-vi-320/profile-muc-skill-current.png",
+      "name": "after-skill-current-vi320.png",
+      "bytes": 105720,
+      "sha256": "2d3e4344c6f868e44759592b6741610678d1e88d3ffe3781b11c3382671f59df",
+      "blob": "17192cba791db9e41557aed29e620d15f1469b6c"
+    },
+    {
+      "source": "after-vi-320/profile-muc-skill-future.png",
+      "name": "after-skill-future-vi320.png",
+      "bytes": 106132,
+      "sha256": "0ab99f473e0c79b99a49ce5262d7c5160b2f713a515cb455988e83e828a412d2",
+      "blob": "779d3c4524c1d8bfd077ef94363a9a3b4dea4ceb"
+    },
+    {
+      "source": "after-vi-320/profile-hint.png",
+      "name": "after-profile-hint-vi320.png",
+      "bytes": 159663,
+      "sha256": "226074e8ad6b721a08681787c84c7f2dc9c53a6d2540c3fc547908a253786573",
+      "blob": "db06223805e154cb7402b144d7b48c152be51a56"
+    },
+    {
+      "source": "after-en-412/settings-debug-entry.png",
+      "name": "after-settings-debug-entry-en412.png",
+      "bytes": 110572,
+      "sha256": "4e28c5113d36f833cedfcbcd5a8522e853807da09d0aeb98b7acce83c6cb2c8c",
+      "blob": "e90a5d4fc5a03e78d88d9cbb5ece145a2abf3b52"
+    },
+    {
+      "source": "after-en-412/settings-debug-bottom.png",
+      "name": "after-settings-debug-bottom-en412.png",
+      "bytes": 115771,
+      "sha256": "66dafb8099dd1c70de1a9f55f49705b4139c469e5e71bc44d2eb5da627bd55d2",
+      "blob": "c69415fb2fa642842853bf23f457597bbdcf0a8b"
+    },
+    {
+      "source": "after-en-412/settings-debug-erase-confirm2.png",
+      "name": "after-erase-confirm2-en412.png",
+      "bytes": 74261,
+      "sha256": "a8ae52793c0d80d935ae2c6fa8850b38ae88ae03be73533ea10f3f491888ecd4",
+      "blob": "6b237326edfb67524f98efe07832bf528a25b357"
+    },
+    {
+      "source": "after-en-412/settings-debug-new-player-confirm2.png",
+      "name": "after-new-player-confirm2-en412.png",
+      "bytes": 72725,
+      "sha256": "953f65b134f59e36bc297fd1b9d280b3c8deb149cae70f93ddcf31046445d126",
+      "blob": "acaa8eec1b9567c7179db3ed0584184ea381099e"
+    }
+  ],
+  "dev_focused": {
+    "scripts": 14,
+    "total_checks": 14875,
+    "counts": {
+      "ui_profile": 918,
+      "dog_skill_milestones": 2886,
+      "inventory_dock": 285,
+      "inventory_grid_pages": 228,
+      "ui_icon_dog_gear": 266,
+      "mobile_clarity": 636,
+      "locale_preferences": 773,
+      "locale_yard_route": 728,
+      "build_version": 96,
+      "level_hint_target": 118,
+      "ui_remaining_screens": 628,
+      "playtest": 68,
+      "ui_wardrobe_origin": 24,
+      "ui_journey": 7221
+    }
+  },
+  "design_headless_preflight": {
+    "baseline": 2335,
+    "candidate": 2807,
+    "total": 5142,
+    "real_frames": 0
+  },
+  "notes": [
+    "Only approved Profile/Settings runtime, two existing catalog keys, version and regression scripts changed.",
+    "Native warnings: no runtime route/script failures; VSync unsupported on hosted driver, ObjectDB/resource exit warning after probes on 3/5 baseline and 5/5 final. No memory/performance/audio certification.",
+    "Synthetic fixture name for long-name proof and safe confirm cancellations; deliberate erase tested only isolated QA copy."
+  ],
+  "not_run": [
+    "Physical Android",
+    "Owner Windows",
+    "Controller",
+    "Performance/teardown/audio certification",
+    "Human usability and retention study"
+  ],
+  "qa_final": {
+    "source": "29a870baf06e59c5febeaaff10807daf37cf596b",
+    "game_tree": "de2df3fdb6d036ad5a7c208c3efa59a0cba5702e",
+    "evidence_commit": "6d7493b4a2e6aae10fb6b5b3172fc0684174da97",
+    "evidence_url": "https://github.com/rua-den/over-dogs/tree/6d7493b4a2e6aae10fb6b5b3172fc0684174da97/docs/qa/p032-independent",
+    "suite": {
+      "first_sweep_completed": true,
+      "first_sweep_passes": 141,
+      "first_sweep_failures": [],
+      "log_sha": "ca386acc087ee1a7094cb84ead731007098f159dfb753d1210bf7cb3f4418253",
+      "retests": {}
+    },
+    "native_extra": {
+      "vi320": {
+        "checks": 260,
+        "failures": [],
+        "verdict": "PASS",
+        "profile_muc": {
+          "pinned_bottom": 143.774993896484,
+          "skill_bottom": 436.650024414062,
+          "skill_y": 295.537506103516
+        },
+        "profile_vang": {
+          "pinned_bottom": 143.774993896484,
+          "skill_bottom": 415.350006103516,
+          "skill_y": 295.537506103516
+        },
+        "profile_milo": {
+          "pinned_bottom": 143.774993896484,
+          "skill_bottom": 436.650024414062,
+          "skill_y": 295.537506103516
+        },
+        "profile_long": {
+          "pinned_bottom": 165.962493896484,
+          "skill_bottom": 437.537506103516,
+          "skill_y": 317.725006103516
+        },
+        "settings_geometry": {
+          "handbook": [
+            7.11111116409302,
+            298.199981689453,
+            305.777770996094,
+            46.1499938964844
+          ],
+          "lang-en": [
+            163.555557250977,
+            76.3249969482422,
+            140.444442749023,
+            46.1499938964844
+          ],
+          "sound": [
+            16,
+            145.550003051758,
+            288,
+            46.1499938964844
+          ],
+          "speed-4": [
+            212.444442749023,
+            237.849990844727,
+            91.5555572509766,
+            46.1500091552734
+          ]
+        },
+        "oracle_sha": "f75a59f2efc16c9851ee3bbbc25efbd0fc569ef4271d7cc63500d54e939df50e"
+      },
+      "en320": {
+        "checks": 260,
+        "failures": [],
+        "verdict": "PASS",
+        "profile_muc": {
+          "pinned_bottom": 143.774993896484,
+          "skill_bottom": 436.650024414062,
+          "skill_y": 295.537506103516
+        },
+        "profile_vang": {
+          "pinned_bottom": 143.774993896484,
+          "skill_bottom": 415.350006103516,
+          "skill_y": 295.537506103516
+        },
+        "profile_milo": {
+          "pinned_bottom": 143.774993896484,
+          "skill_bottom": 436.650024414062,
+          "skill_y": 295.537506103516
+        },
+        "profile_long": {
+          "pinned_bottom": 165.962493896484,
+          "skill_bottom": 437.537506103516,
+          "skill_y": 317.725006103516
+        },
+        "settings_geometry": {
+          "handbook": [
+            7.11111116409302,
+            298.199981689453,
+            305.777770996094,
+            46.1499938964844
+          ],
+          "lang-en": [
+            163.555557250977,
+            76.3249969482422,
+            140.444442749023,
+            46.1499938964844
+          ],
+          "sound": [
+            16,
+            145.550003051758,
+            288,
+            46.1499938964844
+          ],
+          "speed-4": [
+            212.444442749023,
+            237.849990844727,
+            91.5555572509766,
+            46.1500091552734
+          ]
+        },
+        "oracle_sha": "e5739222bd792ff327bd78ac88cb80c7b02ac9dbf620f69d7792a72f008b1e61"
+      },
+      "vi412": {
+        "checks": 255,
+        "failures": [],
+        "verdict": "PASS",
+        "profile_muc": {
+          "pinned_bottom": 217.58447265625,
+          "skill_bottom": 595.494323730469,
+          "skill_y": 413.410491943359
+        },
+        "profile_vang": {
+          "pinned_bottom": 217.58447265625,
+          "skill_bottom": 568.010009765625,
+          "skill_y": 413.410491943359
+        },
+        "profile_milo": {
+          "pinned_bottom": 217.58447265625,
+          "skill_bottom": 595.494323730469,
+          "skill_y": 413.410491943359
+        },
+        "profile_long": {
+          "pinned_bottom": 246.213989257812,
+          "skill_bottom": 596.639526367188,
+          "skill_y": 442.0400390625
+        },
+        "settings_geometry": {
+          "handbook": [
+            9.15555572509766,
+            384.780944824219,
+            393.688903808594,
+            59.5494384765625
+          ],
+          "lang-en": [
+            210.577789306641,
+            98.4856033325195,
+            180.822235107422,
+            59.549430847168
+          ],
+          "sound": [
+            20.6000003814697,
+            187.809753417969,
+            370.800018310547,
+            59.5494384765625
+          ],
+          "speed-4": [
+            273.522216796875,
+            306.908630371094,
+            117.877777099609,
+            59.5494384765625
+          ]
+        },
+        "oracle_sha": "09f32ea2ae4792b84544b38ce8c6a7c073301a19c34b57d0f540a5cd79b1c378"
+      },
+      "en412": {
+        "checks": 255,
+        "failures": [],
+        "verdict": "PASS",
+        "profile_muc": {
+          "pinned_bottom": 217.58447265625,
+          "skill_bottom": 595.494323730469,
+          "skill_y": 413.410491943359
+        },
+        "profile_vang": {
+          "pinned_bottom": 217.58447265625,
+          "skill_bottom": 568.010009765625,
+          "skill_y": 413.410491943359
+        },
+        "profile_milo": {
+          "pinned_bottom": 217.58447265625,
+          "skill_bottom": 595.494323730469,
+          "skill_y": 413.410491943359
+        },
+        "profile_long": {
+          "pinned_bottom": 246.213989257812,
+          "skill_bottom": 596.639526367188,
+          "skill_y": 442.0400390625
+        },
+        "settings_geometry": {
+          "handbook": [
+            9.15555572509766,
+            384.780944824219,
+            393.688903808594,
+            59.5494384765625
+          ],
+          "lang-en": [
+            210.577789306641,
+            98.4856033325195,
+            180.822235107422,
+            59.549430847168
+          ],
+          "sound": [
+            20.6000003814697,
+            187.809753417969,
+            370.800018310547,
+            59.5494384765625
+          ],
+          "speed-4": [
+            273.522216796875,
+            306.908630371094,
+            117.877777099609,
+            59.5494384765625
+          ]
+        },
+        "oracle_sha": "2556333a6c05cdef5b7f7f66d7c34713468945ba144bc2670f3730df85882825"
+      },
+      "desktop": {
+        "checks": 255,
+        "failures": [],
+        "verdict": "PASS",
+        "profile_muc": {
+          "pinned_bottom": 182.25,
+          "skill_bottom": 553.5,
+          "skill_y": 374.625
+        },
+        "profile_vang": {
+          "pinned_bottom": 182.25,
+          "skill_bottom": 526.5,
+          "skill_y": 374.625
+        },
+        "profile_milo": {
+          "pinned_bottom": 182.25,
+          "skill_bottom": 553.5,
+          "skill_y": 374.625
+        },
+        "profile_long": {
+          "pinned_bottom": 210.375,
+          "skill_bottom": 554.625,
+          "skill_y": 402.75
+        },
+        "settings_geometry": {
+          "handbook": [
+            445.804779052734,
+            378,
+            388.390533447266,
+            58.5
+          ],
+          "lang-en": [
+            643.940246582031,
+            96.75,
+            178.997375488281,
+            58.5
+          ],
+          "sound": [
+            457.062469482422,
+            184.5,
+            365.875152587891,
+            58.5
+          ],
+          "speed-4": [
+            706.983337402344,
+            301.5,
+            115.954284667969,
+            58.5
+          ]
+        },
+        "oracle_sha": "bf61cdd402bec885e0f925014cf79afafae674df8094f4f4b7c6248a7235cacd"
+      }
+    },
+    "pck": {
+      "base": {
+        "sha256": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+        "bytes": 23350208,
+        "files": 802
+      },
+      "release": {
+        "sha256": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+        "bytes": 23352976,
+        "files": 802
+      },
+      "debug": {
+        "sha256": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+        "bytes": 23352976,
+        "files": 802
+      },
+      "added": [],
+      "removed": [],
+      "changed": [
+        ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+        "project.binary",
+        "ui/i18n/catalog.gdc",
+        "ui/screens/dog.gdc",
+        "ui/screens/settings.gdc"
+      ],
+      "exact_ctex_count": 299,
+      "uid_index_exact": true,
+      "release_debug_exact": true,
+      "headroom": 647024,
+      "delta": 2768
+    },
+    "old_trace_parity": {
+      "count": 130,
+      "sha256": "0c2487618ea064f2037f1a0b9eff7c22fc991d489515af68fb7ec7cc071755a8",
+      "note": "Actual deterministic same-M90 fixture simulator receipts for all91 campaign,30 Tower,3 Weekly,6 Expedition; not human sessions."
+    },
+    "web": {
+      "web-en412": {
+        "verdict": "PASS",
+        "frames": 17,
+        "PCKSHA": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+        "PCKbytes": 23352976,
+        "actions_count": 20,
+        "errors": [],
+        "failure": "",
+        "frame_receipts": [
+          {
+            "label": "yard",
+            "sha": "63194e8fe0e659b742647bd8b3bd07d05d14a446cb061d3dd7b32f4f576bf17e",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "profile-full",
+            "sha": "a3635666c532d983547c08d4d5d53186cced70c83f6d4a71c3934677f0821951",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "skill-open",
+            "sha": "244eb0bc4808a720216515a11ba47f74f3560f929c224d897a4fde1f0ee08560",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "skill-tier-1",
+            "sha": "8461ccdb68f2870a9af28a726a26a250bbc13bead2e42b63b19f5c469dc323f4",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "skill-tier-10",
+            "sha": "bfc0572343ea6d81d9d787f4d05b8df7e0b7ba0dae0bf1179b7cbb10084300a7",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "skill-tier-25",
+            "sha": "4b79c8d4b3c78d16ac62ca5361c17257c281313ff3c70c748d00123333509b9c",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "skill-tier-40",
+            "sha": "04d19b1520080d380523b0b2307a817fa164af6237a01ec02225858a44979351",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "profile-after-skill",
+            "sha": "64c5a2f612d90aa92eff1d62368b2d99899c7c3f20ecacba733b57d66357195f",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "settings-original",
+            "sha": "30c9e4282d5b632e5bb44d725a17a6b360752e5e8b1354ac95192c24c306c5a8",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "settings-lang-change",
+            "sha": "ea2093f9e055cf4c45c207c423ca5eecb8eb9f1362ab20426dc6ce30f39ff172",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "settings-changed",
+            "sha": "6f87bd57d58ecb8eed06c337d5d73687e58a340a6f33c56a8212daf2d42888b7",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "handbook",
+            "sha": "2723b1d5efd9928a6e1a2c78c06def2e8fbe0a9f6493a56216805d4251076500",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "cold-yard",
+            "sha": "1d896e53901f37a48f8ac1399d4e7474146579dfe21df12c5a0ea62fc0cf408a",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "cold-settings",
+            "sha": "28d274456565198521c80d9a4dd5f50113a6f1f71c9be86186992306787bf702",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "settings-bottom",
+            "sha": "6f51599668f8f226e3c52aa0bf0548e86daeb6deb4cc576e6654cf4597f807d4",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "clear-log",
+            "sha": "e57ec546deef9229f225f3d597885b7988b0f547d511f25f09edf139b250c0d2",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "no-log-toast",
+            "sha": "998ca3a33175731083e3b68f1f41beed8e9f44f555419ee8987692c08d628492",
+            "width": 412,
+            "height": 915
+          }
+        ]
+      },
+      "web-vi320-retry": {
+        "verdict": "PASS",
+        "frames": 17,
+        "PCKSHA": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+        "PCKbytes": 23352976,
+        "actions_count": 20,
+        "errors": [],
+        "failure": "",
+        "frame_receipts": [
+          {
+            "label": "yard",
+            "sha": "7ee395fa1135ef64370315aa22087cfea3695dae343017c1cc0b63c216984fbc",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "profile-full",
+            "sha": "bdfe6344ae47d03604f0b37651afd6f22f3a900701e2771205d5ccfdf9d00cf7",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "skill-open",
+            "sha": "79372374f05054ba41d7777e13746eb65103b98a9b62d6a4ca2e9a1a3d739ee7",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "skill-tier-1",
+            "sha": "2e57f86ff9b92febf51719c0d2131a944d279e9a3bea2b00ea1add574634ccaa",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "skill-tier-10",
+            "sha": "94224f6beef192a78768a3a99b93d067cd39c46e932f00082aa642db86f446ae",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "skill-tier-25",
+            "sha": "93c3af3f19cfd0d35013e0bcff898d755ecd456a9c02e53e638d8d8d280c628b",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "skill-tier-40",
+            "sha": "6b8847d6566c5470f09c510890b0b4922d7673eb8e76cf1c2465fdfb037f35fb",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "profile-after-skill",
+            "sha": "2e304b1bdaba78a8468ee60effb12a78237a5574709af03e2f643a81e9ea18b2",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "settings-original",
+            "sha": "ec4a165f03a2c8162d9b6e03de4d8180c80a0bba315444905140809a187dbf07",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "settings-lang-change",
+            "sha": "2218b8625a2be9ebf1b97a6a630562b9a44f233fdc6a8b754734fd8aba92ec00",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "settings-changed",
+            "sha": "e4520931857d8f5cf337eab556b607b1949e74ee27beec85b21b49b7def5b084",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "handbook",
+            "sha": "62fe4c349cf79d626791eeb0334eaf923aa1baa4fd5bb9da9d16bc192661791e",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "cold-yard",
+            "sha": "aac5bda3ed4ce9f9a2188bc0a04826117c490311239a79014d10a2f2c167d810",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "cold-settings",
+            "sha": "9ed5525a6547c8c820b1941037eba7d2ce9232fd04e007a4fde4bff97eec8070",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "settings-bottom",
+            "sha": "d92b38f8331fba9dca04871dfced74c119ece19feb225c24b54390065fd5a8be",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "clear-log",
+            "sha": "aad0a5b0efaf4b88a4a4100ff201ce06a6c0732ba76fa47213d00f758baffd9d",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "no-log-toast",
+            "sha": "d1b21fab43192b95a86d7c3345c052beeaeee59b6ae4a9fe1b744c43c7a82dd9",
+            "width": 320,
+            "height": 568
+          }
+        ]
+      },
+      "web-vi320": {
+        "verdict": "HOLD",
+        "frames": 12,
+        "PCKSHA": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+        "PCKbytes": 23352976,
+        "actions_count": 16,
+        "errors": [
+          "local-origin/index.pck {\"errorText\":\"net::ERR_ABORTED\"}"
+        ],
+        "failure": "Error: Full PCK GET not verified {\"method\":\"GET\",\"redirect\":false,\"initiator\":\"script\",\"type\":\"Fetch\",\"bytes\":23352976,\"status\":200,\"cache\":false,\"worker\":false,\"contentLength\":\"23352976\",\"failure\":\"net::ERR_ABORTED\"}\n    at check (<local-qa-script>)\n    at checkTransfers (<local-qa-script>)\n    at async <local-qa-script>",
+        "frame_receipts": [
+          {
+            "label": "yard",
+            "sha": "4f4fbb71801af85454188c49064aba9d7e0ceb1d3105e3481bd9735c97142cba",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "profile-full",
+            "sha": "bdfe6344ae47d03604f0b37651afd6f22f3a900701e2771205d5ccfdf9d00cf7",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "skill-open",
+            "sha": "79372374f05054ba41d7777e13746eb65103b98a9b62d6a4ca2e9a1a3d739ee7",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "skill-tier-1",
+            "sha": "2e57f86ff9b92febf51719c0d2131a944d279e9a3bea2b00ea1add574634ccaa",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "skill-tier-10",
+            "sha": "94224f6beef192a78768a3a99b93d067cd39c46e932f00082aa642db86f446ae",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "skill-tier-25",
+            "sha": "93c3af3f19cfd0d35013e0bcff898d755ecd456a9c02e53e638d8d8d280c628b",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "skill-tier-40",
+            "sha": "6b8847d6566c5470f09c510890b0b4922d7673eb8e76cf1c2465fdfb037f35fb",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "profile-after-skill",
+            "sha": "2e304b1bdaba78a8468ee60effb12a78237a5574709af03e2f643a81e9ea18b2",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "settings-original",
+            "sha": "ec4a165f03a2c8162d9b6e03de4d8180c80a0bba315444905140809a187dbf07",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "settings-lang-change",
+            "sha": "2218b8625a2be9ebf1b97a6a630562b9a44f233fdc6a8b754734fd8aba92ec00",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "settings-changed",
+            "sha": "e4520931857d8f5cf337eab556b607b1949e74ee27beec85b21b49b7def5b084",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "handbook",
+            "sha": "0b7a013efcb2179e2b29d6262189868c383093c2f34af65983ff6add8182541b",
+            "width": 320,
+            "height": 568
+          }
+        ]
+      }
+    },
+    "web_note": "Genuine Chrome WebGL2 official packages, strict full uncached GET CDP and independent server digest before each UI route including cold reload. Uses actual clicks/touch swipes and visually witnessed CSV click coordinates. Initial local ERR_ABORTED attempts retained, not accepted; no network interception, TLS bypass or public-device claims. Downloaded real CSV only synthetic/local playtest events; receipt retains no raw CSV or save."
+  },
+  "verdicts": {
+    "Dev": "GO exact focused14/14",
+    "Design": "GO exact final actual 180 framebuffer review",
+    "Advisor": "Source GO contingent exact QA; final QA green",
+    "QA": "GO exact native141/141 single sweep,1285 extra,130 old traces,2 strict official Web routes; physical devices not tested",
+    "OC": "owns merge; public deploy HOLD"
+  }
+}
