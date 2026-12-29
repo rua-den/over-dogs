@@ -124,7 +124,15 @@ func _run() -> void:
 			_check(battle.formation[0] == before[1] and battle.formation[1] == before[0], "đổi chỗ hai cún")
 			var formation: Array[int] = battle.formation.duplicate()
 			battle.start_button.pressed.emit()
-			battle.speed_buttons[speed].pressed.emit()
+			if n == 1 and speed == 1:
+				battle.pause_button.pressed.emit()
+				for expected: int in [2, 4, 1]:
+					battle.speed_button.pressed.emit()
+					_check(battle.speed == expected and battle.speed_button.text == "×%d" % expected and battle.paused, "cycle updates current label independently of Pause")
+				battle.pause_button.pressed.emit()
+			for click_index in 3:
+				if battle.speed == speed: break
+				battle.speed_button.pressed.emit()
 			await process_frame
 			_check_targets("trong trận")
 			durations[speed] = _play(battle)

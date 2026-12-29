@@ -56,7 +56,7 @@ let browser;
  const unchanged=(a,b,dRice,dStone,clear)=>{const x=JSON.parse(JSON.stringify(a.state)),y=JSON.parse(JSON.stringify(b.state));check(y.player.rice===x.player.rice+dRice&&y.player.stone===x.player.stone+dStone,'Wallet delta');check(y.player.expedition?.seed===20261228&&y.player.expedition?.rules_version===1&&y.player.expedition?.cleared===clear&&b.version===6&&y.version===6,'v6 watermark');for(const p of [x,y]){delete p.version;delete p.player.rice;delete p.player.stone;delete p.player.expedition}check(same(x,y),'Campaign/roster/day/formation mutated')};
  await page.goto(url+'/index.html',{waitUntil:'load'});await waitBoot();await snap('01-yard');await checkTransfers(1);
  const before=await store();proof.before=before;check(before.version===5&&before.state.player.claimed===90&&!before.state.player.expedition,'Old v5 boot without migration');
- await tap('yard-entry','02-preview-wave1');await tap('preview-start','03-setup-wave1');const pre=await store();check(same(pre,before),'Preview wrote wallet or save');
+ await tap('yard-entry-modes','yard-entry-modes');await tap('yard-entry','02-preview-wave1');await tap('preview-start','03-setup-wave1');const pre=await store();check(same(pre,before),'Preview wrote wallet or save');
  // One real UI drag from saved cell to another legal unoccupied cell. It must
  // not alter the campaign's persisted formation.
  const centers=new Map(geom.board.centres.map(v=>[v[0],[v[1],v[2]]]));const from=centers.get(before.state.formation[0]),to=centers.get(17);check(from&&to&&!before.state.formation.includes(17),'Drag geometry');
@@ -68,6 +68,6 @@ let browser;
  await tap('battle-start');await wait(1200);await snap('08-live-wave2');const w2=await waitSave(s=>s.state.player.expedition?.cleared===2);unchanged(before,w2,960,6,2);proof.wave2=w2;await wait(1800);await snap('09-result-wave2');
  await tap('result-yard','10-yard-after-two');await snap('11-yard-saved');check(same(await store(),w2),'Yard revisiting changed saved reward');
  await page.reload({waitUntil:'load'});await waitBoot();await snap('12-cold-yard');const cold=await store();proof.cold=cold;check(same(cold.state,w2.state)&&cold.revision>=w2.revision,'Cold v6 regression');
- await tap('resume-yard-entry','13-cold-wave3-preview');check(same((await store()).state,cold.state),'Cold preview granted');
+ await tap('resume-yard-entry-modes','resume-yard-entry-modes');await tap('resume-yard-entry','13-cold-wave3-preview');check(same((await store()).state,cold.state),'Cold preview granted');
  await checkTransfers(2);check(proof.errors.length===0,'Console/page/network errors '+JSON.stringify(proof.errors));proof.verdict='PASS';
  } catch(e) {proof.verdict='FAIL';proof.error=String(e.stack||e);process.exitCode=1;} finally{if(browser)await browser.close();server.close();fs.writeFileSync(path.join(out,'receipt.json'),JSON.stringify(proof,null,2)+'\n');console.log(proof.verdict,proof.error||'',proof.screens.length,'frames')} })();

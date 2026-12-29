@@ -65,7 +65,9 @@ func play(b: Battle) -> void:
 	if b.mode == Battle.Mode.SETUP:
 		await tap(b.start_button)
 	b.skip_intro()
-	await tap(b.speed_buttons[4])
+	for click_index in 3:
+		if b.speed == 4: break
+		await tap(b.speed_button)
 	for i: int in 2800:
 		if b.mode == Battle.Mode.RESULT: break
 		b._process(0.25)

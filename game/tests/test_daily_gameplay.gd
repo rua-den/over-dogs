@@ -61,7 +61,9 @@ func fight()->void:
 	battle.set_process(false)
 	await press(battle.start_button)
 	battle.skip_intro()
-	battle.speed_buttons[4].pressed.emit()
+	for click_index in 3:
+		if battle.speed == 4: break
+		battle.speed_button.pressed.emit()
 	var loops:=0
 	while battle.mode!=Battle.Mode.RESULT and loops<2900:
 		battle._process(0.25)

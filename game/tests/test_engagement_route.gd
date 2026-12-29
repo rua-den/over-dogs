@@ -104,7 +104,9 @@ func run() -> void:
 		await cell(b,b.formation[1])
 		await press(b.start_button)
 		b.skip_intro()
-		await press(b.speed_buttons[4])
+		for click_index in 3:
+			if b.speed == 4: break
+			await press(b.speed_button)
 		for i: int in 8000:
 			if b.mode==Battle.Mode.RESULT:break
 			b._process(.125)

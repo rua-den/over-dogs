@@ -136,7 +136,9 @@ func fight(expected: String, rollover: bool = false) -> void:
 	battle.set_process(false)
 	ck(place_for(battle, expected), "đội hình test cho kết quả " + expected)
 	battle.start_button.pressed.emit()
-	battle.speed_buttons[4].pressed.emit()
+	for click_index in 3:
+		if battle.speed == 4: break
+		battle.speed_button.pressed.emit()
 	battle.skip_intro()
 	if rollover:
 		_clock += 604800

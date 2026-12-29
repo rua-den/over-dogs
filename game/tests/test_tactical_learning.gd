@@ -158,7 +158,9 @@ func run() -> void:
 		await press(b.start_button)
 		ck(not b._learning_row.visible, "cue hidden during actual combat")
 		b.skip_intro()
-		await press(b.speed_buttons[4])
+		for click_index in 3:
+			if b.speed == 4: break
+			await press(b.speed_button)
 		for i: int in 8000:
 			if b.mode == Battle.Mode.RESULT:
 				break

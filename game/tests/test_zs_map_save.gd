@@ -130,7 +130,9 @@ func win_stage(n: int) -> bool:
 			battle.tap_cell(battle.formation[i])
 			battle.tap_cell(cells[i])
 	battle.start_button.pressed.emit()
-	battle.speed_buttons[4].pressed.emit()
+	for click_index in 3:
+		if battle.speed == 4: break
+		battle.speed_button.pressed.emit()
 	battle.skip_intro()
 	for i: int in 2800:
 		if battle.mode == BattleScreen.Mode.RESULT:

@@ -25,8 +25,7 @@ var dogs_button: Button
 var bag_button: Button
 var team_button: Button
 var map_button: Button
-var tower_button: Button
-var expedition_button: Button
+var modes_button: Button
 var bowl_button: Button
 
 var _yard: Control
@@ -214,7 +213,8 @@ func _build_tasks(column: VBoxContainer) -> void:
 
 
 func _build_bottom() -> void:
-	var nav := row(_bottom, 6)
+	var actions := row(_bottom, 6)
+	var nav := row(_bottom, 4)
 	nav.alignment = BoxContainer.ALIGNMENT_CENTER
 	if app.unlocked("level"):
 		dogs_button = _nav(nav, OdLocale.text("Đàn chó"), func() -> void: app.go("dogs"))
@@ -233,7 +233,8 @@ func _build_bottom() -> void:
 		var nav_button: Button = entry[0]
 		if nav_button == null:
 			continue
-		nav_button.custom_minimum_size.x = 76
+		nav_button.custom_minimum_size.x = 52
+		nav_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nav_button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		nav_button.add_theme_constant_override("icon_max_width", 20)
 		var label := UiTheme.label(OdLocale.text(entry[1]), 12, UiTheme.INK, true)
@@ -255,23 +256,40 @@ func _build_bottom() -> void:
 				func() -> void: app.open_stage(next))
 	UiTheme.decorate(primary_button, "sword")
 	UiTheme.set_gold(primary_button, true)
-	primary_button.add_theme_font_size_override("font_size", 19)
-	if app.unlocked("tower"):
-		var actions := row(_bottom, 6)
-		primary_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		actions.add_child(primary_button)
-		tower_button = button(OdLocale.text("Tháp đèn"), func() -> void: app.go("tower"), 92, 56)
-		actions.add_child(tower_button)
-	else:
-		_bottom.add_child(primary_button)
-	# Optional post-ending route; preserve the campaign CTA and Tower button.
-	if app.unlocked("expedition"):
-		expedition_button = button(OdLocale.text("Viễn chinh vô tận"), func() -> void: app.go("expedition"), 52, 52)
-		expedition_button.name = "ExpeditionEntry"
-		expedition_button.add_theme_font_size_override("font_size", 16)
-		expedition_button.accessibility_name = expedition_button.text
-		UiTheme.decorate(expedition_button, "flag")
-		_bottom.add_child(expedition_button)
+	primary_button.add_theme_font_size_override("font_size", 16)
+	primary_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	primary_button.accessibility_name = primary_button.text
+	actions.add_child(primary_button)
+	if app.unlocked("tower") or app.unlocked("weekly") or app.unlocked("expedition"):
+		modes_button = button(OdLocale.text("Chế độ"), _show_modes, 82, 52)
+		modes_button.name = "YardModes"
+		modes_button.focus_mode = Control.FOCUS_ALL
+		modes_button.set_meta("skill_focus_accept", true)
+		modes_button.add_theme_font_size_override("font_size", 14)
+		modes_button.accessibility_name = modes_button.text
+		UiTheme.decorate(modes_button, "flag", 16)
+		actions.add_child(modes_button)
+
+
+func _show_modes() -> void:
+	var entries: Array = []
+	var routes: Array[String] = []
+	for entry: Array in [["tower", "Tháp đèn"], ["weekly", "Trùm tuần"], ["expedition", "Viễn chinh vô tận"]]:
+		var route := String(entry[0])
+		if app.unlocked(route):
+			entries.append([entry[1], app.go.bind(route)])
+			routes.append(route)
+	entries.append(["Đóng", func() -> void: pass])
+	var modal: Control = app.popup("Chế độ", [], entries)
+	modal.set_meta("return_focus_to", modes_button.get_path())
+	var choices := modal.find_children("*", "Button", true, false)
+	for i: int in choices.size():
+		var choice: Button = choices[i]
+		choice.name = "Mode_" + routes[i] if i < routes.size() else "CloseModes"
+		choice.accessibility_name = choice.text
+		choice.focus_mode = Control.FOCUS_ALL
+	var first: Button = choices.front()
+	first.grab_focus()
 
 
 ## Mục tiêu dẫn tới nơi làm được nó: đủ cơm thì tới cún, thiếu thì đi đánh.

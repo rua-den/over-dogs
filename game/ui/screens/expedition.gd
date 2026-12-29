@@ -84,8 +84,10 @@ func build() -> void:
 	var biome: Array = BIOMES.get(encounter.get("biome", ""), [])
 	if not biome.is_empty():
 		terrain_info.add_child(wrapped(String(biome[1 if OdLocale.language == "en" else 0]), 16, UiTheme.INK, true))
-	difficulty_label = wrapped(OdLocale.text("Sức quái ×%.2f", float(encounter.foe_pm) / 1000.0), 16, UiTheme.GOLD, true)
+	difficulty_label = wrapped(OdLocale.text("Mỗi quái ×%.2f", float(encounter.foe_pm) / 1000.0), 16, UiTheme.GOLD, true)
 	difficulty_label.name = "ExpeditionDifficulty"
+	difficulty_label.tooltip_text = OdLocale.text("Hệ số sức mạnh của từng quái, không phải tổng sức cả đợt.")
+	difficulty_label.accessibility_name = difficulty_label.text + ". " + difficulty_label.tooltip_text
 	terrain_info.add_child(difficulty_label)
 	detail.add_child(wrapped(OdLocale.text(String(encounter.get("tip", ""))), 14, UiTheme.MUTED))
 	detail.add_child(wrapped(OdLocale.text("Đội địch"), 15, UiTheme.INK, true))
