@@ -1,0 +1,108 @@
+name: P031 Team and Bag exact native framebuffer A-B
+on:
+  push:
+    branches: [qa/p031-ux-native-web]
+    paths: ['.github/workflows/ux-team-bag-p031-frames.yml', 'docs/qa/p031-ux-runner/probe.gd']
+permissions:
+  contents: read
+jobs:
+  actual-native-ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASE: c55df899737c2651e452212ec2486346bc5e718c
+      BASE_TREE: f3ef17f5ceabac35d323b2310919c397bd5c474f
+      CANDIDATE: 383e00bdb5ed643e8d2c4d3cffbbbee0dcf56b8c
+      CANDIDATE_TREE: 5572e590578a9ec98432fab83ef1d1fee3ac9975
+      GODOT_BIN_SHA256: 282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a
+      PROBE_SHA256: 95343bd4edcd53fef9a8c218184f1a349007ffb6b63ea23236ac260b25454aba
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: runner
+      - uses: actions/checkout@v4
+        with:
+          ref: c55df899737c2651e452212ec2486346bc5e718c
+          persist-credentials: false
+          path: baseline
+      - uses: actions/checkout@v4
+        with:
+          ref: 383e00bdb5ed643e8d2c4d3cffbbbee0dcf56b8c
+          persist-credentials: false
+          path: candidate
+      - name: Verify source and pinned binary
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p031-evidence"
+          mkdir -p "$out"
+          test "$(git -C baseline rev-parse HEAD)" = "$BASE"
+          test "$(git -C baseline rev-parse HEAD:game)" = "$BASE_TREE"
+          test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C candidate rev-parse HEAD:game)" = "$CANDIDATE_TREE"
+          test "$(git -C runner rev-parse HEAD:game)" = "$CANDIDATE_TREE"
+          probe="$GITHUB_WORKSPACE/runner/docs/qa/p031-ux-runner/probe.gd"
+          printf '%s  %s\n' "$PROBE_SHA256" "$probe" | sha256sum --check
+          curl -fLsS --retry 2 https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -p "$RUNNER_TEMP/godot.zip" Godot_v4.8-stable_linux.x86_64 > "$RUNNER_TEMP/godot"
+          printf '%s  %s\n' "$GODOT_BIN_SHA256" "$RUNNER_TEMP/godot" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/godot"
+          "$RUNNER_TEMP/godot" --version | grep -F '4.8.stable.official.6b1d9928d'
+          printf 'baseline=%s\nbaseline_tree=%s\ncandidate=%s\ncandidate_tree=%s\nprobe_sha256=%s\nengine_sha256=%s\n' "$BASE" "$BASE_TREE" "$CANDIDATE" "$CANDIDATE_TREE" "$PROBE_SHA256" "$GODOT_BIN_SHA256" > "$out/source.txt"
+          command -v xvfb-run
+          command -v xauth
+      - name: Import both exact projects
+        run: |
+          set -euo pipefail
+          for mode in baseline candidate; do
+            timeout 180 "$RUNNER_TEMP/godot" --headless --path "$mode/game" --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/p031-evidence/${mode}-import.log"
+          done
+      - name: Real Godot X11 framebuffer and scripted GUI routes
+        run: |
+          set -euo pipefail
+          probe="$GITHUB_WORKSPACE/runner/docs/qa/p031-ux-runner/probe.gd"
+          out="$RUNNER_TEMP/p031-evidence"
+          for item in 'before baseline' 'after candidate'; do
+            read -r mode src <<<"$item"
+            for row in 'vi 320 568' 'en 320 568' 'vi 412 915' 'en 412 915' 'vi 1280 720'; do
+              read -r lang w h <<<"$row"
+              dst="$out/$mode-$lang-$w"
+              mkdir -p "$dst"
+              export XDG_DATA_HOME="$RUNNER_TEMP/save-$mode-$lang-$w"
+              export XDG_CONFIG_HOME="$RUNNER_TEMP/config-$mode-$lang-$w"
+              timeout 120 xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' "$RUNNER_TEMP/godot" --path "$src/game" --display-driver x11 --rendering-method gl_compatibility --audio-driver Dummy --script "$probe" -- "$dst" "$lang" "$w" "$h" "$mode" 2>&1 | tee "$dst/native.log"
+            done
+          done
+      - name: Validate all actual frame dimensions and bytes
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,hashlib,struct,os
+          d=pathlib.Path(os.environ['RUNNER_TEMP'])/'p031-evidence'
+          receipts=list(d.glob('*/design-receipt.json'))
+          assert len(receipts)==10,len(receipts)
+          frames=checks=0
+          for p in receipts:
+              r=json.loads(p.read_text())
+              mode,lang,w=p.parent.name.split('-')
+              w=int(w);h={320:568,412:915,1280:720}[w]
+              assert r['renderer'].lower()=='x11',r['renderer']
+              assert not r['failures'],r['failures']
+              assert len(r['captures'])>=6
+              for a in r['captures']:
+                  b=(p.parent/a['file']).read_bytes()
+                  assert b[:8]==b'\x89PNG\r\n\x1a\n'
+                  assert struct.unpack('>II',b[16:24])==(w,h)
+                  assert (a['width'],a['height'])==(w,h)
+                  assert hashlib.sha256(b).hexdigest()==a['sha256']
+              frames+=len(r['captures']);checks+=r['checks']
+              print(p.parent.name,r['checks'],len(r['captures']), 'PASS')
+          print('ALL', checks, 'checks;', frames, 'actual framebuffer PNGs')
+          (d/'summary.json').write_text(json.dumps({'matrix':len(receipts),'checks':checks,'frames':frames},indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p031-team-bag-exact-native-ab
+          path: ${{ runner.temp }}/p031-evidence
+          retention-days: 14
+          if-no-files-found: error
