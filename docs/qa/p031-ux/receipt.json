@@ -1,0 +1,2275 @@
+{
+  "version": "29.12.2026-patch002",
+  "candidate": {
+    "source": "383e00bdb5ed643e8d2c4d3cffbbbee0dcf56b8c",
+    "game_tree": "5572e590578a9ec98432fab83ef1d1fee3ac9975"
+  },
+  "baseline": {
+    "source": "c55df899737c2651e452212ec2486346bc5e718c",
+    "game_tree": "f3ef17f5ceabac35d323b2310919c397bd5c474f"
+  },
+  "branch": "work/ux-team-inventory-p031",
+  "publication": "HOLD — private candidate, no deploy",
+  "hosted": {
+    "run_id": 52450556665,
+    "url": "https://github.com/rua-den/over-dogs/actions/runs/52450556665",
+    "runner_commit": "8407832253c9b92e617d1d4ce1fda9a3a094db8a",
+    "artifact_id": 18114962302,
+    "artifact_bytes": 23992273,
+    "artifact_sha256": "0af278d30f1187442fa5a32b732422cba2ae723bd8a2778e2f66961fb991355d",
+    "godot_binary_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+    "godot_version": "4.8.stable.official.6b1d9928d",
+    "probe_sha256": "95343bd4edcd53fef9a8c218184f1a349007ffb6b63ea23236ac260b25454aba",
+    "matrices": 10,
+    "checks": 3276,
+    "actual_framebuffers": 150,
+    "matrix_receipts": [
+      {
+        "case": "after-en-320",
+        "renderer": "X11",
+        "checks": 349,
+        "frame_count": 15,
+        "failures": 0,
+        "board_rect": [
+          7.11111116409302,
+          63.0125007629395,
+          305.777770996094,
+          143.774993896484
+        ],
+        "roster_top": 279.5625,
+        "roster_rows": 3,
+        "bag_top": 227.199996948242,
+        "bag_rows": 5,
+        "detail_rect": [
+          234.66667175293,
+          228.087493896484,
+          78.2222137451172,
+          44.375
+        ],
+        "exit_resource_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "after-en-412",
+        "renderer": "X11",
+        "checks": 346,
+        "frame_count": 15,
+        "failures": 0,
+        "board_rect": [
+          9.15555572509766,
+          81.3078842163086,
+          393.688903808594,
+          185.519378662109
+        ],
+        "roster_top": 360.732147216797,
+        "roster_rows": 4,
+        "bag_top": 293.166442871094,
+        "bag_rows": 8,
+        "detail_rect": [
+          302.133331298828,
+          294.311614990234,
+          100.711120605469,
+          57.2590637207031
+        ],
+        "exit_resource_warning": false,
+        "vsync_warning": true
+      },
+      {
+        "case": "after-vi-1280",
+        "renderer": "X11",
+        "checks": 346,
+        "frame_count": 15,
+        "failures": 0,
+        "board_rect": [
+          445.804779052734,
+          79.875,
+          388.390533447266,
+          182.25
+        ],
+        "roster_top": 354.375,
+        "roster_rows": 3,
+        "bag_top": 288,
+        "bag_rows": 5,
+        "detail_rect": [
+          735.127563476562,
+          289.125,
+          99.0677490234375,
+          56.25
+        ],
+        "exit_resource_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "after-vi-320",
+        "renderer": "X11",
+        "checks": 349,
+        "frame_count": 15,
+        "failures": 0,
+        "board_rect": [
+          7.11111116409302,
+          63.0125007629395,
+          305.777770996094,
+          143.774993896484
+        ],
+        "roster_top": 279.5625,
+        "roster_rows": 3,
+        "bag_top": 227.199996948242,
+        "bag_rows": 5,
+        "detail_rect": [
+          234.66667175293,
+          228.087493896484,
+          78.2222137451172,
+          44.375
+        ],
+        "exit_resource_warning": false,
+        "vsync_warning": true
+      },
+      {
+        "case": "after-vi-412",
+        "renderer": "X11",
+        "checks": 346,
+        "frame_count": 15,
+        "failures": 0,
+        "board_rect": [
+          9.15555572509766,
+          81.3078842163086,
+          393.688903808594,
+          185.519378662109
+        ],
+        "roster_top": 360.732147216797,
+        "roster_rows": 4,
+        "bag_top": 293.166442871094,
+        "bag_rows": 8,
+        "detail_rect": [
+          302.133331298828,
+          294.311614990234,
+          100.711120605469,
+          57.2590637207031
+        ],
+        "exit_resource_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "before-en-320",
+        "renderer": "X11",
+        "checks": 308,
+        "frame_count": 15,
+        "failures": 0,
+        "board_rect": [
+          7.11111116409302,
+          63.0125007629395,
+          305.777770996094,
+          143.774993896484
+        ],
+        "roster_top": 322.162506103516,
+        "roster_rows": 2,
+        "bag_top": 260.924987792969,
+        "bag_rows": 5,
+        "detail_rect": null,
+        "exit_resource_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "before-en-412",
+        "renderer": "X11",
+        "checks": 308,
+        "frame_count": 15,
+        "failures": 0,
+        "board_rect": [
+          9.15555572509766,
+          81.3078842163086,
+          393.688903808594,
+          185.519378662109
+        ],
+        "roster_top": 415.700866699219,
+        "roster_rows": 4,
+        "bag_top": 336.683349609375,
+        "bag_rows": 8,
+        "detail_rect": null,
+        "exit_resource_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "before-vi-1280",
+        "renderer": "X11",
+        "checks": 308,
+        "frame_count": 15,
+        "failures": 0,
+        "board_rect": [
+          445.804779052734,
+          79.875,
+          388.390533447266,
+          182.25
+        ],
+        "roster_top": 408.375,
+        "roster_rows": 2,
+        "bag_top": 330.75,
+        "bag_rows": 5,
+        "detail_rect": null,
+        "exit_resource_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "before-vi-320",
+        "renderer": "X11",
+        "checks": 308,
+        "frame_count": 15,
+        "failures": 0,
+        "board_rect": [
+          7.11111116409302,
+          63.0125007629395,
+          305.777770996094,
+          143.774993896484
+        ],
+        "roster_top": 322.162506103516,
+        "roster_rows": 2,
+        "bag_top": 260.924987792969,
+        "bag_rows": 5,
+        "detail_rect": null,
+        "exit_resource_warning": true,
+        "vsync_warning": true
+      },
+      {
+        "case": "before-vi-412",
+        "renderer": "X11",
+        "checks": 308,
+        "frame_count": 15,
+        "failures": 0,
+        "board_rect": [
+          9.15555572509766,
+          81.3078842163086,
+          393.688903808594,
+          185.519378662109
+        ],
+        "roster_top": 415.700866699219,
+        "roster_rows": 4,
+        "bag_top": 336.683349609375,
+        "bag_rows": 8,
+        "detail_rect": null,
+        "exit_resource_warning": true,
+        "vsync_warning": true
+      }
+    ],
+    "all_frame_receipts": [
+      {
+        "matrix": "after-en-320",
+        "file": "team-entry.png",
+        "height": 568,
+        "sha256": "cd71867a55a3fbca17b0d49691f87185fdd023e7699871b8fca0e9d21c575ecf",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "team-selected.png",
+        "height": 568,
+        "sha256": "9d911f3c00d42aa5ade23c70d3c819ae27024f70660f1a32658525df439016b6",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "team-details.png",
+        "height": 568,
+        "sha256": "cb7a70db57a28d45505517ec6b626b8f22fdc7bf7d197d8e1dec7ec2a681e21f",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "team-moved.png",
+        "height": 568,
+        "sha256": "b0c3f7d869f2161dafe5d954e20deabf5f336c93ee8033dc6c9a1214f6f0c9b7",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "team-bench-selected.png",
+        "height": 568,
+        "sha256": "70c97b5a48ec6b12e4eb56a8847eef8b1152eb2f6feb1209cb774198b36029c5",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "team-replaced.png",
+        "height": 568,
+        "sha256": "7d9381f64e19b12c76e3b95cd76ca8fd74f1f0ebb9a2a52d080db4e75b6734e0",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "team-scrolled.png",
+        "height": 568,
+        "sha256": "ec05fdef5863518998f37ea97338bd67debb1afc3bc56cc44bc62272624fb7c7",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "bag-entry.png",
+        "height": 568,
+        "sha256": "a450539a6297c1cdd6f59672e3d987ced297b8424a769037a1f634efa4166436",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "bag-vest-selected.png",
+        "height": 568,
+        "sha256": "6e27bb5731f1965e2d9a54f0123f088ee1b31509e39a7fb2ee20078c8bcabc4d",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "bag-upgrade-open.png",
+        "height": 568,
+        "sha256": "7892d68843306826d4edcdef061380cc6c4a9ad3e03d5bb97e8ecd771584ec61",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "bag-worn-item.png",
+        "height": 568,
+        "sha256": "a1aef372f80acf64c6b5f32ff3cd3a6b73f3fb8d148c871ffd061ac0f8a0e417",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "bag-other-item.png",
+        "height": 568,
+        "sha256": "a4538fa2700f7e1e9fe942f20840a159acf7d4e9667d22d05eebc9b355b360c3",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "bag-spare-item.png",
+        "height": 568,
+        "sha256": "f8d746d3f054a337dc3379f9c1ce191d4d68f07957b8c6245b3b3b8c75d822bf",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "team-authored-blocked.png",
+        "height": 568,
+        "sha256": "55c5ae2b50d5a5b6ad12917a8bf18e7e17bbd682ae0abce0e6949d61009459d2",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-320",
+        "file": "team-fresh-loans.png",
+        "height": 568,
+        "sha256": "e7c69c130a875e97d52b6bb2568b74a2b126272b48c9ebb4116cc74ce6a22e35",
+        "width": 320
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "team-entry.png",
+        "height": 915,
+        "sha256": "0a42440a5a203dbb4f5937d0c2fae2ef8acfb238b93183d2159a93183fdd4b0e",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "team-selected.png",
+        "height": 915,
+        "sha256": "6cea6f949ea3027d7c03002653065169704de91d3292017f560f39e0ea6dcb81",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "team-details.png",
+        "height": 915,
+        "sha256": "f216e2779f3f73a939118b743c64ec0fd90fd677c85aa5eed9d4fb1d3761e40f",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "team-moved.png",
+        "height": 915,
+        "sha256": "894db3187c0905955707112b5fbe6fba5030538cad6f87098eca732e8fba2951",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "team-bench-selected.png",
+        "height": 915,
+        "sha256": "f3961677d1666491781d3bf3f5e09dc7ff04a09f229e314834c7f8f32e98cbc8",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "team-replaced.png",
+        "height": 915,
+        "sha256": "26809ddcbe08cb4c3648debdf4b8ca005941862c797968e8829e679c71846467",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "team-scrolled.png",
+        "height": 915,
+        "sha256": "7f3fc1e1a52631be8bc93908d7f80f4d10058529486e169169b053ff9a0291db",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "bag-entry.png",
+        "height": 915,
+        "sha256": "44ea5fd4513b787168b5de063651439730407c7e3e6fe631ae22bc76699afd41",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "bag-vest-selected.png",
+        "height": 915,
+        "sha256": "066ee6be190b475ba2cb52ee099003696edfb70268d8e2bb648b19f11f5e0196",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "bag-upgrade-open.png",
+        "height": 915,
+        "sha256": "5fbc7568abfc7b318c2733b4056b2412159264c3dc4a679c37dba813a2d4d6da",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "bag-worn-item.png",
+        "height": 915,
+        "sha256": "6555ff29979a5537acbe29c1fb8a833856d1724935daf5b37e514d195b41dd57",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "bag-other-item.png",
+        "height": 915,
+        "sha256": "2e2cc952c6d97d10f7111715c810ebd04a0e1db7a140f59434e2a430e6ab23b7",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "bag-spare-item.png",
+        "height": 915,
+        "sha256": "d71be804f3aca898ca810db5793fb2b4ced137993c1e0ec169ecf56452d55f01",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "team-authored-blocked.png",
+        "height": 915,
+        "sha256": "06ce0e66d7f36fb623b513a9d63b85514dfa8d56c377ad961947e27956c1b138",
+        "width": 412
+      },
+      {
+        "matrix": "after-en-412",
+        "file": "team-fresh-loans.png",
+        "height": 915,
+        "sha256": "1c6c8a13d5e15c36486c29cbb1316996a757711aceb21eace92bef397ec91c32",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "team-entry.png",
+        "height": 720,
+        "sha256": "e4588feb47b5f9cfbb3859a9a656d7c25eb2410261ab27031d55c39c19973a35",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "team-selected.png",
+        "height": 720,
+        "sha256": "4f5a70180b193e790bf75d35bef14f88cb26b2c43f453460354bc449eac9c4c4",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "team-details.png",
+        "height": 720,
+        "sha256": "e6e272d0858e4b603d8b872ae5e63f095a029adcde60e06db6ed8b69e1318140",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "team-moved.png",
+        "height": 720,
+        "sha256": "456af16fc6f837aeea7a5fe17817c8bf219db1af96cb81117c4b3517cb3b666e",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "team-bench-selected.png",
+        "height": 720,
+        "sha256": "1843f555a67c7dfd2c50277f300cbf6391f3d6f03185c777bd798671bead3e55",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "team-replaced.png",
+        "height": 720,
+        "sha256": "07e545cb71f15fbb337e673080f69b2f99c1263c814083f3c177c5fd0556f6d7",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "team-scrolled.png",
+        "height": 720,
+        "sha256": "3197ca4ab84be859c80b1ca91b001b7ba30e69f276b623cc7523d70577a8acb3",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "bag-entry.png",
+        "height": 720,
+        "sha256": "49b057e8acc2544d2ca98105b34ea6f737fded44adfb27ec15d9f708f7f4b650",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "bag-vest-selected.png",
+        "height": 720,
+        "sha256": "10be5bf2c27af7e922e5f50adb1840239c722ad70b25c3032134b8576d40946d",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "bag-upgrade-open.png",
+        "height": 720,
+        "sha256": "e5c691840286c21cb4d08fc8aa911619276d5dc5736bcfefd6803b245e7268be",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "bag-worn-item.png",
+        "height": 720,
+        "sha256": "efe51a7074923ddf6122ae95161d2619937065644f1b09a7885af329ed8218cf",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "bag-other-item.png",
+        "height": 720,
+        "sha256": "3f9309c70c25c87007cbc0260e9d3d63529e0ceca576ae316ce2ca3822f68826",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "bag-spare-item.png",
+        "height": 720,
+        "sha256": "c6d2ece67a604fbc33bb19a3b6eef8001f5228dd8760cf44afa7c9a2913327e6",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "team-authored-blocked.png",
+        "height": 720,
+        "sha256": "ccb2febadc8b5619b9a3841ac3b62029e9df34eeb534010d3624b2c8ab85f721",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-1280",
+        "file": "team-fresh-loans.png",
+        "height": 720,
+        "sha256": "7bdcd2ac16a341db13a3ccbca27a357d43b5dcbbeb1e2a07f3050a91cc1cb5c6",
+        "width": 1280
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "team-entry.png",
+        "height": 568,
+        "sha256": "ccb31c1fa932ad33a47b23253f4711604f037a2dfe502d419456ea0f94c6c182",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "team-selected.png",
+        "height": 568,
+        "sha256": "8e81c210f955bdfc9b7038b4d09494eb315623536b40e4822735bd6aa73610bc",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "team-details.png",
+        "height": 568,
+        "sha256": "2fd87273076f3449f5142bed63be94b31214ef3cd1117ac00d737e82923eb71e",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "team-moved.png",
+        "height": 568,
+        "sha256": "85b289b5695d5b7aa4a8449066712a32d0e782ebc398267ad350e6836e3d6b7b",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "team-bench-selected.png",
+        "height": 568,
+        "sha256": "ad9f7d457bc9726e2ea054d277d9d9bdba7a8eabbf282c5407cfaa3a9cced443",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "team-replaced.png",
+        "height": 568,
+        "sha256": "5dbcd027eda6ab342524be7eb4ff713870c1382aa358e91f94671c3549e59740",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "team-scrolled.png",
+        "height": 568,
+        "sha256": "406aea54b0514034edbd56281207a44ce7bfcc9a5f4f5cf914faf84add79ea6f",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "bag-entry.png",
+        "height": 568,
+        "sha256": "60b84873a1f242ba01ef1bc84de1d76450c39903d471d492865fd5b08afa9ae7",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "bag-vest-selected.png",
+        "height": 568,
+        "sha256": "1bf2d679aa54cd245f17e3d283746433ea151e3bdc981ea911f7ae987c42d9e8",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "bag-upgrade-open.png",
+        "height": 568,
+        "sha256": "20bec4e204040a0ddd3dc6f1206f04cfb7c4863833dc7715382ef01d048a9987",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "bag-worn-item.png",
+        "height": 568,
+        "sha256": "16ece538e4e734bd597acf3e9977c1a1308fce8727760d658ea9e61e8745bd1d",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "bag-other-item.png",
+        "height": 568,
+        "sha256": "ddee3b2a9a899bb37860abbf3e4eee5241dbb9603ce0b8fd1f9f33ebca701a23",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "bag-spare-item.png",
+        "height": 568,
+        "sha256": "c41410e746b02748a6ddf28b64883ab0118a8d4db85d4a669303628cd6bcc7ea",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "team-authored-blocked.png",
+        "height": 568,
+        "sha256": "9abc8c8ba52ce2704b6409e6810fa3e19425580aca5d6892a7f3d6a89bad367b",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-320",
+        "file": "team-fresh-loans.png",
+        "height": 568,
+        "sha256": "b643baa635bc2648a9f8d4b37cca701b045e09f9c447360ea23f3fed1217d2a6",
+        "width": 320
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "team-entry.png",
+        "height": 915,
+        "sha256": "2480fc627a12e87912a0231024e7af8568571c3679ea53d5e7bba95f7955c52a",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "team-selected.png",
+        "height": 915,
+        "sha256": "2cb827c633659d769b86c842697bb638496aa02891316e16d0db719d680dbd3c",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "team-details.png",
+        "height": 915,
+        "sha256": "381645ec47e6eb4e1ce0a8404c2fa05660d6453af82e1c5092adc5ce63a0c666",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "team-moved.png",
+        "height": 915,
+        "sha256": "124bc0203b07244dd08629a11b6512abf927cf9f5df5ffba82448c456dacf8c3",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "team-bench-selected.png",
+        "height": 915,
+        "sha256": "d16c37ef4bde2229250d6895659b8e526392a859dab5e78a15b64c36cf0f764e",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "team-replaced.png",
+        "height": 915,
+        "sha256": "2c3488f757c7deb49316b25e25aa9601e8736ad4ffe74c8fbda16b1bd1a309a3",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "team-scrolled.png",
+        "height": 915,
+        "sha256": "f3a30cf154b74c1540b5172dc6664588de5762a3e075c0f6d8166ed44247356e",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "bag-entry.png",
+        "height": 915,
+        "sha256": "c7e800aa7dd7f2efa46308076b76d8ab4735d0b5af33a7fddb374ba5bc2960d8",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "bag-vest-selected.png",
+        "height": 915,
+        "sha256": "a1af72199bda5067b82c8d68e8fd82467929b7e01915bb172fb7f223222dc738",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "bag-upgrade-open.png",
+        "height": 915,
+        "sha256": "69f561d7264f7ca2c09d12f12ae44c84a1c092dac392ac49bafa0b94cd781c19",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "bag-worn-item.png",
+        "height": 915,
+        "sha256": "add38298dc34048cd2e6ee7b75665cb935019b67371cc1237f19089a5db506b3",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "bag-other-item.png",
+        "height": 915,
+        "sha256": "fc7098d3169eb8b98d873b4aebed6c92bc6c1fcb627d32a69c15945718ef7ec5",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "bag-spare-item.png",
+        "height": 915,
+        "sha256": "da533565bcea5b53a282bfc288321dda01e1c66e83e0f71cb7d58106a1a8ccde",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "team-authored-blocked.png",
+        "height": 915,
+        "sha256": "efd0419533c38da5bc980af8a329901919be41e6d3426698815f40d399612fc5",
+        "width": 412
+      },
+      {
+        "matrix": "after-vi-412",
+        "file": "team-fresh-loans.png",
+        "height": 915,
+        "sha256": "a60f5c6a837e4bbcee2044808deb8bf2c585842493628a5e4b824f56e07437bb",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "team-entry.png",
+        "height": 568,
+        "sha256": "1e46ecd12912d8fd460f0116f9aa2fe5ce2a72eb75569550a52e61d4ff36606a",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "team-selected.png",
+        "height": 568,
+        "sha256": "6031ee81a90feae379c8dbd7e1737bddaf8cbf6690d8f4ce3de4bc174265db12",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "team-details.png",
+        "height": 568,
+        "sha256": "4d26b088c08cc444b4cc89303e834f3d7dfac3d82c9bb58fcfd85a549193397f",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "team-moved.png",
+        "height": 568,
+        "sha256": "5b484b4705bc0261f9eeeab1d9b27a0b2321a4c0db8a7acb7bc904e3aae0d262",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "team-bench-selected.png",
+        "height": 568,
+        "sha256": "2763ae91c5fb392ced17bbaf523e1197784d55aa68edf9d75f1a12590b8a4c1b",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "team-replaced.png",
+        "height": 568,
+        "sha256": "483ec4c874287a71148402b94eaa8ea6b642ea0e5416925049ae755fe2212016",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "team-scrolled.png",
+        "height": 568,
+        "sha256": "ed47a483593bde877b28ee62562d30ed9563fc1efc993f0f46431ab8bedb17fd",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "bag-entry.png",
+        "height": 568,
+        "sha256": "9a4ffe6808eca815efd40afc8a7045d20a090d3838d9c015dbaf93829a480e57",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "bag-vest-selected.png",
+        "height": 568,
+        "sha256": "328430cd13fe37b4a13a903066eab82611dade0a0d3423d46317e166801b946f",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "bag-upgrade-open.png",
+        "height": 568,
+        "sha256": "328430cd13fe37b4a13a903066eab82611dade0a0d3423d46317e166801b946f",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "bag-worn-item.png",
+        "height": 568,
+        "sha256": "c4987fe6cceb2478469bb7b2caf7987b51d86eff47a5391d3aa7951b7fe9c6ee",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "bag-other-item.png",
+        "height": 568,
+        "sha256": "861043db944e7f3fbb1f02a2ca8f189f1152edc8b767f47cf26a7683a01386d4",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "bag-spare-item.png",
+        "height": 568,
+        "sha256": "8debadac3f057f4c830805fd0ef8516c2bde5651874ee0ae0b53cd5b062347fd",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "team-authored-blocked.png",
+        "height": 568,
+        "sha256": "370807f2e7762455b0f756b6feb86c03be58dcbc8e55f6aac2e43dbface182a6",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-320",
+        "file": "team-fresh-loans.png",
+        "height": 568,
+        "sha256": "129528e90edb35c9d142ffce2de2086384ba04250aaf92ce3d942c3fd98b67e1",
+        "width": 320
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "team-entry.png",
+        "height": 915,
+        "sha256": "83064cbd98decf5b3f81f4a8f9bfed4e67e0bf4e116067a9bfe5f4f0da03c8a4",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "team-selected.png",
+        "height": 915,
+        "sha256": "822cffed1057eccaa9bafaacec200a4281e51bbc35957aa5307606969f8f626e",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "team-details.png",
+        "height": 915,
+        "sha256": "533f7c2eac2ef2870c547f937efc9adb7b966217f3e244400ccc12c446236102",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "team-moved.png",
+        "height": 915,
+        "sha256": "cbeeb7c894156561413ad3289cb13c8332c1b619ab697da696b273dbd63fa443",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "team-bench-selected.png",
+        "height": 915,
+        "sha256": "9be1cf8192274fb32370d1b7c31332bf898382553cd770a405cd2a59f7c1bce5",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "team-replaced.png",
+        "height": 915,
+        "sha256": "967519fd0a6422baad066c93787ecba5ff53073d05ee1bc9be2513077cae12aa",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "team-scrolled.png",
+        "height": 915,
+        "sha256": "c68a35b490a5cbc9d52916b07c0957129136eb15857c7ec93f265fc2378f50c7",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "bag-entry.png",
+        "height": 915,
+        "sha256": "fa5a08d6d66c42ae1742d3c5ba273031fb0c905e7017c3670e49a13d51b25dd7",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "bag-vest-selected.png",
+        "height": 915,
+        "sha256": "e173f9c3b89761f6c0b958254223d0ea66e745a1cd86bec178965bec1604e103",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "bag-upgrade-open.png",
+        "height": 915,
+        "sha256": "e173f9c3b89761f6c0b958254223d0ea66e745a1cd86bec178965bec1604e103",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "bag-worn-item.png",
+        "height": 915,
+        "sha256": "bcd7fd74bb495912847cccea9e9febafb978c4aa9d73ceb643f3e9e3cae28c6a",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "bag-other-item.png",
+        "height": 915,
+        "sha256": "ef074804e5dca2f7435f25dc2361c33ec4368e2553fde02c2c440c631478299d",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "bag-spare-item.png",
+        "height": 915,
+        "sha256": "4cb6a7a81498cd3bcbb8dc37bacc3507c5cb331ebd6bdc932dd98f8554180795",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "team-authored-blocked.png",
+        "height": 915,
+        "sha256": "70fadc6e169683ba9ef832b4e024a05a40127a244045de5f3feca5563d4471df",
+        "width": 412
+      },
+      {
+        "matrix": "before-en-412",
+        "file": "team-fresh-loans.png",
+        "height": 915,
+        "sha256": "62c3e3afcef956a09e488bb5b4fb84db8c856a30f156697a56a3bcf7451410af",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "team-entry.png",
+        "height": 720,
+        "sha256": "145c969aa4ef6f65087b4521c0336b626e50a1e16a594795e3d7b9c0a0208623",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "team-selected.png",
+        "height": 720,
+        "sha256": "c4908376d6b351df85ca38146fb5d775150cd8bb99d0086f29281d7417a10d67",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "team-details.png",
+        "height": 720,
+        "sha256": "3393be48db8714aadec8ecb81b5fa5d71edca30e3ea3c571158a745857dca7ee",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "team-moved.png",
+        "height": 720,
+        "sha256": "a8dd15855827dec50c2eaa8f7b32fdba42e01ce10011e4419ed42bd1bbc984c8",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "team-bench-selected.png",
+        "height": 720,
+        "sha256": "7c9c28bd1c097d8628e4a1b54e4c61c7f1859690eabef0783f3fc56eba60e9cb",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "team-replaced.png",
+        "height": 720,
+        "sha256": "3e498486cb36f6f6debee3c85cd6da82ee136e0ec9c504a635f208bc2ce8fce8",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "team-scrolled.png",
+        "height": 720,
+        "sha256": "eee5704c996944bb53e8fdce62585c50f7e2ce5000515446cc696f6f7fed8abb",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "bag-entry.png",
+        "height": 720,
+        "sha256": "e1835820b87901f41294b1a7f0d0cd305765e32db9d5393e50695d09ba08b838",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "bag-vest-selected.png",
+        "height": 720,
+        "sha256": "f9740a623433811035fd767bf8984fd9edbc998c417e87fe87c7ad3e785101b8",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "bag-upgrade-open.png",
+        "height": 720,
+        "sha256": "f9740a623433811035fd767bf8984fd9edbc998c417e87fe87c7ad3e785101b8",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "bag-worn-item.png",
+        "height": 720,
+        "sha256": "b22e2a4625511830c0fde9804687d670359ffa8d7a607f840b5c8108657ba809",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "bag-other-item.png",
+        "height": 720,
+        "sha256": "022ebb26da3801cff6496dcaba5c88e70415ab706c1aa9e61c14c9b0bdabc362",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "bag-spare-item.png",
+        "height": 720,
+        "sha256": "4228edd90631c731fd9260851b12a586574c2d22c5a89a1d712040f62fdd3c0c",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "team-authored-blocked.png",
+        "height": 720,
+        "sha256": "ddcece7c93554df8259dd87564a4aef505b2260ad79aba357986e738e6b5fa43",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-1280",
+        "file": "team-fresh-loans.png",
+        "height": 720,
+        "sha256": "92515e4fee25e91848300b3d59b3c8b3b389271bb05cd0672b3f491fa100c077",
+        "width": 1280
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "team-entry.png",
+        "height": 568,
+        "sha256": "79974c2ee6f15e3f03036da243c72c37aa96fae6b3ac22e0897797474b4e80e9",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "team-selected.png",
+        "height": 568,
+        "sha256": "e1aa9cc4f2c700b04d0a063f05360d682195f82ccaa92968825a75e49eac25b8",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "team-details.png",
+        "height": 568,
+        "sha256": "6591d2c9ec478dec6789ad279df93be820e773b648dc6cac8670be8a7e1afa58",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "team-moved.png",
+        "height": 568,
+        "sha256": "171e94001d76c4c80c175459cf4622c59d7cc405184afc0d09957e4d287baf08",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "team-bench-selected.png",
+        "height": 568,
+        "sha256": "cf77067e7d4510612a69c61daf21691d90216970d516b31ec63fc2bf17eba381",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "team-replaced.png",
+        "height": 568,
+        "sha256": "5fb60717bb4ae94faecb9fdf9fa6081e86e29113ada51c566f65201a37913e87",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "team-scrolled.png",
+        "height": 568,
+        "sha256": "381133bfcbe75542b7ac951c03991f83df8b715b796d50936b84f3cae1d81ff4",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "bag-entry.png",
+        "height": 568,
+        "sha256": "85b853e605886c06e126674ebf8f4d230e681049186141940284bc35c47403df",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "bag-vest-selected.png",
+        "height": 568,
+        "sha256": "09d805ce80d441f64ba66229f03c0a5eac975a225a7283065ced78d69f7bbcf0",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "bag-upgrade-open.png",
+        "height": 568,
+        "sha256": "09d805ce80d441f64ba66229f03c0a5eac975a225a7283065ced78d69f7bbcf0",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "bag-worn-item.png",
+        "height": 568,
+        "sha256": "5e3aa0bbf06d2377accee012fbd7a4a02dad4b714a90dfc190d5c9a7c2a594a0",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "bag-other-item.png",
+        "height": 568,
+        "sha256": "baa06e0a432eaebac19c9d3c014cbc9070f92f335e5a97b9d89d5859e0f5a26f",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "bag-spare-item.png",
+        "height": 568,
+        "sha256": "d16b6012ebf3c8e95ebd472faed0a45d8bfd313f904d8ed64e2120662de3b628",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "team-authored-blocked.png",
+        "height": 568,
+        "sha256": "61b60948840870b34150976e4f5babd2c3a26bb4f2677e0ee2e1c267db549f48",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-320",
+        "file": "team-fresh-loans.png",
+        "height": 568,
+        "sha256": "92896157a465f4e55b42f63334bd2940980fc7b18616308fdbc99113040069b1",
+        "width": 320
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "team-entry.png",
+        "height": 915,
+        "sha256": "9e04a26c47500ccac76a8ea77c19291f2edf4e92f05056560e66e93f686df125",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "team-selected.png",
+        "height": 915,
+        "sha256": "10a4f437c3d73bf9fb49b6f3b41a613877183ab6456db104a51be172dd9c2ff6",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "team-details.png",
+        "height": 915,
+        "sha256": "9ab6cae0284581feea5450ba0ad7937d541fda531f6e5cf4aa8651c9ebea37b3",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "team-moved.png",
+        "height": 915,
+        "sha256": "cc8bd3167ecb4d4f0192b4e8d0affa51fa6e1ae20f3060f2aa591601ff0cce6c",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "team-bench-selected.png",
+        "height": 915,
+        "sha256": "3d876e4e37370eba931e0d8d0a6374b436c003ab69579036eaea011a581564ce",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "team-replaced.png",
+        "height": 915,
+        "sha256": "7cdcaec6347ed8fccbe1f3189192cc8e0deb4f4114736281b140a811ea244fcc",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "team-scrolled.png",
+        "height": 915,
+        "sha256": "10baa867114f2a14b57b73616ea8eebcbd990dce2f6d21d781103760651cbd4b",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "bag-entry.png",
+        "height": 915,
+        "sha256": "3723bb3d93f5587fa8a9f81fe9db5cdc536ed122a1b91f92f1a24367599128f1",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "bag-vest-selected.png",
+        "height": 915,
+        "sha256": "9a57e818e0c14be7cc02e73f91d069d124d2c741a04a7edc2eb07e83d177f442",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "bag-upgrade-open.png",
+        "height": 915,
+        "sha256": "9a57e818e0c14be7cc02e73f91d069d124d2c741a04a7edc2eb07e83d177f442",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "bag-worn-item.png",
+        "height": 915,
+        "sha256": "c792682c63e7c56db46ead371a017a20d12ac18dd37bb46fb342724d11b282dc",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "bag-other-item.png",
+        "height": 915,
+        "sha256": "55d4aa3fe5ffec455069153c06a38ea9e0ff7c05358f73c404956c08e8f47050",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "bag-spare-item.png",
+        "height": 915,
+        "sha256": "35e91f77f66df7262146970dbabe1e85b232bd0c1c9c65dd351bda04b48261a6",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "team-authored-blocked.png",
+        "height": 915,
+        "sha256": "92c080d5bd3f8b5a34fa85705a9d28360aa9bd47d023addf2b0a024dea596db8",
+        "width": 412
+      },
+      {
+        "matrix": "before-vi-412",
+        "file": "team-fresh-loans.png",
+        "height": 915,
+        "sha256": "68c8d5bcc33fb8d1f6bb20723da89d7ee012e88fb1145c8d0554d4f8b552b13c",
+        "width": 412
+      }
+    ]
+  },
+  "archived_frames": [
+    {
+      "source": "before-vi-320/team-entry.png",
+      "name": "before-team-vi320.png",
+      "bytes": 70907,
+      "sha256": "79974c2ee6f15e3f03036da243c72c37aa96fae6b3ac22e0897797474b4e80e9",
+      "blob": "3c3127817a7f60bf204950d0e4df1f328dab6324"
+    },
+    {
+      "source": "after-vi-320/team-entry.png",
+      "name": "after-team-vi320.png",
+      "bytes": 74753,
+      "sha256": "ccb31c1fa932ad33a47b23253f4711604f037a2dfe502d419456ea0f94c6c182",
+      "blob": "7b3e9e2faf2ce6dde925e1b8c8703d33bae30f27"
+    },
+    {
+      "source": "before-vi-320/bag-entry.png",
+      "name": "before-bag-vi320.png",
+      "bytes": 262959,
+      "sha256": "85b853e605886c06e126674ebf8f4d230e681049186141940284bc35c47403df",
+      "blob": "18187f14079edb399861f5e4981988b2b05a3c99"
+    },
+    {
+      "source": "after-vi-320/bag-entry.png",
+      "name": "after-bag-vi320.png",
+      "bytes": 227341,
+      "sha256": "60b84873a1f242ba01ef1bc84de1d76450c39903d471d492865fd5b08afa9ae7",
+      "blob": "9907896fb2bf433c54d98c260a7d086b49edc543"
+    },
+    {
+      "source": "after-vi-320/team-selected.png",
+      "name": "after-team-selected-vi320.png",
+      "bytes": 76524,
+      "sha256": "8e81c210f955bdfc9b7038b4d09494eb315623536b40e4822735bd6aa73610bc",
+      "blob": "79f17d77a2c29dfba08e4153543dd177a4cbce2c"
+    },
+    {
+      "source": "after-vi-320/team-details.png",
+      "name": "after-team-details-vi320.png",
+      "bytes": 48667,
+      "sha256": "2fd87273076f3449f5142bed63be94b31214ef3cd1117ac00d737e82923eb71e",
+      "blob": "b4ef9aecc48db5b3d5ea488c1b1060a597081e93"
+    },
+    {
+      "source": "after-vi-320/bag-vest-selected.png",
+      "name": "after-bag-vest-selected-vi320.png",
+      "bytes": 227858,
+      "sha256": "1bf2d679aa54cd245f17e3d283746433ea151e3bdc981ea911f7ae987c42d9e8",
+      "blob": "919e57aa03f69d05c6aedc089729f3ee255f9651"
+    },
+    {
+      "source": "after-vi-320/bag-upgrade-open.png",
+      "name": "after-bag-upgrade-open-vi320.png",
+      "bytes": 209296,
+      "sha256": "20bec4e204040a0ddd3dc6f1206f04cfb7c4863833dc7715382ef01d048a9987",
+      "blob": "97f84d856f223b4a4d823b4290fade368e289f57"
+    },
+    {
+      "source": "after-vi-320/bag-other-item.png",
+      "name": "after-bag-other-item-vi320.png",
+      "bytes": 99783,
+      "sha256": "ddee3b2a9a899bb37860abbf3e4eee5241dbb9603ce0b8fd1f9f33ebca701a23",
+      "blob": "5ad05f70f2ef6163a0ff14ca4400b87fda1cacb9"
+    },
+    {
+      "source": "after-vi-320/bag-spare-item.png",
+      "name": "after-bag-spare-item-vi320.png",
+      "bytes": 97323,
+      "sha256": "c41410e746b02748a6ddf28b64883ab0118a8d4db85d4a669303628cd6bcc7ea",
+      "blob": "aef6ea3c8f4e1df75e8e8f8fe88aaff20059f7ef"
+    },
+    {
+      "source": "after-en-412/team-fresh-loans.png",
+      "name": "after-team-fresh-loans-en412.png",
+      "bytes": 71439,
+      "sha256": "1c6c8a13d5e15c36486c29cbb1316996a757711aceb21eace92bef397ec91c32",
+      "blob": "a3100a276235464862dd21a1f641c95da161df01"
+    },
+    {
+      "source": "after-en-412/team-authored-blocked.png",
+      "name": "after-team-authored-blocked-en412.png",
+      "bytes": 121849,
+      "sha256": "06ce0e66d7f36fb623b513a9d63b85514dfa8d56c377ad961947e27956c1b138",
+      "blob": "d19204b9200ca56daa661fbe93689a6f3d9e0bd4"
+    }
+  ],
+  "precursor_failures": [
+    {
+      "source": "236f9ae7cb460ab1dd27fe143059e739c0402c8f",
+      "suite_pass": 139,
+      "suite_total": 141,
+      "details": "Roster 65 containment failures fixed by 82 logical tile; intro guard 1572/1573 rapid witness >150ms under prior load; no passing claim."
+    },
+    {
+      "source": "c7566f7bfe91fb0ef8a44accddfa44a908917f5a",
+      "details": "Directional focus trap corrected, keyboard regressions green; superseded by exact 82px roster correction."
+    },
+    {
+      "details": "Independent baseline and candidate VI320 strict transport initially HOLD due net::ERR_ABORTED despite HTTP200; successful standard transport retries preserved and adjudicated separately. No aborted run counted PASS."
+    }
+  ],
+  "not_run": [
+    "Physical Android",
+    "Owner Windows",
+    "Controller",
+    "Performance benchmark",
+    "Audio/teardown certification",
+    "Human retention/usability study"
+  ],
+  "qa_final": {
+    "source": "383e00bdb5ed643e8d2c4d3cffbbbee0dcf56b8c",
+    "game_tree": "5572e590578a9ec98432fab83ef1d1fee3ac9975",
+    "evidence_commit": "ad7e52b45b69e3b29df377401019c78c4a68fdd4",
+    "evidence_url": "https://github.com/rua-den/over-dogs/tree/ad7e52b45b69e3b29df377401019c78c4a68fdd4/docs/qa/p031-independent",
+    "suite": {
+      "first_sweep_completed": true,
+      "first_sweep_passes": 141,
+      "first_sweep_failures": [],
+      "log_sha": "177791fdff8de6eda80e394e850cf29fb67c3ca0d7243b5ab0bcc18e5a631bfd",
+      "retests": {}
+    },
+    "native_extra": {
+      "vi320": {
+        "verdict": "PASS",
+        "checks": 150,
+        "failures": [],
+        "initial_roster_visible": 9,
+        "initial_full_grid_rows": 5,
+        "grid_top_y": 227.199996948242,
+        "team_after": {
+          "cells": [
+            15,
+            16,
+            18,
+            25,
+            29
+          ],
+          "ids": [
+            "xoay",
+            "muc",
+            "milo",
+            "bap",
+            "lap"
+          ]
+        },
+        "unequipped": {
+          "after": 1,
+          "dog": "vang",
+          "slot": "collar",
+          "stack": "tin-collar:3"
+        },
+        "quick_changed_slots": 1,
+        "oracle_sha256": "10db3a71d18709b56d0b0c9b340a0f4f606582103f5a7b0dd155ac13fa1d6039"
+      },
+      "en412": {
+        "verdict": "PASS",
+        "checks": 149,
+        "failures": [],
+        "initial_roster_visible": 11,
+        "initial_full_grid_rows": 8,
+        "grid_top_y": 293.166442871094,
+        "team_after": {
+          "cells": [
+            15,
+            16,
+            18,
+            25,
+            29
+          ],
+          "ids": [
+            "xoay",
+            "muc",
+            "milo",
+            "bap",
+            "lap"
+          ]
+        },
+        "unequipped": {
+          "after": 1,
+          "dog": "vang",
+          "slot": "collar",
+          "stack": "tin-collar:3"
+        },
+        "quick_changed_slots": 1,
+        "oracle_sha256": "3ca2bf0dc827dbbca2bb1a51eb50f7f48e305c5e5d2b6ae5b67625319b788cea"
+      },
+      "desktop": {
+        "verdict": "PASS",
+        "checks": 149,
+        "failures": [],
+        "initial_roster_visible": 9,
+        "initial_full_grid_rows": 5,
+        "grid_top_y": 288,
+        "team_after": {
+          "cells": [
+            15,
+            16,
+            18,
+            25,
+            29
+          ],
+          "ids": [
+            "xoay",
+            "muc",
+            "milo",
+            "bap",
+            "lap"
+          ]
+        },
+        "unequipped": {
+          "after": 1,
+          "dog": "vang",
+          "slot": "collar",
+          "stack": "tin-collar:3"
+        },
+        "quick_changed_slots": 1,
+        "oracle_sha256": "bf88858c64a971d741e2fa0933b922c03e5dbc0b61fff82661318a8fda060a70"
+      },
+      "vi320b": {
+        "verdict": "PASS",
+        "checks": 150,
+        "failures": [],
+        "initial_roster_visible": 9,
+        "initial_full_grid_rows": 5,
+        "grid_top_y": 227.199996948242,
+        "team_after": {
+          "cells": [
+            15,
+            16,
+            18,
+            25,
+            29
+          ],
+          "ids": [
+            "xoay",
+            "muc",
+            "milo",
+            "bap",
+            "lap"
+          ]
+        },
+        "unequipped": {
+          "after": 1,
+          "dog": "vang",
+          "slot": "collar",
+          "stack": "tin-collar:3"
+        },
+        "quick_changed_slots": 1,
+        "oracle_sha256": "cb5d6017beef717ea30307370c41c09db0dbb80d7b4abf13c6bc784816aeba9b"
+      }
+    },
+    "web": {
+      "base/base-web-en412b": {
+        "verdict": "PASS",
+        "frames": [
+          {
+            "label": "yard",
+            "sha": "e24c2610dac7aade4eebeb4c15a1ba952e4517d9313051693503db92ad291065",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "team-entry",
+            "sha": "a8af95d4251ea5ef20aee8ce887ad00fa7e9f2cfdcf4a4cf81db019cf9b47a2b",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "team-draft-move",
+            "sha": "f5d21fc6d8cbb2108f25a976bd513b681289f9a8d270604170f55e77fa2ebb9b",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "team-drag",
+            "sha": "f039298565342ecad30bc56590600e3ee16c3e1e098386d178db5210dac2c306",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "team-bench-swap",
+            "sha": "74972aa5e2dbfb551ee6d6d2a23a2aaa71dff9f4eb22e706f221a8a0be2692a9",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "yard-after-team-save",
+            "sha": "fac5fcd4a9e523f4530824f3ef8a3cb07f23b72cd766043f54e0d746ff20aa05",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-entry",
+            "sha": "84ad8f8e8d8140d7c346d7a04d326338158fb0af785d7abd32f7345ce47f0385",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-selected-category",
+            "sha": "853547f90c33885590048b3da6dbc439168b06efa124e92e77fd1c70ea460e9e",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-open-track",
+            "sha": "61e19d28d65bd2c5d9d413e734bcb52bff4a6279607640689b612f6dc70b1b1c",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-change-category",
+            "sha": "8ce76c080135fe8dd9068edceab2c5d52cd58381e19051a09ac58287481d2211",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-other-inspector",
+            "sha": "2d8fbe71ecd968810c1398ff7767e17aee14850b493ffef690abb8b20b5be04a",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-view-wearer",
+            "sha": "1294a0004dceae53a4432f5a4296f035e910bce490dc24c3efe311d4fe13e1f7",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-paid-upgrade",
+            "sha": "f5ca244b5598c804cc4567c122a549e48c928a20467e3749fbfe985d60930910",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-own-inspector",
+            "sha": "2cfcb5ef0d05397812def2521b712df133c42c19cfb5c0cb8d1b58685fb470b7",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-after-quick-equip",
+            "sha": "78ce2ac5600954c994314a8608c3e58149d570549ea5b2be48e9ce8b38c4da3d",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "cold-yard",
+            "sha": "f4d110d009680415428e90f67107480bdc5fc586c0d19e75eb76712f92d6140f",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "cold-team",
+            "sha": "fbc6c826bb62381a091de51ee8fd2fe50def7d011abb39bd190beb96c9ae6911",
+            "width": 412,
+            "height": 915
+          }
+        ],
+        "PCKSHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+        "PCKbytes": 23346016,
+        "error": null
+      },
+      "base/base2-web-vi320": {
+        "verdict": "PASS",
+        "frames": [
+          {
+            "label": "yard",
+            "sha": "536c70d643cdf9699e121e1ed3bba0fac8ef906c503087f3ccf3b65e0a58650e",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-entry",
+            "sha": "9167b2e59588ad5508d631308a49736beec88b3298e9416f7b24a14dbef9f457",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-draft-move",
+            "sha": "a807859879cf2ba0176aec5856f0db92504515cc83a0f2ebfcb6abd59796a8f8",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-drag",
+            "sha": "caa3a092c1bb38fcf5ad963ea8d65b1d4a86dc8d3916ac2685d6ae6151d80284",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-bench-swap",
+            "sha": "a2adaaa1fdb8a470e82dc56e2a0ca06ea123ed63bc9af3dc359d9f17090b53eb",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "yard-after-team-save",
+            "sha": "7b31772e54ada79eb85af55f48763cd59865ef79797cb5032a2cddd6300f8243",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-entry",
+            "sha": "edf763ad2248fdbb79a3c828184b55c38b986be3b6f96ea2bcf2d725a42a819a",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-selected-category",
+            "sha": "7b44e954e62509ee667422b5af066af0e92a0c658b2aee19486eb365d0d0d8f1",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-open-track",
+            "sha": "5234c5b7eea267773c637904d2508afd64d57c5e39673dd4f69dd5791a8026b1",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-change-category",
+            "sha": "643f4d8066d6eebcadc09ec5d33c8204c620bc10d819f2a9519da4bbb1985733",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-other-inspector",
+            "sha": "5f460d82298dc4b794a3d25fb12c9f9c940309b6046532fb09123bdb4eb7c2b9",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-view-wearer",
+            "sha": "0623bf8eea38dc1109c923154fcca26b6b340993bf3898740c5c14fc8f0e84a1",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-paid-upgrade",
+            "sha": "376f3b6521e8cabd487a8ec7362f4a7897b685cc88971a077f46d88efad85bd0",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-own-inspector",
+            "sha": "335f044cbdd68697b02c035bf1fc0166ba73d1542e3f0f48794ecbb91306f4ad",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-after-quick-equip",
+            "sha": "92f436f7f140cae243998d54cc72617cc4ff2bbea39f70da953697dc33f642be",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "cold-yard",
+            "sha": "dc6377321e7781149cd3c304daf8d284fbafa73a8cffe8d60c550ed4a1d8ef15",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "cold-team",
+            "sha": "c25b2a8aea0940938b6d547ca17b39c050b1231037a49cba062c7197c12a50d3",
+            "width": 320,
+            "height": 568
+          }
+        ],
+        "PCKSHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+        "PCKbytes": 23346016,
+        "error": null
+      },
+      "base/base-web-vi320": {
+        "verdict": "HOLD",
+        "frames": [
+          {
+            "label": "yard",
+            "sha": "385c2a8f54b8e072b423b10e11bb47c1fe568343ad76afe60b9f6c0d9c01f51c",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-entry",
+            "sha": "9167b2e59588ad5508d631308a49736beec88b3298e9416f7b24a14dbef9f457",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-draft-move",
+            "sha": "8efdd793000c9df78e7886264bab7e46a671719aef4538e6bf4998b3bb881e3e",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-drag",
+            "sha": "9c879421174e7337dbe6c177155e2860f81c0cc62a45ba77d6c614284e0cab27",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-bench-swap",
+            "sha": "a2adaaa1fdb8a470e82dc56e2a0ca06ea123ed63bc9af3dc359d9f17090b53eb",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "yard-after-team-save",
+            "sha": "9e51633b58c912be58a447919df51e33f42c52dc31a049104ea42c2e0eb32836",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-entry",
+            "sha": "edf763ad2248fdbb79a3c828184b55c38b986be3b6f96ea2bcf2d725a42a819a",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-selected-category",
+            "sha": "cc47805319023fadee7cd5fd36b713b6e303cf4461b72f48acfdf7078e9af462",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-open-track",
+            "sha": "5234c5b7eea267773c637904d2508afd64d57c5e39673dd4f69dd5791a8026b1",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-change-category",
+            "sha": "643f4d8066d6eebcadc09ec5d33c8204c620bc10d819f2a9519da4bbb1985733",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-other-inspector",
+            "sha": "5f460d82298dc4b794a3d25fb12c9f9c940309b6046532fb09123bdb4eb7c2b9",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-view-wearer",
+            "sha": "0623bf8eea38dc1109c923154fcca26b6b340993bf3898740c5c14fc8f0e84a1",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-paid-upgrade",
+            "sha": "376f3b6521e8cabd487a8ec7362f4a7897b685cc88971a077f46d88efad85bd0",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-after-quick-equip",
+            "sha": "ca04fd47bea82027f93a4378bef74f5ba4afaeb4d33e430e444c2e875c7a2304",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "cold-yard",
+            "sha": "330dca869cb72ec54d34a0f074c769ba31a82be2c601bc392dde787fcc8483b7",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "cold-team",
+            "sha": "c25b2a8aea0940938b6d547ca17b39c050b1231037a49cba062c7197c12a50d3",
+            "width": 320,
+            "height": 568
+          }
+        ],
+        "PCKSHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+        "PCKbytes": 23346016,
+        "error": "Error: Full PCK GET not verified {\"method\":\"GET\",\"redirect\":false,\"initiator\":\"script\",\"type\":\"Fetch\",\"bytes\":23346016,\"status\":200,\"cache\":false,\"worker\":false,\"contentLength\":\"23346016\",\"failure\":\"net::ERR_ABORTED\"}\n    at check (<local-test-script>)\n    at checkTransfers (<local-test-script>)\n    at async <local-test-script>"
+      },
+      "candidate/web-vi320-retry": {
+        "verdict": "PASS",
+        "frames": [
+          {
+            "label": "yard",
+            "sha": "1981f4f4bebc85f9a090ee277a0e3e5768780116de0e35ed64e13a22b975cdd3",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-entry",
+            "sha": "bbef90a207b33ad3e3af5865fe3f43fcdaa4a652cca372f185990fc8a3bcff5e",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-detail",
+            "sha": "243432adc5114e02c98d56857603db55b5b9f005d195a3bdce9cd15ad7ca3afc",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-draft-move",
+            "sha": "2a407cb7f66ba34d3547cfaefd77cb25c0b49b6eeb58fbd088b1cb8ef8036d90",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-drag",
+            "sha": "4a64c1dc779de18de9071d33c0cad97ec3214a737bb359594d4e13fc9d01f2b1",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-bench-swap",
+            "sha": "fb22a142b487038c6b5255ed46ac1c5d9592a3e7868315a449baa5b5d8800ac6",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "yard-after-team-save",
+            "sha": "fce01ec0c95b30c56eea186e00f16078fbbe99b787c0b94eb0f7fd25cd75a8b9",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-entry",
+            "sha": "e24902b104c0542dbae2ef69c3702bdf1a3c42a9b19837d560b4ce166a4a759c",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-selected-category",
+            "sha": "bf277c133f88eb686f5c83cfa9c1fbd53b6a3bf18e321002c3d0d43c5e79d4e3",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-open-track",
+            "sha": "fa7ccb4041560799c01250cfd5710cb6f3614047f55a813b2c25d4f1ddbd31c3",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-change-category",
+            "sha": "eb9b274bfe7a74389b45a176c822e0ff9fc410c77af4cdeedbd46354d8c31808",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-other-inspector",
+            "sha": "74d92018f30772be2252d39da795d0fae02d0ad1acbaac22762aeaee008fd78e",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-view-wearer",
+            "sha": "c3810f335432585b3178bb8cfd2dadcbf5a9b45970fa06cadf9610a3191bfa83",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-paid-upgrade",
+            "sha": "6bf292ae4da11a9406c2d679782f475c45bc38898258f9f96c3f4ceb716d18ad",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-own-inspector",
+            "sha": "af5e0e4e7d2444a956272fc1d7ee57d984d18aa49108b75a08dee273c31b669b",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-after-quick-equip",
+            "sha": "69987521d290cf93c980ce5437cb82aeecf8fa648c55d818fcb186682fcd8fce",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "cold-yard",
+            "sha": "dee8f55f5e8dc90e96edbb73cafd61bb3222390d57253f94577f6987855d555f",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "cold-team",
+            "sha": "339e1d25990ef4d6a72829957f4a66558bad6734b9238c6ed1dd5904a0980788",
+            "width": 320,
+            "height": 568
+          }
+        ],
+        "PCKSHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+        "PCKbytes": 23350208,
+        "error": null
+      },
+      "candidate/web-en412": {
+        "verdict": "PASS",
+        "frames": [
+          {
+            "label": "yard",
+            "sha": "00de6880c295e39483eb4e43333ce333acc85319ccb0e1b27c1687c39a31d7cb",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "team-entry",
+            "sha": "25a64fce0dd1059991843899bcccba41b050df0cefba7c942b6f98aa93131852",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "team-detail",
+            "sha": "377db297cbf916c90bce06966c2917e6f39909d5607b776edd032495b20f4051",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "team-draft-move",
+            "sha": "0da9aa454c62d596dfde562ecbd37a6efa04125512657e4016eca4e78b003654",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "team-drag",
+            "sha": "2cf9e9d5e07ebb92a169cc3ef85aa99968fd53fc0bd57dfccb7964c61d91f829",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "team-bench-swap",
+            "sha": "5b434690160464c2ec069b1a926b288e2668405cc4ed86f0bdd43763d1ab9e85",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "yard-after-team-save",
+            "sha": "f2248a98793ae08136d960e45ac1e05070790e91d25d758abbb67758b8bc3450",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-entry",
+            "sha": "eebb4df623f1582a3215e526d3d761a946fe35560329af498ab64b37b0ceabc2",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-selected-category",
+            "sha": "cb872f130fdf123d8f2a70e0d3c681da5e8c9fbd47997d003450ed0bea4bc225",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-open-track",
+            "sha": "14d1a9216d590265220e3fd227ec0476b052e748b281a43af9db92a74d774de4",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-change-category",
+            "sha": "d52a883c3e3019b1b6f9f51c82562d47eda9834d0f878178a929850d8a7d3dfb",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-other-inspector",
+            "sha": "2f4854ec60c6ce89bc0b21b117be47e51546eb8e95bb9d2159ec271b37a7bec6",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-view-wearer",
+            "sha": "5de9b23939c8b692b735797640c9b1dc048c18ac5ad6bb2b93c92890569ba840",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-paid-upgrade",
+            "sha": "d568f00b068dd23dbc6c27f2d6c96914a1f463c08bb19bad661a0a18aa4e5547",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-own-inspector",
+            "sha": "b1132a9f434c3b6186780743300d9ff57288769104bc6dd81ff8e12c59e7a5be",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "bag-after-quick-equip",
+            "sha": "292b07a72fb42474ac75ed504e9c7f7801234f2fadc75305667a23d56b3d6e85",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "cold-yard",
+            "sha": "16800c323e31542c458af22a9b4bd4683fed1ea044802656977b4363982a41d1",
+            "width": 412,
+            "height": 915
+          },
+          {
+            "label": "cold-team",
+            "sha": "20aef1d367acc3e294a799ce82f615fafbb9b0189e9ca7d68439177cdd2105d9",
+            "width": 412,
+            "height": 915
+          }
+        ],
+        "PCKSHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+        "PCKbytes": 23350208,
+        "error": null
+      },
+      "candidate/web-vi320": {
+        "verdict": "HOLD",
+        "frames": [
+          {
+            "label": "yard",
+            "sha": "a6c731c92c630b74e68eb5ed49d224f9b3876ed91532ab31f0b57f5be30f679e",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-entry",
+            "sha": "2d44d5a447392ea076ea679b78df5d83526866af2b8cb76462c6bda5f56cf23a",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-detail",
+            "sha": "243432adc5114e02c98d56857603db55b5b9f005d195a3bdce9cd15ad7ca3afc",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-draft-move",
+            "sha": "f2e464bfaf8cb2a314176dc84dd7b22db583f587e5e56692de487a89d976f05b",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-drag",
+            "sha": "4a64c1dc779de18de9071d33c0cad97ec3214a737bb359594d4e13fc9d01f2b1",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "team-bench-swap",
+            "sha": "f951a849033dcfee779f0fcc6f0469958fbfb0d34dda748517cb0115b48ed840",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "yard-after-team-save",
+            "sha": "a35b0fd718991cb885de50bccd632cb6cb7bef21e83a72e6caeb183ed447b2fa",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-entry",
+            "sha": "e24902b104c0542dbae2ef69c3702bdf1a3c42a9b19837d560b4ce166a4a759c",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-selected-category",
+            "sha": "bf277c133f88eb686f5c83cfa9c1fbd53b6a3bf18e321002c3d0d43c5e79d4e3",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-open-track",
+            "sha": "fa7ccb4041560799c01250cfd5710cb6f3614047f55a813b2c25d4f1ddbd31c3",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-change-category",
+            "sha": "eb9b274bfe7a74389b45a176c822e0ff9fc410c77af4cdeedbd46354d8c31808",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-other-inspector",
+            "sha": "74d92018f30772be2252d39da795d0fae02d0ad1acbaac22762aeaee008fd78e",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-view-wearer",
+            "sha": "c3810f335432585b3178bb8cfd2dadcbf5a9b45970fa06cadf9610a3191bfa83",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-paid-upgrade",
+            "sha": "6bf292ae4da11a9406c2d679782f475c45bc38898258f9f96c3f4ceb716d18ad",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-own-inspector",
+            "sha": "af5e0e4e7d2444a956272fc1d7ee57d984d18aa49108b75a08dee273c31b669b",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "bag-after-quick-equip",
+            "sha": "69987521d290cf93c980ce5437cb82aeecf8fa648c55d818fcb186682fcd8fce",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "cold-yard",
+            "sha": "d1ff331fbbacf34f1a5b3a88045d6efc8baa5d99c9271383393b8fa280bb63af",
+            "width": 320,
+            "height": 568
+          },
+          {
+            "label": "cold-team",
+            "sha": "339e1d25990ef4d6a72829957f4a66558bad6734b9238c6ed1dd5904a0980788",
+            "width": 320,
+            "height": 568
+          }
+        ],
+        "PCKSHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+        "PCKbytes": 23350208,
+        "error": "Error: Full PCK GET not verified {\"method\":\"GET\",\"redirect\":false,\"initiator\":\"script\",\"type\":\"Fetch\",\"bytes\":23350208,\"status\":200,\"cache\":false,\"worker\":false,\"contentLength\":\"23350208\",\"failure\":\"net::ERR_ABORTED\"}\n    at check (<local-test-script>)\n    at checkTransfers (<local-test-script>)\n    at async <local-test-script>"
+      }
+    },
+    "export": {
+      "base": {
+        "sha256": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+        "bytes": 23346016,
+        "files": 802
+      },
+      "release": {
+        "sha256": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+        "bytes": 23350208,
+        "files": 802
+      },
+      "debug": {
+        "sha256": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+        "bytes": 23350208,
+        "files": 802
+      },
+      "added": [],
+      "removed": [],
+      "changed": [
+        ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+        "project.binary",
+        "ui/i18n/catalog.gdc",
+        "ui/screens/bag.gdc",
+        "ui/screens/team.gdc"
+      ],
+      "exact_ctex_count": 299,
+      "uid_index_exact": true,
+      "release_debug_exact": true,
+      "headroom": 649792,
+      "delta": 4192
+    },
+    "parity": {
+      "count": 130,
+      "same_old_trace_sha": "0c2487618ea064f2037f1a0b9eff7c22fc991d489515af68fb7ec7cc071755a8",
+      "fixture_note": "Actual simulator using same earned M90 v5 save from tracked test fixture. Old C1–91, Tower 1–30, Weekly3 patterns, Expedition1–6; not 130 human play sessions."
+    }
+  },
+  "verdicts": {
+    "Dev": "GO on exact source with corrected roster and modal keyboard traps",
+    "Design": "GO on exact final actual pixel review 150/150",
+    "Advisor": "Source GO contingent on exact QA; final QA green",
+    "QA": "GO exact 141/141 single sweep, 448 primary extra checks plus 150 additional repeated VI320 checks, two official Web routes; no physical device acceptance",
+    "OC": "owns merge decision; public deployment HOLD"
+  }
+}
