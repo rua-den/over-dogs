@@ -1,0 +1,803 @@
+{
+  "candidate": "29a870baf06e59c5febeaaff10807daf37cf596b",
+  "game_tree": "de2df3fdb6d036ad5a7c208c3efa59a0cba5702e",
+  "baseline": "ccf0b61929cec0d35e20c5fb963d5910bf385a72",
+  "base_game_tree": "5572e590578a9ec98432fab83ef1d1fee3ac9975",
+  "design": "53f4187405bedbe86a5d56e64f825c78eaf5a063",
+  "engine": "Godot4.8.stable.official.6b1d9928d",
+  "game_changed_blobs_remote_verified": 12,
+  "native_extra": {
+    "vi320": {
+      "checks": 260,
+      "failures": [],
+      "verdict": "PASS",
+      "profile_muc": {
+        "pinned_bottom": 143.774993896484,
+        "skill_bottom": 436.650024414062,
+        "skill_y": 295.537506103516
+      },
+      "profile_vang": {
+        "pinned_bottom": 143.774993896484,
+        "skill_bottom": 415.350006103516,
+        "skill_y": 295.537506103516
+      },
+      "profile_milo": {
+        "pinned_bottom": 143.774993896484,
+        "skill_bottom": 436.650024414062,
+        "skill_y": 295.537506103516
+      },
+      "profile_long": {
+        "pinned_bottom": 165.962493896484,
+        "skill_bottom": 437.537506103516,
+        "skill_y": 317.725006103516
+      },
+      "settings_geometry": {
+        "handbook": [
+          7.11111116409302,
+          298.199981689453,
+          305.777770996094,
+          46.1499938964844
+        ],
+        "lang-en": [
+          163.555557250977,
+          76.3249969482422,
+          140.444442749023,
+          46.1499938964844
+        ],
+        "sound": [
+          16.0,
+          145.550003051758,
+          288.0,
+          46.1499938964844
+        ],
+        "speed-4": [
+          212.444442749023,
+          237.849990844727,
+          91.5555572509766,
+          46.1500091552734
+        ]
+      },
+      "oracle_sha": "f75a59f2efc16c9851ee3bbbc25efbd0fc569ef4271d7cc63500d54e939df50e"
+    },
+    "en320": {
+      "checks": 260,
+      "failures": [],
+      "verdict": "PASS",
+      "profile_muc": {
+        "pinned_bottom": 143.774993896484,
+        "skill_bottom": 436.650024414062,
+        "skill_y": 295.537506103516
+      },
+      "profile_vang": {
+        "pinned_bottom": 143.774993896484,
+        "skill_bottom": 415.350006103516,
+        "skill_y": 295.537506103516
+      },
+      "profile_milo": {
+        "pinned_bottom": 143.774993896484,
+        "skill_bottom": 436.650024414062,
+        "skill_y": 295.537506103516
+      },
+      "profile_long": {
+        "pinned_bottom": 165.962493896484,
+        "skill_bottom": 437.537506103516,
+        "skill_y": 317.725006103516
+      },
+      "settings_geometry": {
+        "handbook": [
+          7.11111116409302,
+          298.199981689453,
+          305.777770996094,
+          46.1499938964844
+        ],
+        "lang-en": [
+          163.555557250977,
+          76.3249969482422,
+          140.444442749023,
+          46.1499938964844
+        ],
+        "sound": [
+          16.0,
+          145.550003051758,
+          288.0,
+          46.1499938964844
+        ],
+        "speed-4": [
+          212.444442749023,
+          237.849990844727,
+          91.5555572509766,
+          46.1500091552734
+        ]
+      },
+      "oracle_sha": "e5739222bd792ff327bd78ac88cb80c7b02ac9dbf620f69d7792a72f008b1e61"
+    },
+    "vi412": {
+      "checks": 255,
+      "failures": [],
+      "verdict": "PASS",
+      "profile_muc": {
+        "pinned_bottom": 217.58447265625,
+        "skill_bottom": 595.494323730469,
+        "skill_y": 413.410491943359
+      },
+      "profile_vang": {
+        "pinned_bottom": 217.58447265625,
+        "skill_bottom": 568.010009765625,
+        "skill_y": 413.410491943359
+      },
+      "profile_milo": {
+        "pinned_bottom": 217.58447265625,
+        "skill_bottom": 595.494323730469,
+        "skill_y": 413.410491943359
+      },
+      "profile_long": {
+        "pinned_bottom": 246.213989257812,
+        "skill_bottom": 596.639526367188,
+        "skill_y": 442.0400390625
+      },
+      "settings_geometry": {
+        "handbook": [
+          9.15555572509766,
+          384.780944824219,
+          393.688903808594,
+          59.5494384765625
+        ],
+        "lang-en": [
+          210.577789306641,
+          98.4856033325195,
+          180.822235107422,
+          59.549430847168
+        ],
+        "sound": [
+          20.6000003814697,
+          187.809753417969,
+          370.800018310547,
+          59.5494384765625
+        ],
+        "speed-4": [
+          273.522216796875,
+          306.908630371094,
+          117.877777099609,
+          59.5494384765625
+        ]
+      },
+      "oracle_sha": "09f32ea2ae4792b84544b38ce8c6a7c073301a19c34b57d0f540a5cd79b1c378"
+    },
+    "en412": {
+      "checks": 255,
+      "failures": [],
+      "verdict": "PASS",
+      "profile_muc": {
+        "pinned_bottom": 217.58447265625,
+        "skill_bottom": 595.494323730469,
+        "skill_y": 413.410491943359
+      },
+      "profile_vang": {
+        "pinned_bottom": 217.58447265625,
+        "skill_bottom": 568.010009765625,
+        "skill_y": 413.410491943359
+      },
+      "profile_milo": {
+        "pinned_bottom": 217.58447265625,
+        "skill_bottom": 595.494323730469,
+        "skill_y": 413.410491943359
+      },
+      "profile_long": {
+        "pinned_bottom": 246.213989257812,
+        "skill_bottom": 596.639526367188,
+        "skill_y": 442.0400390625
+      },
+      "settings_geometry": {
+        "handbook": [
+          9.15555572509766,
+          384.780944824219,
+          393.688903808594,
+          59.5494384765625
+        ],
+        "lang-en": [
+          210.577789306641,
+          98.4856033325195,
+          180.822235107422,
+          59.549430847168
+        ],
+        "sound": [
+          20.6000003814697,
+          187.809753417969,
+          370.800018310547,
+          59.5494384765625
+        ],
+        "speed-4": [
+          273.522216796875,
+          306.908630371094,
+          117.877777099609,
+          59.5494384765625
+        ]
+      },
+      "oracle_sha": "2556333a6c05cdef5b7f7f66d7c34713468945ba144bc2670f3730df85882825"
+    },
+    "desktop": {
+      "checks": 255,
+      "failures": [],
+      "verdict": "PASS",
+      "profile_muc": {
+        "pinned_bottom": 182.25,
+        "skill_bottom": 553.5,
+        "skill_y": 374.625
+      },
+      "profile_vang": {
+        "pinned_bottom": 182.25,
+        "skill_bottom": 526.5,
+        "skill_y": 374.625
+      },
+      "profile_milo": {
+        "pinned_bottom": 182.25,
+        "skill_bottom": 553.5,
+        "skill_y": 374.625
+      },
+      "profile_long": {
+        "pinned_bottom": 210.375,
+        "skill_bottom": 554.625,
+        "skill_y": 402.75
+      },
+      "settings_geometry": {
+        "handbook": [
+          445.804779052734,
+          378.0,
+          388.390533447266,
+          58.5
+        ],
+        "lang-en": [
+          643.940246582031,
+          96.75,
+          178.997375488281,
+          58.5
+        ],
+        "sound": [
+          457.062469482422,
+          184.5,
+          365.875152587891,
+          58.5
+        ],
+        "speed-4": [
+          706.983337402344,
+          301.5,
+          115.954284667969,
+          58.5
+        ]
+      },
+      "oracle_sha": "bf61cdd402bec885e0f925014cf79afafae674df8094f4f4b7c6248a7235cacd"
+    }
+  },
+  "pck": {
+    "base": {
+      "sha256": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+      "bytes": 23350208,
+      "files": 802
+    },
+    "release": {
+      "sha256": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+      "bytes": 23352976,
+      "files": 802
+    },
+    "debug": {
+      "sha256": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+      "bytes": 23352976,
+      "files": 802
+    },
+    "added": [],
+    "removed": [],
+    "changed": [
+      ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+      "project.binary",
+      "ui/i18n/catalog.gdc",
+      "ui/screens/dog.gdc",
+      "ui/screens/settings.gdc"
+    ],
+    "exact_ctex_count": 299,
+    "uid_index_exact": true,
+    "release_debug_exact": true,
+    "headroom": 647024,
+    "delta": 2768
+  },
+  "old_trace_parity": {
+    "count": 130,
+    "sha256": "0c2487618ea064f2037f1a0b9eff7c22fc991d489515af68fb7ec7cc071755a8",
+    "note": "Actual deterministic same-M90 fixture simulator receipts for all91 campaign,30 Tower,3 Weekly,6 Expedition; not human sessions."
+  },
+  "web": {
+    "web-en412": {
+      "verdict": "PASS",
+      "language": "en",
+      "input": "mouse",
+      "width": 412,
+      "height": 915,
+      "PCKSHA": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+      "PCKbytes": 23352976,
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "transaction": {
+        "revisionBefore": 9,
+        "revisionAfter": 11,
+        "sound": false,
+        "speed": 4,
+        "lang": "en",
+        "gameOtherFieldsExact": true,
+        "localCsvPrivacy": true
+      },
+      "csv": {
+        "sha": "9142db8689d13bedb1823de665577c5364d85ede77540be646ddabafbbaccea9",
+        "lines": 12,
+        "filename": "overdogs-log.csv",
+        "header": "session,seconds,event,detail",
+        "privacy": "PASS"
+      },
+      "frames": [
+        {
+          "label": "yard",
+          "sha": "63194e8fe0e659b742647bd8b3bd07d05d14a446cb061d3dd7b32f4f576bf17e",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "profile-full",
+          "sha": "a3635666c532d983547c08d4d5d53186cced70c83f6d4a71c3934677f0821951",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "skill-open",
+          "sha": "244eb0bc4808a720216515a11ba47f74f3560f929c224d897a4fde1f0ee08560",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "skill-tier-1",
+          "sha": "8461ccdb68f2870a9af28a726a26a250bbc13bead2e42b63b19f5c469dc323f4",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "skill-tier-10",
+          "sha": "bfc0572343ea6d81d9d787f4d05b8df7e0b7ba0dae0bf1179b7cbb10084300a7",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "skill-tier-25",
+          "sha": "4b79c8d4b3c78d16ac62ca5361c17257c281313ff3c70c748d00123333509b9c",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "skill-tier-40",
+          "sha": "04d19b1520080d380523b0b2307a817fa164af6237a01ec02225858a44979351",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "profile-after-skill",
+          "sha": "64c5a2f612d90aa92eff1d62368b2d99899c7c3f20ecacba733b57d66357195f",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "settings-original",
+          "sha": "30c9e4282d5b632e5bb44d725a17a6b360752e5e8b1354ac95192c24c306c5a8",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "settings-lang-change",
+          "sha": "ea2093f9e055cf4c45c207c423ca5eecb8eb9f1362ab20426dc6ce30f39ff172",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "settings-changed",
+          "sha": "6f87bd57d58ecb8eed06c337d5d73687e58a340a6f33c56a8212daf2d42888b7",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "handbook",
+          "sha": "2723b1d5efd9928a6e1a2c78c06def2e8fbe0a9f6493a56216805d4251076500",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "cold-yard",
+          "sha": "1d896e53901f37a48f8ac1399d4e7474146579dfe21df12c5a0ea62fc0cf408a",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "cold-settings",
+          "sha": "28d274456565198521c80d9a4dd5f50113a6f1f71c9be86186992306787bf702",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "settings-bottom",
+          "sha": "6f51599668f8f226e3c52aa0bf0548e86daeb6deb4cc576e6654cf4597f807d4",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "clear-log",
+          "sha": "e57ec546deef9229f225f3d597885b7988b0f547d511f25f09edf139b250c0d2",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "no-log-toast",
+          "sha": "998ca3a33175731083e3b68f1f41beed8e9f44f555419ee8987692c08d628492",
+          "width": 412,
+          "height": 915
+        }
+      ],
+      "actions_count": 20,
+      "pck": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23352976,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23352976",
+          "bodySize": 23352976,
+          "bodySHA": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58"
+        },
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23352976,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23352976",
+          "bodySize": 23352976,
+          "bodySHA": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58"
+        }
+      ],
+      "server": [
+        {
+          "method": "GET",
+          "bytes": 23352976,
+          "sha": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+          "finished": true
+        },
+        {
+          "method": "GET",
+          "bytes": 23352976,
+          "sha": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+          "finished": true
+        }
+      ],
+      "errors": [],
+      "failure": ""
+    },
+    "web-vi320-retry": {
+      "verdict": "PASS",
+      "language": "vi",
+      "input": "touch",
+      "width": 320,
+      "height": 568,
+      "PCKSHA": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+      "PCKbytes": 23352976,
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "transaction": {
+        "revisionBefore": 9,
+        "revisionAfter": 11,
+        "sound": false,
+        "speed": 4,
+        "lang": "en",
+        "gameOtherFieldsExact": true,
+        "localCsvPrivacy": true
+      },
+      "csv": {
+        "sha": "1e5e2b508dc9398f93f52faf4001cf7fc54be1a4689e19042b5056b3562a695f",
+        "lines": 12,
+        "filename": "overdogs-log.csv",
+        "header": "session,seconds,event,detail",
+        "privacy": "PASS"
+      },
+      "frames": [
+        {
+          "label": "yard",
+          "sha": "7ee395fa1135ef64370315aa22087cfea3695dae343017c1cc0b63c216984fbc",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "profile-full",
+          "sha": "bdfe6344ae47d03604f0b37651afd6f22f3a900701e2771205d5ccfdf9d00cf7",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "skill-open",
+          "sha": "79372374f05054ba41d7777e13746eb65103b98a9b62d6a4ca2e9a1a3d739ee7",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "skill-tier-1",
+          "sha": "2e57f86ff9b92febf51719c0d2131a944d279e9a3bea2b00ea1add574634ccaa",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "skill-tier-10",
+          "sha": "94224f6beef192a78768a3a99b93d067cd39c46e932f00082aa642db86f446ae",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "skill-tier-25",
+          "sha": "93c3af3f19cfd0d35013e0bcff898d755ecd456a9c02e53e638d8d8d280c628b",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "skill-tier-40",
+          "sha": "6b8847d6566c5470f09c510890b0b4922d7673eb8e76cf1c2465fdfb037f35fb",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "profile-after-skill",
+          "sha": "2e304b1bdaba78a8468ee60effb12a78237a5574709af03e2f643a81e9ea18b2",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "settings-original",
+          "sha": "ec4a165f03a2c8162d9b6e03de4d8180c80a0bba315444905140809a187dbf07",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "settings-lang-change",
+          "sha": "2218b8625a2be9ebf1b97a6a630562b9a44f233fdc6a8b754734fd8aba92ec00",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "settings-changed",
+          "sha": "e4520931857d8f5cf337eab556b607b1949e74ee27beec85b21b49b7def5b084",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "handbook",
+          "sha": "62fe4c349cf79d626791eeb0334eaf923aa1baa4fd5bb9da9d16bc192661791e",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "cold-yard",
+          "sha": "aac5bda3ed4ce9f9a2188bc0a04826117c490311239a79014d10a2f2c167d810",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "cold-settings",
+          "sha": "9ed5525a6547c8c820b1941037eba7d2ce9232fd04e007a4fde4bff97eec8070",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "settings-bottom",
+          "sha": "d92b38f8331fba9dca04871dfced74c119ece19feb225c24b54390065fd5a8be",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "clear-log",
+          "sha": "aad0a5b0efaf4b88a4a4100ff201ce06a6c0732ba76fa47213d00f758baffd9d",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "no-log-toast",
+          "sha": "d1b21fab43192b95a86d7c3345c052beeaeee59b6ae4a9fe1b744c43c7a82dd9",
+          "width": 320,
+          "height": 568
+        }
+      ],
+      "actions_count": 20,
+      "pck": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23352976,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23352976",
+          "bodySize": 23352976,
+          "bodySHA": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58"
+        },
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23352976,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23352976",
+          "bodySize": 23352976,
+          "bodySHA": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58"
+        }
+      ],
+      "server": [
+        {
+          "method": "GET",
+          "bytes": 23352976,
+          "sha": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+          "finished": true
+        },
+        {
+          "method": "GET",
+          "bytes": 23352976,
+          "sha": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+          "finished": true
+        }
+      ],
+      "errors": [],
+      "failure": ""
+    },
+    "web-vi320": {
+      "verdict": "HOLD",
+      "language": "vi",
+      "input": "touch",
+      "width": 320,
+      "height": 568,
+      "PCKSHA": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+      "PCKbytes": 23352976,
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "transaction": null,
+      "csv": null,
+      "frames": [
+        {
+          "label": "yard",
+          "sha": "4f4fbb71801af85454188c49064aba9d7e0ceb1d3105e3481bd9735c97142cba",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "profile-full",
+          "sha": "bdfe6344ae47d03604f0b37651afd6f22f3a900701e2771205d5ccfdf9d00cf7",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "skill-open",
+          "sha": "79372374f05054ba41d7777e13746eb65103b98a9b62d6a4ca2e9a1a3d739ee7",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "skill-tier-1",
+          "sha": "2e57f86ff9b92febf51719c0d2131a944d279e9a3bea2b00ea1add574634ccaa",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "skill-tier-10",
+          "sha": "94224f6beef192a78768a3a99b93d067cd39c46e932f00082aa642db86f446ae",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "skill-tier-25",
+          "sha": "93c3af3f19cfd0d35013e0bcff898d755ecd456a9c02e53e638d8d8d280c628b",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "skill-tier-40",
+          "sha": "6b8847d6566c5470f09c510890b0b4922d7673eb8e76cf1c2465fdfb037f35fb",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "profile-after-skill",
+          "sha": "2e304b1bdaba78a8468ee60effb12a78237a5574709af03e2f643a81e9ea18b2",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "settings-original",
+          "sha": "ec4a165f03a2c8162d9b6e03de4d8180c80a0bba315444905140809a187dbf07",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "settings-lang-change",
+          "sha": "2218b8625a2be9ebf1b97a6a630562b9a44f233fdc6a8b754734fd8aba92ec00",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "settings-changed",
+          "sha": "e4520931857d8f5cf337eab556b607b1949e74ee27beec85b21b49b7def5b084",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "handbook",
+          "sha": "0b7a013efcb2179e2b29d6262189868c383093c2f34af65983ff6add8182541b",
+          "width": 320,
+          "height": 568
+        }
+      ],
+      "actions_count": 16,
+      "pck": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23352976,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23352976",
+          "bodySize": 23352976,
+          "bodySHA": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58"
+        },
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23352976,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23352976",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "server": [
+        {
+          "method": "GET",
+          "bytes": 23352976,
+          "sha": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+          "finished": true
+        },
+        {
+          "method": "GET",
+          "bytes": 23352976,
+          "sha": "fa29405ad76af9765ad91d5def50803cb827bf342f13140b4f1ee6d2a3741f58",
+          "finished": true
+        }
+      ],
+      "errors": [
+        "local-origin/index.pck {\"errorText\":\"net::ERR_ABORTED\"}"
+      ],
+      "failure": "Error: Full PCK GET not verified {\"method\":\"GET\",\"redirect\":false,\"initiator\":\"script\",\"type\":\"Fetch\",\"bytes\":23352976,\"status\":200,\"cache\":false,\"worker\":false,\"contentLength\":\"23352976\",\"failure\":\"net::ERR_ABORTED\"}\n    at check (<local-qa-script>)\n    at checkTransfers (<local-qa-script>)\n    at async <local-qa-script>"
+    }
+  },
+  "physical_Android": "NOT_RUN",
+  "physical_Windows": "NOT_RUN",
+  "public_release": "NOT_RUN",
+  "native_extra_note": "Actual native Godot input events headless; hosted framebuffer matrix separate. Includes real Profile skill tier tap+Arrow/Tab/Esc focus/read-only, full/empty/partial gear and longest lawful item names plus synthetic custom name, exact ordinary stats and hint upgrade/refused-write retry. Actual settings language/audio/default pace save semantics, Handbook, log toggle/clear and synthetic-name privacy, two confirmations both cancellations and intentional isolated earned-save erase only after both; repo fixture untouched.",
+  "web_note": "Genuine Chrome WebGL2 official packages, strict full uncached GET CDP and independent server digest before each UI route including cold reload. Uses actual clicks/touch swipes and visually witnessed CSV click coordinates. Initial local ERR_ABORTED attempts retained, not accepted; no network interception, TLS bypass or public-device claims. Downloaded real CSV only synthetic/local playtest events; receipt retains no raw CSV or save.",
+  "suite": {
+    "first_sweep_completed": true,
+    "first_sweep_passes": 141,
+    "first_sweep_failures": [],
+    "log_sha": "ca386acc087ee1a7094cb84ead731007098f159dfb753d1210bf7cb3f4418253",
+    "retests": {}
+  }
+}
