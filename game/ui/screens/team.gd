@@ -105,7 +105,7 @@ func build() -> void:
 		var label := UiTheme.label("", 14, UiTheme.INK, true)
 		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		label.text = player.dog_name(id)
-		var tile_button := tile(toggle.bind(id), Vector2(86, 76), [portrait(GameData.dog(id).art, 39), label])
+		var tile_button := tile(toggle.bind(id), Vector2(86, 82), [portrait(GameData.dog(id).art, 39), label])
 		tile_button.name = "Roster_" + id
 		fit_card_name(label, tile_button)
 		tile_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
