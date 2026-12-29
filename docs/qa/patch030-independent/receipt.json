@@ -1,0 +1,920 @@
+{
+  "candidate": "4eaffcb60fc055fbcf2862887104b385c9df25e9",
+  "source_game_tree": "f3ef17f5ceabac35d323b2310919c397bd5c474f",
+  "baseline": "a60086798e2fe75be2322f861608e74dc741ab5f",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "engine_sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+  "preflight": {
+    "historical_p029_zip": "NOT_AVAILABLE. Rebuilt baseline from pristine git archive; different PCK hash, same byte length.",
+    "prior_reported_p029_sha256": "8a322cd1be83d9a08f92797fe8e126f2ffc09a5f878a079d24eebb3391d755c4",
+    "rebuild_sha256": "0363c01d8e88fc4201a7adb7c2489fb4436a5e16737a9d7bfd452af0aea6ea8b",
+    "rebuild_bytes": 23348064,
+    "candidate_release": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+    "candidate_debug": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+    "candidate_bytes": 23346016,
+    "source_asset_prepare": "299 native textures exact; 209 lossless encoded changed during canonical asset preparation. Compared as actually packed before/after: 299 identical CTEX.",
+    "PCK_files_base_candidate": [
+      802,
+      802
+    ],
+    "added": [],
+    "removed": [],
+    "changes_by_actual_payload_sha256": [
+      ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+      "project.binary",
+      "ui/battle_screen.gdc",
+      "ui/i18n/catalog_yard.gdc",
+      "ui/main.gdc",
+      "ui/screens/expedition.gdc",
+      "ui/screens/home.gdc",
+      "ui/unit_token.gdc"
+    ],
+    "all_old_ctex_exact": 299,
+    "uid_cache_exact": true
+  },
+  "visual_inputs": {
+    "web-vi320": {
+      "verdict": "PASS",
+      "browser": "143.0.7499.4",
+      "language": "vi",
+      "input": "touch",
+      "width": 320,
+      "height": 568,
+      "PCKSHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+      "PCKbytes": 23346016,
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "errors": [],
+      "folder": "web-vi320",
+      "CDP": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23346016,
+          "body_bytes": 23346016,
+          "body_sha256": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "cache": false,
+          "worker": false,
+          "failure": null
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23346016,
+          "body_bytes": 23346016,
+          "body_sha256": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "cache": false,
+          "worker": false,
+          "failure": null
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        },
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        }
+      ],
+      "actions": 34,
+      "screens": [
+        {
+          "name": "01-yard",
+          "sha256": "5fe94018ed8d869d8f3ffeeb77c379a154051687adcd838f99876db04f739fd5"
+        },
+        {
+          "name": "chooser-original",
+          "sha256": "f79c342466ead557a3870d10e65e19a6211453e8e5948bb404b8973fe9b25594"
+        },
+        {
+          "name": "yard-after-close",
+          "sha256": "8de51e5bf1df2399fd42c50e45ef9d8a8e91353dfa387a8ef2776b90d7e9a441"
+        },
+        {
+          "name": "team-board",
+          "sha256": "aff464606aeba4aec79f7786ce9120a4feff0f1e8aa4deda05a935ad55863716"
+        },
+        {
+          "name": "yard-after-team",
+          "sha256": "a5c1be1f5f1c2322199fbb537f66c866cef74eb215a827cac89f63ee2cddef19"
+        },
+        {
+          "name": "chooser-second",
+          "sha256": "b8381ab6e45cf816c6ef34878761424dffc9a78075ffa812cab93a3ebe494623"
+        },
+        {
+          "name": "preview-wave1",
+          "sha256": "af7a511d976db1b4b8e743822af8aa0adb82de6b545c6e1f3249ac9366f9947c"
+        },
+        {
+          "name": "setup-wave1",
+          "sha256": "f971b0825265a983e9c766421110d12f358a5de6b6be84e52915402569a40302"
+        },
+        {
+          "name": "04-arranged-wave1",
+          "sha256": "7b7b44292bcc1cbee49f194287f5d40680d6ea68a78da5b7318e4da9d81efa10"
+        },
+        {
+          "name": "paused-x1",
+          "sha256": "d92d7ca556178226138aaeb628921f2c025e863cce80687df3236fa5074b1cdf"
+        },
+        {
+          "name": "paused-x2",
+          "sha256": "c698907fbb55f02b2d6da9351d7cbac06218f790e182313b58b1588e1f4a6972"
+        },
+        {
+          "name": "paused-x4",
+          "sha256": "f15c448db00cf9671b420493b7357f1356adb7087197b2c0aa3eee0359fa17c0"
+        },
+        {
+          "name": "paused-x1-again",
+          "sha256": "08c213dc8645e88f9334a5aadb02245b07993dcb43c598bd47da68bd319aef0b"
+        },
+        {
+          "name": "resumed",
+          "sha256": "bba43888dc00c2ede9d3c5b19dc1eb54a1e6285222af275c87e32b7556ab8ad0"
+        },
+        {
+          "name": "live-x4-wave-1",
+          "sha256": "2025a8874b692eb7f01252f2ca5c2dee34c2973d2aff82f9c815361d5e5c329b"
+        },
+        {
+          "name": "result-wave-1",
+          "sha256": "57dd1b7a321cc3451120b21fc71fc3b7c4c8beac84ae4cae1a944632935fa9ac"
+        },
+        {
+          "name": "setup-wave-2",
+          "sha256": "651b437aad48250a2838e40c8e797177ba43419996ece95e0842f40885760a14"
+        },
+        {
+          "name": "live-x4-wave-2",
+          "sha256": "8623c61f9f0b67d231d686be75cf0ed5099838123b80bc2a13e29e3b40e1ccc9"
+        },
+        {
+          "name": "result-wave-2",
+          "sha256": "993beea2c8d90117206c11c997d5f81116e1bf634fd6bc6350f08d2e780f3351"
+        },
+        {
+          "name": "setup-wave-3",
+          "sha256": "d5501208d696635520b90d7da26b2a229fd56f05d8b9c84878e089fb1bde27db"
+        },
+        {
+          "name": "live-x4-wave-3",
+          "sha256": "f03dab764abd453c585c24710998caaeb6027e942b6dd75b2b23ecccbcbd1dd6"
+        },
+        {
+          "name": "result-wave-3",
+          "sha256": "d3e1b778e6f63dbad3c82408545ad79fabab1e6a4387799f10f21d69e97d3ded"
+        },
+        {
+          "name": "setup-wave-4",
+          "sha256": "1c995366a6b12f599c019a3a65b81dd36c036d85668ba5b95ab429d5354cd912"
+        },
+        {
+          "name": "live-x4-wave-4",
+          "sha256": "71a20575690e8a4404978126b23464fa807c6d960ae29b8fab6c891e4b61e3d2"
+        },
+        {
+          "name": "result-wave-4",
+          "sha256": "a898a215f7817a0b1e5c3ffbc769b37028bab5cff1cc6e06f3b29257cb30b7a0"
+        },
+        {
+          "name": "setup-wave-5",
+          "sha256": "2c643107efdb5763d7b0c2f8481b90a4e9698a668bec97d2a09e6a5ca096f1f5"
+        },
+        {
+          "name": "live-x4-wave-5",
+          "sha256": "176173e780514bd9e46017ca9d1dbbf5605b08e3f7fbf163cc626ca21903e3c9"
+        },
+        {
+          "name": "result-wave-5",
+          "sha256": "107aa8d750f1cfbc8f8ce252270d9c2224c267aa8f898de01528eab2107eb411"
+        },
+        {
+          "name": "yard-five",
+          "sha256": "c883136e0846ae61d571e909090ee6cf3ab8d0b15673653257477047bd680231"
+        },
+        {
+          "name": "cold-chooser",
+          "sha256": "fe9410e57d312db0faef42e5695afa0200a345a7b388a7a809ef200b08d1c83a"
+        },
+        {
+          "name": "cold-wave6",
+          "sha256": "9c22161065be2e438ba791d89bee788006608daceb748c8d847c8d6eb524b238"
+        }
+      ],
+      "wallet_deltas": [
+        {
+          "rice": 470,
+          "stone": 3
+        },
+        {
+          "rice": 960,
+          "stone": 6
+        },
+        {
+          "rice": 1470,
+          "stone": 9
+        },
+        {
+          "rice": 2000,
+          "stone": 12
+        },
+        {
+          "rice": 2800,
+          "stone": 17
+        }
+      ],
+      "cold": {
+        "cleared": 5,
+        "rules_version": 1,
+        "seed": 20261228
+      }
+    },
+    "web-en412-buffer": {
+      "verdict": "PASS",
+      "browser": "143.0.7499.4",
+      "language": "en",
+      "input": "mouse",
+      "width": 412,
+      "height": 915,
+      "PCKSHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+      "PCKbytes": 23346016,
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "errors": [],
+      "folder": "web-en412-buffer",
+      "CDP": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23346016,
+          "body_bytes": 23346016,
+          "body_sha256": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "cache": false,
+          "worker": false,
+          "failure": null
+        },
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23346016,
+          "body_bytes": 23346016,
+          "body_sha256": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "cache": false,
+          "worker": false,
+          "failure": null
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        },
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        }
+      ],
+      "actions": 34,
+      "screens": [
+        {
+          "name": "01-yard",
+          "sha256": "2ec6072827f779f4bfb9277ba414b88979b5c959dbc6e06f6e4b3a3451689f24"
+        },
+        {
+          "name": "chooser-original",
+          "sha256": "a80a90bfed4a3a9ab391108ba47dd7b86d1411d34d378b351aa47c9c70047412"
+        },
+        {
+          "name": "yard-after-close",
+          "sha256": "7e15065a2dd051530d302b664c780b8bc1714d65ca783c2f2b00f04b545d52fb"
+        },
+        {
+          "name": "team-board",
+          "sha256": "e843a23a24fd01177d09de807d6d4b400295e24fa6ccacb107fb6dcd208293fe"
+        },
+        {
+          "name": "yard-after-team",
+          "sha256": "47fdb0d0e4efa410a7858a6cabe7e77d7cd5196fe65ea3f1d0af591f8ccecd33"
+        },
+        {
+          "name": "chooser-second",
+          "sha256": "281cb9982761b847ba17edc72cf022d48bb815c61b789d3ab04ecfd27c0c91c8"
+        },
+        {
+          "name": "preview-wave1",
+          "sha256": "38b33d4b2b5486619ab84ba61cd77dc02ccb9196fc6fd8d11057e0779034e8bc"
+        },
+        {
+          "name": "setup-wave1",
+          "sha256": "3799149701808440b5eedfc0b2b3320c0c6742dd3880e3ff100a737e21bb7c1c"
+        },
+        {
+          "name": "04-arranged-wave1",
+          "sha256": "f09ae20a1693c8477d10bef16c865a9168849a583d9cc70c3c848907ee62212c"
+        },
+        {
+          "name": "paused-x1",
+          "sha256": "611b73daa5864281b9ff7a91884dac737224073a14f76443aa6c2457949ff1f7"
+        },
+        {
+          "name": "paused-x2",
+          "sha256": "f192bdcefaabf1bd4717bdca8f69915acda6cff8d27b0780d3a17968a1613d69"
+        },
+        {
+          "name": "paused-x4",
+          "sha256": "c4c7a3e927d291ee58db38c3a1f8f797dbfd25a87ac8decc8119d86f8eefd531"
+        },
+        {
+          "name": "paused-x1-again",
+          "sha256": "44902960e0dcc6b1a8e0956ad7ee29b51f455b84a0ce1f5264575c9a41fe497e"
+        },
+        {
+          "name": "resumed",
+          "sha256": "f2af27e7de10f7548df7681b67ab1c0b72280addbb1cb64f7db91a2bde311c10"
+        },
+        {
+          "name": "live-x4-wave-1",
+          "sha256": "461be5a51c501e0b8b3fa2a1347ed19742befb2b05ddd2675a473262dd9a3924"
+        },
+        {
+          "name": "result-wave-1",
+          "sha256": "967f4abc4cf7406aa9c702f1510625eef90e3974bb60b066c2d1caaf90a939d9"
+        },
+        {
+          "name": "setup-wave-2",
+          "sha256": "2d5e886b4edc3085337da78b4926270131c5daf69bc775f73fb9a40ef12c429b"
+        },
+        {
+          "name": "live-x4-wave-2",
+          "sha256": "f1fcc3f5150adf5cad6977ce4b3f8e0eccc8246081940057365cc5d545918968"
+        },
+        {
+          "name": "result-wave-2",
+          "sha256": "24eeb1b16df1cb82ae1b83c6365669c8fa6cd52ab6da9dd53c63dc94de379e49"
+        },
+        {
+          "name": "setup-wave-3",
+          "sha256": "dcdee2e154d4b46b0ea8425cfb93f9fed9d4cbf54fad546c6787f91dd0f87e1a"
+        },
+        {
+          "name": "live-x4-wave-3",
+          "sha256": "3a3404729e46427ecdc1589b11a4837d07e7dc8af36d28d916955790e9cfedb3"
+        },
+        {
+          "name": "result-wave-3",
+          "sha256": "c3cfc90f342e69565d6d09fe9d77bb9f0e0eba966dd87bd0a34f5dc0416e001d"
+        },
+        {
+          "name": "setup-wave-4",
+          "sha256": "9bfa5e8c27ecc393d64468303ae62564c6980ec97630a247dea8313d9a58dce3"
+        },
+        {
+          "name": "live-x4-wave-4",
+          "sha256": "04be1682ca41a06de51f03dd51a329d30b6970cae12afea27002204d3840d3d1"
+        },
+        {
+          "name": "result-wave-4",
+          "sha256": "4979dbbd2a6737df8fc9578549cb9c4c17e1cdd19d7ee08e5bfedb362ad01aae"
+        },
+        {
+          "name": "setup-wave-5",
+          "sha256": "0abfd4ce03f232a404c3fc5d828d13984fe4a6794208162495a57da45ddd1191"
+        },
+        {
+          "name": "live-x4-wave-5",
+          "sha256": "ddaaa00f2f156a4b41e6cd7d7ab2486184a622a8764203a689d1be3bdad21bfb"
+        },
+        {
+          "name": "result-wave-5",
+          "sha256": "68a017460a86d0c3a62882017bada48bbf1cd3b566a8346a826c23e6aaf2578f"
+        },
+        {
+          "name": "yard-five",
+          "sha256": "c903aaa92418907716eb3eed8717a983a08af28a2a65a7778ea37034a99bc7f7"
+        },
+        {
+          "name": "cold-chooser",
+          "sha256": "318f4b79fc5fb911243143d481d0513026156fa8df9d578429e336c4f69a676f"
+        },
+        {
+          "name": "cold-wave6",
+          "sha256": "0ae902615042903f894c54798848cd30e124ff6d71078905b3cf34c2df420462"
+        }
+      ],
+      "wallet_deltas": [
+        {
+          "rice": 470,
+          "stone": 3
+        },
+        {
+          "rice": 960,
+          "stone": 6
+        },
+        {
+          "rice": 1470,
+          "stone": 9
+        },
+        {
+          "rice": 2000,
+          "stone": 12
+        },
+        {
+          "rice": 2800,
+          "stone": 17
+        }
+      ],
+      "cold": {
+        "cleared": 5,
+        "rules_version": 1,
+        "seed": 20261228
+      }
+    },
+    "fresh-web-vang": {
+      "verdict": "PASS",
+      "starter": "vang",
+      "final": {
+        "starter": "vang",
+        "claimed": 1,
+        "seen": 1
+      },
+      "browser": "143.0.7499.4",
+      "language": "vi",
+      "input": "touch",
+      "width": 320,
+      "height": 568,
+      "PCKSHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+      "PCKbytes": 23346016,
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "errors": [],
+      "folder": "fresh-web-vang",
+      "CDP": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23346016,
+          "body_bytes": 23346016,
+          "body_sha256": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "cache": false,
+          "worker": false,
+          "failure": null
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        }
+      ],
+      "actions": 12,
+      "screens": [
+        {
+          "name": "01-new",
+          "sha256": "3f851df8b7856b4434e126d1b58855ed0106a33587edf8ebb13ecb9f2b810250"
+        },
+        {
+          "name": "adopt",
+          "sha256": "91fffb00494be34b726d5e11f35b02ab0ff820cb36036ecaadbad3f6bdd2c4d8"
+        },
+        {
+          "name": "learn",
+          "sha256": "fa8d78e2c95bf0ef176a86b2725f213269e0d9611e8cb0ae58c05b05e94edfb6"
+        },
+        {
+          "name": "map-start",
+          "sha256": "fc8a0dc327999fe3d678991c9e43ebd36bea2b0094fba39dada89861392ad1e6"
+        },
+        {
+          "name": "fight",
+          "sha256": "af7dd87d1efc8519378a96164e2eebcb2f5e1a04ad8360ee02d2402d82b87a7c"
+        },
+        {
+          "name": "m1-receipt",
+          "sha256": "df062a65d322f8cea351195c927461c22f8ec76ccb5d92f44941b4cba2282b61"
+        }
+      ]
+    },
+    "fresh-web-bap": {
+      "verdict": "PASS",
+      "starter": "bap",
+      "final": {
+        "starter": "bap",
+        "claimed": 1,
+        "seen": 1
+      },
+      "browser": "143.0.7499.4",
+      "language": "vi",
+      "input": "touch",
+      "width": 320,
+      "height": 568,
+      "PCKSHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+      "PCKbytes": 23346016,
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "errors": [],
+      "folder": "fresh-web-bap",
+      "CDP": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23346016,
+          "body_bytes": 23346016,
+          "body_sha256": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "cache": false,
+          "worker": false,
+          "failure": null
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        }
+      ],
+      "actions": 12,
+      "screens": [
+        {
+          "name": "01-new",
+          "sha256": "3f851df8b7856b4434e126d1b58855ed0106a33587edf8ebb13ecb9f2b810250"
+        },
+        {
+          "name": "adopt",
+          "sha256": "0dc026d99f064c35c0e0edd1b388d8d4a19f34eccad60cc331216fef54f6e299"
+        },
+        {
+          "name": "learn",
+          "sha256": "59839c74340ad05663b8227a22cf850929ee86e8a52aae6da2e56e7699f01a34"
+        },
+        {
+          "name": "map-start",
+          "sha256": "812e123b6b4964301a54207196fd1380eaa90c89f22c282ca7132013e7f7d14d"
+        },
+        {
+          "name": "fight",
+          "sha256": "14feb5bd2d192aa8d447fb266b892ad24e927169dac1a411790444072f983962"
+        },
+        {
+          "name": "m1-receipt",
+          "sha256": "59db97b2946a65138410c6fa5f3fb0f61792742b8b9c6ab326965ab81648c18c"
+        }
+      ]
+    },
+    "fresh-web-milo": {
+      "verdict": "PASS",
+      "starter": "milo",
+      "final": {
+        "starter": "milo",
+        "claimed": 1,
+        "seen": 1
+      },
+      "browser": "143.0.7499.4",
+      "language": "vi",
+      "input": "touch",
+      "width": 320,
+      "height": 568,
+      "PCKSHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+      "PCKbytes": 23346016,
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "errors": [],
+      "folder": "fresh-web-milo",
+      "CDP": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23346016,
+          "body_bytes": 23346016,
+          "body_sha256": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "cache": false,
+          "worker": false,
+          "failure": null
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        }
+      ],
+      "actions": 12,
+      "screens": [
+        {
+          "name": "01-new",
+          "sha256": "3f851df8b7856b4434e126d1b58855ed0106a33587edf8ebb13ecb9f2b810250"
+        },
+        {
+          "name": "adopt",
+          "sha256": "697d7cd510adad96384aad1d9a3473572c96cbee221a7d722241416a3aa87438"
+        },
+        {
+          "name": "learn",
+          "sha256": "ba6f2a30ab61ca8d2b0eae01e5977263ccc513be75861cf62cf089afd12c03c7"
+        },
+        {
+          "name": "map-start",
+          "sha256": "0123614a5afe733185df2aef7cb4c8620f73244a1f3996df85051eb815dcf1cf"
+        },
+        {
+          "name": "fight",
+          "sha256": "a322d53392a3497ca3fd4f03d1e6dc55f4e3a4b8be5888c9f9534852a185bb26"
+        },
+        {
+          "name": "m1-receipt",
+          "sha256": "2b3214cca89b0fa88e0b8c45800ac9dd32f0f64cb76649a9f9770b306a6ebff0"
+        }
+      ]
+    }
+  },
+  "transport_diagnostics": {
+    "p030_stream_debug1": {
+      "verdict": "FAIL",
+      "browser": "143.0.7499.4",
+      "input": "mouse",
+      "width": 412,
+      "height": 915,
+      "CDP": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23346016,
+          "body_bytes": null,
+          "body_sha256": null,
+          "cache": false,
+          "worker": false,
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        }
+      ],
+      "errors": [
+        "local-test-origin/index.pck {\"errorText\":\"net::ERR_ABORTED\"}"
+      ]
+    },
+    "p030_stream_debug2": {
+      "verdict": "FAIL",
+      "browser": "143.0.7499.4",
+      "input": "mouse",
+      "width": 412,
+      "height": 915,
+      "CDP": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23346016,
+          "body_bytes": null,
+          "body_sha256": null,
+          "cache": false,
+          "worker": false,
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        }
+      ],
+      "errors": [
+        "local-test-origin/index.pck {\"errorText\":\"net::ERR_ABORTED\"}"
+      ]
+    },
+    "p030_stream_release": {
+      "verdict": "FAIL",
+      "browser": "143.0.7499.4",
+      "input": "mouse",
+      "width": 412,
+      "height": 915,
+      "CDP": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23346016,
+          "body_bytes": null,
+          "body_sha256": null,
+          "cache": false,
+          "worker": false,
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        }
+      ],
+      "errors": [
+        "local-test-origin/index.pck {\"errorText\":\"net::ERR_ABORTED\"}"
+      ]
+    },
+    "p029_stream_debug": {
+      "verdict": "FAIL",
+      "browser": "143.0.7499.4",
+      "input": "mouse",
+      "width": 412,
+      "height": 915,
+      "CDP": [
+        {
+          "method": "GET",
+          "status": 200,
+          "bytes": 23348064,
+          "body_bytes": null,
+          "body_sha256": null,
+          "cache": false,
+          "worker": false,
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23348064,
+          "sha": "0363c01d8e88fc4201a7adb7c2489fb4436a5e16737a9d7bfd452af0aea6ea8b",
+          "finished": true
+        }
+      ],
+      "errors": [
+        "local-test-origin/index.pck {\"errorText\":\"net::ERR_ABORTED\"}"
+      ]
+    },
+    "interpretation": "All four attempts retained: server wrote full bytes and input reached Yard; streamed response in this local EN412 scenario produced CDP net::ERR_ABORTED, so those attempts FAIL strict transfer. Final debug independently passes unchanged device/input/browser with normal buffer-backed HTTP file server, original bytes, no request interception or cache, full positive CDP body SHA each cold load. No claim that public network or Android was tested."
+  },
+  "progression_oracle": {
+    "method": "Same earned M90 seed; fixture-driven real DogBattle runs, not human navigation through 130 battles. Digests cover full events, terminal unit rows/result and tower/weekly receipts per id.",
+    "counts": {
+      "C": 91,
+      "T": 30,
+      "W": 3,
+      "E": 6
+    },
+    "failures": [],
+    "source_and_candidate_trace_sha256": "0c2487618ea064f2037f1a0b9eff7c22fc991d489515af68fb7ec7cc071755a8"
+  },
+  "physical_android": "NOT_RUN",
+  "physical_windows": "NOT_RUN",
+  "public_deployment": "NOT_RUN; this evidence is for a private candidate.",
+  "native_baseline": {
+    "tests": 141,
+    "failed": 0,
+    "suite_log_sha256": "1c8d777a83a4729041362bdc044998013ed1addf9184a4fcb9c8a2cf552c3f8c"
+  },
+  "extra_native": {
+    "vi320": {
+      "checks": 123,
+      "failures": [],
+      "size": [
+        320,
+        568
+      ],
+      "locale": "vi",
+      "battle": {
+        "1": {
+          "actual_game_event_snapshot_sha": "9c926589f8ebcf638144523ae913a97a958a9384d5872c53252001103dee8af5",
+          "frames_to_result": {
+            "1": 1109,
+            "2": 567,
+            "4": 291
+          }
+        },
+        "4": {
+          "actual_game_event_snapshot_sha": "c3b173910156e49414de1ae785cea12fc01ab1aacc4b5d2d317df22f9d39aab0",
+          "frames_to_result": {
+            "1": 4135,
+            "2": 2053,
+            "4": 995
+          }
+        }
+      }
+    },
+    "en412": {
+      "checks": 123,
+      "failures": [],
+      "size": [
+        412,
+        915
+      ],
+      "locale": "en",
+      "battle": {
+        "1": {
+          "actual_game_event_snapshot_sha": "9c926589f8ebcf638144523ae913a97a958a9384d5872c53252001103dee8af5",
+          "frames_to_result": {
+            "1": 1109,
+            "2": 567,
+            "4": 291
+          }
+        },
+        "4": {
+          "actual_game_event_snapshot_sha": "c3b173910156e49414de1ae785cea12fc01ab1aacc4b5d2d317df22f9d39aab0",
+          "frames_to_result": {
+            "1": 4135,
+            "2": 2053,
+            "4": 995
+          }
+        }
+      }
+    },
+    "desktop": {
+      "checks": 123,
+      "failures": [],
+      "size": [
+        1280,
+        720
+      ],
+      "locale": "en",
+      "battle": {
+        "1": {
+          "actual_game_event_snapshot_sha": "9c926589f8ebcf638144523ae913a97a958a9384d5872c53252001103dee8af5",
+          "frames_to_result": {
+            "1": 1109,
+            "2": 567,
+            "4": 291
+          }
+        },
+        "4": {
+          "actual_game_event_snapshot_sha": "c3b173910156e49414de1ae785cea12fc01ab1aacc4b5d2d317df22f9d39aab0",
+          "frames_to_result": {
+            "1": 4135,
+            "2": 2053,
+            "4": 995
+          }
+        }
+      }
+    },
+    "note": "Custom native probe finished checks, then logged Godot ObjectDB resources still held during test-process teardown; not observed in accepted browser runs.",
+    "loss": "PASS Expedition UI kind=loss checks=107 failures=0",
+    "writefail": "PASS Expedition UI kind=writefail checks=104 failures=0"
+  },
+  "native_candidate": {
+    "passes_in_first_sweep": 138,
+    "initial_failures": [
+      "tests/test_c15_supply_progress.gd",
+      "tests/test_intro_input_guard.gd",
+      "tests/test_recovered_run_wardrobe.gd"
+    ],
+    "completed": true,
+    "first_log_sha256": "9458c0dc535ebcd52a1be0efc9ad165ae953927df71af60af30bdebdfbef2193",
+    "exact_individual_retests": {
+      "c15-fixture-retest.log": [
+        "PASS C15 canonical progression: 110/110"
+      ],
+      "wardrobe-allfixture-retest.log": [
+        "PASS recovered Run wardrobe: 6249 checks; 480 nonempty registered cells; 2376 clock samples; 0 failures"
+      ],
+      "intro-serial.log": [
+        "FAIL intro guard (320, 380) vi bap touch rapid witness requires actual <=150ms",
+        "FAIL intro input guard 2"
+      ],
+      "intro-serial-2.log": [
+        "INTRO_GUARD min_target_px=44.0 1590/1590",
+        "PASS intro input guard"
+      ]
+    },
+    "initial_causes": "A QA game-only copy omitted two tracked fixture dirs; the identical-source standalone C15 and wardrobe tests pass after restoring the correct tracked inputs. The unchanged <=150ms rapid-touch sampling test failed under the original sweep and the first dedicated run (two elapsed samples 222.732/291.133 ms). Isolated attempt 2 passed 1590/1590 incl actual timing and min 44px targets.",
+    "eventual_passing_unique_scripts": 141,
+    "single_first_sweep_all_green": false,
+    "individual_log_sha256": {
+      "c15-fixture-retest.log": "f9ff37805106be1bf41db8c59b488084bd3f75190d52ec7f59cfa1e8058d0719",
+      "wardrobe-allfixture-retest.log": "d73177a1d48197f0b665b2648228f0dfbf309da2afd64b012fd745dcdf200a88",
+      "intro-serial.log": "764252f01a75279c6bcc38758f18829b0480eef5297d1b27091da9afb1d4c03c",
+      "intro-serial-2.log": "269606d7d770485398b8ee1243f4ccc081b959eaf144fd6d305c7e40ca1b923f"
+    }
+  },
+  "private_qa_verdict": "PASS_WITH_RETESTS; no new product code committed by QA. Public release is a separate decision."
+}
