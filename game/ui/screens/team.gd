@@ -18,6 +18,8 @@ var _hint: Label
 var _grid: GridContainer
 var _bonus: VBoxContainer
 var _detail: VBoxContainer
+var detail_button: Button
+var _focus_label: Label
 
 
 func build() -> void:
@@ -77,9 +79,23 @@ func build() -> void:
 		slot.set_drag_forwarding(_drag_cell.bind(at), _can_drop.bind(at), _drop.bind(at))
 	_hint = wrapped("", 13, UiTheme.MUTED, false, true)
 	host.add_child(_hint)
-	var bench_title := wrapped(OdLocale.text("Đàn cún"), 16, UiTheme.INK, true)
-	body.add_child(bench_title)
-	_bonus = card(body)
+	# One compact tactical summary shares a row with an explicit read-only
+	# disclosure, keeping both pinned above the scrolling bench.
+	var summary := row(host, 4)
+	summary.name = "TeamSummary"
+	_bonus = VBoxContainer.new()
+	_bonus.name = "TeamSynergy"
+	_bonus.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_bonus.add_theme_constant_override("separation", 2)
+	_bonus.alignment = BoxContainer.ALIGNMENT_CENTER
+	summary.add_child(_bonus)
+	detail_button = button(OdLocale.text("Chi tiết"), _show_detail, 88, 50)
+	detail_button.name = "TeamDetails"
+	detail_button.focus_mode = Control.FOCUS_ALL
+	detail_button.set_meta("skill_focus_accept", true)
+	detail_button.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.PRIMARY, 2))
+	summary.add_child(detail_button)
+	body.add_theme_constant_override("separation", 4)
 	_grid = GridContainer.new()
 	_grid.columns = 3
 	_grid.add_theme_constant_override("h_separation", 4)
@@ -89,14 +105,13 @@ func build() -> void:
 		var label := UiTheme.label("", 14, UiTheme.INK, true)
 		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		label.text = player.dog_name(id)
-		var tile_button := tile(toggle.bind(id), Vector2(86, 86), [portrait(GameData.dog(id).art, 39), label])
+		var tile_button := tile(toggle.bind(id), Vector2(86, 76), [portrait(GameData.dog(id).art, 39), label])
 		tile_button.name = "Roster_" + id
 		fit_card_name(label, tile_button)
 		tile_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tile_button.set_drag_forwarding(_drag_bench.bind(id), Callable(), Callable())
 		_grid.add_child(tile_button)
 		dog_buttons[id] = tile_button
-	_detail = card(body, UiTheme.PRIMARY)
 	UiTheme.decorate(primary(OdLocale.text("Lưu đội"), _save), "check")
 	_refresh()
 
@@ -218,7 +233,7 @@ func _refresh() -> void:
 			token.accessibility_name = player.dog_name(id) + (OdLocale.text(" · Mượn") if id in _guests else "")
 			slot.accessibility_name += " · " + token.accessibility_name
 			if id in _guests: _badge(token,"loan","LoanBadge")
-			if active: _badge(slot,"check","Selected")
+			if active: slot.accessibility_name += " · " + OdLocale.text("Đã chọn")
 		elif at in _blocked:
 			_badge(slot,"lock","Blocked",true)
 			slot.accessibility_name += " · " + OdLocale.text("Ô bị chặn")
@@ -228,15 +243,23 @@ func _refresh() -> void:
 	for id: String in dog_buttons:
 		var node: Button = dog_buttons[id]
 		if _selected == id:
-			node.add_theme_stylebox_override("normal", UiTheme.hud_skin("selected_tile"))
+			var selected_skin := UiTheme.box(UiTheme.PANEL, UiTheme.GOLD, 3)
+			selected_skin.set_corner_radius_all(9)
+			node.add_theme_stylebox_override("normal", selected_skin)
+			node.add_theme_stylebox_override("hover", selected_skin)
 		else:
 			node.remove_theme_stylebox_override("normal")
+			node.remove_theme_stylebox_override("hover")
 		var mark := node.get_node_or_null("OnBoard")
 		if mark != null:
 			node.remove_child(mark)
 			mark.queue_free()
-		if id in picked: _badge(node,"check","OnBoard")
+		if id in picked:
+			_badge(node,"check","OnBoard")
+			var membership: TextureRect = node.get_node("OnBoard")
+			membership.modulate = UiTheme.HP
 		node.accessibility_name = player.dog_name(id) + OdLocale.text(" · Trong đàn") + (" · " + OdLocale.text("Đội") if id in picked else "")
+		if _selected == id: node.accessibility_name += " · " + OdLocale.text("Đã chọn")
 		node.tooltip_text = node.accessibility_name
 	if _selected.is_empty():
 		if _full_party_note: _hint.text = OdLocale.text("Màn đang dùng nhóm nhỏ; ở đây xếp đội đầy đủ.")
@@ -248,9 +271,22 @@ func _refresh() -> void:
 		_bonus.remove_child(node)
 		node.queue_free()
 	var chosen := picked.filter(func(id: String) -> bool: return id != "")
-	_bonus.add_child(wrapped(OdLocale.text("Phối hợp đội"), 13, UiTheme.MUTED, true))
+	var total := OdLocale.text("Đội %d/%d", [chosen.size() + _guests.size(), Player.TEAM_SIZE])
+	var loan := OdLocale.text(" · Mượn") if not _guests.is_empty() else ""
+	_focus_label = UiTheme.label(total + loan + " · " + player.dog_name(_focus), 13, UiTheme.INK, true)
+	_focus_label.name = "TeamFocus"
+	_focus_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_focus_label.clip_text = true
+	_focus_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_focus_label.accessibility_name = _focus_label.text
+	_focus_label.tooltip_text = _focus_label.text
+	_bonus.add_child(_focus_label)
+	detail_button.accessibility_name = OdLocale.text("Chi tiết: %s", player.dog_name(_focus))
+	detail_button.tooltip_text = detail_button.accessibility_name
 	var chips := row(_bonus, 5)
+	chips.name = "SynergyChips"
 	chips.accessibility_name = OdLocale.text("Phối hợp đội")
+	_bonus.accessibility_name = chips.accessibility_name
 	var current := player.team_for_stage(_stage())
 	var now := Progression.synergy(current if picked == player.state.team else chosen)
 	var before := Progression.synergy(current)
@@ -262,23 +298,25 @@ func _refresh() -> void:
 		var change: int = value - int(before[stat]) / 10
 		var text := OdLocale.text("+%d%% %s cả đội", [value, OdLocale.text(label)])
 		var color := UiTheme.INK
-		if change > 0:
-			text += OdLocale.text("   ▲ được thêm %d%%", change)
-			color = UiTheme.HP
-		elif change < 0:
-			text += OdLocale.text("   ▼ mất %d%%", -change)
-			color = UiTheme.HP_LOW
+		var short := "+%d%%" % value
+		if change != 0:
+			short += " (%+d%%)" % change
+			text += " (%+d%%)" % change
+			color = UiTheme.HP if change > 0 else UiTheme.HP_LOW
 		var chip := row(chips, 3)
 		chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		chip.accessibility_name = text
+		chip.tooltip_text = text
 		var image := TextureRect.new()
 		image.texture = UiTheme.icon("heart" if stat == "hp" else "sword")
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		image.custom_minimum_size = Vector2(18,18)
 		chip.add_child(image)
-		chip.add_child(wrapped(text, 13, color))
-	_show_detail()
+		var value_label := wrapped(short, 13, color, true)
+		value_label.accessibility_name = text
+		value_label.tooltip_text = text
+		chip.add_child(value_label)
 	primary_button.disabled = chosen.size() != _need()
 	primary_button.text = OdLocale.text("Lưu đội") if chosen.size() == _need() else OdLocale.text("Còn thiếu %d", _need() - chosen.size())
 
@@ -297,9 +335,10 @@ func _badge(host: Control, icon_id: String, node_name: String, center: bool = fa
 
 
 func _show_detail() -> void:
-	for child: Node in _detail.get_children():
-		_detail.remove_child(child)
-		child.queue_free()
+	_detail = VBoxContainer.new()
+	_detail.name = "TeamSkillDetail"
+	_detail.add_theme_constant_override("separation", 6)
+	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var chosen := picked.filter(func(id: String) -> bool: return id != "")
 	var unit := Progression.build_unit(_focus, player.state.dogs[_focus], player.state.slots, chosen)
 	if picked == player.state.team and picked.has(_focus):
@@ -318,8 +357,22 @@ func _show_detail() -> void:
 		icon.custom_minimum_size = Vector2(20, 20)
 		stats.add_child(icon)
 		stats.add_child(UiTheme.label(str(values[key]), 14, UiTheme.INK, true))
-	stats.add_child(UiTheme.label(OdLocale.text("tầm %d", unit.range), 14, UiTheme.MUTED))
-	_detail.add_child(wrapped(OdLocale.text(skill[1]), 13))
+	_detail.add_child(wrapped(OdLocale.text("%s · tầm %d", [OdLocale.text(Texts.ROLES[unit.role]), unit.range]), 14, UiTheme.MUTED))
+	_detail.add_child(wrapped(OdLocale.text(skill[1]), 14))
+	var scroll := ScrollContainer.new()
+	scroll.name = "TeamSkillScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(280, minf(205.0, maxf(110.0, get_viewport_rect().size.y - 160.0)))
+	scroll.add_child(_detail)
+	var dialog: Control = app.popup(OdLocale.text("Chi tiết"), [scroll], [["Đóng", func() -> void: pass]])
+	dialog.set_meta("return_focus_to", detail_button.get_path())
+	var close := dialog.find_children("*", "Button", true, false).back() as Button
+	close.focus_mode = Control.FOCUS_ALL
+	close.set_meta("skill_focus_accept", true)
+	close.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.PRIMARY, 2))
+	close.focus_previous = close.get_path()
+	close.focus_next = close.get_path()
+	close.grab_focus()
 
 
 func back() -> void:
