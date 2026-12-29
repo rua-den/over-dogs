@@ -360,6 +360,7 @@ const EN := {
 	" (đang có)": " (active)",
 	"Đội ra trận": "Battle team",
 	"Đội %d/%d": "Team %d/%d",
+	"(%d mượn)": "(%d borrowed)",
 	"Chi tiết": "Details",
 	"Chi tiết: %s": "Details: %s",
 	"Đã chọn": "Selected",

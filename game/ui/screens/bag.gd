@@ -193,7 +193,7 @@ func _build_worn_preview() -> void:
 		status = OdLocale.text("Đang mặc: %s", OdLocale.text(GameData.item(item).name))
 		if not DogView.has_item_art(art, item):
 			status += OdLocale.text(" · Chưa có hình cho cún này")
-	var caption := wrapped(OdLocale.text(SLOT_NAMES[slot]) + " · " + status, 13, UiTheme.MUTED)
+	var caption := wrapped(OdLocale.text(SLOT_NAMES[slot]) + " · " + status if gear.has(slot) else status, 13, UiTheme.MUTED)
 	caption.name = "WornGearStatus"
 	words.add_child(caption)
 	var current := Progression.stats(dog_id, player.state.dogs[dog_id], player.state.slots, player.state.team)
@@ -495,6 +495,13 @@ func _inspect(item: String, tier: int, owner: String, stack_count: int, tile_ind
 	first.focus_next = close.get_path()
 	close.focus_previous = first.get_path()
 	close.focus_next = first.get_path()
+	# Directional keyboard navigation must not reach covered inventory controls.
+	for action: Button in [first, close]:
+		var next := first if action == close else close
+		action.focus_neighbor_top = next.get_path()
+		action.focus_neighbor_bottom = next.get_path()
+		action.focus_neighbor_left = action.get_path()
+		action.focus_neighbor_right = action.get_path()
 	close.grab_focus()
 
 

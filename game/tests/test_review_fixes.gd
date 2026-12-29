@@ -25,6 +25,17 @@ func _frames(count: int = 3) -> void:
 		await process_frame
 
 
+func _key(code: Key) -> void:
+	var evt := InputEventKey.new()
+	evt.keycode = code
+	evt.pressed = true
+	root.push_input(evt, true)
+	evt = evt.duplicate()
+	evt.pressed = false
+	root.push_input(evt, true)
+	await _frames()
+
+
 func _wipe() -> void:
 	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
 	for name: String in DirAccess.get_files_at(SAVE_DIR):
@@ -295,11 +306,16 @@ func _may() -> void:
 	_main.battle.team_button.pressed.emit()
 	await _frames()
 	_check(_main.screen_name == "team" and _main.screen.detail_button.is_visible_in_tree(), "xem chỉ số đội tại màn đang chọn")
-	_main.screen.detail_button.pressed.emit()
-	await _frames()
+	var opener: Button = _main.screen.detail_button
+	var untouched: Dictionary = _main.player.state.duplicate(true)
+	opener.grab_focus()
+	await _key(KEY_ENTER)
 	_check(_main.overlay != null and _main.screen._detail.is_visible_in_tree(), "explicit read-only team detail")
-	_main.close_popup()
-	await _frames()
+	for code: Key in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_TAB]:
+		await _key(code)
+		_check(_main.overlay != null and _main.overlay.is_ancestor_of(root.gui_get_focus_owner()), "Team modal keyboard focus remains inside")
+	await _key(KEY_ESCAPE)
+	_check(_main.overlay == null and root.gui_get_focus_owner() == opener and _main.player.state == untouched, "Escape restores exact Team opener and does not save")
 	_main.screen.primary_button.pressed.emit()
 	await _frames()
 	_check(_main.screen_name == "battle" and _main.battle.stage.id == 5, "lưu đội xong về đúng màn")

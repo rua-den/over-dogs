@@ -211,6 +211,14 @@ func _refresh() -> void:
 		skin.set_corner_radius_all(7)
 		slot.add_theme_stylebox_override("normal", skin)
 		slot.add_theme_stylebox_override("disabled", skin)
+		# Keep selection stroke visible on a hovered/pressed cell too.
+		var hover_skin := skin.duplicate() as StyleBoxFlat
+		hover_skin.bg_color = bg.lightened(0.10)
+		slot.add_theme_stylebox_override("hover", hover_skin)
+		slot.add_theme_stylebox_override("hover_pressed", hover_skin)
+		var pressed_skin := skin.duplicate() as StyleBoxFlat
+		pressed_skin.bg_color = bg.darkened(0.10)
+		slot.add_theme_stylebox_override("pressed", pressed_skin)
 		slot.disabled = at in _blocked
 		slot.accessibility_name = OdLocale.text("Ô %d", at - 14)
 		if not id.is_empty():
@@ -272,7 +280,7 @@ func _refresh() -> void:
 		node.queue_free()
 	var chosen := picked.filter(func(id: String) -> bool: return id != "")
 	var total := OdLocale.text("Đội %d/%d", [chosen.size() + _guests.size(), Player.TEAM_SIZE])
-	var loan := OdLocale.text(" · Mượn") if not _guests.is_empty() else ""
+	var loan := " " + OdLocale.text("(%d mượn)", _guests.size()) if not _guests.is_empty() else ""
 	_focus_label = UiTheme.label(total + loan + " · " + player.dog_name(_focus), 13, UiTheme.INK, true)
 	_focus_label.name = "TeamFocus"
 	_focus_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -372,6 +380,10 @@ func _show_detail() -> void:
 	close.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.PRIMARY, 2))
 	close.focus_previous = close.get_path()
 	close.focus_next = close.get_path()
+	close.focus_neighbor_left = close.get_path()
+	close.focus_neighbor_right = close.get_path()
+	close.focus_neighbor_top = close.get_path()
+	close.focus_neighbor_bottom = close.get_path()
 	close.grab_focus()
 
 
