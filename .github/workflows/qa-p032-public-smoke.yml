@@ -1,0 +1,58 @@
+name: P032 public normal-HTTPS independent smoke
+on:
+  push:
+    branches: [qa/p032-public-approved]
+    paths: ['docs/qa/p032-public/runs/**']
+permissions:
+  contents: read
+jobs:
+  actual-web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [fresh-reduce, fresh-motion, expedition]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            docs/qa/p032-public
+            game/tests/fixtures/c16-pilot/0
+      - name: Install pinned tooling
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/qa" --no-fund --no-audit --ignore-scripts playwright@1.55.0 pngjs@7.0.0
+          "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Play the live unmodified Godot web game
+        env:
+          ROUTE: ${{ matrix.route }}
+          QASIZE: '23352976'
+          QASHA: c94730c725ab16205295604949a72f16c331b76f260c11aab0823bb9a5603fce
+        run: |
+          set -euo pipefail
+          qa=docs/qa/p032-public
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          mkdir -p "$RUNNER_TEMP/proof" "$RUNNER_TEMP/reference"
+          public=https://overdogs-playtest.milo-5238.chatgpt.site
+          curl --fail --silent --show-error --retry 2 "$public/?p032-check" -o "$RUNNER_TEMP/reference/index.html"
+          grep -F '<meta name="overdogs-source" content="c856a29681ec9b20d2482e71e0a7ec44ace81215">' "$RUNNER_TEMP/reference/index.html"
+          grep -F '29.12.2026-patch003' "$RUNNER_TEMP/reference/index.html"
+          if [ "$ROUTE" = expedition ]; then
+            curl --fail --silent --show-error --retry 2 "$public/index.pck" -o "$RUNNER_TEMP/reference/index.pck"
+            echo "$QASHA  $RUNNER_TEMP/reference/index.pck" | sha256sum -c
+            fixture=game/tests/fixtures/c16-pilot/0/save.json
+            echo "75f16bd9b440c438e7f563f1d9e48542b3198615552620512e4e78df0868b3d4  $fixture" | sha256sum -c
+            node "$qa/expedition.cjs" "$RUNNER_TEMP/reference" "$fixture" "$qa/geometry.json" "$RUNNER_TEMP/proof" vi 320x568 touch
+          else
+            export OD_MOTION=reduce; if [ "$ROUTE" = fresh-motion ]; then export OD_MOTION=no-preference; fi
+            node "$qa/fresh.cjs" "$RUNNER_TEMP/proof"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: public-P032-${{ matrix.route }}
+          path: ${{ runner.temp }}/proof
+          if-no-files-found: warn
+          retention-days: 14
