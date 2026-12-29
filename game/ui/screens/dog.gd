@@ -40,13 +40,28 @@ func build() -> void:
 	var data := GameData.dog(dog_id)
 	var dog: Dictionary = player.state.dogs[dog_id]
 	frame("%s · %s" % [player.dog_name(dog_id), OdLocale.text(data.breed)])
+	# Keep the identity raw and accessible even when the wallet limits width.
+	title_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	title_label.accessibility_name = title_label.text
+	title_label.tooltip_text = title_label.text
+	# Label autowrap + clipped text can otherwise report a 1px minimum.
+	# Keep ordinary titles one line, reserve real height only for long names.
+	var header := title_label.get_parent() as HBoxContainer
+	var wallet := header.get_child(1) as Control
+	var insets: Array = app.insets()
+	var title_width: float = app._host.size.x - float(insets[0] + insets[2]) - wallet.get_combined_minimum_size().x - header.get_theme_constant("separation")
+	var title_font := title_label.get_theme_font("font")
+	var title_size := title_label.get_theme_font_size("font_size")
+	if title_font.get_string_size(title_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title_size).x > title_width:
+		title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		title_label.max_lines_visible = 2
+		title_label.custom_minimum_size.y = ceilf(title_font.get_height(title_size) * 2.0 + title_label.get_theme_constant("line_spacing"))
+	body.add_theme_constant_override("separation", 5)
 
-	var head := pinned_row(6)
+	var head := pinned_row(4)
 	head.name = "ProfilePortraitRow"
 	head.alignment = BoxContainer.ALIGNMENT_CENTER
-	view = _big_view(data.art, dog)
-	view.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	head.add_child(view)
+	_equipped_strip(head, data.art, dog)
 	if args.get("changed", false) and view is DogView:
 		view.celebrate()
 
@@ -58,7 +73,6 @@ func build() -> void:
 	# next-level gains before skill/equipment, but never displace a tested hint.
 	_build_level(dog)
 	_build_skill(data, dog)
-	_equipped_strip(dog.gear)
 	if max_button != null:
 		body.add_child(max_button)
 	if app.unlocked("stars"):
@@ -212,28 +226,53 @@ func _refresh_profile() -> void:
 	app.go("dog", route)
 
 
-# Character sheet is read-only. All swaps, upgrades and Quick Equip stay in Bag.
-func _equipped_strip(gear: Dictionary) -> void:
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.PANEL, UiTheme.BORDER, 1))
-	body.add_child(panel)
-	var strip := row(panel, 3)
-	strip.name = "ProfileLoadout"
-	for key: String in GameData.SLOTS:
-		var data: Dictionary = gear.get(key, {})
+# Character sheet is read-only. The four actual item slots surround the same
+# pinned hero; all swaps, upgrades and Quick Equip stay in Bag.
+func _equipped_strip(head: Control, art_id: String, dog: Dictionary) -> void:
+	var loadout := row(head, 4)
+	loadout.name = "ProfileLoadout"
+	loadout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var gear: Dictionary = dog.gear
+	_gear_rail(loadout, "LeftGearRail", ["collar", "band"], gear)
+	view = _big_view(art_id, dog)
+	view.name = "ProfileHero"
+	view.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	loadout.add_child(view)
+	_gear_rail(loadout, "RightGearRail", ["vest", "paws"], gear)
+
+
+func _gear_rail(loadout: HBoxContainer, identity: String, keys: Array, gear: Dictionary) -> void:
+	var surface := PanelContainer.new()
+	surface.name = identity
+	surface.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var skin := UiTheme.box(UiTheme.PANEL, UiTheme.BORDER, 1)
+	skin.set_corner_radius_all(9)
+	skin.set_content_margin_all(0)
+	surface.add_theme_stylebox_override("panel", skin)
+	loadout.add_child(surface)
+	var rail := VBoxContainer.new()
+	rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rail.alignment = BoxContainer.ALIGNMENT_CENTER
+	rail.add_theme_constant_override("separation", 2)
+	surface.add_child(rail)
+	for key: String in keys:
+		var item: Dictionary = gear.get(key, {})
 		var entry := VBoxContainer.new()
 		entry.name = "Slot_" + key
 		entry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		strip.add_child(entry)
+		entry.add_theme_constant_override("separation", 0)
+		entry.mouse_filter = Control.MOUSE_FILTER_PASS
+		rail.add_child(entry)
 		var art: Control
 		var caption := OdLocale.text(BagScreen.SLOT_NAMES[key])
-		if not data.is_empty():
-			art = gear_icon(data.item, 34)
-			caption = OdLocale.text(GameData.item(data.item).name)
+		if not item.is_empty():
+			art = gear_icon(item.item, 26)
+			caption = OdLocale.text(GameData.item(item.item).name)
 		else:
 			var outline := TextureRect.new()
 			outline.texture = UiTheme.icon(key)
-			outline.custom_minimum_size = Vector2(34,34)
+			outline.custom_minimum_size = Vector2(26,26)
 			outline.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			outline.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			outline.modulate = Color(1, 1, 1, 0.82)
@@ -245,16 +284,23 @@ func _equipped_strip(gear: Dictionary) -> void:
 		name_label.name = "SlotCaption"
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		# Autowrap with max_lines_visible can report a one-pixel minimum
-		# before layout; reserve two real font lines so touch users see names.
-		var line_height := name_label.get_theme_font("font").get_height(name_label.get_theme_font_size("font_size"))
-		name_label.custom_minimum_size.y = ceilf(line_height * 2.0 + name_label.get_theme_constant("line_spacing"))
+		# Reserve one or two real font lines based on the conservative rail
+		# width, so ordinary names don't use a second blank line and long
+		# names still have all readable lines.
+		var font := name_label.get_theme_font("font")
+		var font_size := name_label.get_theme_font_size("font_size")
+		var insets: Array = app.insets()
+		var rail_width := maxf(70.0, (app._host.size.x - float(insets[0] + insets[2]) - _hero_side() - 8.0) / 2.0 - 4.0)
+		var line_height := font.get_height(font_size)
+		var caption_lines := 2 if font.get_string_size(caption, HORIZONTAL_ALIGNMENT_CENTER, -1, font_size).x > rail_width else 1
+		name_label.custom_minimum_size.y = ceilf(line_height * caption_lines + name_label.get_theme_constant("line_spacing"))
 		name_label.clip_text = true
 		name_label.max_lines_visible = 2
 		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		entry.add_child(name_label)
-		entry.accessibility_name = OdLocale.text(BagScreen.SLOT_NAMES[key]) + ": " + (caption if not data.is_empty() else OdLocale.text("Ô này đang trống."))
+		entry.accessibility_name = OdLocale.text(BagScreen.SLOT_NAMES[key]) + ": " + (caption if not item.is_empty() else OdLocale.text("Ô này đang trống."))
 		entry.tooltip_text = entry.accessibility_name
+		name_label.tooltip_text = entry.accessibility_name
 
 
 func _build_skill(data: Dictionary, dog: Dictionary) -> void:
@@ -362,6 +408,18 @@ func _skill_steps(data: Dictionary, dog: Dictionary) -> void:
 		var item := cycle[i] as Button
 		item.focus_next = item.get_path_to(cycle[(i + 1) % cycle.size()])
 		item.focus_previous = item.get_path_to(cycle[(i - 1 + cycle.size()) % cycle.size()])
+		# This modal is read-only: directional navigation cannot reach the
+		# underlying affordable level/star actions.
+		if item == close:
+			item.focus_neighbor_left = item.get_path()
+			item.focus_neighbor_right = item.get_path()
+			item.focus_neighbor_top = item.get_path_to(active)
+			item.focus_neighbor_bottom = item.get_path_to(active)
+		else:
+			item.focus_neighbor_left = item.get_path_to(rail.get_child((i - 1 + rail.get_child_count()) % rail.get_child_count()))
+			item.focus_neighbor_right = item.get_path_to(rail.get_child((i + 1) % rail.get_child_count()))
+			item.focus_neighbor_top = item.get_path_to(close)
+			item.focus_neighbor_bottom = item.get_path_to(close)
 	active.grab_focus()
 
 
@@ -375,10 +433,13 @@ func _show_tier(dog: Dictionary, level: int, status: Label, detail: Label) -> vo
 
 
 ## Không mượn lớp đồ của cún khác. Dáng đứng thật khi mặc, chân dung riêng khi để trống.
+func _hero_side() -> float:
+	return 112.0 if app._host.size.y <= 660.0 else 140.0
+
+
 func _big_view(art: String, dog: Dictionary) -> Control:
-	# 320×568 still gets a pinned, crisp hero, with 28 extra logical pixels
-	# of reading room. Tall phones/desktop keep the original 140px art.
-	var side := 112.0 if app._host.size.y <= 660.0 else 140.0
+	# Preserve the existing full-size equipped sprite or portrait by viewport.
+	var side := _hero_side()
 	if not dog.gear.is_empty():
 		return DogView.make(art, side, dog.gear, "right")
 	var hero := portrait(art, side)

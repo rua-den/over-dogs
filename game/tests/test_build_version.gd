@@ -63,8 +63,14 @@ func run() -> void:
 			ck(label.is_visible_in_tree() and bounds.encloses(label.get_global_rect()), lang + " pinned footer visible")
 			ck(label.get_total_character_count() == expected.length() and label.get_minimum_size().x <= label.size.x, lang + " entire version fits")
 			ck(bounds.encloses(screen.back_button.get_global_rect()) and not screen.back_button.get_global_rect().intersects(label.get_global_rect()), lang + " footer Back visible, disjoint")
+			if root.size == Vector2i(320,568):
+				var transform := root.get_final_transform()
+				ck((transform * screen.language_buttons[lang].get_global_rect()).position.y <= 105 and (transform * screen.sound_button.get_global_rect()).position.y <= 177 and (transform * screen.speed_buttons[1].get_global_rect()).position.y <= 255, lang + " regular settings controls within agreed top geometry")
+				ck(scroll.get_global_rect().encloses(screen.handbook_button.get_global_rect()), lang + " real Handbook initially visible")
+				if progressed:
+					ck(screen.handbook_button.global_position.y < screen.log_button.global_position.y, lang + " Handbook ahead of conditional logs")
 			# Scroll settings, not the pinned version/footer; all previous actions remain accessible.
-			var controls: Array[Button] = [screen.sound_button, screen.speed_buttons[1], screen.speed_buttons[2], screen.speed_buttons[4], screen.erase_button]
+			var controls: Array[Button] = [screen.sound_button, screen.speed_buttons[1], screen.speed_buttons[2], screen.speed_buttons[4], screen.handbook_button, screen.erase_button]
 			if progressed:
 				controls.append_array([screen.log_button, screen.clear_log_button, screen.new_player_button])
 			for control: Button in controls:

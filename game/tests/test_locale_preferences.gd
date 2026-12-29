@@ -60,6 +60,8 @@ func _run() -> void:
 	check(main.screen_name == "settings","native Settings enters")
 	var settings: Control = main.screen
 	check(settings.sound_button.text == "Sound: On","dynamic Settings English")
+	check(settings.language_buttons.en.icon == settings.UiTheme.icon("check") and settings.language_buttons.vi.icon == null, "selected language has a real check icon")
+	check(OdLocale.text("Tải log CSV") == "Download log CSV" and OdLocale.text("Chưa có nhật ký.") == "No log yet.", "existing web log command and no-log message localized")
 	print("SETTINGS locale viewport ",view_rect," EN ",settings.language_buttons.en.get_global_rect())
 	check(view_rect.encloses(settings.language_buttons.en.get_global_rect()),"320px Settings toggle")
 	settings.language_buttons.vi.pressed.emit()

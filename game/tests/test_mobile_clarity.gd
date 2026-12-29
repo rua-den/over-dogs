@@ -106,7 +106,7 @@ func profile(id: String) -> void:
 		ck(context != null and context.text == OdLocale.text("ATB = thanh lượt. Đầy thanh thì hành động."), id+" contextual ATB in normal skill card")
 	var entry: Button = d.find_child("SkillDetails",true,false)
 	ck(viewport.encloses(entry.get_global_rect()), id+" skill entry initially visible")
-	ck(d.find_child("ProfileLoadout",true,false).get_child_count() == 4, id+" four read-only gear slots retained")
+	ck(d.find_child("ProfileLoadout",true,false).find_children("Slot_*","VBoxContainer",true,false).size() == 4, id+" four read-only gear slots retained")
 	ck(app._host.get_global_rect().grow(1).encloses(d.primary_button.get_global_rect()), id+" fixed level CTA")
 	ck(d.view.get_global_rect().end.y <= scroll.global_position.y+1, id+" portrait stays pinned")
 	await screenshot("profile-"+id)
