@@ -20,9 +20,12 @@ func frames() -> void:
 		await process_frame
 
 func click(b: Button) -> void:
+	await click_at(b.get_global_rect().get_center())
+
+func click_at(point: Vector2) -> void:
 	var e := InputEventMouseButton.new()
 	e.button_index = MOUSE_BUTTON_LEFT
-	e.position = b.get_global_rect().get_center()
+	e.position = point
 	e.pressed = true
 	root.push_input(e, true)
 	var release := e.duplicate() as InputEventMouseButton
@@ -74,7 +77,10 @@ func run() -> void:
 			var tower: Button = app.overlay.find_child("Mode_tower",true,false)
 			check(tower != null and app.overlay.find_child("Mode_weekly",true,false) == null and app.overlay.find_child("Mode_expedition",true,false) == null,"only unlocked mode offered")
 			await click(app.overlay.find_child("CloseModes",true,false))
-			check(app.overlay == null and app.state == before,"opening and canceling does not progress game")
+			check(app.overlay == null and app.state == before and root.gui_get_focus_owner() == h.modes_button,"opening and canceling restores launcher focus")
+			await click(h.modes_button)
+			await click_at(Vector2(2, 2))
+			check(app.overlay == null and app.state == before and root.gui_get_focus_owner() == h.modes_button,"outside tap restores launcher focus without save")
 			var yard: Rect2 = h.yard_rect()
 			for b: Button in [h.goal_button,h.reward_button,h.lesson_button,h.map_button,h.dogs_button,h.bag_button,h.team_button,h.settings_button,h.primary_button,h.modes_button]:
 				var r := b.get_global_rect()

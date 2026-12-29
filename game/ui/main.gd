@@ -1237,6 +1237,10 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Bắt trước giao diện: nút vừa bấm còn giữ tiêu điểm không được giành phím của nút chính.
 func _input(event: InputEvent) -> void:
 	var focus := get_viewport().gui_get_focus_owner()
+	# Only an explicitly focused pace control owns confirm. All other battle
+	# input (including the usual Space/Enter shortcut) keeps its former route.
+	if overlay == null and battle != null and battle.confirm == null and battle.mode == BattleScreen.Mode.FIGHT and focus == battle.speed_button and focus != null and focus.is_visible_in_tree():
+		return
 	if focus != null and focus.has_meta("skill_focus_accept"):
 		# These read-only controls deliberately own confirm. Let BaseButton handle
 		# press/release only when the control belongs to the currently active surface.

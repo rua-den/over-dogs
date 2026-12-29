@@ -265,6 +265,7 @@ func _build_bottom() -> void:
 		modes_button.name = "YardModes"
 		modes_button.focus_mode = Control.FOCUS_ALL
 		modes_button.set_meta("skill_focus_accept", true)
+		modes_button.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
 		modes_button.add_theme_font_size_override("font_size", 14)
 		modes_button.accessibility_name = modes_button.text
 		UiTheme.decorate(modes_button, "flag", 16)
@@ -288,8 +289,26 @@ func _show_modes() -> void:
 		choice.name = "Mode_" + routes[i] if i < routes.size() else "CloseModes"
 		choice.accessibility_name = choice.text
 		choice.focus_mode = Control.FOCUS_ALL
+		choice.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
 	var first: Button = choices.front()
 	first.grab_focus()
+	# The shared dialog's CenterContainer covers the backdrop; only this menu
+	# treats a release outside its panel as dismissal. Never click through.
+	var backdrop := modal.find_children("*", "CenterContainer", true, false)[0] as CenterContainer
+	var panel := backdrop.get_child(0) as PanelContainer
+	backdrop.gui_input.connect(func(ev: InputEvent) -> void:
+		if (ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT) or ev is InputEventScreenTouch:
+			var point: Vector2 = backdrop.get_global_transform() * ev.position
+			if not panel.get_global_rect().has_point(point):
+				backdrop.accept_event()
+				if not ev.pressed:
+					_dismiss_modes_if_current.call_deferred(weakref(modal)))
+
+
+func _dismiss_modes_if_current(ref: WeakRef) -> void:
+	var modal: Control = ref.get_ref()
+	if is_instance_valid(modal) and app.overlay == modal:
+		app.close_popup()
 
 
 ## Mục tiêu dẫn tới nơi làm được nó: đủ cơm thì tới cún, thiếu thì đi đánh.

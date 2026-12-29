@@ -300,13 +300,18 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	_setup_bar.add_child(start_button)
 
 	_fight_bar = _bar()
+	_fight_bar.alignment = BoxContainer.ALIGNMENT_CENTER
 	speed_button = UiTheme.button("", _cycle_speed, Vector2(78, 54))
 	speed_button.name = "CycleBattleSpeed"
+	speed_button.focus_mode = Control.FOCUS_ALL
+	speed_button.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
 	_fight_bar.add_child(speed_button)
 	_refresh_speed_label()
 	pause_button = UiTheme.button("Tạm dừng", func() -> void: set_paused(not paused), Vector2(0, 54))
 	UiTheme.icon_only(pause_button, "pause", "Tạm dừng")
-	pause_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pause_button.custom_minimum_size = Vector2(64, 54)
+	pause_button.focus_mode = Control.FOCUS_ALL
+	pause_button.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
 	_fight_bar.add_child(pause_button)
 
 	enter_setup()

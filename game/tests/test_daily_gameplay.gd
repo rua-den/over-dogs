@@ -25,6 +25,16 @@ func press(button:Button)->void:
 	if is_instance_valid(button) and not button.disabled: button.pressed.emit()
 	await frames()
 
+func key_hit(code: Key)->void:
+	var key := InputEventKey.new()
+	key.keycode = code
+	key.pressed = true
+	root.push_input(key, true)
+	var release := key.duplicate() as InputEventKey
+	release.pressed = false
+	root.push_input(release, true)
+	await frames()
+
 func mount(path:String)->void:
 	if app!=null: app.free()
 	app=MAIN.instantiate()
@@ -61,6 +71,18 @@ func fight()->void:
 	battle.set_process(false)
 	await press(battle.start_button)
 	battle.skip_intro()
+	battle.speed_button.grab_focus()
+	var pace: int = battle.speed
+	await key_hit(KEY_ENTER)
+	ck(battle.speed == Battle.SPEEDS[(Battle.SPEEDS.find(pace) + 1) % 3] and not battle.paused, "focused Enter cycles exactly once")
+	pace = battle.speed
+	await key_hit(KEY_SPACE)
+	ck(battle.speed == Battle.SPEEDS[(Battle.SPEEDS.find(pace) + 1) % 3] and not battle.paused, "focused Space cycles exactly once")
+	battle.speed_button.release_focus()
+	await key_hit(KEY_SPACE)
+	ck(battle.paused,"unfocused Space still pauses")
+	await key_hit(KEY_SPACE)
+	ck(not battle.paused,"unfocused Space resumes")
 	for click_index in 3:
 		if battle.speed == 4: break
 		battle.speed_button.pressed.emit()
