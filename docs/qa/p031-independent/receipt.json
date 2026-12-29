@@ -1,0 +1,1269 @@
+{
+  "candidate": "383e00bdb5ed643e8d2c4d3cffbbbee0dcf56b8c",
+  "source_game_tree": "5572e590578a9ec98432fab83ef1d1fee3ac9975",
+  "base": "c55df899737c2651e452212ec2486346bc5e718c",
+  "base_game_tree": "f3ef17f5ceabac35d323b2310919c397bd5c474f",
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "exact_game_changed_blobs_confirmed_remote": 9,
+  "physical_Android": "NOT_RUN",
+  "physical_Windows": "NOT_RUN",
+  "public_deploy": "NOT_RUN",
+  "export": {
+    "base": {
+      "sha256": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+      "bytes": 23346016,
+      "files": 802
+    },
+    "release": {
+      "sha256": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+      "bytes": 23350208,
+      "files": 802
+    },
+    "debug": {
+      "sha256": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+      "bytes": 23350208,
+      "files": 802
+    },
+    "added": [],
+    "removed": [],
+    "changed": [
+      ".godot/exported/133200997/export-e71838b5e531267044f615ce022c4372-main.scn",
+      "project.binary",
+      "ui/i18n/catalog.gdc",
+      "ui/screens/bag.gdc",
+      "ui/screens/team.gdc"
+    ],
+    "exact_ctex_count": 299,
+    "uid_index_exact": true,
+    "release_debug_exact": true,
+    "headroom": 649792,
+    "delta": 4192
+  },
+  "native_extra": {
+    "vi320": {
+      "verdict": "PASS",
+      "checks": 150,
+      "failures": [],
+      "initial_roster_visible": 9,
+      "initial_full_grid_rows": 5,
+      "grid_top_y": 227.199996948242,
+      "team_after": {
+        "cells": [
+          15,
+          16,
+          18,
+          25,
+          29
+        ],
+        "ids": [
+          "xoay",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ]
+      },
+      "unequipped": {
+        "after": 1,
+        "dog": "vang",
+        "slot": "collar",
+        "stack": "tin-collar:3"
+      },
+      "quick_changed_slots": 1,
+      "oracle_sha256": "10db3a71d18709b56d0b0c9b340a0f4f606582103f5a7b0dd155ac13fa1d6039"
+    },
+    "en412": {
+      "verdict": "PASS",
+      "checks": 149,
+      "failures": [],
+      "initial_roster_visible": 11,
+      "initial_full_grid_rows": 8,
+      "grid_top_y": 293.166442871094,
+      "team_after": {
+        "cells": [
+          15,
+          16,
+          18,
+          25,
+          29
+        ],
+        "ids": [
+          "xoay",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ]
+      },
+      "unequipped": {
+        "after": 1,
+        "dog": "vang",
+        "slot": "collar",
+        "stack": "tin-collar:3"
+      },
+      "quick_changed_slots": 1,
+      "oracle_sha256": "3ca2bf0dc827dbbca2bb1a51eb50f7f48e305c5e5d2b6ae5b67625319b788cea"
+    },
+    "desktop": {
+      "verdict": "PASS",
+      "checks": 149,
+      "failures": [],
+      "initial_roster_visible": 9,
+      "initial_full_grid_rows": 5,
+      "grid_top_y": 288.0,
+      "team_after": {
+        "cells": [
+          15,
+          16,
+          18,
+          25,
+          29
+        ],
+        "ids": [
+          "xoay",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ]
+      },
+      "unequipped": {
+        "after": 1,
+        "dog": "vang",
+        "slot": "collar",
+        "stack": "tin-collar:3"
+      },
+      "quick_changed_slots": 1,
+      "oracle_sha256": "bf88858c64a971d741e2fa0933b922c03e5dbc0b61fff82661318a8fda060a70"
+    },
+    "vi320b": {
+      "verdict": "PASS",
+      "checks": 150,
+      "failures": [],
+      "initial_roster_visible": 9,
+      "initial_full_grid_rows": 5,
+      "grid_top_y": 227.199996948242,
+      "team_after": {
+        "cells": [
+          15,
+          16,
+          18,
+          25,
+          29
+        ],
+        "ids": [
+          "xoay",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ]
+      },
+      "unequipped": {
+        "after": 1,
+        "dog": "vang",
+        "slot": "collar",
+        "stack": "tin-collar:3"
+      },
+      "quick_changed_slots": 1,
+      "oracle_sha256": "cb5d6017beef717ea30307370c41c09db0dbb80d7b4abf13c6bc784816aeba9b"
+    }
+  },
+  "web": {
+    "base/base-web-en412b": {
+      "verdict": "PASS",
+      "language": "en",
+      "input": "mouse",
+      "width": 412,
+      "height": 915,
+      "PCKSHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+      "PCKbytes": 23346016,
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "actions": 26,
+      "frames": [
+        {
+          "label": "yard",
+          "sha": "e24c2610dac7aade4eebeb4c15a1ba952e4517d9313051693503db92ad291065",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "team-entry",
+          "sha": "a8af95d4251ea5ef20aee8ce887ad00fa7e9f2cfdcf4a4cf81db019cf9b47a2b",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "team-draft-move",
+          "sha": "f5d21fc6d8cbb2108f25a976bd513b681289f9a8d270604170f55e77fa2ebb9b",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "team-drag",
+          "sha": "f039298565342ecad30bc56590600e3ee16c3e1e098386d178db5210dac2c306",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "team-bench-swap",
+          "sha": "74972aa5e2dbfb551ee6d6d2a23a2aaa71dff9f4eb22e706f221a8a0be2692a9",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "yard-after-team-save",
+          "sha": "fac5fcd4a9e523f4530824f3ef8a3cb07f23b72cd766043f54e0d746ff20aa05",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-entry",
+          "sha": "84ad8f8e8d8140d7c346d7a04d326338158fb0af785d7abd32f7345ce47f0385",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-selected-category",
+          "sha": "853547f90c33885590048b3da6dbc439168b06efa124e92e77fd1c70ea460e9e",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-open-track",
+          "sha": "61e19d28d65bd2c5d9d413e734bcb52bff4a6279607640689b612f6dc70b1b1c",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-change-category",
+          "sha": "8ce76c080135fe8dd9068edceab2c5d52cd58381e19051a09ac58287481d2211",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-other-inspector",
+          "sha": "2d8fbe71ecd968810c1398ff7767e17aee14850b493ffef690abb8b20b5be04a",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-view-wearer",
+          "sha": "1294a0004dceae53a4432f5a4296f035e910bce490dc24c3efe311d4fe13e1f7",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-paid-upgrade",
+          "sha": "f5ca244b5598c804cc4567c122a549e48c928a20467e3749fbfe985d60930910",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-own-inspector",
+          "sha": "2cfcb5ef0d05397812def2521b712df133c42c19cfb5c0cb8d1b58685fb470b7",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-after-quick-equip",
+          "sha": "78ce2ac5600954c994314a8608c3e58149d570549ea5b2be48e9ce8b38c4da3d",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "cold-yard",
+          "sha": "f4d110d009680415428e90f67107480bdc5fc586c0d19e75eb76712f92d6140f",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "cold-team",
+          "sha": "fbc6c826bb62381a091de51ee8fd2fe50def7d011abb39bd190beb96c9ae6911",
+          "width": 412,
+          "height": 915
+        }
+      ],
+      "pck": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23346016,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23346016",
+          "bodySize": 23346016,
+          "bodySHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81"
+        },
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23346016,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23346016",
+          "bodySize": 23346016,
+          "bodySHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81"
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        },
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        }
+      ],
+      "errors": [],
+      "transaction": {
+        "originalRev": 9,
+        "teamRev": 10,
+        "gearRev": 13,
+        "team": [
+          "xoay",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "cells": [
+          15,
+          16,
+          18,
+          25,
+          29
+        ],
+        "band": 10,
+        "stoneSpent": 45,
+        "gearDigest": "7b73450d11c4b88d8d605f6490cbdf02eb756f45f723635c459c1ceb081d87dc",
+        "bagDigest": "da3ce5adae25c3271a81a0bcfa6af14a3299c9b1e3cac8e4d303fffe08f04c8c"
+      },
+      "error": ""
+    },
+    "base/base2-web-vi320": {
+      "verdict": "PASS",
+      "language": "vi",
+      "input": "touch",
+      "width": 320,
+      "height": 568,
+      "PCKSHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+      "PCKbytes": 23346016,
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "actions": 26,
+      "frames": [
+        {
+          "label": "yard",
+          "sha": "536c70d643cdf9699e121e1ed3bba0fac8ef906c503087f3ccf3b65e0a58650e",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-entry",
+          "sha": "9167b2e59588ad5508d631308a49736beec88b3298e9416f7b24a14dbef9f457",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-draft-move",
+          "sha": "a807859879cf2ba0176aec5856f0db92504515cc83a0f2ebfcb6abd59796a8f8",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-drag",
+          "sha": "caa3a092c1bb38fcf5ad963ea8d65b1d4a86dc8d3916ac2685d6ae6151d80284",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-bench-swap",
+          "sha": "a2adaaa1fdb8a470e82dc56e2a0ca06ea123ed63bc9af3dc359d9f17090b53eb",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "yard-after-team-save",
+          "sha": "7b31772e54ada79eb85af55f48763cd59865ef79797cb5032a2cddd6300f8243",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-entry",
+          "sha": "edf763ad2248fdbb79a3c828184b55c38b986be3b6f96ea2bcf2d725a42a819a",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-selected-category",
+          "sha": "7b44e954e62509ee667422b5af066af0e92a0c658b2aee19486eb365d0d0d8f1",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-open-track",
+          "sha": "5234c5b7eea267773c637904d2508afd64d57c5e39673dd4f69dd5791a8026b1",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-change-category",
+          "sha": "643f4d8066d6eebcadc09ec5d33c8204c620bc10d819f2a9519da4bbb1985733",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-other-inspector",
+          "sha": "5f460d82298dc4b794a3d25fb12c9f9c940309b6046532fb09123bdb4eb7c2b9",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-view-wearer",
+          "sha": "0623bf8eea38dc1109c923154fcca26b6b340993bf3898740c5c14fc8f0e84a1",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-paid-upgrade",
+          "sha": "376f3b6521e8cabd487a8ec7362f4a7897b685cc88971a077f46d88efad85bd0",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-own-inspector",
+          "sha": "335f044cbdd68697b02c035bf1fc0166ba73d1542e3f0f48794ecbb91306f4ad",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-after-quick-equip",
+          "sha": "92f436f7f140cae243998d54cc72617cc4ff2bbea39f70da953697dc33f642be",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "cold-yard",
+          "sha": "dc6377321e7781149cd3c304daf8d284fbafa73a8cffe8d60c550ed4a1d8ef15",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "cold-team",
+          "sha": "c25b2a8aea0940938b6d547ca17b39c050b1231037a49cba062c7197c12a50d3",
+          "width": 320,
+          "height": 568
+        }
+      ],
+      "pck": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23346016,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23346016",
+          "bodySize": 23346016,
+          "bodySHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81"
+        },
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23346016,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23346016",
+          "bodySize": 23346016,
+          "bodySHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81"
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        },
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        }
+      ],
+      "errors": [],
+      "transaction": {
+        "originalRev": 9,
+        "teamRev": 10,
+        "gearRev": 13,
+        "team": [
+          "xoay",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "cells": [
+          15,
+          16,
+          18,
+          25,
+          29
+        ],
+        "band": 10,
+        "stoneSpent": 45,
+        "gearDigest": "7b73450d11c4b88d8d605f6490cbdf02eb756f45f723635c459c1ceb081d87dc",
+        "bagDigest": "da3ce5adae25c3271a81a0bcfa6af14a3299c9b1e3cac8e4d303fffe08f04c8c"
+      },
+      "error": ""
+    },
+    "base/base-web-vi320": {
+      "verdict": "HOLD",
+      "language": "vi",
+      "input": "touch",
+      "width": 320,
+      "height": 568,
+      "PCKSHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+      "PCKbytes": 23346016,
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "actions": 23,
+      "frames": [
+        {
+          "label": "yard",
+          "sha": "385c2a8f54b8e072b423b10e11bb47c1fe568343ad76afe60b9f6c0d9c01f51c",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-entry",
+          "sha": "9167b2e59588ad5508d631308a49736beec88b3298e9416f7b24a14dbef9f457",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-draft-move",
+          "sha": "8efdd793000c9df78e7886264bab7e46a671719aef4538e6bf4998b3bb881e3e",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-drag",
+          "sha": "9c879421174e7337dbe6c177155e2860f81c0cc62a45ba77d6c614284e0cab27",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-bench-swap",
+          "sha": "a2adaaa1fdb8a470e82dc56e2a0ca06ea123ed63bc9af3dc359d9f17090b53eb",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "yard-after-team-save",
+          "sha": "9e51633b58c912be58a447919df51e33f42c52dc31a049104ea42c2e0eb32836",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-entry",
+          "sha": "edf763ad2248fdbb79a3c828184b55c38b986be3b6f96ea2bcf2d725a42a819a",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-selected-category",
+          "sha": "cc47805319023fadee7cd5fd36b713b6e303cf4461b72f48acfdf7078e9af462",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-open-track",
+          "sha": "5234c5b7eea267773c637904d2508afd64d57c5e39673dd4f69dd5791a8026b1",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-change-category",
+          "sha": "643f4d8066d6eebcadc09ec5d33c8204c620bc10d819f2a9519da4bbb1985733",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-other-inspector",
+          "sha": "5f460d82298dc4b794a3d25fb12c9f9c940309b6046532fb09123bdb4eb7c2b9",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-view-wearer",
+          "sha": "0623bf8eea38dc1109c923154fcca26b6b340993bf3898740c5c14fc8f0e84a1",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-paid-upgrade",
+          "sha": "376f3b6521e8cabd487a8ec7362f4a7897b685cc88971a077f46d88efad85bd0",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-after-quick-equip",
+          "sha": "ca04fd47bea82027f93a4378bef74f5ba4afaeb4d33e430e444c2e875c7a2304",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "cold-yard",
+          "sha": "330dca869cb72ec54d34a0f074c769ba31a82be2c601bc392dde787fcc8483b7",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "cold-team",
+          "sha": "c25b2a8aea0940938b6d547ca17b39c050b1231037a49cba062c7197c12a50d3",
+          "width": 320,
+          "height": 568
+        }
+      ],
+      "pck": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23346016,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23346016",
+          "bodySize": 23346016,
+          "bodySHA": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81"
+        },
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23346016,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23346016",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        },
+        {
+          "method": "GET",
+          "bytes": 23346016,
+          "sha": "ceedd242bdfd8ebd8f25f6bcade80f6c04ce20c73eb00e5175c33e4d2af05a81",
+          "finished": true
+        }
+      ],
+      "errors": [
+        "local-origin/index.pck {\"errorText\":\"net::ERR_ABORTED\"}"
+      ],
+      "transaction": null,
+      "error": "Error: Full PCK GET not verified {\"method\":\"GET\",\"redirect\":false,\"initiator\":\"script\",\"type\":\"Fetch\",\"bytes\":23346016,\"status\":200,\"cache\":false,\"worker\":false,\"contentLength\":\"23346016\",\"failure\":\"net::ERR_ABORTED\"}\n    at check (<local-test-script>)\n    at checkTransfers (<local-test-script>)\n    at async <local-test-script>"
+    },
+    "candidate/web-vi320-retry": {
+      "verdict": "PASS",
+      "language": "vi",
+      "input": "touch",
+      "width": 320,
+      "height": 568,
+      "PCKSHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+      "PCKbytes": 23350208,
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "actions": 28,
+      "frames": [
+        {
+          "label": "yard",
+          "sha": "1981f4f4bebc85f9a090ee277a0e3e5768780116de0e35ed64e13a22b975cdd3",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-entry",
+          "sha": "bbef90a207b33ad3e3af5865fe3f43fcdaa4a652cca372f185990fc8a3bcff5e",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-detail",
+          "sha": "243432adc5114e02c98d56857603db55b5b9f005d195a3bdce9cd15ad7ca3afc",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-draft-move",
+          "sha": "2a407cb7f66ba34d3547cfaefd77cb25c0b49b6eeb58fbd088b1cb8ef8036d90",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-drag",
+          "sha": "4a64c1dc779de18de9071d33c0cad97ec3214a737bb359594d4e13fc9d01f2b1",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-bench-swap",
+          "sha": "fb22a142b487038c6b5255ed46ac1c5d9592a3e7868315a449baa5b5d8800ac6",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "yard-after-team-save",
+          "sha": "fce01ec0c95b30c56eea186e00f16078fbbe99b787c0b94eb0f7fd25cd75a8b9",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-entry",
+          "sha": "e24902b104c0542dbae2ef69c3702bdf1a3c42a9b19837d560b4ce166a4a759c",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-selected-category",
+          "sha": "bf277c133f88eb686f5c83cfa9c1fbd53b6a3bf18e321002c3d0d43c5e79d4e3",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-open-track",
+          "sha": "fa7ccb4041560799c01250cfd5710cb6f3614047f55a813b2c25d4f1ddbd31c3",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-change-category",
+          "sha": "eb9b274bfe7a74389b45a176c822e0ff9fc410c77af4cdeedbd46354d8c31808",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-other-inspector",
+          "sha": "74d92018f30772be2252d39da795d0fae02d0ad1acbaac22762aeaee008fd78e",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-view-wearer",
+          "sha": "c3810f335432585b3178bb8cfd2dadcbf5a9b45970fa06cadf9610a3191bfa83",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-paid-upgrade",
+          "sha": "6bf292ae4da11a9406c2d679782f475c45bc38898258f9f96c3f4ceb716d18ad",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-own-inspector",
+          "sha": "af5e0e4e7d2444a956272fc1d7ee57d984d18aa49108b75a08dee273c31b669b",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-after-quick-equip",
+          "sha": "69987521d290cf93c980ce5437cb82aeecf8fa648c55d818fcb186682fcd8fce",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "cold-yard",
+          "sha": "dee8f55f5e8dc90e96edbb73cafd61bb3222390d57253f94577f6987855d555f",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "cold-team",
+          "sha": "339e1d25990ef4d6a72829957f4a66558bad6734b9238c6ed1dd5904a0980788",
+          "width": 320,
+          "height": 568
+        }
+      ],
+      "pck": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23350208,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23350208",
+          "bodySize": 23350208,
+          "bodySHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5"
+        },
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23350208,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23350208",
+          "bodySize": 23350208,
+          "bodySHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5"
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23350208,
+          "sha": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+          "finished": true
+        },
+        {
+          "method": "GET",
+          "bytes": 23350208,
+          "sha": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+          "finished": true
+        }
+      ],
+      "errors": [],
+      "transaction": {
+        "originalRev": 9,
+        "teamRev": 10,
+        "gearRev": 13,
+        "team": [
+          "xoay",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "cells": [
+          15,
+          16,
+          18,
+          25,
+          29
+        ],
+        "band": 10,
+        "stoneSpent": 45,
+        "gearDigest": "7b73450d11c4b88d8d605f6490cbdf02eb756f45f723635c459c1ceb081d87dc",
+        "bagDigest": "da3ce5adae25c3271a81a0bcfa6af14a3299c9b1e3cac8e4d303fffe08f04c8c"
+      },
+      "error": ""
+    },
+    "candidate/web-en412": {
+      "verdict": "PASS",
+      "language": "en",
+      "input": "mouse",
+      "width": 412,
+      "height": 915,
+      "PCKSHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+      "PCKbytes": 23350208,
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "actions": 26,
+      "frames": [
+        {
+          "label": "yard",
+          "sha": "00de6880c295e39483eb4e43333ce333acc85319ccb0e1b27c1687c39a31d7cb",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "team-entry",
+          "sha": "25a64fce0dd1059991843899bcccba41b050df0cefba7c942b6f98aa93131852",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "team-detail",
+          "sha": "377db297cbf916c90bce06966c2917e6f39909d5607b776edd032495b20f4051",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "team-draft-move",
+          "sha": "0da9aa454c62d596dfde562ecbd37a6efa04125512657e4016eca4e78b003654",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "team-drag",
+          "sha": "2cf9e9d5e07ebb92a169cc3ef85aa99968fd53fc0bd57dfccb7964c61d91f829",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "team-bench-swap",
+          "sha": "5b434690160464c2ec069b1a926b288e2668405cc4ed86f0bdd43763d1ab9e85",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "yard-after-team-save",
+          "sha": "f2248a98793ae08136d960e45ac1e05070790e91d25d758abbb67758b8bc3450",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-entry",
+          "sha": "eebb4df623f1582a3215e526d3d761a946fe35560329af498ab64b37b0ceabc2",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-selected-category",
+          "sha": "cb872f130fdf123d8f2a70e0d3c681da5e8c9fbd47997d003450ed0bea4bc225",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-open-track",
+          "sha": "14d1a9216d590265220e3fd227ec0476b052e748b281a43af9db92a74d774de4",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-change-category",
+          "sha": "d52a883c3e3019b1b6f9f51c82562d47eda9834d0f878178a929850d8a7d3dfb",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-other-inspector",
+          "sha": "2f4854ec60c6ce89bc0b21b117be47e51546eb8e95bb9d2159ec271b37a7bec6",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-view-wearer",
+          "sha": "5de9b23939c8b692b735797640c9b1dc048c18ac5ad6bb2b93c92890569ba840",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-paid-upgrade",
+          "sha": "d568f00b068dd23dbc6c27f2d6c96914a1f463c08bb19bad661a0a18aa4e5547",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-own-inspector",
+          "sha": "b1132a9f434c3b6186780743300d9ff57288769104bc6dd81ff8e12c59e7a5be",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "bag-after-quick-equip",
+          "sha": "292b07a72fb42474ac75ed504e9c7f7801234f2fadc75305667a23d56b3d6e85",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "cold-yard",
+          "sha": "16800c323e31542c458af22a9b4bd4683fed1ea044802656977b4363982a41d1",
+          "width": 412,
+          "height": 915
+        },
+        {
+          "label": "cold-team",
+          "sha": "20aef1d367acc3e294a799ce82f615fafbb9b0189e9ca7d68439177cdd2105d9",
+          "width": 412,
+          "height": 915
+        }
+      ],
+      "pck": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23350208,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23350208",
+          "bodySize": 23350208,
+          "bodySHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5"
+        },
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23350208,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23350208",
+          "bodySize": 23350208,
+          "bodySHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5"
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23350208,
+          "sha": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+          "finished": true
+        },
+        {
+          "method": "GET",
+          "bytes": 23350208,
+          "sha": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+          "finished": true
+        }
+      ],
+      "errors": [],
+      "transaction": {
+        "originalRev": 9,
+        "teamRev": 10,
+        "gearRev": 13,
+        "team": [
+          "xoay",
+          "muc",
+          "milo",
+          "bap",
+          "lap"
+        ],
+        "cells": [
+          15,
+          16,
+          18,
+          25,
+          29
+        ],
+        "band": 10,
+        "stoneSpent": 45,
+        "gearDigest": "7b73450d11c4b88d8d605f6490cbdf02eb756f45f723635c459c1ceb081d87dc",
+        "bagDigest": "da3ce5adae25c3271a81a0bcfa6af14a3299c9b1e3cac8e4d303fffe08f04c8c"
+      },
+      "error": ""
+    },
+    "candidate/web-vi320": {
+      "verdict": "HOLD",
+      "language": "vi",
+      "input": "touch",
+      "width": 320,
+      "height": 568,
+      "PCKSHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+      "PCKbytes": 23350208,
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "actions": 26,
+      "frames": [
+        {
+          "label": "yard",
+          "sha": "a6c731c92c630b74e68eb5ed49d224f9b3876ed91532ab31f0b57f5be30f679e",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-entry",
+          "sha": "2d44d5a447392ea076ea679b78df5d83526866af2b8cb76462c6bda5f56cf23a",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-detail",
+          "sha": "243432adc5114e02c98d56857603db55b5b9f005d195a3bdce9cd15ad7ca3afc",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-draft-move",
+          "sha": "f2e464bfaf8cb2a314176dc84dd7b22db583f587e5e56692de487a89d976f05b",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-drag",
+          "sha": "4a64c1dc779de18de9071d33c0cad97ec3214a737bb359594d4e13fc9d01f2b1",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "team-bench-swap",
+          "sha": "f951a849033dcfee779f0fcc6f0469958fbfb0d34dda748517cb0115b48ed840",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "yard-after-team-save",
+          "sha": "a35b0fd718991cb885de50bccd632cb6cb7bef21e83a72e6caeb183ed447b2fa",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-entry",
+          "sha": "e24902b104c0542dbae2ef69c3702bdf1a3c42a9b19837d560b4ce166a4a759c",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-selected-category",
+          "sha": "bf277c133f88eb686f5c83cfa9c1fbd53b6a3bf18e321002c3d0d43c5e79d4e3",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-open-track",
+          "sha": "fa7ccb4041560799c01250cfd5710cb6f3614047f55a813b2c25d4f1ddbd31c3",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-change-category",
+          "sha": "eb9b274bfe7a74389b45a176c822e0ff9fc410c77af4cdeedbd46354d8c31808",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-other-inspector",
+          "sha": "74d92018f30772be2252d39da795d0fae02d0ad1acbaac22762aeaee008fd78e",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-view-wearer",
+          "sha": "c3810f335432585b3178bb8cfd2dadcbf5a9b45970fa06cadf9610a3191bfa83",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-paid-upgrade",
+          "sha": "6bf292ae4da11a9406c2d679782f475c45bc38898258f9f96c3f4ceb716d18ad",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-own-inspector",
+          "sha": "af5e0e4e7d2444a956272fc1d7ee57d984d18aa49108b75a08dee273c31b669b",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "bag-after-quick-equip",
+          "sha": "69987521d290cf93c980ce5437cb82aeecf8fa648c55d818fcb186682fcd8fce",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "cold-yard",
+          "sha": "d1ff331fbbacf34f1a5b3a88045d6efc8baa5d99c9271383393b8fa280bb63af",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "cold-team",
+          "sha": "339e1d25990ef4d6a72829957f4a66558bad6734b9238c6ed1dd5904a0980788",
+          "width": 320,
+          "height": 568
+        }
+      ],
+      "pck": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23350208,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23350208",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23350208,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23350208",
+          "bodySize": 23350208,
+          "bodySHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5"
+        }
+      ],
+      "server_bodies": [
+        {
+          "method": "GET",
+          "bytes": 23350208,
+          "sha": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+          "finished": true
+        },
+        {
+          "method": "GET",
+          "bytes": 23350208,
+          "sha": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+          "finished": true
+        }
+      ],
+      "errors": [
+        "local-origin/index.pck {\"errorText\":\"net::ERR_ABORTED\"}"
+      ],
+      "transaction": null,
+      "error": "Error: Full PCK GET not verified {\"method\":\"GET\",\"redirect\":false,\"initiator\":\"script\",\"type\":\"Fetch\",\"bytes\":23350208,\"status\":200,\"cache\":false,\"worker\":false,\"contentLength\":\"23350208\",\"failure\":\"net::ERR_ABORTED\"}\n    at check (<local-test-script>)\n    at checkTransfers (<local-test-script>)\n    at async <local-test-script>"
+    }
+  },
+  "parity": {
+    "count": 130,
+    "same_old_trace_sha": "0c2487618ea064f2037f1a0b9eff7c22fc991d489515af68fb7ec7cc071755a8",
+    "fixture_note": "Actual simulator using same earned M90 v5 save from tracked test fixture. Old C1–91, Tower 1–30, Weekly3 patterns, Expedition1–6; not 130 human play sessions."
+  },
+  "native_extra_note": "Unmodified local Godot headless actual event/action path tests, native framebuffer images collected by hosted Design/Dev runner separately. Isolated probe intentionally exercises write refusal, then logs resource refs held at test teardown. Covers mouse tap/drag/keys, all focus direction/Tab, 100 items, billion-stack duplicates, legal team and guest loan/blocked movement, atomic save/retry, exact slot cost, real unequip/quick-equip, and read-only state.",
+  "preliminary": {
+    "236f9ae7": {
+      "native_extra_checks": 130,
+      "failed": 6,
+      "directional_focus_escapes": [
+        "detail keeps focus captive 4194321",
+        "detail keeps focus captive 4194320",
+        "modal focus trapped 4194319",
+        "modal focus trapped 4194321",
+        "modal focus trapped 4194320",
+        "modal focus trapped 4194322"
+      ],
+      "superseded": true
+    },
+    "c7566f7": {
+      "native_extra_checks": 130,
+      "failed": 0,
+      "note": "Superseded after original roster test found name rectangles too tall for 76 logical px. Final uses82."
+    }
+  },
+  "suite": {
+    "first_sweep_completed": true,
+    "first_sweep_passes": 141,
+    "first_sweep_failures": [],
+    "log_sha": "177791fdff8de6eda80e394e850cf29fb67c3ca0d7243b5ab0bcc18e5a631bfd",
+    "retests": {}
+  }
+}
