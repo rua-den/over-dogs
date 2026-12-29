@@ -87,7 +87,9 @@ func _campaign(state: Dictionary) -> Dictionary:
 func _finish(battle: BattleScreen, expected: String) -> void:
 	battle.set_process(false)
 	battle.start_button.pressed.emit()
-	battle.speed_buttons[4].pressed.emit()
+	for click_index in 3:
+		if battle.speed == 4: break
+		battle.speed_button.pressed.emit()
 	battle.skip_intro()
 	var elapsed := 0
 	while battle.mode != BattleScreen.Mode.RESULT and elapsed < 2800:
@@ -102,7 +104,7 @@ func _test_gate() -> void:
 	var path := _dir.path_join("gate")
 	_write_v2(path, _fixture(19, true))
 	await _mount(path)
-	_check(_app.screen_name == "home" and _app.screen.tower_button == null, "trước màn 20 chưa có nút Tháp ở sân")
+	_check(_app.screen_name == "home" and _app.screen.modes_button == null, "trước màn 20 chưa có nút Tháp ở sân")
 	_app.go("map")
 	await _frames()
 	_check(_app.screen.tower_button == null, "trước 20 chưa có nút Tháp ở bản đồ")
@@ -119,7 +121,7 @@ func _test_first_floor() -> void:
 	_check(_app.player.state.tower_cleared == 0 and _app.player.state.coins == 0 and _app.player.state.treats == 0,
 		"v2 không có quyền nhập khóa Tháp ngoài schema")
 	_check(FileAccess.get_file_as_string(path.path_join(SaveStore.MAIN)) == old, "đọc v2 không đổi byte")
-	_check(_app.screen_name == "home" and _app.screen.tower_button != null, "sân mở nút Tháp sau 20")
+	_check(_app.screen_name == "home" and _app.screen.modes_button != null, "sân mở nút Tháp sau 20")
 	_app.screen.map_button.pressed.emit()
 	await _frames()
 	_check(_app.screen_name == "map" and _app.screen.tower_button != null, "map mở đường tới Tháp")
@@ -154,7 +156,8 @@ func _test_first_floor() -> void:
 	var exact: Dictionary = _app.state.duplicate(true)
 	await _mount(path)
 	_check(_app.state == exact, "reload v3 giữ nguyên")
-	_app.screen.tower_button.pressed.emit()
+	_app.screen.modes_button.pressed.emit()
+	_app.overlay.find_child("Mode_tower", true, false).pressed.emit()
 	await _frames()
 	_app.screen.floor_buttons[1].pressed.emit()
 	_app.screen.primary_button.pressed.emit()
@@ -180,7 +183,8 @@ func _test_final_floor() -> void:
 		await _mount(path)
 		# sanitize luôn điền đủ đội từ roster, nên đội yếu vẫn cấp 1.
 		var before: Dictionary = _app.state.duplicate(true)
-		_app.screen.tower_button.pressed.emit()
+		_app.screen.modes_button.pressed.emit()
+		_app.overlay.find_child("Mode_tower", true, false).pressed.emit()
 		await _frames()
 		_check(_app.screen.selected == 30 and not _app.screen.floor_buttons[30].disabled, "tầng 30 đã mở")
 		_app.screen.primary_button.pressed.emit()
@@ -244,7 +248,8 @@ func _test_deferred_campaign_receipt() -> void:
 	_app.battle.result_panel.home_button.pressed.emit()
 	await _frames()
 	_check(_app.screen_name == "home" and _app._yard_receipts == [receipt] and _app._pending.is_empty(), "campaign result home shelves exactly once")
-	_app.screen.tower_button.pressed.emit()
+	_app.screen.modes_button.pressed.emit()
+	_app.overlay.find_child("Mode_tower", true, false).pressed.emit()
 	await _frames()
 	_app.screen.primary_button.pressed.emit()
 	await _frames()

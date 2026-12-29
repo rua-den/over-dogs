@@ -103,7 +103,9 @@ func actual_win(app:Control,n:int)->bool:
 	if not ck(b!=null and b.stage.id==n and b.start_button!=null and not b.start_button.disabled,"actual main opens legal setup"+str(n)):return false
 	b.set_process(false)
 	b.start_button.pressed.emit()
-	b.speed_buttons[4].pressed.emit()
+	for click_index in 3:
+		if b.speed == 4: break
+		b.speed_button.pressed.emit()
 	b.skip_intro()
 	for i in 4000:
 		if b.mode==Battle.Mode.RESULT:break

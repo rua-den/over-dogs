@@ -165,7 +165,11 @@ func unlocked_flow(directory: String, kind: String) -> bool:
 	for dog: Control in main.screen.dogs:
 		ck(not dog.get_global_rect().intersects(main.screen._bottom.get_global_rect()), "Yard dog is not on the new optional CTA")
 	await picture("yard")
-	if not await tap(main.screen.expedition_button, "yard-entry"):
+	if not await tap(main.screen.modes_button, "yard-entry-modes"):
+		return false
+	if not ck(main.overlay != null, "real mode chooser"): return false
+	await picture("yard-entry-modes")
+	if not await tap(main.overlay.find_child("Mode_expedition",true,false), "yard-entry"):
 		return false
 	if not ck(main.screen_name == "expedition" and main.screen.encounter.wave == 1, "actual lobby wave1"):
 		return false
@@ -283,7 +287,11 @@ func unlocked_flow(directory: String, kind: String) -> bool:
 		return false
 	await open_save(directory)
 	ck(main.screen_name == "home" and main.player.expedition_progress().cleared == 1, "cold reentry resumes from saved watermark")
-	if not await tap(main.screen.expedition_button, "resume-yard-entry"):
+	if not await tap(main.screen.modes_button, "resume-yard-entry-modes"):
+		return false
+	if not ck(main.overlay != null, "real mode chooser"): return false
+	await picture("resume-yard-entry-modes")
+	if not await tap(main.overlay.find_child("Mode_expedition",true,false), "resume-yard-entry"):
 		return false
 	ck(main.screen.encounter.wave == 2 and main.screen.encounter.seed == Expedition.SEED, "lobby resumes wave2 unchanged seed")
 	await picture("resume")

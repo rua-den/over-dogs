@@ -125,7 +125,10 @@ func _run() -> void:
 	root.size = Vector2i(320,568)
 	await mount(path)
 	var before: Dictionary = app.state.duplicate(true)
-	ck(app.screen_name == "home" and app.screen.primary_button.text == "Next: Stage 21" and app.screen.tower_button.text == "Lantern Tower", "actual Home buttons English")
+	ck(app.screen_name == "home" and app.screen.primary_button.text == "Next: Stage 21" and app.screen.modes_button.text == "Modes", "actual Home buttons English")
+	app.screen.modes_button.pressed.emit()
+	ck(app.overlay.find_child("Mode_tower", true, false).text == "Lantern Tower", "real localized Tower inside Modes")
+	app.close_popup()
 	ck(includes(app.screen, USER_NAME + "'s pack") and app.player.state.name == USER_NAME, "Home raw user-selected collision name")
 	app.screen.show_meals()
 	await frames()
@@ -169,7 +172,9 @@ func _run() -> void:
 	ck(battle.stage_name == "Kiln Gate" and battle.squad[0].name == USER_NAME, "same stage data and raw name in English battle")
 	battle.set_process(false)
 	battle.start_button.pressed.emit()
-	battle.speed_buttons[4].pressed.emit()
+	for click_index in 3:
+		if battle.speed == 4: break
+		battle.speed_button.pressed.emit()
 	battle.skip_intro()
 	for i: int in 2800:
 		if battle.mode == BattleScreen.Mode.RESULT: break

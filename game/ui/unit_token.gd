@@ -595,7 +595,17 @@ func _draw_sign(team: Color, alpha: float) -> void:
 		r = clampf(s * .055, 3., 5.5)
 		at = Vector2(s-r-1. if direction == "left" else r+1., r+1.)
 	var dark := Color(0.05, 0.05, 0.05, alpha)
-	if unit.is_foe:
+	if is_boss():
+		# A crown in the existing team-marker corner. Shape conveys rank even
+		# on shared sprite sheets, without touching the sprite or health bars.
+		var w := maxf(7.0, s * 0.12)
+		var crown := PackedVector2Array([Vector2(2, 3), Vector2(2 + w*.5, 6),
+			Vector2(2 + w, 1), Vector2(2 + 1.5*w, 6), Vector2(2 + 2*w, 3),
+			Vector2(1 + 2*w, 3+w), Vector2(3, 3+w)])
+		draw_colored_polygon(crown, Color(UiTheme.GOLD, alpha))
+		crown.append(crown[0])
+		draw_polyline(crown, dark, 2, true)
+	elif unit.is_foe:
 		var tri := PackedVector2Array([at + Vector2(-r, -r), at + Vector2(r, -r), at + Vector2(0, r)])
 		draw_colored_polygon(tri, Color(team, alpha))
 		tri.append(tri[0])

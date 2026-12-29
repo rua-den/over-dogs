@@ -186,7 +186,9 @@ func test_authored_route() -> void:
 	trial.record_events = false
 	ck(trial.run().outcome == "won", "boosted deterministic stage61 formation can win")
 	battle.start_button.pressed.emit()
-	battle.speed_buttons[4].pressed.emit()
+	for click_index in 3:
+		if battle.speed == 4: break
+		battle.speed_button.pressed.emit()
 	battle.skip_intro()
 	for i: int in 2800:
 		if battle.mode == BattleScreen.Mode.RESULT:

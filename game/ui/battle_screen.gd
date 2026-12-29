@@ -63,7 +63,7 @@ var start_button: Button
 var team_button: Button
 var reset_button: Button
 var pause_button: Button
-var speed_buttons: Dictionary = {}
+var speed_button: Button
 var confirm: Control
 
 var _selected: int = -1
@@ -300,13 +300,18 @@ func build(source_stage: Dictionary, source_formation: Array[int], source_squad:
 	_setup_bar.add_child(start_button)
 
 	_fight_bar = _bar()
-	for value: int in SPEEDS:
-		var node := UiTheme.button("×%d" % value, set_speed.bind(value), Vector2(64, 54))
-		speed_buttons[value] = node
-		_fight_bar.add_child(node)
+	_fight_bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	speed_button = UiTheme.button("", _cycle_speed, Vector2(78, 54))
+	speed_button.name = "CycleBattleSpeed"
+	speed_button.focus_mode = Control.FOCUS_ALL
+	speed_button.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
+	_fight_bar.add_child(speed_button)
+	_refresh_speed_label()
 	pause_button = UiTheme.button("Tạm dừng", func() -> void: set_paused(not paused), Vector2(0, 54))
 	UiTheme.icon_only(pause_button, "pause", "Tạm dừng")
-	pause_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pause_button.custom_minimum_size = Vector2(64, 54)
+	pause_button.focus_mode = Control.FOCUS_ALL
+	pause_button.add_theme_stylebox_override("focus", UiTheme.box(Color.TRANSPARENT, UiTheme.ALLY, 2))
 	_fight_bar.add_child(pause_button)
 
 	enter_setup()
@@ -699,7 +704,10 @@ func _show_unit_card(id: int) -> void:
 		if _is_supply() and id in sim.supply_raider_ids: detail = Supply.adjacency()
 		if unit.shell_plates > 0:
 			detail = OdLocale.text("Giáp nung %d mảnh: mỗi chiêu gây sát thương phá một mảnh, vỡ hết mới đánh đủ lực.", unit.shell_plates)
-		board.show_card("%s · %s" % [OdLocale.text(unit.name), reach], OdLocale.text(detail), false)
+		var title := OdLocale.text(unit.name)
+		if id < board.tokens.size() and board.tokens[id].is_boss():
+			title = OdLocale.text("Trùm · %s", title)
+		board.show_card("%s · %s" % [title, reach], OdLocale.text(detail), false)
 	else:
 		var skill: Array = Texts.SKILLS.get(unit.skill, ["", ""])
 		var loan := OdLocale.text(" · Mượn") if squad[id].get("loaned", false) else ""
@@ -900,10 +908,19 @@ func skip_intro() -> void:
 		_show_result()
 
 
+func _cycle_speed() -> void:
+	set_speed(SPEEDS[(SPEEDS.find(speed) + 1) % SPEEDS.size()])
+
+
+func _refresh_speed_label() -> void:
+	speed_button.text = "×%d" % speed
+	speed_button.accessibility_name = OdLocale.text("Tốc độ trận ×%d", speed)
+	speed_button.tooltip_text = OdLocale.text("Đổi tốc độ: ×1 → ×2 → ×4")
+
+
 func set_speed(value: int) -> void:
 	speed = value
-	for key: int in speed_buttons:
-		UiTheme.set_gold(speed_buttons[key], key == value)
+	_refresh_speed_label()
 	speed_changed.emit(value)
 
 
