@@ -396,6 +396,8 @@ const EN := {
 	"Xóa bản lưu": "Delete save",
 	"Bản thử ghi thao tác trong game (màn, thắng thua, nâng cấp) vào playtest/log.csv trên máy này. Không gửi đi, không ghi tên.": "This test build records actions (stages, wins/losses, upgrades) to playtest/log.csv on this device. No names are stored or data sent.",
 	"Xóa nhật ký": "Clear log",
+	"Tải log CSV": "Download log CSV",
+	"Chưa có nhật ký.": "No log yet.",
 	"Đã xóa nhật ký.": "Log cleared.",
 	"Người chơi mới": "New player",
 	"Người chơi mới?": "New player?",

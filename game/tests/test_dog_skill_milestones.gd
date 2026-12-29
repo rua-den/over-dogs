@@ -29,9 +29,10 @@ func click(b: Button) -> void:
 	root.push_input(event, true)
 	await frames()
 
-func press_key(code: Key) -> void:
+func press_key(code: Key, shift: bool = false) -> void:
 	var event := InputEventKey.new()
 	event.keycode = code
+	event.shift_pressed = shift
 	event.pressed = true
 	root.push_input(event, true)
 	event = event.duplicate()
@@ -75,6 +76,11 @@ func run() -> void:
 					future.grab_focus()
 					await press_key(KEY_ENTER)
 					ck(app.overlay != null and future.button_pressed and app.player.state == before, context + " keyboard future tier does not close or spend")
+					for code: Key in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_TAB]:
+						await press_key(code)
+						ck(app.overlay != null and app.overlay.is_ancestor_of(root.gui_get_focus_owner()) and app.player.state == before, context + " direction/Tab stays in read-only modal")
+					await press_key(KEY_TAB,true)
+					ck(app.overlay != null and app.overlay.is_ancestor_of(root.gui_get_focus_owner()) and app.player.state == before, context + " Shift+Tab stays in modal")
 					await press_key(KEY_ESCAPE)
 					ck(app.overlay == null and entry.has_focus(), context + " Cancel returns to profile control")
 				await click(entry)

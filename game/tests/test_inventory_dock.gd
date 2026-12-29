@@ -92,7 +92,7 @@ func run():
 			app.go("dog",{"dog":"vang"})
 			await settle()
 			ck(app.screen.find_child("SkillDetails",true,false)!=null and app.screen.find_child("Stat_hp",true,false)!=null,"dog skill and stat retained")
-			ck(app.screen.find_child("ProfileLoadout",true,false).get_child_count()==4 and app.screen.find_child("ProfileLoadout",true,false).find_children("*","Button",true,false).is_empty(),"four profile slots read-only")
+			ck(app.screen.find_child("ProfileLoadout",true,false).find_children("Slot_*","VBoxContainer",true,false).size()==4 and app.screen.find_child("ProfileLoadout",true,false).find_children("*","Button",true,false).is_empty(),"four profile slots read-only")
 			ck(app.screen.find_children("*","Button",true,false).all(func(b:Button):return not b.text.begins_with(OdLocale.text("Mặc nhanh"))),"no quick equip in dog profile")
 	app.free()
 	await settle()

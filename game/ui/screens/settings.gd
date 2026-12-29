@@ -10,6 +10,7 @@ var log_button: Button
 var clear_log_button: Button
 var new_player_button: Button
 var version_label: Label
+var handbook_button: Button
 
 
 func build() -> void:
@@ -22,11 +23,11 @@ func build() -> void:
 	version_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	version_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.add_child(version_label)
-	body.alignment = BoxContainer.ALIGNMENT_CENTER
-	var pup := DogView.make(GameData.dog(player.starter_id()).art, 104, player.state.dogs[player.starter_id()].gear, "down")
-	pup.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	body.add_child(pup)
+	# The ordinary controls take precedence over decorative art and diagnostics.
+	body.alignment = BoxContainer.ALIGNMENT_BEGIN
+	body.add_theme_constant_override("separation", 6)
 	var language := card(body)
+	language.add_theme_constant_override("separation", 4)
 	language.add_child(wrapped("Ngôn ngữ", 15, UiTheme.INK, true))
 	var languages := row(language)
 	for code: String in ["vi", "en"]:
@@ -42,6 +43,7 @@ func build() -> void:
 		_refresh())
 	audio.add_child(sound_button)
 	var pace := card(body)
+	pace.add_theme_constant_override("separation", 4)
 	pace.add_child(wrapped("Tốc độ trận mặc định", 15, UiTheme.INK, true))
 	var line := row(pace)
 	for value: int in SaveStore.SPEEDS:
@@ -52,12 +54,15 @@ func build() -> void:
 		node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(node)
 		speed_buttons[value] = node
+	handbook_button = button("Sổ tay", func() -> void: app.go("home", {"handbook": true}))
+	handbook_button.name = "HandbookButton"
+	UiTheme.decorate(handbook_button, "guide", 24)
+	body.add_child(handbook_button)
 	if app.bench_enabled:
 		bench_button = button("Đo máy (bản debug)", app.open_bench)
 		body.add_child(bench_button)
 	if app.playtest_enabled:
 		_playtest()
-	body.add_child(button("Sổ tay", func() -> void: app.go("home", {"handbook": true})))
 	var danger := card(body, UiTheme.FOE)
 	danger.add_child(wrapped("Xóa bản lưu thì mất cả đàn và tiến trình. Ảnh đã chụp vẫn còn.", 14, UiTheme.MUTED))
 	erase_button = button("Xóa bản lưu", _ask)
@@ -76,14 +81,16 @@ func _playtest() -> void:
 	box.add_child(log_button)
 	if OS.has_feature("web_playtest"):
 		var download := button("Tải log CSV", _download_log)
+		download.name = "DownloadLogCSV"
 		UiTheme.decorate(download, "download", 24)
 		box.add_child(download)
 	clear_log_button = button("Xóa nhật ký", func() -> void:
 		app.play_log.clear()
 		app.show_toast("Đã xóa nhật ký."))
 	box.add_child(clear_log_button)
+	# The log group is distinct from starting another save.
 	new_player_button = button("Người chơi mới", _ask_new_player)
-	box.add_child(new_player_button)
+	body.add_child(new_player_button)
 
 
 func _download_log() -> void:
@@ -116,10 +123,23 @@ func _refresh() -> void:
 	if log_button != null:
 		log_button.text = OdLocale.text("Ghi nhật ký: %s", OdLocale.text("Bật" if app.play_log.enabled() else "Tắt"))
 		UiTheme.decorate(log_button, "log" if app.play_log.enabled() else "log_off", 24)
+	handbook_button.accessibility_name = OdLocale.text("Sổ tay")
+	handbook_button.tooltip_text = handbook_button.accessibility_name
 	for value: int in speed_buttons:
-		UiTheme.set_gold(speed_buttons[value], value == int(app.state.speed))
+		_selected_choice(speed_buttons[value], value == int(app.state.speed))
 	for code: String in language_buttons:
-		UiTheme.set_gold(language_buttons[code], OdLocale.language == code)
+		_selected_choice(language_buttons[code], OdLocale.language == code)
+
+
+func _selected_choice(node: Button, selected: bool) -> void:
+	# Use both the existing color and a real check icon/semantic indicator.
+	if selected:
+		UiTheme.decorate(node, "check", 18)
+	else:
+		node.icon = null
+	UiTheme.set_gold(node, selected)
+	node.accessibility_name = node.text + (" · " + OdLocale.text("Đã chọn") if selected else "")
+	node.tooltip_text = node.accessibility_name
 
 
 func _set_language(code: String) -> void:

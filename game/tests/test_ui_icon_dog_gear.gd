@@ -55,7 +55,7 @@ func _run() -> void:
 			app.player.state.dogs.vang.gear = {}
 			app.go("dog", {"dog":"vang"})
 			await settle()
-			ck(app.screen.find_child("SkillDetails", true, false) != null and app.screen.find_child("ProfileLoadout", true, false).get_child_count() == 4, "skills and four read-only slots")
+			ck(app.screen.find_child("SkillDetails", true, false) != null and app.screen.find_child("ProfileLoadout", true, false).find_children("Slot_*", "VBoxContainer", true, false).size() == 4, "skills and four read-only slots")
 			app.go("home")
 			app.screen.bag_button.pressed.emit()
 			app.screen.dog_buttons.vang.pressed.emit()
