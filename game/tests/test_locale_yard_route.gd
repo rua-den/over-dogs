@@ -157,8 +157,12 @@ func _run() -> void:
 					ck(includes(app.screen,"Wearing: Tin Collar") and app.screen.tab_buttons.collar.text.is_empty() and app.screen.tab_buttons.collar.tooltip_text == "Collar" and app.screen.tab_buttons.collar.icon != null and app.screen.tab_buttons.collar.accessibility_name == "Collar", "actual inventory names and gear slot English")
 					ck(name_label(app.screen) != null and name_label(app.screen).get_total_character_count() == USER_NAME.length(), "inventory raw user name")
 				"team":
-					ck(app.screen.primary_button.text == "Save team" and includes(app.screen,"Team synergy"), "team dynamic UI English")
+					ck(app.screen.primary_button.text == "Save team" and app.screen._bonus.accessibility_name == "Team synergy" and app.screen.detail_button.text == "Details", "team dynamic UI English")
 					ck(name_label(app.screen.dog_buttons.vang) != null and name_label(app.screen.dog_buttons.vang).get_total_character_count() == USER_NAME.length(),"team raw user name")
+					app.screen.detail_button.pressed.emit()
+					await frames()
+					ck(app.overlay != null and includes(app.overlay, "range"), "Team detail role and reach localized")
+					app.close_popup()
 	ck(app.state == before and GameData.data() == data_before, "locale/browsing does not change save or canonical data")
 	ck(YardDisplay.hint({"text":"raw", "display":{"kind":"swap","names":[USER_NAME,"Milo"]}}) == "Try swapping Bản đồ and Milo", "loss hint names stay raw")
 

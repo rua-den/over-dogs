@@ -18,6 +18,17 @@ func frames() -> void:
 	for i in 4:
 		await process_frame
 
+func key(code: Key) -> void:
+	var evt := InputEventKey.new()
+	evt.keycode = code
+	evt.pressed = true
+	root.push_input(evt, true)
+	evt = evt.duplicate()
+	evt.pressed = false
+	root.push_input(evt, true)
+	await frames()
+
+
 func run() -> void:
 	var app: Control = load("res://ui/main.tscn").instantiate()
 	app.save_directory = "user://grid_pages_" + str(OS.get_process_id())
@@ -72,10 +83,24 @@ func run() -> void:
 			root.push_input(e, true)
 			await frames()
 			check(app.overlay != null and bag.selected_action.disabled, "keyboard inspects same-as-worn spare without equipping")
-			app.close_popup()
+			for code: Key in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_TAB]:
+				await key(code)
+				check(app.overlay != null and app.overlay.is_ancestor_of(root.gui_get_focus_owner()), "disabled-action modal traps keyboard")
+			await key(KEY_ESCAPE)
+			check(app.overlay == null and root.gui_get_focus_owner() == spare, "exact inspected spare regains focus")
+			var duplicate := bag.grid.get_children().filter(func(n: Node): return n.get_meta("item_key", "") == "red-collar:1")[1] as Button
+			duplicate.grab_focus()
+			await key(KEY_ENTER)
+			check(app.overlay != null and bag.selected_action.disabled, "separate duplicate inspected")
+			await key(KEY_ESCAPE)
+			check(root.gui_get_focus_owner() == duplicate, "same-key distinct tile regains focus")
 			worn.pressed.emit()
 			check(bag.selected_action.accessibility_name == OdLocale.text("Xem %s", "Milo"), "other wearer's copy is not silently taken")
-			app.close_popup()
+			for code: Key in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_TAB]:
+				await key(code)
+				check(app.overlay != null and app.overlay.is_ancestor_of(root.gui_get_focus_owner()), "enabled-action modal traps keyboard")
+			await key(KEY_ESCAPE)
+			check(app.overlay == null and root.gui_get_focus_owner() == worn, "exact inspected worn copy regains focus")
 			bag.find_child("NextPage", true, false).pressed.emit()
 			await frames()
 			check(app.screen.page == 1 and app.screen.grid.get_child_count() == 100 and not app.screen.item_buttons.has("red-collar:1:worn"), "next page of actual free copies")

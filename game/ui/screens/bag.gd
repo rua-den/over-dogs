@@ -42,6 +42,9 @@ func build() -> void:
 	slot = args.get("slot", "collar")
 	page = maxi(0, int(args.get("page", 0)))
 	frame(OdLocale.text("Kho đồ"))
+	# Local density adjustment, not a shared theme/scene change.
+	body.add_theme_constant_override("separation", 4)
+	(body.get_parent().get_parent() as VBoxContainer).add_theme_constant_override("separation", 4)
 	_build_worn_preview()
 
 	var people := ScrollContainer.new()
@@ -49,13 +52,13 @@ func build() -> void:
 	people.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	people.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	body.add_child(people)
-	var line := row(people, 6)
+	var line := row(people, 4)
 	var ring := UiTheme.box(Color.TRANSPARENT, UiTheme.INK, 2)
 	ring.draw_center = false
 	ring.set_expand_margin_all(-3)
 	_focus_ring = ring
 	for id: String in player.state.dogs:
-		var node := tile(_show.bind(id, slot), Vector2(58, 58), [portrait(GameData.dog(id).art, 48)], id == dog_id)
+		var node := tile(_show.bind(id, slot), Vector2(52, 52), [portrait(GameData.dog(id).art, 44)], id == dog_id)
 		var pup_name: String = player.dog_name(id)
 		node.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		node.accessibility_name = pup_name
@@ -69,7 +72,7 @@ func build() -> void:
 			if args.get("focus_pup", "") == id:
 				node.grab_focus.call_deferred()
 
-	var tabs := row(body, 6)
+	var tabs := row(body, 4)
 	for key: String in GameData.SLOTS:
 		var tab := button(OdLocale.text(SLOT_NAMES[key]), _select_track.bind(key), 56, 52)
 		UiTheme.icon_only(tab, key, OdLocale.text(SLOT_NAMES[key]), 30)
@@ -79,6 +82,8 @@ func build() -> void:
 		tab.focus_mode = Control.FOCUS_ALL
 		tab.add_theme_stylebox_override("focus", _focus_ring)
 		tab_buttons[key] = tab
+		if args.get("focus_slot", "") == key:
+			tab.grab_focus.call_deferred()
 	var expander := button("", _toggle_track, 52, 52)
 	expander.name = "UpgradeToggle"
 	UiTheme.icon_only(expander, "upgrade", OdLocale.text("Nâng rãnh trang bị"), 27)
@@ -104,8 +109,11 @@ func _toggle_track() -> void:
 
 
 func _select_track(key: String) -> void:
-	var show_info := key != slot or not _track_panel.visible
-	app.go("bag", {"dog": dog_id, "slot": key, "return_dog": return_dog, "page": page, "track_open": show_info})
+	# Category is context, never a filter and never a request to upgrade.
+	var next := {"dog": dog_id, "slot": key, "return_dog": return_dog, "page": page, "track_open": false}
+	if get_viewport().gui_get_focus_owner() == tab_buttons[key]:
+		next["focus_slot"] = key
+	app.go("bag", next)
 
 
 func _build_tracks() -> void:
@@ -162,10 +170,10 @@ func _build_tracks() -> void:
 
 ## Bản xem trước cố định giữa tiêu đề và phần chọn món: không nhận chạm, không chặn cuộn.
 func _build_worn_preview() -> void:
-	var head := pinned_row(10)
+	var head := _pinned_surface(6)
 	var art: String = GameData.dog(dog_id).art
 	var gear: Dictionary = player.state.dogs[dog_id].gear
-	var view := DogView.make(art, 72, gear, "right")
+	var view := DogView.make(art, 60, gear, "right")
 	view.name = "WornDogPreview"
 	head.add_child(view)
 	if args.get("changed", false):
@@ -173,6 +181,7 @@ func _build_worn_preview() -> void:
 	var words := VBoxContainer.new()
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.add_theme_constant_override("separation", 0)
 	head.add_child(words)
 	var dog_name := wrapped(player.dog_name(dog_id), 17, UiTheme.INK, true)
 	dog_name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -184,7 +193,7 @@ func _build_worn_preview() -> void:
 		status = OdLocale.text("Đang mặc: %s", OdLocale.text(GameData.item(item).name))
 		if not DogView.has_item_art(art, item):
 			status += OdLocale.text(" · Chưa có hình cho cún này")
-	var caption := wrapped(status, 13, UiTheme.MUTED)
+	var caption := wrapped(OdLocale.text(SLOT_NAMES[slot]) + " · " + status if gear.has(slot) else status, 13, UiTheme.MUTED)
 	caption.name = "WornGearStatus"
 	words.add_child(caption)
 	var current := Progression.stats(dog_id, player.state.dogs[dog_id], player.state.slots, player.state.team)
@@ -192,6 +201,19 @@ func _build_worn_preview() -> void:
 	_stat_badge(stats, "hp", str(current.hp))
 	_stat_badge(stats, "power", str(Fx.points(current.power_m)))
 	_stat_badge(stats, "speed", str(current.speed))
+
+
+func _pinned_surface(gap: int) -> HBoxContainer:
+	var host := pinned_row(0)
+	var surface := PanelContainer.new()
+	surface.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var skin := UiTheme.box(UiTheme.PANEL, UiTheme.BORDER, 1)
+	skin.set_content_margin_all(0)
+	skin.set_corner_radius_all(8)
+	surface.add_theme_stylebox_override("panel", skin)
+	host.add_child(surface)
+	return row(surface, gap)
 
 
 func _stat_badge(line: Control, stat: String, amount: String, color: Color = UiTheme.INK) -> void:
@@ -303,7 +325,7 @@ func _build_items() -> void:
 	page_count = maxi(1, (owned_count + PAGE_CELLS - 1) / PAGE_CELLS)
 	page = clampi(page, 0, page_count - 1)
 
-	var head := pinned_row(4)
+	var head := _pinned_surface(4)
 	var total := wrapped(OdLocale.text("%s món · %s đang mặc", [Player.group(owned_count), Player.group(worn_count)]), 15, UiTheme.PRIMARY, true)
 	total.name = "InventoryCount"
 	total.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -368,7 +390,7 @@ func _gear_tile(run: Dictionary) -> void:
 	var item: String = run.item
 	var tier: int = run.tier
 	var owner: String = run.owner
-	var tile_node := tile(_inspect.bind(item, tier, owner, int(run.get("stack", 1))), Vector2(48, 52), [gear_icon(item, 37)])
+	var tile_node := tile(_inspect.bind(item, tier, owner, int(run.get("stack", 1)), grid.get_child_count()), Vector2(48, 52), [gear_icon(item, 37)])
 	tile_node.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tile_node.focus_mode = Control.FOCUS_ALL
 	tile_node.add_theme_stylebox_override("focus", _focus_ring)
@@ -379,10 +401,15 @@ func _gear_tile(run: Dictionary) -> void:
 	var desc := "%s · %s" % [OdLocale.text(GameData.item(item).name), OdLocale.text(TIER_NAMES[tier])]
 	if owner != "":
 		desc += " · " + OdLocale.text("Cún đang mặc: %s", player.dog_name(owner))
+		# Reserve the lower-right corner for the wearer without covering
+		# the item silhouette in narrow portrait layouts.
+		var art_column := tile_node.get_child(0) as VBoxContainer
+		art_column.offset_right = -8
+		art_column.offset_bottom = -4
 		var badge := Panel.new()
 		badge.name = "WearerBadge"
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		badge.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.PAPER_SELECTED, UiTheme.PAPER_ACCENT, 1))
+		badge.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.PAPER_SELECTED, UiTheme.PAPER_INK, 2))
 		badge.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 		badge.offset_left = -23
 		badge.offset_top = -23
@@ -405,7 +432,7 @@ func _gear_tile(run: Dictionary) -> void:
 		item_buttons[key] = tile_node
 
 
-func _inspect(item: String, tier: int, owner: String, stack_count: int) -> void:
+func _inspect(item: String, tier: int, owner: String, stack_count: int, tile_index: int = -1) -> void:
 	var data := GameData.item(item)
 	var category: String = data.slot
 	var actor := dog_id if owner.is_empty() else owner
@@ -445,18 +472,36 @@ func _inspect(item: String, tier: int, owner: String, stack_count: int) -> void:
 	selected_action.tooltip_text = verb
 	selected_action.disabled = not other and (same or not app.unlocked("gear"))
 	sheet.add_child(selected_action)
-	var dialog: Control = app.popup(OdLocale.text(data.name), [sheet], [["Đóng", func() -> void: pass]])
+	# Bound the prose on shorter displays, but retain a centered inspector.
+	var scroll := ScrollContainer.new()
+	scroll.name = "GearDetailScroll"
+	scroll.follow_focus = true
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(280, minf(275.0, maxf(120.0, get_viewport_rect().size.y - 160.0)))
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(sheet)
+	var dialog: Control = app.popup(OdLocale.text(data.name), [scroll], [["Đóng", func() -> void: pass]])
+	if tile_index >= 0 and tile_index < grid.get_child_count():
+		dialog.set_meta("return_focus_to", grid.get_child(tile_index).get_path())
 	var buttons := dialog.find_children("*", "Button", true, false)
 	# Keyboard focus must stay inside the sheet; opening it never equips an item.
 	var first: Button = selected_action if not selected_action.disabled else buttons.back()
 	var close: Button = buttons.back()
 	for action: Button in buttons:
 		action.focus_mode = Control.FOCUS_ALL
+		action.set_meta("skill_focus_accept", true)
 		action.add_theme_stylebox_override("focus", _focus_ring)
 	first.focus_previous = close.get_path()
 	first.focus_next = close.get_path()
 	close.focus_previous = first.get_path()
 	close.focus_next = first.get_path()
+	# Directional keyboard navigation must not reach covered inventory controls.
+	for action: Button in [first, close]:
+		var next := first if action == close else close
+		action.focus_neighbor_top = next.get_path()
+		action.focus_neighbor_bottom = next.get_path()
+		action.focus_neighbor_left = action.get_path()
+		action.focus_neighbor_right = action.get_path()
 	close.grab_focus()
 
 

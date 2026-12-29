@@ -66,7 +66,11 @@ func _run() -> void:
 				app.screen.tab_buttons[key].pressed.emit()
 				await settle()
 				ck(app.screen.track_buttons.keys() == [key], "only active slot is upgradable")
+				ck(not app.screen.track_buttons[key].is_visible_in_tree(), "category leaves upgrade collapsed")
+				app.screen.find_child("UpgradeToggle",true,false).pressed.emit()
+				await settle()
 				var upgrade: Button = app.screen.track_buttons[key]
+				ck(upgrade.is_visible_in_tree(), "explicit upgrade toggle")
 				ck(upgrade.custom_minimum_size.y >= 52 and upgrade.accessibility_name.contains(OdLocale.text(slots[key])), "Upgrade semantic")
 				ck(upgrade.icon != null, "Upgrade category and stone icon")
 			app.screen.tab_buttons.vest.pressed.emit()
