@@ -1,0 +1,303 @@
+{
+  "candidate": "383e00bdb5ed643e8d2c4d3cffbbbee0dcf56b8c",
+  "fixture": "Empty origin; no save seeded, actual adoption/feeding/lesson/M1 victory. Existing M90 repo file read by shared harness but never written to fresh origins.",
+  "attempts": {
+    "vang": {
+      "verdict": "PASS",
+      "starter": "vang",
+      "fixtureSHA": null,
+      "language": "vi",
+      "width": 320,
+      "height": 568,
+      "input": "touch",
+      "geometrySHA": "5a6181608f56774b68b2f93bc56a48cf62b60a6bad38bbffd7884a556c333f0a",
+      "PCKSHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+      "PCKbytes": 23350208,
+      "final": {
+        "starter": "vang",
+        "claimed": 1,
+        "seen": 1
+      },
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "frames": [
+        {
+          "label": "01-new",
+          "sha": "3f851df8b7856b4434e126d1b58855ed0106a33587edf8ebb13ecb9f2b810250",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "adopt",
+          "sha": "91fffb00494be34b726d5e11f35b02ab0ff820cb36036ecaadbad3f6bdd2c4d8",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "learn",
+          "sha": "139cfcd4f4628a3a575325ba33542c5acfb9492b41a0d0a78d514d4e5ba5dae0",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "map-start",
+          "sha": "fc8a0dc327999fe3d678991c9e43ebd36bea2b0094fba39dada89861392ad1e6",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "fight",
+          "sha": "ab01ec7c286779bbfaa608362cbadcedf5fdc5363c3b8995900d18542791f5b7",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "m1-receipt",
+          "sha": "a37d3eb781f83f1237cb8d2790c3c2700e0ea5991a75163cca40b167662aaa25",
+          "width": 320,
+          "height": 568
+        }
+      ],
+      "PCK": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23350208,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23350208",
+          "bodySize": 23350208,
+          "bodySHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5"
+        }
+      ],
+      "server": [
+        {
+          "method": "GET",
+          "bytes": 23350208,
+          "sha": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+          "finished": true
+        }
+      ],
+      "errors": []
+    },
+    "bap": {
+      "verdict": "PASS",
+      "starter": "bap",
+      "fixtureSHA": null,
+      "language": "vi",
+      "width": 320,
+      "height": 568,
+      "input": "touch",
+      "geometrySHA": "75f7f5f8fd913bd0b4a82e25b3ad790854d84fa635efef85e5693962c8f01639",
+      "PCKSHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+      "PCKbytes": 23350208,
+      "final": {
+        "starter": "bap",
+        "claimed": 1,
+        "seen": 1
+      },
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "frames": [
+        {
+          "label": "01-new",
+          "sha": "3f851df8b7856b4434e126d1b58855ed0106a33587edf8ebb13ecb9f2b810250",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "adopt",
+          "sha": "238ad97c133761cc865867d433f137ee2e24d6492ab1a6931c994aeb8bc2de23",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "learn",
+          "sha": "cc3f4e5f0e9763cddbb4cbfe49bd6cbf4aa0c24116b5ae79787550ad44b0a8af",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "map-start",
+          "sha": "812e123b6b4964301a54207196fd1380eaa90c89f22c282ca7132013e7f7d14d",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "fight",
+          "sha": "bcd41ee627dcb708f1ad6ac4cf6512d85f3c55bf2e02a82fe334d179ba3ad5c7",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "m1-receipt",
+          "sha": "5fe045f7113be1b6957b622603ffa80e50f3b352f31f6ae496b1ef9f1a41ce26",
+          "width": 320,
+          "height": 568
+        }
+      ],
+      "PCK": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23350208,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23350208",
+          "bodySize": 23350208,
+          "bodySHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5"
+        }
+      ],
+      "server": [
+        {
+          "method": "GET",
+          "bytes": 23350208,
+          "sha": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+          "finished": true
+        }
+      ],
+      "errors": []
+    },
+    "milo": {
+      "verdict": "FAIL",
+      "starter": "milo",
+      "fixtureSHA": null,
+      "language": "vi",
+      "width": 320,
+      "height": 568,
+      "input": "touch",
+      "geometrySHA": "8503efe09defa64f8309b01cb2c090eea8f014bbd3207288e98675e9fe8d0fbb",
+      "PCKSHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+      "PCKbytes": 23350208,
+      "final": null,
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "frames": [
+        {
+          "label": "01-new",
+          "sha": "3f851df8b7856b4434e126d1b58855ed0106a33587edf8ebb13ecb9f2b810250",
+          "width": 320,
+          "height": 568
+        }
+      ],
+      "PCK": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23350208,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23350208",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "server": [
+        {
+          "method": "GET",
+          "bytes": 23350208,
+          "sha": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+          "finished": true
+        }
+      ],
+      "errors": [
+        "local-origin/index.pck {\"errorText\":\"net::ERR_ABORTED\"}"
+      ]
+    },
+    "milo-retry": {
+      "verdict": "PASS",
+      "starter": "milo",
+      "fixtureSHA": null,
+      "language": "vi",
+      "width": 320,
+      "height": 568,
+      "input": "touch",
+      "geometrySHA": "8503efe09defa64f8309b01cb2c090eea8f014bbd3207288e98675e9fe8d0fbb",
+      "PCKSHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+      "PCKbytes": 23350208,
+      "final": {
+        "starter": "milo",
+        "claimed": 1,
+        "seen": 1
+      },
+      "browser": "143.0.7499.4",
+      "gpu": {
+        "webgl2": true,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "frames": [
+        {
+          "label": "01-new",
+          "sha": "3f851df8b7856b4434e126d1b58855ed0106a33587edf8ebb13ecb9f2b810250",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "adopt",
+          "sha": "697d7cd510adad96384aad1d9a3473572c96cbee221a7d722241416a3aa87438",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "learn",
+          "sha": "b9470ddb317b9dc6939e41aa690cadd0ae5c1f1a94d07aed1d96832cc03549b3",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "map-start",
+          "sha": "0123614a5afe733185df2aef7cb4c8620f73244a1f3996df85051eb815dcf1cf",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "fight",
+          "sha": "4a056800aff5b4a0d18b67ab447366ef644b4a4ccc3866a7e48f08388bcfa791",
+          "width": 320,
+          "height": 568
+        },
+        {
+          "label": "m1-receipt",
+          "sha": "2b7b6dc4973ae89cc675358d6363c4337c053c5221f7dbaafb2167be03c2d191",
+          "width": 320,
+          "height": 568
+        }
+      ],
+      "PCK": [
+        {
+          "method": "GET",
+          "redirect": false,
+          "bytes": 23350208,
+          "status": 200,
+          "cache": false,
+          "worker": false,
+          "contentLength": "23350208",
+          "bodySize": 23350208,
+          "bodySHA": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5"
+        }
+      ],
+      "server": [
+        {
+          "method": "GET",
+          "bytes": 23350208,
+          "sha": "c7c5318f2931cf50bb52ba4cdd8b911c49c58a478ae7b3fba8bd3c991253b8f5",
+          "finished": true
+        }
+      ],
+      "errors": []
+    }
+  },
+  "physical_android": "NOT_RUN",
+  "transport_note": "Initial Milo local CDP transfer abort retained; normal HTTP close retry strict full positive transport on unchanged official bytes and actual M1 receipt."
+}
