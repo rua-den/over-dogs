@@ -233,8 +233,10 @@ func _build_bottom() -> void:
 		var nav_button: Button = entry[0]
 		if nav_button == null:
 			continue
-		nav_button.custom_minimum_size.x = 52
-		nav_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		# Four destinations share the dock equally. Before they unlock, keep the
+		# single map/partial set compact rather than stretching a secondary action.
+		nav_button.custom_minimum_size.x = 52 if nav.get_child_count() == 4 else 76
+		nav_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL if nav.get_child_count() == 4 else Control.SIZE_SHRINK_CENTER
 		nav_button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		nav_button.add_theme_constant_override("icon_max_width", 20)
 		var label := UiTheme.label(OdLocale.text(entry[1]), 12, UiTheme.INK, true)
