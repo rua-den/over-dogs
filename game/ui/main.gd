@@ -1272,7 +1272,7 @@ func main_button() -> Button:
 				var panel := battle.result_panel
 				if battle.result_route == "expedition" and not panel.stats_scroll.visible and not panel.list_button.disabled:
 					return panel.list_button
-				return panel.stats_button if panel.stats_scroll.visible else panel.home_button
+				return panel.stats_button if panel.stats_scroll.visible else panel.lead_button
 		return null
 	return screen.primary_button if screen != null else null
 

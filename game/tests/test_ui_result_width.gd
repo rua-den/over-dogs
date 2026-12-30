@@ -12,6 +12,8 @@ func check(ok: bool, what: String) -> void:
 	if not ok:
 		failures += 1
 		printerr("FAIL " + what)
+func gold(b: Button) -> bool:
+	return b.has_theme_stylebox_override("normal")
 func frames(n: int=4) -> void:
 	for i:int in n:
 		await process_frame
@@ -63,11 +65,17 @@ func run() -> void:
 			check(not panel.stats_scroll.visible and not panel.replay_button.is_visible_in_tree()
 				and panel.formation_button.is_visible_in_tree() == defeat,"summary keeps formation visible only on defeat")
 			var summary: Array[Button] = [panel.home_button, panel.stats_button]
+			var lead: Button = panel.formation_button if defeat else panel.home_button
+			if panel.recovery_button!=null: lead=panel.recovery_button
+			if panel.hint_button!=null: lead=panel.hint_button
+			check(panel.lead_button==lead and gold(lead),"one clear next action")
+			check(gold(panel.home_button)!=defeat,"Yard is highlighted only after a win")
 			if defeat:
 				summary.append(panel.formation_button)
 				panel.show_hint("Thử đổi chỗ: Mực sang phải một ô.","Đổi giúp")
 				summary.append(panel.hint_button)
 				await frames()
+				check(panel.lead_button==panel.hint_button and gold(panel.hint_button) and not gold(panel.formation_button),"hint takes over the highlight")
 			for btn:Button in summary:
 				check(btn.is_visible_in_tree(),"summary action visible")
 				check(bounds.encloses(btn.get_global_rect()),"summary action within bounds")

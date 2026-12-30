@@ -34,6 +34,8 @@ var trail_scroll: ScrollContainer
 var head_marker: TextureRect
 var chapter_scroll: ScrollContainer
 var route_status: Label
+## Lời nhắc dài (đoạn kết chưa đọc) nằm riêng một dòng, không chen cạnh nút chế độ.
+var route_note: Label
 var tower_button: Button
 var weekly_button: Button
 
@@ -97,12 +99,18 @@ func build() -> void:
 		var links := row(body, 4)
 		links.add_child(route_status)
 		tower_button = button("Tháp đèn", func() -> void: app.go("tower"), 94, 52)
+		tower_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		links.add_child(tower_button)
 		if app.unlocked("weekly"):
 			weekly_button = button("Trùm tuần", func() -> void: app.go("weekly"), 96, 52)
+			weekly_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			links.add_child(weekly_button)
 	else:
 		body.add_child(route_status)
+	route_note = wrapped("", 14, UiTheme.MUTED, true)
+	route_note.name = "RouteNote"
+	route_note.hide()
+	body.add_child(route_note)
 
 	var window := Control.new()
 	_map_window = window
@@ -248,8 +256,10 @@ func _show_chapter() -> void:
 	if same_path_garden:route_status.text=Gate.tr2("Tùy chọn · %d/%d màn","Optional · %d/%d cleared")%[cleared,ids.size()]
 	if background == null or meta.get("art_temporary", false) == true:
 		route_status.text += OdLocale.text(" · Nền tạm")
-	if player.frontier_story_pending():
-		route_status.text += "\n" + (Relay.tr2(player.frontier_reason(), "Read the Mother Nest ending to unlock the Village Post.") if int(player.state.claimed) == 78 else OdLocale.text(player.frontier_reason()))
+	route_note.visible = player.frontier_story_pending()
+	route_note.text = ""
+	if route_note.visible:
+		route_note.text = Relay.tr2(player.frontier_reason(), "Read the Mother Nest ending to unlock the Village Post.") if int(player.state.claimed) == 78 else OdLocale.text(player.frontier_reason())
 	for node: Node in _trail.get_children():
 		_trail.remove_child(node)
 		node.queue_free()
@@ -285,7 +295,8 @@ func _node(n: int) -> Button:
 	var label := "✓ %d" % n if done else str(n)
 	var node: Button
 	if _boss(n):
-		var face := DogView.make(GameData.foe(GameData.stage(n).foes[0].foe).art, 76, {}, "down")
+		# 58 để mặt trùm và nhãn cùng nằm trong vòng tròn 96.
+		var face := DogView.make(GameData.foe(GameData.stage(n).foes[0].foe).art, 58, {}, "down")
 		var words := UiTheme.label((OdLocale.text("Trùm ") if n % PER_CHAPTER == 0 or n > Player.CORE_STAGE_COUNT else "") + label, 13, UiTheme.INK, true)
 		node = tile(_pick.bind(n), Vector2(side, side), [face, words])
 	else:

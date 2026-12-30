@@ -35,6 +35,8 @@ var hint_label: Label
 var hint_button: Button
 var recovery_button: Button
 var recovery_label: Label
+## Nút được tô nổi: việc nên làm tiếp. Bàn phím cũng bắt đầu từ nút này.
+var lead_button: Button
 
 var _column: VBoxContainer
 var _hint_slot: VBoxContainer
@@ -175,7 +177,9 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	home_button.accessibility_name = label
 	home_button.tooltip_text = label
 	UiTheme.decorate(home_button, "back" if route in ["tower", "weekly"] else "home", 22)
-	UiTheme.set_gold(home_button, not _expedition)
+	# Thua chiến dịch: việc tiếp theo là đổi cách đánh, không phải về sân.
+	UiTheme.set_gold(home_button, not _expedition and _loss_actions == null)
+	lead_button = home_button
 	stats_button = UiTheme.button(OdLocale.text("Thống kê"), _toggle_stats, Vector2(64, 52))
 	stats_button.accessibility_name = stats_button.text
 	stats_button.tooltip_text = stats_button.text
@@ -230,6 +234,8 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	formation_button.add_theme_font_size_override("font_size", 13)
 	UiTheme.decorate(replay_button, "sword", 16)
 	UiTheme.decorate(formation_button, "team", 16)
+	if _loss_actions != null:
+		_lead(formation_button)
 	column.add_child(stats_actions)
 	set_stats_open(false)
 
@@ -275,8 +281,17 @@ func show_hint(text: String, action: String) -> void:
 		hint_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hint_button.add_theme_font_size_override("font_size", 13)
 		_loss_actions.add_child(hint_button)
+		_lead(hint_button)
 	else:
 		_hint_slot.add_child(hint_button)
+
+
+## Mỗi lúc chỉ một nút thao tác thua được tô nổi.
+func _lead(node: Button) -> void:
+	if lead_button != home_button:
+		UiTheme.set_gold(lead_button, false)
+	lead_button = node
+	UiTheme.set_gold(node, true)
 
 
 ## A bounded no-win solver result is not proof the fight is impossible.
@@ -296,3 +311,4 @@ func show_recovery() -> void:
 	recovery_button.tooltip_text = recovery_button.text
 	UiTheme.decorate(recovery_button, "bag", 16)
 	_loss_actions.add_child(recovery_button)
+	_lead(recovery_button)

@@ -119,7 +119,7 @@ func test_authored_route() -> void:
 	var locked_map: Control = app.screen
 	var locked_tab := tab(locked_map, 7)
 	ck(locked_tab != null and locked_tab.disabled and locked_map.selected == 60 and not locked_map.stage_buttons[60].disabled
-		and "Đọc đoạn kết màn 60" in locked_map.route_status.text, "native chapter7 locked and stage60 replay remains accessible")
+		and "Đọc đoạn kết màn 60" in locked_map.route_note.text and locked_map.route_note.is_visible_in_tree(), "native chapter7 locked and stage60 replay remains accessible")
 	app.open_stage(61)
 	ck(app.screen == locked_map and app.battle == null and app.player.claim_stage(61).reason == "epilogue_pending",
 		"direct route and direct award cannot bypass ending")

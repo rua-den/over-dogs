@@ -1,3 +1,13 @@
+# Cập nhật 30/12/2026 · Mobile UX đợt 4 (Bản đồ, Kết quả)
+
+Nhánh `work/ux-map-result-p033`, bản `30.12.2026-patch001`, đã merge `main` 30/12, **chưa publish Web**. [Spec](design/MOBILE_HIERARCHY_WAVE4_MAP_RESULT.md) · [ảnh trước/sau](qa/p033-ux/README.md).
+
+- Trước đó: đợt 1–3 (Sân/HUD, Đội/Kho, Hồ sơ/Cài đặt) đã vào main; bản public patch003 được kiểm trên nhánh `qa/p032-public-approved`.
+- Còn mở: nút “Màn tiếp” sau khi thắng (chưa làm), desktop reflow, kho dạng tấm trượt dưới; Android thật và người chơi thật vẫn NOT_RUN.
+- Windows với `core.autocrlf=true` làm hỏng các test so từng byte. Chạy test trên bản checkout LF (`git -c core.autocrlf=false worktree add ...`).
+
+---
+
 # Cập nhật 28/12/2026 · patch029
 
 Viễn chinh vô tận đã triển khai theo [đặc tả](EXPEDITION.md), sau M90 đã đọc kết; M91 tùy chọn, không thêm màn campaign. Xem [kết quả thật & cách chơi native](qa/patch029/README.md). Đây là game source đã qua cổng native/local Web; không đồng nghĩa public Site đã cập nhật. Save v6 chỉ khi thắng Viễn chinh lần đầu; dùng Godot 4.8 mới, không downgrade.
