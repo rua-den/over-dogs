@@ -1,9 +1,38 @@
+# Cập nhật 30/12/2026 · Đợt gameplay (patch002)
+
+Nhánh `work/gameplay-p034`, bản `30.12.2026-patch002`, **chưa publish Web**.
+
+**Đã làm**
+
+- “Nâng tối đa” hiện tổng cơm và hỏi lại trước khi tiêu.
+- Thắng chiến dịch có nút “Màn tiếp” (trừ lúc có cún mới cần đón hoặc đang chờ chuyện kết).
+- Thẻ quái hiện Máu, Lực, Tốc; 8 loại quái trước chỉ ghi “Quái.” đã có mô tả.
+- Cún ngoài đội tự lên bằng con mạnh thứ năm khi nâng cấp hoặc đổi đội.
+- Màn 22–78: chỉnh `tune_pm` (`tools/balance/tune_campaign.gd`). Người **không cày** giữ thế mặc định thua ở mọi màn đố; `test_balance_campaign.gd` canh.
+- Tháp đèn: quái `2200 + 90×tầng` (trước `1250 + 35×tầng`, đội màn 20 leo hết 30 tầng). Trùm tuần: hệ số riêng 3650/3250/3800 (trước 1300, cả 792 đội thắng cả ba).
+
+**Chưa đạt, cần quyết định**
+
+- Người chơi giả không bao giờ đổi đội hình nhưng chơi 20 trận/ngày (đánh lại, quà ngày) **vẫn qua hết 91 màn** (10 ngày, 7 trận thua; trước đợt này 7 ngày, 4 trận). Cơm từ đánh lại và quà ngày lớn hơn nhiều thưởng màn, nên chỉnh sức quái không chặn được. Cần đổi kinh tế (giảm nguồn lặp) hoặc đổi quái/luật.
+- Màn 79–91 giữ nguyên: có test yêu cầu đội mặc định qua được (màn dạy luật).
+- Màn 45 chỉ còn đúng một nước đi thắng (chỉnh 2 điểm tune là đổi từ quá dễ sang quá khó).
+- Món ăn miễn phí và không có mặt trái: ăn đúng món thì thế mặc định qua được 6–11 trong 40 màn đố. Tốt nhất: Cháo 20, Xương hầm 16, Cơm nắm 4.
+- Viễn chinh vẫn thưởng 470–1.200 cơm mỗi đợt, không giới hạn ngày (muốn chặn phải thêm trường vào bản lưu).
+
+**Chưa làm:** gợi ý nâng cấp ở lần thua thứ hai khi còn cơm; làm trận đánh dễ đọc hơn (chen chúc, số chồng nhau); màn đòi cún cụ thể; luật Viễn chinh xoay vòng.
+
+**Kiểm tra:** 146/146 tệp đạt trên bản checkout LF, Godot 4.8 Windows. Nhiều lộ trình thắng cũ đã đổi sang đội hình khác vì thế cũ giờ thua; chưa chụp ảnh các màn hình mới, chưa thử trên Web hay điện thoại.
+
+Chưa có người chơi thật; mọi số là mô phỏng.
+
+---
+
 # Cập nhật 30/12/2026 · Mobile UX đợt 4 (Bản đồ, Kết quả)
 
 Nhánh `work/ux-map-result-p033`, bản `30.12.2026-patch001`, đã merge `main` 30/12, **chưa publish Web**. [Spec](design/MOBILE_HIERARCHY_WAVE4_MAP_RESULT.md) · [ảnh trước/sau](qa/p033-ux/README.md).
 
 - Trước đó: đợt 1–3 (Sân/HUD, Đội/Kho, Hồ sơ/Cài đặt) đã vào main; bản public patch003 được kiểm trên nhánh `qa/p032-public-approved`.
-- Còn mở: nút “Màn tiếp” sau khi thắng (chưa làm), desktop reflow, kho dạng tấm trượt dưới; Android thật và người chơi thật vẫn NOT_RUN.
+- Còn mở: desktop reflow, kho dạng tấm trượt dưới; Android thật và người chơi thật vẫn NOT_RUN.
 - Windows với `core.autocrlf=true` làm hỏng các test so từng byte. Chạy test trên bản checkout LF (`git -c core.autocrlf=false worktree add ...`).
 
 ---

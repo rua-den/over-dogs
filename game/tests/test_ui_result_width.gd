@@ -66,10 +66,13 @@ func run() -> void:
 				and panel.formation_button.is_visible_in_tree() == defeat,"summary keeps formation visible only on defeat")
 			var summary: Array[Button] = [panel.home_button, panel.stats_button]
 			var lead: Button = panel.formation_button if defeat else panel.home_button
+			if panel.next_button!=null:
+				lead=panel.next_button
+				summary.append(panel.next_button)
 			if panel.recovery_button!=null: lead=panel.recovery_button
 			if panel.hint_button!=null: lead=panel.hint_button
 			check(panel.lead_button==lead and gold(lead),"one clear next action")
-			check(gold(panel.home_button)!=defeat,"Yard is highlighted only after a win")
+			check(gold(panel.home_button)==(not defeat and panel.next_button==null),"Yard is highlighted only when there is nothing better")
 			if defeat:
 				summary.append(panel.formation_button)
 				panel.show_hint("Thử đổi chỗ: Mực sang phải một ô.","Đổi giúp")

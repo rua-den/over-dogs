@@ -75,7 +75,7 @@ func _run()->void:
 	var p:=fixture();ck(GameData.validate().is_empty(),"schema")
 	var s:=Progression.stage_for_battle(73);var sq:=p.squad_for_stage(73);var pm:=Progression.foe_pm(73)
 	ck(s.name=="Bệ phóng" and GameData.stage(73).chapter==11 and GameData.stage(73).get("boss")==false,"actual initial orbital stage")
-	var f:Array[int]=[22,16,18,25,29]
+	var f:Array[int]=[15,16,21,20,25]
 	var b:=DogBattle.create(s,f,sq,pm);b.run();ck(b.outcome=="won","earned-budget layout wins")
 	var warns:=0;var releases:=0;var pushes:=0
 	for e:Dictionary in b.events:

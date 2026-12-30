@@ -66,7 +66,7 @@ func _run()->void:
 	var squad:=p.squad_for_stage(67)
 	var pm:=Progression.foe_pm(67)
 	ck(s.name=="Đèo mây" and GameData.stage(67).chapter==9,"authored stage67")
-	var formation:Array[int]=[16,18,17,26,28]
+	var formation:Array[int]=[15,16,21,20,25]
 	var ref:=DogBattle.create(s,formation,squad,pm);ref.run()
 	ck(ref.outcome=="won","earned-budget formation wins")
 	var warn:=0;var releases:=0;var pushes:=0;var misses:=0;var warn_tick:=-1

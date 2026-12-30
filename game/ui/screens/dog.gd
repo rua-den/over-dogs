@@ -472,7 +472,9 @@ func _build_level(dog: Dictionary) -> void:
 	# While a tested target is outstanding, do not offer a second ambiguous
 	# multi-level "max" button that may spend beyond it. Footer is still +1.
 	if reach > int(dog.level) + 1 and hint_target_level <= int(dog.level):
-		max_button = button(OdLocale.text("Nâng tối đa: lên cấp %d", reach), _level_up.bind(reach))
+		var cost := _hint_cost(int(dog.level), reach)
+		max_button = button(OdLocale.text("Nâng tối đa: lên cấp %d · %s cơm", [reach, Player.group(cost)]), _ask_max.bind(reach, int(dog.level), cost))
+		max_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		UiTheme.decorate(max_button, "upgrade", 24)
 
 
@@ -526,6 +528,22 @@ func _build_stars(dog: Dictionary) -> void:
 			_refresh_profile())
 	focus_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(focus_button)
+
+
+## Nâng nhiều cấp một lần tiêu cả đống cơm và không hoàn lại, nên hỏi trước.
+func _ask_max(target: int, quoted_level: int, quoted_cost: int) -> void:
+	var note := OdLocale.text("%s lên cấp %d, tốn %s cơm, còn %s cơm. Cơm đã dùng không lấy lại được.",
+			[player.dog_name(dog_id), target, Player.group(quoted_cost), Player.group(player.state.rice - quoted_cost)])
+	var modal: Control = app.popup(OdLocale.text("Nâng tối đa?"), [wrapped(note, 15, UiTheme.INK, false, true)],
+			[["Thôi", func() -> void: pass, true], ["Nâng", _apply_max.bind(dog_id, target, quoted_level, quoted_cost)]])
+	modal.set_meta("return_focus_to", max_button.get_path())
+
+
+func _apply_max(id: String, target: int, quoted_level: int, quoted_cost: int) -> void:
+	if app.screen != self or id != dog_id or int(player.state.dogs[id].level) != quoted_level or player.state.rice < quoted_cost:
+		_refresh_profile()
+		return
+	_level_up(target)
 
 
 func _level_up(target: int) -> void:

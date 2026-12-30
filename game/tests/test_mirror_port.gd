@@ -78,7 +78,7 @@ func _run()->void:
 	var p:=fixture();ck(GameData.validate().is_empty(),"schema")
 	var s:=Progression.stage_for_battle(70);var sq:=p.squad_for_stage(70);var pm:=Progression.foe_pm(70)
 	ck(s.name=="Cảng trung chuyển" and GameData.stage(70).get("boss")==false and GameData.stage(70).chapter==10,"normal milestone no false boss")
-	var f:Array[int]=[16,18,17,26,28]
+	var f:Array[int]=[15,19,17,29,25]
 	var b:=DogBattle.create(s,f,sq,pm);b.run();ck(b.outcome=="won","earned-budget formation wins")
 	var side:=-1;var pending:=0;var warns:=0;var flips:=0;var mitigated:=0
 	for e:Dictionary in b.events:

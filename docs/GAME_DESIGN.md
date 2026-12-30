@@ -93,7 +93,7 @@ Có 4 thứ: cấp, sao, chiêu, ô đồ.
 
 - Mỗi cấp +4% máu và lực gốc. Cấp 60 bằng 3,36 lần cấp 1.
 - Lên từ cấp L tốn 40 × L cơm. Cơm chỉ dùng cho việc này.
-- Cún mới vào ngang cấp con thứ năm, nên dùng được ngay.
+- Cún mới vào ngang cấp con thứ năm, nên dùng được ngay. Cún ngoài đội cũng được kéo lên mức đó khi nâng cấp hoặc đổi đội.
 
 ### Sao 1–5
 
@@ -214,6 +214,7 @@ Cuối trận ghi, ví dụ, "Canh Sân đỡ 312 sát thương". Lưu được 
 - Màn 1–10: quái +5,5% mỗi màn. Từ màn 11: +2,9%. Màn trùm nhân thêm 1,04.
 - Đã thử nhân 1,25 cho trùm: người chơi kẹt một chỗ 5–8 ngày. Ở 1,04 thì chỗ kẹt dài nhất khoảng 2 ngày, trong lúc đó vẫn lên sao, lên chiêu.
 - Thua thì màn hình nói rõ vì sao và gợi ý: đổi chỗ, đổi bộ đồ, hay nâng cấp.
+- Màn 22–78 (trừ màn nghỉ x1, x4, x8): người không cày giữ thế mặc định phải thua, đổi chỗ thì thắng được (30/12/2026, `tools/balance/tune_campaign.gd`). Người đánh lại nhiều vẫn đè được bằng sức.
 
 ### Bốn loại tiền
 
@@ -239,6 +240,8 @@ Cuối trận ghi, ví dụ, "Canh Sân đỡ 312 sát thương". Lưu được 
 | 7 | 39 |
 | 14 | 51 |
 | khoảng 25 | 60 |
+
+Bảng trên là mục tiêu. Đo ngày 30/12/2026 (`report.mjs e`, 4 người chơi giả mỗi mức) còn nhanh hơn nhiều: 20 trận/ngày qua màn 60 khoảng ngày 7, 10 trận khoảng ngày 10, 40 trận khoảng ngày 5.
 
 - Khoảng trống dài nhất không có gì mới là 2 ngày.
 - Chơi 10 trận thì xong khoảng ngày 29, có thể trống tới 4 ngày. Chơi 40 trận thì khoảng ngày 21.
@@ -280,7 +283,7 @@ Vàng đi cùng từ đầu.
 
 ### Chế độ phụ
 
-- **Tháp đèn:** 30 tầng, mở ở màn 20, 5 tầng đổi luật một lần. Không giới hạn lượt.
+- **Tháp đèn:** 30 tầng, mở ở màn 20, 5 tầng đổi luật một lần. Không giới hạn lượt. Sức quái `2200 + 90×tầng`: đội vừa qua màn 20 dừng quanh tầng 15.
 - **Trùm tuần:** mở ở màn 30. Mọi cún về cùng sức mạnh, cho mượn con còn thiếu.
 
 ### Sau màn 60

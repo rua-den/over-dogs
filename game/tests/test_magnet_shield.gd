@@ -20,13 +20,13 @@ func fixture()->Player:
 func _run()->void:
 	var p:=fixture();ck(GameData.validate().is_empty(),"schema")
 	var s:=Progression.stage_for_battle(75);var sq:=p.squad_for_stage(75);var pm:=Progression.foe_pm(75)
-	ck(s.name=="Trạm chắn" and GameData.stage(75).get("boss")==true and s.magnet_radius==3 and int(GameData.stage(75).tune_pm)==575,"actual boss radius3 and localized tune")
+	ck(s.name=="Trạm chắn" and GameData.stage(75).get("boss")==true and s.magnet_radius==3 and int(GameData.stage(75).tune_pm)==716,"actual boss radius3 and localized tune")
 	ck(s.conceal_cells==[6,7,8,11,12,13],"two center strips, side lanes remain clear")
 	var mask:=LateTerrain.cell_mask(s.conceal_cells)
 	ck(not LateTerrain.visible(mask,22,7) and LateTerrain.visible(mask,12,7) and LateTerrain.visible(mask,25,10),"reused actual adjacency rule, open flanks visible")
 	var expected:Array[int]=[1,2,3,5,6,7,8,9,10,11,13,14,15,16,17,18,19,21,22,23,27]
 	ck(LateTerrain.magnet_cells(s)==expected,"exact bounded radius3 grid footprint excludes anchor")
-	var f:Array[int]=[16,18,15,25,29]
+	var f:Array[int]=[15,16,21,20,25]
 	var b:=DogBattle.create(s,f,sq,pm);b.run()
 	ck(b.outcome=="won" and b.reason=="elimination","earned-budget open-lane layout wins")
 	var no_shade:=s.duplicate(true);no_shade.erase("conceal_cells")

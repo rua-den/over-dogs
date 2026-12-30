@@ -2,6 +2,15 @@
 
 Mọi con số dưới đây do máy cân bằng đo trên `DogBattle`, `Progression` và `Player` thật. Đây là mô phỏng, chưa phải người chơi thật.
 
+## Cập nhật 30/12/2026
+
+Các số bên dưới đo ngày 24/12, **trước** đợt chỉnh này. Màn 22–78, Tháp đèn và Trùm tuần đã đổi; xem [HANDOFF](HANDOFF.md). Chỉnh và đo lại chiến dịch (chạy từ gốc repo):
+
+```
+godot --headless --path game -s res://tools/balance/tune_campaign.gd -- ket-qua.json          # ghi số đề xuất ra tệp, không sửa campaign.json
+godot --headless --path game -s res://tools/balance/tune_campaign.gd -- ket-qua.json check    # chỉ đo
+```
+
 ## Cách chạy
 
 Cần Godot 4.8 và Node. Đặt biến `GODOT` trỏ tới bản console, rồi chạy trong `game/tools/balance/`.

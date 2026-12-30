@@ -183,7 +183,7 @@ func run() -> void:
 				break
 			again._process(0.125)
 		await frames()
-		ck(again.mode == Battle.Mode.RESULT and again.result_panel.home_button.accessibility_name == OdLocale.text("Về sân") and again.result_panel.home_button.has_theme_stylebox_override("normal") and not again.result_panel.replay_button.is_visible_in_tree(), lang + " ordinary result defaults to yard/stats")
+		ck(again.mode == Battle.Mode.RESULT and again.result_panel.home_button.accessibility_name == OdLocale.text("Về sân") and again.result_panel.next_button != null and again.result_panel.lead_button == again.result_panel.next_button and not again.result_panel.replay_button.is_visible_in_tree(), lang + " ordinary result defaults to next stage, yard/stats stay")
 		if again.mode == Battle.Mode.RESULT:
 			await click(again.result_panel.stats_button.get_global_rect().get_center())
 			await click(again.result_panel.replay_button.get_global_rect().get_center())

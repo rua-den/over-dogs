@@ -44,7 +44,8 @@ func _run() -> void:
 		var stage:=Progression.stage_for_battle(n)
 		ck(stage.get("id") == n and GameData.stage(n).chapter == 7, "authored route stage %d" % n)
 		var formation: Array[int]=[15,19,17,25,29]
-		if n==63: formation = [22,16,18,25,29]
+		if n==62: formation = [18,19,23,24,29]
+		if n==63: formation = [22,16,18,29,25]
 		var squad:=owner.squad_for_stage(n)
 		var pm:=Progression.foe_pm(n)
 		var ref:=DogBattle.create(stage,formation,squad,pm)
