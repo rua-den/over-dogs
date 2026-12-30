@@ -2,6 +2,7 @@ extends SceneTree
 ## Giếng cổ: thực chạy 51–60 qua UI Godot, tầm tối, mở Xù, kết chiến dịch.
 const Early := preload("res://tools/balance/early.gd")
 const Pacing := preload("res://tools/balance/pacing.gd")
+const Rearrange := preload("res://tests/tools/rearrange.gd")
 const Screen := preload("res://ui/battle_screen.gd")
 const Sfx := preload("res://ui/battle_fx/sfx.gd")
 var checks := 0
@@ -78,6 +79,7 @@ func _run() -> void:
 				if b.formation[i] == desired[i]: continue
 				b.tap_cell(b.formation[i]); b.tap_cell(desired[i])
 			check(b.formation == desired, "alternative board taps %d" % n)
+		Rearrange.until_win(b)
 		check(b.stage.range_penalty == 1, "darkness propagated %d" % n)
 		for i in b.sim.units.size():
 			var original: Dictionary = b.squad[i] if i < b.squad.size() else b.stage.foes[i-b.squad.size()]

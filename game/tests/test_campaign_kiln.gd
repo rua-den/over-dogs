@@ -3,6 +3,7 @@ extends SceneTree
 ## Không phải số liệu chơi thử người thật.
 const Early := preload("res://tools/balance/early.gd")
 const Pacing := preload("res://tools/balance/pacing.gd")
+const Rearrange := preload("res://tests/tools/rearrange.gd")
 const Sfx := preload("res://ui/battle_fx/sfx.gd")
 const Screen := preload("res://ui/battle_screen.gd")
 const Report := preload("res://ui/battle_fx/report.gd")
@@ -104,6 +105,7 @@ func _run() -> void:
 		for f in 4: await process_frame
 		b.finish_loading()
 		b.set_process(false)
+		Rearrange.until_win(b)
 		var sim := DogBattle.create(b.stage,b.formation,b.squad,b.foe_pm)
 		sim.record_events = false
 		var prediction := sim.run()

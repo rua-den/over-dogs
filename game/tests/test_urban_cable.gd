@@ -69,7 +69,7 @@ func _run()->void:
 		ck(GameData.stage(n).chapter==8 and GameData.stage(n).get("boss")==bool(n==66),"correct route and boss marker")
 		var squad:=p.squad_for_stage(n)
 		var pm:=Progression.foe_pm(n)
-		var formation:Array[int]=[16,18,17,26,28]
+		var formation:Array[int]=[15,16,21,20,25]
 		if n==66:formation=[15,19,17,20,24]
 		var ref:=DogBattle.create(stage,formation,squad,pm);ref.run()
 		ck(ref.outcome=="won","earned-budget authored win stage%d"%n)

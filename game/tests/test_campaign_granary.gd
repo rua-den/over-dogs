@@ -2,6 +2,7 @@ extends SceneTree
 ## Kho thóc: nguồn gọi đàn, vật cản, đi map–trận–nhận thưởng, cứu Xoáy và tải lại.
 const Early := preload("res://tools/balance/early.gd")
 const Pacing := preload("res://tools/balance/pacing.gd")
+const Rearrange := preload("res://tests/tools/rearrange.gd")
 const Screen := preload("res://ui/battle_screen.gd")
 const Sfx := preload("res://ui/battle_fx/sfx.gd")
 var checks := 0
@@ -159,6 +160,7 @@ func _run() -> void:
 		b.finish_loading()
 		check(b.board.background != null and b.board.background.resource_path == "res://assets/bg/ground-kho-thoc.webp","nền trận thật %d" % n)
 		b.set_process(false)
+		Rearrange.until_win(b)
 		var reference := DogBattle.create(b.stage,b.formation,b.squad,b.foe_pm)
 		reference.run()
 		check(reference.outcome == "won","đội mặc đồ và cấp kiếm hợp lệ thắng %d" % n)

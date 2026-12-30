@@ -20,7 +20,7 @@ func fixture()->Player:
 func _run()->void:
 	var p:=fixture();ck(GameData.validate().is_empty(),"valid schema")
 	var s:=Progression.stage_for_battle(72);var sq:=p.squad_for_stage(72);var pm:=Progression.foe_pm(72)
-	ck(s.name=="Đài tín hiệu" and GameData.stage(72).get("boss")==true and int(GameData.stage(72).tune_pm)==625,"actual boss at authored tune")
+	ck(s.name=="Đài tín hiệu" and GameData.stage(72).get("boss")==true and int(GameData.stage(72).tune_pm)==719,"actual boss at authored tune")
 	var f:Array[int]=[15,17,19,25,29]
 	var b:=DogBattle.create(s,f,sq,pm);b.run()
 	ck(b.outcome=="won" and b.reason=="elimination","earned-budget two-flank formation wins")

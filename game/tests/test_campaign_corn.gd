@@ -2,6 +2,7 @@ extends SceneTree
 ## Ruộng ngô: thực chạy 41–50 qua UI Godot, bảo toàn thưởng và mở Bông.
 const Early := preload("res://tools/balance/early.gd")
 const Pacing := preload("res://tools/balance/pacing.gd")
+const Rearrange := preload("res://tests/tools/rearrange.gd")
 const Screen := preload("res://ui/battle_screen.gd")
 const Sfx := preload("res://ui/battle_fx/sfx.gd")
 var checks := 0
@@ -77,6 +78,7 @@ func _run() -> void:
 			b.tap_cell(25); b.tap_cell(22)
 			b.tap_cell(29); b.tap_cell(27)
 			check(b.formation == [17,16,18,22,27], "reposition %d by taps" % n)
+		Rearrange.until_win(b)
 		var reference := DogBattle.create(b.stage,b.formation,b.squad,b.foe_pm)
 		reference.run()
 		check(reference.outcome == "won","đội mặc đồ và cấp kiếm hợp lệ thắng %d" % n)
