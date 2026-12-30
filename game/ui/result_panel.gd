@@ -7,6 +7,7 @@ signal list_pressed
 signal home_pressed
 signal hint_pressed
 signal recovery_pressed
+signal next_pressed
 
 const UiTheme := preload("res://ui/ui_theme.gd")
 const Lamps := preload("res://ui/paired_lamps.gd")
@@ -26,6 +27,7 @@ var replay_button: Button
 var formation_button: Button
 var list_button: Button
 var home_button: Button
+var next_button: Button
 var stats_button: Button
 var stats_scroll: ScrollContainer
 var stats_actions: HBoxContainer
@@ -39,6 +41,7 @@ var recovery_label: Label
 var lead_button: Button
 
 var _column: VBoxContainer
+var _choices: HBoxContainer
 var _hint_slot: VBoxContainer
 var _loss_actions: HBoxContainer
 var _direct_receipt := false
@@ -172,6 +175,7 @@ func build(sim: DogBattle, stage_name: String, squad: Array[Dictionary], start_c
 	var choices := HBoxContainer.new()
 	choices.add_theme_constant_override("separation", 6)
 	column.add_child(choices)
+	_choices = choices
 	var label := OdLocale.text("Về tháp" if route == "tower" else ("Về trang trùm tuần" if route == "weekly" else "Về sân"))
 	home_button = UiTheme.button(label, func() -> void: home_pressed.emit(), Vector2(64, 52))
 	home_button.accessibility_name = label
@@ -266,6 +270,22 @@ func set_expedition_status(status: String, can_continue: bool) -> void:
 	receipt_note.add_theme_color_override("font_color", UiTheme.GOLD if can_continue and shown.outcome == "won" else UiTheme.MUTED)
 	list_button.disabled = not can_continue
 	UiTheme.set_gold(list_button, can_continue)
+
+
+## Thắng và còn màn mở: đi tiếp là việc chính, khỏi vòng qua sân.
+func show_next() -> void:
+	if next_button != null or _expedition or _loss_actions != null:
+		return
+	next_button = UiTheme.button(OdLocale.text("Màn tiếp"), func() -> void: next_pressed.emit(), Vector2(64, 52))
+	next_button.name = "NextStage"
+	next_button.accessibility_name = next_button.text
+	next_button.tooltip_text = next_button.text
+	UiTheme.decorate(next_button, "sword", 22)
+	_column.add_child(next_button)
+	_column.move_child(next_button, _choices.get_index())
+	UiTheme.set_gold(home_button, false)
+	lead_button = next_button
+	UiTheme.set_gold(next_button, true)
 
 
 ## Keep the reason and verified recommendation visible on the result.

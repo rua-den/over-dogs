@@ -6,6 +6,7 @@ signal left
 signal result_home
 signal expedition_continue
 signal choose_team
+signal next_stage
 signal formation_changed(formation: Array[int])
 signal speed_changed(speed: int)
 signal fight_finished(result: Dictionary)
@@ -52,6 +53,7 @@ var result_panel: ResultPanel
 var result_route := "campaign"
 ## Label only from a saved actual first-clear receipt; zero authority to grant loot.
 var result_receipt_label := ""
+var result_next := false
 ## Only Main marks the actual first consecutive campaign loss, presentation only.
 var result_first_loss := false
 var result_expedition_status := ""
@@ -707,7 +709,9 @@ func _show_unit_card(id: int) -> void:
 		var title := OdLocale.text(unit.name)
 		if id < board.tokens.size() and board.tokens[id].is_boss():
 			title = OdLocale.text("Trùm · %s", title)
-		board.show_card("%s · %s" % [title, reach], OdLocale.text(detail), false)
+		var numbers := "%s %d   %s %d   %s %d" % [OdLocale.text("Máu"), unit.max_hp,
+			OdLocale.text("Lực"), roundi(unit.power_m / 1000.0), OdLocale.text("Tốc"), unit.speed]
+		board.show_card("%s · %s" % [title, reach], "%s\n%s" % [numbers, OdLocale.text(detail)], false)
 	else:
 		var skill: Array = Texts.SKILLS.get(unit.skill, ["", ""])
 		var loan := OdLocale.text(" · Mượn") if squad[id].get("loaned", false) else ""
@@ -1156,6 +1160,9 @@ func _show_result() -> void:
 		result_panel.formation_pressed.connect(enter_setup)
 		result_panel.list_pressed.connect(func() -> void: left.emit())
 	result_panel.home_pressed.connect(_leave_result)
+	if result_next:
+		result_panel.show_next()
+		result_panel.next_pressed.connect(func() -> void: next_stage.emit())
 	_overlay_host.add_child(result_panel)
 
 

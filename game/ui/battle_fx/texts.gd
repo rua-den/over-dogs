@@ -29,6 +29,14 @@ static func live_description(skill: String) -> String:
 
 
 const FOES := {
+	"mau-sao-tinh": "Trùm: đổi sườn giáp và tách bào tử sau khi báo trước. Đọc dấu trên bàn.",
+	"ran-nuoc": "Cắn từ cách một ô, nhắm con gần nhất.",
+	"chau-chau": "Nhanh, lẻn tới con ít máu nhất.",
+	"ran-dau-dan": "Đánh xa hai ô, chọn con ít máu nhất.",
+	"bu-nhin-rom": "Trùm: dọa lùi tối đa hai cún đứng gần. Đừng dồn vào hàng cuối.",
+	"cua-dong": "Có vỏ: đòn thường bớt đau, chiêu đánh đủ.",
+	"cua-da": "Vỏ dày: đòn thường bớt đau, chiêu đánh đủ.",
+	"thuong-luong": "Trùm: lấy đà rồi đánh lan. Đừng đứng sát.",
 	"bao-tu-sao": "Báo ô tách trước một lượt; chỉ tách một đợt, tối đa số con của màn.",
 	"bao-tu-con": "Bào tử con chỉ đánh thường; không tự tách.",
 	"bo-vo-trang": "Vỏ trăng cản đòn thường; chiêu đánh xuyên vỏ.",

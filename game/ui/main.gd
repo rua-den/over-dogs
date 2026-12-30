@@ -525,6 +525,7 @@ func open_stage(n: int) -> void:
 		battle.enable_first_fight_coach()
 	battle.left.connect(_leave_battle.bind(n))
 	battle.result_home.connect(_campaign_result_home)
+	battle.next_stage.connect(open_stage.bind(n + 1))
 	battle.choose_team.connect(func() -> void:
 		if _pending.is_empty():
 			go("team", {"stage": n})
@@ -801,6 +802,7 @@ func _on_fight_finished(result: Dictionary, n: int) -> void:
 		_losses += 1
 	battle.result_first_loss = result.outcome == "lost" and _losses == 1 and n > player.state.claimed
 	var receipt_label := ""
+	var arrived := false
 	if result.outcome == "won":
 		var first: bool = guarded_first if guarded else n > player.state.claimed
 		var got := guarded_settlement if guarded else (player.claim_stage(n, battle.sim) if first else player.replay_reward(n))
@@ -809,6 +811,7 @@ func _on_fight_finished(result: Dictionary, n: int) -> void:
 			var loot: Dictionary = got.get("reward", {})
 			var arrival := String(loot.get("dog", ""))
 			if arrival != "":
+				arrived = true
 				receipt_label = OdLocale.text("Đón %s về đàn", GameData.dog(arrival).name)
 			elif String(loot.get("item", "")) != "":
 				receipt_label = OdLocale.text("Quà trận")
@@ -816,6 +819,8 @@ func _on_fight_finished(result: Dictionary, n: int) -> void:
 		player.meal_fought()
 	var saved := save_now()
 	battle.result_receipt_label = receipt_label if saved == OK else ""
+	# Cún mới về thì để người chơi đón trước; đang chờ chuyện kết thì màn sau chưa mở.
+	battle.result_next = result.outcome == "won" and saved == OK and not arrived and n < max_open_stage()
 	# Đánh lại ngay trong trận phải thấy món còn lại, cấp và cún mới.
 	if battle.stage.goal == "relay":
 		battle.squad = player.restoration_squad(n, battle.sim.restoration_ids())
