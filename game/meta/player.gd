@@ -320,6 +320,7 @@ func level_up(dog_id: String, target: int = 0) -> Dictionary:
 	for step: int in range(level, goal):
 		state.rice -= Progression.level_cost(step)
 	state.dogs[dog_id].level = goal
+	_catch_up()
 	acted.emit("level_up", {"dog": dog_id, "level": goal})
 	return _yes()
 
@@ -401,6 +402,7 @@ func set_team(ids: Array) -> Dictionary:
 	if not valid_team(ids):
 		return _no("team")
 	state.team = ids.duplicate()
+	_catch_up()
 	acted.emit("team", {"team": state.team})
 	return _yes()
 
@@ -633,6 +635,14 @@ func _join_level() -> int:
 	levels.sort()
 	levels.reverse()
 	return levels[mini(TEAM_SIZE, levels.size()) - 1]
+
+
+## Cún ngoài đội không tụt quá con thứ năm: cùng mức với cún mới về, nên đổi vào là dùng được.
+## Không tăng được gì cho năm con mạnh nhất.
+func _catch_up() -> void:
+	var floor_level := _join_level()
+	for id: String in state.dogs:
+		state.dogs[id].level = maxi(state.dogs[id].level, floor_level)
 
 
 # --- Thưởng ---

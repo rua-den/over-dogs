@@ -2,6 +2,7 @@ extends SceneTree
 ## Side module contract: real battle engine, including losses/replays; no fake wins
 ## or rewards claimed against campaign save. UI/persistence tested by integrating lane.
 const Ch := preload("res://meta/challenges.gd")
+const Lib := preload("res://tools/balance/lib.gd")
 const TEAM := ["vang","muc","bap","lap","milo"]
 const FORM: Array[int] = [17,16,27,19,18]
 var checks:=0
@@ -22,7 +23,7 @@ func sim(stage: Dictionary, units: Array[Dictionary], formation: Array[int]=FORM
 func _initialize() -> void:
 	var units: Array[Dictionary]=[]
 	for id: String in TEAM:
-		units.append(Progression.build_unit(id,{"level":20,"star":2,"gear":{}},{},TEAM))
+		units.append(Progression.build_unit(id,{"level":35,"star":3,"gear":{}},{},TEAM))
 	var floor_ok:=0
 	var coin_sum:=0
 	var treat_sum:=0
@@ -47,8 +48,13 @@ func _initialize() -> void:
 		if not rules.has(config.rule): rules.append(config.rule)
 		for f: Dictionary in config.foes:
 			ck(not GameData.foe(f.id).is_empty() and GameData.dog(f.id).is_empty(),"native monster never canine")
-		var battle:=sim(config,units)
-		ck(battle!=null and battle.outcome=="won","obtainable five-dog lv20 star2 can clear %d"%floor_n)
+		# Tầng 30 (hai trùm quét) không thắng bằng FORM: đội đổi sang xếp theo vai.
+		var cells: Array[int] = FORM.duplicate()
+		for template: int in Lib.FORMATIONS.size():
+			if sim(config,units,cells).outcome=="won": break
+			cells=Lib.cells_for(TEAM,template)
+		var battle:=sim(config,units,cells)
+		ck(battle!=null and battle.outcome=="won","obtainable five-dog lv35 star3 can clear %d"%floor_n)
 		if battle==null or battle.outcome!="won": break
 		var receipt:=Ch.tower_receipt(20,floor_ok,battle)
 		ck(receipt.ok and receipt.first_clear and receipt.cleared==floor_n,"first clear")
@@ -56,7 +62,7 @@ func _initialize() -> void:
 		coin_sum+=int(receipt.coins)
 		treat_sum+=int(receipt.treats)
 		if receipt.dog!="": dogs.append(receipt.dog)
-		var replay:=sim(Ch.tower_stage(20,floor_ok,floor_n),units)
+		var replay:=sim(Ch.tower_stage(20,floor_ok,floor_n),units,cells)
 		ck(replay.result()==battle.result(),"deterministic unlimited replay %d"%floor_n)
 		var none:=Ch.tower_receipt(20,floor_ok,replay)
 		ck(none.ok and not none.first_clear and none.cleared==floor_n and none.dog=="" and none.coins==0 and none.treats==0,"idempotent")
@@ -105,7 +111,10 @@ func _initialize() -> void:
 	var weekly_ids:=[]
 	for w: int in 4:
 		var stage:=Ch.weekly_stage(30,w)
-		var b:=sim(stage,Ch.weekly_squad(TEAM))
+		# Trùm thứ hai và thứ ba không thắng bằng FORM: đội mượn phải đổi một chỗ.
+		var cells: Array[int] = FORM.duplicate()
+		if w%3!=0: cells.assign([17,16,27,22,18])
+		var b:=sim(stage,Ch.weekly_squad(TEAM),cells)
 		ck(b!=null and b.outcome=="won","weekly boss reachable with normalized free dogs %d"%w)
 		if b==null or b.outcome!="won": continue
 		var receipt:=Ch.weekly_receipt(30,last,w,b)

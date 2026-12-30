@@ -7,6 +7,11 @@ const FLOORS := 30
 const TOWER_GATE := 20
 const WEEKLY_GATE := 30
 const WEEKLY_LEVEL := 20
+## Đội mặc định thắng được khoảng 30-55% trong 792 đội mượn; xếp lại thì thêm.
+const WEEKLY_PM := [3650, 3250, 3800]
+## Tầng càng cao quái càng mạnh: đội vừa qua màn 20 dừng quanh tầng 15.
+const TOWER_PM_BASE := 2200
+const TOWER_PM_STEP := 90
 const CELLS := [11,13,7,1,3]
 const BAND := [
 	{"rule":"rush","tip":"Chuột chạy nhanh. Chặn đường vào hàng sau.","foes":["chuot","chuot-lau","bo","qua"]},
@@ -46,7 +51,7 @@ static func tower_stage(claimed: int, cleared: int, floor_n: int) -> Dictionary:
 	return {"id":"tower:%02d"%floor_n, "mode":"tower","floor":floor_n,"name":"Tháp đèn · Tầng %d"%floor_n,
 		"rule":band.rule,"tip":band.tip,"goal":"hold" if band.rule=="stakes" else "eliminate",
 		"max_ticks":140 if band.rule=="dusk" else DogBattle.MAX_TICKS,
-		"foes":foes,"foe_pm":1250+35*floor_n}
+		"foes":foes,"foe_pm":TOWER_PM_BASE+TOWER_PM_STEP*floor_n}
 
 ## The caller must pass the currently saved watermark, not an old view model. On
 ## replay or a loss, grant nothing (no limit on attempts). Reward values are early
@@ -84,7 +89,7 @@ static func weekly_stage(claimed: int, week: int) -> Dictionary:
 		foes.append(_unit(WEEK_ESCORTS[slot][i],positions[i]))
 	return {"id":"weekly:%d"%week,"week":week,"mode":"weekly","name":"Trùm tuần · "+str(lead.name),
 		"goal":"eliminate","tip":"Tất cả cún ở cấp 20, một sao, không trang bị. Có thể mượn cún.",
-		"foes":foes,"foe_pm":1300}
+		"foes":foes,"foe_pm":WEEKLY_PM[slot]}
 
 ## Every roster member (even if unowned) is selectable on exactly the same build.
 ## Breed, skill and team synergy remain distinct; ignore all personal progression and meals.
